@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Идеал хийн кинетик онол ба Шингэний төлөв</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .lab-preset-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 4: Бодисын төлөв (Хий ба Шингэн)</span>
+          <span>•</span>
+          <span>СҮД 11.3.3 (11.4.1а–в, 11.4.2а)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Идеал хийн кинетик онол, pV = nRT ба Уурын даралт, Буцлах үзэгдэл
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🎈</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: ИДЕАЛ ХИЙН СИМУЛЯТОР -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Хийн поршень симулятор (pV = nRT)
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.4.1а, 11.4.1в • Температур (T) ба Эзлэхүүн (V)-ийг өөрчлөхөд даралт (p) хэрхэн өөрчлөгдөхийг ажиглаарай</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold shrink-0">n = 1.0 моль • R = 8.31</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <canvas id="lab1-canvas" width="420" height="175" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between font-extrabold text-amber-300 mb-0.5">
+                  <span>🌡️ Температур (t / T):</span>
+                  <span id="l1-t-lbl">27°C (300 K)</span>
+                </div>
+                <input type="range" id="l1-t-slider" min="-73" max="327" step="25" value="27" oninput="updateLab1Gas()" class="w-full accent-amber-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-extrabold text-sky-300 mb-0.5">
+                  <span>📦 Эзлэхүүн (V):</span>
+                  <span id="l1-v-lbl">0.025 м³ (25 л)</span>
+                </div>
+                <input type="range" id="l1-v-slider" min="0.010" max="0.050" step="0.005" value="0.025" oninput="updateLab1Gas()" class="w-full accent-sky-400 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5">
+                <div class="text-xs font-bold text-sky-800">Даралт p = nRT / V</div>
+                <div id="l1-p-val" class="text-xl font-extrabold text-sky-950 mt-1">99.7 кПа</div>
+              </div>
+              <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5">
+                <div class="text-xs font-bold text-indigo-800">Кельвин температур</div>
+                <div id="l1-k-val" class="text-xl font-extrabold text-indigo-950 mt-1">300 K</div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <div class="font-extrabold text-slate-900">📌 Идеал хийн кинетик онолын 4 үндсэн санаа:</div>
+              <p>1. Хийн молекулууд эмх замбараагүй, тасралтгүй хурдан хөдөлнө.</p>
+              <p>2. Молекулуудын өөрсдийнх нь эзлэхүүн савны эзлэхүүнтэй харьцуулахад <b>маш өчүүхэн (тэг гэж үзнэ)</b>.</p>
+              <p>3. Молекулуудын хооронд <b>таталцах ба түлхэлцэх хүч байхгүй</b>.</p>
+              <p>4. Савны хана мөргөхдөө бүрэн уян мөргөлдөж <b>даралт</b> үүсгэнэ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ИДЕАЛ ХИЙ VS БОДИТ ХИЙ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Бодит хий хэзээ идеал хийн хуулиас хазайдаг вэ?
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.4.1б • Өндөр T + Нам p (Идеал мэт) ба Нам T + Өндөр p (Бодит хийн хазайлт) нөхцөлийг харьцуулах</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setLab2Real(false)" id="l2r-ideal" class="lab-preset-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold border transition">Өндөр T, Нам p (Идеал шиг)</button>
+            <button type="button" onclick="setLab2Real(true)" id="l2r-real" class="lab-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Нам T, Өндөр p (Хазайлт)</button>
+          </div>
+        </div>
+
+        <div id="l2-real-box" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 text-xs sm:text-sm text-slate-800 leading-relaxed"></div>
+      </div>
+
+      <!-- LAB 3: ШИНГЭНИЙ УУРШИХ, БУЦЛАХ, УУРЫН ДАРАЛТ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 3: Уурших, Уурын даралт ба Буцлах үзэгдэл
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.4.2а • Температурыг өсгөхөд усны уурын даралт 101.3 кПа-д хүрч буцалж байгааг хараарай</p>
+            </div>
+          </div>
+          <span id="l3-boil-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold shrink-0">25°C • Ууршилт</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <canvas id="lab3-canvas" width="420" height="175" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div>
+              <div class="flex justify-between text-xs font-extrabold text-rose-300 mb-1">
+                <span>🔥 Усны температур:</span>
+                <span id="l3-t-lbl">25°C (Уурын даралт ≈ 3.2 кПа)</span>
+              </div>
+              <input type="range" id="l3-t-slider" min="20" max="105" step="5" value="25" oninput="updateLab3Boil()" class="w-full accent-rose-500 cursor-pointer" />
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1.5">
+              <div class="font-extrabold text-rose-950">💧 Уурших vs Буцлах (Ялгаа юу вэ?):</div>
+              <p><b>• Уурших:</b> Зөвхөн шингэний <b>гадаргуугаас</b> ямар ч температурт (20°C, 50°C...) явагдана.</p>
+              <p><b>• Уурын даралт:</b> Битүү саванд уурших ба эргэж шингэрэх хурд тэнцэхэд үүсэх ханасан уурын даралт. Температур өсөхөд уурын даралт өснө.</p>
+              <p><b>• Буцлах:</b> Шингэний ханасан уурын даралт <b>гадаад агаарын даралттай (101.3 кПа) тэнцэхэд</b> шингэний БҮХ гүнээс уурын цэврүү гарч буцална!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 4: СИ НЭГЖ ШИЛЖҮҮЛЭГЧ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">pV = nRT бодлогын СИ нэгжийн алтан хүснэгт (Алдаа гаргахгүйн тулд!)</h2>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+            <div class="font-extrabold text-emerald-950">Даралт (p) → Па (Pa)</div>
+            <p class="text-slate-700 mt-1">1 кПа = 1000 Па<br/>100 кПа = 100,000 Па</p>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5">
+            <div class="font-extrabold text-sky-950">Эзлэхүүн (V) → м³</div>
+            <p class="text-slate-700 mt-1">1 м³ = 1000 дм³ (л)<br/>1 дм³ (л) = 0.001 м³</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5">
+            <div class="font-extrabold text-amber-950">Температур (T) → К (K)</div>
+            <p class="text-slate-700 mt-1">T(K) = t(°C) + 273<br/>Жишээ: 27°C = 300 K</p>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5">
+            <div class="font-extrabold text-indigo-950">Хийн тогтмол (R)</div>
+            <p class="text-slate-700 mt-1">R = 8.31 Ж/(моль·К)<br/>Mᵣ = mRT / (pV)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Кинетик онол ба Кельвин</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Ууршилт ба Уурын даралт</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Идеал ба Бодит хий</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">pV = nRT бодлого</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 12 ДААЛГАВАР
+              </span>
+              <button type="button" id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллах
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Буруу хариулсан ч онолыг уншаад нөхөх 4 асуултаар оноогоо бүрэн авах боломжтой!
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button type="button" onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Гүйцэтгэлийн түвшин бүрийн дүн (Түвшин бүр 12 оноо)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            48 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Кинетик онол ба Кельвин",
+      title: "ГТ I түвшин: Идеал хийн кинетик онолын үндэс ба Нэгж шилжүүлэлт",
+      criteria: "СЗ 11.4.1а, 11.4.1в • СҮД 11.3.3 (ГТ-I): Идеал хийн кинетик онолын таамаглалууд, даралт үүсэх шалтгаан болон pV=nRT-ийн СИ нэгжүүдийг таних.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Идеал хийн кинетик онолоор хийн даралт юунаас болж үүсдэг вэ?",
+          options: [
+            "Хийн молекулууд хөдөлгөөнгүй зогсож байгаагаас",
+            "Хийн молекулууд савны ханыг тасралтгүй мөргөж хүч үйлчилснээс",
+            "Молекулуудын хоорондын таталцлын хүчнээс",
+            "Зөвхөн хүндийн хүчнээс"
+          ],
+          correct: 1,
+          explain: "Хийн жижиг хэсгүүд савны хананд мөргөхөд нэгж талбайд үйлчлэх хүч буюу даралт үүсдэг."
+        },
+        {
+          id: "I_2", type: "fill",
+          text: "2. [Нөхөх] Идеал хийн үндсэн 2 таамаглалыг нөхнө үү.",
+          segments: [
+            "Идеал хийн загварт молекулуудын өөрсдийнх нь эзлэхүүнийг савны эзлэхүүнтэй харьцуулахад ",
+            { blankId: 0, options: ["тэг (үл тоомсорлоно)", "маш том", "тэнцүү"], correct: "тэг (үл тоомсорлоно)" },
+            " гэж үзэх ба молекулуудын хооронд таталцах, түлхэлцэх хүч ",
+            { blankId: 1, options: ["байхгүй", "маш хүчтэй", "ионы холбоотой"], correct: "байхгүй" },
+            " гэж үздэг."
+          ],
+          explain: "Идеал хий = цэгэн бөөмс + хоорондоо таталцахгүй + уян мөргөлт."
+        },
+        {
+          id: "I_3", type: "mcq",
+          text: "3. [Сонгох] 27°C температурыг Кельвиний (K) хуваарь руу шилжүүлбэл хэд болох вэ?",
+          options: ["246 K", "273 K", "300 K", "327 K"],
+          correct: 2,
+          explain: "T(K) = t(°C) + 273 = 27 + 273 = 300 K."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Хийн ерөнхий тэгшитгэл pV = nRT дэх хэмжигдэхүүнүүдийг СИ нэгжтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "p (Даралт)", right: "Паскаль (Па)" },
+            { left: "V (Эзлэхүүн)", right: "Шоо метр (м³)" },
+            { left: "T (Температур)", right: "Кельвин (К)" }
+          ],
+          explain: "R = 8.31 Ж/(моль·К) үед заавал Па, м³, К нэгж хэрэглэнэ."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] 20 дм³ (20 литр) эзлэхүүнийг СИ системийн м³ нэгжид шилжүүлбэл хэд болох вэ?",
+          options: ["20 м³", "0.20 м³", "0.020 м³", "20000 м³"],
+          correct: 2,
+          explain: "1 м³ = 1000 дм³ (литр) тул 20 / 1000 = 0.020 м³."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] 101.3 кПа даралт нь хэдэн Паскаль (Па) болох вэ?",
+          options: ["1013 Па", "101,300 Па", "0.1013 Па", "10,130 Па"],
+          correct: 1,
+          explain: "1 кПа = 1000 Па тул 101.3 × 1000 = 101,300 Па."
+        },
+        {
+          id: "I_7", type: "fill",
+          text: "7. [Нөхөх] Температур ба молекулын кинетик энергийн холбоог нөхнө үү.",
+          segments: [
+            "Хийн абсолют температур (K) өсөх тусам хийн молекулуудын дундаж ",
+            { blankId: 0, options: ["кинетик энерги (хурд)", "молийн масс", "протоны тоо"], correct: "кинетик энерги (хурд)" },
+            " шууд пропорционалиар ",
+            { blankId: 1, options: ["өснө", "буурна", "тэг болно"], correct: "өснө" },
+            "."
+          ],
+          explain: "Температур бол молекулуудын дундаж кинетик энергийн хэмжүүр юм."
+        },
+        {
+          id: "I_8", type: "mcq",
+          text: "8. [Сонгох] Битүү саванд байгаа хийг халаахад (V = тогтмол) даралт яагаад ихэсдэг вэ?",
+          options: [
+            "Молекулууд хурдан хөдөлж савны ханыг илүү олон удаа, илүү хүчтэй мөргөдөг тул",
+            "Хийн молекулуудын тоо 2 дахин үрждэг тул",
+            "Савны хана агшдаг тул",
+            "Молекулын жин өсдөг тул"
+          ],
+          correct: 0,
+          explain: "Илүү хурдан хөдөлгөөн → илүү хүчтэй бөгөөд олон мөргөлт → даралт өснө."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Тогтмол температурт хийг шахаж эзлэхүүнийг нь 2 дахин багасгавал даралт нь хэрхэн өөрчлөгдөх вэ?",
+          options: ["2 дахин багасна", "Өөрчлөгдөхгүй", "2 дахин ихэснэ", "4 дахин багасна"],
+          correct: 2,
+          explain: "Бойлийн хуулиар p ба V урвуу хамааралтай: p₁V₁ = p₂V₂."
+        },
+        {
+          id: "I_10", type: "match",
+          text: "10. [Харгалзуулах] Цельс ба Кельвиний температурыг зөв харгалзуулна уу.",
+          pairs: [
+            { left: "0°C (ус хөлдөх)", right: "273 K" },
+            { left: "100°C (ус буцлах)", right: "373 K" },
+            { left: "-73°C", right: "200 K" }
+          ],
+          explain: "T = t + 273."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] Хийн ерөнхий тэгшитгэл аль нь вэ?",
+          options: ["pV = mRT", "pV = nRT", "pT = nRV", "V = nRpT"],
+          correct: 1,
+          explain: "Идеал хийн төлөвийн тэгшитгэл: pV = nRT."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Идеал хийн молекулуудын хоорондох мөргөлт ямар шинж чанартай вэ?",
+          options: [
+            "Бүрэн уян (нийт кинетик энерги алдагдахгүй)",
+            "Уян биш (мөргөлдөөд зогсоно)",
+            "Химийн урвалд заавал орно",
+            "Энерги нь тэг болно"
+          ],
+          correct: 0,
+          explain: "Уян мөргөлтийн үед нийт кинетик энерги хадгалагдана."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Ууршилт ба Уурын даралт",
+      title: "ГТ II түвшин: Шингэний уурших, Буцлах ба Ханасан уурын даралт",
+      criteria: "СЗ 11.4.2а • СҮД 11.3.3 (ГТ-II): Молекул кинетикийн загвараар шингэний уурших, буцлах үзэгдэл, уурын даралтыг тайлбарлах.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Шингэний ууршилт хэрхэн явагддаг вэ?",
+          options: [
+            "Зөвхөн 100°C-д бүх эзлэхүүнээс",
+            "Гадаргуу дээрх хамгийн их кинетик энергитэй молекулууд молекул хоорондын таталцлыг даван хийн төлөвт шилжинэ",
+            "Шингэний ёроолд хий үүсч дээшилнэ",
+            "Зөвхөн хөлдөх үед"
+          ],
+          correct: 1,
+          explain: "Молекулуудын энерги харилцан адилгүй тул гадаргуугийн хурдан молекулууд ямар ч температурт ууршиж чадна."
+        },
+        {
+          id: "II_2", type: "fill",
+          text: "2. [Нөхөх] Уурших үед үлдэж буй шингэн яагаад хөрдөг болохыг нөхнө үү.",
+          segments: [
+            "Ууршилтаар хамгийн ",
+            { blankId: 0, options: ["их энергитэй (хурдан)", "бага энергитэй (удаан)", "хүнд"], correct: "их энергитэй (хурдан)" },
+            " молекулууд нисэн оддог тул үлдсэн шингэний молекулуудын дундаж кинетик энерги ",
+            { blankId: 1, options: ["багасч", "өсч", "хөлдөж"], correct: "багасч" },
+            " температур буурна."
+          ],
+          explain: "Зуны халуунд хөлс ууршихад бие сэрүүцдэг нь үүний жишээ юм."
+        },
+        {
+          id: "II_3", type: "mcq",
+          text: "3. [Сонгох] Шингэн хэзээ БУЦЛАХ үзэгдэл эхэлдэг вэ?",
+          options: [
+            "Шингэний ханасан уурын даралт нь гадаад агаарын даралттай тэнцүү болох үед",
+            "Температур 0°C болоход",
+            "Бүх шингэн ууршиж дууссаны дараа",
+            "Зөвхөн битүү саванд хөргөхөд"
+          ],
+          correct: 0,
+          explain: "p(уурын даралт) = p(гадаад даралт) болоход шингэний гүнд уурын цэврүүнүүд тогтож дээш гарна → буцлалт."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Битүү саванд байгаа шингэний дээрх 'ханасан уурын даралт' гэдэг нь юу вэ?",
+          options: [
+            "Уурших хурд ба эргэж шингэрэх (конденсацлах) хурд тэнцүү болсон динамик тэнцвэрийн үеийн уурын даралт",
+            "Зөвхөн агаарын даралт",
+            "Ууршилт бүрэн зогссон үе",
+            "Шингэний жингийн даралт"
+          ],
+          correct: 0,
+          explain: "Динамик тэнцвэр тогтоход нэгж хугацаанд уурших ба конденсацлах молекулын тоо тэнцүү байна."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] 20°C температурт 3 шингэний ханасан уурын даралтыг харгалзуулна уу: Диэтилийн эфир (58 кПа), Этанол (5.9 кПа), Ус (2.3 кПа).",
+          pairs: [
+            { left: "Диэтилийн эфир (58 кПа — дэгдэмхий)", right: "Молекул хоорондын хүч хамгийн сул тул амархан ууршина" },
+            { left: "Этанол (5.9 кПа — дунд)", right: "Устөрөгчийн холбоотой боловч уснаас сул" },
+            { left: "Ус (2.3 кПа — хамгийн бага даралт)", right: "Хүчтэй 4 устөрөгчийн холбоотой тул ууршилт удаан" }
+          ],
+          explain: "Молекул хоорондын хүч сул байх тусам амархан ууршиж уурын даралт өндөр байна."
+        },
+        {
+          id: "II_6", type: "mcq",
+          text: "6. [Сонгох] Шингэний температурыг өсгөхөд ханасан уурын даралт хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "Багасна",
+            "Өснө (учир нь илүү олон молекул гадаргуугаас тасрах хангалттай энергитэй болно)",
+            "Огт өөрчлөгдөхгүй",
+            "Тэг болно"
+          ],
+          correct: 1,
+          explain: "Температур өсөхөд ууршилт хурдасч уурын даралт огцом өснө."
+        },
+        {
+          id: "II_7", type: "fill",
+          text: "7. [Нөхөх] Уурших ба Буцлахын ялгааг нөхнө үү.",
+          segments: [
+            "Уурших үзэгдэл нь зөвхөн шингэний ",
+            { blankId: 0, options: ["гадаргуугаас", "ёроолоос", "дунд хэсгээс"], correct: "гадаргуугаас" },
+            " ямар ч температурт явагддаг бол буцлах үзэгдэл нь тодорхой температурт шингэний ",
+            { blankId: 1, options: ["бүх эзлэхүүн (гүн)-ээс", "зөвхөн ирмэгээс", "гадаад агаараас"], correct: "бүх эзлэхүүн (гүн)-ээс" },
+            " явагдана."
+          ],
+          explain: "Ууршилт = гадаргуу; буцлалт = бүх гүнээс цэврүү гарах."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Ижил температурт ус (H₂O) ба эфир хоёрын аль нь түрүүлж буцлах (буцлах цэг бага) вэ?",
+          options: [
+            "Эфир (уурын даралт их тул гадаад даралтад хурдан хүрнэ)",
+            "Ус",
+            "Яг ижил температурт буцална",
+            "Аль нь ч буцлахгүй"
+          ],
+          correct: 0,
+          explain: "Уурын даралт өндөр шингэн (эфир) бага температурт 101.3 кПа-д хүрдэг тул нам температурт (35°C) буцална."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Шингэний гадаргуугийн талбайг томруулбал (жишээ нь аяганаас тавганд хийх) юу болох вэ?",
+          options: [
+            "Уурших хурд нэмэгдэнэ (илүү олон молекул гадаргуу дээр гарна)",
+            "Уурын даралт өөрчлөгдөнө",
+            "Ус хөлдөнө",
+            "Ууршилт зогсоно"
+          ],
+          correct: 0,
+          explain: "Гадаргуу томроход ууршилт хурдасна (гэхдээ битүү савны ханасан уурын даралт зөвхөн температураас хамаарна)."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Нам даралттай өндөр ууланд (жишээ нь Эверестийн оргилд агаарын даралт ~33 кПа) ус хэд орчим градуст буцлах вэ?",
+          options: [
+            "100°C-аас ӨНДӨР (~120°C)",
+            "Яг 100°C-д",
+            "100°C-аас БАГА (~70°C), учир нь гадаад даралт бага тул уурын даралт амархан тэнцэнэ",
+            "Ус огт буцлахгүй"
+          ],
+          correct: 2,
+          explain: "Гадаад даралт бага байх тусам шингэн бага температурт буцална."
+        },
+        {
+          id: "II_11", type: "fill",
+          text: "11. [Нөхөх] Даралтат чанагч (битүү тогоо)-д хоол яагаад хурдан болдгийг нөхнө үү.",
+          segments: [
+            "Битүү тогоон дотор уурын даралт 101.3 кПа-аас ",
+            { blankId: 0, options: ["их", "бага", "тэг"], correct: "их" },
+            " болдог тул ус ",
+            { blankId: 1, options: ["100°C-аас өндөр (~120°C)", "80°C", "0°C"], correct: "100°C-аас өндөр (~120°C)" },
+            " температурт буцалж хоол хурдан болно."
+          ],
+          explain: "Гадаад даралт өсөхөд буцлах температур өснө."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] Шингэний молекул хоорондын хүч хүчтэй байх тусам түүний ханасан уурын даралт ба буцлах цэг ямар байх вэ?",
+          options: [
+            "Уурын даралт БАГА, буцлах цэг ӨНДӨР",
+            "Уурын даралт ИХ, буцлах цэг НАМ",
+            "Хоёулаа өндөр",
+            "Хоёулаа бага"
+          ],
+          correct: 0,
+          explain: "Хүчтэй таталцсан молекулууд амархан ууршихгүй тул уурын даралт бага, буцалгахад өндөр температур хэрэгтэй."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Идеал ба Бодит хий",
+      title: "ГТ III түвшин: Идеал хийн нөхцөл, Даралт/Температурын хязгаар ба Бодит хийн хазайлт",
+      criteria: "СЗ 11.4.1б • СҮД 11.3.3 (ГТ-III): Молекул хоорондын хүч ба молекулын хэмжээгээр идеал хийн нөхцөл, даралт, температурын хязгаарын утгыг учирлан тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Бодит хий (жишээ нь N₂, CO₂) ямар нөхцөлд ИДЕАЛ хийн хуульд хамгийн сайн захирагддаг вэ?",
+          options: [
+            "Маш өндөр даралт ба маш нам температур",
+            "Өндөр температур ба нам даралт (молекулууд хол, хурдан хөдөлгөөнтэй үед)",
+            "Зөвхөн шингэрүүлсэн үед",
+            "Хатуу төлөвт орсон үед"
+          ],
+          correct: 1,
+          explain: "Нам даралт + өндөр температур үед молекулууд бие биенээсээ маш хол, хурдан тул өөрийн эзлэхүүн ба таталцлыг үл тоомсорлож болно."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Яагаад маш ӨНДӨР даралт үед бодит хий идеал хийн тэгшитгэлээс (pV=nRT) хазайдаг вэ?",
+          options: [
+            "Өндөр даралтад хийг шахахад молекулуудын өөрсдийнх нь эзлэхүүнийг савны эзлэхүүнтэй харьцуулахад үл тоомсорлож БОЛОХГҮЙ болдог",
+            "Молекулууд алга болдог тул",
+            "Температур тэг болдог тул",
+            "Химийн урвал зогсдог тул"
+          ],
+          correct: 0,
+          explain: "Сав маш жижиг болоход молекулуудын эзлэх бодит эзлэхүүн мэдэгдэхүйц хувийг эзэлнэ."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Маш НАМ температур үед бодит хий яагаад идеал хий шиг аашилдаггүйг нөхнө үү.",
+          segments: [
+            "Температур маш их буурахад молекулуудын хөдөлгөөн ",
+            { blankId: 0, options: ["удааширч", "хурдасч", "хязгааргүй болж"], correct: "удааширч" },
+            ", кинетик энерги нь багассанаар молекул хоорондын ",
+            { blankId: 1, options: ["таталцлын хүч (Ван дер Ваальс)", "ионы холбоо", "цөмийн хүч"], correct: "таталцлын хүч (Ван дер Ваальс)" },
+            " мэдрэгдэж хий шингэрэх хандлагатай болно."
+          ],
+          explain: "Удаан хөдөлж буй молекулууд мөргөлдөхдөө бие биедээ татагдаж савны хана руу цохих хүч нь буурна."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Дараах хийнүүдээс аль нь өрөөний нөхцөлд идеал хийгээс ХАМГИЙН ИХ хазайх вэ? (He, H₂, NH₃, N₂)",
+          options: [
+            "He (гели — жижиг атом, сул дисперс)",
+            "H₂ (жижиг молекул)",
+            "NH₃ (аммиак — туйлтай, устөрөгчийн холбоо үүсгэдэг тул молекул хоорондын хүч хүчтэй)",
+            "N₂"
+          ],
+          correct: 2,
+          explain: "Молекул хоорондын хүч хэдий чинээ хүчтэй байна (NH₃ > N₂ > H₂ > He), төдий чинээ идеал загвараас хазайна."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Хийн нөхцөл ба идеал шинжийг харгалзуулна уу.",
+          pairs: [
+            { left: "p = 50 кПа, T = 500 K", right: "Идеал хийд маш ойр (хол, хурдан)" },
+            { left: "p = 20,000 кПа (200 атм), T = 200 K", right: "Бодит хийн хазайлт их (шахагдсан, удаан)" },
+            { left: "CO₂ ба He харьцуулалт", right: "He нь жижиг ба туйлгүй тул идеалд илүү ойр" }
+          ],
+          explain: "Идеал нөхцөл: өндөр T, нам p, жижиг туйлгүй молекул."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Маш өндөр даралтад бодит хийн pV/(nRT) харьцаа 1-ээс их (> 1) болдог нь юутай холбоотой вэ?",
+          options: [
+            "Молекулын өөрийн эзлэхүүн (түлхэлцэл) давамгайлж бодит эзлэхүүн V нь тооцооныхоос их гардагтай",
+            "Температур тэг байгаатай",
+            "Молекул хоорондын таталцалтай",
+            "R тогтмол өөрчлөгдсөнтэй"
+          ],
+          correct: 0,
+          explain: "Даралт маш өндөр болоход молекулууд шахагдаж өөрийн эзлэхүүн нь чухал үүрэг гүйцэтгэнэ."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Дараах графикуудаас идеал хийн p болон V (T=const) хоорондын хамаарлыг аль нь зөв илэрхийлэх вэ?",
+          options: [
+            "Гипербол (p өсөхөд V урвуугаар буурна; p ба 1/V шулуун)",
+            "Хэвтээ шулуун",
+            "p өсөхөд V мөн өсөх шулуун",
+            "Тойрог"
+          ],
+          correct: 0,
+          explain: "pV = const (T=const үед) тул p нь V-ээс урвуу хамааралтай (гипербол)."
+        },
+        {
+          id: "III_8", type: "fill",
+          text: "8. [Нөхөх] Тэнцүү молийн тоотой хоёр өөр хийн ижил нөхцөл дэх эзлэхүүнийг (Авогадрогийн хууль) нөхнө үү.",
+          segments: [
+            "Ижил температур ба ижил даралтад 1 моль O₂ ба 1 моль H₂ хий нь ",
+            { blankId: 0, options: ["яг ижил эзлэхүүн", "ялгаатай эзлэхүүн", "масс ижил"], correct: "яг ижил эзлэхүүн" },
+            " эзэлнэ, учир нь идеал хийд молекулын ",
+            { blankId: 1, options: ["өөрийн хэмжээ ба массыг үл тоомсорлодог", "жин нь эзлэхүүнийг тодорхойлдог", "өнгө нь адил"], correct: "өөрийн хэмжээ ба массыг үл тоомсорлодог" },
+            "."
+          ],
+          explain: "V = nRT/p томьёонд молекулын төрөл (M) ордоггүй!"
+        },
+        {
+          id: "III_9", type: "mcq",
+          text: "9. [Сонгох] 27°C ба 100 кПа даралттай 10 л хийг даралтыг нь хэвээр байлгаж 327°C хүртэл халаавал эзлэхүүн нь хэд болох вэ?",
+          options: ["121 л", "20 л", "5 л", "10 л"],
+          correct: 1,
+          explain: "Заавал Кельвин рүү шилжүүлнэ! T₁ = 300 K, T₂ = 600 K. Температур 2 дахин өссөн тул V₂ = 10 × 2 = 20 л."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Хийн нягт (ρ = m/V) температураас хэрхэн хамаарах вэ? (даралт тогтмол үед)",
+          options: [
+            "Температур өсөхөд эзлэхүүн тэлэх тул нягт БУУРНА (халуун агаар дээш хөөрдөг)",
+            "Температур өсөхөд нягт ӨСНӨ",
+            "Огт өөрчлөгдөхгүй",
+            "Нягт тэг болно"
+          ],
+          correct: 0,
+          explain: "pM = ρRT → ρ = pM/(RT) тул T өсөхөд ρ буурна."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Зуны халуун өдөр машины дугуйн даралт яагаад өглөөнийхөөс өндөр заадаг вэ?",
+          options: [
+            "Дугуйн доторх агаарын эзлэхүүн бараг тогтмол тул температур өсөхөд молекулууд хурдан мөргөлдөж даралт өснө",
+            "Дотор нь нэмж агаар орсон тул",
+            "Резин хайлсан тул",
+            "Гадаа бороо орсон тул"
+          ],
+          correct: 0,
+          explain: "V = const үед p ∝ T(K)."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Дараах хийнүүдээс аль нь хамгийн их идеал шинжтэй вэ? (He, NH₃, HCl, SO₂)",
+          options: ["He", "NH₃", "HCl", "SO₂"],
+          correct: 0,
+          explain: "He нь 2-хон электронтой, туйлгүй, хамгийн сул дисперсийн хүчтэй тул идеал хийд хамгийн ойр."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "pV = nRT бодлого",
+      title: "ГТ IV түвшин: Хийн ерөнхий тэгшитгэл (pV = nRT) ашиглан тооцоо хийх",
+      criteria: "СЗ 11.4.1в • СҮД 11.3.3 (ГТ-IV): pV = nRT ба Mᵣ = mRT/(pV) томьёогоор хийн моль, даралт, эзлэхүүн, температур, харьцангуй молекул масс тооцоолох.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] 27°C (300 K) температурт 83.1 кПа даралттай 0.03 м³ (30 дм³) эзлэхүүн эзэлж буй хий хэдэн моль болох вэ? (R = 8.31 Ж/(моль·К))",
+          options: ["1.0 моль", "2.0 моль", "0.5 моль", "10.0 моль"],
+          correct: 0,
+          explain: "p = 83,100 Па, V = 0.03 м³, T = 300 K. n = pV / (RT) = (83,100 × 0.03) / (8.31 × 300) = 2493 / 2493 = 1.0 моль!"
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] 2.0 моль хий 27°C (300 K) температурт 0.025 м³ саванд байна. Даралтыг олно уу (R = 8.31).",
+          segments: [
+            "Томьёо: p = nRT / V = (2.0 × 8.31 × 300) / ",
+            { blankId: 0, options: ["0.025", "25", "25000"], correct: "0.025" },
+            " = 4986 / 0.025 = ",
+            { blankId: 1, options: ["199,440 Па (≈ 199.4 кПа)", "199.4 Па", "4986 Па"], correct: "199,440 Па (≈ 199.4 кПа)" },
+            "."
+          ],
+          explain: "4986 / 0.025 = 199,440 Па ≈ 199.4 кПа."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] 27°C (300 K) температурт 100 кПа даралттай 8.31 дм³ саванд 14.67 г үл мэдэгдэх хий байв. Хийн молийн масс (M) ойролцоогоор хэд вэ? (R = 8.31)",
+          options: ["28 г/моль (N₂ / CO)", "44 г/моль (CO₂)", "32 г/моль (O₂)", "16 г/моль (CH₄)"],
+          correct: 1,
+          explain: "p = 100,000 Па, V = 0.00831 м³. pV = 831. n = 831 / (8.31 × 300) = 100 / 300 = 1/3 моль. M = m / n = 14.67 × 3 = 44 г/моль (CO₂)."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] 127°C (400 K) температурт 166.2 кПа даралттай байгаа 0.50 моль хийн эзлэхүүн хэдэн дм³ (литр) болох вэ? (R = 8.31)",
+          options: ["10 дм³", "100 дм³", "1.0 дм³", "20 дм³"],
+          correct: 0,
+          explain: "V = nRT / p = (0.5 × 8.31 × 400) / 166,200 = 1662 / 166,200 = 0.01 м³ = 10 дм³ (литр)."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] pV = nRT-ээс хувьсагч бүрийг олох урвуу томьёонуудыг харгалзуулна уу.",
+          pairs: [
+            { left: "Молекул масс M (m өгөгдсөн үед)", right: "M = mRT / (pV)" },
+            { left: "Температур T (K)", right: "T = pV / (nR)" },
+            { left: "Даралт p (Па)", right: "p = nRT / V" }
+          ],
+          explain: "n = m/M гэдгийг pV = nRT-д орлуулбал pV = (m/M)RT буюу M = mRT/(pV) гарна."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] 200 кПа даралттай 0.01662 м³ саванд 1.0 моль хий оршино. Температур нь хэдэн °C байгаа вэ? (R = 8.31)",
+          options: ["400°C", "127°C", "27°C", "273°C"],
+          correct: 1,
+          explain: "T = pV / (nR) = (200,000 × 0.01662) / (1 × 8.31) = 3324 / 8.31 = 400 K. t(°C) = 400 - 273 = 127°C!"
+        },
+        {
+          id: "IV_7", type: "fill",
+          text: "7. [Нөхөх] Дэгдэмхий шингэний уурын молекул массыг олох туршилтын тооцоог нөхнө үү: 100°C (373 K), 100 кПа даралтад 0.00031 м³ уур нь 0.58 г жинтэй байв.",
+          segments: [
+            "n = pV / (RT) = (100,000 × 0.00031) / (8.31 × 373) = 31 / 3100 = ",
+            { blankId: 0, options: ["0.01 моль", "0.10 моль", "1.00 моль"], correct: "0.01 моль" },
+            ". Молийн масс M = 0.58 г / 0.01 моль = ",
+            { blankId: 1, options: ["58 г/моль (Ацетон)", "29 г/моль", "116 г/моль"], correct: "58 г/моль (Ацетон)" },
+            "."
+          ],
+          explain: "M = 0.58 / 0.01 = 58 г/моль."
+        },
+        {
+          id: "IV_8", type: "mcq",
+          text: "8. [Сонгох] 8.8 г нүүрсхүчлийн хий (CO₂, M = 44 г/моль) 27°C (300 K) температурт 49.86 кПа даралттай бол хэдэн дм³ эзлэхүүн эзлэх вэ? (R = 8.31)",
+          options: ["10 дм³", "5 дм³", "20 дм³", "1 дм³"],
+          correct: 0,
+          explain: "n = 8.8/44 = 0.2 моль. V = (0.2 × 8.31 × 300) / 49,860 = 498.6 / 49,860 = 0.01 м³ = 10 дм³."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Нэг савтай хүчилтөрөгч (O₂) нь 27°C-д 300 кПа даралттай байв. Хэрэв хийн тал (50%) алдагдаж, үлдсэн хийг 127°C хүртэл халаавал даралт нь хэд болох вэ?",
+          options: ["200 кПа", "400 кПа", "150 кПа", "300 кПа"],
+          correct: 0,
+          explain: "p ∝ nT. n нь 0.5 дахин, T нь 400/300 = 4/3 дахин өөрчлөгдөнө. p₂ = 300 × 0.5 × (4/3) = 200 кПа!"
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] 100 кПа, 300 K нөхцөлд 16 г O₂ (M=32) болон 14 г N₂ (M=28) хийн холимгийн нийт эзлэхүүн хэдэн дм³ болох вэ? (R=8.31)",
+          options: ["24.93 дм³", "12.47 дм³", "49.86 дм³", "22.4 дм³"],
+          correct: 0,
+          explain: "n(нийт) = 16/32 + 14/28 = 0.5 + 0.5 = 1.0 моль. V = (1.0 × 8.31 × 300) / 100,000 = 0.02493 м³ = 24.93 дм³."
+        },
+        {
+          id: "IV_11", type: "fill",
+          text: "11. [Нөхөх] Савны эзлэхүүн тогтмол үед хоёр төлөвийг холбох тэгшитгэлийг нөхнө үү.",
+          segments: [
+            "Тогтмол моль (n) ба тогтмол эзлэхүүн (V) үед p₁ / T₁ = ",
+            { blankId: 0, options: ["p₂ / T₂", "p₂ × T₂", "T₂ / p₂"], correct: "p₂ / T₂" },
+            " байна (энд T заавал ",
+            { blankId: 1, options: ["Кельвин (K)", "Цельс (°C)", "Паскаль"], correct: "Кельвин (K)" },
+            " нэгжээр байна)."
+          ],
+          explain: "p/T = nR/V = const."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] 4.0 г метан (CH₄, M=16) 27°C-д 41.55 кПа даралт үүсгэж байгаа бол савны эзлэхүүн хэдэн литр (дм³) вэ? (R = 8.31)",
+          options: ["15 дм³", "30 дм³", "60 дм³", "7.5 дм³"],
+          correct: 0,
+          explain: "n = 4/16 = 0.25 моль. V = (0.25 × 8.31 × 300) / 41,550 = 623.25 / 41,550 = 0.015 м³ = 15 дм³."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Хийн даралт юунаас үүсдэг вэ?", options: ["Молекулууд савны ханыг мөргөхөд", "Молекулууд зогсоход", "Хүндийн хүчнээс"], correct: 0, explain: "Ханыг мөргөх хүч = даралт." },
+      { type: "mcq", text: "Нөхөх 2: 27°C нь хэдэн Кельвин бэ?", options: ["300 K", "273 K", "246 K"], correct: 0, explain: "27 + 273 = 300 K." },
+      { type: "mcq", text: "Нөхөх 3: pV = nRT-д даралт (p)-ыг ямар нэгжээр авдаг вэ?", options: ["Паскаль (Па)", "Килопаскаль", "Атмосфер"], correct: 0, explain: "СИ системд Паскаль (Па), м³, Кельвин (К) авна." },
+      { type: "mcq", text: "Нөхөх 4: 1 м³ нь хэдэн литр (дм³) вэ?", options: ["1000 л", "100 л", "10 л"], correct: 0, explain: "1 м³ = 1000 л." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Ууршилт хаанаас явагддаг вэ?", options: ["Зөвхөн шингэний гадаргуугаас", "Зөвхөн ёроолоос", "Савны хананаас"], correct: 0, explain: "Гадаргуугийн хурдан молекулууд ууршина." },
+      { type: "mcq", text: "Нөхөх 2: Шингэн хэзээ буцлах вэ?", options: ["Уурын даралт гадаад агаарын даралттай тэнцэхэд", "Температур 0°C болоход", "Ууршилт зогсоход"], correct: 0, explain: "p(уур) = p(гадаад) үед буцална." },
+      { type: "mcq", text: "Нөхөх 3: Уурын даралт температураас яаж хамаарах вэ?", options: ["Температур өсөхөд уурын даралт өснө", "Буурна", "Өөрчлөгдөхгүй"], correct: 0, explain: "Халаахад ууршилт ихсэнэ." },
+      { type: "mcq", text: "Нөхөх 4: Молекул хоорондын хүч их байвал уурын даралт ямар байх вэ?", options: ["Бага (ууршихдаа удаан)", "Их", "Тэг"], correct: 0, explain: "Хүчтэй барьцалдсан шингэн удаан ууршина." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Бодит хий хэзээ идеал хийд хамгийн ойр байх вэ?", options: ["Өндөр температур, нам даралт", "Нам температур, өндөр даралт", "Шингэрсэн үед"], correct: 0, explain: "Хол, хурдан хөдөлгөөнтэй үед идеал шинжтэй." },
+      { type: "mcq", text: "Нөхөх 2: Маш өндөр даралтад ямар таамаглал зөрчигддөг вэ?", options: ["Молекулын эзлэхүүн тэг биш болно", "Молекулууд устна", "Температур өснө"], correct: 0, explain: "Шахсан үед молекулын өөрийн эзлэхүүнийг тооцох шаардлагатай." },
+      { type: "mcq", text: "Нөхөх 3: Нам температурт ямар хүч мэдэгдэхүйц болдог вэ?", options: ["Молекул хоорондын таталцал", "Цөмийн хүч", "Ионы хүч"], correct: 0, explain: "Удааширсан молекулууд бие биедээ татагдана." },
+      { type: "mcq", text: "Нөхөх 4: Тогтмол даралтад хийг халаахад нягт нь яах вэ?", options: ["Буурна (эзлэхүүн тэлнэ)", "Өснө", "Тэнцүү"], correct: 0, explain: "Халуун хий тэлж хөнгөн болно." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: 50 кПа-г Па руу шилжүүлбэл хэд вэ?", options: ["50,000 Па", "500 Па", "0.05 Па"], correct: 0, explain: "50 × 1000 = 50,000 Па." },
+      { type: "mcq", text: "Нөхөх 2: 20 дм³-г м³ руу шилжүүлбэл хэд вэ?", options: ["0.02 м³", "20 м³", "0.2 м³"], correct: 0, explain: "20 / 1000 = 0.02 м³." },
+      { type: "mcq", text: "Нөхөх 3: pV = nRT-ээс n-ийг олох томьёо аль нь вэ?", options: ["n = pV / (RT)", "n = RT / (pV)", "n = pVRT"], correct: 0, explain: "Хоёр талыг RT-д хуваана." },
+      { type: "mcq", text: "Нөхөх 4: Хийн молийн масс M-ийг олох томьёо аль нь вэ?", options: ["M = mRT / (pV)", "M = pV / (mRT)", "M = m / V"], correct: 0, explain: "M = m / n = mRT / (pV)." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-р анги: Идеал хийн кинетик онол ба Шингэн",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+
+  function showToast(msg, type = "warn") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim " +
+      (type === "success"
+        ? "bg-emerald-900 text-emerald-50 border-emerald-500"
+        : "bg-amber-950 text-amber-100 border-amber-400");
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_11angi_idealhii_v1_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.qStates) {
+        qStates = parsed.qStates;
+        if (parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) { qStates = {}; }
+  }
+
+  function persistState() {
+    try { localStorage.setItem(getLocalStateKey(), JSON.stringify({ qStates, currentLevel, currentMainTab })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    persistState();
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+    showToast(`🔄 ${lvl} түвшний 12 даалгаврыг шинэчиллээ. Дахин ажиллана уу!`, "success");
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    document.getElementById("btn-retake-level").classList.toggle("hidden", !hasChecked);
+    document.getElementById("btn-next-level").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map(q => renderQuestionCard(q)).join("");
+  }
+
+  function renderQuestionCard(q) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+        const isSel = st.userAns === oIdx;
+        let style = "border-slate-200 bg-white hover:border-sky-400";
+        if (st.checked) {
+          if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+          else if (isSel) style = "border-rose-400 bg-rose-50 text-rose-950";
+          else style = "border-slate-200 bg-slate-50 opacity-70";
+        } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+        return `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+          <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-sky-600" : "border-slate-400"}">
+            ${isSel ? `<span class="w-2 h-2 rounded-full bg-sky-600"></span>` : ""}
+          </span>
+          <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+        </div>`;
+      }).join("")}</div>`;
+    } else if (q.type === "fill") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      bodyHtml = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${q.segments.map(seg => {
+        if (typeof seg === "string") return `<span>${seg}</span>`;
+        const val = ansObj[seg.blankId] !== undefined ? ansObj[seg.blankId] : "";
+        const opts = seg.options.map((o, idx) => `<option value="${idx}" ${String(val) === String(idx) ? "selected" : ""}>${o}</option>`).join("");
+        const chosenText = val !== "" ? seg.options[Number(val)] : "";
+        const hint = (st.checked && chosenText !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+        return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 border-sky-400 bg-sky-50 font-extrabold text-xs sm:text-sm"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+      }).join("")}</div>`;
+    } else if (q.type === "match") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const sortedIndices = q.pairs.map((_, i) => i).sort((a, b) => q.pairs[a].right.localeCompare(q.pairs[b].right));
+      bodyHtml = `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+        const val = ansObj[pIdx] !== undefined ? ansObj[pIdx] : "";
+        const hint = (st.checked && Number(val) !== pIdx) ? `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>` : "";
+        return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 border-slate-200 bg-white">
+          <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800">${pIdx + 1}. ${pair.left}</div>
+          <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+          <div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"><option value="">-- Тохирохыг сонгоно уу --</option>${sortedIndices.map(origIdx => `<option value="${origIdx}" ${String(val) === String(origIdx) ? "selected" : ""}>${q.pairs[origIdx].right}</option>`).join("")}</select>${hint}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! 1 оноо авлаа.</b><br/>💡 ${q.explain}</div>`;
+      } else {
+        const remHtml = q.remediation.map((rq, rIdx) => {
+          const chosen = st.remAnswers[rIdx];
+          return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              const style = isSel ? "border-amber-500 bg-amber-50 font-bold" : "border-slate-200 bg-slate-50";
+              return `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-amber-600" : "border-slate-400"}">
+                  ${isSel ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>` : ""}
+                </span>
+                <span>${opt}</span>
+              </div>`;
+            }).join("")}</div>
+            ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? "text-emerald-700" : "text-rose-700"}">${chosen === rq.correct ? "✓ +0.25: " : "✕ 0: "}${rq.explain}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        postCheckHtml = `<div class="mt-4 space-y-4">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-2.5">
+            <div class="text-xs sm:text-sm font-extrabold text-sky-950">📖 ${q.inlineTheory.title}</div>
+            <div class="text-xs sm:text-sm text-slate-800 bg-white rounded-xl p-3.5 border border-sky-200">${q.inlineTheory.content}</div>
+            ${!st.theoryRead ? `<div class="flex justify-end"><button type="button" onclick="markTheoryStudied('${q.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">📖 Онолыг судалсан → Нөхөх 4 асуулт</button></div>` : ""}
+          </div>
+          ${st.theoryRead ? `<div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Оноо нөхөх 4 асуулт (4 × 0.25 = 1 оноо)</span>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">+${st.recoveryScore} / 1 оноо</span>` : ""}</div>
+            <div class="space-y-3">${remHtml}</div>
+            ${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">✅ Нөхөх 4 асуултыг шалгах</button></div>` : ""}
+          </div>` : ""}
+        </div>`;
+      }
+    }
+
+    return `<div id="card_${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? "border-emerald-300" : "border-amber-300") : "border-slate-200 bg-slate-50/50"} p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>
+      <div>${bodyHtml}</div>
+      ${!st.checked ? `<div class="mt-4 flex justify-end"><button type="button" onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">✅ Хариу шалгах</button></div>` : ""}
+      ${postCheckHtml}
+    </div>`;
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; persistState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[bId] = val; persistState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pIdx] = val; persistState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; persistState(); renderCurrentLevel(); } }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    let ok = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) return showToast("⚠️ Хариултын хувилбараас нэгийг сонгоно уу!");
+      ok = Number(st.userAns) === Number(q.correct);
+    } else if (q.type === "fill") {
+      const a = st.userAns || {};
+      const bl = q.segments.filter(s => typeof s === "object");
+      if (bl.some(b => a[b.blankId] === undefined || a[b.blankId] === "")) return showToast("⚠️ Хоосон нүднүүдийг бүгдийг нь сонгож бөглөнө үү!");
+      ok = bl.every(b => b.options[Number(a[b.blankId])] === b.correct);
+    } else if (q.type === "match") {
+      const a = st.userAns || {};
+      if (q.pairs.some((_, i) => a[i] === undefined || a[i] === "")) return showToast("⚠️ Бүх мөрийг харгалзуулан сонгоно уу!");
+      ok = q.pairs.every((_, i) => Number(a[i]) === i);
+    }
+
+    st.checked = true;
+    st.initialScore = ok ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(ok ? "✅ Зөв хариуллаа! +1 оноо" : "📘 Хариу буруу байна. Доорх онолыг уншаад оноогоо нөхөөрэй!", ok ? "success" : "warn");
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined) return showToast(`⚠️ ${i + 1}-р нөхөх асуултын хариуг сонгоно уу!`);
+    }
+    let right = 0;
+    q.remediation.forEach((rq, i) => { if (Number(st.remAnswers[i]) === Number(rq.correct)) right++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(right * 0.25);
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(`✅ Нөхөх шалгалт дууслаа: +${st.recoveryScore} оноо нэмэгдлээ!`, "success");
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { grandTotal = round2(grandTotal + getLevelScoreBreakdown(lvl).ets); });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      document.getElementById(`badge-${lvl}`).textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}`;
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${ansCount} / 48`;
+    document.getElementById("sum-grade-badge").textContent = ansCount === 0 ? "Эхлээгүй" : (grand.grandPct >= 80 ? "🌟 Сайн / Маш сайн" : "📘 Сэргээн бататгах");
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600"; let pts = "—";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: ИДЕАЛ ХИЙ
+  let l1TempK = 300, l1Vol = 0.025;
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+  const l1Dots = Array.from({ length: 18 }, () => ({ x: 40 + Math.random() * 200, y: 20 + Math.random() * 130, vx: (Math.random() - 0.5) * 2.5, vy: (Math.random() - 0.5) * 2.5 }));
+
+  function updateLab1Gas() {
+    const tC = Number(document.getElementById("l1-t-slider").value);
+    l1TempK = tC + 273;
+    l1Vol = Number(document.getElementById("l1-v-slider").value);
+    const pKpa = ((1.0 * 8.31 * l1TempK) / l1Vol / 1000).toFixed(1);
+    document.getElementById("l1-t-lbl").textContent = `${tC}°C (${l1TempK} K)`;
+    document.getElementById("l1-v-lbl").textContent = `${l1Vol.toFixed(3)} м³ (${Math.round(l1Vol * 1000)} л)`;
+    document.getElementById("l1-p-val").textContent = `${pKpa} кПа`;
+    document.getElementById("l1-k-val").textContent = `${l1TempK} K`;
+  }
+
+  function renderLab1Gas() {
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    const boxW = Math.round((l1Vol / 0.050) * 350);
+    l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 2; l1Ctx.strokeRect(20, 20, boxW, 135);
+    l1Ctx.fillStyle = "#fbbf24"; l1Ctx.fillRect(20 + boxW, 16, 10, 143);
+
+    const sp = 0.4 + (l1TempK / 300);
+    l1Dots.forEach(d => {
+      d.x += d.vx * sp; d.y += d.vy * sp;
+      if (d.x < 26) { d.x = 26; d.vx *= -1; }
+      if (d.x > 14 + boxW) { d.x = 14 + boxW; d.vx *= -1; }
+      if (d.y < 26 || d.y > 149) d.vy *= -1;
+      l1Ctx.beginPath(); l1Ctx.arc(d.x, d.y, 4, 0, Math.PI * 2);
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.fill();
+    });
+    requestAnimationFrame(renderLab1Gas);
+  }
+
+  // LAB 2: БОДИТ ХИЙ
+  function setLab2Real(isReal) {
+    document.getElementById("l2r-ideal").classList.toggle("active", !isReal);
+    document.getElementById("l2r-real").classList.toggle("active", isReal);
+    document.getElementById("l2-real-box").innerHTML = isReal
+      ? `<div class="font-extrabold text-rose-900">⚠️ Нам T + Өндөр p: Бодит хий ИДЕАЛ ЗАГВАРААС ХАЗАЙНА!</div><p class="mt-1">1) Өндөр даралтад молекулууд шахагдаж өөрийн эзлэхүүн нь мэдэгдэхүйц болно.<br/>2) Нам температурт молекулууд удааширч хоорондын таталцал нь илэрч хий шингэрэх хандлагатай болно.</p>`
+      : `<div class="font-extrabold text-emerald-900">✅ Өндөр T + Нам p: Бодит хий ИДЕАЛ ХИЙД ХАМГИЙН ОЙР байна!</div><p class="mt-1">Молекулууд хоорондоо маш хол, хурдан хөдөлгөөнтэй тул өөрийн эзлэхүүн ба хоорондын таталцлын хүч нь үл тоомсорлогдоно.</p>`;
+  }
+
+  // LAB 3: БУЦЛАХ БА УУРЫН ДАРАЛТ
+  const l3Can = document.getElementById("lab3-canvas"), l3Ctx = l3Can.getContext("2d");
+  let l3T = 25, l3Bubbles = Array.from({ length: 12 }, () => ({ x: 110 + Math.random() * 200, y: 110 + Math.random() * 45, r: 2 + Math.random() * 3 }));
+
+  function updateLab3Boil() {
+    l3T = Number(document.getElementById("l3-t-slider").value);
+    const vp = Math.min(120, (3.2 * Math.exp((l3T - 25) * 0.046)).toFixed(1));
+    document.getElementById("l3-t-lbl").textContent = `${l3T}°C (Уурын даралт ≈ ${vp} кПа)`;
+    const badge = document.getElementById("l3-boil-badge");
+    if (l3T >= 100) {
+      badge.textContent = `${l3T}°C • 🔥 БУЦАЛЖ БАЙНА (pуур ≥ 101.3 кПа)`;
+      badge.className = "px-3 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-extrabold shrink-0";
+    } else {
+      badge.textContent = `${l3T}°C • 💧 Зөвхөн гадаргуугаас ууршина`;
+      badge.className = "px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold shrink-0";
+    }
+  }
+
+  function renderLab3Boil() {
+    l3Ctx.clearRect(0, 0, l3Can.width, l3Can.height);
+    l3Ctx.strokeStyle = "#94a3b8"; l3Ctx.lineWidth = 2; l3Ctx.strokeRect(95, 25, 230, 135);
+    l3Ctx.fillStyle = "rgba(14, 165, 233, 0.35)"; l3Ctx.fillRect(97, 88, 226, 70);
+
+    // Гадаргуугийн уур
+    const vapCount = Math.round(l3T / 12);
+    for (let i = 0; i < vapCount; i++) {
+      l3Ctx.beginPath(); l3Ctx.arc(115 + (i * 23) % 190, 35 + ((i * 19) % 45), 3, 0, Math.PI * 2);
+      l3Ctx.fillStyle = "#e0f2fe"; l3Ctx.fill();
+    }
+
+    // Буцлах цэврүү
+    if (l3T >= 100) {
+      l3Bubbles.forEach(b => {
+        b.y -= 1.5;
+        if (b.y < 92) { b.y = 152; b.x = 110 + Math.random() * 200; }
+        l3Ctx.beginPath(); l3Ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        l3Ctx.strokeStyle = "#fff"; l3Ctx.lineWidth = 1.4; l3Ctx.stroke();
+      });
+    }
+    requestAnimationFrame(renderLab3Boil);
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  updateLab1Gas(); renderLab1Gas();
+  setLab2Real(false);
+  updateLab3Boil(); renderLab3Boil();
+</script>
+</body>
+</html>

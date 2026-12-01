@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6-р анги Хими — Хүчиллэг ба суурилаг шинж, индикатор, саармагжих үзэгдэл</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background-color: #f8fafc; }
+    .main-tab-btn.active {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+    }
+    .lab-sol-btn.active {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+    }
+    .lab-ind-btn.active {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+    }
+    .neut-ind-btn.active {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+      border-color: #6ee7b7 !important;
+    }
+    .opt-btn { transition: all 0.15s ease; }
+    .opt-btn.selected {
+      border-color: #0284c7 !important;
+      background-color: #f0f9ff !important;
+      color: #0c4a6e !important;
+      font-weight: 600;
+    }
+    .opt-btn.correct-ans {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #14532d !important;
+      font-weight: 700;
+    }
+    .opt-btn.wrong-ans {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- Нэвтрэх / Сурагч сонгох цонх -->
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">6-Р АНГИ • ЦАХИМ ХИМИ</span>
+        <button onclick="closeStudentModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold">✕</button>
+      </div>
+      <h2 class="text-lg font-extrabold text-slate-900">Сурагчийн мэдээлэл оруулах</h2>
+      <p class="text-xs text-slate-600">Таны хариултын байрлал болон оноо таны нэр, хаягаар автоматаар хадгалагдана.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Анги, бүлэг</label>
+          <input id="direct-angi" type="text" placeholder="Жишээ: 6а" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Овог, нэр</label>
+          <input id="direct-ner" type="text" placeholder="Жишээ: Б. Болд" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Сургуулийн имэйл (@moes.edu.mn)</label>
+          <input id="direct-email" type="email" placeholder="ner@moes.edu.mn" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 pt-2">
+        <button onclick="submitDirectLogin()" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">Нэвтэрч эхлэх</button>
+        <button onclick="continueAsGuest()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-4 rounded-xl text-sm transition">Зочноор үзэх</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Дээд толгой хэсэг -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">6-Р АНГИ • БАЙГАЛИЙН УХААН</span>
+            <span class="text-emerald-600">• Автомат хадгалалт</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Хүчиллэг ба суурилаг шинж, индикатор, саармагжих үзэгдэл</h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openStudentModal()" class="text-right px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+            <div class="text-[10px] font-bold text-slate-500">СУРАГЧ (СОЛИХ)</div>
+            <div id="student-label" class="text-xs font-extrabold text-slate-800">Зочин сурагч</div>
+          </button>
+          <div class="text-right px-3.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="text-[10px] font-bold text-sky-700">НИЙТ ОНОО</div>
+            <div id="total-score-badge" class="text-sm font-extrabold text-sky-900">0.00 / 24</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Үндсэн 3 таб -->
+      <nav class="flex flex-wrap gap-2 no-print">
+        <button id="main-tab-theory" onclick="switchMainTab('theory')" class="main-tab-btn active px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 transition">
+          1. Онол ба Виртуал Лаборатори
+        </button>
+        <button id="main-tab-worksheet" onclick="switchMainTab('worksheet')" class="main-tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 transition">
+          2. Ажлын хуудас (24 даалгавар)
+        </button>
+        <button id="main-tab-summary" onclick="switchMainTab('summary')" class="main-tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 transition">
+          3. Нэгдсэн дүн ба Тайлан
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- ================= 1. ОНОЛ БА ВИРТУАЛ ЛАБОРАТОРИ ================= -->
+    <section id="section-theory" class="space-y-5">
+
+      <!-- 1. Өргөн хэрэглээний бодисуудын ангилал ба рН хуваарь -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">1. БОДИСЫН ОРЧНЫ АНГИЛАЛ</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Өргөн хэрэглээний бодисуудыг хүчиллэг, саармаг, суурилаг орчноор ангилах</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mt-1">
+            Өдөр тутмын амьдралд хэрэглэгддэг уусмал, хүнсний бүтээгдэхүүн, ахуйн бодисуудыг <b>0-ээс 14</b> хүртэлх <b>рН хуваариар</b> хэмжиж <b>хүчиллэг (pH &lt; 7)</b>, <b>саармаг (pH = 7)</b>, <b>суурилаг (pH &gt; 7)</b> гэж 3 бүлэгт ангилна.
+          </p>
+        </div>
+
+        <!-- рН Хуваарийн визуал зураглал -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex justify-between text-[11px] font-extrabold">
+            <span class="text-rose-700">← ХҮЧТЭЙ ХҮЧИЛЛЭГ (0–3)</span>
+            <span class="text-amber-700">СУЛ ХҮЧИЛЛЭГ (4–6)</span>
+            <span class="text-emerald-700">СААРМАГ (7)</span>
+            <span class="text-sky-700">СУЛ СУУРИЛАГ (8–10)</span>
+            <span class="text-indigo-700">ХҮЧТЭЙ СУУРИЛАГ (11–14) →</span>
+          </div>
+          <div class="grid grid-cols-15 gap-0.5 rounded-xl overflow-hidden shadow-inner text-center text-[11px] font-extrabold text-white" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
+            <div class="py-2 bg-red-700">0</div>
+            <div class="py-2 bg-red-600">1</div>
+            <div class="py-2 bg-orange-600">2</div>
+            <div class="py-2 bg-orange-500">3</div>
+            <div class="py-2 bg-amber-500">4</div>
+            <div class="py-2 bg-yellow-500 text-slate-900">5</div>
+            <div class="py-2 bg-lime-500 text-slate-900">6</div>
+            <div class="py-2 bg-emerald-600 ring-2 ring-slate-900 z-10">7</div>
+            <div class="py-2 bg-teal-600">8</div>
+            <div class="py-2 bg-cyan-600">9</div>
+            <div class="py-2 bg-sky-600">10</div>
+            <div class="py-2 bg-blue-600">11</div>
+            <div class="py-2 bg-indigo-600">12</div>
+            <div class="py-2 bg-violet-700">13</div>
+            <div class="py-2 bg-purple-800">14</div>
+          </div>
+        </div>
+
+        <!-- 3 бүлгийн өргөн хэрэглээний бодисуудын зураг дүрслэлтэй карт -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Хүчиллэг бодисууд -->
+          <div class="rounded-2xl bg-rose-50/70 border-2 border-rose-200 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">ХҮЧИЛЛЭГ (pH &lt; 7)</span>
+              <span class="text-xs font-bold text-rose-700">Исгэлэн, идэмхий</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white rounded-xl p-2.5 border border-rose-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🍋</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Нимбэгний шүүс</div>
+                  <div class="text-[11px] font-bold text-rose-600">pH ≈ 2.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-rose-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🍶</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Хоолны уксус</div>
+                  <div class="text-[11px] font-bold text-rose-600">pH ≈ 3.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-rose-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🥤</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Хийжүүлсэн ундаа</div>
+                  <div class="text-[11px] font-bold text-rose-600">pH ≈ 3.5</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-rose-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🥛</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Тараг / Айраг</div>
+                  <div class="text-[11px] font-bold text-rose-600">pH ≈ 4.5</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-rose-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🍎</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Алим, жүрж</div>
+                  <div class="text-[11px] font-bold text-rose-600">pH ≈ 3.5–4.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-rose-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🔋</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Аккумляторын хүчил</div>
+                  <div class="text-[11px] font-bold text-rose-600">pH ≈ 1.0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Саармаг бодисууд -->
+          <div class="rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">СААРМАГ (pH = 7)</span>
+              <span class="text-xs font-bold text-emerald-700">Тэнцвэртэй, аюулгүй</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">💧</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Цэвэр нэрмэл ус</div>
+                  <div class="text-[11px] font-bold text-emerald-600">pH = 7.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🧂</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Давсны уусмал</div>
+                  <div class="text-[11px] font-bold text-emerald-600">pH = 7.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🍬</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Чихрийн уусмал</div>
+                  <div class="text-[11px] font-bold text-emerald-600">pH = 7.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🩸</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Хүний цус, нулимс</div>
+                  <div class="text-[11px] font-bold text-emerald-600">pH ≈ 7.3–7.4</div>
+                </div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/80 border border-emerald-200 text-[11px] text-emerald-900 leading-relaxed">
+              💡 <b>Санамж:</b> Саармаг бодис нь хүчиллэг ч биш, суурилаг ч биш тул индикаторын өнгийг огт хувиргадаггүй (универсал цаасанд <b>ногоон</b>).
+            </div>
+          </div>
+
+          <!-- Суурилаг бодисууд -->
+          <div class="rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">СУУРИЛАГ (pH &gt; 7)</span>
+              <span class="text-xs font-bold text-indigo-700">Гулгамтгай, гашуун</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🧁</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Хүнсний сод</div>
+                  <div class="text-[11px] font-bold text-indigo-600">pH ≈ 8.5</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🦷</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Шүдний оо</div>
+                  <div class="text-[11px] font-bold text-indigo-600">pH ≈ 9.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🧼</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Савангийн уусмал</div>
+                  <div class="text-[11px] font-bold text-indigo-600">pH ≈ 10.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">💊</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Ходоодны эм (Антацид)</div>
+                  <div class="text-[11px] font-bold text-indigo-600">pH ≈ 9.5</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🧱</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Шохойн ус</div>
+                  <div class="text-[11px] font-bold text-indigo-600">pH ≈ 12.0</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 shadow-xs">
+                <span class="text-2xl">🧴</span>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-800">Хоолой цэвэрлэгч</div>
+                  <div class="text-[11px] font-bold text-indigo-600">pH ≈ 13.5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Бүх 6 индикаторын өнгөний хувирлын харьцуулсан хүснэгт -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">2. ИНДИКАТОРУУД БА ӨНГӨНИЙ ХУВИРАЛ</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">6 төрлийн индикаторын өнгөний хувирал</h2>
+          <p class="text-sm text-slate-600">
+            Уусмалын хүчиллэг, саармаг, суурилаг орчныг тодорхойлоход лабораторийн болон байгалийн гаралтай <b>индикаторуудыг</b> ашигладаг.
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-800 text-white text-left">
+                <th class="p-2.5 border border-slate-700">Индикаторын нэр</th>
+                <th class="p-2.5 border border-slate-700">Анхны өнгө</th>
+                <th class="p-2.5 border border-slate-700 bg-rose-700">Хүчиллэг орчин (pH &lt; 7)</th>
+                <th class="p-2.5 border border-slate-700 bg-emerald-700">Саармаг орчин (pH = 7)</th>
+                <th class="p-2.5 border border-slate-700 bg-indigo-700">Суурилаг орчин (pH &gt; 7)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-2.5 border border-slate-200 font-bold">1. Хөх лакмусын цаас</td>
+                <td class="p-2.5 border border-slate-200"><span class="inline-block w-3 h-3 rounded-full bg-blue-600 mr-1 align-middle"></span>Хөх</td>
+                <td class="p-2.5 border border-slate-200 bg-rose-50 font-bold text-rose-700"><span class="inline-block w-3 h-3 rounded-full bg-red-600 mr-1 align-middle"></span>Улаан болно</td>
+                <td class="p-2.5 border border-slate-200 text-slate-600">Хөх хэвээр (хувирахгүй)</td>
+                <td class="p-2.5 border border-slate-200 text-slate-600">Хөх хэвээр (хувирахгүй)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-200 font-bold">2. Улаан лакмусын цаас</td>
+                <td class="p-2.5 border border-slate-200"><span class="inline-block w-3 h-3 rounded-full bg-red-600 mr-1 align-middle"></span>Улаан</td>
+                <td class="p-2.5 border border-slate-200 text-slate-600">Улаан хэвээр (хувирахгүй)</td>
+                <td class="p-2.5 border border-slate-200 text-slate-600">Улаан хэвээр (хувирахгүй)</td>
+                <td class="p-2.5 border border-slate-200 bg-indigo-50 font-bold text-indigo-700"><span class="inline-block w-3 h-3 rounded-full bg-blue-600 mr-1 align-middle"></span>Хөх болно</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-200 font-bold">3. Универсал индикатор</td>
+                <td class="p-2.5 border border-slate-200"><span class="inline-block w-3 h-3 rounded-full bg-amber-400 mr-1 align-middle"></span>Цайвар шар</td>
+                <td class="p-2.5 border border-slate-200 bg-rose-50 font-bold text-rose-700"><span class="inline-block w-3 h-3 rounded-full bg-red-600 mr-1 align-middle"></span>Улаан / Улбар шар</td>
+                <td class="p-2.5 border border-slate-200 bg-emerald-50 font-bold text-emerald-700"><span class="inline-block w-3 h-3 rounded-full bg-emerald-600 mr-1 align-middle"></span>Ногоон</td>
+                <td class="p-2.5 border border-slate-200 bg-indigo-50 font-bold text-indigo-700"><span class="inline-block w-3 h-3 rounded-full bg-indigo-600 mr-1 align-middle"></span>Хөх / Нил ягаан</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-200 font-bold">4. Метилоранж</td>
+                <td class="p-2.5 border border-slate-200"><span class="inline-block w-3 h-3 rounded-full bg-orange-500 mr-1 align-middle"></span>Улбар шар</td>
+                <td class="p-2.5 border border-slate-200 bg-rose-50 font-bold text-rose-700"><span class="inline-block w-3 h-3 rounded-full bg-rose-600 mr-1 align-middle"></span>Улаан / Ягаан</td>
+                <td class="p-2.5 border border-slate-200 bg-amber-50 font-bold text-amber-800"><span class="inline-block w-3 h-3 rounded-full bg-orange-500 mr-1 align-middle"></span>Улбар шар хэвээр</td>
+                <td class="p-2.5 border border-slate-200 bg-yellow-50 font-bold text-yellow-800"><span class="inline-block w-3 h-3 rounded-full bg-yellow-400 mr-1 align-middle"></span>Шар болно</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-200 font-bold">5. Фенолфталейн</td>
+                <td class="p-2.5 border border-slate-200"><span class="inline-block w-3 h-3 rounded-full border border-slate-400 bg-white mr-1 align-middle"></span>Өнгөгүй (тунгалаг)</td>
+                <td class="p-2.5 border border-slate-200 text-slate-600">Өнгөгүй хэвээр</td>
+                <td class="p-2.5 border border-slate-200 text-slate-600">Өнгөгүй хэвээр</td>
+                <td class="p-2.5 border border-slate-200 bg-fuchsia-50 font-bold text-fuchsia-700"><span class="inline-block w-3 h-3 rounded-full bg-fuchsia-600 mr-1 align-middle"></span>Хурц ягаан (бөөрөлзгөнө)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-200 font-bold">6. Хүрэн байцааны шүүс</td>
+                <td class="p-2.5 border border-slate-200"><span class="inline-block w-3 h-3 rounded-full bg-purple-600 mr-1 align-middle"></span>Нил ягаан</td>
+                <td class="p-2.5 border border-slate-200 bg-rose-50 font-bold text-rose-700"><span class="inline-block w-3 h-3 rounded-full bg-pink-600 mr-1 align-middle"></span>Улаан / Тод ягаан</td>
+                <td class="p-2.5 border border-slate-200 bg-purple-50 font-bold text-purple-700"><span class="inline-block w-3 h-3 rounded-full bg-purple-600 mr-1 align-middle"></span>Нил ягаан хэвээр</td>
+                <td class="p-2.5 border border-slate-200 bg-teal-50 font-bold text-teal-800"><span class="inline-block w-3 h-3 rounded-full bg-emerald-500 mr-1 align-middle"></span>Хөх ногоон / Шар</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Виртуал Лаборатори 1: 6 индикатороор бодис илрүүлэх туршилт -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">3. ВИРТУАЛ ЛАБОРАТОРИ — ТУРШИЛТ 1</span>
+            <h2 class="text-base sm:text-lg font-extrabold">Хүчиллэг, саармаг, суурилаг бодисыг 6 индикатороор илрүүлэх</h2>
+          </div>
+          <span class="text-xs text-slate-400">Уусмал ба индикатор сонгож өнгөний хувирлыг туршаарай</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Алхам 1: Уусмал сонгох (4 багана) -->
+          <div class="lg:col-span-4 space-y-2">
+            <div class="text-xs font-extrabold text-sky-300 uppercase">АЛХАМ 1: УУСМАЛ СОНГОХ</div>
+            <button id="lab-sol-lemon" onclick="selectLabSolution('lemon')" class="lab-sol-btn active w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+              🍋 Нимбэгний шүүс (Хүчиллэг, pH ≈ 2)
+            </button>
+            <button id="lab-sol-vinegar" onclick="selectLabSolution('vinegar')" class="lab-sol-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+              🍶 Хоолны уксус (Хүчиллэг, pH ≈ 3)
+            </button>
+            <button id="lab-sol-water" onclick="selectLabSolution('water')" class="lab-sol-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+              💧 Цэвэр нэрмэл ус (Саармаг, pH = 7)
+            </button>
+            <button id="lab-sol-soda" onclick="selectLabSolution('soda')" class="lab-sol-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+              🧁 Хүнсний содын уусмал (Суурилаг, pH ≈ 8.5)
+            </button>
+            <button id="lab-sol-soap" onclick="selectLabSolution('soap')" class="lab-sol-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+              🧼 Савангийн уусмал (Суурилаг, pH ≈ 11)
+            </button>
+          </div>
+
+          <!-- Хуруу шил ба дусаагуурын дүрслэл (4 багана) -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center py-5 px-3 bg-slate-800/80 rounded-2xl border border-slate-700">
+            <div id="lab-mode-label" class="text-[11px] font-bold text-slate-300 mb-2">Индикатор цаас дүрэх туршилт</div>
+            <div class="relative w-28 h-48 border-4 border-slate-300 border-t-0 rounded-b-3xl flex items-end justify-center overflow-hidden bg-slate-900/50 shadow-inner">
+              <!-- Цаасан тууз (лакмус, универсал) -->
+              <div id="lab-strip-wrapper" class="absolute top-0 w-5 h-40 flex flex-col z-10 shadow-md">
+                <div id="lab-strip-top" class="h-22 w-full bg-blue-500 transition-colors duration-300" style="height: 55%;"></div>
+                <div id="lab-strip-tip" class="h-18 w-full bg-red-500 transition-colors duration-300" style="height: 45%;"></div>
+              </div>
+              <!-- Дусаагуур ба дусал (шингэн индикатор: метилоранж, фенолфталейн, хүрэн байцаа) -->
+              <div id="lab-dropper-wrapper" class="hidden absolute top-1 flex flex-col items-center z-10">
+                <div class="w-3 h-7 bg-slate-300 rounded-t-full"></div>
+                <div class="w-1.5 h-6 bg-slate-200/80"></div>
+                <div id="lab-drop-dot" class="w-3 h-3 rounded-full bg-orange-500 mt-1 animate-bounce"></div>
+              </div>
+              <!-- Хуруу шилэн доторх шингэн -->
+              <div id="lab-liquid" class="w-full h-28 bg-amber-300/75 transition-colors duration-500"></div>
+            </div>
+            <div id="lab-ph-badge" class="mt-3 px-3.5 py-1 rounded-full bg-slate-700 text-amber-300 text-xs font-extrabold">
+              pH ≈ 2 (Хүчиллэг)
+            </div>
+          </div>
+
+          <!-- Алхам 2: 6 индикатор сонгох (4 багана) -->
+          <div class="lg:col-span-4 space-y-2">
+            <div class="text-xs font-extrabold text-sky-300 uppercase">АЛХАМ 2: 6 ИНДИКАТОРААС СОНГОХ</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
+              <button id="lab-ind-blue_litmus" onclick="dipLabIndicator('blue_litmus')" class="lab-ind-btn active w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+                🔵 1. Хөх лакмусын цаас
+              </button>
+              <button id="lab-ind-red_litmus" onclick="dipLabIndicator('red_litmus')" class="lab-ind-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+                🔴 2. Улаан лакмусын цаас
+              </button>
+              <button id="lab-ind-universal" onclick="dipLabIndicator('universal')" class="lab-ind-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+                🌈 3. Универсал индикатор
+              </button>
+              <button id="lab-ind-methyl_orange" onclick="dipLabIndicator('methyl_orange')" class="lab-ind-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+                🟠 4. Метилоранж (дусаах)
+              </button>
+              <button id="lab-ind-phenolphthalein" onclick="dipLabIndicator('phenolphthalein')" class="lab-ind-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+                ⚪ 5. Фенолфталейн (дусаах)
+              </button>
+              <button id="lab-ind-cabbage" onclick="dipLabIndicator('cabbage')" class="lab-ind-btn w-full text-left p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold transition">
+                🟣 6. Хүрэн байцааны шүүс (дусаах)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lab-observation" class="p-3.5 rounded-xl bg-slate-800 border border-sky-500/40 text-xs sm:text-sm text-slate-100 leading-relaxed">
+          <b>Ажиглалт:</b> Хөх лакмусын цаас хүчиллэг уусмалд дүрэгдсэн хэсгээрээ <b>улаан</b> болж хувирлаа.
+        </div>
+      </div>
+
+      <!-- 4. Саармагжих үзэгдэл ба Индикатороор илрүүлэх интерактив туршилт -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">4. СААРМАГЖИХ ҮЗЭГДЭЛ БА ТУРШИЛТ</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Саармагжих үзэгдлийг индикатороор илрүүлэх туршилт</h2>
+          <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+            Хүчил ба суурь харилцан үйлчилж, бие биенийхээ шинжийг устган <b>саармаг орчин (pH = 7)</b> үүсгэх урвалыг <b>саармагжих үзэгдэл</b> гэнэ. Доорх туршилтаар хүчил дээр суурь дусал дуслаар нэмэхэд индикаторын өнгө хэрхэн өөрчлөгдөхийг ажиглаарай!
+          </p>
+        </div>
+
+        <!-- Интерактив Саармагжих туршилтын симулятор -->
+        <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-emerald-400">⚗️ ТУРШИЛТ 2: Хүчил (20 мл) дээр суурь дусал дуслаар нэмэх</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="neut-ind-universal" onclick="setNeutIndicator('universal')" class="neut-ind-btn active px-2.5 py-1 rounded-lg border border-slate-600 bg-slate-800 text-[11px] font-bold">🌈 Универсал</button>
+              <button id="neut-ind-phenolphthalein" onclick="setNeutIndicator('phenolphthalein')" class="neut-ind-btn px-2.5 py-1 rounded-lg border border-slate-600 bg-slate-800 text-[11px] font-bold">⚪ Фенолфталейн</button>
+              <button id="neut-ind-methyl_orange" onclick="setNeutIndicator('methyl_orange')" class="neut-ind-btn px-2.5 py-1 rounded-lg border border-slate-600 bg-slate-800 text-[11px] font-bold">🟠 Метилоранж</button>
+              <button id="neut-ind-cabbage" onclick="setNeutIndicator('cabbage')" class="neut-ind-btn px-2.5 py-1 rounded-lg border border-slate-600 bg-slate-800 text-[11px] font-bold">🟣 Хүрэн байцаа</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <!-- Колбо / Шилэн аяга -->
+            <div class="md:col-span-5 flex flex-col items-center justify-center py-4 bg-slate-800/80 rounded-2xl border border-slate-700">
+              <div class="text-[11px] font-bold text-slate-300 mb-1">Бюреткээс суурь (NaOH / Сод) дусаах</div>
+              <div class="w-2 h-5 bg-sky-400/70 rounded-b mb-1"></div>
+              <div class="relative w-32 h-36 border-4 border-slate-300 border-t-0 rounded-b-3xl flex items-end justify-center overflow-hidden bg-slate-900/50">
+                <div id="neut-liquid" class="w-full bg-red-600 transition-all duration-300" style="height: 45%;"></div>
+                <div id="neut-ph-center" class="absolute inset-0 flex items-center justify-center font-extrabold text-sm drop-shadow">pH = 2.0</div>
+              </div>
+              <div id="neut-status-badge" class="mt-2.5 px-3 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 text-xs font-extrabold">
+                Хүчиллэг орчин (Суурь нэмээгүй)
+              </div>
+            </div>
+
+            <!-- Удирдлага ба тайлбар -->
+            <div class="md:col-span-7 space-y-3">
+              <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700 space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <span>Нэмсэн суурийн хэмжээ: <b id="neut-vol-label" class="text-emerald-400">0 мл</b></span>
+                  <span>Одоогийн рН: <b id="neut-ph-label" class="text-amber-300">2.0</b></span>
+                </div>
+                <input id="neut-slider" type="range" min="0" max="40" step="5" value="0" oninput="updateNeutralization(this.value)" class="w-full accent-emerald-500 cursor-pointer" />
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button onclick="stepNeutralization(5)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">+ 5 мл суурь дусаах</button>
+                  <button onclick="updateNeutralization(20)" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">⚖️ Яг саармагжуулах (20 мл)</button>
+                  <button onclick="updateNeutralization(0)" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold transition">↺ Дахин эхлэх (0 мл)</button>
+                </div>
+              </div>
+
+              <div id="neut-obs-box" class="p-3.5 rounded-xl bg-slate-800/90 border border-emerald-500/40 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                <b>Туршилтын явц:</b> Шилэн аяганд 20 мл хүчиллэг уусмал (pH = 2.0) байна. Универсал индикатор <b>улаан</b> өнгөтэй харагдаж байна. Суурь нэмж эхлээрэй.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Амьдралын 4 хэрэглээ -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <b>💊 Ходоодны хүчил:</b> Ходоодны хүчил ихдэж хорсоход сул суурилаг эм (антацид) ууж саармагжуулна.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <b>🐝 Зөгий ба хэдгэнэ:</b> Зөгийн хатгалт хүчиллэг тул содоор, хэдгэнийх суурилаг тул сул уксусаар арчина.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <b>🌱 Хөрс сайжруулах:</b> Хүчиллэг болсон тариалангийн хөрсөнд шохой (суурь) цацаж саармагжуулна.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <b>🦷 Шүд хамгаалах:</b> Амны хөндийд үүсэх хүчлийг суурилаг шинжтэй шүдний оогоор саармагжуулна.
+          </div>
+        </div>
+
+        <div class="pt-2 text-right">
+          <button onclick="switchMainTab('worksheet')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+            Ажлын хуудас руу шилжих (24 даалгавар) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. АЖЛЫН ХУУДАС ================= -->
+    <section id="section-worksheet" class="hidden space-y-5">
+      <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs sm:text-sm text-sky-900 flex flex-wrap items-center justify-between gap-2">
+        <div><b>Үнэлгээний дүрэм:</b> Үндсэн даалгаврыг шууд зөв хийвэл <b>1.00 оноо</b>. Алдвал онолын сэргээлт ба <b>4 нөхөх даалгавар (4 × 0.25 = 1.00 оноо)</b> нээгдэнэ.</div>
+      </div>
+
+      <!-- Түвшин сонгох -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="lvl-tab-I" onclick="switchLevel('I')" class="lvl-tab-btn active p-3 rounded-xl border border-slate-300 bg-white text-left transition">
+          <div class="text-[11px] font-bold opacity-75">I ТҮВШИН</div>
+          <div class="text-xs sm:text-sm font-extrabold">Ангилал ба рН</div>
+          <div id="lvl-score-I" class="text-xs font-bold mt-1 text-sky-400">0.00 / 6 оноо</div>
+        </button>
+        <button id="lvl-tab-II" onclick="switchLevel('II')" class="lvl-tab-btn p-3 rounded-xl border border-slate-300 bg-white text-left transition">
+          <div class="text-[11px] font-bold opacity-75">II ТҮВШИН</div>
+          <div class="text-xs sm:text-sm font-extrabold">Индикаторын өнгө (Зураг/Үг)</div>
+          <div id="lvl-score-II" class="text-xs font-bold mt-1 text-sky-600">0.00 / 6 оноо</div>
+        </button>
+        <button id="lvl-tab-III" onclick="switchLevel('III')" class="lvl-tab-btn p-3 rounded-xl border border-slate-300 bg-white text-left transition">
+          <div class="text-[11px] font-bold opacity-75">III ТҮВШИН</div>
+          <div class="text-xs sm:text-sm font-extrabold">Саармагжих үзэгдэл</div>
+          <div id="lvl-score-III" class="text-xs font-bold mt-1 text-sky-600">0.00 / 6 оноо</div>
+        </button>
+        <button id="lvl-tab-IV" onclick="switchLevel('IV')" class="lvl-tab-btn p-3 rounded-xl border border-slate-300 bg-white text-left transition">
+          <div class="text-[11px] font-bold opacity-75">IV ТҮВШИН</div>
+          <div class="text-xs sm:text-sm font-extrabold">Туршилт задлан шинжлэх</div>
+          <div id="lvl-score-IV" class="text-xs font-bold mt-1 text-sky-600">0.00 / 6 оноо</div>
+        </button>
+      </div>
+
+      <div id="level-header-box" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"></div>
+      <div id="questions-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================= 3. НЭГДСЭН ДҮН БА ТАЙЛАН ================= -->
+    <section id="section-summary" class="hidden space-y-5">
+      <div id="summary-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+<script>
+// Визуал зураглал үүсгэгч туслах функц (хуруу шил, лакмус, өнгөний зураг)
+function visualStripCard(title, topBg, tipBg, caption) {
+  return `
+    <div class="my-3 p-3.5 rounded-2xl bg-slate-900 text-white flex items-center gap-4 border border-slate-700 max-w-md">
+      <div class="relative w-14 h-24 border-2 border-slate-300 border-t-0 rounded-b-2xl flex items-end justify-center overflow-hidden bg-slate-800 shrink-0">
+        <div class="absolute top-0 w-3 h-20 flex flex-col z-10 shadow">
+          <div style="background:${topBg}; height:52%;" class="w-full"></div>
+          <div style="background:${tipBg}; height:48%;" class="w-full"></div>
+        </div>
+        <div class="w-full h-12 bg-slate-200/30"></div>
+      </div>
+      <div class="space-y-1">
+        <div class="text-[11px] font-extrabold text-sky-400 uppercase">${title}</div>
+        <div class="text-xs sm:text-sm font-bold text-slate-100 leading-snug">${caption}</div>
+      </div>
+    </div>
+  `;
+}
+
+function visualLiquidCard(title, liquidBg, dropBg, caption) {
+  return `
+    <div class="my-3 p-3.5 rounded-2xl bg-slate-900 text-white flex items-center gap-4 border border-slate-700 max-w-md">
+      <div class="relative w-14 h-24 border-2 border-slate-300 border-t-0 rounded-b-2xl flex items-end justify-center overflow-hidden bg-slate-800 shrink-0">
+        <div class="absolute top-1 flex flex-col items-center z-10">
+          <div class="w-1.5 h-4 bg-slate-300 rounded-b"></div>
+          <div style="background:${dropBg};" class="w-2.5 h-2.5 rounded-full mt-0.5"></div>
+        </div>
+        <div style="background:${liquidBg};" class="w-full h-14 transition-colors"></div>
+      </div>
+      <div class="space-y-1">
+        <div class="text-[11px] font-extrabold text-amber-300 uppercase">${title}</div>
+        <div class="text-xs sm:text-sm font-bold text-slate-100 leading-snug">${caption}</div>
+      </div>
+    </div>
+  `;
+}
+
+const DB = {
+  I: {
+    title: "I түвшин: Өргөн хэрэглээний бодисын ангилал ба рН хуваарь",
+    desc: "Хүчиллэг, саармаг, суурилаг бодисууд болон рН хуваарийг таних 6 даалгавар.",
+    questions: [
+      {
+        id: "q1_1",
+        type: "mcq",
+        prompt: "Өргөн хэрэглээний бодисуудаас аль бүлэг нь бүгд <b>хүчиллэг</b> орчинтой (pH &lt; 7) вэ?",
+        options: [
+          "А) Нимбэгний шүүс, хоолны уксус, тараг",
+          "Б) Савангийн уусмал, хүнсний сод, шүдний оо",
+          "В) Цэвэр нэрмэл ус, хоолны давсны уусмал, чихрийн уусмал",
+          "Г) Шохойн ус, хоолой цэвэрлэгч, нэрмэл ус"
+        ],
+        correct: 0,
+        theoryReview: "<b>Хүчиллэг бодисууд (pH &lt; 7):</b> Нимбэгний шүүс (pH≈2), хоолны уксус (pH≈3), хийжүүлсэн ундаа (pH≈3.5), тараг (pH≈4.5), алим зэрэг исгэлэн амттай бүтээгдэхүүнүүд багтана.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бодисуудын рН утга ямар байдаг вэ?",
+            options: ["А) 7-оос бага (0–6.9)", "Б) Яг 7-той тэнцүү", "В) 7-оос их (7.1–14)", "Г) 14-өөс их"],
+            correct: 0
+          },
+          {
+            prompt: "2. Доорх хүнсний бүтээгдэхүүнүүдээс хүчиллэг шинжтэйг нь олно уу.",
+            options: ["А) Нимбэгний шүүс ба уксус", "Б) Хүнсний сод", "В) Цэвэр нэрмэл ус", "Г) Хоолны давс"],
+            correct: 0
+          },
+          {
+            prompt: "3. Савангийн уусмал ба шүдний оо ямар бүлэгт хамаарах вэ?",
+            options: ["А) Суурилаг бодис", "Б) Хүчиллэг бодис", "В) Саармаг бодис", "Г) Хүчтэй хүчил"],
+            correct: 0
+          },
+          {
+            prompt: "4. Тараг, айраг ямар амттай бөгөөд ямар орчинтой вэ?",
+            options: ["А) Исгэлэн амттай, хүчиллэг орчинтой", "Б) Гашуун амттай, суурилаг орчинтой", "В) Амтгүй, саармаг орчинтой", "Г) Шорвог, шүлтлэг орчинтой"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_2",
+        type: "mcq",
+        prompt: "Доорх өргөн хэрэглээний бодисуудаас аль нь <b>суурилаг</b> шинж чанартай (pH &gt; 7) вэ?",
+        options: [
+          "А) Хүнсний сод, шүдний оо, савангийн уусмал",
+          "Б) Алимны шүүс, уксус, хийжүүлсэн ундаа",
+          "В) Цэвэр нэрмэл ус, чихрийн уусмал",
+          "Г) Ходоодны хүчил, нимбэгний шүүс"
+        ],
+        correct: 0,
+        theoryReview: "<b>Суурилаг бодисууд (pH &gt; 7):</b> Хүнсний сод (pH≈8.5), шүдний оо (pH≈9), савангийн уусмал (pH≈10), шохойн ус (pH≈12) зэрэг гарт гулгамтгай мэдрэгддэг бодисууд багтана.",
+        remediation: [
+          {
+            prompt: "1. Суурилаг уусмалын рН утга ямар хязгаарт байдаг вэ?",
+            options: ["А) 7-оос 14 хүртэл", "Б) 0-ээс 7 хүртэл", "В) Зөвхөн 7", "Г) 0-ээс бага"],
+            correct: 0
+          },
+          {
+            prompt: "2. Суурилаг уусмал гарт хүрэхэд ямар мэдрэмж төрүүлдэг вэ?",
+            options: ["А) Гулгамтгай", "Б) Исгэлэн", "В) Хуурай ширүүн", "Г) Хүйтэн мөс шиг"],
+            correct: 0
+          },
+          {
+            prompt: "3. Өдөр тутам шүд угаахад хэрэглэдэг оо ямар орчинтой вэ?",
+            options: ["А) Суурилаг", "Б) Хүчиллэг", "В) Саармаг", "Г) Хүчтэй хүчиллэг"],
+            correct: 0
+          },
+          {
+            prompt: "4. Шохойн усны рН ≈ 12 бол энэ нь ямар бодис вэ?",
+            options: ["А) Хүчтэй суурилаг бодис", "Б) Хүчтэй хүчиллэг бодис", "В) Саармаг бодис", "Г) Сул хүчил"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_3",
+        type: "mcq",
+        prompt: "Цэвэр нэрмэл ус ба хоолны давсны уусмал ямар орчинтой, рН утга нь хэд байдаг вэ?",
+        options: [
+          "А) Саармаг орчинтой, pH = 7",
+          "Б) Хүчиллэг орчинтой, pH = 3",
+          "В) Суурилаг орчинтой, pH = 10",
+          "Г) Хүчиллэг орчинтой, pH = 6"
+        ],
+        correct: 0,
+        theoryReview: "Цэвэр нэрмэл ус, хоолны давсны уусмал, чихрийн уусмал зэрэг нь хүчиллэг ч биш, суурилаг ч биш тэнцвэртэй буюу <b>саармаг орчинтой (pH = 7)</b> байна.",
+        remediation: [
+          {
+            prompt: "1. Саармаг орчны рН утга хэдтэй тэнцүү вэ?",
+            options: ["А) 7", "Б) 0", "В) 14", "Г) 5"],
+            correct: 0
+          },
+          {
+            prompt: "2. Аль нь саармаг бодис вэ?",
+            options: ["А) Цэвэр нэрмэл ус", "Б) Хоолны уксус", "В) Савангийн уусмал", "Г) Нимбэгний шүүс"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хоолны давсны цэвэр уусмал ямар орчинтой вэ?",
+            options: ["А) Саармаг", "Б) Хүчиллэг", "В) Суурилаг", "Г) Идэмхий"],
+            correct: 0
+          },
+          {
+            prompt: "4. Саармаг уусмалд лакмусын цаас дүрэхэд яах вэ?",
+            options: ["А) Өнгө нь огт хувирахгүй", "Б) Хөх лакмус улаан болно", "В) Улаан лакмус хөх болно", "Г) Цаас хайлж уусна"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_4",
+        type: "mcq",
+        prompt: "Зурагт үзүүлсэн индикаторын өнгөний хувирлыг ажиглаад <b>ямар индикатор, ямар орчин</b> болохыг тодорхойлно уу." +
+                visualStripCard("ТУРШИЛТ А", "#2563eb", "#dc2626", "Дээд хэсэг нь ХӨХ, уусмалд дүрсэн үзүүр нь УЛААН болсон."),
+        options: [
+          "А) Хөх лакмусын цаасыг хүчиллэг уусмалд дүрсэн",
+          "Б) Улаан лакмусын цаасыг суурилаг уусмалд дүрсэн",
+          "В) Хөх лакмусын цаасыг саармаг уусмалд дүрсэн",
+          "Г) Универсал цаасыг суурилаг уусмалд дүрсэн"
+        ],
+        correct: 0,
+        theoryReview: "Анх <b>хөх</b> өнгөтэй байсан лакмусын цаас уусмалд дүрэгдсэн хэсгээрээ <b>улаан</b> болж хувирсан бол тухайн уусмал <b>хүчиллэг</b> орчинтой байна.",
+        remediation: [
+          {
+            prompt: "1. Зураг дээрх цаасны дүрэгдээгүй дээд хэсэг ямар өнгөтэй байна вэ?",
+            options: ["А) Хөх (анхны өнгө нь хөх лакмус)", "Б) Улаан", "В) Ногоон", "Г) Шар"],
+            correct: 0
+          },
+          {
+            prompt: "2. Уусмалд дүрэгдсэн доод үзүүр нь ямар өнгөтэй болсон байна вэ?",
+            options: ["А) Улаан", "Б) Ногоон", "В) Нил ягаан", "Г) Цагаан"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хөх лакмусын цаас ямар орчинд улаан болж хувирдаг вэ?",
+            options: ["А) Хүчиллэг орчинд", "Б) Суурилаг орчинд", "В) Саармаг орчинд", "Г) Бүх орчинд"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ хуруу шилэнд доорх бодисуудын аль нь байж болох вэ?",
+            options: ["А) Нимбэгний шүүс эсвэл уксус", "Б) Савангийн уусмал", "В) Нэрмэл ус", "Г) Шохойн ус"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_5",
+        type: "fill",
+        prompt: "Өргөн хэрэглээний бодисуудын ангиллын өгүүлбэрийг зөв үгээр гүйцээнэ үү.",
+        segments: [
+          "Нимбэгний шүүс ба уксус нь ",
+          { options: ["хүчиллэг", "саармаг", "суурилаг"], answer: "хүчиллэг" },
+          " бодисууд бөгөөд тэдгээрийн рН утга 7-оос ",
+          { options: ["бага", "их", "тэнцүү"], answer: "бага" },
+          " байдаг."
+        ],
+        theoryReview: "Нимбэгний шүүс (pH≈2), уксус (pH≈3) зэрэг исгэлэн бодисууд <b>хүчиллэг</b> ангилалд багтаж, рН утга нь <b>7-оос бага</b> байна.",
+        remediation: [
+          {
+            prompt: "1. Уксус ямар орчинтой бодис вэ?",
+            options: ["А) Хүчиллэг", "Б) Суурилаг", "В) Саармаг", "Г) Шүлтлэг"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хүчиллэг орчны рН утга ямар байдаг вэ?",
+            options: ["А) 7-оос бага", "Б) 7-оос их", "В) Яг 7", "Г) 14-тэй тэнцүү"],
+            correct: 0
+          },
+          {
+            prompt: "3. Аль рН утга уксусных байх боломжтой вэ?",
+            options: ["А) pH = 3", "Б) pH = 7", "В) pH = 10", "Г) pH = 13"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хүчиллэг уусмалд универсал цаас ямар өнгө үзүүлэх вэ?",
+            options: ["А) Улаан / Улбар шар", "Б) Ногоон", "В) Хөх", "Г) Нил ягаан"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_6",
+        type: "fill",
+        prompt: "6 төрлийн индикаторын үүргийг илэрхийлсэн өгүүлбэрийг нөхнө үү.",
+        segments: [
+          "Уусмалын хүчиллэг, суурилаг орчныг өнгөний хувирлаар таньдаг лакмус, метилоранж, фенолфталейн зэрэг бодисуудыг ",
+          { options: ["индикатор", "уусгагч", "давс"], answer: "индикатор" },
+          " гэх ба цэвэр нэрмэл усанд универсал цаас ",
+          { options: ["ногоон", "улаан", "нил ягаан"], answer: "ногоон" },
+          " өнгөтэй болдог."
+        ],
+        theoryReview: "Орчныг өнгөөр таньдаг бодисуудыг <b>индикатор</b> гэнэ. Цэвэр нэрмэл ус саармаг (pH = 7) тул универсал цаас <b>ногоон</b> өнгөтэй болно.",
+        remediation: [
+          {
+            prompt: "1. Лакмус, метилоранж, фенолфталейн, хүрэн байцааны шүүс зэргийг ерөнхийд нь юу гэдэг вэ?",
+            options: ["А) Индикатор (танигч бодис)", "Б) Хүчил", "В) Суурь", "Г) Түлш"],
+            correct: 0
+          },
+          {
+            prompt: "2. Байгалийн гаралтай индикаторын жишээ аль нь вэ?",
+            options: ["А) Хүрэн байцааны шүүс", "Б) Хоолны давс", "В) Нэрмэл ус", "Г) Элсэн чихэр"],
+            correct: 0
+          },
+          {
+            prompt: "3. Универсал цаас саармаг орчинд ямар өнгөтэй болох вэ?",
+            options: ["А) Ногоон", "Б) Улаан", "В) Хөх", "Г) Нил ягаан"],
+            correct: 0
+          },
+          {
+            prompt: "4. Индикатор уусмалын орчныг хэрхэн мэдэгддэг вэ?",
+            options: ["А) Өнгөө хувиргаж", "Б) Дуу чимээ гаргаж", "В) Хөлдөж", "Г) Ууршиж"],
+            correct: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  II: {
+    title: "II түвшин: 6 Индикаторын өнгөний хувирал (Зураг ба Үгээр)",
+    desc: "Лакмус, универсал, метилоранж, фенолфталейн, хүрэн байцааны индикаторын өнгийг зураг болон үгээр таних 6 даалгавар.",
+    questions: [
+      {
+        id: "q2_1",
+        type: "mcq",
+        prompt: "Зурагт үзүүлсэн шингэн индикаторын туршилтыг ажиглана уу: Тунгалаг суурилаг уусмал (савангийн ус) дээр <b>фенолфталейн</b> дусаахад уусмалын өнгө зурагт харагдаж байгаа шиг ямар болж хувирсан бэ?" +
+                visualLiquidCard("ФЕНОЛФТАЛЕЙН ДУСААХ ТУРШИЛТ", "#d946ef", "#f8fafc", "Тунгалаг уусмал дээр өнгөгүй фенолфталейн дусаахад ХУРЦ ЯГААН (БӨӨРӨЛЗГӨНӨ) өнгөтэй болов."),
+        options: [
+          "А) Хурц ягаан (бөөрөлзгөнийн улаан ягаан) өнгөтэй болсон",
+          "Б) Өнгөгүй тунгалаг хэвээр үлдсэн",
+          "В) Тод шар өнгөтэй болсон",
+          "Г) Ногоон өнгөтэй болсон"
+        ],
+        correct: 0,
+        theoryReview: "<b>Фенолфталейн</b> нь хүчиллэг болон саармаг орчинд <b>өнгөгүй</b> хэвээр байдаг бол зөвхөн <b>суурилаг</b> орчинд <b>хурц ягаан (бөөрөлзгөнө)</b> өнгөтэй болдог.",
+        remediation: [
+          {
+            prompt: "1. Фенолфталейн өөрөө ямар өнгөтэй шингэн бэ?",
+            options: ["А) Өнгөгүй тунгалаг", "Б) Хөх", "В) Шар", "Г) Ногоон"],
+            correct: 0
+          },
+          {
+            prompt: "2. Фенолфталейн ямар орчинд хурц ягаан өнгөтэй болдог вэ?",
+            options: ["А) Суурилаг орчинд", "Б) Хүчиллэг орчинд", "В) Саармаг орчинд", "Г) Бүх орчинд"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүчиллэг уусмалд фенолфталейн дусаавал ямар өнгөтэй харагдах вэ?",
+            options: ["А) Өнгөгүй хэвээр үлдэнэ", "Б) Хурц ягаан болно", "В) Хөх болно", "Г) Улбар шар болно"],
+            correct: 0
+          },
+          {
+            prompt: "4. Саармаг уусмал (нэрмэл ус)-д фенолфталейн дусаавал яах вэ?",
+            options: ["А) Өнгөгүй хэвээр үлдэнэ", "Б) Хурц ягаан болно", "В) Ногоон болно", "Г) Улаан болно"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_2",
+        type: "mcq",
+        prompt: "Хүчиллэг уусмал (нимбэгний шүүс)-д <b>метилоранж</b> индикатор дусаахад ямар өнгөтэй болох вэ?",
+        options: [
+          "А) Улаан (ягаан туяатай улаан) өнгөтэй болно",
+          "Б) Тод шар өнгөтэй болно",
+          "В) Хөх өнгөтэй болно",
+          "Г) Ногоон өнгөтэй болно"
+        ],
+        correct: 0,
+        theoryReview: "<b>Метилоранж</b> анх улбар шар өнгөтэй бөгөөд <b>хүчиллэг орчинд улаан/ягаан</b>, саармаг орчинд улбар шар, <b>суурилаг орчинд шар</b> өнгөтэй болдог.",
+        remediation: [
+          {
+            prompt: "1. Метилоранж хүчиллэг орчинд ямар өнгө үзүүлдэг вэ?",
+            options: ["А) Улаан / Ягаан", "Б) Шар", "В) Хөх", "Г) Өнгөгүй"],
+            correct: 0
+          },
+          {
+            prompt: "2. Метилоранж суурилаг орчинд ямар өнгөтэй болдог вэ?",
+            options: ["А) Шар", "Б) Улаан", "В) Нил ягаан", "Г) Хар"],
+            correct: 0
+          },
+          {
+            prompt: "3. Саармаг орчинд метилоранжийн өнгө ямар байх вэ?",
+            options: ["А) Анхны улбар шар өнгөөрөө байна", "Б) Хөх болно", "В) Ногоон болно", "Г) Өнгөгүй болно"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хоолны уксус дээр метилоранж дусаавал ямар өнгөтэй болох вэ?",
+            options: ["А) Улаан", "Б) Шар", "В) Хөх", "Г) Ногоон"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_3",
+        type: "mcq",
+        prompt: "Зурагт үзүүлсэн <b>улаан лакмусын цаасны</b> туршилтыг хараад уусмалын орчныг тодорхойлно уу." +
+                visualStripCard("УЛААН ЛАКМУСЫН ТУРШИЛТ", "#dc2626", "#2563eb", "Дээд хэсэг нь УЛААН, уусмалд дүрсэн үзүүр нь ХӨХ болж хувирав."),
+        options: [
+          "А) Суурилаг орчин (жишээ нь: хүнсний сод эсвэл савангийн уусмал)",
+          "Б) Хүчиллэг орчин (жишээ нь: уксус эсвэл нимбэгний шүүс)",
+          "В) Саармаг орчин (жишээ нь: нэрмэл ус)",
+          "Г) Хүчтэй хүчиллэг орчин (pH = 1)"
+        ],
+        correct: 0,
+        theoryReview: "<b>Улаан лакмусын цаас</b> зөвхөн <b>суурилаг</b> орчинд дүрэгдсэн хэсгээрээ <b>хөх</b> болж хувирдаг.",
+        remediation: [
+          {
+            prompt: "1. Зураг дээр улаан лакмусын цаасны доод үзүүр ямар өнгөтэй болсон байна вэ?",
+            options: ["А) Хөх", "Б) Улаан хэвээр", "В) Ногоон", "Г) Шар"],
+            correct: 0
+          },
+          {
+            prompt: "2. Улаан лакмусын цаас ямар орчинд хөх болдог вэ?",
+            options: ["А) Суурилаг орчинд", "Б) Хүчиллэг орчинд", "В) Саармаг орчинд", "Г) Бүх орчинд"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хөх лакмусын цаасыг энэ ижил уусмалд дүрвэл яах вэ?",
+            options: ["А) Өнгө хувирахгүй, хөх хэвээр үлдэнэ", "Б) Улаан болно", "В) Шар болно", "Г) Ногоон болно"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ уусмалын рН утга хэд байх боломжтой вэ?",
+            options: ["А) pH = 10", "Б) pH = 2", "В) pH = 7", "Г) pH = 4"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_4",
+        type: "mcq",
+        prompt: "Байгалийн гаралтай индикатор болох <b>хүрэн байцааны шүүс</b> (анх нил ягаан өнгөтэй)-ийг хүчиллэг уусмал ба суурилаг уусмалд тус тус дусаахад ямар өнгө үзүүлдэг вэ?",
+        options: [
+          "А) Хүчиллэг орчинд улаан/ягаан, суурилаг орчинд хөх ногоон/шар болно",
+          "Б) Хүчиллэг орчинд хөх ногоон, суурилаг орчинд улаан болно",
+          "В) Аль ч орчинд өнгө нь огт хувирахгүй нил ягаан хэвээр байна",
+          "Г) Хоёуланд нь өнгөгүй тунгалаг болно"
+        ],
+        correct: 0,
+        theoryReview: "<b>Хүрэн байцааны шүүс</b> нь нил ягаан өнгөтэй байгалийн индикатор бөгөөд <b>хүчиллэг орчинд улаан/тод ягаан</b>, саармаг орчинд нил ягаан, <b>суурилаг орчинд хөх ногоон (хүчтэй сууринд шар)</b> өнгөтэй болдог.",
+        remediation: [
+          {
+            prompt: "1. Хүрэн байцааны шүүс өөрөө ямар өнгөтэй вэ?",
+            options: ["А) Нил ягаан", "Б) Цагаан", "В) Хар", "Г) Улбар шар"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хүрэн байцааны шүүсийг нимбэгний шүүсэнд (хүчил) дусаахад ямар өнгөтэй болох вэ?",
+            options: ["А) Улаан / Тод ягаан", "Б) Ногоон", "В) Шар", "Г) Хар"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүрэн байцааны шүүсийг содын уусмалд (суурь) дусаахад ямар өнгөтэй болох вэ?",
+            options: ["А) Хөх ногоон", "Б) Улаан", "В) Ягаан", "Г) Нил ягаан хэвээр"],
+            correct: 0
+          },
+          {
+            prompt: "4. Саармаг усанд хүрэн байцааны шүүс дусаахад өнгө нь ямар байх вэ?",
+            options: ["А) Нил ягаан хэвээр", "Б) Улаан болно", "В) Шар болно", "Г) Өнгөгүй болно"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_5",
+        type: "fill",
+        prompt: "Метилоранж ба фенолфталейн индикаторын өнгөний хувирлыг зөв нөхнө үү.",
+        segments: [
+          "Суурилаг уусмалд фенолфталейн дусаахад ",
+          { options: ["хурц ягаан", "өнгөгүй", "улбар шар"], answer: "хурц ягаан" },
+          " өнгөтэй болдог бол метилоранж дусаахад ",
+          { options: ["шар", "улаан", "хөх"], answer: "шар" },
+          " өнгөтэй болно."
+        ],
+        theoryReview: "Суурилаг орчинд <b>фенолфталейн хурц ягаан</b>, харин <b>метилоранж шар</b> өнгөтэй болж хувирдаг.",
+        remediation: [
+          {
+            prompt: "1. Суурилаг уусмалд фенолфталейн ямар өнгө үзүүлдэг вэ?",
+            options: ["А) Хурц ягаан", "Б) Өнгөгүй", "В) Ногоон", "Г) Шар"],
+            correct: 0
+          },
+          {
+            prompt: "2. Суурилаг уусмалд метилоранж ямар өнгөтэй болдог вэ?",
+            options: ["А) Шар", "Б) Улаан", "В) Хөх", "Г) Нил ягаан"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүчиллэг уусмалд фенолфталейн дусаавал ямар өнгөтэй байх вэ?",
+            options: ["А) Өнгөгүй хэвээр", "Б) Хурц ягаан", "В) Шар", "Г) Ногоон"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хүчиллэг уусмалд метилоранж дусаавал ямар өнгөтэй болох вэ?",
+            options: ["А) Улаан / Ягаан", "Б) Шар", "В) Ногоон", "Г) Хөх"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_6",
+        type: "fill",
+        prompt: "Зураг дээрх универсал индикатор цаасны өнгийг уншиж өгүүлбэрийг гүйцээнэ үү." +
+                visualStripCard("УНИВЕРСАЛ ЦААСНЫ ТУРШИЛТ", "#fcd34d", "#10b981", "Уусмалд дүрсэн үзүүр нь ТОД НОГООН өнгөтэй болов."),
+        segments: [
+          "Зураг дээр универсал цаас ",
+          { options: ["ногоон", "улаан", "нил ягаан"], answer: "ногоон" },
+          " өнгөтэй болсон байгаа тул уг уусмал ",
+          { options: ["саармаг (pH = 7)", "хүчиллэг (pH < 7)", "суурилаг (pH > 7)"], answer: "саармаг (pH = 7)" },
+          " орчинтой байна."
+        ],
+        theoryReview: "Универсал цаас хүчилд <b>улаан/улбар шар</b>, саармагт (pH = 7) <b>ногоон</b>, сууринд <b>хөх/нил ягаан</b> өнгө үзүүлдэг.",
+        remediation: [
+          {
+            prompt: "1. Зураг дээр универсал цаасны доод үзүүр ямар өнгөтэй байна вэ?",
+            options: ["А) Ногоон", "Б) Улаан", "В) Нил ягаан", "Г) Улбар шар"],
+            correct: 0
+          },
+          {
+            prompt: "2. Универсал цаас ногоон өнгөтэй болох нь ямар орчныг илтгэх вэ?",
+            options: ["А) Саармаг (pH = 7)", "Б) Хүчиллэг", "В) Суурилаг", "Г) Хүчтэй шүлтлэг"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүчтэй суурилаг уусмалд универсал цаас ямар өнгөтэй болох вэ?",
+            options: ["А) Хөх эсвэл нил ягаан", "Б) Ногоон", "В) Улаан", "Г) Шар"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хүчтэй хүчилд универсал цаас ямар өнгөтэй болох вэ?",
+            options: ["А) Улаан", "Б) Ногоон", "В) Хөх", "Г) Нил ягаан"],
+            correct: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  III: {
+    title: "III түвшин: Саармагжих үзэгдэл ба Индикатороор илрүүлэх",
+    desc: "Хүчил, суурийн саармагжих урвал, индикаторын өнгөний шилжилт болон амьдралын хэрэглээг шалгах 6 даалгавар.",
+    questions: [
+      {
+        id: "q3_1",
+        type: "mcq",
+        prompt: "Хүчиллэг уусмал дээр суурилаг уусмалыг бага багаар нэмж бүрэн саармагжуулахад (pH = 7 болох үед) уусмалд дусаасан <b>универсал индикатор</b> ямар өнгөтэй болох вэ?",
+        options: [
+          "А) Улаанаас шаржиж улбар шар → шар болж, яг саармагжих агшинд НОГООН болно",
+          "Б) Улаанаас шууд хар өнгөтэй болно",
+          "В) Ногооноос улаан өнгө рүү шилжинэ",
+          "Г) Өнгө нь огт өөрчлөгдөхгүй улаан хэвээр үлдэнэ"
+        ],
+        correct: 0,
+        theoryReview: "Хүчиллэг орчинд универсал индикатор <b>улаан</b> байдаг. Суурь нэмэх тусам рН өсөж улбар шар → шар болсоор, хүчил ба суурь бүрэн саармагжих агшинд (pH = 7) <b>ногоон</b> өнгөтэй болдог.",
+        remediation: [
+          {
+            prompt: "1. Хүчил, суурь хоёр бүрэн саармагжих үед уусмалын рН хэд болдог вэ?",
+            options: ["А) pH = 7 (Саармаг)", "Б) pH = 1", "В) pH = 14", "Г) pH = 3"],
+            correct: 0
+          },
+          {
+            prompt: "2. pH = 7 болох үед универсал индикатор ямар өнгөтэй болдог вэ?",
+            options: ["А) Ногоон", "Б) Улаан", "В) Хөх", "Г) Нил ягаан"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хэрэв саармагжсаны дараа ч суурийг илүүдүүлэн нэмбэл универсал индикатор ямар өнгөтэй болох вэ?",
+            options: ["А) Хөх эсвэл нил ягаан", "Б) Улаан", "В) Ногоон хэвээр", "Г) Өнгөгүй"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хүчил ба суурь харилцан үйлчилж саармаг орчин үүсгэх урвалыг юу гэдэг вэ?",
+            options: ["А) Саармагжих үзэгдэл", "Б) Уурших үзэгдэл", "В) Хайлах үзэгдэл", "Г) Шүүх үзэгдэл"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_2",
+        type: "mcq",
+        prompt: "Сурагч суурилаг уусмалд 2 дусал <b>фенолфталейн</b> хийхэд уусмал <b>хурц ягаан</b> өнгөтэй болов. Дараа нь түүн дээр хүчил дусал дуслаар нэмж хутгатал уусмал гэнэт <b>өнгөгүй тунгалаг</b> болжээ. Энэ нь юуг харуулж байна вэ?",
+        options: [
+          "А) Суурилаг орчин хүчилтэй саармагжиж, суурилаг шинж нь устсаныг",
+          "Б) Уусмал улам хүчтэй суурилаг болсныг",
+          "В) Фенолфталейн ууршиж алга болсныг",
+          "Г) Уусмал хөлдөж хатуурсныг"
+        ],
+        correct: 0,
+        theoryReview: "<b>Фенолфталейн</b> зөвхөн суурилаг орчинд хурц ягаан байдаг. Хүчил нэмэхэд суурийг <b>саармагжуулж</b>, орчин саармаг (эсвэл хүчиллэг) болмогц фенолфталейн <b>өнгөгүй</b> болж хувирдаг.",
+        remediation: [
+          {
+            prompt: "1. Эхлээд суурилаг уусмалд фенолфталейн хийхэд яагаад хурц ягаан болсон бэ?",
+            options: ["А) Орчин нь суурилаг байсан учраас", "Б) Орчин нь хүчиллэг байсан учраас", "В) Орчин нь саармаг байсан учраас", "Г) Ус халуун байсан учраас"],
+            correct: 0
+          },
+          {
+            prompt: "2. Суурилаг уусмал дээр хүчил нэмэхэд ямар үзэгдэл явагдсан бэ?",
+            options: ["А) Саармагжих үзэгдэл", "Б) Шатах урвал", "В) Хөлдөх үзэгдэл", "Г) Тунгаах үзэгдэл"],
+            correct: 0
+          },
+          {
+            prompt: "3. Саармагжсаны дараа уусмал яагаад өнгөгүй болсон бэ?",
+            options: ["А) Фенолфталейн саармаг ба хүчиллэг орчинд өнгөгүй байдаг тул", "Б) Ус нэмсэн тул", "В) Хүчил нь ягаан өнгөтэй тул", "Г) Шилэн аяга бохир байсан тул"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ туршилтаар саармагжих үзэгдэл явагдсаныг яаж мэдсэн бэ?",
+            options: ["А) Индикаторын хурц ягаан өнгө арилж өнгөгүй болсноор", "Б) Уусмал буцалснаар", "В) Утаа гарснаар", "Г) Тунадас бууснаар"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_3",
+        type: "mcq",
+        prompt: "Зөгийд хатгуулсан хэсгийг <b>хүнсний содын</b> уусмалаар, харин хэдгэнэд хатгуулсан хэсгийг <b>сул уксусаар</b> арчдаг шалтгаан юу вэ?",
+        options: [
+          "А) Зөгийн хор хүчиллэг тул содоор, хэдгэнийх суурилаг тул уксусаар саармагжуулдаг",
+          "Б) Зөгийн хор суурилаг тул содоор, хэдгэнийх хүчиллэг тул уксусаар саармагжуулдаг",
+          "В) Хоёулангийнх нь хор саармаг тул хөргөх зорилгоор арчдаг",
+          "Г) Хүнсний сод ба уксус хоёулаа хүчтэй хүчил тул хорыг түлдэг"
+        ],
+        correct: 0,
+        theoryReview: "<b>Зөгийн хатгалт хүчиллэг</b> шинжтэй тул сул суурилаг <b>хүнсний содоор</b> саармагжуулна. Харин <b>хэдгэний хатгалт суурилаг</b> тул сул хүчиллэг <b>уксусаар</b> саармагжуулдаг.",
+        remediation: [
+          {
+            prompt: "1. Зөгийн хатгалтын хор ямар орчинтой вэ?",
+            options: ["А) Хүчиллэг", "Б) Суурилаг", "В) Саармаг", "Г) Давслаг"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хүчиллэг хорыг ямар шинжтэй бодисоор саармагжуулах вэ?",
+            options: ["А) Сул суурилаг бодис (хүнсний сод)", "Б) Хүчтэй хүчил", "В) Хоолны давс", "Г) Уксус"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хэдгэний хатгалтын хор ямар орчинтой вэ?",
+            options: ["А) Суурилаг", "Б) Хүчиллэг", "В) Саармаг", "Г) Хүчтэй хүчиллэг"],
+            correct: 0
+          },
+          {
+            prompt: "4. Суурилаг хорыг юугаар арчиж саармагжуулах вэ?",
+            options: ["А) Сул хүчил (уксус эсвэл нимбэгний шүүс)", "Б) Савангийн уусмал", "В) Шохойн ус", "Г) Шүдний оо"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_4",
+        type: "mcq",
+        prompt: "Ходоодны хүчил ихдэж цээж хорсох үед сул суурилаг эм (антацид) уух, мөн хоол идсэний дараа шүдний оогоор шүдээ угаах хоёр үйлдэлд ямар <b>нийтлэг химийн үзэгдэл</b> явагддаг вэ?",
+        options: [
+          "А) Илүүдэл хүчлийг сул сууриар саармагжуулах үзэгдэл",
+          "Б) Хүчлийг улам хүчтэй болгох үзэгдэл",
+          "В) Усыг ууршуулан хатаах үзэгдэл",
+          "Г) Давсыг усанд уусгах физик үзэгдэл"
+        ],
+        correct: 0,
+        theoryReview: "Ходоодны илүүдэл хүчлийг антацид эмээр дарах, амны хөндийд үүссэн хүчлийг суурилаг шүдний оогоор угаах аль алинд нь <b>саармагжих үзэгдэл</b> явагддаг.",
+        remediation: [
+          {
+            prompt: "1. Ходоодны шүүс ба хоолны дараа амны хөндийд үүсдэг бодис ямар шинжтэй вэ?",
+            options: ["А) Хүчиллэг", "Б) Суурилаг", "В) Саармаг", "Г) Шүлтлэг"],
+            correct: 0
+          },
+          {
+            prompt: "2. Антацид эм болон шүдний оо ямар шинж чанартай вэ?",
+            options: ["А) Сул суурилаг", "Б) Хүчтэй хүчиллэг", "В) Исгэлэн", "Г) Хүчтэй шүлтлэг"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүчил ба суурь харилцан үйлчлэхэд ямар үзэгдэл явагддаг вэ?",
+            options: ["А) Саармагжих үзэгдэл", "Б) Шатах үзэгдэл", "В) Хөлдөх үзэгдэл", "Г) Уурших үзэгдэл"],
+            correct: 0
+          },
+          {
+            prompt: "4. Саармагжих үзэгдлийн үр дүнд орчны рН хэд рүү дөхдөг вэ?",
+            options: ["А) pH ≈ 7 (Саармаг)", "Б) pH = 1", "В) pH = 14", "Г) pH = 0"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_5",
+        type: "fill",
+        prompt: "Хүчиллэг хөрсийг сайжруулах саармагжих үзэгдлийн тайлбарыг гүйцээнэ үү.",
+        segments: [
+          "Хүчиллэг болсон тариалангийн хөрсөнд ",
+          { options: ["суурилаг", "хүчиллэг", "саармаг"], answer: "суурилаг" },
+          " шинжтэй шохой цацаж ",
+          { options: ["саармагжуулснаар", "хүчиллэгжүүлснээр", "хөлдөөснөөр"], answer: "саармагжуулснаар" },
+          " хөрсний рН утга 7 руу ойртож ургац сайжирна."
+        ],
+        theoryReview: "Хүчиллэг хөрсөнд <b>суурилаг</b> шинжтэй шохой цацаж <b>саармагжуулах</b> урвал явуулснаар хөрсний орчин тэнцвэржинэ.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг хөрсийг саармагжуулахад ямар бодис цацдаг вэ?",
+            options: ["А) Шохой (суурилаг бодис)", "Б) Уксус", "В) Хоолны давс", "Г) Нимбэгний шүүс"],
+            correct: 0
+          },
+          {
+            prompt: "2. Шохой ямар химийн шинж чанартай вэ?",
+            options: ["А) Суурилаг", "Б) Хүчиллэг", "В) Саармаг", "Г) Идэмхий хүчил"],
+            correct: 0
+          },
+          {
+            prompt: "3. Шохой цацсаны дараа хөрсний рН хэрхэн өөрчлөгдөх вэ?",
+            options: ["А) Өсөж 7 (саармаг) руу дөхнө", "Б) Буурч 1 болно", "В) 14 болно", "Г) Өөрчлөгдөхгүй"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ процесст ямар үзэгдэл явагдаж байна вэ?",
+            options: ["А) Саармагжих үзэгдэл", "Б) Уурших үзэгдэл", "В) Шүүх үзэгдэл", "Г) Хайлах үзэгдэл"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_6",
+        type: "fill",
+        prompt: "Метилоранж индикатороор саармагжих үзэгдлийг хянах туршилтын дүгнэлтийг гүйцээнэ үү.",
+        segments: [
+          "Хүчиллэг уусмалд метилоранж дусаахад ",
+          { options: ["улаан", "шар", "хөх"], answer: "улаан" },
+          " өнгөтэй байх ба түүн дээр суурь нэмж яг саармагжуулахад метилоранжийн анхны ",
+          { options: ["улбар шар", "хөх ногоон", "хурц ягаан"], answer: "улбар шар" },
+          " өнгө эргэн сэргэнэ."
+        ],
+        theoryReview: "Метилоранж хүчилд <b>улаан</b>, саармаг орчинд (pH = 7) <b>улбар шар</b>, сууринд <b>шар</b> өнгөтэй байдаг тул саармагжих агшинд улаанаас <b>улбар шар</b> болж хувирна.",
+        remediation: [
+          {
+            prompt: "1. Метилоранж хүчиллэг орчинд ямар өнгөтэй байдаг вэ?",
+            options: ["А) Улаан", "Б) Шар", "В) Ногоон", "Г) Хөх"],
+            correct: 0
+          },
+          {
+            prompt: "2. Метилоранж саармаг орчинд ямар өнгөтэй байдаг вэ?",
+            options: ["А) Улбар шар", "Б) Хөх", "В) Нил ягаан", "Г) Өнгөгүй"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хэрэв суурийг илүүдүүлэн нэмбэл метилоранж ямар өнгөтэй болох вэ?",
+            options: ["А) Шар", "Б) Улаан", "В) Ногоон", "Г) Нил ягаан"],
+            correct: 0
+          },
+          {
+            prompt: "4. Улаанаас улбар шар өнгө рүү шилжсэн нь юуг батлах вэ?",
+            options: ["А) Хүчил саармагжиж саармаг орчин үүссэнийг", "Б) Хүчил улам хүчтэй болсныг", "В) Ус хөлдсөнийг", "Г) Индикатор муудсаныг"],
+            correct: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  IV: {
+    title: "IV түвшин: Задлан шинжлэх ба Туршилтын асуудал шийдвэрлэх",
+    desc: "Олон индикаторын туршилтын үр дүнг харьцуулах, саармагжих урвалын тооцоо ба рН шилжилтийг шинжлэх 6 даалгавар.",
+    questions: [
+      {
+        id: "q4_1",
+        type: "mcq",
+        prompt: "Сурагч A, B, C гурван үл мэдэгдэх уусмалыг өөр өөр индикатороор шалгахад дараах үр дүн гарчээ:<br>• <b>A уусмал:</b> Фенолфталейн дусаахад <b>хурц ягаан</b> болов.<br>• <b>B уусмал:</b> Метилоранж дусаахад <b>улаан</b> болов.<br>• <b>C уусмал:</b> Универсал цаас дүрэхэд <b>ногоон</b> болов.<br>Эдгээр уусмалуудыг <b>рН утга нь өсөх дарааллаар</b> (хүчиллэг → саармаг → суурилаг) зөв байрлуулсан нь аль вэ?",
+        options: [
+          "А) B → C → A",
+          "Б) A → C → B",
+          "В) C → B → A",
+          "Г) B → A → C"
+        ],
+        correct: 0,
+        theoryReview: "<b>B</b>-д метилоранж улаан болсон тул хүчиллэг (pH &lt; 7); <b>C</b>-д универсал цаас ногоон болсон тул саармаг (pH = 7); <b>A</b>-д фенолфталейн хурц ягаан болсон тул суурилаг (pH &gt; 7). Иймд рН өсөх дараалал нь <b>B → C → A</b> байна.",
+        remediation: [
+          {
+            prompt: "1. B уусмалд метилоранж улаан болсон бол B ямар орчинтой вэ?",
+            options: ["А) Хүчиллэг (pH < 7)", "Б) Суурилаг (pH > 7)", "В) Саармаг (pH = 7)", "Г) Шүлтлэг (pH = 13)"],
+            correct: 0
+          },
+          {
+            prompt: "2. C уусмалд универсал цаас ногоон болсон бол C ямар орчинтой вэ?",
+            options: ["А) Саармаг (pH = 7)", "Б) Хүчиллэг", "В) Суурилаг", "Г) Хүчтэй хүчиллэг"],
+            correct: 0
+          },
+          {
+            prompt: "3. A уусмалд фенолфталейн хурц ягаан болсон бол A ямар орчинтой вэ?",
+            options: ["А) Суурилаг (pH > 7)", "Б) Хүчиллэг (pH < 7)", "В) Саармаг (pH = 7)", "Г) Хүчиллэг (pH = 2)"],
+            correct: 0
+          },
+          {
+            prompt: "4. рН утга багаас их рүү (хүчиллэг → саармаг → суурилаг) дараалуулахад аль нь зөв бэ?",
+            options: ["А) B → C → A", "Б) A → B → C", "В) C → A → B", "Г) A → C → B"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_2",
+        type: "mcq",
+        prompt: "Шилэн аяганд байгаа 20 мл хүчиллэг уусмал (pH = 2) дээр <b>хүрэн байцааны шүүс</b> дусаахад улаан өнгөтэй байв. Түүн дээр суурилаг уусмал бага багаар нэмсээр илүүдүүлэн хийхэд өнгө ямар дарааллаар хувирах вэ?",
+        options: [
+          "А) Улаан (хүчиллэг) → Нил ягаан (саармагжих үед) → Хөх ногоон / Шар (суурь илүүдэх үед)",
+          "Б) Улаан → Хар → Цагаан",
+          "В) Хөх ногоон → Нил ягаан → Улаан",
+          "Г) Өнгө нь огт өөрчлөгдөхгүй улаан хэвээр үлдэнэ"
+        ],
+        correct: 0,
+        theoryReview: "Хүрэн байцааны индикатор хүчилд <b>улаан</b>, саармаг орчинд (pH = 7) <b>нил ягаан</b>, суурилаг орчинд <b>хөх ногоон</b> (хүчтэй сууринд шар) өнгө үзүүлдэг тул <b>Улаан → Нил ягаан → Хөх ногоон</b> дарааллаар хувирна.",
+        remediation: [
+          {
+            prompt: "1. Эхлээд хүчиллэг уусмалд хүрэн байцааны шүүс ямар өнгөтэй байсан бэ?",
+            options: ["А) Улаан / Тод ягаан", "Б) Ногоон", "В) Шар", "Г) Хар"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хүчил, суурь хоёр яг саармагжих агшинд (pH = 7) хүрэн байцааны индикатор ямар өнгөтэй болох вэ?",
+            options: ["А) Нил ягаан (өөрийн анхны өнгө)", "Б) Улаан", "В) Шар", "Г) Өнгөгүй"],
+            correct: 0
+          },
+          {
+            prompt: "3. Суурийг цааш илүүдүүлэн нэмбэл уусмал ямар орчинтой болж, ямар өнгө үзүүлэх вэ?",
+            options: ["А) Суурилаг болж, хөх ногоон / шар өнгө үзүүлнэ", "Б) Дахин хүчиллэг болж улаан болно", "В) Нил ягаан хэвээр үүрд үлдэнэ", "Г) Өнгөгүй болно"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ туршилт нь ямар хоёр ойлголтыг зэрэг харуулж байна вэ?",
+            options: ["А) Саармагжих үзэгдэл ба байгалийн индикаторын өнгөний шилжилт", "Б) Усны буцлах ба хөлдөх цэг", "В) Бодисын нягт ба масс", "Г) Соронзон шинж чанар"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_3",
+        type: "mcq",
+        prompt: "Лабораторид шошгогүй 3 шил шингэн байна: <b>1) Нимбэгний хүчил</b>, <b>2) Нэрмэл ус</b>, <b>3) Савангийн уусмал</b>. Танд зөвхөн <b>фенолфталейн</b> индикатор байгаа бол энэ 3 шингэнийг бүрэн ялгаж чадах уу?",
+        options: [
+          "А) Чадахгүй, зөвхөн савангийн уусмал (хурц ягаан болно)-ыг таних ба хүчил, ус хоёр хоёулаа өнгөгүй үлдэнэ",
+          "Б) Бүрэн чадна, гуравлаа гурван өөр өнгө үзүүлнэ",
+          "В) Чадахгүй, гуравлаа ягаан болно",
+          "Г) Чадна, хүчил нь шар, ус нь ногоон, саван нь хөх болно"
+        ],
+        correct: 0,
+        theoryReview: "<b>Фенолфталейн</b> зөвхөн суурилаг орчинд (савангийн уусмал) <b>хурц ягаан</b> болдог, харин хүчиллэг ба саармаг орчинд аль алинд нь <b>өнгөгүй</b> байдаг тул хүчил ба нэрмэл ус хоёрыг хооронд нь ялгаж чадахгүй.",
+        remediation: [
+          {
+            prompt: "1. Фенолфталейн савангийн уусмалд (суурь) ямар өнгө үзүүлэх вэ?",
+            options: ["А) Хурц ягаан", "Б) Өнгөгүй", "В) Шар", "Г) Ногоон"],
+            correct: 0
+          },
+          {
+            prompt: "2. Фенолфталейн нимбэгний хүчилд ямар өнгө үзүүлэх вэ?",
+            options: ["А) Өнгөгүй хэвээр", "Б) Хурц ягаан", "В) Улаан", "Г) Хөх"],
+            correct: 0
+          },
+          {
+            prompt: "3. Фенолфталейн нэрмэл усанд ямар өнгө үзүүлэх вэ?",
+            options: ["А) Өнгөгүй хэвээр", "Б) Ногоон", "В) Хурц ягаан", "Г) Шар"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ гурван шингэнийг бүгдийг нь нэг дор ялгахын тулд ямар индикатор илүү тохиромжтой вэ?",
+            options: ["А) Универсал индикатор эсвэл хүрэн байцааны шүүс", "Б) Зөвхөн улаан лакмус", "В) Зөвхөн хөх лакмус", "Г) Энгийн ус"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_4",
+        type: "mcq",
+        prompt: "Хоёр өөр саванд ижил эзлэхүүнтэй <b>А уусмал (pH = 1)</b> ба <b>Б уусмал (pH = 5)</b> байна. Аль уусмалыг бүрэн саармагжуулахын тулд илүү их хэмжээний суурь шаардагдах вэ, яагаад?",
+        options: [
+          "А) А уусмалд (pH = 1) илүү их суурь шаардагдана, учир нь тэр илүү хүчтэй хүчиллэг",
+          "Б) Б уусмалд (pH = 5) илүү их суурь шаардагдана, учир нь 5 нь 1-ээс их тоо",
+          "В) Хоёуланд нь яг тэнцүү хэмжээний суурь орно",
+          "Г) Аль алинд нь суурь нэмэх шаардлагагүй, өөрсдөө саармагжина"
+        ],
+        correct: 0,
+        theoryReview: "рН хуваарь дээр 7-оос холдох тусам хүчиллэг шинж хүчтэй болдог. <b>pH = 1</b> нь pH = 5-аас хамаагүй хүчтэй хүчил тул түүнийг саармагжуулахад <b>илүү их</b> суурь зарцуулагдана.",
+        remediation: [
+          {
+            prompt: "1. pH = 1 ба pH = 5 хоёр уусмалын аль нь илүү хүчтэй хүчиллэг вэ?",
+            options: ["А) pH = 1 (0 рүү ойр, 7-оос хол тул)", "Б) pH = 5", "В) Хоёулаа ижил", "Г) pH = 5 нь суурь"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хүчил хүчтэй байх тусам түүнийг саармагжуулахад суурь хэр их орох вэ?",
+            options: ["А) Илүү их хэмжээтэй орно", "Б) Илүү бага орно", "В) Огт орохгүй", "Г) Зөвхөн 1 дусал орно"],
+            correct: 0
+          },
+          {
+            prompt: "3. pH = 9 ба pH = 13 хоёр суурийн алийг нь саармагжуулахад илүү их хүчил орох вэ?",
+            options: ["А) pH = 13 (илүү хүчтэй суурилаг тул)", "Б) pH = 9", "В) Ижилхэн", "Г) Аль нь ч биш"],
+            correct: 0
+          },
+          {
+            prompt: "4. Саармагжих урвал дуусмагц хоёр савны уусмалын рН хэд болох вэ?",
+            options: ["А) Хоёулаа pH = 7 болно", "Б) Нэг нь 1, нөгөө нь 5 хэвээр үлдэнэ", "В) Хоёулаа 14 болно", "Г) Хоёулаа 0 болно"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_5",
+        type: "fill",
+        prompt: "Зураг дээрх индикаторын өнгийг уншиж, саармагжуулах алхмыг зөв нөхнө үү." +
+                visualLiquidCard("ҮЛ МЭДЭГДЭХ УУСМАЛ + МЕТИЛОРАНЖ", "#ef4444", "#f97316", "Улбар шар метилоранж дусаахад уусмал ТОД УЛААН болов."),
+        segments: [
+          "Зураг дээр метилоранж ",
+          { options: ["улаан", "шар", "ногоон"], answer: "улаан" },
+          " өнгөтэй болсон тул энэ нь хүчиллэг уусмал бөгөөд түүнийг саармагжуулахын тулд ",
+          { options: ["суурилаг", "хүчиллэг", "саармаг"], answer: "суурилаг" },
+          " уусмал нэмнэ."
+        ],
+        theoryReview: "Метилоранж <b>улаан</b> болсон бол уусмал <b>хүчиллэг</b> байна. Хүчиллэг уусмалыг саармагжуулахын тулд <b>суурилаг</b> уусмал нэмж рН-ийг 7 болгоно.",
+        remediation: [
+          {
+            prompt: "1. Зураг дээр уусмал ямар өнгөтэй болсон харагдаж байна вэ?",
+            options: ["А) Тод улаан", "Б) Шар", "В) Ногоон", "Г) Хөх"],
+            correct: 0
+          },
+          {
+            prompt: "2. Метилоранж улаан болох нь ямар орчныг илтгэх вэ?",
+            options: ["А) Хүчиллэг орчин", "Б) Суурилаг орчин", "В) Саармаг орчин", "Г) Шүлтлэг орчин"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүчиллэг уусмалыг саармагжуулахын тулд ямар бодис нэмэх вэ?",
+            options: ["А) Суурилаг уусмал", "Б) Дахин хүчил", "В) Давс", "Г) Элс"],
+            correct: 0
+          },
+          {
+            prompt: "4. Саармагжих үед уусмалын өнгө ямар болж хувирах вэ?",
+            options: ["А) Улбар шар", "Б) Хөх", "В) Нил ягаан", "Г) Хар"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_6",
+        type: "fill",
+        prompt: "Аюулгүй ажиллагааны дүрэм ба саармагжуулах арга хэмжээг зөв нөхнө үү.",
+        segments: [
+          "Лабораторид гар дээр хүчил дусвал эхлээд их хэмжээний ",
+          { options: ["цэвэр усаар", "хүчтэй шүлтээр", "уксусаар"], answer: "цэвэр усаар" },
+          " угааж, дараа нь сул ",
+          { options: ["хүнсний содын", "нимбэгний хүчлийн", "давсны"], answer: "хүнсний содын" },
+          " уусмалаар арчиж саармагжуулна."
+        ],
+        theoryReview: "Арьсан дээр хүчил дусвал эхлээд крантны <b>цэвэр усаар</b> сайтар угаана, дараа нь сул суурилаг <b>хүнсний содын</b> уусмалаар арчиж үлдэгдэл хүчлийг саармагжуулна.",
+        remediation: [
+          {
+            prompt: "1. Гар дээр хүчил дусмагц хамгийн түрүүнд юу хийх вэ?",
+            options: ["А) Их хэмжээний цэвэр усаар угаах", "Б) Хүчтэй шүлт түрхэх", "В) Хуурай цаасаар үрэх", "Г) Тос түрхэх"],
+            correct: 0
+          },
+          {
+            prompt: "2. Усаар угаасны дараа үлдэгдэл хүчлийг юугаар саармагжуулах вэ?",
+            options: ["А) Сул хүнсний содын уусмалаар", "Б) Хүчтэй шүлтээр", "В) Уксусаар", "Г) Спиртээр"],
+            correct: 0
+          },
+          {
+            prompt: "3. Яагаад хүчтэй суурь (шүлт)-ийг арьсанд түрхэж болдоггүй вэ?",
+            options: ["А) Хүчтэй шүлт өөрөө арьсыг түлж гэмтээх тул", "Б) Хүчилтэй урвалд ордоггүй тул", "В) Усанд уусдаггүй тул", "Г) Өнгөгүй тул"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хүнсний сод ямар орчинтой тул аюулгүй саармагжуулагч болдог вэ?",
+            options: ["А) Сул суурилаг", "Б) Хүчтэй хүчиллэг", "В) Хүчтэй шүлтлэг", "Г) Саармаг"],
+            correct: 0
+          }
+        ]
+      }
+    ]
+  }
+};
+
+// ------------- ТӨЛӨВ БА ХЭРЭГЛЭГЧИЙН МЭДЭЭЛЭЛ -------------
+let sessionInfo = {
+  angi: "",
+  ner: "Зочин сурагч",
+  email: "",
+  isTeacher: false
+};
+
+let state = {
+  activeMainTab: "theory",
+  activeLevel: "I",
+  labSolution: "lemon",
+  labIndicator: "blue_litmus",
+  neutIndicator: "universal",
+  neutVolume: 0,
+  qStates: {}
+};
+
+function round2(n) {
+  return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// ------------- ВИРТУАЛ ЛАБОРАТОРИ 1 (6 ИНДИКАТОР) -------------
+const LAB_SOLUTIONS = {
+  lemon: {
+    phText: "pH ≈ 2 (Хүчтэй хүчиллэг)",
+    phColor: "text-amber-300",
+    baseLiquid: "bg-amber-300/75",
+    results: {
+      blue_litmus: {
+        mode: "paper", top: "bg-blue-500", tip: "bg-red-600",
+        obs: "<b>Ажиглалт:</b> Хөх лакмусын цаас нимбэгний шүүсэнд дүрэгдсэн хэсгээрээ <b>улаан</b> болж хувирлаа."
+      },
+      red_litmus: {
+        mode: "paper", top: "bg-red-600", tip: "bg-red-600",
+        obs: "<b>Ажиглалт:</b> Улаан лакмусын цаасны өнгө хүчиллэг уусмалд <b>хувирсангүй</b> (улаан хэвээр үлдлээ)."
+      },
+      universal: {
+        mode: "paper", top: "bg-amber-300", tip: "bg-red-600",
+        obs: "<b>Ажиглалт:</b> Универсал индикатор хүчтэй хүчиллэг орчныг илтгэн <b>гүн улаан</b> өнгөтэй боллоо (pH ≈ 2)."
+      },
+      methyl_orange: {
+        mode: "liquid", dropColor: "bg-orange-500", liquidBg: "bg-red-600/85",
+        obs: "<b>Ажиглалт:</b> Улбар шар өнгөтэй <b>метилоранж</b> дусаахад хүчиллэг уусмал <b>тод улаан</b> өнгөтэй боллоо."
+      },
+      phenolphthalein: {
+        mode: "liquid", dropColor: "bg-white border border-slate-400", liquidBg: "bg-amber-200/40",
+        obs: "<b>Ажиглалт:</b> <b>Фенолфталейн</b> дусаахад хүчиллэг орчинд <b>өнгөгүй хэвээр</b> үлдэж өнгө хувирсангүй."
+      },
+      cabbage: {
+        mode: "liquid", dropColor: "bg-purple-600", liquidBg: "bg-pink-600/85",
+        obs: "<b>Ажиглалт:</b> Нил ягаан өнгөтэй <b>хүрэн байцааны шүүс</b> дусаахад хүчиллэг уусмал <b>улаан / тод ягаан</b> болж хувирлаа."
+      }
+    }
+  },
+  vinegar: {
+    phText: "pH ≈ 3 (Хүчиллэг)",
+    phColor: "text-amber-300",
+    baseLiquid: "bg-slate-200/45",
+    results: {
+      blue_litmus: {
+        mode: "paper", top: "bg-blue-500", tip: "bg-red-600",
+        obs: "<b>Ажиглалт:</b> Хөх лакмусын цаас уксусанд дүрэгдсэн хэсгээрээ <b>улаан</b> болж хувирлаа."
+      },
+      red_litmus: {
+        mode: "paper", top: "bg-red-600", tip: "bg-red-600",
+        obs: "<b>Ажиглалт:</b> Улаан лакмусын цаас уксусанд <b>өнгө хувирсангүй</b> (улаан хэвээр үлдлээ)."
+      },
+      universal: {
+        mode: "paper", top: "bg-amber-300", tip: "bg-orange-500",
+        obs: "<b>Ажиглалт:</b> Универсал индикатор хүчиллэг орчныг илтгэн <b>улаан / улбар шар</b> өнгөтэй боллоо (pH ≈ 3)."
+      },
+      methyl_orange: {
+        mode: "liquid", dropColor: "bg-orange-500", liquidBg: "bg-rose-600/85",
+        obs: "<b>Ажиглалт:</b> <b>Метилоранж</b> дусаахад хоолны уксус <b>улаан</b> өнгөтэй боллоо."
+      },
+      phenolphthalein: {
+        mode: "liquid", dropColor: "bg-white border border-slate-400", liquidBg: "bg-slate-200/45",
+        obs: "<b>Ажиглалт:</b> <b>Фенолфталейн</b> дусаахад уксус <b>өнгөгүй тунгалаг</b> хэвээр үлдлээ."
+      },
+      cabbage: {
+        mode: "liquid", dropColor: "bg-purple-600", liquidBg: "bg-rose-500/85",
+        obs: "<b>Ажиглалт:</b> <b>Хүрэн байцааны шүүс</b> дусаахад уксус <b>тод ягаан / улаан</b> өнгөтэй боллоо."
+      }
+    }
+  },
+  water: {
+    phText: "pH = 7 (Саармаг)",
+    phColor: "text-emerald-300",
+    baseLiquid: "bg-sky-200/45",
+    results: {
+      blue_litmus: {
+        mode: "paper", top: "bg-blue-500", tip: "bg-blue-500",
+        obs: "<b>Ажиглалт:</b> Хөх лакмусын цаас саармаг усанд <b>өнгө хувирсангүй</b> (хөх хэвээр үлдлээ)."
+      },
+      red_litmus: {
+        mode: "paper", top: "bg-red-600", tip: "bg-red-600",
+        obs: "<b>Ажиглалт:</b> Улаан лакмусын цаас саармаг усанд <b>өнгө хувирсангүй</b> (улаан хэвээр үлдлээ)."
+      },
+      universal: {
+        mode: "paper", top: "bg-amber-300", tip: "bg-emerald-500",
+        obs: "<b>Ажиглалт:</b> Универсал индикатор саармаг орчныг илтгэн <b>ногоон</b> өнгөтэй боллоо (pH = 7)."
+      },
+      methyl_orange: {
+        mode: "liquid", dropColor: "bg-orange-500", liquidBg: "bg-orange-500/80",
+        obs: "<b>Ажиглалт:</b> <b>Метилоранж</b> дусаахад саармаг уусмал өөрийн анхны <b>улбар шар</b> өнгөөрөө харагдана."
+      },
+      phenolphthalein: {
+        mode: "liquid", dropColor: "bg-white border border-slate-400", liquidBg: "bg-sky-200/45",
+        obs: "<b>Ажиглалт:</b> <b>Фенолфталейн</b> дусаахад саармаг уусмал <b>өнгөгүй тунгалаг</b> хэвээр үлдэнэ."
+      },
+      cabbage: {
+        mode: "liquid", dropColor: "bg-purple-600", liquidBg: "bg-purple-600/80",
+        obs: "<b>Ажиглалт:</b> <b>Хүрэн байцааны шүүс</b> дусаахад саармаг уусмал анхны <b>нил ягаан</b> өнгөөрөө байна."
+      }
+    }
+  },
+  soda: {
+    phText: "pH ≈ 8.5 (Сул суурилаг)",
+    phColor: "text-sky-300",
+    baseLiquid: "bg-indigo-200/45",
+    results: {
+      blue_litmus: {
+        mode: "paper", top: "bg-blue-500", tip: "bg-blue-500",
+        obs: "<b>Ажиглалт:</b> Хөх лакмусын цаас суурилаг уусмалд <b>өнгө хувирсангүй</b> (хөх хэвээр үлдлээ)."
+      },
+      red_litmus: {
+        mode: "paper", top: "bg-red-600", tip: "bg-blue-600",
+        obs: "<b>Ажиглалт:</b> Улаан лакмусын цаас хүнсний содын уусмалд дүрэгдсэн хэсгээрээ <b>хөх</b> болж хувирлаа."
+      },
+      universal: {
+        mode: "paper", top: "bg-amber-300", tip: "bg-cyan-500",
+        obs: "<b>Ажиглалт:</b> Универсал индикатор сул суурилаг орчныг илтгэн <b>цэнхэр / хөх</b> өнгөтэй боллоо (pH ≈ 8.5)."
+      },
+      methyl_orange: {
+        mode: "liquid", dropColor: "bg-orange-500", liquidBg: "bg-yellow-400/85",
+        obs: "<b>Ажиглалт:</b> <b>Метилоранж</b> дусаахад суурилаг уусмал <b>шар</b> өнгөтэй болж хувирлаа."
+      },
+      phenolphthalein: {
+        mode: "liquid", dropColor: "bg-white border border-slate-400", liquidBg: "bg-fuchsia-500/85",
+        obs: "<b>Ажиглалт:</b> Өнгөгүй <b>фенолфталейн</b> дусаахад суурилаг уусмал <b>хурц ягаан (бөөрөлзгөнө)</b> өнгөтэй боллоо."
+      },
+      cabbage: {
+        mode: "liquid", dropColor: "bg-purple-600", liquidBg: "bg-teal-500/85",
+        obs: "<b>Ажиглалт:</b> <b>Хүрэн байцааны шүүс</b> дусаахад суурилаг уусмал <b>хөх ногоон</b> өнгөтэй болж хувирлаа."
+      }
+    }
+  },
+  soap: {
+    phText: "pH ≈ 11 (Суурилаг)",
+    phColor: "text-indigo-300",
+    baseLiquid: "bg-indigo-300/55",
+    results: {
+      blue_litmus: {
+        mode: "paper", top: "bg-blue-500", tip: "bg-blue-500",
+        obs: "<b>Ажиглалт:</b> Хөх лакмусын цаас савангийн уусмалд <b>өнгө хувирсангүй</b> (хөх хэвээр үлдлээ)."
+      },
+      red_litmus: {
+        mode: "paper", top: "bg-red-600", tip: "bg-blue-600",
+        obs: "<b>Ажиглалт:</b> Улаан лакмусын цаас савангийн уусмалд дүрэгдсэн хэсгээрээ <b>хөх</b> болж хувирлаа."
+      },
+      universal: {
+        mode: "paper", top: "bg-amber-300", tip: "bg-indigo-600",
+        obs: "<b>Ажиглалт:</b> Универсал индикатор хүчтэй суурилаг орчныг илтгэн <b>гүн хөх / нил ягаан</b> өнгөтэй боллоо (pH ≈ 11)."
+      },
+      methyl_orange: {
+        mode: "liquid", dropColor: "bg-orange-500", liquidBg: "bg-yellow-400/90",
+        obs: "<b>Ажиглалт:</b> <b>Метилоранж</b> дусаахад савангийн уусмал <b>тод шар</b> өнгөтэй боллоо."
+      },
+      phenolphthalein: {
+        mode: "liquid", dropColor: "bg-white border border-slate-400", liquidBg: "bg-fuchsia-600/90",
+        obs: "<b>Ажиглалт:</b> <b>Фенолфталейн</b> дусаахад савангийн уусмал <b>хурц ягаан (бөөрөлзгөнө)</b> өнгөтэй боллоо."
+      },
+      cabbage: {
+        mode: "liquid", dropColor: "bg-purple-600", liquidBg: "bg-emerald-500/85",
+        obs: "<b>Ажиглалт:</b> <b>Хүрэн байцааны шүүс</b> дусаахад савангийн уусмал <b>ногоон / хөх ногоон</b> өнгөтэй боллоо."
+      }
+    }
+  }
+};
+
+function renderLab() {
+  const sol = LAB_SOLUTIONS[state.labSolution] || LAB_SOLUTIONS.lemon;
+  const res = sol.results[state.labIndicator] || sol.results.blue_litmus;
+
+  ["lemon", "vinegar", "water", "soda", "soap"].forEach(k => {
+    const btn = document.getElementById("lab-sol-" + k);
+    if (btn) btn.classList.toggle("active", k === state.labSolution);
+  });
+
+  ["blue_litmus", "red_litmus", "universal", "methyl_orange", "phenolphthalein", "cabbage"].forEach(k => {
+    const btn = document.getElementById("lab-ind-" + k);
+    if (btn) btn.classList.toggle("active", k === state.labIndicator);
+  });
+
+  const badge = document.getElementById("lab-ph-badge");
+  if (badge) {
+    badge.textContent = sol.phText;
+    badge.className = "mt-3 px-3.5 py-1 rounded-full bg-slate-700 text-xs font-extrabold " + sol.phColor;
+  }
+
+  const stripWrap = document.getElementById("lab-strip-wrapper");
+  const dropWrap = document.getElementById("lab-dropper-wrapper");
+  const modeLbl = document.getElementById("lab-mode-label");
+  const liquid = document.getElementById("lab-liquid");
+
+  if (res.mode === "paper") {
+    if (stripWrap) stripWrap.classList.remove("hidden");
+    if (dropWrap) dropWrap.classList.add("hidden");
+    if (modeLbl) modeLbl.textContent = "Индикатор цаас дүрэх туршилт";
+    if (liquid) liquid.className = "w-full h-28 transition-colors duration-500 " + sol.baseLiquid;
+
+    const topEl = document.getElementById("lab-strip-top");
+    const tipEl = document.getElementById("lab-strip-tip");
+    if (topEl) topEl.className = "w-full transition-colors duration-300 " + res.top;
+    if (tipEl) tipEl.className = "w-full transition-colors duration-300 " + res.tip;
+  } else {
+    if (stripWrap) stripWrap.classList.add("hidden");
+    if (dropWrap) dropWrap.classList.remove("hidden");
+    if (modeLbl) modeLbl.textContent = "Шингэн индикатор дусаах туршилт";
+    const dropDot = document.getElementById("lab-drop-dot");
+    if (dropDot) dropDot.className = "w-3 h-3 rounded-full mt-1 animate-bounce " + res.dropColor;
+    if (liquid) liquid.className = "w-full h-28 transition-colors duration-500 " + res.liquidBg;
+  }
+
+  const obsEl = document.getElementById("lab-observation");
+  if (obsEl) obsEl.innerHTML = res.obs;
+}
+
+function selectLabSolution(solKey) {
+  state.labSolution = solKey;
+  renderLab();
+}
+
+function dipLabIndicator(indKey) {
+  state.labIndicator = indKey;
+  renderLab();
+}
+
+// ------------- ВИРТУАЛ ЛАБОРАТОРИ 2 (СААРМАГЖИХ ҮЗЭГДЭЛ) -------------
+function setNeutIndicator(indKey) {
+  state.neutIndicator = indKey;
+  ["universal", "phenolphthalein", "methyl_orange", "cabbage"].forEach(k => {
+    const btn = document.getElementById("neut-ind-" + k);
+    if (btn) btn.classList.toggle("active", k === indKey);
+  });
+  renderNeutralization();
+}
+
+function stepNeutralization(delta) {
+  const nextVal = Math.min(40, Math.max(0, Number(state.neutVolume) + delta));
+  updateNeutralization(nextVal);
+}
+
+function updateNeutralization(val) {
+  state.neutVolume = Number(val);
+  const slider = document.getElementById("neut-slider");
+  if (slider) slider.value = state.neutVolume;
+  renderNeutralization();
+}
+
+function renderNeutralization() {
+  const v = state.neutVolume;
+  const ind = state.neutIndicator;
+
+  // 0 -> pH 2.0, 5 -> 3.0, 10 -> 4.0, 15 -> 5.5, 20 -> 7.0, 25 -> 9.0, 30 -> 10.5, 35 -> 11.5, 40 -> 12.5
+  const phMap = { 0: 2.0, 5: 3.0, 10: 4.0, 15: 5.5, 20: 7.0, 25: 9.0, 30: 10.5, 35: 11.5, 40: 12.5 };
+  const ph = phMap[v] !== undefined ? phMap[v] : 7.0;
+
+  const volLbl = document.getElementById("neut-vol-label");
+  const phLbl = document.getElementById("neut-ph-label");
+  const phCenter = document.getElementById("neut-ph-center");
+  const liquid = document.getElementById("neut-liquid");
+  const badge = document.getElementById("neut-status-badge");
+  const obsBox = document.getElementById("neut-obs-box");
+
+  if (volLbl) volLbl.textContent = v + " мл";
+  if (phLbl) phLbl.textContent = ph.toFixed(1);
+  if (phCenter) phCenter.textContent = "pH = " + ph.toFixed(1);
+
+  const heightPct = 40 + (v / 40) * 45; // 40% - 85%
+  let bgClass = "bg-red-600";
+  let colorName = "";
+
+  if (ind === "universal") {
+    if (ph < 3.5) { bgClass = "bg-red-600"; colorName = "улаан"; }
+    else if (ph < 5.0) { bgClass = "bg-orange-500"; colorName = "улбар шар"; }
+    else if (ph < 6.8) { bgClass = "bg-yellow-400 text-slate-900"; colorName = "шар"; }
+    else if (ph === 7.0) { bgClass = "bg-emerald-500"; colorName = "ногоон"; }
+    else if (ph < 10.0) { bgClass = "bg-cyan-500"; colorName = "цэнхэр"; }
+    else { bgClass = "bg-indigo-600"; colorName = "хөх / нил ягаан"; }
+  } else if (ind === "phenolphthalein") {
+    if (ph <= 7.0) { bgClass = "bg-slate-200/45"; colorName = "өнгөгүй тунгалаг"; }
+    else { bgClass = "bg-fuchsia-600"; colorName = "хурц ягаан (бөөрөлзгөнө)"; }
+  } else if (ind === "methyl_orange") {
+    if (ph < 5.0) { bgClass = "bg-red-600"; colorName = "улаан"; }
+    else if (ph <= 7.0) { bgClass = "bg-orange-500"; colorName = "улбар шар"; }
+    else { bgClass = "bg-yellow-400 text-slate-900"; colorName = "шар"; }
+  } else if (ind === "cabbage") {
+    if (ph < 6.5) { bgClass = "bg-pink-600"; colorName = "улаан / тод ягаан"; }
+    else if (ph === 7.0) { bgClass = "bg-purple-600"; colorName = "нил ягаан"; }
+    else { bgClass = "bg-teal-500"; colorName = "хөх ногоон"; }
+  }
+
+  if (liquid) {
+    liquid.style.height = heightPct + "%";
+    liquid.className = "w-full transition-all duration-300 " + bgClass;
+  }
+
+  if (badge) {
+    if (ph < 7.0) {
+      badge.textContent = "Хүчиллэг орчин (Суурь дутуу байна)";
+      badge.className = "mt-2.5 px-3 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 text-xs font-extrabold";
+    } else if (ph === 7.0) {
+      badge.textContent = "⚖️ БҮРЭН СААРМАГЖСАН (pH = 7.0)";
+      badge.className = "mt-2.5 px-3 py-1 rounded-full bg-emerald-600/40 border border-emerald-400 text-emerald-200 text-xs font-extrabold";
+    } else {
+      badge.textContent = "Суурилаг орчин (Суурь илүүдсэн)";
+      badge.className = "mt-2.5 px-3 py-1 rounded-full bg-indigo-600/40 border border-indigo-400 text-indigo-200 text-xs font-extrabold";
+    }
+  }
+
+  if (obsBox) {
+    if (ph < 7.0) {
+      obsBox.innerHTML = `<b>Ажиглалт (pH = ${ph.toFixed(1)}):</b> Уусмалд хүчил давамгайлсан хэвээр байгаа тул индикатор <b>${colorName}</b> өнгөтэй байна. Саармагжуулахын тулд суурь нэмж дусаана уу.`;
+    } else if (ph === 7.0) {
+      obsBox.innerHTML = `<b>Баяр хүргэе! Саармагжих агшин (pH = 7.0):</b> 20 мл хүчил ба 20 мл суурь харилцан үйлчилж бие биенийхээ шинжийг бүрэн устгалаа. Индикатор <b>${colorName}</b> өнгө үзүүлж саармаг орчин үүссэнийг баталлаа.`;
+    } else {
+      obsBox.innerHTML = `<b>Ажиглалт (pH = ${ph.toFixed(1)}):</b> Саармагжих цэгээс (20 мл) илүү суурь нэмсэн тул уусмал <b>суурилаг</b> болж, индикатор <b>${colorName}</b> өнгөтэй боллоо.`;
+    }
+  }
+}
+
+// ------------- ХАРИУЛТЫН БАЙРЛАЛ ХОЛИХ (SEEDED RANDOM) -------------
+function seededRandom(seedStr) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return function() {
+    h += h << 13; h ^= h >>> 7;
+    h += h << 3;  h ^= h >>> 17;
+    h += h << 5;
+    return (h >>> 0) / 4294967296;
+  };
+}
+
+function shuffleArraySeeded(arr, seedKey) {
+  const copy = [...arr];
+  const rng = seededRandom(seedKey);
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function shuffleQuestionOptions(qObj, seedKey) {
+  if (!qObj || !Array.isArray(qObj.options) || qObj.options.length < 2 || qObj._shuffled) return;
+  qObj._shuffled = true;
+
+  const letters = ["А", "Б", "В", "Г", "Д", "Е"];
+  const hasPrefix = qObj.options.every(o => /^[А-ЯA-Z][\)\.]\s+/.test(String(o).trim()));
+
+  const items = qObj.options.map((opt, idx) => {
+    let text = String(opt).trim();
+    if (hasPrefix) text = text.replace(/^[А-ЯA-Z][\)\.]\s+/, "");
+    const isFixedLast = /бүгд\s*зөв|аль\s*нь\s*ч\s*биш/i.test(text);
+    return { text, isCorrect: idx === qObj.correct, isFixedLast };
+  });
+
+  const movable = items.filter(it => !it.isFixedLast);
+  const fixed = items.filter(it => it.isFixedLast);
+  const finalItems = [...shuffleArraySeeded(movable, seedKey), ...fixed];
+
+  qObj.options = finalItems.map((it, idx) => hasPrefix ? `${letters[idx] || (idx + 1)}) ${it.text}` : it.text);
+  qObj.correct = finalItems.findIndex(it => it.isCorrect);
+}
+
+function shuffleAllOptions() {
+  const userSeed = (sessionInfo.email || sessionInfo.ner || "guest").toLowerCase().trim();
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    const list = (DB[lvl] && DB[lvl].questions) ? DB[lvl].questions : [];
+    list.forEach(q => {
+      const att = q._attempt || 0;
+      if (q.type === "mcq") {
+        shuffleQuestionOptions(q, `${userSeed}_${q.id}_${att}`);
+      } else if (q.type === "fill" && Array.isArray(q.segments) && !q._shuffled) {
+        q._shuffled = true;
+        q.segments.forEach((seg, sIdx) => {
+          if (seg && typeof seg === "object" && Array.isArray(seg.options)) {
+            seg.options = shuffleArraySeeded(seg.options, `${userSeed}_${q.id}_seg_${sIdx}_${att}`);
+          }
+        });
+      }
+      if (Array.isArray(q.remediation)) {
+        q.remediation.forEach((rq, rIdx) => {
+          const rAtt = rq._attempt || 0;
+          shuffleQuestionOptions(rq, `${userSeed}_${q.id}_rem_${rIdx}_${rAtt}`);
+        });
+      }
+    });
+  });
+}
+
+// ------------- ХАДГАЛАЛТ БА СИНК -------------
+function getStorageKey() {
+  const id = (sessionInfo.email || `${sessionInfo.angi}_${sessionInfo.ner}` || "guest").toLowerCase().trim();
+  return "khimi_6_khuchil_suuri_v2_" + id;
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(getStorageKey(), JSON.stringify({
+      qStates: state.qStates,
+      updatedAt: new Date().toISOString()
+    }));
+  } catch (e) {}
+}
+
+function loadSavedProgress() {
+  state.qStates = {};
+  try {
+    const raw = localStorage.getItem(getStorageKey());
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.qStates && typeof parsed.qStates === "object") {
+        state.qStates = parsed.qStates;
+      }
+    }
+  } catch (e) {}
+}
+
+let syncTimer = null;
+function notifyParent() {
+  try {
+    if (window.parent && window.parent !== window) {
+      const totals = calcAllScores();
+      const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+      const curLvl = state.activeLevel || "I";
+      const allLevels = {};
+      const parts = [];
+      ["I", "II", "III", "IV"].forEach(k => {
+        const sc = round2((totals.levels[k] && totals.levels[k].score) || 0);
+        const pct = Number(((sc / 6) * 100).toFixed(1));
+        allLevels[lvlMap[k]] = `${sc}/6 (${pct}%)`;
+        parts.push(`${k}:${sc}/6(${pct}%)`);
+      });
+      const grandTotal = round2(totals.total);
+      const grandPct = Number(((grandTotal / 24) * 100).toFixed(1));
+      const curSc = round2((totals.levels[curLvl] && totals.levels[curLvl].score) || 0);
+      const curPct = Number(((curSc / 6) * 100).toFixed(1));
+      const totalText = `${grandTotal}/24 (${grandPct}%)`;
+
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        level: lvlMap[curLvl],
+        tuvshin: lvlMap[curLvl],
+        score: `${curSc}/6 (${curPct}%)`,
+        onoo: `${curSc}/6 (${curPct}%)`,
+        percent: `${curPct}%`,
+        allLevels: allLevels,
+        totalText: totalText,
+        totalScore: grandTotal,
+        totalPercent: grandPct,
+        result: `Нийт: ${totalText} | ${parts.join(", ")}`,
+        dun: totalText
+      }, "*");
+    }
+  } catch (e) {}
+}
+
+function scheduleSync() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(notifyParent, 250);
+}
+
+// ------------- ДААЛГАВРЫН ТӨЛӨВ БА ШАЛГАЛТ -------------
+function findQuestion(qId) {
+  for (const lvl of ["I", "II", "III", "IV"]) {
+    const found = (DB[lvl]?.questions || []).find(q => q.id === qId);
+    if (found) return found;
+  }
+  return null;
+}
+
+function getQState(qId) {
+  if (!state.qStates[qId]) {
+    state.qStates[qId] = {
+      selected: null,
+      fillAnswers: {},
+      checked: false,
+      isCorrect: false,
+      score: 0,
+      theoryRead: false,
+      remAnswers: {},
+      remChecked: false,
+      recoveryScore: 0
+    };
+  }
+  return state.qStates[qId];
+}
+
+function selectMcq(qId, optIdx) {
+  const st = getQState(qId);
+  if (st.checked) return;
+  st.selected = optIdx;
+  saveProgress();
+  renderWorksheet();
+}
+
+function selectFill(qId, segIdx, val) {
+  const st = getQState(qId);
+  if (st.checked) return;
+  st.fillAnswers[segIdx] = val;
+  saveProgress();
+}
+
+function checkQuestion(qId) {
+  const q = findQuestion(qId);
+  if (!q) return;
+  const st = getQState(qId);
+  if (st.checked) return;
+
+  if (q.type === "mcq") {
+    if (st.selected === null || st.selected === undefined) {
+      alert("Хариултын аль нэгийг сонгоно уу!");
+      return;
+    }
+    st.checked = true;
+    st.isCorrect = (st.selected === q.correct);
+    st.score = st.isCorrect ? 1.0 : 0;
+  } else if (q.type === "fill") {
+    let allFilled = true;
+    let allOk = true;
+    q.segments.forEach((seg, idx) => {
+      if (seg && typeof seg === "object") {
+        const chosen = st.fillAnswers[idx];
+        if (!chosen) allFilled = false;
+        if (chosen !== seg.answer) allOk = false;
+      }
+    });
+    if (!allFilled) {
+      alert("Бүх хоосон зайг сонгож гүйцээнэ үү!");
+      return;
+    }
+    st.checked = true;
+    st.isCorrect = allOk;
+    st.score = allOk ? 1.0 : 0;
+  }
+
+  saveProgress();
+  renderWorksheet();
+  renderSummary();
+  scheduleSync();
+}
+
+function markTheoryRead(qId) {
+  const st = getQState(qId);
+  st.theoryRead = true;
+  saveProgress();
+  renderWorksheet();
+}
+
+function selectRemOption(qId, rIdx, optIdx) {
+  const st = getQState(qId);
+  if (st.remChecked) return;
+  st.remAnswers[rIdx] = optIdx;
+  saveProgress();
+  renderWorksheet();
+}
+
+function checkRem(qId) {
+  const q = findQuestion(qId);
+  if (!q) return;
+  const st = getQState(qId);
+  const list = q.remediation || [];
+
+  for (let i = 0; i < list.length; i++) {
+    if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) {
+      alert("Нөхөх даалгаврын " + (i + 1) + "-р асуултад хариулна уу!");
+      return;
+    }
+  }
+
+  let ok = 0;
+  list.forEach((rq, idx) => {
+    if (st.remAnswers[idx] === rq.correct) ok++;
+  });
+
+  st.remChecked = true;
+  st.recoveryScore = round2(ok * 0.25);
+  saveProgress();
+  renderWorksheet();
+  renderSummary();
+  scheduleSync();
+}
+
+function retryRem(qId) {
+  const st = getQState(qId);
+  st.remChecked = false;
+  st.remAnswers = {};
+  st.recoveryScore = 0;
+  saveProgress();
+  renderWorksheet();
+  renderSummary();
+}
+
+function getQuestionPoints(qId) {
+  const st = state.qStates[qId];
+  if (!st || !st.checked) return 0;
+  return st.isCorrect ? 1.0 : round2(st.recoveryScore || 0);
+}
+
+// ------------- ОНОО ТООЦОО БА ТАБ ШИЛЖИХ -------------
+function calcLevelScore(lvl) {
+  const qs = DB[lvl]?.questions || [];
+  let sum = 0;
+  let completed = 0;
+  qs.forEach(q => {
+    const st = state.qStates[q.id];
+    if (st && st.checked) {
+      completed++;
+      sum += getQuestionPoints(q.id);
+    }
+  });
+  return { score: round2(sum), max: qs.length, completed };
+}
+
+function calcAllScores() {
+  const levels = {};
+  let total = 0;
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    const info = calcLevelScore(lvl);
+    levels[lvl] = info;
+    total += info.score;
+  });
+  return { total: round2(total), levels };
+}
+
+function updateScoreBadges() {
+  const totals = calcAllScores();
+  const badge = document.getElementById("total-score-badge");
+  if (badge) badge.textContent = `${totals.total.toFixed(2)} / 24`;
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    const el = document.getElementById("lvl-score-" + lvl);
+    if (el) {
+      const sc = totals.levels[lvl]?.score || 0;
+      el.textContent = `${sc.toFixed(2)} / 6 оноо`;
+      const isAct = (lvl === state.activeLevel);
+      el.classList.toggle("text-sky-400", isAct);
+      el.classList.toggle("text-sky-600", !isAct);
+    }
+  });
+}
+
+function switchMainTab(tabName) {
+  state.activeMainTab = tabName;
+  ["theory", "worksheet", "summary"].forEach(t => {
+    const sec = document.getElementById("section-" + t);
+    if (sec) sec.classList.toggle("hidden", t !== tabName);
+    const btn = document.getElementById("main-tab-" + t);
+    if (btn) btn.classList.toggle("active", t === tabName);
+  });
+
+  if (tabName === "worksheet") renderWorksheet();
+  if (tabName === "summary") renderSummary();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function switchLevel(lvl) {
+  const cleanLvl = String(lvl || "I").replace(/\u0406/g, "I").trim();
+  state.activeLevel = DB[cleanLvl] ? cleanLvl : "I";
+
+  ["I", "II", "III", "IV"].forEach(k => {
+    const btn = document.getElementById("lvl-tab-" + k);
+    if (btn) btn.classList.toggle("active", k === state.activeLevel);
+  });
+
+  renderWorksheet();
+}
+
+function resetLevelToRetake(lvl) {
+  const target = lvl || state.activeLevel || "I";
+  if (!confirm(target + " түвшний даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?")) return;
+  if (DB[target] && DB[target].questions) {
+    DB[target].questions.forEach(q => {
+      delete state.qStates[q.id];
+      q._shuffled = false;
+      q._attempt = (q._attempt || 0) + 1;
+      if (Array.isArray(q.remediation)) {
+        q.remediation.forEach(rq => {
+          rq._shuffled = false;
+          rq._attempt = (rq._attempt || 0) + 1;
+        });
+      }
+    });
+  }
+  shuffleAllOptions();
+  saveProgress();
+  renderWorksheet();
+  renderSummary();
+  scheduleSync();
+}
+function retakeLevel(lvl) { resetLevelToRetake(lvl); }
+
+function goNextLevelOrSummary() {
+  const order = ["I", "II", "III", "IV"];
+  const idx = order.indexOf(state.activeLevel);
+  if (idx >= 0 && idx < order.length - 1) {
+    switchLevel(order[idx + 1]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    switchMainTab("summary");
+  }
+}
+function nextLevel() { goNextLevelOrSummary(); }
+function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+// ------------- АЖЛЫН ХУУДАС ДҮРСЛЭХ -------------
+function renderWorksheet() {
+  updateScoreBadges();
+  const lvl = state.activeLevel || "I";
+  const data = DB[lvl];
+  if (!data) return;
+
+  const lvlStat = calcLevelScore(lvl);
+  const headerBox = document.getElementById("level-header-box");
+  if (headerBox) {
+    headerBox.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(data.title)}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${escapeHtml(data.desc)}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-extrabold text-slate-800">
+            Гүйцэтгэл: ${lvlStat.completed}/6 • Оноо: ${lvlStat.score.toFixed(2)}/6
+          </span>
+          <button onclick="resetLevelToRetake('${lvl}')" class="px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+            ↻ Дахин эхлэх
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  const container = document.getElementById("questions-container");
+  if (!container) return;
+
+  let html = "";
+  data.questions.forEach((q, qIdx) => {
+    const st = getQState(q.id);
+    const pts = getQuestionPoints(q.id);
+
+    let badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">Шалгаагүй</span>`;
+    if (st.checked) {
+      if (st.isCorrect) {
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">✓ Зөв (+1.00 оноо)</span>`;
+      } else {
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">✕ Алдсан (Нөхөх: +${st.recoveryScore.toFixed(2)} оноо)</span>`;
+      }
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">`;
+      q.options.forEach((optText, oIdx) => {
+        let cls = "opt-btn w-full text-left p-3 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 hover:border-sky-400";
+        if (!st.checked && st.selected === oIdx) {
+          cls += " selected";
+        } else if (st.checked) {
+          if (oIdx === q.correct) cls += " correct-ans";
+          else if (oIdx === st.selected && !st.isCorrect) cls += " wrong-ans";
+        }
+        const disabledAttr = st.checked ? "disabled" : "";
+        bodyHtml += `<button type="button" ${disabledAttr} onclick="selectMcq('${q.id}', ${oIdx})" class="${cls}">${escapeHtml(optText)}</button>`;
+      });
+      bodyHtml += `</div>`;
+    } else if (q.type === "fill") {
+      bodyHtml += `<div class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base leading-loose text-slate-800">`;
+      q.segments.forEach((seg, sIdx) => {
+        if (typeof seg === "string") {
+          bodyHtml += `<span>${escapeHtml(seg)}</span>`;
+        } else if (seg && typeof seg === "object") {
+          const chosen = st.fillAnswers[sIdx] || "";
+          let selCls = "mx-1 px-2.5 py-1 rounded-lg border text-xs sm:text-sm font-bold focus:outline-none ";
+          if (!st.checked) {
+            selCls += "border-sky-400 bg-white text-sky-900";
+          } else if (chosen === seg.answer) {
+            selCls += "border-emerald-600 bg-emerald-50 text-emerald-900";
+          } else {
+            selCls += "border-rose-600 bg-rose-50 text-rose-900";
+          }
+          const dis = st.checked ? "disabled" : "";
+          bodyHtml += `<select ${dis} onchange="selectFill('${q.id}', ${sIdx}, this.value)" class="${selCls}">`;
+          bodyHtml += `<option value="">-- сонгох --</option>`;
+          seg.options.forEach(opt => {
+            const selAttr = (chosen === opt) ? "selected" : "";
+            bodyHtml += `<option value="${escapeHtml(opt)}" ${selAttr}>${escapeHtml(opt)}</option>`;
+          });
+          bodyHtml += `</select>`;
+          if (st.checked && chosen !== seg.answer) {
+            bodyHtml += `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${escapeHtml(seg.answer)})</span>`;
+          }
+        }
+      });
+      bodyHtml += `</div>`;
+    }
+
+    if (!st.checked) {
+      bodyHtml += `
+        <div class="mt-3 flex justify-end">
+          <button onclick="checkQuestion('${q.id}')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+            Хариу шалгах
+          </button>
+        </div>
+      `;
+    }
+
+    // Алдсан тохиолдолд Онолын сэргээлт + 4 нөхөх даалгавар
+    let remSectionHtml = "";
+    if (st.checked && !st.isCorrect) {
+      remSectionHtml += `
+        <div class="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-900 uppercase">📘 Онолын сэргээлт ба Нөхөх даалгавар (4 × 0.25 = 1.00 оноо)</span>
+            <span class="text-xs font-bold text-amber-800">Оноо: ${pts.toFixed(2)} / 1.00</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            ${q.theoryReview}
+          </div>
+      `;
+
+      if (!st.theoryRead) {
+        remSectionHtml += `
+          <div class="text-right">
+            <button onclick="markTheoryRead('${q.id}')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
+              ✓ Онолыг уншиж судлав → 4 нөхөх тест нээх
+            </button>
+          </div>
+        `;
+      } else {
+        remSectionHtml += `<div class="space-y-3 pt-1">`;
+        (q.remediation || []).forEach((rq, rIdx) => {
+          const rChosen = st.remAnswers[rIdx];
+          remSectionHtml += `
+            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+              <div class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(rq.prompt)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          `;
+          rq.options.forEach((ropt, roIdx) => {
+            let rCls = "opt-btn w-full text-left p-2.5 rounded-lg border border-slate-300 bg-slate-50 text-xs text-slate-800 hover:border-amber-500";
+            if (!st.remChecked && rChosen === roIdx) {
+              rCls += " selected";
+            } else if (st.remChecked) {
+              if (roIdx === rq.correct) rCls += " correct-ans";
+              else if (roIdx === rChosen && rChosen !== rq.correct) rCls += " wrong-ans";
+            }
+            const rDis = st.remChecked ? "disabled" : "";
+            remSectionHtml += `<button type="button" ${rDis} onclick="selectRemOption('${q.id}', ${rIdx}, ${roIdx})" class="${rCls}">${escapeHtml(ropt)}</button>`;
+          });
+          remSectionHtml += `</div></div>`;
+        });
+
+        if (!st.remChecked) {
+          remSectionHtml += `
+            <div class="text-right">
+              <button onclick="checkRem('${q.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
+                Нөхөх 4 тестийг шалгах
+              </button>
+            </div>
+          `;
+        } else {
+          remSectionHtml += `
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-xs font-extrabold text-emerald-800">Нөхөх даалгавраас авсан оноо: +${st.recoveryScore.toFixed(2)} / 1.00</span>
+              <button onclick="retryRem('${q.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700">
+                ↻ Нөхөх тестийг дахин өгөх
+              </button>
+            </div>
+          `;
+        }
+        remSectionHtml += `</div>`;
+      }
+
+      remSectionHtml += `</div>`;
+    }
+
+    html += `
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-sky-700">ДААЛГАВАР ${qIdx + 1} / 6</span>
+          ${badgeHtml}
+        </div>
+        <div class="text-sm sm:text-base font-bold text-slate-900 mt-1.5 leading-relaxed">${q.prompt}</div>
+        ${bodyHtml}
+        ${remSectionHtml}
+      </div>
+    `;
+  });
+
+  const nextLabel = (lvl === "IV") ? "Нэгдсэн дүн ба Тайлан харах →" : "Дараагийн түвшин рүү шилжих →";
+  html += `
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+      <button onclick="switchMainTab('theory')" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700">
+        ← Онол ба Лаборатори руу буцах
+      </button>
+      <button onclick="goNextLevelOrSummary()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+        ${nextLabel}
+      </button>
+    </div>
+  `;
+
+  container.innerHTML = html;
+}
+
+// ------------- НЭГДСЭН ДҮН БА ТАЙЛАН -------------
+function renderSummary() {
+  updateScoreBadges();
+  const container = document.getElementById("summary-container");
+  if (!container) return;
+
+  const totals = calcAllScores();
+  const pct = round2((totals.total / 24) * 100);
+  let gradeText = "Сайжруулах шаардлагатай";
+  let gradeColor = "text-rose-700 bg-rose-50 border-rose-200";
+  if (pct >= 90) { gradeText = "Онц сайн (A)"; gradeColor = "text-emerald-700 bg-emerald-50 border-emerald-200"; }
+  else if (pct >= 80) { gradeText = "Сайн (B)"; gradeColor = "text-sky-700 bg-sky-50 border-sky-200"; }
+  else if (pct >= 70) { gradeText = "Дундаас дээш (C)"; gradeColor = "text-indigo-700 bg-indigo-50 border-indigo-200"; }
+  else if (pct >= 60) { gradeText = "Хангалттай (D)"; gradeColor = "text-amber-700 bg-amber-50 border-amber-200"; }
+
+  let rowsHtml = "";
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    const info = totals.levels[lvl];
+    const title = DB[lvl]?.title || lvl;
+    rowsHtml += `
+      <tr class="border-b border-slate-200">
+        <td class="p-3 font-bold text-slate-800">${escapeHtml(title)}</td>
+        <td class="p-3 text-center">${info.completed} / ${info.max}</td>
+        <td class="p-3 text-center font-extrabold text-sky-800">${info.score.toFixed(2)} / ${info.max}</td>
+        <td class="p-3 text-right no-print">
+          <button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">
+            Түвшин рүү орох
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+
+  container.innerHTML = `
+    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold text-sky-700 uppercase">ГҮЙЦЭТГЭЛИЙН НЭГДСЭН ТАЙЛАН</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">6-р анги: Хүчиллэг ба суурилаг шинж</h2>
+          <p class="text-xs text-slate-600 mt-1">
+            Сурагч: <b>${escapeHtml(sessionInfo.ner)}</b> ${sessionInfo.angi ? "(" + escapeHtml(sessionInfo.angi) + ")" : ""}
+            ${sessionInfo.email ? " • " + escapeHtml(sessionInfo.email) : ""}
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-2xl border ${gradeColor} text-right">
+            <div class="text-[11px] font-bold">ҮНЭЛГЭЭ (${pct}%)</div>
+            <div class="text-sm sm:text-base font-extrabold">${gradeText}</div>
+          </div>
+          <button onclick="window.print()" class="no-print px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+            🖨️ Тайлан хэвлэх
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 text-left">
+              <th class="p-3">Түвшин</th>
+              <th class="p-3 text-center">Гүйцэтгэсэн</th>
+              <th class="p-3 text-center">Авсан оноо</th>
+              <th class="p-3 text-right no-print">Үйлдэл</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+          <tfoot>
+            <tr class="bg-sky-50 font-extrabold text-slate-900">
+              <td class="p-3">НИЙТ ДҮН</td>
+              <td class="p-3 text-center">${Object.values(totals.levels).reduce((a, b) => a + b.completed, 0)} / 24</td>
+              <td class="p-3 text-center text-sky-900 text-base">${totals.total.toFixed(2)} / 24.00</td>
+              <td class="p-3 no-print"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ------------- НЭВТРЭХ БА ЭХЛҮҮЛЭХ -------------
+function openStudentModal() {
+  const guard = document.getElementById("auth-guard-screen");
+  if (guard) guard.classList.remove("hidden");
+}
+
+function closeStudentModal() {
+  const guard = document.getElementById("auth-guard-screen");
+  if (guard) guard.classList.add("hidden");
+}
+
+function continueAsGuest() {
+  if (!sessionInfo.ner) sessionInfo.ner = "Зочин сурагч";
+  closeStudentModal();
+  unlockAndStart();
+}
+
+function submitDirectLogin() {
+  const angi = (document.getElementById("direct-angi")?.value || "").trim();
+  const ner = (document.getElementById("direct-ner")?.value || "").trim();
+  const email = (document.getElementById("direct-email")?.value || "").trim().toLowerCase();
+  if (!angi) { alert("Анги, бүлгээ оруулна уу! (Жишээ: 6а)"); return; }
+  if (!ner) { alert("Овог, нэрээ оруулна уу!"); return; }
+  if (!email.endsWith("@moes.edu.mn")) { alert("Зөвхөн @moes.edu.mn төгсгөлтэй имэйл хаягаа оруулна уу!"); return; }
+
+  sessionInfo.angi = angi;
+  sessionInfo.ner = ner;
+  sessionInfo.email = email;
+  try {
+    localStorage.setItem("khimi_platform_session", JSON.stringify({ angi, ner, email }));
+  } catch (e) {}
+  unlockAndStart();
+}
+
+function readStorageSession() {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const val = localStorage.getItem(localStorage.key(i));
+      if (val && val.startsWith("{") && val.includes('"angi"') && val.includes('"ner"')) {
+        const parsed = JSON.parse(val);
+        if (parsed && parsed.angi && (parsed.email || parsed.isTeacher)) return parsed;
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+
+function unlockAndStart() {
+  closeStudentModal();
+  const labelText = sessionInfo.angi ? `${sessionInfo.ner} (${sessionInfo.angi})` : (sessionInfo.ner || "Зочин сурагч");
+  const el = document.getElementById("student-label");
+  if (el) el.textContent = labelText;
+
+  renderLab();
+  renderNeutralization();
+  shuffleAllOptions();
+  loadSavedProgress();
+  renderWorksheet();
+  renderSummary();
+}
+
+function bootstrapPage() {
+  try {
+    if (window.location.hash && window.location.hash.includes("session=")) {
+      const raw = decodeURIComponent(window.location.hash.split("session=")[1]);
+      sessionInfo = Object.assign(sessionInfo, JSON.parse(raw));
+    }
+  } catch (e) {}
+
+  if (!sessionInfo.angi) {
+    const stored = readStorageSession();
+    if (stored) sessionInfo = Object.assign(sessionInfo, stored);
+  }
+
+  unlockAndStart();
+}
+
+window.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "INIT_SESSION") {
+    const p = event.data.payload || event.data;
+    sessionInfo = Object.assign(sessionInfo, p);
+    unlockAndStart();
+  }
+});
+
+bootstrapPage();
+</script>
+</body>
+</html>

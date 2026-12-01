@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Максвелл-Больцманы тархалт ба Химийн кинетик</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 7: Физик хими (Кинетик)</span>
+          <span>•</span>
+          <span>СҮД 11.4.3 (11.8.1а, 11.8.1б, 11.8.1в)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Максвелл–Больцманы тархалт, Идэвхжлийн энерги ба Катализ
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>📈</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: МАКСВЕЛЛ-БОЛЬЦМАНЫ МУРУЙ + ЖИЖИГ ХЭСЭГ + КАТАЛИЗАТОР/ИНГИБИТОР -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Максвелл–Больцманы тархалт, Жижиг хэсгүүд ба Катализ / Ингибитор
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.8.1б • Температур ба концентрацийг 2 тийш ижил хэмжээгээр нэмж/хасч, мөн Катализатор ба Ингибиторын нөлөөг харьцуулаарай</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetLab1All()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition shrink-0">
+            🔄 Анхны төлөв (300K, 1.0×)
+          </button>
+        </div>
+
+        <!-- Хурдан туршилтын товчууд -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">T &amp; C турших:</span>
+            <button type="button" onclick="applyLab1Preset('tcool')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-sky-300 bg-sky-50 text-sky-900 hover:bg-sky-100 transition">❄️ T↓ (150 K)</button>
+            <button type="button" onclick="applyLab1Preset('base')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200 transition">⚖️ Анхны (300 K, 1.0×)</button>
+            <button type="button" onclick="applyLab1Preset('heat')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-rose-300 bg-rose-50 text-rose-900 hover:bg-rose-100 transition">🔥 T↑ (450 K)</button>
+            <button type="button" onclick="applyLab1Preset('clow')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition">💧 C↓ (0.4×)</button>
+            <button type="button" onclick="applyLab1Preset('conc')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-400 bg-indigo-100 text-indigo-950 hover:bg-indigo-200 transition">🧪 C↑ (1.6×)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Босго энерги (Eₐ):</span>
+            <button type="button" onclick="setLab1Regime('none')" id="l1r-none" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-800 bg-slate-900 text-white transition">⚪ Катализаторгүй (Eₐ)</button>
+            <button type="button" onclick="setLab1Regime('cat')" id="l1r-cat" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-400 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition">⚡ Катализатортай (Ecat &lt; Eₐ)</button>
+            <button type="button" onclick="setLab1Regime('inh')" id="l1r-inh" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100 transition">🛡️ Ингибитортой (Einh &gt; Eₐ)</button>
+            <button type="button" onclick="toggleLab1Cat()" id="l1-cat-btn" class="hidden">toggle</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <canvas id="lab1-canvas" width="480" height="275" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold px-1">
+              <span class="inline-flex items-center gap-1.5 text-sky-300"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span> Энгийн хэсэг (E &lt; Босго)</span>
+              <span id="l1-legend-active" class="inline-flex items-center gap-1.5 text-rose-300"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Идэвхтэй хэсэг (E ≥ Eₐ)</span>
+              <span class="text-slate-400">--- Анхны муруй (300K, 1.0×)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <div class="flex justify-between text-xs font-extrabold text-amber-300 mb-1">
+                  <span>🌡️ Температур (100–500 K):</span>
+                  <span id="l1-t-lbl">300 K (27°C)</span>
+                </div>
+                <input type="range" id="l1-t-slider" min="100" max="500" step="25" value="300" oninput="onLab1Slider()" class="w-full accent-amber-400 cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-400 mt-0.5"><span>-200 K (100K)</span><span>Анхны 300K</span><span>+200 K (500K)</span></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-extrabold text-indigo-300 mb-1">
+                  <span>🧪 Концентраци (0.2–1.8×):</span>
+                  <span id="l1-c-lbl">1.0× (45 хэсэг)</span>
+                </div>
+                <input type="range" id="l1-c-slider" min="0.2" max="1.8" step="0.2" value="1.0" oninput="onLab1Slider()" class="w-full accent-indigo-400 cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-400 mt-0.5"><span>-0.8× (0.2×)</span><span>Анхны 1.0×</span><span>+0.8× (1.8×)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">🔍 Юу өөрчлөгдөж, юу тогтмол үлдэв?</div>
+              <div id="l1-active-pct" class="hidden"></div>
+              <div id="l1-status-cards" class="grid grid-cols-2 gap-2 text-xs"></div>
+              <div id="l1-explain-box" class="rounded-xl bg-white border border-sky-200 p-3 text-xs text-slate-800 leading-relaxed font-semibold"></div>
+            </div>
+            <div id="l1-usage-box" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-slate-800 space-y-1.5 leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: САВ ДОТОРХ БОДИТ МӨРГӨЛДӨӨН БА ГЕТЕРОГЕН КАТАЛИЗ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Сав доторх ашигтай мөргөлдөөн ба Гетероген катализ
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.8.1в • Больцманы муруй дээрх идэвхтэй хэсгүүд сав дотор хэрхэн мөргөлдөж урвалд ордогийг хараарай</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleLab2Surface()" id="l2-surf-btn"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">
+            🧱 Катализатор гадаргуу (OFF)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-2">
+            <canvas id="lab2-canvas" width="420" height="190" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="flex justify-between text-[11px] font-bold text-slate-300 px-1">
+              <span>🔵 Эх бодис</span>
+              <span>🔴 Идэвхтэй хэсэг (E ≥ Eₐ)</span>
+              <span>🟢 Бүтээгдэхүүн</span>
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l2-surf-desc" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-1.5 text-slate-800">
+              <div class="font-extrabold text-indigo-950 text-sm">💥 Чөлөөт мөргөлдөөн (Катализаторгүй):</div>
+              <p>Сав доторх олон молекулаас зөвхөн Больцманы муруйн <b>E ≥ Eₐ</b> бүсэд байгаа улаан бөмбөлгүүд мөргөлдөхдөө урвалд орж ногоон бүтээгдэхүүн үүсгэнэ.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3">
+                <div class="font-extrabold text-rose-950">🔥 Температур ↑</div>
+                <p class="text-slate-700 mt-0.5">Мөргөлт хурдсах + улаан идэвхтэй хэсэг олширно.</p>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+                <div class="font-extrabold text-emerald-950">🧱 Гетероген катализ</div>
+                <p class="text-slate-700 mt-0.5"><b>Адсорбци → Урвал → Десорбци</b> замаар Eₐ бууруулна.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Урвалын хурд ба Eₐ</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Больцманы муруйн шинж</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">T, C ба Больцманы муруй</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Катализ ба Учирлан тайлбарлах</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 12 ДААЛГАВАР
+              </span>
+              <button type="button" id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллах
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Буруу хариулсан ч онолыг уншаад нөхөх 4 асуултаар оноогоо бүрэн авах боломжтой!
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button type="button" onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Гүйцэтгэлийн түвшин бүрийн дүн (Түвшин бүр 12 оноо)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            48 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Урвалын хурд ба Eₐ",
+      title: "ГТ I түвшин: Идэвхжлийн энерги, Катализ ба Мөргөлдөлтийн үндэс",
+      criteria: "СЗ 11.8.1а • СҮД 11.4.3 (ГТ-I): Урвалын хурд, идэвхжлийн энерги (Eₐ), катализ ба ашигтай мөргөлдөлтийн нөхцөлийг тодорхойлох.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Идэвхжлийн энерги (Eₐ) гэж юу вэ?",
+          options: [
+            "Урвалын эх бодис ба бүтээгдэхүүн бодисын нийт дулааны зөрүүг илэрхийлдэг энтальпийн утга",
+            "Эх бодисын молекулууд урвалд орохын тулд давах ёстой хамгийн бага энергийн босго",
+            "Урвал явагдаж буй савны доторх хийн молекулуудын дундаж нийлбэр температур",
+            "Урвалын үр дүнд үүссэн бүтээгдэхүүн бодисын нийт молийн массын хэмжээ"
+          ],
+          correct: 1,
+          explain: "Eₐ = молекулууд урвалд ороход шаардагдах хамгийн бага кинетик энерги."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] Мөргөлдөлт бүр химийн урвал үүсгэдэггүй, зөвхөн 'ашигтай мөргөлдөлт' урвалд хүргэдэг. Ашигтай мөргөлдөлтийн 2 нөхцөл аль нь вэ?",
+          options: [
+            "Бодисууд маш удаан хөдөлж, их масстай байх үед хүчтэй түлхэлцэх",
+            "Хүйтэн орчинд, гэрлийн тусгалд зөвхөн шингэн төлөвт оршиж байх",
+            "E ≥ Eₐ хангалттай энергитэй БА орон зайн зөв чиглэлтэй мөргөлдөх",
+            "Савны ханыг аль болох олон удаа мөргөж даралтыг огцом өсгөх"
+          ],
+          correct: 2,
+          explain: "Зөвхөн E ≥ Eₐ ба зөв чиглэлтэй мөргөлт нь шинэ бодис үүсгэнэ."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Урвалын хурдны тодорхойлолтыг нөхнө үү.",
+          segments: [
+            "Химийн урвалын хурд нь нэгж хугацаанд эх бодис эсвэл бүтээгдэхүүний ",
+            { blankId: 0, options: ["молийн масс", "концентраци (тоо хэмжээ)", "протоны тоо"], correct: "концентраци (тоо хэмжээ)" },
+            "-ийн өөрчлөлтийг ",
+            { blankId: 1, options: ["температурт", "даралтад", "хугацаанд"], correct: "хугацаанд" },
+            " хувааснаар илэрхийлэгдэнэ."
+          ],
+          explain: "v = Δc / Δt (моль/(л·с))."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Кинетикийн үндсэн ойлголтуудыг харгалзуулна уу.",
+          pairs: [
+            { left: "Идэвхжлийн энерги (Eₐ)", right: "Урвал эхлэхэд шаардагдах хамгийн бага энерги" },
+            { left: "Катализатор", right: "Урвалд зарцуулагдахгүйгээр Eₐ-г бууруулж хурдасгадаг бодис" },
+            { left: "Ашигтай мөргөлдөлт", right: "E ≥ Eₐ ба зөв байрлалтай мөргөлт" }
+          ],
+          explain: "Эдгээр 3 ойлголт нь 11.8.1а-ийн үндэс юм."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Концентрацийг ихэсгэхэд урвалын хурд өсдөг нь юутай холбоотой вэ?",
+          options: [
+            "Молекулуудын идэвхжлийн энергийн босго (Eₐ) тэг болж буурдагтай",
+            "Урвалын явцад системийн температур өөрөө огцом өсдөгтэй",
+            "Эх бодисын молекулууд орон зайд томорч хүндэрдэгтэй",
+            "Нэгж эзлэхүүн дэх молекулын тоо олширч мөргөлтийн давтамж өсдөгтэй"
+          ],
+          correct: 3,
+          explain: "Их концентраци = их нягт = илүү олон мөргөлт."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Урвал эхэлсний дараа хугацаа өнгөрөх тусам урвалын хурд яагаад буурдаг вэ?",
+          options: [
+            "Урвалд оролцож буй катализатор элэгдэж бүрэн алга болдог тул",
+            "Эх бодисын концентраци багасч мөргөлтийн давтамж буурдаг тул",
+            "Урвалын идэвхжлийн энерги хугацаанаас хамааран хязгааргүй өсдөг тул",
+            "Үүссэн бүтээгдэхүүн бодис агаарт дэгдэж ууршдаг тул"
+          ],
+          correct: 1,
+          explain: "Эх бодис зарцуулагдах тусам мөргөлдөх жижиг хэсэг цөөрнө."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Хийн урвалын даралтыг ихэсгэхэд урвалын хурд хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "Багасна, учир нь хийн молекулууд шахагдаж хөдөлгөөн нь саардаг",
+            "Өөрчлөгдөхгүй, учир нь даралт зөвхөн хатуу бодист нөлөөлдөг",
+            "Өснө, учир нь концентраци ихэссэнтэй ижил мөргөлтийн давтамж олширно",
+            "Тэг болно, учир нь молекулууд савны хананд наалдаж зогсоно"
+          ],
+          correct: 2,
+          explain: "Даралт ↑ → хийн молекулууд ойртоно → мөргөлт ↑."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Катализаторын үүргийг нөхнө үү.",
+          segments: [
+            "Катализатор нь урвалыг ",
+            { blankId: 0, options: ["өндөр Eₐ-тай замаар", "бага идэвхжлийн энергитэй (Eₐ↓) өөр замаар", "температурыг өсгөх замаар"], correct: "бага идэвхжлийн энергитэй (Eₐ↓) өөр замаар" },
+            " явуулж хурдасгадаг ба урвалын эцэст ",
+            { blankId: 1, options: ["бүрэн устна", "бүтээгдэхүүнд шингэнэ", "химийн хувьд өөрчлөгдөхгүй үлдэнэ"], correct: "химийн хувьд өөрчлөгдөхгүй үлдэнэ" },
+            "."
+          ],
+          explain: "Катализатор Eₐ-г бууруулдаг ч өөрөө зарцуулагдахгүй."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Хатуу бодис + шингэн хүчлийн урвалд хатуу бодисыг нунтаглавал юу өсөх вэ?",
+          options: [
+            "Хүрэлцэх гадаргуугийн талбай ба мөргөлтийн давтамж",
+            "Шингэний концентраци ба уусмалын эзлэхүүн",
+            "Урвалын идэвхжлийн энерги ба дулааны эффект",
+            "Хатуу бодисын атомын масс ба нягт"
+          ],
+          correct: 0,
+          explain: "Нунтаг → гадаргуугийн талбай их → хурд өснө."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Eₐ ихтэй урвал ба Eₐ багатай урвалын аль нь өрөөний температурт ХУРДАН явагдах вэ?",
+          options: [
+            "Eₐ ихтэй урвал, учир нь илүү их дулааны энерги ялгаруулдаг",
+            "Eₐ багатай урвал, учир нь илүү олон молекул босгыг давж чадна",
+            "Хоёр урвал өрөөний температурт яг ижил хурдтай явагдана",
+            "Аль нь ч өрөөний температурт явагдах боломжгүй"
+          ],
+          correct: 1,
+          explain: "Босго нам байх тусам давах молекул олон байна."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] Гомоген катализ ба Гетероген катализын ялгаа юу вэ?",
+          options: [
+            "Гомоген катализ нь зөвхөн хатуу бодисын хооронд явагддаг урвал юм",
+            "Гетероген катализад ямар ч катализатор ашиглах шаардлагагүй байдаг",
+            "Хоёулаа ижил төлөвт оршдог тул физик шинж чанараараа ялгаагүй",
+            "Гомогенд катализатор ба эх бодис ижил төлөвт, гетерогенд ялгаатай төлөвт оршино"
+          ],
+          correct: 3,
+          explain: "Жишээ нь Габер дахь хатуу Fe ба хийн N₂/H₂ нь гетероген катализ."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Энзим (фермент) гэж юу вэ?",
+          options: [
+            "Урвалыг удаашруулж хүнсийг хадгалдаг хүчтэй хүчлийн төрлийн бодис",
+            "Аж үйлдвэрийн өндөр температурт ашигладаг цэвэр металл ион",
+            "Амьд организм дахь уургийн гаралтай биологийн катализатор",
+            "Усны молекулыг хөлдөөж урвалыг зогсоодог органик уусгагч"
+          ],
+          correct: 2,
+          explain: "Ферментүүд биеийн 37°C-д урвалыг сая дахин хурдасгадаг."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Больцманы муруйн шинж",
+      title: "ГТ II түвшин: Максвелл–Больцманы тархалтын муруйн үндсэн шинж чанар",
+      criteria: "СЗ 11.8.1б • СҮД 11.4.3 (ГТ-II): Максвелл-Больцманы тархалтын муруйн тэнхлэг, эхлэлийн цэг, талбай ба Eₐ босгыг уншиж тайлбарлах.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Максвелл–Больцманы тархалтын графикийн хэвтээ (X) ба босоо (Y) тэнхлэг дээр юу юу байрладаг вэ?",
+          options: [
+            "X = Урвалын үргэлжлэх хугацаа; Y = Урвалд орсон бодисын нийт масс",
+            "X = Молекулуудын кинетик энерги; Y = Тухайн энергитэй молекулуудын тоо (эзлэх хувь)",
+            "X = Системийн даралт; Y = Хийн эзэлж буй нийт эзлэхүүн",
+            "X = Орчны температур; Y = Уусмалын молийн концентраци"
+          ],
+          correct: 1,
+          explain: "Больцманы муруй нь энергиэр молекулууд хэрхэн тархсаныг харуулна."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Яагаад Максвелл–Больцманы муруй заавал (0, 0) эхлэлийн цэгээс эхэлдэг вэ?",
+          options: [
+            "Туршилтыг заавал 0°C температурт эхлүүлдэг стандарт дүрэмтэй тул",
+            "Идэвхжлийн энерги анхны мөчид тэгтэй тэнцүү байдаг учраас",
+            "Тэг (0) кинетик энергитэй, огт хөдөлдөггүй молекул байхгүй тул",
+            "Бүх молекул анхнаасаа ижил өндөр хурдтай байдаг учраас"
+          ],
+          correct: 2,
+          explain: "Бүх молекул тасралтгүй хөдөлж байдаг тул E=0 үед тоо нь 0 байна."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Муруйн баруун төгсгөл ба доорх нийт талбайн утгыг нөхнө үү.",
+          segments: [
+            "Максвелл–Больцманы муруйн доорх нийт талбай нь систем дэх ",
+            { blankId: 0, options: ["идэвхжлийн энергитэй", "даралттай", "нийт молекулын тоотой"], correct: "нийт молекулын тоотой" },
+            " тэнцүү. Баруун талын сүүл нь X тэнхлэгт ойртох боловч хэзээ ч хүрч ",
+            { blankId: 1, options: ["дээш огцом өснө", "огтлолцохгүй (тэг болохгүй)", "сөрөг болно"], correct: "огтлолцохгүй (тэг болохгүй)" },
+            "."
+          ],
+          explain: "Хамгийн их энергитэй цөөн молекул үргэлж байх тул муруй X тэнхлэгт хүрэхгүй сунана."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Муруйн хамгийн өндөр оройн цэгт харгалзах энерги юуг илэрхийлдэг вэ?",
+          options: [
+            "Урвал явагдахад шаардагдах хамгийн их идэвхжлийн энерги (Eₐ)",
+            "Систем дэх ганцхан молекулын авч чадах хамгийн дээд энерги",
+            "Бүх молекул зогссон үеийн тэг кинетик энергийн утга",
+            "Хамгийн олон молекул эзэмшиж буй (хамгийн магадлалт) энерги"
+          ],
+          correct: 3,
+          explain: "Муруйн орой нь хамгийн их тархсан энергийг заана."
+        },
+        {
+          id: "II_5", type: "mcq",
+          text: "5. [Сонгох] График дээр Eₐ босоо шугамын БАРУУН ТАЛД байгаа будагдсан талбай юуг илэрхийлдэг вэ?",
+          options: [
+            "Идэвхжлийн энергиэс их буюу тэнцүү (E ≥ Eₐ) энергитэй, урвалд орох чадвартай молекулуудын тоо",
+            "Урвалд орох хангалттай энергигүй тул мөргөлдөөд буцаж ойх молекулууд",
+            "Урвалд нэмж өгсөн катализаторын нийт масс ба концентраци",
+            "Урвал явагдаж буй битүү савны нийт эзлэхүүн ба даралт"
+          ],
+          correct: 0,
+          explain: "Зөвхөн Eₐ-ийн баруун талд орших молекулууд урвалд орох хангалттай энергитэй."
+        },
+        {
+          id: "II_6", type: "match",
+          text: "6. [Харгалзуулах] Больцманы муруйн хэсгүүдийг утгатай нь харгалзуулна уу.",
+          pairs: [
+            { left: "Муруйн доорх нийт талбай", right: "Сав дахь нийт молекулын тоо" },
+            { left: "Eₐ шугамын баруун талын талбай", right: "Урвалд ороход хангалттай энергитэй (E ≥ Eₐ) молекулууд" },
+            { left: "Муруйн оргил (пик)", right: "Хамгийн их тархсан энергийн утга" }
+          ],
+          explain: "Эдгээр 3 хэсгийг ялгаж уншиж чаддаг байх нь СҮД 11.4.3-ийн гол шаардлага юм."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] Ижил температурт муруй яагаад тэгш хэмтэй хонх биш, баруун тийш сунасан (асимметрик) байдаг вэ?",
+          options: [
+            "Температур нь үргэлж хасах утгатай байдагтай холбоотой",
+            "Энергийн доод хязгаар 0 байдаг бол дээд хязгаар хязгааргүй учраас",
+            "Савны доторх бүх молекул яг ижил хурдтай хөдөлдөг тул",
+            "Графикийг зурах үед тэнхлэгийн масштаб буруу авснаас"
+          ],
+          correct: 1,
+          explain: "Кинетик энерги 0-ээс бага байх боломжгүй, харин ихсэх дээд хязгааргүй."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Хэрэв Eₐ шугам муруйн оройгоос нэлээд баруун талд байрлаж байвал урвал ямар хурдтай байх вэ?",
+          options: [
+            "Маш хурдан явагдана, учир нь молекулууд их энерги хуримтлуулна",
+            "Урвал тэр дороо дэлбэрч, бүх эх бодис хормын дотор дуусна",
+            "Маш удаан явагдана, учир нь E ≥ Eₐ молекулын хувь маш бага тул",
+            "Урвалын хурд Eₐ-ийн байрлалаас огт хамаарахгүй хэвээр байна"
+          ],
+          correct: 2,
+          explain: "Зөвхөн цөөхөн молекул босгыг давж чадах тул урвал удаан."
+        },
+        {
+          id: "II_9", type: "fill",
+          text: "9. [Нөхөх] Ашигтай мөргөлтийн эзлэх хувийг нөхнө үү.",
+          segments: [
+            "Нийт мөргөлдөж буй молекулуудын зөвхөн ",
+            { blankId: 0, options: ["0 энергитэй", "хамгийн удаан", "E ≥ Eₐ талбайд багтах"], correct: "E ≥ Eₐ талбайд багтах" },
+            " хэсэг нь л урвалд орох энергийн шаардлагыг хангана."
+          ],
+          explain: "Босго давсан хэсэг л урвалд орно."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] 20°C температурт нийт молекулын 100% нь ижил кинетик энергитэй байдаг уу?",
+          options: [
+            "Тийм, бүх молекул яг ижил кинетик энергитэй хөдөлнө",
+            "Тийм, бүгд тэг кинетик энергитэйгээр хөдөлгөөнгүй оршино",
+            "Тийм, бүх 100% молекул Eₐ-аас их энергитэй байдаг",
+            "Үгүй, маш цөөн нь өндөр энергитэй, дийлэнх нь дунд ба бага энергитэй тархсан байна"
+          ],
+          correct: 3,
+          explain: "Энэ тархалтыг л Максвелл–Больцманы муруй харуулдаг."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Урвалын идэвхжлийн энерги Eₐ-г томруулбал муруйн доорх баруун талын талбай яах вэ?",
+          options: [
+            "Багасна, учир нь илүү өндөр энергитэй молекулууд цөөн байдаг",
+            "Ихэснэ, учир нь босго давсан молекулын тоо нэмэгдэнэ",
+            "Өөрчлөгдөхгүй, учир нь муруй өөрөө хөдлөөгүй",
+            "Муруйн доорх нийт талбай 2 дахин өснө"
+          ],
+          correct: 0,
+          explain: "Eₐ баруун тийш шилжихэд баруун талд үлдэх талбай жижигэрнэ."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] Сав дахь молекулын тоог хэвээр хадгалж, температурыг өөрчилбөл муруйн доорх нийт талбай яах вэ?",
+          options: [
+            "Температур өсөхөд муруйн доорх нийт талбай 2 дахин өснө",
+            "Яг хэвээр (тогтмол) үлдэнэ, учир нь нийт молекулын тоо өөрчлөгдөөгүй",
+            "Температур өсөхөд муруйн доорх нийт талбай 2 дахин багасна",
+            "Өндөр температурт нийт талбай тэг болж агшина"
+          ],
+          correct: 1,
+          explain: "Молекулын тоо өөрчлөгдөөгүй тул муруйн доорх нийт талбай тэнцүү үлдэнэ."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "T, C ба Больцманы муруй",
+      title: "ГТ III түвшин: Температур ба Концентраци өөрчлөхөд Муруй ба Хурд өөрчлөгдөх",
+      criteria: "СЗ 11.8.1б, 11.8.1в • СҮД 11.4.3 (ГТ-III): T₁ → T₂ болоход Больцманы муруйн хэлбэр ба E ≥ Eₐ талбай хэрхэн өөрчлөгдөхийг, мөн концентрацийн нөлөөг тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Температурыг T₁-ээс T₂ болгож ӨСГӨХӨД (T₂ > T₁) Максвелл–Больцманы муруйн орой яаж өөрчлөгддөг вэ?",
+          options: [
+            "Орой нь дээшилж, зүүн тийш (бага энерги рүү) шилжин нарийсна",
+            "Орой нь ДООШИЛЖ, БАРУУН тийш шилжих ба муруй хавтгайран сунана",
+            "Муруй огт хөдлөхгүй, харин Eₐ шугам зүүн тийш шилжинэ",
+            "Муруйн орой өөрчлөгдөхгүй, зөвхөн босоо чиглэлд 2 дахин өснө"
+          ],
+          correct: 1,
+          explain: "Нийт талбай тогтмол тул дундаж энерги баруун тийш шилжихэд орой нь доошилно!"
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Температурыг 10°C-аар (жишээ нь 20°C → 30°C) нэмэгдүүлэхэд урвалын хурд ойролцоогоор 2 дахин өсдөгийн ГОЛ шалтгаан юу вэ?",
+          options: [
+            "Зөвхөн мөргөлдөх давтамжийн тоо яг 2 дахин өсдөгтэй холбоотой",
+            "Урвалын идэвхжлийн энерги (Eₐ) 2 дахин буурдагтай холбоотой",
+            "E ≥ Eₐ энергитэй молекулын тоо (баруун талын талбай) ОГЦОМ нэмэгддэгтэй холбоотой",
+            "Систем дэх нийт молекулын тоо 2 дахин өсдөгтэй холбоотой"
+          ],
+          correct: 2,
+          explain: "10°C өсөхөд хурд ~2 дахин өсөх нь голчлон E ≥ Eₐ талбай томорсны үр дүн юм."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Концентрацийг 2 дахин ихэсгэхэд Больцманы муруйд гарах өөрчлөлтийг нөхнө үү.",
+          segments: [
+            "Концентрацийг 2 дахин ихэсгэхэд температур хэвээр тул муруйн орой ",
+            { blankId: 0, options: ["доошилно", "баруун тийш шилжихгүй, зөвхөн босоо өндөр (нийт талбай) 2 дахин өснө", "огт өөрчлөгдөхгүй"], correct: "баруун тийш шилжихгүй, зөвхөн босоо өндөр (нийт талбай) 2 дахин өснө" },
+            ". Тиймээс E ≥ Eₐ талбайн ",
+            { blankId: 1, options: ["хувь 100% болно", "тоо багасна", "тоо 2 дахин өсч, эзлэх хувь хэвээр үлдэнэ"], correct: "тоо 2 дахин өсч, эзлэх хувь хэвээр үлдэнэ" },
+            "."
+          ],
+          explain: "Концентраци нь дундаж энергийг өөрчлөхгүй, зөвхөн нийт молекулын тоог өсгөнө."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Температурыг БУУРУУЛАХАД (хөргөхөд) Больцманы муруй ямар болох вэ?",
+          options: [
+            "Орой нь доошилж, баруун тийш сунах ба E ≥ Eₐ талбай томорно",
+            "Нийт талбай тэг болж, бүх молекул хөдөлгөөнгүй зогсоно",
+            "Eₐ босоо шугам зүүн тийш шилжиж урвалыг хурдасгана",
+            "Орой нь ДЭЭШИЛЖ, ЗҮҮН тийш шилжих ба E ≥ Eₐ талбай эрс багасна"
+          ],
+          correct: 3,
+          explain: "Хөргөхөд молекулууд удааширч бага энерги рүү бөөгнөрнө."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Нөхцөлийн өөрчлөлтийг Больцманы муруй ба хурдтай харгалзуулна уу.",
+          pairs: [
+            { left: "Температур өсгөх (T↑)", right: "Муруйн орой баруун-доош шилжин, E ≥ Eₐ хувь огцом өснө" },
+            { left: "Концентраци өсгөх (C↑)", right: "Оройн байрлал хэвээр, муруй дээшилж нийт мөргөлт өснө" },
+            { left: "Температур бууруулах (T↓)", right: "Муруйн орой зүүн-дээш шилжин, E ≥ Eₐ хувь буурна" }
+          ],
+          explain: "T ба C хоёрын муруйд үзүүлэх нөлөөг ялгах чадвар маш чухал!"
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Хоол хүнсийг хөргөгчинд (4°C) хадгалахад яагаад удаан мууддаг вэ?",
+          options: [
+            "Температур бага тул E ≥ Eₐ энергитэй молекулын хувь багасаж муудах урвал удааширна",
+            "Хөргөгч доторх бүх биологийн катализаторыг бүрэн устгадаг тул",
+            "Хөргөгчинд агаар болон хүчилтөрөгчийн хий огт байдаггүй тул",
+            "Хүйтэнд хүнсний бодисын молийн масс болон эзлэхүүн буурдаг тул"
+          ],
+          correct: 0,
+          explain: "T↓ → идэвхтэй мөргөлтийн хувь огцом буурна."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] T₁ ба T₂ хоёр температурын муруй өгөгдөв. Хэрэв T₂ муруйн орой нь T₁-ээс намхан бөгөөд баруун талдаа байвал аль температур их вэ?",
+          options: [
+            "T₁ > T₂, учир нь өндөр оройтой муруй нь их температурт харгалзана",
+            "T₂ > T₁, учир нь баруун-доош шилжсэн муруй нь их температурт харгалзана",
+            "T₁ = T₂, учир нь хоёр муруйн доорх нийт талбай тэнцүү байна",
+            "Идэвхжлийн энерги Eₐ өгөгдөөгүй тул тодорхойлох боломжгүй"
+          ],
+          correct: 1,
+          explain: "Баруун-доош шилжсэн муруй нь илүү өндөр температурт харгалзана."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] Температур өсгөхөд урвалын идэвхжлийн энерги (Eₐ) өөрчлөгддөг үү?",
+          options: [
+            "Тийм, температур өсөхөд Eₐ босго шугам зүүн тийш шилжин буурна",
+            "Тийм, температур өсөхөд Eₐ босго шугам баруун тийш шилжин өснө",
+            "Үгүй, Eₐ нь тухайн урвалын шинж тул температураас хамаарахгүй (молекулын энерги л өснө)",
+            "Өндөр температурт урвалын идэвхжлийн энерги тэг болдог"
+          ],
+          correct: 2,
+          explain: "T өсөхөд Eₐ буурдаггүй, харин Eₐ-аас их энергитэй молекулын тоо өсдөг!"
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Урвалын хурдад температурын нөлөө яагаад концентрацийнхаас хүчтэй байдгийг нөхнө үү.",
+          segments: [
+            "Концентраци өсөхөд зөвхөн ",
+            { blankId: 0, options: ["идэвхжлийн энерги", "нийт мөргөлтийн давтамж", "температур"], correct: "нийт мөргөлтийн давтамж" },
+            " өсдөг бол температур өсөхөд мөргөлтийн давтамжаас гадна E ≥ Eₐ ",
+            { blankId: 1, options: ["молийн масс", "ашигтай мөргөлтийн хувь", "цөмийн цэнэг"], correct: "ашигтай мөргөлтийн хувь" },
+            " огцом өснө."
+          ],
+          explain: "Хоёр хүчин зүйл зэрэг өсдөг тул температур хамгийн хүчтэй нөлөөлнө."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] График дээр хоёр урвалж бодисын концентрацийг 2 дахин бууруулбал нийт мөргөлтийн давтамж ба E ≥ Eₐ хувь яах вэ?",
+          options: [
+            "Нийт мөргөлтийн давтамж болон E ≥ Eₐ эзлэх хувь хоёулаа 2 дахин өснө",
+            "Нийт мөргөлтийн давтамж хэвээр үлдэж, E ≥ Eₐ эзлэх хувь 0 болно",
+            "Нийт мөргөлтийн давтамж ба E ≥ Eₐ хувийн аль нь ч өөрчлөгдөхгүй",
+            "Нийт мөргөлтийн давтамж буурна; харин E ≥ Eₐ хувь (%) өөрчлөгдөхгүй"
+          ],
+          correct: 3,
+          explain: "Хувь (%) нь зөвхөн температур ба Eₐ-аас хамаарна."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Модны үртэс яагаад том дүнзнээс хамаагүй хурдан шатдаг вэ?",
+          options: [
+            "Үртэсний гадаргуугийн талбай их тул хүчилтөрөгчтэй мөргөлдөх давтамж олон болно",
+            "Үртэс нь дүнзнээс огт өөр химийн найрлагатай нүүрстөрөгч агуулдаг",
+            "Модыг үртэс болгон жижиглэхэд шатах урвалын Eₐ тэг болдог",
+            "Том дүнз агаар дахь хүчилтөрөгчтэй химийн урвалд огт ордоггүй"
+          ],
+          correct: 0,
+          explain: "Гадаргуугийн талбай ↑ → мөргөлтийн давтамж ↑."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Аль нь Больцманы муруйн зөв дүгнэлт вэ?",
+          options: [
+            "Температур өсөхөд бүх 100% молекул Eₐ-аас их энергитэй болж урвалд ордог",
+            "Температур өсөхөд молекулын дундаж хурд өсөх ба баруун сүүлийн молекулууд Eₐ-г давна",
+            "Муруйн хамгийн өндөр орой нь урвалын идэвхжлийн энергийг заана",
+            "Молекулын тоо тогтмол ч температур өсөхөд муруйн нийт талбай томордог"
+          ],
+          correct: 1,
+          explain: "Хамгийн өндөр температурт ч бүх молекул Eₐ-аас их энергитэй болохгүй."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Катализ ба Учирлан тайлбарлах",
+      title: "ГТ IV түвшин: Катализаторын нөлөө ба Ингибиторыг Больцманы муруйгаар тайлбарлах",
+      criteria: "СЗ 11.8.1а, 11.8.1б, 11.8.1в • СҮД 11.4.3 (ГТ-IV): Катализатор ба ингибиторын нөлөөг Максвелл-Больцманы муруй, энергийн диаграммаар учирлан тайлбарлах.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Катализатор нэмэхэд Максвелл–Больцманы тархалтын муруйд ямар өөрчлөлт гарах вэ?",
+          options: [
+            "Муруйн орой нь баруун-доош шилжин сунаж, Eₐ шугам хэвээрээ үлдэнэ",
+            "Муруйн босоо өндөр болон нийт талбай 2 дахин өсч, температур нэмэгдэнэ",
+            "Муруй өөрөө өөрчлөгдөхгүй; зөвхөн Eₐ шугам зүүн тийш (Ecat < Eₐ) шилжиж E ≥ Ecat талбай томорно",
+            "Муруй хэвээрээ үлдэж, Eₐ шугам баруун тийш шилжин идэвхтэй талбай багасна"
+          ],
+          correct: 2,
+          explain: "Катализатор молекулуудын кинетик энергийг өөрчлөхгүй, харин давах ёстой босгыг (Eₐ) намсгана!"
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Катализатор хэрхэн урвалыг хурдасгадгийг Больцманы муруйгаар холбон нөхнө үү.",
+          segments: [
+            "Катализатор нь завсрын нэгдэл үүсгэн ",
+            { blankId: 0, options: ["их идэвхжлийн энергитэй", "бага идэвхжлийн энергитэй (Ecat)", "эсрэг ΔH-тай"], correct: "бага идэвхжлийн энергитэй (Ecat)" },
+            " шинэ зам нээнэ. Иймээс Больцманы муруй дээр ",
+            { blankId: 1, options: ["муруй дээшилж", "Eₐ баруун шилжиж", "E ≥ Ecat талбай томорч"], correct: "E ≥ Ecat талбай томорч" },
+            " нэгж хугацаанд явагдах ашигтай мөргөлтийн тоо олширно."
+          ],
+          explain: "Энэ тайлбар нь ГТ IV түвшний бүрэн учирлал юм."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] Гетероген катализатор (жишээ нь автомашины яндан дахь платин/родий) ямар 3 үе шатаар ажилладаг вэ?",
+          options: [
+            "Эх бодис хайлах → Уур болж дэгдэх → Эргэж хөлдөх",
+            "Усанд уусах → Тунадас үүсгэн буух → Шүүлтүүрээр шүүгдэх",
+            "Бүрэн исэлдэх → Катализатор алга болох → Дэлбэрэх",
+            "Адсорбци (гадаргууд суух) → Гадаргуу дээр урвалдах → Десорбци (салах)"
+          ],
+          correct: 3,
+          explain: "Адсорбци → Урвал → Десорбци."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] Яагаад автомашины катализаторыг цул металл биш, сүвэрхэг тор эсвэл нарийн ширхэгтэйгээр хийдэг вэ?",
+          options: [
+            "Гадаргуугийн талбайг ихэсгэж, олон молекул зэрэг адсорбцлогдох нөхцөл бүрдүүлэх",
+            "Яндангийн нийт жинг хүндрүүлж машины тэнцвэрийг хадгалах",
+            "Урвалын идэвхжлийн энергийг (Eₐ) аль болох өндөр болгох",
+            "Хорт хийнүүдийг урвалд оруулалгүйгээр дотроо хадгалах"
+          ],
+          correct: 0,
+          explain: "Талбай их байх тусам гетероген катализатор илүү үр дүнтэй ажиллана."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Урвалын хурдыг өөрчлөх 3 аргыг Больцманы муруйтай харгалзуулна уу.",
+          pairs: [
+            { left: "Температур ↑", right: "Муруйн орой баруун-доош шилжинэ (Eₐ хэвээр)" },
+            { left: "Катализатор нэмэх", right: "Муруй хэвээр, Eₐ босоо шугам зүүн шилжинэ" },
+            { left: "Концентраци ↑", right: "Муруйн өндөр ба нийт талбай өснө (оройн X хэвээр)" }
+          ],
+          explain: "Энэ 3 ялгааг тод мэдэж байх нь шалгалтад 100% оноо авна."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] Ингибитор (жишээ нь хүнсний антиоксидант эсвэл зэврэлтийн сааруулагч) нэмэхэд Больцманы муруй ба босго энерги хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "Муруйн орой зүүн-дээш шилжиж, температур өөрөө буурна",
+            "Муруй хэвээрээ, харин босго шугам баруун тийш (Einh > Eₐ) шилжиж идэвхтэй хэсэг цөөрнө",
+            "Босго шугам зүүн тийш шилжинэ, харин нийт талбай 2 дахин багасна",
+            "Урвалын дулааны эффект (ΔH) сөрөгөөс эерэг болж солигдоно"
+          ],
+          correct: 1,
+          explain: "Ингибитор нь идэвхтэй төвийг хаах буюу илүү өндөр босготой (Einh) замд шилжүүлснээр урвалыг удаашруулдаг."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] Ингибиторыг амьдрал, үйлдвэрлэлд ямар зорилгоор өргөн ашигладаг вэ?",
+          options: [
+            "Аммиак ба хүхрийн хүчлийн үйлдвэрлэлд урвалын гарцыг 2 дахин өсгөх",
+            "Автомашины шаталтын хөдөлгүүрт түлшийг хурдан шатаах",
+            "Хүнс исэлдэж муудах, металл зэврэх, эмгэг урвалыг удаашруулах",
+            "Усны буцлах цэгийг 50°C болтол огцом бууруулах"
+          ],
+          correct: 2,
+          explain: "Хүнсний нөөшлөгч (витамин C), зэврэлтийн ингибитор, фермент саатуулах эмүүд бүгд урвал удаашруулдаг."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Түлшний хэмнэлт ба катализаторын экологийн ач холбогдлыг нөхнө үү.",
+          segments: [
+            "Үйлдвэрт катализатор хэрэглэснээр урвалыг хэт өндөр ",
+            { blankId: 0, options: ["молийн массгүйгээр", "температур ба даралтгүйгээр", "бодисгүйгээр"], correct: "температур ба даралтгүйгээр" },
+            " хурдасгаж чаддаг тул шатах түлш ба ",
+            { blankId: 1, options: ["хүчилтөрөгчийг", "усыг", "CO₂ ялгаралтыг"], correct: "CO₂ ялгаралтыг" },
+            " багасгадаг."
+          ],
+          explain: "Эрчим хүч хэмнэлт ба ногоон химийн гол зарчим."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Туршилтад: 1) 50 мл 1М HCl + 1г Mg тууз; 2) 50 мл 2М HCl + 1г Mg нунтаг. (Mg хязгаарлагч). Аль тохиолдолд H₂ хий илүү хурдан ялгарах ба нийт эзлэхүүн ямар байх вэ?",
+          options: [
+            "2-р туршилтад илүү хурдан, харин Mg-ийн масс ижил тул нийт H₂-ийн эзлэхүүн тэнцүү байна",
+            "2-р туршилтад илүү хурдан бөгөөд нийт ялгарах H₂ хийн эзлэхүүн 2 дахин их байна",
+            "1-р туршилтад илүү хурдан ялгарч, нийт хийн эзлэхүүн мөн илүү их гарна",
+            "Хүчил илүүдэл байгаа тул хоёр туршилтад ямар ч устөрөгчийн хий гарахгүй"
+          ],
+          correct: 0,
+          explain: "Концентраци↑ + гадаргуугийн талбай↑ → хурд их, харин хязгаарлагч Mg ижил 1г тул нийт H₂ ижил!"
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Хэрэв температур T₁-ээс T₂ (T₂ > T₁) болж өсөхөд катализатор МӨН нэмсэн бол E ≥ Ecat талбай яах вэ?",
+          options: [
+            "Хоёр нөлөө хоорондоо устгалцаж идэвхтэй хэсгийн тоо хэвээр үлдэнэ",
+            "Хоёр нөлөө давхцаж ашигтай мөргөлтийн тоо маш эрс өснө",
+            "Катализатор өндөр температурт урвалыг зогсооно",
+            "Зөвхөн нийт талбай багасч урвал удааширна"
+          ],
+          correct: 1,
+          explain: "Муруй ч баруун шилжинэ, босго ч зүүн шилжинэ!"
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Энергийн диаграмм дээр урвалын завсрын 2 орой харагдаж байвал энэ юуг илтгэх вэ?",
+          options: [
+            "Урвал тэнцвэрт хүрч бүрэн зогссон болохыг",
+            "Урвал экзотермээс эндотерм төлөвт шилжсэнийг",
+            "Катализаторын оролцоотой 2 үе шаттай нам Eₐ зам нээгдсэнийг",
+            "Сав доторх бүх эх бодис ууршиж алга болсныг"
+          ],
+          correct: 2,
+          explain: "Катализатор нь завсрын нэгдэл үүсгэн 2 жижиг саадтай замаар явуулдаг."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] 11-р ангийн химийн кинетикийн гол дүгнэлт аль нь вэ?",
+          options: [
+            "Зөвхөн температур өөрчлөх нь урвалын хурдад нөлөөлөх цорын ганц арга юм",
+            "Катализатор нь урвалын дулааны эффект (ΔH)-ийг өөрчилдөг гол бодис юм",
+            "Больцманы тархалтын муруй нь зөвхөн хийн бус, хатуу талстад хамаарна",
+            "Мөргөлтийн тоо (C, талбай) эсвэл E ≥ Eₐ хувийг (T, катализ) өөрчилж хурдыг удирдана"
+          ],
+          correct: 3,
+          explain: "Энэ нь СҮД 11.4.3-ийн бүрэн томьёолол юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Идэвхжлийн энерги (Eₐ) гэж юу вэ?", options: ["Урвалын дулаан ΔH", "Урвалд ороход шаардагдах хамгийн бага энергийн босго", "Молийн масс"], correct: 1, explain: "Босго энерги = Eₐ." },
+      { type: "mcq", text: "Нөхөх 2: Ашигтай мөргөлдөлт үүсэх 2 нөхцөл юу вэ?", options: ["E ≥ Eₐ ба зөв чиглэл", "Удаан ба хүнд", "Хүйтэн ба харанхуй"], correct: 0, explain: "Хангалттай энерги + зөв байрлал." },
+      { type: "mcq", text: "Нөхөх 3: Концентраци ихсэхэд хурд яагаад өсдөг вэ?", options: ["Eₐ буурах тул", "Температур өсөх тул", "Мөргөлтийн давтамж нэмэгдэх тул"], correct: 2, explain: "Олон хэсэг = олон мөргөлт." },
+      { type: "mcq", text: "Нөхөх 4: Катализатор урвалд зарцуулагддаг уу?", options: ["Тийм, бүрэн устна", "Үгүй, химийн хувьд хэвээр үлдэнэ", "Тийм, хий болно"], correct: 1, explain: "Катализатор дахин дахин ажиллана." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Больцманы муруй яагаад (0,0)-ээс эхэлдэг вэ?", options: ["Eₐ = 0 тул", "Алдаа тул", "Тэг энергитэй молекул байхгүй тул"], correct: 2, explain: "Бүх молекул хөдөлгөөнтэй." },
+      { type: "mcq", text: "Нөхөх 2: Муруйн доорх нийт талбай юуг илэрхийлдэг вэ?", options: ["Систем дэх нийт молекулын тоо", "Температур", "Даралт"], correct: 0, explain: "Нийт талбай = нийт молекул." },
+      { type: "mcq", text: "Нөхөх 3: Eₐ шугамын баруун талын талбай юуг заадаг вэ?", options: ["Урвалд орохгүй молекулыг", "E ≥ Eₐ энергитэй урвалд орох чадвартай молекулыг", "Хоосон зайг"], correct: 1, explain: "Баруун тал = идэвхтэй хэсэг." },
+      { type: "mcq", text: "Нөхөх 4: Температур өөрчлөгдөхөд муруйн нийт талбай өөрчлөгдөх үү?", options: ["Тийм, 2 дахин өснө", "Тэг болно", "Үгүй, молекулын тоо хэвээр тул талбай тэнцүү"], correct: 2, explain: "Нийт молекул тогтмол." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Температур өсөхөд Больцманы муруйн орой хаашаа шилжих вэ?", options: ["Зүүн-дээш", "Баруун-доош", "Огт хөдлөхгүй"], correct: 1, explain: "Орой намсаж баруун тийш шилжинэ." },
+      { type: "mcq", text: "Нөхөх 2: Температур өсөхөд урвалын хурд огцом өсөх гол шалтгаан юу вэ?", options: ["E ≥ Eₐ талбай (идэвхтэй хувь) огцом томордог тул", "Eₐ буурдаг тул", "Масс өсдөг тул"], correct: 0, explain: "Идэвхтэй молекулын тоо огцом нэмэгдэнэ." },
+      { type: "mcq", text: "Нөхөх 3: Концентраци 2 дахин өсөхөд муруйн орой баруун шилжих үү?", options: ["Тийм", "Тэг болно", "Үгүй, зөвхөн босоо өндөр өснө"], correct: 2, explain: "Дундаж энерги ижил тул X байрлал хэвээр." },
+      { type: "mcq", text: "Нөхөх 4: Температур өсөхөд Eₐ өөрөө багасах уу?", options: ["Тийм, тэг болно", "Үгүй, Eₐ хэвээр үлдэнэ", "2 дахин буурна"], correct: 1, explain: "Зөвхөн катализатор Eₐ-г бууруулна." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Катализатор нэмэхэд Больцманы муруйд юу өөрчлөгдөх вэ?", options: ["Муруй баруун шилжинэ", "Муруй дээшилнэ", "Муруй хэвээр, зөвхөн Eₐ шугам зүүн тийш шилжинэ"], correct: 2, explain: "Ecat < Eₐ тул босго шугам зүүн тийш шилжинэ." },
+      { type: "mcq", text: "Нөхөх 2: Гетероген катализын 3 алхам аль нь вэ?", options: ["Адсорбци → Урвал → Десорбци", "Хайлах → Буцлах → Хөлдөх", "Уусах → Шүүх"], correct: 0, explain: "Гадаргуу дээр сууж урвалдаад сална." },
+      { type: "mcq", text: "Нөхөх 3: Ингибитор гэж ямар бодисыг хэлэх вэ?", options: ["Урвалыг хурдасгагч", "Босго энергийг өсгөн урвалыг удаашруулдаг бодис", "Хүчил"], correct: 1, explain: "Ингибитор хурдыг сааруулна." },
+      { type: "mcq", text: "Нөхөх 4: Хязгаарлагч урвалжийн масс ижил үед хүчил өтгөн байвал эцсийн хийн эзлэхүүн яах вэ?", options: ["2 дахин их гарна", "Гарахгүй", "Тэнцүү хэвээр, зөвхөн илүү хурдан гарна"], correct: 2, explain: "Нийт хэмжээ нь хязгаарлагчаас хамаарна." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-р анги: Больцманы тархалт ба Кинетик",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+
+  function showToast(msg, type = "warn") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim " +
+      (type === "success"
+        ? "bg-emerald-900 text-emerald-50 border-emerald-500"
+        : "bg-amber-950 text-amber-100 border-amber-400");
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_11angi_boltz_v1_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.qStates) {
+        qStates = parsed.qStates;
+        if (parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) { qStates = {}; }
+  }
+
+  function persistState() {
+    try { localStorage.setItem(getLocalStateKey(), JSON.stringify({ qStates, currentLevel, currentMainTab })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    persistState();
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+    showToast(`🔄 ${lvl} түвшний 12 даалгаврыг шинэчиллээ. Дахин ажиллана уу!`, "success");
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    document.getElementById("btn-retake-level").classList.toggle("hidden", !hasChecked);
+    document.getElementById("btn-next-level").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map(q => renderQuestionCard(q)).join("");
+  }
+
+  function renderQuestionCard(q) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+        const isSel = st.userAns === oIdx;
+        let style = "border-slate-200 bg-white hover:border-sky-400";
+        if (st.checked) {
+          if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+          else if (isSel) style = "border-rose-400 bg-rose-50 text-rose-950";
+          else style = "border-slate-200 bg-slate-50 opacity-70";
+        } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+        return `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+          <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-sky-600" : "border-slate-400"}">
+            ${isSel ? `<span class="w-2 h-2 rounded-full bg-sky-600"></span>` : ""}
+          </span>
+          <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+        </div>`;
+      }).join("")}</div>`;
+    } else if (q.type === "fill") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      bodyHtml = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${q.segments.map(seg => {
+        if (typeof seg === "string") return `<span>${seg}</span>`;
+        const val = ansObj[seg.blankId] !== undefined ? ansObj[seg.blankId] : "";
+        const opts = seg.options.map((o, idx) => `<option value="${idx}" ${String(val) === String(idx) ? "selected" : ""}>${o}</option>`).join("");
+        const chosenText = val !== "" ? seg.options[Number(val)] : "";
+        const hint = (st.checked && chosenText !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+        return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 border-sky-400 bg-sky-50 font-extrabold text-xs sm:text-sm"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+      }).join("")}</div>`;
+    } else if (q.type === "match") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const sortedIndices = q.pairs.map((_, i) => i).sort((a, b) => q.pairs[a].right.localeCompare(q.pairs[b].right));
+      bodyHtml = `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+        const val = ansObj[pIdx] !== undefined ? ansObj[pIdx] : "";
+        const hint = (st.checked && Number(val) !== pIdx) ? `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>` : "";
+        return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 border-slate-200 bg-white">
+          <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800">${pIdx + 1}. ${pair.left}</div>
+          <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+          <div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"><option value="">-- Тохирохыг сонгоно уу --</option>${sortedIndices.map(origIdx => `<option value="${origIdx}" ${String(val) === String(origIdx) ? "selected" : ""}>${q.pairs[origIdx].right}</option>`).join("")}</select>${hint}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! 1 оноо авлаа.</b><br/>💡 ${q.explain}</div>`;
+      } else {
+        const remHtml = q.remediation.map((rq, rIdx) => {
+          const chosen = st.remAnswers[rIdx];
+          return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              const style = isSel ? "border-amber-500 bg-amber-50 font-bold" : "border-slate-200 bg-slate-50";
+              return `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-amber-600" : "border-slate-400"}">
+                  ${isSel ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>` : ""}
+                </span>
+                <span>${opt}</span>
+              </div>`;
+            }).join("")}</div>
+            ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? "text-emerald-700" : "text-rose-700"}">${chosen === rq.correct ? "✓ +0.25: " : "✕ 0: "}${rq.explain}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        postCheckHtml = `<div class="mt-4 space-y-4">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-2.5">
+            <div class="text-xs sm:text-sm font-extrabold text-sky-950">📖 ${q.inlineTheory.title}</div>
+            <div class="text-xs sm:text-sm text-slate-800 bg-white rounded-xl p-3.5 border border-sky-200">${q.inlineTheory.content}</div>
+            ${!st.theoryRead ? `<div class="flex justify-end"><button type="button" onclick="markTheoryStudied('${q.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">📖 Онолыг судалсан → Нөхөх 4 асуулт</button></div>` : ""}
+          </div>
+          ${st.theoryRead ? `<div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Оноо нөхөх 4 асуулт (4 × 0.25 = 1 оноо)</span>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">+${st.recoveryScore} / 1 оноо</span>` : ""}</div>
+            <div class="space-y-3">${remHtml}</div>
+            ${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">✅ Нөхөх 4 асуултыг шалгах</button></div>` : ""}
+          </div>` : ""}
+        </div>`;
+      }
+    }
+
+    return `<div id="card_${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? "border-emerald-300" : "border-amber-300") : "border-slate-200 bg-slate-50/50"} p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>
+      <div>${bodyHtml}</div>
+      ${!st.checked ? `<div class="mt-4 flex justify-end"><button type="button" onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">✅ Хариу шалгах</button></div>` : ""}
+      ${postCheckHtml}
+    </div>`;
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; persistState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[bId] = val; persistState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pIdx] = val; persistState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; persistState(); renderCurrentLevel(); } }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    let ok = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) return showToast("⚠️ Хариултын хувилбараас нэгийг сонгоно уу!");
+      ok = Number(st.userAns) === Number(q.correct);
+    } else if (q.type === "fill") {
+      const a = st.userAns || {};
+      const bl = q.segments.filter(s => typeof s === "object");
+      if (bl.some(b => a[b.blankId] === undefined || a[b.blankId] === "")) return showToast("⚠️ Хоосон нүднүүдийг бүгдийг нь сонгож бөглөнө үү!");
+      ok = bl.every(b => b.options[Number(a[b.blankId])] === b.correct);
+    } else if (q.type === "match") {
+      const a = st.userAns || {};
+      if (q.pairs.some((_, i) => a[i] === undefined || a[i] === "")) return showToast("⚠️ Бүх мөрийг харгалзуулан сонгоно уу!");
+      ok = q.pairs.every((_, i) => Number(a[i]) === i);
+    }
+
+    st.checked = true;
+    st.initialScore = ok ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(ok ? "✅ Зөв хариуллаа! +1 оноо" : "📘 Хариу буруу байна. Доорх онолыг уншаад оноогоо нөхөөрэй!", ok ? "success" : "warn");
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined) return showToast(`⚠️ ${i + 1}-р нөхөх асуултын хариуг сонгоно уу!`);
+    }
+    let right = 0;
+    q.remediation.forEach((rq, i) => { if (Number(st.remAnswers[i]) === Number(rq.correct)) right++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(right * 0.25);
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(`✅ Нөхөх шалгалт дууслаа: +${st.recoveryScore} оноо нэмэгдлээ!`, "success");
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { grandTotal = round2(grandTotal + getLevelScoreBreakdown(lvl).ets); });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      document.getElementById(`badge-${lvl}`).textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}`;
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${ansCount} / 48`;
+    document.getElementById("sum-grade-badge").textContent = ansCount === 0 ? "Эхлээгүй" : (grand.grandPct >= 80 ? "🌟 Сайн / Маш сайн" : "📘 Сэргээн бататгах");
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600"; let pts = "—";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: МАКСВЕЛЛ-БОЛЬЦМАНЫ МУРУЙ + ЖИЖИГ ХЭСЭГ + КАТАЛИЗАТОР/ИНГИБИТОР
+  let lab1Regime = "none"; // 'none' | 'cat' | 'inh'
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  const l1Particles = Array.from({ length: 90 }, (_, i) => ({
+    xFrac: 0.04 + ((i * 0.6180339) % 0.92),
+    ySeed: (i * 0.381966) % 0.88 + 0.06,
+    dx: ((i % 2 === 0 ? 1 : -1) * (0.0008 + (i % 5) * 0.0003)),
+    dy: ((i % 3 === 0 ? 1 : -1) * (0.0012 + (i % 4) * 0.0004))
+  }));
+
+  function setLab1Regime(reg) {
+    lab1Regime = reg;
+    ["none", "cat", "inh"].forEach(k => {
+      const b = document.getElementById(`l1r-${k}`);
+      if (!b) return;
+      if (k === reg) {
+        b.className = k === "cat"
+          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-700 bg-emerald-600 text-white shadow-sm transition"
+          : (k === "inh"
+            ? "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-700 bg-amber-600 text-white shadow-sm transition"
+            : "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-800 bg-slate-900 text-white shadow-sm transition");
+      } else {
+        b.className = k === "cat"
+          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-400 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition"
+          : (k === "inh"
+            ? "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100 transition"
+            : "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition");
+      }
+    });
+    updateLab1StatusUI();
+  }
+
+  function applyLab1Preset(mode) {
+    if (mode === "base") {
+      document.getElementById("l1-t-slider").value = 300;
+      document.getElementById("l1-c-slider").value = 1.0;
+      setLab1Regime("none");
+    } else if (mode === "tcool") {
+      document.getElementById("l1-t-slider").value = 150;
+      document.getElementById("l1-c-slider").value = 1.0;
+    } else if (mode === "heat") {
+      document.getElementById("l1-t-slider").value = 450;
+      document.getElementById("l1-c-slider").value = 1.0;
+    } else if (mode === "clow") {
+      document.getElementById("l1-t-slider").value = 300;
+      document.getElementById("l1-c-slider").value = 0.4;
+    } else if (mode === "conc") {
+      document.getElementById("l1-t-slider").value = 300;
+      document.getElementById("l1-c-slider").value = 1.6;
+    }
+    updateLab1StatusUI();
+  }
+
+  function resetLab1All() { applyLab1Preset("base"); }
+  function onLab1Slider() { updateLab1StatusUI(); }
+  function toggleLab1Cat() { setLab1Regime(lab1Regime === "cat" ? "none" : "cat"); }
+
+  function boltzHeight(xFrac, T, concMult) {
+    // T in [100, 500], 300K => scale=0.22
+    const tFrac = (T - 100) / 400; // 0..1, base=0.5
+    const scale = 0.13 + tFrac * 0.22;
+    const raw = (xFrac / Math.pow(scale, 2)) * Math.exp(-xFrac / scale);
+    const maxAt300 = (1 / 0.24) * Math.exp(-1);
+    return (raw / maxAt300) * 145 * (0.25 + 0.75 * concMult);
+  }
+
+  function updateLab1StatusUI() {
+    const T = Number(document.getElementById("l1-t-slider").value);
+    const C = Number(document.getElementById("l1-c-slider").value);
+    const totalCount = Math.max(8, Math.round(45 * C));
+    const threshold = lab1Regime === "cat" ? 0.40 : (lab1Regime === "inh" ? 0.78 : 0.62);
+
+    document.getElementById("l1-t-lbl").textContent = `${T} K (${T - 273}°C)`;
+    document.getElementById("l1-c-lbl").textContent = `${C.toFixed(1)}× (${totalCount} хэсэг)`;
+
+    let activeCount = 0;
+    for (let i = 0; i < totalCount; i++) {
+      if (l1Particles[i].xFrac >= threshold) activeCount++;
+    }
+    const activePct = Math.round((activeCount / totalCount) * 100);
+
+    const tChanged = T !== 300;
+    const cChanged = C !== 1.0;
+    const shapeTxt = tChanged
+      ? (T > 300 ? "🔄 Орой баруун-доош шилжинэ" : "🔄 Орой зүүн-дээш шилжинэ")
+      : (cChanged ? (C > 1 ? "🔄 Босоо өндөр өснө (X хэвээр)" : "🔄 Босоо өндөр буурна (X хэвээр)") : "⏸️ Хэвэндээ");
+    const areaTxt = cChanged ? `🔄 Өөрчлөгдөнө (${C.toFixed(1)}×)` : "⏸️ Хэвэндээ (Тогтмол)";
+    const eaTxt = lab1Regime === "cat"
+      ? "🔄 Зүүн шилжсэн (Ecat < Eₐ)"
+      : (lab1Regime === "inh" ? "🔄 Баруун шилжсэн (Einh > Eₐ)" : "⏸️ Eₐ хэвэндээ");
+    const actTxt = `🔥 ${activeCount} / ${totalCount} (${activePct}%)`;
+
+    document.getElementById("l1-status-cards").innerHTML = `
+      <div class="rounded-xl p-2.5 border ${tChanged || cChanged ? "bg-amber-50 border-amber-300" : "bg-white border-slate-200"}">
+        <div class="text-[10px] font-bold text-slate-500 uppercase">Графикийн хэлбэр</div>
+        <div class="font-extrabold text-slate-900 mt-0.5">${shapeTxt}</div>
+      </div>
+      <div class="rounded-xl p-2.5 border ${cChanged ? "bg-indigo-50 border-indigo-300" : "bg-emerald-50 border-emerald-200"}">
+        <div class="text-[10px] font-bold text-slate-500 uppercase">Нийт талбай (Молекул)</div>
+        <div class="font-extrabold text-slate-900 mt-0.5">${areaTxt}</div>
+      </div>
+      <div class="rounded-xl p-2.5 border ${lab1Regime !== "none" ? "bg-emerald-50 border-emerald-300" : "bg-white border-slate-200"}">
+        <div class="text-[10px] font-bold text-slate-500 uppercase">Босго энерги (Eₐ)</div>
+        <div class="font-extrabold text-slate-900 mt-0.5">${eaTxt}</div>
+      </div>
+      <div class="rounded-xl p-2.5 border ${lab1Regime === "inh" ? "bg-amber-50 border-amber-300" : "bg-rose-50 border-rose-200"}">
+        <div class="text-[10px] font-bold text-slate-500 uppercase">Идэвхтэй хэсэг</div>
+        <div class="font-extrabold text-rose-800 mt-0.5">${actTxt}</div>
+      </div>
+    `;
+
+    const exEl = document.getElementById("l1-explain-box");
+    if (lab1Regime === "cat") {
+      exEl.innerHTML = "⚡ <b>Катализатортой (Ecat &lt; Eₐ):</b> Муруйн хэлбэр ба нийт талбай <b>хэвэндээ</b>, харин босго шугам зүүн шилжиж идэвхтэй хэсгийн тоо огцом өслөө!";
+    } else if (lab1Regime === "inh") {
+      exEl.innerHTML = "🛡️ <b>Ингибитортой (Einh &gt; Eₐ):</b> Муруй ба нийт талбай <b>хэвэндээ</b>, харин босго шугам баруун шилжиж (саад өсч) идэвхтэй хэсэг эрс цөөрч урвал удааширлаа!";
+    } else if (tChanged && !cChanged) {
+      exEl.innerHTML = T > 300
+        ? "🔥 <b>Температур өсгөхөд (T↑):</b> Муруй баруун-доош сунана, нийт талбай ба Eₐ <b>хэвэндээ</b>, харин E ≥ Eₐ идэвхтэй хэсэг олширно."
+        : "❄️ <b>Температур бууруулахад (T↓):</b> Муруй зүүн-дээш хумигдана, нийт талбай ба Eₐ <b>хэвэндээ</b>, харин идэвхтэй хэсэг цөөрнө.";
+    } else if (cChanged && !tChanged) {
+      exEl.innerHTML = C > 1
+        ? "🧪 <b>Концентраци өсөхөд (C↑):</b> Нийт талбай ба хэсгийн тоо өснө, харин оройн X байрлал ба E ≥ Eₐ хувь <b>хэвэндээ</b> байна."
+        : "💧 <b>Концентраци багасахад (C↓):</b> Нийт талбай ба хэсгийн тоо багасна, оройн X байрлал <b>хэвэндээ</b> байна.";
+    } else {
+      exEl.innerHTML = "⚖️ <b>Анхны төлөв (300 K, 1.0×):</b> Дээрх товчууд ба гулсагчийг ашиглан T, C, Катализатор, Ингибиторыг туршаарай.";
+    }
+
+    const usageEl = document.getElementById("l1-usage-box");
+    if (lab1Regime === "cat") {
+      usageEl.innerHTML = `<div class="font-extrabold text-emerald-950">🏭 Катализаторын бодит хэрэглээ:</div>
+        <p>• <b>Үйлдвэрлэл:</b> Габерт Fe (NH₃ гаргах), Контакт процесст V₂O₅ (H₂SO₄ үйлдвэрлэх).<br/>
+        • <b>Автомашин:</b> Pt/Pd каталитик хувиргагч хорт CO, NOₓ хийг хоргүй болгоно.<br/>
+        • <b>Биологи:</b> Бие дэх энзимүүд хоол боловсруулалтыг 37°C-д хурдасгана.</p>`;
+      usageEl.className = "rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-slate-800 space-y-1.5 leading-relaxed";
+    } else if (lab1Regime === "inh") {
+      usageEl.innerHTML = `<div class="font-extrabold text-amber-950">🛡️ Ингибиторын бодит хэрэглээ:</div>
+        <p>• <b>Хүнс:</b> Антиоксидант ба нөөшлөгчид (E300 Витамин C) хүнс исэлдэж муудахыг сааруулна.<br/>
+        • <b>Металлурги:</b> Зэврэлтийн ингибиторууд төмөр зэврэх урвалыг удаашруулна.<br/>
+        • <b>Анагаах ухаан:</b> Ферментийн ингибитор эмүүд (аспирин, статин) илүү урвалыг саатуулна.</p>`;
+      usageEl.className = "rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-slate-800 space-y-1.5 leading-relaxed";
+    } else {
+      usageEl.innerHTML = `<div class="font-extrabold text-sky-950">📘 Харьцуулалт (Eₐ, Ecat, Einh):</div>
+        <p>• <b>Катализаторгүй (Eₐ):</b> Ердийн босготой суурь урвал.<br/>
+        • <b>Катализатор (Ecat &lt; Eₐ):</b> Босго намсгаж хурдасгана (бордоо, эм, түлш).<br/>
+        • <b>Ингибитор (Einh &gt; Eₐ):</b> Босго өндөрсгөж удаашруулна (хүнс хадгалалт, зэврэлтээс хамгаалах).</p>`;
+      usageEl.className = "rounded-2xl bg-sky-50 border border-sky-200 p-4 text-xs text-slate-800 space-y-1.5 leading-relaxed";
+    }
+
+    const leg = document.getElementById("l1-legend-active");
+    if (leg) {
+      leg.innerHTML = lab1Regime === "cat"
+        ? `<span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> Идэвхтэй хэсэг (E ≥ Ecat)`
+        : (lab1Regime === "inh"
+          ? `<span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Идэвхтэй хэсэг (E ≥ Einh)`
+          : `<span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Идэвхтэй хэсэг (E ≥ Eₐ)`);
+    }
+  }
+
+  function animateLab1Boltz() {
+    const T = Number(document.getElementById("l1-t-slider").value);
+    const C = Number(document.getElementById("l1-c-slider").value);
+    const totalCount = Math.max(8, Math.round(45 * C));
+    const eaFrac = 0.62;
+    const ecatFrac = 0.40;
+    const einhFrac = 0.78;
+    const startFrac = lab1Regime === "cat" ? ecatFrac : (lab1Regime === "inh" ? einhFrac : eaFrac);
+    const baseLine = 245;
+    const plotW = 415;
+    const x0 = 36;
+
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    l1Ctx.strokeStyle = "#475569"; l1Ctx.lineWidth = 1.5;
+    l1Ctx.beginPath(); l1Ctx.moveTo(x0, 14); l1Ctx.lineTo(x0, baseLine); l1Ctx.lineTo(462, baseLine); l1Ctx.stroke();
+    l1Ctx.fillStyle = "#94a3b8"; l1Ctx.font = "bold 10px Inter";
+    l1Ctx.fillText("Молекулын тоо", 6, 12); l1Ctx.fillText("Кинетик энерги (E)", 352, 263);
+
+    if (T !== 300 || C !== 1.0) {
+      l1Ctx.strokeStyle = "rgba(148, 163, 184, 0.45)"; l1Ctx.lineWidth = 1.6; l1Ctx.setLineDash([4, 4]);
+      l1Ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const f = i / 80;
+        const h = Math.min(222, boltzHeight(f, 300, 1.0));
+        if (i === 0) l1Ctx.moveTo(x0 + f * plotW, baseLine - h);
+        else l1Ctx.lineTo(x0 + f * plotW, baseLine - h);
+      }
+      l1Ctx.stroke(); l1Ctx.setLineDash([]);
+    }
+
+    l1Ctx.fillStyle = lab1Regime === "cat" ? "rgba(52, 211, 153, 0.25)" : (lab1Regime === "inh" ? "rgba(245, 158, 11, 0.25)" : "rgba(244, 63, 94, 0.25)");
+    l1Ctx.beginPath();
+    l1Ctx.moveTo(x0 + startFrac * plotW, baseLine);
+    for (let i = 0; i <= 50; i++) {
+      const f = startFrac + (i / 50) * (1 - startFrac);
+      const h = Math.min(222, boltzHeight(f, T, C));
+      l1Ctx.lineTo(x0 + f * plotW, baseLine - h);
+    }
+    l1Ctx.lineTo(x0 + plotW, baseLine); l1Ctx.closePath(); l1Ctx.fill();
+
+    const speedMult = 0.45 + ((T - 100) / 400) * 1.6;
+    for (let i = 0; i < totalCount; i++) {
+      const p = l1Particles[i];
+      p.xFrac += p.dx * speedMult;
+      p.ySeed += p.dy * speedMult;
+      if (p.xFrac < 0.03 || p.xFrac > 0.96) p.dx *= -1;
+      if (p.ySeed < 0.08 || p.ySeed > 0.92) p.dy *= -1;
+
+      const maxH = Math.min(218, boltzHeight(p.xFrac, T, C));
+      if (maxH > 6) {
+        const px = x0 + p.xFrac * plotW;
+        const py = baseLine - 4 - p.ySeed * Math.max(4, maxH - 8);
+        const isActive = p.xFrac >= startFrac;
+        l1Ctx.beginPath(); l1Ctx.arc(px, py, isActive ? 4.2 : 3.2, 0, Math.PI * 2);
+        l1Ctx.fillStyle = isActive
+          ? (lab1Regime === "cat" ? "#34d399" : (lab1Regime === "inh" ? "#fbbf24" : "#f43f5e"))
+          : "#38bdf8";
+        l1Ctx.fill();
+        if (isActive) { l1Ctx.strokeStyle = "#fff"; l1Ctx.lineWidth = 0.8; l1Ctx.stroke(); }
+      }
+    }
+
+    l1Ctx.strokeStyle = "#fbbf24"; l1Ctx.lineWidth = 2.8;
+    l1Ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const f = i / 80;
+      const h = Math.min(222, boltzHeight(f, T, C));
+      const gx = x0 + f * plotW;
+      const gy = baseLine - h;
+      if (i === 0) l1Ctx.moveTo(gx, gy); else l1Ctx.lineTo(gx, gy);
+    }
+    l1Ctx.stroke();
+
+    const eaX = x0 + eaFrac * plotW;
+    l1Ctx.strokeStyle = "#f43f5e"; l1Ctx.lineWidth = 2; l1Ctx.setLineDash([4, 3]);
+    l1Ctx.beginPath(); l1Ctx.moveTo(eaX, 18); l1Ctx.lineTo(eaX, baseLine); l1Ctx.stroke();
+    l1Ctx.fillStyle = "#fda4af"; l1Ctx.font = "bold 11px Inter"; l1Ctx.fillText("Eₐ", eaX + 4, 28);
+
+    if (lab1Regime === "cat") {
+      const catX = x0 + ecatFrac * plotW;
+      l1Ctx.strokeStyle = "#34d399"; l1Ctx.beginPath(); l1Ctx.moveTo(catX, 18); l1Ctx.lineTo(catX, baseLine); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#34d399"; l1Ctx.fillText("Ecat", catX + 4, 42);
+    } else if (lab1Regime === "inh") {
+      const inhX = x0 + einhFrac * plotW;
+      l1Ctx.strokeStyle = "#fbbf24"; l1Ctx.beginPath(); l1Ctx.moveTo(inhX, 18); l1Ctx.lineTo(inhX, baseLine); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.fillText("Einh", inhX + 4, 42);
+    }
+    l1Ctx.setLineDash([]);
+
+    requestAnimationFrame(animateLab1Boltz);
+  }
+
+  // LAB 2: САВ ДОТОРХ МӨРГӨЛДӨӨН БА ГЕТЕРОГЕН КАТАЛИЗ
+  let lab2Surface = false;
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+  const l2Dots = Array.from({ length: 20 }, (_, i) => ({
+    x: 30 + ((i * 53) % 360), y: 24 + ((i * 37) % 120),
+    vx: (i % 2 === 0 ? 1 : -1) * (1.2 + (i % 3) * 0.5),
+    vy: (i % 3 === 0 ? 1 : -1) * (1.1 + (i % 4) * 0.4),
+    hot: i % 4 === 0, prod: false
+  }));
+
+  function toggleLab2Surface() {
+    lab2Surface = !lab2Surface;
+    document.getElementById("l2-surf-btn").textContent = lab2Surface ? "🧱 Катализатор гадаргуу (ON)" : "🧱 Катализатор гадаргуу (OFF)";
+    document.getElementById("l2-surf-desc").innerHTML = lab2Surface
+      ? `<div class="font-extrabold text-emerald-950 text-sm">🧱 Гетероген катализатор (Адсорбци → Урвал → Десорбци):</div><p>Доод гадаргуу дээрх идэвхтэй төвд молекулууд наалдаж (<b>адсорбци</b>), холбоо нь суларснаар бага энергитэйгээр хурдан урвалдаж ногоон бүтээгдэхүүн болон сална (<b>десорбци</b>)!</p>`
+      : `<div class="font-extrabold text-indigo-950 text-sm">💥 Чөлөөт мөргөлдөөн (Катализаторгүй):</div><p>Сав доторх олон молекулаас зөвхөн Больцманы муруйн <b>E ≥ Eₐ</b> бүсэд байгаа улаан бөмбөлгүүд мөргөлдөхдөө урвалд орж ногоон бүтээгдэхүүн үүсгэнэ.</p>`;
+  }
+
+  function animateLab2Box() {
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    if (lab2Surface) {
+      l2Ctx.fillStyle = "#334155"; l2Ctx.fillRect(0, 162, 420, 28);
+      l2Ctx.fillStyle = "#34d399"; l2Ctx.font = "bold 10px Inter";
+      l2Ctx.fillText("Pt / Fe Катализатор гадаргуу (Адсорбци ба Десорбци)", 65, 180);
+    }
+    const T = Number(document.getElementById("l1-t-slider").value);
+    const sp = 0.45 + ((T - 100) / 400) * 1.5;
+    l2Dots.forEach(d => {
+      d.x += d.vx * sp; d.y += d.vy * sp;
+      if (d.x < 10 || d.x > 410) d.vx *= -1;
+      const bottom = lab2Surface ? 156 : 180;
+      if (d.y < 12) { d.y = 12; d.vy *= -1; }
+      if (d.y > bottom) {
+        d.y = bottom; d.vy *= -1;
+        if (lab2Surface && !d.prod) d.prod = true;
+      }
+      l2Ctx.beginPath(); l2Ctx.arc(d.x, d.y, 5, 0, Math.PI * 2);
+      l2Ctx.fillStyle = d.prod ? "#34d399" : (d.hot ? "#f43f5e" : "#38bdf8");
+      l2Ctx.fill();
+    });
+    requestAnimationFrame(animateLab2Box);
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Regime("none");
+  animateLab1Boltz();
+  animateLab2Box();
+</script>
+</body>
+</html>

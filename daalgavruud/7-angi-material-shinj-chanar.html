@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-р анги Хими — Материалын шинж чанар (Үнэлгээний нэгж 2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .main-tab-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .lvl-tab.active { background: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.45); }
+    .elem-tile { transition: all 0.18s ease; }
+    .elem-tile:hover { transform: translateY(-2px); }
+    .elem-tile.active { outline: 3px solid #0f172a; transform: scale(1.04); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen pb-16">
+
+  <!-- Дээд толгой хэсэг -->
+  <header class="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">
+          7-р анги Хими • Үнэлгээний нэгж 2 (СҮД 7.2.1)
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">
+          Материалын шинж чанар: Элемент, Нэгдэл ба Холимог
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2.5 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/15">
+        <div class="text-right">
+          <div id="student-label" class="text-xs font-extrabold text-white">Сурагч (7-р анги)</div>
+          <div class="text-[11px] text-sky-300 font-semibold">
+            Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold">0 / 48 (0%)</span>
+          </div>
+        </div>
+        <button onclick="manualSyncNow()" title="Оноог хадгалах"
+          class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl transition shadow">
+          📤 Илгээх
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Үндсэн 3 таб -->
+    <div class="grid grid-cols-3 gap-2.5 bg-white p-2 rounded-2xl shadow-sm border border-slate-200">
+      <button id="main-tab-theory" onclick="switchMainTab('theory')"
+        class="main-tab-btn active py-3 px-3 rounded-xl border border-transparent text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5">
+        <span>🔬</span> <span>Онол &amp; 4 Лаб</span>
+      </button>
+      <button id="main-tab-worksheet" onclick="switchMainTab('worksheet')"
+        class="main-tab-btn py-3 px-3 rounded-xl border border-transparent text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5">
+        <span>📝</span> <span>Даалгавар (48)</span>
+      </button>
+      <button id="main-tab-summary" onclick="switchMainTab('summary')"
+        class="main-tab-btn py-3 px-3 rounded-xl border border-transparent text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5">
+        <span>📊</span> <span>Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1-Р ТАБ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ЛАБ 1 -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[11px] font-extrabold uppercase">Виртуал Лаб 1 • СЗ Х7.1в</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Үелэх хүснэгтийн эхний 20 элементийг цээжлэх интерактив самбар</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setElemGroupFilter('all')" id="efilt-all" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white">Бүгд (1–20)</button>
+            <button onclick="setElemGroupFilter('metal')" id="efilt-metal" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900">⚙️ Металл (7)</button>
+            <button onclick="setElemGroupFilter('nonmetal')" id="efilt-nonmetal" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-900">🌿 Металл биш (11)</button>
+            <button onclick="setElemGroupFilter('metalloid')" id="efilt-metalloid" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-100 text-purple-900">💠 Хагас металл (2)</button>
+          </div>
+        </div>
+
+        <div id="elements-grid-20" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div id="elem-detail-card" class="lg:col-span-7 rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 sm:p-5 flex flex-col justify-between space-y-3"></div>
+          <div class="lg:col-span-5 rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="text-xs font-extrabold text-amber-900 uppercase">⚡ Шуурхай сэргээн санах сорил</div>
+              <div id="flash-quiz-prompt" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1.5">Дэс дугаар №11 — Энэ ямар элемент вэ?</div>
+              <div id="flash-quiz-options" class="grid grid-cols-2 gap-2 mt-3"></div>
+              <div id="flash-quiz-feedback" class="text-xs font-extrabold mt-2 min-h-[18px]"></div>
+            </div>
+            <button onclick="nextFlashQuiz()" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">
+              🔄 Дараагийн санамсаргүй элемент асуух
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 2 -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">Виртуал Лаб 2 • СЗ Х7.2а</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Металл ба Металл бишийн шинж чанарыг турших стенд</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="selectMetalSample('fe')" id="msamp-fe" class="p-2.5 rounded-xl border-2 border-slate-900 bg-slate-900 text-white text-xs font-extrabold">🔩 Төмөр / Магни (Mg)</button>
+          <button onclick="selectMetalSample('al')" id="msamp-al" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 text-xs font-extrabold">🥫 Хөнгөнцагаан (Al)</button>
+          <button onclick="selectMetalSample('s')" id="msamp-s" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 text-xs font-extrabold">🟡 Хүхэр (S)</button>
+          <button onclick="selectMetalSample('c')" id="msamp-c" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 text-xs font-extrabold">⬛ Нүүрстөрөгч (C - нүүрс)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 border border-slate-700 text-center space-y-3">
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="runMetalTest('hammer')" class="py-2 px-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-extrabold">🔨 Алхаар давтах</button>
+              <button onclick="runMetalTest('circuit')" class="py-2 px-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold">💡 Гүйдэл шалгах</button>
+              <button onclick="runMetalTest('heat')" class="py-2 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold">🔥 Дулаан шалгах</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div id="metal-lab-title" class="text-base sm:text-lg font-extrabold text-slate-900">Магни / Төмөр — Металл</div>
+            <div id="metal-lab-result" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-950 font-semibold leading-relaxed">
+              Дээрх туршилтын товч дээр дарж шалгана уу.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 3 -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase">Виртуал Лаб 3 • СЗ Х7.1б, Х7.1г</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Жижиг хэсгийн түвшинд Элемент, Нэгдэл, Холимгийг ялгах загвар</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button onclick="selectModelType('atom_elem')" id="mtype-atom_elem" class="p-2.5 rounded-xl border-2 border-sky-600 bg-sky-600 text-white text-xs font-extrabold">1. Атом элемент</button>
+          <button onclick="selectModelType('mol_elem')" id="mtype-mol_elem" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 text-xs font-extrabold">2. Молекул элемент</button>
+          <button onclick="selectModelType('compound')" id="mtype-compound" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 text-xs font-extrabold">3. Химийн нэгдэл</button>
+          <button onclick="selectModelType('mix_elem')" id="mtype-mix_elem" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 text-xs font-extrabold">4. Элементийн холимог</button>
+          <button onclick="selectModelType('mix_comp')" id="mtype-mix_comp" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 text-xs font-extrabold">5. Нэгдлийн холимог</button>
+        </div>
+
+        <div class="space-y-3">
+          <div id="model-title" class="text-base sm:text-lg font-extrabold text-slate-900">1. Нэг төрлийн салангид атомуудаас тогтох элемент (He, Ne, Fe)</div>
+          <p id="model-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Саванд зөвхөн нэг төрлийн салангид атомууд байна. Хоёр өөр атом химийн холбоогоор нийлээгүй тул энэ нь дан бодис буюу химийн элемент юм.
+          </p>
+        </div>
+      </div>
+
+      <!-- ЛАБ 4 -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-[11px] font-extrabold uppercase">Виртуал Лаб 4 • СҮДШ 7.2.1.2</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Холимгийг физикийн шинж чанарт үндэслэн ялгах 3 арга</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="selectSepMethod('magnet')" id="sepbtn-magnet" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-700 text-white">🧲 1. Соронздох</button>
+            <button onclick="selectSepMethod('filter')" id="sepbtn-filter" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">🧪 2. Шүүх</button>
+            <button onclick="selectSepMethod('evap')" id="sepbtn-evap" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">♨️ 3. Ууршуулах</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div id="sep-title" class="text-base sm:text-lg font-extrabold text-slate-900">1. Соронздох арга: Төмрийн үртэс + Хүхрийн нунтаг</div>
+          <p id="sep-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Төмөр нь соронзонд татагддаг физик шинжтэй бол хүхэр соронзонд татагддаггүй.
+          </p>
+          <div id="sep-real-life" class="rounded-xl bg-purple-50 border border-purple-200 p-3 text-xs text-purple-950 font-semibold">
+            🏭 Хаягдал металл боловсруулах үйлдвэрт төмрийг ялгах.
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end">
+          <button onclick="switchMainTab('worksheet')"
+            class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Онол &amp; Лаб судлав → Даалгавар (48) ажиллах →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Р ТАБ: ДААЛГАВАР (4 ТҮВШИН × 12 ДААЛГАВАР = 48) -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button id="tab-I" onclick="switchLevel('I')" class="lvl-tab active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-[11px] font-extrabold uppercase opacity-80">I түвшин (12 даалгавар)</div>
+          <div class="text-sm font-extrabold mt-0.5">Таних &amp; Ялгах</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-sky-200">0 / 12 оноо (0%)</div>
+        </button>
+        <button id="tab-II" onclick="switchLevel('II')" class="lvl-tab rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-[11px] font-extrabold uppercase opacity-80">II түвшин (12 даалгавар)</div>
+          <div class="text-sm font-extrabold mt-0.5">Бичих &amp; Тайлбарлах</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button id="tab-III" onclick="switchLevel('III')" class="lvl-tab rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-[11px] font-extrabold uppercase opacity-80">III түвшин (12 даалгавар)</div>
+          <div class="text-sm font-extrabold mt-0.5">Гарал үүсэл</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button id="tab-IV" onclick="switchLevel('IV')" class="lvl-tab rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-[11px] font-extrabold uppercase opacity-80">IV түвшин (12 даалгавар)</div>
+          <div class="text-sm font-extrabold mt-0.5">Судалгаа &amp; Хэрэглээ</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 12 ДААЛГАВАР
+              </span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-6"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ТАБ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900">Суралцагчийн гүйцэтгэлийн нэгдсэн дүн</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг хадгалах / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Түвшин тус бүрийн сүүлийн шинэчилсэн оноо (Түвшин бүр 12 оноо)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            48 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const ELEMENTS_20 = [
+      { num: 1, sym: "H", name: "Устөрөгч", pron: "Аш", type: "nonmetal", origin: "Ус төрүүлэгч", use: "Оддын түлш" },
+      { num: 2, sym: "He", name: "Гели", pron: "Хели", type: "nonmetal", origin: "Нарнаас олсон", use: "Бөмбөлөг хөөргөх" },
+      { num: 3, sym: "Li", name: "Лити", pron: "Лити", type: "metal", origin: "Чулуунаас", use: "Батерей" },
+      { num: 4, sym: "Be", name: "Берилли", pron: "Берилли", type: "metal", origin: "Маргад эрдэс", use: "Хайлш" },
+      { num: 5, sym: "B", name: "Бор", pron: "Бор", type: "metalloid", origin: "Бура", use: "Шил, бордоо" },
+      { num: 6, sym: "C", name: "Нүүрстөрөгч", pron: "Цэ", type: "nonmetal", origin: "Нүүрс", use: "Амьд биеийн үндэс" },
+      { num: 7, sym: "N", name: "Азот", pron: "Эн", type: "nonmetal", origin: "Шүү төрүүлэгч", use: "Агаарын 78%" },
+      { num: 8, sym: "O", name: "Хүчилтөрөгч", pron: "О", type: "nonmetal", origin: "Хүчил төрүүлэгч", use: "Амьсгалах" },
+      { num: 9, sym: "F", name: "Фтор", pron: "Эф", type: "nonmetal", origin: "Хайлуулагч", use: "Шүдний оо" },
+      { num: 10, sym: "Ne", name: "Неон", pron: "Неон", type: "nonmetal", origin: "Шинэ хий", use: "Гэрэлтдэг самбар" },
+      { num: 11, sym: "Na", name: "Натри", pron: "Натри", type: "metal", origin: "Сод", use: "Хоолны давс" },
+      { num: 12, sym: "Mg", name: "Магни", pron: "Магни", type: "metal", origin: "Магнезиа", use: "Салют" },
+      { num: 13, sym: "Al", name: "Хөнгөнцагаан", pron: "Алюминий", type: "metal", origin: "Цөр", use: "Лааз, тугалган цаас" },
+      { num: 14, sym: "Si", name: "Цахиур", pron: "Силициум", type: "metalloid", origin: "Цахиур чулуу", use: "Микрочип" },
+      { num: 15, sym: "P", name: "Фосфор", pron: "Пэ", type: "nonmetal", origin: "Гэрэл тээгч", use: "Шүдэнз" },
+      { num: 16, sym: "S", name: "Хүхэр", pron: "Эс", type: "nonmetal", origin: "Зэс устгагч", use: "Резин" },
+      { num: 17, sym: "Cl", name: "Хлор", pron: "Хлор", type: "nonmetal", origin: "Ногоон хий", use: "Ус ариутгах" },
+      { num: 18, sym: "Ar", name: "Аргон", pron: "Аргон", type: "nonmetal", origin: "Идэвхгүй", use: "Чийдэн" },
+      { num: 19, sym: "K", name: "Кали", pron: "Кали", type: "metal", origin: "Шүлт", use: "Бордоо" },
+      { num: 20, sym: "Ca", name: "Кальци", pron: "Кальци", type: "metal", origin: "Шохой", use: "Яс, шохой" }
+    ];
+
+    function makeRem(q1, a1, r1, q2, a2, r2, q3, a3, r3, q4, a4, r4) {
+      return [
+        { type: "mcq", text: q1, options: a1, correct: 0, explain: r1 },
+        { type: "mcq", text: q2, options: a2, correct: 0, explain: r2 },
+        { type: "mcq", text: q3, options: a3, correct: 0, explain: r3 },
+        { type: "mcq", text: q4, options: a4, correct: 0, explain: r4 }
+      ];
+    }
+
+    const LEVELS_DATA = {
+      I: {
+        shortTitle: "Таних & Ялгах",
+        title: "Эхний 20 элемент, Металл ба Металл биш, Элемент/Нэгдэл/Холимог",
+        criteria: "Шалгуур: Эхний 20 химийн элементийн тэмдэг, нэр, бүлгийг таних; металл ба металл бишийн үндсэн ялгааг заах; элемент, химийн нэгдэл ба холимгийг жишээнээс ялгах.",
+        questions: [
+          {
+            id: "I_1", type: "mcq",
+            text: "1. [Сонгох] Үелэх хүснэгтийн №11-р элемент Натрийн химийн тэмдэг аль нь вэ?",
+            options: ["Na", "N", "K", "Mg"], correct: 0,
+            explain: "Натрийн химийн тэмдэг нь Na (латинаар Natrium).",
+            inlineTheory: { title: "Элементийн тэмдэг", content: "Натри — <b>Na</b>, Азот — <b>N</b>, Кали — <b>K</b>, Магни — <b>Mg</b>." },
+            remediation: makeRem(
+              "Нөхөх 1: Na ямар элементийн тэмдэг вэ?", ["Натри (№11)", "Азот", "Кали"], "Na нь Натри юм.",
+              "Нөхөх 2: N ямар элементийн тэмдэг вэ?", ["Азот (№7)", "Натри", "Неон"], "N нь Азот юм.",
+              "Нөхөх 3: K ямар элементийн тэмдэг вэ?", ["Кали (№19)", "Кальци", "Криптон"], "K нь Кали юм.",
+              "Нөхөх 4: Mg ямар элементийн тэмдэг вэ?", ["Магни (№12)", "Марганец", "Мөнгө"], "Mg нь Магни юм."
+            )
+          },
+          {
+            id: "I_2", type: "mcq",
+            text: "2. [Сонгох] Эхний 20 элементийн дотроос МЕТАЛЛ бүлэгт хамаарах хосыг сонгоно уу.",
+            options: ["Лити (Li) ба Кальци (Ca)", "Хүчилтөрөгч (O) ба Фосфор (P)", "Цахиур (Si) ба Бор (B)", "Хлор (Cl) ба Аргон (Ar)"], correct: 0,
+            explain: "Li (№3) ба Ca (№20) нь металлууд юм.",
+            inlineTheory: { title: "Металл ба Хагас металл", content: "Эхний 20 элементэд 7 металл (Li, Be, Na, Mg, Al, K, Ca), 2 хагас металл (B, Si), 11 металл биш бий." },
+            remediation: makeRem(
+              "Нөхөх 1: Кальци (Ca) ямар элемент вэ?", ["Металл (№20)", "Металл биш"], "Ca нь металл.",
+              "Нөхөх 2: Цахиур (Si) ямар бүлэгт орох вэ?", ["Хагас металл (металлоид)", "Цэвэр металл"], "Si нь хагас металл.",
+              "Нөхөх 3: Хүчилтөрөгч (O) ямар элемент вэ?", ["Металл биш (№8)", "Металл"], "O нь металл биш.",
+              "Нөхөх 4: Хөнгөнцагаан (Al) ямар элемент вэ?", ["Металл (№13)", "Металл биш"], "Al нь металл."
+            )
+          },
+          {
+            id: "I_3", type: "fill",
+            text: "3. [Нөхөх] Металл ба металл бишийн физик шинж чанарын ялгааг зөв үгээр нөхнө үү.",
+            segments: [
+              "Металлууд цахилгаан гүйдэл ба дулааныг ",
+              { blankId: 0, options: ["сайн дамжуулдаг", "муу дамжуулдаг", "огт дамжуулдаггүй"], correct: "сайн дамжуулдаг" },
+              ", мөн алхаар цохиход үйрч бутралгүй ",
+              { blankId: 1, options: ["давтагдаж сунадаг", "хэврэг бутардаг", "ууршдаг"], correct: "давтагдаж сунадаг" },
+              ". Харин хатуу металл бишүүд (жишээ нь хүхэр) хэврэг тул цохиход ",
+              { blankId: 2, options: ["үйрч бутардаг", "сунаж судал үүсгэдэг", "соронзлогддог"], correct: "үйрч бутардаг" },
+              "."
+            ],
+            explain: "Металл нь уян/давтагдамтгай, дулаан ба цахилгаан дамжуулдаг; хатуу металл биш нь хэврэг, дамжуулалт муу.",
+            inlineTheory: { title: "Металлын шинж", content: "Металл: гялгар, давтагдамтгай, дулаан ба цахилгаан дамжуулна. Хатуу металл биш: хэврэг бутарна." },
+            remediation: makeRem(
+              "Нөхөх 1: Хатуу хүхрийг алхаар цохиход яах вэ?", ["Үйрч бутарна", "Хавтгайрч сунана"], "Хүхэр хэврэг тул бутарна.",
+              "Нөхөх 2: Металл утас яагаад цахилгааны утас болдог вэ?", ["Цахилгаан гүйдлийг сайн дамжуулдаг тул", "Хөнгөн тул"], "Металл электрон чөлөөтэй хөдөлдөг тул гүйдэл дамжуулна.",
+              "Нөхөх 3: Металлыг сунгаж утас татаж болох уу?", ["Тийм, давтагдаж сунах шинжтэй", "Үгүй"], "Металл давтагдах чадвартай.",
+              "Нөхөх 4: Хүхэр цахилгаан гүйдэл дамжуулах уу?", ["Үгүй (тунгалаг/хатуу металл биш)", "Тийм"], "Хүхэр цахилгааныг дамжуулахгүй."
+            )
+          },
+          {
+            id: "I_4", type: "match",
+            text: "4. [Харгалзуулах] Дараах химийн тэмдгийг элементийн зөв монгол нэртэй харгалзуулна уу.",
+            pairs: [
+              { left: "He (№2)", right: "Гели" },
+              { left: "Si (№14)", right: "Цахиур" },
+              { left: "P (№15)", right: "Фосфор" },
+              { left: "Cl (№17)", right: "Хлор" }
+            ],
+            explain: "He — Гели, Si — Цахиур, P — Фосфор, Cl — Хлор.",
+            inlineTheory: { title: "Тэмдэг ба Нэр", content: "He = Гели, Si = Цахиур, P = Фосфор, Cl = Хлор." },
+            remediation: makeRem(
+              "Нөхөх 1: Si ямар элемент вэ?", ["Цахиур", "Хүхэр"], "Si нь Цахиур.",
+              "Нөхөх 2: P ямар элемент вэ?", ["Фосфор", "Кали"], "P нь Фосфор.",
+              "Нөхөх 3: He ямар элемент вэ?", ["Гели", "Устөрөгч"], "He нь Гели.",
+              "Нөхөх 4: Cl ямар элемент вэ?", ["Хлор", "Нүүрстөрөгч"], "Cl нь Хлор."
+            )
+          },
+          {
+            id: "I_5", type: "mcq",
+            text: "5. [Сонгох] Доорх бодисуудын аль нь ХИМИЙН НЭГДЭЛ вэ?",
+            options: ["Ус (H₂O)", "Хүчилтөрөгчийн молекул (O₂)", "Төмөр (Fe)", "Агаар"], correct: 0,
+            explain: "Ус (H₂O) нь устөрөгч ба хүчилтөрөгчийн элементүүд химийн холбоогоор нэгдсэн химийн нэгдэл юм.",
+            inlineTheory: { title: "Элемент ба Нэгдэл", content: "Нэг төрлийн элементээс тогтвол <b>элемент</b> (Fe, O₂). Хоёр ба түүнээс олон элемент химийн холбоогоор нэгдвэл <b>нэгдэл</b> (H₂O, CO₂)." },
+            remediation: makeRem(
+              "Нөхөх 1: H₂O яагаад химийн нэгдэл вэ?", ["H ба O гэсэн хоёр өөр элемент нэгдсэн тул", "Шингэн тул"], "Өөр элементүүд химийн холбоогоор холбогдсон.",
+              "Нөхөх 2: O₂ элемент үү, нэгдэл үү?", ["Элемент (зөвхөн O атомуудаас тогтоно)", "Нэгдэл"], "Нэг төрлийн атом тул элемент.",
+              "Нөхөх 3: Төмөр (Fe) ямар ангилалд орох вэ?", ["Химийн элемент", "Холимог"], "Fe нь дан элемент.",
+              "Нөхөх 4: Агаар ямар ангилалд орох вэ?", ["Хийн холимог", "Цэвэр нэгдэл"], "Агаарт азот, хүчилтөрөгч зэрэг олон бодис холилдсон."
+            )
+          },
+          {
+            id: "I_6", type: "mcq",
+            text: "6. [Сонгох] Холимог бодисын шинж чанарт үл хамаарах өгүүлбэрийг олно уу.",
+            options: [
+              "Найрлага дахь бодисууд химийн шинэ холбоо үүсгэж, шинж чанараа бүрэн алддаг",
+              "Бүрэлдэхүүн хэсгүүдийг физикийн аргаар ялгаж болдог",
+              "Найрлагын харьцаа тогтмол бус байж болно",
+              "Бүрэлдэхүүн бодисууд өөрийн шинж чанараа хадгалдаг"
+            ], correct: 0,
+            explain: "Холимогт бодисууд химийн урвалд орж шинэ холбоо үүсгэдэггүй, харин химийн нэгдэлд шинэ холбоо үүсч шинж чанар өөрчлөгддөг.",
+            inlineTheory: { title: "Холимог ба Нэгдлийн гол ялгаа", content: "Холимогт бодисууд шинж чанараа хадгалж, физик аргаар ялгагдана." },
+            remediation: makeRem(
+              "Нөхөх 1: Холимгийг физикийн аргаар ялгаж болох уу?", ["Тийм (шүүх, ууршуулах, соронздох)", "Үгүй"], "Холимгийг физикийн аргаар ялгана.",
+              "Нөхөх 2: Давстай усанд давс ямар шинжтэй хэвээр байх вэ?", ["Давсны шинж чанараа хадгална", "Төмөр болно"], "Давс ууссан ч өөрийн шинжтэй байна.",
+              "Нөхөх 3: Химийн нэгдэлд шинэ бодис үүсэх үү?", ["Тийм, шинэ шинж чанартай бодис үүснэ", "Үгүй"], "Химийн холбоо үүсч шинэ нэгдэл тогтоно.",
+              "Нөхөх 4: Холимгийн найрлагын харьцаа заавал хатуу тогтмол уу?", ["Үгүй, дурын харьцаагаар хольж болно", "Тийм"], "Холимгийн харьцаа өөрчлөгдөж болно."
+            )
+          },
+          {
+            id: "I_7", type: "fill",
+            text: "7. [Нөхөх] Элемент ба нэгдлийн ялгааг зөв үгээр нөхнө үү.",
+            segments: [
+              "Зөвхөн нэг л төрлийн атомаас тогтсон бодисыг ",
+              { blankId: 0, options: ["химийн элемент", "химийн нэгдэл", "холимог"], correct: "химийн элемент" },
+              " гэнэ. Харин хоёр ба түүнээс олон төрлийн элемент тодорхой харьцаагаар химийн холбоогоор нэгдсэнийг ",
+              { blankId: 1, options: ["химийн нэгдэл", "металл", "уусмал"], correct: "химийн нэгдэл" },
+              " гэх ба түүний шинж чанар анхны элементүүдээсээ ",
+              { blankId: 2, options: ["ялгаатай байдаг", "огт ялгаагүй байдаг", "соронзлогддог"], correct: "ялгаатай байдаг" },
+              "."
+            ],
+            explain: "Элемент нэг төрлийн атомаас, нэгдэл хоорондоо холбогдсон өөр атомуудаас тогтоно.",
+            inlineTheory: { title: "Тодорхойлолт", content: "Элемент = нэг төрлийн атом; Нэгдэл = химийн холбоогоор нэгдсэн өөр атомууд." },
+            remediation: makeRem(
+              "Нөхөх 1: Зөвхөн нэг төрлийн атомаас тогтох бодис юу вэ?", ["Элемент", "Нэгдэл"], "Нэг төрлийн атом бол элемент.",
+              "Нөхөх 2: Хоёр өөр атом химийн холбоогоор холбогдвол юу вэ?", ["Химийн нэгдэл", "Элементийн холимог"], "Холбогдсон бол нэгдэл.",
+              "Нөхөх 3: Нэгдлийн шинж чанар ямар байдаг вэ?", ["Анхны элементүүдээс ялгаатай", "Ижил"], "Шинэ бодис тул ялгаатай шинжтэй.",
+              "Нөхөх 4: Нүүрсхүчлийн хий (CO₂) элемент үү, нэгдэл үү?", ["Нэгдэл (C ба O холбогдсон)", "Элемент"], "C ба O холбогдсон нэгдэл."
+            )
+          },
+          {
+            id: "I_8", type: "match",
+            text: "8. [Харгалзуулах] Дараах 4 бодисыг Элемент, Нэгдэл эсвэл Холимог аль болохтой нь харгалзуулна уу.",
+            pairs: [
+              { left: "Зэс (Cu)", right: "Химийн элемент" },
+              { left: "Нүүрсхүчлийн хий (CO₂)", right: "Химийн нэгдэл" },
+              { left: "Элс ба давсны холимог", right: "Холимог" },
+              { left: "Гели хий (He)", right: "Химийн элемент" }
+            ],
+            explain: "Cu, He — элемент; CO₂ — нэгдэл; элс+давс — холимог.",
+            inlineTheory: { title: "Ангилал", content: "Cu, He = элемент; CO₂ = нэгдэл; элс+давс = холимог." },
+            remediation: makeRem(
+              "Нөхөх 1: Зэс (Cu) юу вэ?", ["Химийн элемент", "Нэгдэл"], "Cu нь элемент.",
+              "Нөхөх 2: CO₂ юу вэ?", ["Химийн нэгдэл", "Элемент"], "CO₂ нь нэгдэл.",
+              "Нөхөх 3: Элс ба давс хамт байвал юу вэ?", ["Холимог", "Цэвэр элемент"], "Хоёр бодисын холимог.",
+              "Нөхөх 4: Гели (He) юу вэ?", ["Химийн элемент", "Холимог"], "He нь элемент."
+            )
+          },
+          {
+            id: "I_9", type: "mcq",
+            text: "9. [Сонгох] Үелэх хүснэгтийн №1–20 доторх ХИЙН төлөвт орших элементүүдийг заасан хэсэг аль нь вэ?",
+            options: ["H, He, N, O, F, Ne, Cl, Ar", "Li, Be, Na, Mg, Al, K, Ca", "C, Si, P, S, B", "Fe, Cu, Zn, Au"], correct: 0,
+            explain: "Эхний 20 элемент дотор тасалгаанд хий байдаг 8 элемент бий: H, He, N, O, F, Ne, Cl, Ar.",
+            inlineTheory: { title: "Хий элементүүд (1–20)", content: "H, He, N, O, F, Ne, Cl, Ar нь ердийн нөхцөлд хий." },
+            remediation: makeRem(
+              "Нөхөх 1: Ar (Аргон) ямар төлөвтэй вэ?", ["Хий (№18)", "Хатуу металл"], "Ar нь хий.",
+              "Нөхөх 2: He (Гели) ямар төлөвтэй вэ?", ["Хий (№2)", "Хатуу"], "He нь хий.",
+              "Нөхөх 3: K (Кали) ямар төлөвтэй вэ?", ["Хатуу металл (№19)", "Хий"], "K нь хатуу металл.",
+              "Нөхөх 4: S (Хүхэр) ямар төлөвтэй вэ?", ["Хатуу металл биш (№16)", "Хий"], "S нь шар хатуу бодис."
+            )
+          },
+          {
+            id: "I_10", type: "mcq",
+            text: "10. [Сонгох] Төмрийн үртэс ба хүхрийн нунтаг холилдсон холимгоос төмрийг ялгахад ямар физик шинжид тулгуурладаг вэ?",
+            options: ["Төмөр соронзонд татагддаг шинж", "Төмөр усанд хөвдөг шинж", "Хүхэр соронзонд татагддаг шинж", "Төмөр ууршдаг шинж"], correct: 0,
+            explain: "Төмөр соронзонд татагддаг бол хүхэр татагддаггүй тул соронздох аргаар ялгана.",
+            inlineTheory: { title: "Соронздох арга", content: "Соронзонд татагдах бодисыг (Fe) татагдахгүй бодисоос (S) соронзоор ялгана." },
+            remediation: makeRem(
+              "Нөхөх 1: Холимгийг соронзоор хөдөлгөхөд юу татагдах вэ?", ["Төмрийн үртэс", "Хүхрийн нунтаг"], "Төмөр соронзонд татагдана.",
+              "Нөхөх 2: Хүхэр соронзонд татагдах уу?", ["Үгүй", "Тийм"], "Хүхэр соронзонд татагдахгүй.",
+              "Нөхөх 3: Энэ нь ямар төрлийн ялгах арга вэ?", ["Физикийн арга (соронздох)", "Химийн урвал"], "Физикийн шинжид үндэслэнэ.",
+              "Нөхөх 4: Холимгийг ялгасны дараа төмрийн шинж өөрчлөгдөх үү?", ["Үгүй, төмөр хэвээрээ үлдэнэ", "Өөрчлөгдөнө"], "Физик ялгалт тул хэвээр байна."
+            )
+          },
+          {
+            id: "I_11", type: "fill",
+            text: "11. [Нөхөх] Усанд ууссан элс ба давсны холимгийг ялгах аргуудыг зөв дарааллаар нөхнө үү.",
+            segments: [
+              "Элстэй ба давстай усыг холиход усанд уусдаггүй элсийг эхлээд ",
+              { blankId: 0, options: ["шүүх аргаар", "соронздох аргаар", "хөлдөөх аргаар"], correct: "шүүх аргаар" },
+              " ялгаж авна. Дараа нь шүүгдсэн давсны уусмалыг халааж усыг нь ",
+              { blankId: 1, options: ["ууршуулснаар", "шүүснээр", "тунааснаар"], correct: "ууршуулснаар" },
+              " савны ёроолд хатуу ",
+              { blankId: 2, options: ["давс", "элс", "мөс"], correct: "давс" },
+              " талстжин үлдэнэ."
+            ],
+            explain: "Уусдаггүйг шүүж, ууссаныг ууршуулж ялгана.",
+            inlineTheory: { title: "Шүүх ба Ууршуулах", content: "Шүүх = уусдаггүй хатууг ялгах; Ууршуулах = ууссан хатууг шингэнээс ялгах." },
+            remediation: makeRem(
+              "Нөхөх 1: Элс усанд уусах уу?", ["Үгүй, уусахгүй тул шүүгдэж үлдэнэ", "Тийм"], "Элс усанд уусахгүй.",
+              "Нөхөх 2: Давс усанд уусах уу?", ["Тийм, уусмал үүсгэнэ", "Үгүй"], "Давс усанд уусна.",
+              "Нөхөх 3: Уусмалаас давсыг яаж буцааж авах вэ?", ["Усыг ууршуулан ширгээнэ", "Шүүнэ"], "Ууршуулахад давс үлдэнэ.",
+              "Нөхөх 4: Шүүх аргаар ууссан давсыг шүүлтүүр дээр тогтоож чадах уу?", ["Үгүй, ууссан хэсэг шүүгдэж гарна", "Тийм"], "Ууссан бодис шүүгдэхгүй."
+            )
+          },
+          {
+            id: "I_12", type: "match",
+            text: "12. [Харгалзуулах] Дараах 3 үндсэн ялгах аргыг тохирох жишээтэй нь харгалзуулна уу.",
+            pairs: [
+              { left: "Соронздох арга", right: "Төмрийн үртэс ба нүүрсний нунтаг" },
+              { left: "Шүүх арга", right: "Шороотой уснаас шороог ялгах" },
+              { left: "Ууршуулах арга", right: "Далайн уснаас давс гарган авах" }
+            ],
+            explain: "Соронздох — соронзлогдох бодис; Шүүх — уусдаггүй хатуу; Ууршуулах — ууссан хатуу.",
+            inlineTheory: { title: "Ялгах аргуудын жишээ", content: "Соронз = Fe+C; Шүүх = шороо+ус; Ууршуулах = давс+ус." },
+            remediation: makeRem(
+              "Нөхөх 1: Далайн уснаас давсыг ямар аргаар авдаг вэ?", ["Ууршуулах аргаар", "Соронздох аргаар"], "Усыг ууршуулж давс авна.",
+              "Нөхөх 2: Шороотой усыг цэвэрлэх эхний алхам юу вэ?", ["Шүүх", "Ууршуулах"], "Шүүлтүүрээр шороог ялгана.",
+              "Нөхөх 3: Төмөр ба нүүрсний холимгийг яаж ялгах вэ?", ["Соронзоор төмрийг татаж авна", "Усанд хийнэ"], "Төмөр соронзонд татагдана.",
+              "Нөхөх 4: Элсэн чихэр усанд ууссан бол шүүхэд үлдэх үү?", ["Үгүй, ууссан тул хамт гарна", "Тийм"], "Ууссан бодис шүүгдэхгүй."
+            )
+          }
+        ]
+      },
+
+      II: {
+        shortTitle: "Бичих & Тайлбарлах",
+        title: "Жижиг хэсгийн загвар, Химийн тэмдэг ба Шинж чанарын тайлбар",
+        criteria: "Шалгуур: Атом/молекул элемент, нэгдэл, холимгийн жижиг хэсгийн бүтцийг ялгах; 1–20 элементийн тэмдэг бичих; шинж чанарыг жижиг хэсгийн түвшинд тайлбарлах.",
+        questions: [
+          {
+            id: "II_1", type: "mcq",
+            text: "1. [Сонгох] Саванд зөвхөн нэг төрлийн салангид атомууд (жишээ нь He эсвэл Ne) байвал юуг илэрхийлэх вэ?",
+            options: ["Нэг төрлийн атомаас тогтох элемент", "Химийн нэгдэл", "Нэгдлийн холимог", "Хүчил ба суурь"], correct: 0,
+            explain: "Салангид нэг төрлийн атомууд бол химийн элемент юм.",
+            inlineTheory: { title: "Атом элемент", content: "He, Ne зэрэг инертийн хий салангид атомуудаас тогтох элемент юм." },
+            remediation: makeRem(
+              "Нөхөх 1: Ne салангид атом уу?", ["Тийм (Неон)", "Үгүй"], "Ne нэг атомтай элемент.",
+              "Нөхөх 2: Химийн нэгдэлд ядаж хэдэн төрлийн атом байх вэ?", ["Хоёр ба түүнээс олон төрөл", "Зөвхөн нэг"], "Ялгаатай элементүүд нэгдсэн байна.",
+              "Нөхөх 3: Элементийн холимог гэж юу вэ?", ["Өөр өөр элементүүд хоорондоо холбогдолгүй холилдсон байдал", "Цэвэр ус"], "Өөр элементүүд хамт байна.",
+              "Нөхөх 4: Салангид атом ба молекулын ялгаа юу вэ?", ["Молекул 2 ба түүнээс олон атом холбогдсон байна", "Ялгаагүй"], "Молекулд атом хоорондоо холбогдсон байна."
+            )
+          },
+          {
+            id: "II_2", type: "mcq",
+            text: "2. [Сонгох] Хоёр өөр төрлийн атом химийн холбоогоор холбогдож нэг молекул (жишээ нь H₂O) үүсгэсэн бол энэ нь юу вэ?",
+            options: ["Химийн нэгдэл", "Элементийн холимог", "Металл хайлш", "Суспенз"], correct: 0,
+            explain: "Өөр төрлийн атомууд химийн холбоогоор холбогдсон тул химийн нэгдэл юм.",
+            inlineTheory: { title: "Химийн нэгдэл", content: "H₂O, CO₂ зэрэг нь хоёр өөр төрлийн атомаас тогтсон химийн нэгдэл." },
+            remediation: makeRem(
+              "Нөхөх 1: H₂O-д ямар атомууд байдаг вэ?", ["Устөрөгч (H) ба Хүчилтөрөгч (O)", "Зөвхөн H"], "H ба O холбогдсон.",
+              "Нөхөх 2: Хоёр ижил атом холбогдвол (O₂) юу болох вэ?", ["Молекул элемент", "Химийн нэгдэл"], "Нэг төрлийн атом тул элемент.",
+              "Нөхөх 3: Нэгдлийн бүрэлдэхүүнийг энгийн механик аргаар салгаж болох уу?", ["Үгүй, химийн холбоог задлах шаардлагатай", "Тийм"], "Химийн холбоо задарна.",
+              "Нөхөх 4: CO₂ ямар бодис вэ?", ["Химийн нэгдэл", "Элемент"], "C ба O-оос тогтох нэгдэл."
+            )
+          },
+          {
+            id: "II_3", type: "fill",
+            text: "3. [Нөхөх] Эхний 20 элементийн нэр ба тэмдгийг зөв гүйцээж нөхнө үү.",
+            segments: [
+              "Хүчилтөрөгчийн тэмдэг нь ",
+              { blankId: 0, options: ["O", "H", "C"], correct: "O" },
+              ", Нүүрстөрөгчийнх нь ",
+              { blankId: 1, options: ["C", "Ca", "Cu"], correct: "C" },
+              ", харин Кальцийн тэмдэг нь ",
+              { blankId: 2, options: ["Ca", "K", "Cl"], correct: "Ca" },
+              " юм."
+            ],
+            explain: "O — Хүчилтөрөгч, C — Нүүрстөрөгч, Ca — Кальци.",
+            inlineTheory: { title: "Тэмдэг цээжлэх", content: "O = Хүчилтөрөгч, C = Нүүрстөрөгч, Ca = Кальци, K = Кали." },
+            remediation: makeRem(
+              "Нөхөх 1: Ca ямар элементийн тэмдэг вэ?", ["Кальци", "Кали"], "Ca нь Кальци.",
+              "Нөхөх 2: K ямар элементийн тэмдэг вэ?", ["Кали", "Кальци"], "K нь Кали.",
+              "Нөхөх 3: C ямар элементийн тэмдэг вэ?", ["Нүүрстөрөгч", "Хлор"], "C нь Нүүрстөрөгч.",
+              "Нөхөх 4: O хэддүгээр элемент вэ?", ["№8 (Хүчилтөрөгч)", "№6"], "Хүчилтөрөгчийн дэс дугаар 8."
+            )
+          },
+          {
+            id: "II_4", type: "match",
+            text: "4. [Харгалзуулах] Жижиг хэсгийн бүтцийн загварыг тохирох жишээтэй нь харгалзуулна уу.",
+            pairs: [
+              { left: "Салангид нэг төрлийн атомууд", right: "Гели (He), Неон (Ne)" },
+              { left: "Хоёр ижил атомаас тогтох молекул", right: "Хүчилтөрөгч (O₂), Азот (N₂)" },
+              { left: "Өөр атомуудаас тогтох молекул", right: "Ус (H₂O), Нүүрсхүчлийн хий (CO₂)" },
+              { left: "Өөр нэгдлүүдийн холимог", right: "Давстай ус (H₂O + NaCl)" }
+            ],
+            explain: "Салангид атом, молекул элемент, нэгдэл ба нэгдлийн холимог тус бүрийн онцлог ялгаатай.",
+            inlineTheory: { title: "Жижиг хэсгийн 4 төрөл", content: "He = атом; O₂ = молекул элемент; H₂O = нэгдэл; давстай ус = холимог." },
+            remediation: makeRem(
+              "Нөхөх 1: O₂ молекулд ямар атомууд байна вэ?", ["Хоёр хүчилтөрөгчийн атом", "H ба O"], "O₂ нь нэг төрлийн молекул.",
+              "Нөхөх 2: Давстай ус цэвэр бодис уу?", ["Үгүй, ус ба давсны холимог", "Тийм"], "Хоёр өөр бодис холилдсон.",
+              "Нөхөх 3: H₂O нь элемент үү, нэгдэл үү?", ["Нэгдэл", "Элемент"], "H ба O-оос тогтох нэгдэл.",
+              "Нөхөх 4: Агаарт ямар хийн молекулууд байдаг вэ?", ["N₂, O₂, CO₂ зэрэг холимог", "Зөвхөн O₂"], "Агаар олон хийн холимог."
+            )
+          },
+          {
+            id: "II_5", type: "mcq",
+            text: "5. [Сонгох] Яагаад цахилгааны утасны доторх цөмийг зэс эсвэл хөнгөнцагаанаар хийж, гадна бүрхүүлийг хуванцараар бүрхдэг вэ?",
+            options: [
+              "Металл гүйдэл сайн дамжуулдаг, харин хуванцар (металл биш) тусгаарлагч буюу гүйдэл дамжуулдаггүй тул",
+              "Хуванцар металл шиг халуун гүйдэл дамжуулдаг тул",
+              "Металл хямд, хуванцар төмөр тул",
+              "Гүйдлийг зогсоохын тулд хоёуланг нь ашигладаг"
+            ], correct: 0,
+            explain: "Зэс/хөнгөнцагаан гүйдэл дамжуулж, хуванцар бүрхүүл хүнийг цохиулахаас хамгаална.",
+            inlineTheory: { title: "Дамжуулагч ба Тусгаарлагч", content: "Металл дамжуулна; металл биш/хуванцар ихэвчлэн тусгаарлана." },
+            remediation: makeRem(
+              "Нөхөх 1: Хуванцар бүрхүүл ямар үүрэгтэй вэ?", ["Цахилгаан гүйдлээс тусгаарлаж хамгаална", "Гүйдэл дамжуулна"], "Тусгаарлагч болж ажиллана.",
+              "Нөхөх 2: Зэс утас яагаад дотор талд байдаг вэ?", ["Гүйдлийг дамжуулахын тулд", "Хөлдөөхийн тулд"], "Зэс маш сайн дамжуулагч.",
+              "Нөхөх 3: Хэрэв утас нүцгэн байвал ямар аюултай вэ?", ["Цахилгаанд цохиулах эрсдэлтэй", "Аюулгүй"], "Тусгаарлагчгүй бол аюултай.",
+              "Нөхөх 4: Хөнгөнцагаан металл уу?", ["Тийм, металл (№13)", "Үгүй"], "Al нь металл."
+            )
+          },
+          {
+            id: "II_6", type: "mcq",
+            text: "6. [Сонгох] Үелэх хүснэгтийн №13 элемент Хөнгөнцагаан (Al)-ыг ундааны лааз, тугалган цаас хийхэд өргөн ашигладаг гол шалтгаан юу вэ?",
+            options: [
+              "Хөнгөн жинтэй, давтагдаж нимгэн ялтас болдог, зэврэлтэд тэсвэртэй тул",
+              "Маш хүнд, хэврэг, амархан бутардаг тул",
+              "Хий төлөвтэй тул",
+              "Усанд шууд уусдаг тул"
+            ], correct: 0,
+            explain: "Хөнгөнцагаан хөнгөн, уян хатан, нимгэн ялтас болох чадвартай.",
+            inlineTheory: { title: "Хөнгөнцагааны хэрэглээ", content: "Al хөнгөн, давтагдаж нимгэн ялтас болдог тул лааз, тугалган цаас хийнэ." },
+            remediation: makeRem(
+              "Нөхөх 1: Al металл уу?", ["Тийм, металл (№13)", "Үгүй"], "Al нь металл.",
+              "Нөхөх 2: Тугалган цаас гэж нэрлэдэг ч юугаар хийдэг вэ?", ["Хөнгөнцагаанаар", "Хар тугалгаар"], "Ихэвчлэн хөнгөнцагаанаар хийнэ.",
+              "Нөхөх 3: Яагаад лаазанд тохиромжтой вэ?", ["Хөнгөн бөгөөд бөх бат тул", "Бутардаг тул"], "Хөнгөн, дахин боловсруулагдах боломжтой.",
+              "Нөхөх 4: Al-ийн дэс дугаар хэд вэ?", ["13", "12"], "Хөнгөнцагааны дэс дугаар 13."
+            )
+          },
+          {
+            id: "II_7", type: "fill",
+            text: "7. [Нөхөх] Уусмалын бүрэлдэхүүн хэсгийг ялгах тухай дүгнэлтийг нөхнө үү.",
+            segments: [
+              "Давс усанд уусахад уусмал үүсэх ба энэ нь бодисуудын ",
+              { blankId: 0, options: ["холимог", "цэвэр элемент", "дан нэгдэл"], correct: "холимог" },
+              " юм. Ууссан давсыг уснаас эргүүлэн ялгаж авахын тулд уусмалыг халааж усыг нь ",
+              { blankId: 1, options: ["ууршуулна", "шүүнэ", "хөлдөөнө"], correct: "ууршуулна" },
+              ". Ус бүрэн ууршихад саванд ",
+              { blankId: 2, options: ["давс", "элс", "агаар"], correct: "давс" },
+              " үлдэнэ."
+            ],
+            explain: "Уусмал бол холимог ба ууршуулан уусгагчийг арилгахад ууссан бодис үлддэг.",
+            inlineTheory: { title: "Ууршуулан ялгах", content: "Ууссан давс ба усны холимгийг ууршуулахад ус ууршиж, давс үлдэнэ." },
+            remediation: makeRem(
+              "Нөхөх 1: Давстай усыг шүүлтүүрийн цаасаар шүүвэл давс тогтох уу?", ["Үгүй, ууссан давс шүүгдэж гарна", "Тийм"], "Давс ууссан тул шүүгдэнэ.",
+              "Нөхөх 2: Усыг ууршуулахад ямар төлөвт шилжих вэ?", ["Хийн төлөвт (уур)", "Хатуу"], "Ус ууршиж агаарт гарна.",
+              "Нөхөх 3: Давс яагаад саванд үлддэг вэ?", ["Ууршихгүй тул", "Ус болдог тул"], "Давс тэр температурт ууршихгүй.",
+              "Нөхөх 4: Давстай ус цэвэр бодис уу?", ["Үгүй, холимог", "Тийм"], "Хоёр бодисын холимог."
+            )
+          },
+          {
+            id: "II_8", type: "match",
+            text: "8. [Харгалзуулах] Элементийн дэс дугаарыг тэмдэгтэй нь харгалзуулна уу.",
+            pairs: [
+              { left: "№1", right: "H (Устөрөгч)" },
+              { left: "№6", right: "C (Нүүрстөрөгч)" },
+              { left: "№8", right: "O (Хүчилтөрөгч)" },
+              { left: "№20", right: "Ca (Кальци)" }
+            ],
+            explain: "1-H, 6-C, 8-O, 20-Ca.",
+            inlineTheory: { title: "Дэс дугаар", content: "1=H, 6=C, 8=O, 20=Ca." },
+            remediation: makeRem(
+              "Нөхөх 1: №1 элемент аль нь вэ?", ["H (Устөрөгч)", "He"], "1-р элемент Устөрөгч.",
+              "Нөхөх 2: №6 элемент аль нь вэ?", ["C (Нүүрстөрөгч)", "O"], "6-р элемент Нүүрстөрөгч.",
+              "Нөхөх 3: №8 элемент аль нь вэ?", ["O (Хүчилтөрөгч)", "N"], "8-р элемент Хүчилтөрөгч.",
+              "Нөхөх 4: №20 элемент аль нь вэ?", ["Ca (Кальци)", "K"], "20-р элемент Кальци."
+            )
+          },
+          {
+            id: "II_9", type: "mcq",
+            text: "9. [Сонгох] Холимогт байгаа бүрэлдэхүүн хэсгийн хувийн жин ба ялгах аргад тохирох тайлбарыг сонгоно уу.",
+            options: [
+              "Усанд уусдаггүй элс ба уусдаг давсны холимгоос уусгах+шүүх аргаар элсийг тусад нь авна",
+              "Холимгийг ялгахад шинэ элемент үүсдэг",
+              "Шүүх аргаар зөвхөн шингэнийг ууршуулдаг",
+              "Соронзоор элсийг татаж авдаг"
+            ], correct: 0,
+            explain: "Давс уусах үед элс уусахгүй тул шүүж элсийг ялгана.",
+            inlineTheory: { title: "Уусгах ба Шүүх", content: "Уусахгүй хэсгийг шүүж авснаар ялгах эхний үе шат бүрдэнэ." },
+            remediation: makeRem(
+              "Нөхөх 1: Элс ба давсны холимгийг ялгахад юу эхэлж хийх вэ?", ["Ус нэмж давсыг уусгана", "Халааж хайлуулна"], "Усанд давс уусч элс үлдэнэ.",
+              "Нөхөх 2: Ямар багажаар элсийг ялгах вэ?", ["Юүлүүр ба шүүлтүүрийн цаас", "Соронз"], "Шүүлтүүрээр элс тогтоно.",
+              "Нөхөх 3: Шүүгдсэн шингэнд юу байх вэ?", ["Давсны уусмал", "Хуурай элс"], "Ууссан давстай ус гарна.",
+              "Нөхөх 4: Шүүгдсэн уусмалаас давсыг яаж авах вэ?", ["Ууршуулж", "Соронздож"], "Усыг ууршуулна."
+            )
+          },
+          {
+            id: "II_10", type: "mcq",
+            text: "10. [Сонгох] Аль нь ЗӨВХӨН нэг төрлийн элементээс тогтсон бодис вэ?",
+            options: ["Цэвэр хүчилтөрөгч (O₂)", "Ус (H₂O)", "Давс (NaCl)", "Нүүрсхүчлийн хий (CO₂)"], correct: 0,
+            explain: "O₂ нь зөвхөн хүчилтөрөгчийн элементээс тогтдог.",
+            inlineTheory: { title: "Элемент vs Нэгдэл", content: "O₂ нэг төрлийн элемент; H₂O, NaCl, CO₂ нь нэгдэл." },
+            remediation: makeRem(
+              "Нөхөх 1: H₂O-д хэдэн төрлийн элемент байна вэ?", ["2 (H ба O)", "1"], "H ба O хоёр элемент байна.",
+              "Нөхөх 2: NaCl-д ямар элемент байна вэ?", ["Натри ба Хлор", "Зөвхөн Натри"], "Na ба Cl нэгдэл.",
+              "Нөхөх 3: O₂ элемент мөн үү?", ["Тийм, молекул элемент", "Үгүй"], "Зөвхөн хүчилтөрөгч.",
+              "Нөхөх 4: CO₂ элемент үү?", ["Үгүй, нэгдэл", "Тийм"], "C ба O нэгдэл."
+            )
+          },
+          {
+            id: "II_11", type: "fill",
+            text: "11. [Нөхөх] Металл бишүүдийн шинж чанарын онцлогийг нөхнө үү.",
+            segments: [
+              "Ихэнх металл биш нь цахилгаан гүйдэл дамжуулдаггүй боловч нүүрстөрөгчийн нэг хэлбэр болох ",
+              { blankId: 0, options: ["графит", "хүхэр", "фосфор"], correct: "графит" },
+              " нь гүйдэл дамжуулдаг онцлогтой. Хатуу металл бишүүд цохиход ",
+              { blankId: 1, options: ["хэврэг бутардаг", "уян сунадаг", "соронзлогддог"], correct: "хэврэг бутардаг" },
+              " тул багаж хийхэд тохиромжгүй."
+            ],
+            explain: "Графит нь металл биш ч гүйдэл дамжуулдаг онцлогтой; металл биш хатуу бодис хэврэг байдаг.",
+            inlineTheory: { title: "Графитын онцлог", content: "Графит нь металл биш боловч цахилгаан дамжуулдаг." },
+            remediation: makeRem(
+              "Нөхөх 1: Графит гүйдэл дамжуулах уу?", ["Тийм, онцлог тохиолдол", "Үгүй"], "Графит гүйдэл дамжуулна.",
+              "Нөхөх 2: Хүхэр ба фосфор нь ямар төрөл вэ?", ["Металл биш", "Металл"], "Металл биш элементүүд.",
+              "Нөхөх 3: Металл биш хатуу бодисыг алхаар цохивол яах вэ?", ["Бутарна", "Хавтгайрна"], "Хэврэг тул бутарна.",
+              "Нөхөх 4: Графит ямар элементийн хэлбэр вэ?", ["Нүүрстөрөгч (C)", "Хүхэр"], "Нүүрстөрөгчийн аллотроп хэлбэр."
+            )
+          },
+          {
+            id: "II_12", type: "match",
+            text: "12. [Харгалзуулах] Физик ялгах арга ба тэдгээрийн үндсэн зарчмыг харгалзуулна уу.",
+            pairs: [
+              { left: "Соронздох", right: "Соронзонд татагдах эсэх ялгаа" },
+              { left: "Шүүх", right: "Шингэнд уусахгүй хатуу хэсгийг тогтоон авах" },
+              { left: "Ууршуулах", right: "Шингэнийг ууршуулж ууссан бодисыг үлдээх" }
+            ],
+            explain: "Ялгах аргууд бүр бодисуудын тодорхой физик шинжийн ялгааг ашиглана.",
+            inlineTheory: { title: "Зарчмууд", content: "Соронз = соронзон шинж; Шүүх = уусах чанар/хэмжээ; Ууршуулах = уурших чанар." },
+            remediation: makeRem(
+              "Нөхөх 1: Шүүлтүүр ямар хэсгийг ялгадаг вэ?", ["Уусахгүй хатуу хэсгийг", "Ууссан давсыг"], "Уусахгүй хэсэг тогтоно.",
+              "Нөхөх 2: Ууршуулах явцад юу агаарт гарна вэ?", ["Ууршсан шингэн", "Хар тугалга"], "Шингэн ууршиж гарна.",
+              "Нөхөх 3: Соронздох ямар үед ашиглагдах вэ?", ["Соронзлогдох металл холилдсон үед", "Устай холилдсон үед"], "Fe зэрэг металлыг татна.",
+              "Нөхөх 4: Эдгээр нь ямар өөрчлөлт вэ?", ["Физик өөрчлөлт/ялгалт", "Химийн урвал"], "Физик шинжид тулгуурлана."
+            )
+          }
+        ]
+      },
+
+      III: {
+        shortTitle: "Гарал үүсэл",
+        title: "Эхний 20 элементийн нэршлийн гарал үүсэл ба хэрэглээ",
+        criteria: "Шалгуур: Эхний 20 элементийн нэршил, гарал үүсэл, өдөр тутмын хэрэглээг таних ба тайлбарлах.",
+        questions: [
+          {
+            id: "III_1", type: "mcq",
+            text: "1. [Сонгох] «Ус төрүүлэгч» (Hydro-gen) гэсэн утгатай нэрээр нэрлэгдсэн №1 элемент аль нь вэ?",
+            options: ["Устөрөгч (H)", "Гели (He)", "Азот (N)", "Хүчилтөрөгч (O)"], correct: 0,
+            explain: "Устөрөгч шатахад ус үүсгэдэг тул грекээр hydro (ус) + genes (төрүүлэгч) гэж нэрлэсэн.",
+            inlineTheory: { title: "Нэршлийн гарал", content: "Hydrogen = ус үүсгэгч (Устөрөгч); Helium = Нар (Гели)." },
+            remediation: makeRem(
+              "Нөхөх 1: Гели (He) нэр ямар үгнээс гаралтай вэ?", ["Грекийн 'Helios' буюу Нар", "Сар"], "Нарнаас анх илрүүлсэн тул Гели гэжээ.",
+              "Нөхөх 2: Устөрөгч шатахад ямар бодис үүсдэг вэ?", ["Ус (H₂O)", "Давс"], "Устөрөгч ба хүчилтөрөгчөөс ус үүснэ.",
+              "Нөхөх 3: He-ийн дэс дугаар хэд вэ?", ["2", "1"], "Гели №2.",
+              "Нөхөх 4: H-ийн дэс дугаар хэд вэ?", ["1", "2"], "Устөрөгч №1."
+            )
+          },
+          {
+            id: "III_2", type: "mcq",
+            text: "2. [Сонгох] Нарны гэрлийн спектрээс анх ажиглагдсан тул Нарны бурхны нэрээр нэрлэгдсэн элемент аль нь вэ?",
+            options: ["Гели (He)", "Неон (Ne)", "Аргон (Ar)", "Кали (K)"], correct: 0,
+            explain: "Helium нь Нарны гэрэлд илэрсэн тул ийнхүү нэрлэгдсэн.",
+            inlineTheory: { title: "Гели (He)", content: "Нарны спектрээс илэрсэн тул Гели гэж нэрлэсэн." },
+            remediation: makeRem(
+              "Нөхөх 1: He ямар төлөвт байдаг вэ?", ["Хий", "Хатуу металл"], "Гели хий.",
+              "Нөхөх 2: Гели ямар хэрэглээтэй вэ?", ["Бөмбөлөг хөөргөх, хөргөлт", "Шүдэнз"], "Хөнгөн хий тул бөмбөлөг хөөргөнө.",
+              "Нөхөх 3: He шатамхай хий юу?", ["Үгүй, шатдаггүй идэвхгүй хий", "Тийм"], "Гели шатахгүй.",
+              "Нөхөх 4: He-ийн тэмдэг юу вэ?", ["He", "Hg"], "He нь Гели."
+            )
+          },
+          {
+            id: "III_3", type: "fill",
+            text: "3. [Нөхөх] Элементүүдийн хэрэглээний жишээг зөв үгээр нөхнө үү.",
+            segments: [
+              "Цэнэглэдэг батерейд өргөн ашиглагддаг хөнгөн металл бол ",
+              { blankId: 0, options: ["Лити (Li)", "Хүхэр (S)", "Фтор (F)"], correct: "Лити (Li)" },
+              ", харин цахилгаан чийдэн дотор гэрэл үүсгэхэд ашиглагддаг идэвхгүй хий бол ",
+              { blankId: 1, options: ["Аргон (Ar)", "Кальци (Ca)", "Кали (K)"], correct: "Аргон (Ar)" },
+              ", ясны бат бөх байдалд чухал элемент бол ",
+              { blankId: 2, options: ["Кальци (Ca)", "Фосфор (P)", "Неон (Ne)"], correct: "Кальци (Ca)" },
+              " юм."
+            ],
+            explain: "Li — батерей; Ar — чийдэн; Ca — яс, шохой.",
+            inlineTheory: { title: "Хэрэглээ", content: "Li = батерей; Ar = чийдэн; Ca = яс, шохой." },
+            remediation: makeRem(
+              "Нөхөх 1: Лити юунд ашиглагддаг вэ?", ["Батерейнд", "Шохойд"], "Лити батерейд ашиглагдана.",
+              "Нөхөх 2: Аргон чийдэнд яагаад хэрэглэгддэг вэ?", ["Утас шатахыг удаашруулдаг идэвхгүй хий тул", "Хурдан урвалд ордог тул"], "Идэвхгүй орчин үүсгэнэ.",
+              "Нөхөх 3: Кальци ямар эрхтэн системд чухал вэ?", ["Яс, шүдэнд", "Уушигт"], "Кальци ясыг бэхжүүлнэ.",
+              "Нөхөх 4: Ca хэддүгээр элемент вэ?", ["20", "19"], "Кальци №20."
+            )
+          },
+          {
+            id: "III_4", type: "match",
+            text: "4. [Харгалзуулах] Элементийн нэрийг гол хэрэглээтэй нь харгалзуулна уу.",
+            pairs: [
+              { left: "Неон (Ne)", right: "Гэрэлтдэг сурталчилгааны самбар" },
+              { left: "Цахиур (Si)", right: "Микрочип ба электроникийн эд анги" },
+              { left: "Кали (K)", right: "Ургамлын бордоо" },
+              { left: "Хлор (Cl)", right: "Ус ариутгах" }
+            ],
+            explain: "Ne — самбар; Si — микрочип; K — бордоо; Cl — ус ариутгах.",
+            inlineTheory: { title: "Элементийн хэрэглээ", content: "Ne = самбар; Si = микрочип; K = бордоо; Cl = ус цэвэрлэх." },
+            remediation: makeRem(
+              "Нөхөх 1: Микрочипэд ямар хагас металл ашиглагддаг вэ?", ["Цахиур (Si)", "Хүхэр"], "Si хагас дамжуулагч.",
+              "Нөхөх 2: Бордоонд чухал элемент аль нь вэ?", ["Кали (K)", "Гели"], "K ургамалд чухал.",
+              "Нөхөх 3: Неон гэрэл ямар өнгөөр гэрэлтдэг вэ?", ["Улаан-улбар шар гэрэл", "Ногоон"], "Неон гэрэл өнгөлөг туяа үүсгэнэ.",
+              "Нөхөх 4: Хлор юунд хэрэглэгддэг вэ?", ["Ус цэвэршүүлэх, ариутгахад", "Батерейд"], "Хлор ус ариутгахад ашиглагдана."
+            )
+          },
+          {
+            id: "III_5", type: "mcq",
+            text: "5. [Сонгох] Агаарын найрлагын хамгийн их хувийг (~78%) эзэлдэг хий аль нь вэ?",
+            options: ["Азот (N)", "Хүчилтөрөгч (O)", "Нүүрстөрөгчийн хий (CO₂)", "Аргон (Ar)"], correct: 0,
+            explain: "Хуурай агаарын ~78% нь азот, ~21% нь хүчилтөрөгч байдаг.",
+            inlineTheory: { title: "Агаарын найрлага", content: "Агаар: ~78% Азот (N₂), ~21% Хүчилтөрөгч (O₂)." },
+            remediation: makeRem(
+              "Нөхөх 1: Азотын тэмдэг юу вэ?", ["N", "A"], "Азотын тэмдэг N.",
+              "Нөхөх 2: Хүчилтөрөгч агаарын хэдэн хувь байдаг вэ?", ["~21%", "~78%"], "Хүчилтөрөгч ~21%.",
+              "Нөхөх 3: Азот хэддүгээр элемент вэ?", ["7", "8"], "Азот №7.",
+              "Нөхөх 4: Хүчилтөрөгч хэддүгээр элемент вэ?", ["8", "7"], "Хүчилтөрөгч №8."
+            )
+          },
+          {
+            id: "III_6", type: "mcq",
+            text: "6. [Сонгох] Амьд организмын үндсэн бүтцийн элемент болох нүүрстөрөгчийн дэс дугаар хэд вэ?",
+            options: ["№6", "№1", "№8", "№12"], correct: 0,
+            explain: "Нүүрстөрөгч (C)-ийн дэс дугаар нь 6.",
+            inlineTheory: { title: "Нүүрстөрөгч (C)", content: "№6 элемент — Нүүрстөрөгч (C)." },
+            remediation: makeRem(
+              "Нөхөх 1: C ямар элементийн тэмдэг вэ?", ["Нүүрстөрөгч", "Кальци"], "C нь Нүүрстөрөгч.",
+              "Нөхөх 2: №6 элементийн нэр юу вэ?", ["Нүүрстөрөгч", "Бор"], "6-р элемент Нүүрстөрөгч.",
+              "Нөхөх 3: Нүүрстөрөгч металл уу, металл биш үү?", ["Металл биш", "Металл"], "C нь металл биш.",
+              "Нөхөх 4: Графит юунаас тогтох вэ?", ["Нүүрстөрөгчөөс", "Төмрөөс"], "Графит нь нүүрстөрөгч."
+            )
+          },
+          {
+            id: "III_7", type: "fill",
+            text: "7. [Нөхөх] Фтор ба Бор-ын хэрэглээ, шинж чанарыг нөхнө үү.",
+            segments: [
+              "Шүдний пааланг бэхжүүлэх зорилгоор шүдний оонд нэмдэг галоген элемент бол ",
+              { blankId: 0, options: ["Фтор (F)", "Натри (Na)", "Кали (K)"], correct: "Фтор (F)" },
+              ", харин шил ба бордоо үйлдвэрлэлд ашиглагддаг хагас металл бол ",
+              { blankId: 1, options: ["Бор (B)", "Хүхэр (S)", "Гели (He)"], correct: "Бор (B)" },
+              " юм."
+            ],
+            explain: "F — шүдний оо; B — бордоо, шил.",
+            inlineTheory: { title: "Фтор ба Бор", content: "F = шүдний оо; B = бордоо, шил." },
+            remediation: makeRem(
+              "Нөхөх 1: Фторын тэмдэг юу вэ?", ["F", "Fl"], "Фторын тэмдэг F.",
+              "Нөхөх 2: Бор-ын тэмдэг юу вэ?", ["B", "Br"], "Бор-ын тэмдэг B.",
+              "Нөхөх 3: Бор ямар бүлгийн элемент вэ?", ["Хагас металл (№5)", "Хий"], "B нь хагас металл.",
+              "Нөхөх 4: Фтор ямар бүлгийн элемент вэ?", ["Металл биш (№9)", "Металл"], "F нь металл биш."
+            )
+          },
+          {
+            id: "III_8", type: "match",
+            text: "8. [Харгалзуулах] Дараах элементүүдийг онцлогтой нь харгалзуулна уу.",
+            pairs: [
+              { left: "Магни (Mg)", right: "Гэрэлтэх, шатах үед тод цагаан гэрэл гаргадаг" },
+              { left: "Хүхэр (S)", right: "Шар өнгөтэй хатуу металл биш, резин үйлдвэрлэлд хэрэглэгдэнэ" },
+              { left: "Фосфор (P)", right: "Гэрэл ялгаруулах чадвартай, шүдэнзний толгойд хэрэглэгддэг" },
+              { left: "Натри (Na)", right: "Хүнсний давсны бүрэлдэхүүн" }
+            ],
+            explain: "Mg, S, P, Na-ийн үндсэн онцлог ба хэрэглээ.",
+            inlineTheory: { title: "Онцлогууд", content: "Mg = тод гэрэл; S = шар хатуу; P = шүдэнз; Na = давсны бүрэлдэхүүн." },
+            remediation: makeRem(
+              "Нөхөх 1: Магни шатахад ямар гэрэл гардаг вэ?", ["Тод цагаан гэрэл", "Ногоон"], "Магни маш тод гэрэлтэй шатна.",
+              "Нөхөх 2: Хүхэр ямар өнгөтэй вэ?", ["Шар", "Хөх"], "Хүхэр шар өнгөтэй.",
+              "Нөхөх 3: Фосфор хаана ашиглагддаг вэ?", ["Шүдэнз, бордоо", "Хөргөгч"], "Шүдэнзний хэсэгт хэрэглэгдэнэ.",
+              "Нөхөх 4: Натри ямар элемент вэ?", ["Металл (№11)", "Хий"], "Na нь металл."
+            )
+          },
+          {
+            id: "III_9", type: "mcq",
+            text: "9. [Сонгох] Үелэх хүснэгтийн 1–20 доторх ХАГАС МЕТАЛЛ хоёр элемент аль нь вэ?",
+            options: ["Бор (B) ба Цахиур (Si)", "Лити (Li) ба Натри (Na)", "Кали (K) ба Кальци (Ca)", "Хүчилтөрөгч (O) ба Азот (N)"], correct: 0,
+            explain: "Эхний 20 элемент дотор хагас металл нь Бор (B, №5) ба Цахиур (Si, №14) юм.",
+            inlineTheory: { title: "Хагас металлууд", content: "B ба Si нь металл ба металл бишийн завсрын шинжтэй хагас металлууд." },
+            remediation: makeRem(
+              "Нөхөх 1: Цахиур (Si) хагас металл мөн үү?", ["Тийм (№14)", "Үгүй"], "Si хагас металл.",
+              "Нөхөх 2: Бор (B) хэддүгээр элемент вэ?", ["5", "14"], "B нь №5.",
+              "Нөхөх 3: Хагас металл ямар шинжтэй байдаг вэ?", ["Металл ба металл бишийн завсрын шинжтэй", "Зөвхөн хий"], "Завсрын шинж чанартай.",
+              "Нөхөх 4: Кали (K) ямар элемент вэ?", ["Металл (№19)", "Хагас металл"], "K нь металл."
+            )
+          },
+          {
+            id: "III_10", type: "mcq",
+            text: "10. [Сонгох] Хоолны давсны химийн томьёо нь NaCl бол ямар элементүүдээс тогтох вэ?",
+            options: ["Натри ба Хлор", "Натри ба Нүүрстөрөгч", "Кали ба Хлор", "Магни ба Хүчилтөрөгч"], correct: 0,
+            explain: "NaCl нь натри (Na) болон хлор (Cl)-оос тогтох нэгдэл.",
+            inlineTheory: { title: "NaCl найрлага", content: "Na = Натри, Cl = Хлор." },
+            remediation: makeRem(
+              "Нөхөх 1: Na ямар элемент вэ?", ["Натри", "Азот"], "Na нь Натри.",
+              "Нөхөх 2: Cl ямар элемент вэ?", ["Хлор", "Фтор"], "Cl нь Хлор.",
+              "Нөхөх 3: NaCl холимог уу, нэгдэл үү?", ["Химийн нэгдэл", "Дан элемент"], "Хоёр элементийн нэгдэл.",
+              "Нөхөх 4: Хүнсний давсыг өөрөөр юу гэдэг вэ?", ["Натрийн хлорид", "Калийн сульфат"], "NaCl нь натрийн хлорид."
+            )
+          },
+          {
+            id: "III_11", type: "fill",
+            text: "11. [Нөхөх] Устөрөгчийн зарим онцлогийг зөв нөхнө үү.",
+            segments: [
+              "Устөрөгч (H) нь 1-р дэс дугаартай элемент ба одон орон, сансар огторгуйд ",
+              { blankId: 0, options: ["хамгийн элбэг элемент", "хамгийн хүнд металл", "хатуу бодис"], correct: "хамгийн элбэг элемент" },
+              ". Устөрөгч нь шатамхай хий бөгөөд ус (H₂O) үүсгэхэд ",
+              { blankId: 1, options: ["хүчилтөрөгчтэй", "азоттой", "гелитэй"], correct: "хүчилтөрөгчтэй" },
+              " нэгддэг."
+            ],
+            explain: "Устөрөгч орчлон ертөнцөд хамгийн элбэг элемент ба хүчилтөрөгчтэй холбогдож ус үүсгэнэ.",
+            inlineTheory: { title: "Устөрөгчийн тухай", content: "№1 Устөрөгч (H) нь хамгийн хөнгөн ба сансарт хамгийн элбэг элемент." },
+            remediation: makeRem(
+              "Нөхөх 1: H хэддүгээр элемент вэ?", ["1", "2"], "H нь №1.",
+              "Нөхөх 2: Устөрөгч ямар төлөвт байдаг вэ?", ["Хий", "Шингэн"], "Устөрөгч хий.",
+              "Нөхөх 3: Ус үүсгэхэд ямар хоёр элемент оролцдог вэ?", ["Устөрөгч ба Хүчилтөрөгч", "Азот ба Гели"], "H₂O нь H ба O-оос тогтоно.",
+              "Нөхөх 4: Устөрөгч металл уу, металл биш үү?", ["Металл биш (хий)", "Металл"], "H нь металл биш."
+            )
+          },
+          {
+            id: "III_12", type: "match",
+            text: "12. [Харгалзуулах] Үлдсэн элементүүдийн дэс дугаар ба нэрийг харгалзуулна уу.",
+            pairs: [
+              { left: "№10", right: "Ne (Неон)" },
+              { left: "№12", right: "Mg (Магни)" },
+              { left: "№16", right: "S (Хүхэр)" },
+              { left: "№19", right: "K (Кали)" }
+            ],
+            explain: "10-Ne, 12-Mg, 16-S, 19-K.",
+            inlineTheory: { title: "Дугаар ба Нэр", content: "10=Ne, 12=Mg, 16=S, 19=K." },
+            remediation: makeRem(
+              "Нөхөх 1: №10 элемент аль нь вэ?", ["Ne (Неон)", "Na"], "10-р элемент Неон.",
+              "Нөхөх 2: №12 элемент аль нь вэ?", ["Mg (Магни)", "Mn"], "12-р элемент Магни.",
+              "Нөхөх 3: №16 элемент аль нь вэ?", ["S (Хүхэр)", "Si"], "16-р элемент Хүхэр.",
+              "Нөхөх 4: №19 элемент аль нь вэ?", ["K (Кали)", "Ca"], "19-р элемент Кали."
+            )
+          }
+        ]
+      },
+
+      IV: {
+        shortTitle: "Судалгаа & Хэрэглээ",
+        title: "Бодит туршилт, Холимог ялгах төлөвлөгөө ба Шинжлэх ухааны дүгнэлт",
+        criteria: "Шалгуур: Судалгааны үр дүнгээс ялгах аргыг сонгох; холимог ба нэгдлийн шинж чанарыг шинжлэх; бодит нөхцөлд оновчтой шийдвэр гаргах.",
+        questions: [
+          {
+            id: "IV_1", type: "mcq",
+            text: "1. [Сонгох] Холимогт төмрийн үртэс, хүхрийн нунтаг, голын элс, хоолны давс гэсэн 4 бодис холилдсон бол хамгийн түрүүнд ямар аргаар эхлэх нь зүйтэй вэ?",
+            options: [
+              "Хуурай үед нь соронзоор төмрийг татаж авах",
+              "Шууд халуун усанд буцалгах",
+              "Эхлээд ууршуулах",
+              "Шүүлтүүрээр усыг цэвэрлэх"
+            ], correct: 0,
+            explain: "Хуурай үед соронздох замаар төмрийг салгаж авснаар дараагийн уусгах, шүүх шат хялбар болдог.",
+            inlineTheory: { title: "Олон бүрэлдэхүүнт холимог ялгах", content: "Эхлээд соронздох → дараа нь уусгаж шүүх → эцэст нь ууршуулах." },
+            remediation: makeRem(
+              "Нөхөх 1: Яагаад эхлээд соронздох вэ?", ["Төмрийг хурдан цэврээр салгахын тулд", "Давсыг уусгахын тулд"], "Төмөр соронзонд татагдана.",
+              "Нөхөх 2: Төмрийг авсны дараа үлдсэн хэсэгт ус хийвэл юу уусах вэ?", ["Давс уусна", "Элс уусна"], "Давс усанд уусна.",
+              "Нөхөх 3: Уусахгүй элс ба хүхрийг яаж ялгах вэ?", ["Шүүх аргаар", "Ууршуулж"], "Шүүлтүүрт уусдаггүй хэсэг тогтоно.",
+              "Нөхөх 4: Шүүгдсэн уусмалаас давсыг яаж авах вэ?", ["Усыг ууршуулан", "Соронздож"], "Ус уурших үед давс үлдэнэ."
+            )
+          },
+          {
+            id: "IV_2", type: "mcq",
+            text: "2. [Сонгох] Сурагч дээжид цахилгаан гүйдэл дамжих эсэхийг шалгахад чийдэн асжээ. Энэ дээж ямар бодис байж болох вэ?",
+            options: [
+              "Металл (жишээ нь Mg, Al, Fe) эсвэл бал чулуу (графит)",
+              "Хуурай хүхэр (S)",
+              "Цэвэр ус (дан молекул)",
+              "Хуурай элс"
+            ], correct: 0,
+            explain: "Металл болон бал чулуу (графит) гүйдэл дамжуулдаг.",
+            inlineTheory: { title: "Гүйдэл дамжуулах шалгалт", content: "Металл ба графит гүйдэл дамжуулан чийдэнг асаана." },
+            remediation: makeRem(
+              "Нөхөх 1: Чийдэн асвал гүйдэл дамжуулж байна гэсэн үг үү?", ["Тийм", "Үгүй"], "Гүйдэл дамжих тул чийдэн асна.",
+              "Нөхөх 2: Хүхэр чийдэн асаах уу?", ["Үгүй, цахилгаан дамжуулахгүй", "Тийм"], "Хүхэр тусгаарлагч.",
+              "Нөхөх 3: Металл гүйдэл дамжуулах уу?", ["Тийм, маш сайн дамжуулна", "Үгүй"], "Металл цахилгаан дамжуулна.",
+              "Нөхөх 4: Графит ямар шинжтэй вэ?", ["Металл биш ч гүйдэл дамжуулна", "Гүйдэл дамжуулахгүй"], "Графит цахилгаан дамжуулдаг."
+            )
+          },
+          {
+            id: "IV_3", type: "fill",
+            text: "3. [Нөхөх] Лабораторид холимог болон нэгдлийн ялгааг шалгах шинжилгээний үр дүнг нөхнө үү.",
+            segments: [
+              "Холимгийн хувьд бүрэлдэхүүн хэсгүүдийг ",
+              { blankId: 0, options: ["физикийн аргаар", "зөвхөн химийн урвалаар", "огт ялгах аргагүй"], correct: "физикийн аргаар" },
+              " ялгаж болдог бол химийн нэгдлийг задалж анхны элементүүдэд шилжүүлэхэд ",
+              { blankId: 1, options: ["химийн процесс", "шүүлтүүр", "хөргөлт"], correct: "химийн процесс" },
+              " шаардагдана."
+            ],
+            explain: "Холимгийг физикийн аргаар ялгаж, нэгдлийг химийн урвалаар задална.",
+            inlineTheory: { title: "Ялгаа", content: "Холимог = физик арга; Нэгдэл = химийн урвал." },
+            remediation: makeRem(
+              "Нөхөх 1: Давс ба элсийг салгахад химийн урвал явагдах уу?", ["Үгүй, физикийн аргаар ялгана", "Тийм"], "Физик аргаар ялгана.",
+              "Нөхөх 2: Усыг устөрөгч ба хүчилтөрөгч болгох нь ямар өөрчлөлт вэ?", ["Химийн задаргаа", "Физик шүүлт"], "Химийн холбоо задарна.",
+              "Нөхөх 3: Холимгийн найрлага өөрчлөгдөх боломжтой юу?", ["Тийм", "Үгүй"], "Холимгийн бүрэлдэхүүний хэмжээ өөрчлөгдөж болно.",
+              "Нөхөх 4: Нэгдэл нэг төрлийн бодис мөн үү?", ["Тийм, цэвэр нэгдэл", "Үгүй"], "Нэгдэл цэвэр бодис юм."
+            )
+          },
+          {
+            id: "IV_4", type: "match",
+            text: "4. [Харгалзуулах] Ялгах арга тус бүрд тохирох хэрэгсэл/нөхцөлийг харгалзуулна уу.",
+            pairs: [
+              { left: "Соронздох", right: "Тогтмол соронз" },
+              { left: "Шүүх", right: "Шүүлтүүрийн цаас ба юүлүүр" },
+              { left: "Ууршуулах", right: "Халаах ба ширгээх" }
+            ],
+            explain: "Тус бүрд тохирох хэрэгсэл/аргыг зөв сонгоно.",
+            inlineTheory: { title: "Хэрэгсэл ба Арга", content: "Соронз → соронзон шинж; Шүүлтүүр → уусдаггүй хатуу; Ууршуулах → халаалт." },
+            remediation: makeRem(
+              "Нөхөх 1: Шүүлтүүр хаана ашиглагдах вэ?", ["Уусаагүй хатууг шүүж ялгахад", "Хар тугалга хайлуулахад"], "Шүүлтүүр уусдаггүй бодисыг ялгана.",
+              "Нөхөх 2: Соронз ямар бодисыг ялгах вэ?", ["Төмөр гэх мэт соронзон бодисыг", "Элс"], "Төмөр татагдана.",
+              "Нөхөх 3: Ууршуулахад юу болдог вэ?", ["Шингэн ууршиж хуурай хэсэг үлдэнэ", "Шингэн хөлдөнө"], "Ууршилтын үр дүн.",
+              "Нөхөх 4: Эдгээр аргууд бодисын ямар шинжийг ашигладаг вэ?", ["Физик шинжүүдийг", "Шинэ бодис үүсгэх шинжийг"], "Физик шинжийн ялгаа."
+            )
+          },
+          {
+            id: "IV_5", type: "mcq",
+            text: "5. [Сонгох] Холимогт давс ууссан үед давсны бөөмсийн талаарх зөв тайлбар аль нь вэ?",
+            options: [
+              "Давсны жижиг хэсгүүд усны молекулуудын хооронд жигд тархан ууссан байна",
+              "Давс химийн хувиралд орж ус болон хувирсан",
+              "Давс алга болж устсан",
+              "Давс зөвхөн савны ёроолд тогтонги хэвээр байна"
+            ], correct: 0,
+            explain: "Уусах үед давс устахгүй харин усны дунд тархан холилддог.",
+            inlineTheory: { title: "Уусах үзэгдэл", content: "Уусах үед бодис устахгүй, харин жигд холилдоно." },
+            remediation: makeRem(
+              "Нөхөх 1: Давс усанд уусахад устдаг уу?", ["Үгүй, хадгалагдана", "Тийм"], "Давс ууршуулахад эргэж гарна.",
+              "Нөхөх 2: Давстай ус ямар холимог вэ?", ["Нэг төрлийн уусмал", "Металл"], "Уусмал нь нэг төрлийн холимог.",
+              "Нөхөх 3: Усыг ууршуулбал давс яах вэ?", ["Эргэн хатуу талст болж үлдэнэ", "Агаарт ууршина"], "Давс үлдэнэ.",
+              "Нөхөх 4: Давс болон усны шинж чанар яах вэ?", ["Өөрчлөгдөхгүй, хадгалагдана", "Шинэ элемент болно"], "Холимог хэвээр."
+            )
+          },
+          {
+            id: "IV_6", type: "mcq",
+            text: "6. [Сонгох] Эхний 20 элементийн дотроос агаарт хамгийн их хэмжээгээр агуулагддаг хоёр элемент аль нь вэ?",
+            options: ["Азот (N) ба Хүчилтөрөгч (O)", "Устөрөгч (H) ба Гели (He)", "Кали (K) ба Кальци (Ca)", "Лити (Li) ба Берилли (Be)"], correct: 0,
+            explain: "Агаарын ойролцоогоор 99%-ийг азот ба хүчилтөрөгч бүрдүүлдэг.",
+            inlineTheory: { title: "Агаарын үндсэн элементүүд", content: "Агаарт N (~78%) ба O (~21%) хамгийн их байдаг." },
+            remediation: makeRem(
+              "Нөхөх 1: Азот агаарын хэдэн хувь байдаг вэ?", ["~78%", "~21%"], "Азот ~78%.",
+              "Нөхөх 2: Хүчилтөрөгч агаарын хэдэн хувь байдаг вэ?", ["~21%", "~78%"], "Хүчилтөрөгч ~21%.",
+              "Нөхөх 3: Агаар ямар төлөвт байдаг вэ?", ["Хийн төлөвт", "Шингэн"], "Агаар хийн холимог.",
+              "Нөхөх 4: Амьсгалахад чухал хий аль нь вэ?", ["Хүчилтөрөгч (O₂)", "Аргон"], "Амьсгалд хүчилтөрөгч хэрэгтэй."
+            )
+          },
+          {
+            id: "IV_7", type: "fill",
+            text: "7. [Нөхөх] Судалгааны дүгнэлтийг зөв үгээр нөхнө үү.",
+            segments: [
+              "Химийн элементийн тэмдэг нь үргэлж ",
+              { blankId: 0, options: ["том үсгээр эхэлдэг", "жижиг үсгээр эхэлдэг", "тоогоор эхэлдэг"], correct: "том үсгээр эхэлдэг" },
+              ", хоёр дахь үсэг байвал заавал жижиг үсгээр бичигдэнэ. Жишээ нь Натри нь ",
+              { blankId: 1, options: ["Na", "NA", "na"], correct: "Na" },
+              " гэж бичигдэнэ."
+            ],
+            explain: "Элементийн тэмдэг бичих дүрэм: эхний үсэг том, хоёр дахь үсэг (байвал) жижиг.",
+            inlineTheory: { title: "Тэмдэг бичих дүрэм", content: "Эхний үсэг үргэлж ТОМ, хоёр дахь үсэг жижиг (жишээ нь: Na, Mg, He)." },
+            remediation: makeRem(
+              "Нөхөх 1: Элементийн тэмдгийн эхний үсэг ямар байх вэ?", ["Том үсэг", "Жижиг үсэг"], "Эхний үсэг том байна.",
+              "Нөхөх 2: Хоёр дахь үсэг ямар байх вэ?", ["Жижиг үсэг", "Том үсэг"], "Хоёр дахь үсэг жижиг байна.",
+              "Нөхөх 3: Аль нь зөв бичигдсэн тэмдэг вэ?", ["Ca", "CA"], "Кальцийн тэмдэг Ca.",
+              "Нөхөх 4: Нэг үсэгтэй тэмдэг жишээ нь юу вэ?", ["H, C, N, O", "Na, Mg"], "H, C, N, O нь нэг үсэгтэй."
+            )
+          },
+          {
+            id: "IV_8", type: "match",
+            text: "8. [Харгалзуулах] Элементийн ангиллыг зөв тохируулна уу.",
+            pairs: [
+              { left: "Na, Mg, Ca", right: "Металлууд" },
+              { left: "B, Si", right: "Хагас металлууд" },
+              { left: "O, N, S", right: "Металл бишүүд" }
+            ],
+            explain: "Na/Mg/Ca = металл; B/Si = хагас металл; O/N/S = металл биш.",
+            inlineTheory: { title: "Бүлгийн ялгаа", content: "Металл, хагас металл, металл биш гэж ангилна." },
+            remediation: makeRem(
+              "Нөхөх 1: Mg ямар бүлгийн элемент вэ?", ["Металл", "Металл биш"], "Mg нь металл.",
+              "Нөхөх 2: Si ямар бүлгийн элемент вэ?", ["Хагас металл", "Металл"], "Si нь хагас металл.",
+              "Нөхөх 3: S ямар бүлгийн элемент вэ?", ["Металл биш", "Металл"], "S нь металл биш.",
+              "Нөхөх 4: Ca ямар бүлгийн элемент вэ?", ["Металл", "Хагас металл"], "Ca нь металл."
+            )
+          },
+          {
+            id: "IV_9", type: "mcq",
+            text: "9. [Сонгох] Холимог ба цэвэр бодисын аль нь тодорхой химийн найрлагатай байх вэ?",
+            options: [
+              "Цэвэр бодис (элемент болон химийн нэгдэл)",
+              "Холимог",
+              "Хоёулаа тогтмол найрлагатай",
+              "Аль нь ч биш"
+            ], correct: 0,
+            explain: "Цэвэр бодис тодорхой найрлагатай байдаг бол холимог олон бүрэлдэхүүнтэй.",
+            inlineTheory: { title: "Найрлагын тогтмол байдал", content: "Цэвэр бодисын найрлага тогтмол (жишээ нь H₂O)." },
+            remediation: makeRem(
+              "Нөхөх 1: Ус (H₂O) цэвэр нэгдэл үү?", ["Тийм", "Үгүй"], "H₂O нь нэгдэл.",
+              "Нөхөх 2: Холимог найрлага өөрчлөгдөх боломжтой юу?", ["Тийм", "Үгүй"], "Холимог олон янзын харьцаатай байж болно.",
+              "Нөхөх 3: Төмөр (Fe) цэвэр бодис мөн үү?", ["Тийм, цэвэр элемент", "Үгүй"], "Fe цэвэр элемент.",
+              "Нөхөх 4: Давстай ус цэвэр бодис уу?", ["Үгүй, холимог", "Тийм"], "Холимог."
+            )
+          },
+          {
+            id: "IV_10", type: "mcq",
+            text: "10. [Сонгох] Усанд ууссан бодисыг ууршуулж ялгахад шингэн хэсэг нь ямар төлөвт шилждэг вэ?",
+            options: ["Хийн төлөвт (уур)", "Хатуу төлөвт", "Шингэн хэвээрээ"], correct: 0,
+            explain: "Ууршуулах үед шингэн хийн төлөвт шилжинэ.",
+            inlineTheory: { title: "Уурших", content: "Шингэн → Хий." },
+            remediation: makeRem(
+              "Нөхөх 1: Ус уурших үед ямар төлөвт ордог вэ?", ["Хийн төлөвт", "Хатуу"], "Ус уур болон хувирна.",
+              "Нөхөх 2: Саванд юу үлддэг вэ?", ["Ууссан хатуу бодис (жишээ нь давс)", "Хий"], "Хатуу хэсэг үлдэнэ.",
+              "Нөхөх 3: Ууршуулахад дулаан хэрэгтэй юу?", ["Тийм, дулаан өгнө", "Үгүй"], "Дулаан шаардлагатай.",
+              "Нөхөх 4: Энэ ямар арга вэ?", ["Ууршуулах арга", "Шүүх арга"], "Ууршуулан ялгах арга."
+            )
+          },
+          {
+            id: "IV_11", type: "fill",
+            text: "11. [Нөхөх] Лабораторийн аюулгүй ажиллагаа ба ялгах аргын талаар нөхнө үү.",
+            segments: [
+              "Халаах ба ууршуулах туршилтыг гүйцэтгэхдээ нүдний хамгаалалт зүүж, халуун савыг ",
+              { blankId: 0, options: ["хавчаараар барьж", "нүцгэн гараар барьж", "хүйтэн усанд шууд дүрж"], correct: "хавчаараар барьж" },
+              " аюулгүй ажиллана. Ингэснээр түлэгдэх эрсдэлээс сэргийлнэ."
+            ],
+            explain: "Халаасан савыг хавчаараар барих нь аюулгүй ажиллагааны чухал дүрэм.",
+            inlineTheory: { title: "Аюулгүй ажиллагаа", content: "Халуун савыг хавчаараар барьж, хамгаалалтын хэрэгсэл ашиглана." },
+            remediation: makeRem(
+              "Нөхөх 1: Халуун савыг гараар шууд барьж болох уу?", ["Үгүй, түлэгдэх аюултай", "Болно"], "Түлэгдэх эрсдэлтэй.",
+              "Нөхөх 2: Юугаар барьж авбал аюулгүй вэ?", ["Хавчаараар", "Шилэн саваар"], "Хавчаараар найдвартай барина.",
+              "Нөхөх 3: Туршилт хийхэд ямар хамгаалалт хэрэгтэй вэ?", ["Нүдний хамгаалалт, лабораторийн хувцас", "Юу ч хэрэггүй"], "Аюулгүй байдлын хэрэгслүүд.",
+              "Нөхөх 4: Шилэн сав хагарвал яах вэ?", ["Гараар шүүрч авахгүй, багшид хэлнэ", "Гараар авна"], "Аюулгүй байдлыг баримтална."
+            )
+          },
+          {
+            id: "IV_12", type: "match",
+            text: "12. [Харгалзуулах] Материалын шинж чанарын бүлгийн гол үндсэн ойлголтуудыг харгалзуулна уу.",
+            pairs: [
+              { left: "Химийн элемент", right: "Нэг төрлийн атомаас тогтсон бодис" },
+              { left: "Химийн нэгдэл", right: "Өөр элементүүд химийн холбоогоор нэгдсэн бодис" },
+              { left: "Холимог", right: "Хоёр ба түүнээс олон бодис холилдсон систем" },
+              { left: "Физик ялгалт", right: "Шүүх, ууршуулах, соронздох аргууд" }
+            ],
+            explain: "Материалын шинж чанар сэдвийн үндсэн 4 ойлголт.",
+            inlineTheory: { title: "Нэгдсэн дүгнэлт", content: "Элемент, нэгдэл, холимог болон ялгах аргуудыг зөв ялган хэрэглэх." },
+            remediation: makeRem(
+              "Нөхөх 1: Элемент ямар бүтэцтэй вэ?", ["Нэг төрлийн атом", "Өөр өөр молекул"], "Нэг төрлийн атом.",
+              "Нөхөх 2: Нэгдэлд ямар шинж бий вэ?", ["Элементүүд химийн холбоогоор холбогдсон", "Салангид холилдсон"], "Химийн холбоо үүссэн.",
+              "Нөхөх 3: Шүүх арга ямар бодист тохирох вэ?", ["Уусахгүй хатуу агуулсан холимогт", "Дан элементэд"], "Холимгийг ялгана.",
+              "Нөхөх 4: Холимгийг ялгасны дараа бүрэлдэхүүний шинж өөрчлөгдөх үү?", ["Үгүй", "Тийм"], "Шинж чанараа хадгална."
+            )
+          }
+        ]
+      }
+    };
+
+    const QUESTIONS_PER_LEVEL = 12;
+    const TOTAL_QUESTIONS = 48;
+
+    let sessionData = {
+      angi: "7-р анги",
+      ner: "Сурагч",
+      email: "",
+      daalgavar: "7-р анги: Материалын шинж чанар"
+    };
+
+    let currentMainTab = "theory";
+    let currentLevel = "I";
+    let qStates = {};
+
+    function round2(n) {
+      return Number((n || 0).toFixed(2));
+    }
+
+    function getLocalStateKey() {
+      const userPart = (sessionData.email || sessionData.ner || "guest").toLowerCase().trim();
+      return `khimi_7angi_material_state_${userPart}`;
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(getLocalStateKey());
+        if (raw) qStates = JSON.parse(raw) || {};
+      } catch (e) {
+        qStates = {};
+      }
+    }
+
+    function persistState() {
+      try {
+        qStates["_updatedAt"] = new Date().toLocaleString("mn-MN");
+        localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates));
+      } catch (e) {}
+    }
+
+    function getQState(qId) {
+      if (!qStates[qId]) {
+        qStates[qId] = {
+          userAns: null,
+          checked: false,
+          initialScore: 0,
+          theoryRead: false,
+          recoveryScore: 0,
+          remAnswers: {},
+          remChecked: false
+        };
+      }
+      return qStates[qId];
+    }
+
+    function switchMainTab(tab) {
+      currentMainTab = tab;
+      ["theory", "worksheet", "summary"].forEach(t => {
+        const btn = document.getElementById("main-tab-" + t);
+        const sec = document.getElementById("section-" + t);
+        if (!btn || !sec) return;
+        if (t === tab) {
+          btn.classList.add("active");
+          btn.classList.remove("text-slate-700", "hover:bg-slate-50");
+          sec.classList.remove("hidden");
+        } else {
+          btn.classList.remove("active");
+          btn.classList.add("text-slate-700", "hover:bg-slate-50");
+          sec.classList.add("hidden");
+        }
+      });
+
+      if (tab === "worksheet") renderCurrentLevel();
+      else if (tab === "summary") renderSummaryTab();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchLevel(lvl) {
+      currentLevel = lvl;
+      ["I", "II", "III", "IV"].forEach(k => {
+        const tab = document.getElementById("tab-" + k);
+        if (!tab) return;
+        if (k === lvl) {
+          tab.classList.add("active");
+        } else {
+          tab.classList.remove("active");
+        }
+      });
+      renderCurrentLevel();
+    }
+
+    function openLevelFromSummary(lvl) {
+      switchMainTab("worksheet");
+      switchLevel(lvl);
+    }
+
+    function goNextLevelOrSummary() {
+      const order = ["I", "II", "III", "IV"];
+      const idx = order.indexOf(currentLevel);
+      if (idx < order.length - 1) {
+        switchLevel(order[idx + 1]);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        switchMainTab("summary");
+      }
+    }
+
+    function resetLevelToRetake(lvl) {
+      if (!confirm(`${lvl} түвшний ${QUESTIONS_PER_LEVEL} даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return;
+      LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+      persistState();
+      renderCurrentLevel();
+      renderSummaryTab();
+      scheduleAutoSync();
+    }
+
+    function renderCurrentLevel() {
+      const lvlData = LEVELS_DATA[currentLevel];
+      document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • ${QUESTIONS_PER_LEVEL} ДААЛГАВАР`;
+      document.getElementById("level-title").textContent = lvlData.title;
+      document.getElementById("level-criteria").textContent = lvlData.criteria;
+
+      const hasCheckedInLevel = lvlData.questions.some(q => getQState(q.id).checked);
+      const retakeBtn = document.getElementById("btn-retake-level");
+      if (retakeBtn) {
+        if (hasCheckedInLevel) retakeBtn.classList.remove("hidden");
+        else retakeBtn.classList.add("hidden");
+      }
+
+      const nextBtn = document.getElementById("btn-next-level");
+      if (nextBtn) {
+        nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+      }
+
+      updateScoresUI();
+      document.getElementById("questions-container").innerHTML =
+        lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+    }
+
+    function renderQuestionCard(q, idx) {
+      const st = getQState(q.id);
+      const finalQScore = round2(st.initialScore + st.recoveryScore);
+
+      let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+      if (st.checked) {
+        if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+        else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+        else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+      }
+
+      let bodyHtml = "";
+      if (q.type === "mcq") bodyHtml = renderMCQBody(q, st);
+      else if (q.type === "fill") bodyHtml = renderFillBody(q, st);
+      else if (q.type === "match") bodyHtml = renderMatchBody(q, st);
+
+      let postCheckHtml = "";
+      if (st.checked) {
+        if (st.initialScore === 1) {
+          postCheckHtml = `
+            <div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">
+              🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/>
+              <span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span>
+            </div>
+          `;
+        } else {
+          const theoryTitle = (q.inlineTheory && q.inlineTheory.title) ? q.inlineTheory.title : "Онолын сэргээлт";
+          const theoryContent = (q.inlineTheory && q.inlineTheory.content) ? q.inlineTheory.content : q.explain;
+
+          postCheckHtml = `
+            <div class="mt-4 space-y-4">
+              <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm">
+                  <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span>
+                  <span>📖 ${theoryTitle}</span>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">
+                  ${theoryContent}
+                </div>
+                ${!st.theoryRead ? `
+                  <div class="flex justify-end pt-1">
+                    <button onclick="markTheoryStudied('${q.id}')"
+                      class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+                      📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)
+                    </button>
+                  </div>
+                ` : `
+                  <div class="text-xs font-extrabold text-emerald-700">
+                    ✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:
+                  </div>
+                `}
+              </div>
+              ${st.theoryRead ? renderRemediationBox(q, st) : ""}
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>
+            <div class="shrink-0">${statusBadge}</div>
+          </div>
+          <div class="mt-3">${bodyHtml}</div>
+          ${!st.checked ? `
+            <div class="mt-4 flex justify-end">
+              <button onclick="checkMainQuestion('${q.id}')"
+                class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                ✅ Хариу шалгах
+              </button>
+            </div>
+          ` : ""}
+          ${postCheckHtml}
+        </div>
+      `;
+    }
+
+    function renderMCQBody(q, st) {
+      return `
+        <div class="grid grid-cols-1 gap-2.5">
+          ${q.options.map((opt, oIdx) => {
+            const isSelected = st.userAns === oIdx;
+            let style = "border-slate-200 bg-white hover:border-sky-400";
+            let tag = "";
+            if (st.checked) {
+              if (oIdx === q.correct) {
+                style = "border-emerald-500 bg-emerald-50 text-emerald-950";
+                tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`;
+              } else if (isSelected && oIdx !== q.correct) {
+                style = "border-rose-400 bg-rose-50 text-rose-950";
+                tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`;
+              } else {
+                style = "border-slate-200 bg-slate-50 opacity-70";
+              }
+            } else if (isSelected) {
+              style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+            }
+
+            return `
+              <label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}"
+                class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}">
+                <input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" />
+                <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+                ${tag}
+              </label>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderFillBody(q, st) {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const htmlParts = q.segments.map(seg => {
+        if (typeof seg === "string") return `<span>${seg}</span>`;
+        const val = ansObj[seg.blankId] || "";
+        let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+        if (st.checked) {
+          selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+        }
+        const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+        const correctionHint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+
+        return `
+          <span class="inline-flex items-center my-1">
+            <select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""}
+              class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}">
+              <option value="">-- сонгох --</option>
+              ${opts}
+            </select>
+            ${correctionHint}
+          </span>
+        `;
+      }).join("");
+
+      return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+    }
+
+    function renderMatchBody(q, st) {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const rightChoices = q.pairs.map(p => p.right).sort();
+
+      return `
+        <div class="space-y-2.5">
+          ${q.pairs.map((pair, pIdx) => {
+            const val = ansObj[pIdx] || "";
+            let rowStyle = "border-slate-200 bg-white";
+            let statusIcon = "";
+            if (st.checked) {
+              if (val === pair.right) {
+                rowStyle = "border-emerald-400 bg-emerald-50";
+                statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`;
+              } else {
+                rowStyle = "border-rose-400 bg-rose-50";
+                statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`;
+              }
+            }
+
+            return `
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}">
+                <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span>
+                  <span>${pair.left}</span>
+                </div>
+                <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+                <div class="md:col-span-6">
+                  <select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""}
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600">
+                    <option value="">-- Тохирох хариуг сонгоно уу --</option>
+                    ${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}
+                  </select>
+                  ${statusIcon}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderRemediationBox(q, st) {
+      const remHtml = q.remediation.map((rq, rIdx) => {
+        const chosen = st.remAnswers[rIdx];
+        return `
+          <div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${rq.options.map((opt, oIdx) => {
+                const isSel = chosen === oIdx;
+                let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+                if (st.remChecked) {
+                  if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold";
+                  else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950";
+                } else if (isSel) {
+                  optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+                }
+                return `
+                  <label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}"
+                    class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}">
+                    <input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <span>${opt}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+            ${st.remChecked ? `
+              <div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">
+                ${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-amber-950">
+              🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)
+            </div>
+            ${st.remChecked ? `
+              <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">
+                Нөхөж авсан: +${st.recoveryScore} / 1 оноо
+              </span>
+            ` : ""}
+          </div>
+          <div class="space-y-3">${remHtml}</div>
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+            ${!st.remChecked ? `
+              <button onclick="checkRemediation('${q.id}')"
+                class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">
+                ✅ Нөхөх 4 даалгаврыг шалгах
+              </button>
+            ` : (st.recoveryScore < 1 ? `
+              <button onclick="retryRemediation('${q.id}')"
+                class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">
+                ↻ Онолыг дахин харж нөхөх даалгаврыг давтах
+              </button>
+            ` : "")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSummaryTab() {
+      updateScoresUI();
+      const grand = getGrandTotalBreakdown();
+      const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+
+      document.getElementById("summary-student-meta").textContent =
+        `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+
+      let answeredTotal = 0;
+      ["I", "II", "III", "IV"].forEach(lvl => {
+        LEVELS_DATA[lvl].questions.forEach(q => {
+          if (getQState(q.id).checked) answeredTotal++;
+        });
+      });
+
+      document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / ${TOTAL_QUESTIONS}`;
+      document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+      document.getElementById("sum-answered-count").textContent = `${answeredTotal} / ${TOTAL_QUESTIONS}`;
+
+      let gradeLabel = "Эхлээгүй";
+      if (answeredTotal > 0) {
+        if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)";
+        else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)";
+        else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)";
+        else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)";
+        else gradeLabel = "🔄 Дахин судлах (F)";
+      }
+      document.getElementById("sum-grade-badge").textContent = gradeLabel;
+
+      document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+        const sc = getLevelScoreBreakdown(lvl);
+        const lvlObj = LEVELS_DATA[lvl];
+        const hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+
+        return `
+          <tr class="bg-white hover:bg-slate-50">
+            <td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td>
+            <td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td>
+            <td class="p-3 font-bold text-slate-700">${sc.anh} / ${QUESTIONS_PER_LEVEL}</td>
+            <td class="p-3 font-bold text-amber-600">+${sc.nokh}</td>
+            <td class="p-3 font-extrabold text-emerald-700">${sc.ets} / ${QUESTIONS_PER_LEVEL}</td>
+            <td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td>
+            <td class="p-3 text-right">
+              <button onclick="openLevelFromSummary('${lvl}')"
+                class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">
+                ${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+        const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+          const st = getQState(q.id);
+          let bg = "bg-slate-200 text-slate-600";
+          let pts = "—";
+          if (st.checked) {
+            const totalQ = round2(st.initialScore + st.recoveryScore);
+            pts = `${totalQ}`;
+            if (st.initialScore === 1) bg = "bg-emerald-500 text-white";
+            else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950";
+            else bg = "bg-rose-500 text-white";
+          }
+          return `
+            <div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}">
+              <div>#${idx + 1}</div>
+              <div>${pts}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+            <div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин (${LEVELS_DATA[lvl].shortTitle})</div>
+            <div class="grid grid-cols-6 sm:grid-cols-12 gap-1">${pills}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleMCQSelect(qId, optIdx) {
+      const st = getQState(qId);
+      if (st.checked) return;
+      st.userAns = optIdx;
+      renderCurrentLevel();
+    }
+
+    function handleFillChange(qId, blankId, val) {
+      const st = getQState(qId);
+      if (st.checked) return;
+      if (!st.userAns || typeof st.userAns !== "object") st.userAns = {};
+      st.userAns[blankId] = val;
+    }
+
+    function handleMatchChange(qId, pairIdx, val) {
+      const st = getQState(qId);
+      if (st.checked) return;
+      if (!st.userAns || typeof st.userAns !== "object") st.userAns = {};
+      st.userAns[pairIdx] = val;
+    }
+
+    function findQuestionById(qId) {
+      for (const lvl of ["I", "II", "III", "IV"]) {
+        const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function checkMainQuestion(qId) {
+      const q = findQuestionById(qId);
+      if (!q) return;
+      const st = getQState(qId);
+      if (st.checked) return;
+
+      let isCorrect = false;
+      if (q.type === "mcq") {
+        if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; }
+        isCorrect = (st.userAns === q.correct);
+      } else if (q.type === "fill") {
+        const ansObj = st.userAns || {};
+        const blanks = q.segments.filter(s => typeof s === "object");
+        if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; }
+        isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct);
+      } else if (q.type === "match") {
+        const ansObj = st.userAns || {};
+        if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох хариутай нь харгалзуулна уу!"); return; }
+        isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right);
+      }
+
+      st.checked = true;
+      st.initialScore = isCorrect ? 1 : 0;
+      st.recoveryScore = 0;
+      st.theoryRead = false;
+
+      persistState();
+      renderCurrentLevel();
+      scheduleAutoSync();
+    }
+
+    function markTheoryStudied(qId) {
+      const st = getQState(qId);
+      st.theoryRead = true;
+      persistState();
+      renderCurrentLevel();
+    }
+
+    function handleRemSelect(qId, rIdx, oIdx) {
+      const st = getQState(qId);
+      if (st.remChecked) return;
+      st.remAnswers[rIdx] = oIdx;
+      renderCurrentLevel();
+    }
+
+    function checkRemediation(qId) {
+      const q = findQuestionById(qId);
+      if (!q) return;
+      const st = getQState(qId);
+
+      for (let i = 0; i < q.remediation.length; i++) {
+        if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) {
+          alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`);
+          return;
+        }
+      }
+
+      let correctCount = 0;
+      q.remediation.forEach((rq, idx) => {
+        if (st.remAnswers[idx] === rq.correct) correctCount++;
+      });
+
+      st.remChecked = true;
+      st.recoveryScore = round2(correctCount * 0.25);
+
+      persistState();
+      renderCurrentLevel();
+      scheduleAutoSync();
+    }
+
+    function retryRemediation(qId) {
+      const st = getQState(qId);
+      st.remChecked = false;
+      st.remAnswers = {};
+      renderCurrentLevel();
+    }
+
+    function getLevelScoreBreakdown(lvl) {
+      const questions = LEVELS_DATA[lvl].questions;
+      let anh = 0, nokh = 0;
+      questions.forEach(q => {
+        const st = getQState(q.id);
+        anh += st.initialScore;
+        nokh += st.recoveryScore;
+      });
+      anh = round2(anh);
+      nokh = round2(nokh);
+      const ets = round2(anh + nokh);
+      return {
+        anh, nokh, ets,
+        anhPct: Number(((anh / QUESTIONS_PER_LEVEL) * 100).toFixed(1)),
+        etsPct: Number(((ets / QUESTIONS_PER_LEVEL) * 100).toFixed(1))
+      };
+    }
+
+    function getGrandTotalBreakdown() {
+      let grandTotal = 0;
+      ["I", "II", "III", "IV"].forEach(lvl => {
+        const sc = getLevelScoreBreakdown(lvl);
+        grandTotal = round2(grandTotal + sc.ets);
+      });
+      const grandPct = Number(((grandTotal / TOTAL_QUESTIONS) * 100).toFixed(1));
+      return { grandTotal, grandPct, totalText: `${grandTotal} / ${TOTAL_QUESTIONS} (${grandPct}%)` };
+    }
+
+    function updateScoresUI() {
+      ["I", "II", "III", "IV"].forEach(lvl => {
+        const sc = getLevelScoreBreakdown(lvl);
+        const badge = document.getElementById("badge-" + lvl);
+        if (badge) badge.textContent = `${sc.ets} / ${QUESTIONS_PER_LEVEL} оноо (${sc.etsPct}%)`;
+      });
+
+      const cur = getLevelScoreBreakdown(currentLevel);
+      document.getElementById("lvl-anh-score").textContent = `${cur.anh} / ${QUESTIONS_PER_LEVEL}`;
+      document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+      document.getElementById("lvl-ets-score").textContent = `${cur.ets} / ${QUESTIONS_PER_LEVEL} (${cur.etsPct}%)`;
+
+      const grand = getGrandTotalBreakdown();
+      document.getElementById("total-score-label").textContent = grand.totalText;
+    }
+
+    let _syncTimerF3 = null;
+    function notifyParentPlatform() {
+      const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+      const allLevels = {};
+      const parts = [];
+      ["I", "II", "III", "IV"].forEach(k => {
+        const sc = getLevelScoreBreakdown(k);
+        allLevels[lvlMap[k]] = `${sc.ets}/${QUESTIONS_PER_LEVEL} (${sc.etsPct}%)`;
+        parts.push(`${k}:${sc.ets}/${QUESTIONS_PER_LEVEL}(${sc.etsPct}%)`);
+      });
+      const cur = getLevelScoreBreakdown(currentLevel);
+      const grand = getGrandTotalBreakdown();
+      const compactTotal = `${grand.grandTotal}/${TOTAL_QUESTIONS} (${grand.grandPct}%)`;
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "SCORE_AUTO_SENT",
+            level: lvlMap[currentLevel],
+            tuvshin: lvlMap[currentLevel],
+            score: `${cur.ets}/${QUESTIONS_PER_LEVEL} (${cur.etsPct}%)`,
+            onoo: `${cur.ets}/${QUESTIONS_PER_LEVEL} (${cur.etsPct}%)`,
+            percent: `${cur.etsPct}%`,
+            allLevels: allLevels,
+            totalText: compactTotal,
+            totalScore: grand.grandTotal,
+            totalPercent: grand.grandPct,
+            result: `Нийт: ${compactTotal} | ${parts.join(", ")}`,
+            dun: compactTotal
+          }, "*");
+        }
+      } catch (e) {}
+    }
+
+    function scheduleAutoSync() {
+      clearTimeout(_syncTimerF3);
+      _syncTimerF3 = setTimeout(notifyParentPlatform, 200);
+    }
+
+    window.addEventListener("message", (event) => {
+      const d = event.data;
+      if (d && d.type === "INIT_SESSION") {
+        const p = d.payload || d;
+        sessionData.angi = p.angi || sessionData.angi || "7-р анги";
+        sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+        sessionData.email = p.email || sessionData.email || "";
+        const lbl = document.getElementById("student-label");
+        if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+        loadSavedState();
+        updateScoresUI();
+        renderCurrentLevel();
+        renderSummaryTab();
+      }
+    });
+
+    function manualSyncNow() {
+      persistState();
+      notifyParentPlatform();
+      const grand = getGrandTotalBreakdown();
+      alert(`Мэдээлэл багшийн Google Sheets рүү илгээгдлээ! Нийт оноо: ${grand.totalText}`);
+    }
+
+    // Лаб 1 функцийг сэргээх
+    function setElemGroupFilter(group) {
+      ['all', 'metal', 'nonmetal', 'metalloid'].forEach(g => {
+        const btn = document.getElementById('efilt-' + g);
+        if (btn) {
+          btn.className = (g === group)
+            ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white"
+            : "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+      renderElementsGrid20(group);
+    }
+
+    function renderElementsGrid20(filter) {
+      const grid = document.getElementById('elements-grid-20');
+      if (!grid) return;
+      grid.innerHTML = '';
+      ELEMENTS_20.forEach(el => {
+        if (filter === 'metal' && el.type !== 'metal') return;
+        if (filter === 'nonmetal' && el.type !== 'nonmetal') return;
+        if (filter === 'metalloid' && el.type !== 'metalloid') return;
+
+        const div = document.createElement('div');
+        div.className = "elem-tile bg-white border border-slate-200 rounded-xl p-2 text-center cursor-pointer shadow-sm hover:border-sky-500 transition";
+        div.innerHTML = `<div class="text-[10px] text-slate-400 font-bold">№${el.num}</div>
+                         <div class="text-base font-extrabold text-slate-900">${el.sym}</div>
+                         <div class="text-[10px] text-slate-600 truncate">${el.name}</div>`;
+        div.onclick = () => showElemDetail(el.num);
+        grid.appendChild(div);
+      });
+    }
+
+    function showElemDetail(num) {
+      const el = ELEMENTS_20.find(x => x.num === num);
+      const card = document.getElementById('elem-detail-card');
+      if (!card || !el) return;
+      card.innerHTML = `<div>
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-900 text-[10px] font-extrabold">№${el.num} • ${el.type.toUpperCase()}</span>
+          <span class="text-xs font-bold text-sky-800">${el.pron}</span>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-900 mt-2">${el.name} (${el.sym})</h3>
+        <p class="text-xs text-slate-700 mt-1"><b>Гарал үүсэл:</b> ${el.origin}</p>
+        <p class="text-xs text-slate-700 mt-1"><b>Хэрэглээ:</b> ${el.use}</p>
+      </div>`;
+    }
+
+    function runMetalTest(testType) {
+      const res = document.getElementById('metal-lab-result');
+      if (!res) return;
+      if (testType === 'hammer') {
+        res.innerHTML = "🔨 <b>Алхаар давтах туршилт:</b> Металл хагарахгүйгээр хавтгайрч сунадаг. Харин хүхэр ба нүүрс цохиход үйрч бутардаг!";
+      } else if (testType === 'circuit') {
+        res.innerHTML = "💡 <b>Гүйдэл шалгах туршилт:</b> Металл дээжүүд цахилгаан гүйдлийг дамжуулна.";
+      } else if (testType === 'heat') {
+        res.innerHTML = "🔥 <b>Дулаан шалгах туршилт:</b> Металл дулааныг маш сайн дамжуулна.";
+      }
+    }
+
+    function nextFlashQuiz() {
+      const rand = ELEMENTS_20[Math.floor(Math.random() * ELEMENTS_20.length)];
+      const prompt = document.getElementById('flash-quiz-prompt');
+      if (prompt) prompt.innerText = `Дэс дугаар №${rand.num} — Энэ ямар элемент вэ?`;
+
+      const optsDiv = document.getElementById('flash-quiz-options');
+      if (optsDiv) {
+        optsDiv.innerHTML = '';
+        let choices = [rand];
+        while (choices.length < 4) {
+          const w = ELEMENTS_20[Math.floor(Math.random() * ELEMENTS_20.length)];
+          if (!choices.includes(w)) choices.push(w);
+        }
+        choices.sort(() => Math.random() - 0.5);
+        choices.forEach(c => {
+          const btn = document.createElement('button');
+          btn.className = "py-1.5 px-2 rounded-lg bg-white border border-amber-200 text-xs font-extrabold text-slate-800 hover:bg-amber-100 transition";
+          btn.innerText = `${c.name} (${c.sym})`;
+          btn.onclick = () => {
+            const fb = document.getElementById('flash-quiz-feedback');
+            if (fb) fb.innerHTML = (c.num === rand.num) ? "<span class='text-emerald-600'>✔ Зөв байна!</span>" : "<span class='text-rose-600'>✖ Буруу байна.</span>";
+          };
+          optsDiv.appendChild(btn);
+        });
+      }
+    }
+
+    function selectMetalSample(sample) {
+      const title = document.getElementById('metal-lab-title');
+      const res = document.getElementById('metal-lab-result');
+      if (sample === 'fe') {
+        if (title) title.innerText = "Магни / Төмөр — Металл";
+        if (res) res.innerText = "Төмөр ба Магни нь металл бөгөөд давтагддаг, дулаан цахилгаан дамжуулна.";
+      } else if (sample === 'al') {
+        if (title) title.innerText = "Хөнгөнцагаан (Al) — Металл";
+        if (res) res.innerText = "Ундааны лааз болон тугалган цаас хийхэд ашиглана.";
+      } else if (sample === 's') {
+        if (title) title.innerText = "Хүхэр (S) — Металл биш";
+        if (res) res.innerText = "Шар өнгөтэй хатуу металл биш, алхаар цохиход бутарна.";
+      } else if (sample === 'c') {
+        if (title) title.innerText = "Нүүрстөрөгч (C) — Металл биш";
+        if (res) res.innerText = "Графит хэлбэрээр цахилгаан дамжуулна.";
+      }
+    }
+
+    function selectModelType(mtype) {
+      const title = document.getElementById('model-title');
+      const desc = document.getElementById('model-desc');
+      if (mtype === 'atom_elem') {
+        if (title) title.innerText = "1. Салангид атомууд (He, Ne, Fe)";
+        if (desc) desc.innerHTML = "Зөвхөн нэг төрлийн салангид атомууд байна.";
+      } else if (mtype === 'mol_elem') {
+        if (title) title.innerText = "2. Молекул элемент (O₂, N₂)";
+        if (desc) desc.innerHTML = "Хоёр ижил атом химийн холбоогоор нийлсэн.";
+      } else if (mtype === 'compound') {
+        if (title) title.innerText = "3. Химийн нэгдэл (H₂O, CO₂)";
+        if (desc) desc.innerHTML = "Өөр өөр атомууд хоорондоо холбогдсон.";
+      } else if (mtype === 'mix_elem') {
+        if (title) title.innerText = "4. Элементүүдийн холимог";
+        if (desc) desc.innerHTML = "Өөр өөр элементүүд хоорондоо холилдсон.";
+      } else if (mtype === 'mix_comp') {
+        if (title) title.innerText = "5. Нэгдлүүдийн холимог (Давстай ус)";
+        if (desc) desc.innerHTML = "Өөр химийн нэгдлүүд холилдсон.";
+      }
+    }
+
+    function selectSepMethod(method) {
+      const title = document.getElementById('sep-title');
+      const desc = document.getElementById('sep-desc');
+      const real = document.getElementById('sep-real-life');
+      if (method === 'magnet') {
+        if (title) title.innerText = "1. Соронздох арга";
+        if (desc) desc.innerHTML = "Төмөр соронзонд татагдах физик шинжтэй.";
+        if (real) real.innerHTML = "🏭 Хаягдал металл ялгах.";
+      } else if (method === 'filter') {
+        if (title) title.innerText = "2. Шүүх арга";
+        if (desc) desc.innerHTML = "Усанд уусдаггүй хатуу бодисыг салгана.";
+        if (real) real.innerHTML = "🏭 Ус цэвэрлэх байгууламж.";
+      } else if (method === 'evap') {
+        if (title) title.innerText = "3. Ууршуулах арга";
+        if (desc) desc.innerHTML = "Буцлах цэгийн зөрүүд үндэслэнэ.";
+        if (real) real.innerHTML = "🏭 Далайн уснаас давс авах.";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderElementsGrid20('all');
+      showElemDetail(11);
+      nextFlashQuiz();
+      loadSavedState();
+      updateScoresUI();
+      renderCurrentLevel();
+      renderSummaryTab();
+    });
+  </script>
+</body>
+</html>

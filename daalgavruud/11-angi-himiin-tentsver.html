@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Химийн тэнцвэр ба Ле Шательен зарчим</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .lab-preset-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 6: Физик хими (Химийн тэнцвэр)</span>
+          <span>•</span>
+          <span>СҮД 11.4.2 (11.7.1а, 11.7.1б, 11.7.1в)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Эргэх урвал, Динамик тэнцвэр, Ле Шательен зарчим ба Үйлдвэрлэл
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>⚖️</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <div class="bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-100">💡 Динамик тэнцвэрийг амьдралтай зүйрлэвэл</div>
+          <h2 class="text-base sm:text-lg font-extrabold">Өгсдөг урсдаг шатан дээр доошоо алхаж байгаа хүн нэг газраа тогтдог шиг!</h2>
+          <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">
+            Урвал зогсдоггүй — шулуун урвал ба буцах урвал хоёулаа яг ижил хурдтай явагддаг учраас бодисын хэмжээ өөрчлөгдөхгүй тогтворждог. Хэрэв бид нөхцөлийг өөрчилбөл систем <b>эсэргүүцэж тэнцвэрээ шилжүүлнэ (Ле Шательен зарчим)</b>.
+          </p>
+        </div>
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-sky-900 hover:bg-sky-50 text-xs font-extrabold shadow transition">
+          Шууд даалгавар руу орох →
+        </button>
+      </div>
+
+      <!-- LAB 1: ДИНАМИК ТЭНЦВЭРИЙН ГРАФИК -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Динамик тэнцвэр — Хурд ба Концентрацийн график
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.7.1а • Зүүн график: Хурд тэнцэх (vшулуун = vбуцах) • Баруун график: Концентраци тогтмол болох</p>
+            </div>
+          </div>
+          <button type="button" onclick="replayLab1Eq()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition shrink-0">
+            ▶ График дахин зурах
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <div class="grid grid-cols-2 gap-2">
+              <canvas id="lab1-rate-can" width="210" height="165" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+              <canvas id="lab1-conc-can" width="210" height="165" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm text-slate-700">
+            <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1.5 leading-relaxed">
+              <div class="font-extrabold text-sky-950">⚖️ Динамик тэнцвэрийн 3 шинж (Битүү системд):</div>
+              <p>1. <b>Шулуун урвалын хурд = Буцах урвалын хурд</b> ($v_1 = v_2$).</p>
+              <p>2. Эх бодис ба бүтээгдэхүүний концентраци <b>тогтмол</b> болно (гэхдээ хоорондоо тэнцүү байх албагүй!).</p>
+              <p>3. Макро түвшинд ямар ч өөрчлөлт ажиглагдахгүй боловч микро түвшинд хоёр чиглэлд тасралтгүй явагдана.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ЛЕ ШАТЕЛЬЕН ЗАРЧИМ СИМУЛЯТОР -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Ле Шательен зарчим (N₂O₄ ⇌ 2NO₂ ба N₂ + 3H₂ ⇌ 2NH₃)
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.7.1б • Температур, Даралт, Концентраци, Катализаторыг өөрчлөөд тэнцвэр хаашаа шилжихийг хараарай</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-extrabold shrink-0">N₂O₄(өнгөгүй) ⇌ 2NO₂(хүрэн) • ΔH = +57 кЖ</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <canvas id="lab2-canvas" width="420" height="165" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="flex flex-wrap gap-1.5 justify-center">
+              <button type="button" onclick="applyLab2Action('heat')" id="l2a-heat" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 border border-slate-600 hover:bg-rose-700 transition">🔥 Халаах (T↑)</button>
+              <button type="button" onclick="applyLab2Action('cool')" id="l2a-cool" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 border border-slate-600 hover:bg-sky-700 transition">❄️ Хөргөх (T↓)</button>
+              <button type="button" onclick="applyLab2Action('press')" id="l2a-press" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 border border-slate-600 hover:bg-amber-700 transition">⬇️ Даралт ихэсгэх (p↑)</button>
+              <button type="button" onclick="applyLab2Action('add')" id="l2a-add" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 border border-slate-600 hover:bg-emerald-700 transition">➕ N₂O₄ нэмэх</button>
+              <button type="button" onclick="applyLab2Action('cat')" id="l2a-cat" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 border border-slate-600 hover:bg-purple-700 transition">⚡ Катализатор</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm text-slate-700">
+            <div id="l2-shift-desc" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-1.5 leading-relaxed">
+              <div class="font-extrabold text-indigo-950">⚖️ Анхны тэнцвэр (25°C): Цайвар хүрэн өнгөтэй</div>
+              <p>Дээрх товчуудаас нэгийг дарж систем гадаад нөлөөг хэрхэн эсэргүүцэн тэнцвэрээ шилжүүлдэгийг ажиглаарай.</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1">
+              <div>• <b>Концентраци:</b> Нэмбэл эсрэг тал руу, авбал тэр тал руугаа шилжинэ.</div>
+              <div>• <b>Даралт (хийд):</b> Даралт ↑ → хийн моль БАГА тал руу; даралт ↓ → хийн моль ИХ тал руу.</div>
+              <div>• <b>Температур:</b> T ↑ → эндотерм (+ΔH) тал руу; T ↓ → экзотерм (-ΔH) тал руу.</div>
+              <div>• <b>Катализатор:</b> Тэнцвэрийг ШИЛЖҮҮЛЭХГҮЙ! Зөвхөн тэнцвэрт хүрэх хугацааг богиносгоно.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3 & 4: ГАБЕР БА КОНТАКТЫН ПРОЦЕСС -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Үйлдвэрлэлийн оновчтой нөхцөл (Габер ба Контакт)</h2>
+              <p class="text-xs text-slate-500">СЗ 11.7.1в • Яагаад хэт бага температур эсвэл хэт өндөр даралт хэрэглэдэггүй вэ?</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setLab3Ind('haber')" id="l3i-haber" class="lab-preset-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold border transition">🏭 Габер (NH₃)</button>
+            <button type="button" onclick="setLab3Ind('contact')" id="l3i-contact" class="lab-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">🏭 Контакт (H₂SO₄)</button>
+          </div>
+        </div>
+        <div id="l3-ind-box" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Эргэх урвал ба Тэнцвэр</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Концентраци ба Даралт</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Температур ба Катализатор</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Габер ба Контактын процесс</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 12 ДААЛГАВАР
+              </span>
+              <button type="button" id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллах
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Буруу хариулсан ч онолыг уншаад нөхөх 4 асуултаар оноогоо бүрэн авах боломжтой!
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button type="button" onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Гүйцэтгэлийн түвшин бүрийн дүн (Түвшин бүр 12 оноо)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            48 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Эргэх урвал ба Тэнцвэр",
+      title: "ГТ I түвшин: Эргэх урвал ба Динамик тэнцвэрийн үндэс",
+      criteria: "СЗ 11.7.1а • СҮД 11.4.2 (ГТ-I): Эргэх ба үл эргэх урвалыг ялгах, динамик тэнцвэрийг шулуун ба буцах урвалын хурдаар тайлбарлах.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Эргэх урвал гэдэг нь ямар урвалыг хэлэх вэ?",
+          options: [
+            "Зөвхөн нэг чиглэлд явагдаж эх бодис бүрэн дуусдаг урвал",
+            "Ижил нөхцөлд шулуун болон буцах хоёр чиглэлд зэрэг явагдаж чаддаг урвал (⇌)",
+            "Зөвхөн дэлбэрэлтээр явагддаг урвал",
+            "Огт явагддаггүй урвал"
+          ],
+          correct: 1,
+          explain: "Эргэх урвалд эх бодис бүтээгдэхүүн рүү (шулуун), бүтээгдэхүүн нь эргээд эх бодис руу (буцах) урвалдана."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] Динамик тэнцвэр тогтсон үед шулуун болон буцах урвалын хурд ямар байдаг вэ?",
+          options: [
+            "Хоёулаа 0 болж урвал зогсоно",
+            "Шулуун урвалын хурд буцах урвалын хурдтай ТЭНЦҮҮ (vшулуун = vбуцах > 0) байна",
+            "Шулуун урвалын хурд үргэлж их байна",
+            "Буцах урвалын хурд үргэлж их байна"
+          ],
+          correct: 1,
+          explain: "Динамик гэдэг нь 'хөдөлгөөнт' гэсэн үг — хоёр урвал ижил хурдтай тасралтгүй явагдана."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Динамик тэнцвэр тогтох нөхцөлийг нөхнө үү.",
+          segments: [
+            "Динамик тэнцвэр нь зөвхөн ",
+            { blankId: 0, options: ["битүү системд", "задгай саванд", "вакуумд"], correct: "битүү системд" },
+            " тогтдог бөгөөд тэнцвэрийн үед эх болон бүтээгдэхүүн бодисын концентраци ",
+            { blankId: 1, options: ["тогтмол хэвээр байна", "тэг болно", "хязгааргүй өснө"], correct: "тогтмол хэвээр байна" },
+            "."
+          ],
+          explain: "Задгай системд хий дэгдэж алга болох тул тэнцвэр тогтохгүй."
+        },
+        {
+          id: "I_4", type: "mcq",
+          text: "4. [Сонгох] Тэнцвэрийн үед эх бодисын концентраци ба бүтээгдэхүүний концентраци ЗААВАЛ тэнцүү байх ёстой юу?",
+          options: [
+            "Тийм, үргэлж 50% : 50% тэнцүү байна",
+            "Үгүй, тус тусдаа ТОГТМОЛ болдог боловч ихэвчлэн ялгаатай утгатай байна",
+            "Эх бодис заавал 0 болно",
+            "Бүтээгдэхүүн заавал 0 болно"
+          ],
+          correct: 1,
+          explain: "Жишээ нь тэнцвэр дээр 80% бүтээгдэхүүн, 20% эх бодис тогтмол байж болно — тэнцүү байх нь ХУРД болохоос концентраци биш!"
+        },
+        {
+          id: "I_5", type: "match",
+          text: "5. [Харгалзуулах] Урвал эхлэхээс тэнцвэр тогтох хүртэлх өөрчлөлтийг харгалзуулна уу.",
+          pairs: [
+            { left: "Шулуун урвалын хурд (v₁)", right: "Эхэндээ хамгийн их байгаад аажмаар буурч тогтоно" },
+            { left: "Буцах урвалын хурд (v₂)", right: "Эхэндээ 0 байгаад бүтээгдэхүүн үүсэхэд өсч v₁-тэй тэнцэнэ" },
+            { left: "Ле Шательен зарчим", right: "Гаднаас нөлөөлбөл систем тэр нөлөөг сулруулах тийш шилжинэ" }
+          ],
+          explain: "v₁ буурч, v₂ өссөөр нэг шулуун дээр нийлэхэд тэнцвэр тогтоно."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Аль нь эргэх урвалын жишээ вэ?",
+          options: [
+            "Шүдэнзний мод шатах",
+            "Цайр давсны хүчилд ил задгай саванд уусах",
+            "N₂(х) + 3H₂(х) ⇌ 2NH₃(х) (битүү саванд)",
+            "Бензин шатах"
+          ],
+          correct: 2,
+          explain: "Аммиакийн нийлэгжилт нь сонгодог эргэх урвал юм."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Задгай саванд CaCO₃ халаахад CO₂ хий агаарт дэгдэнэ. Энэ үед тэнцвэр тогтох уу?",
+          options: [
+            "Тогтоно",
+            "Тогтохгүй, учир нь бүтээгдэхүүн хий системээс тасралтгүй гарч байгаа тул буцах урвал явагдахгүй",
+            "Зөвхөн өвөл тогтоно",
+            "Катализатор нэмбэл тогтоно"
+          ],
+          correct: 1,
+          explain: "Тэнцвэр зөвхөн битүү (хаалттай) системд тогтоно."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Усгүй зэсийн сульфат (цагаан) ба талст гидрат CuSO₄·5H₂O (цэнхэр)-ийн эргэх урвалыг нөхнө үү.",
+          segments: [
+            "Цэнхэр CuSO₄·5H₂O-г халаахад ус ууршиж ",
+            { blankId: 0, options: ["цагаан CuSO₄", "хар CuO", "шар хүхэр"], correct: "цагаан CuSO₄" },
+            " үүснэ. Харин дээр нь ус дусаавал буцаж ",
+            { blankId: 1, options: ["цэнхэр CuSO₄·5H₂O", "улаан зэс", "ногоон хий"], correct: "цэнхэр CuSO₄·5H₂O" },
+            " болно."
+          ],
+          explain: "Энэ нь сурах бичгийн эргэх урвалын сонгодог туршилт юм."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Хурд–хугацааны график дээр тэнцвэр тогтсон агшныг яаж таних вэ?",
+          options: [
+            "vшулуун ба vбуцах хоёр муруй нийлж нэг хэвтээ шулуун болсон цэгээс эхэлнэ",
+            "Хоёр муруй огт огтлолцохгүй",
+            "Хурд тэг рүү унасан цэг",
+            "Зөвхөн t = 0 үед"
+          ],
+          correct: 0,
+          explain: "v₁ = v₂ болсон мөчөөс эхлэн тэнцвэр тогтоно."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Ле Шательен зарчмаар системд гаднаас өөрчлөлт оруулбал систем ямар хариу үйлдэл үзүүлэх вэ?",
+          options: [
+            "Тэр өөрчлөлтийг улам хүчтэй болгоно",
+            "Тэр өөрчлөлтийг сулруулах (бууруулах) чиглэлд тэнцвэрээ шилжүүлнэ",
+            "Огт хариу үйлдэл үзүүлэхгүй",
+            "Урвал бүрэн устна"
+          ],
+          correct: 1,
+          explain: "Систем эсэргүүцэн тэнцвэрээ шинэ төлөвт шилжүүлдэг."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] Тэнцвэрийн төлөвт нөлөөлдөг 3 гол хүчин зүйл аль нь вэ?",
+          options: [
+            "Концентраци, даралт (хийд), температур",
+            "Зөвхөн савны өнгө ба жин",
+            "Зөвхөн катализатор",
+            "Гэрлийн өнгө ба соронзон орон"
+          ],
+          correct: 0,
+          explain: "Катализатор тэнцвэрт нөлөөлөхгүй; концентраци, даралт, температур 3 нөлөөлнө."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Хэрэв тэнцвэр 'баруун тийш' (бүтээгдэхүүн рүү) шилжсэн гэвэл юу болох вэ?",
+          options: [
+            "Бүтээгдэхүүний тоо хэмжээ өсч, эх бодисынх багасна",
+            "Эх бодисын тоо хэмжээ өснө",
+            "Хоёулаа өөрчлөгдөхгүй",
+            "Урвал зогсоно"
+          ],
+          correct: 0,
+          explain: "Баруун тийш = шулуун урвал давамгайлж илүү их бүтээгдэхүүн үүснэ."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Концентраци ба Даралт",
+      title: "ГТ II түвшин: Концентраци ба Даралтын нөлөөгөөр Тэнцвэр шилжүүлэх",
+      criteria: "СЗ 11.7.1б • СҮД 11.4.2 (ГТ-II): Тэнцвэрт системд бодисын концентраци болон хийн даралтыг өөрчлөхөд тэнцвэр аль тийш шилжихийг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Fe³⁺(шар) + SCN⁻(өнгөгүй) ⇌ [Fe(SCN)]²⁺(цусан улаан) тэнцвэрт систем дээр нэмж Fe³⁺ ион хийвэл юу ажиглагдах вэ?",
+          options: [
+            "Тэнцвэр баруун тийш шилжиж уусмалын цусан улаан өнгө гүнзгийрнэ",
+            "Тэнцвэр зүүн тийш шилжиж өнгө цайрна",
+            "Ямар ч өөрчлөлт гарахгүй",
+            "Уусмал хөлдөнө"
+          ],
+          correct: 0,
+          explain: "Эх бодис (Fe³⁺)-ийг нэмэхэд систем түүнийг зарцуулахын тулд баруун тийш шилжинэ."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] 2SO₂(х) + O₂(х) ⇌ 2SO₃(х) системд даралтыг ИХЭСГЭВЭЛ тэнцвэр хаашаа шилжих вэ?",
+          options: [
+            "Баруун тийш (учир нь зүүнд 3 моль хий, баруунд 2 моль хий байгаа тул хийн моль БАГА тал руу шилжинэ)",
+            "Зүүн тийш (3 моль хий рүү)",
+            "Шилжихгүй",
+            "Даралт хийд нөлөөлөхгүй"
+          ],
+          correct: 0,
+          explain: "2+1 = 3 моль хий → 2 моль хий. Даралт өсөхөд молийн тоо бага тал руу шилжиж даралтыг бууруулна."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] H₂(х) + I₂(х) ⇌ 2HI(х) системд даралтын нөлөөг нөхнө үү.",
+          segments: [
+            "Энэ урвалд зүүн талд ",
+            { blankId: 0, options: ["2 моль", "1 моль", "4 моль"], correct: "2 моль" },
+            " хий, баруун талд мөн 2 моль хий байгаа тул даралтыг өөрчлөхөд тэнцвэр ",
+            { blankId: 1, options: ["огт шилжихгүй", "баруун тийш шилжинэ", "зүүн тийш шилжинэ"], correct: "огт шилжихгүй" },
+            "."
+          ],
+          explain: "Хоёр талын хийн молийн нийлбэр тэнцүү (Δn = 0) үед даралт тэнцвэрт нөлөөлөхгүй."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] CaCO₃(хат) ⇌ CaO(хат) + CO₂(х) системд даралтыг БАГАСГАВАЛ (эзлэхүүнийг ихэсгэвэл) тэнцвэр хаашаа шилжих вэ?",
+          options: [
+            "Баруун тийш (зүүнд 0 моль хий, баруунд 1 моль хий байгаа тул хий үүсэх тал руу)",
+            "Зүүн тийш",
+            "Шилжихгүй",
+            "CaCO₃ хатуу тул боломжгүй"
+          ],
+          correct: 0,
+          explain: "Даралт тооцохдоо ЗӨВХӨН ХИЙН (х) молийг тоолно! Зүүнд 0, баруунд 1 моль хий тул даралт багасгахад баруун тийш шилжинэ."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] N₂(х) + 3H₂(х) ⇌ 2NH₃(х) системд үзүүлэх нөлөөллийг үр дүнтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "N₂ нэмэх", right: "Баруун тийш шилжиж NH₃ нэмэгдэнэ" },
+            { left: "Үүссэн NH₃-ийг системээс тасралтгүй зайлуулах", right: "Баруун тийш шилжиж илүү их NH₃ үүсгэнэ" },
+            { left: "H₂-ийн концентрацийг багасгах", right: "Зүүн тийш шилжиж H₂-ийг нөхөхийг оролдоно" }
+          ],
+          explain: "Нэмбэл эсрэг рүү, авбал авсан тал руу шилжинэ."
+        },
+        {
+          id: "II_6", type: "mcq",
+          text: "6. [Сонгох] N₂O₄(өнгөгүй) ⇌ 2NO₂(хүрэн) тэнцвэрт хийн эзлэхүүнийг поршениор гэнэт 2 дахин БАГАСГАВАЛ (даралт ↑) тэнцвэр аль тал руу шилжих вэ?",
+          options: [
+            "Зүүн тийш (2 моль → 1 моль хий буюу өнгөгүй N₂O₄ тал руу)",
+            "Баруун тийш (хүрэн өнгө гүнзгийрнэ)",
+            "Шилжихгүй",
+            "Урвал зогсоно"
+          ],
+          correct: 0,
+          explain: "Даралт өсөхөд молийн тоо бага тал (1 моль N₂O₄) руу шилжинэ."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] 2CrO₄²⁻(шар) + 2H⁺ ⇌ Cr₂O₇²⁻(улбар шар) + H₂O системд суурь (OH⁻) нэмж H⁺ ионуудыг саармагжуулбал өнгө яаж өөрчлөгдөх вэ?",
+          options: [
+            "H⁺ багассан тул тэнцвэр зүүн тийш шилжиж ШАР өнгөтэй болно",
+            "Баруун тийш шилжиж улбар шар болно",
+            "Өнгө өөрчлөгдөхгүй",
+            "Хар тунадас бууна"
+          ],
+          correct: 0,
+          explain: "OH⁻ нь H⁺-ийг зайлуулснаар систем H⁺ нөхөхөөр зүүн тийш шилжинэ."
+        },
+        {
+          id: "II_8", type: "fill",
+          text: "8. [Нөхөх] Хатуу бодисын хэмжээ тэнцвэрт нөлөөлөх эсэхийг нөхнө үү.",
+          segments: [
+            "CaCO₃(хат) ⇌ CaO(хат) + CO₂(х) тэнцвэрт системд илүү ",
+            { blankId: 0, options: ["хатуу CaCO₃ нэмэхэд", "CO₂ хий нэмэхэд", "даралт өөрчлөхөд"], correct: "хатуу CaCO₃ нэмэхэд" },
+            " хатуу бодисын концентраци тогтмол тул тэнцвэр ",
+            { blankId: 1, options: ["шилжихгүй", "огцом баруун шилжинэ", "зүүн шилжинэ"], correct: "шилжихгүй" },
+            "."
+          ],
+          explain: "Цэвэр хатуу ба шингэн бодис тэнцвэрийн шилжилтэд концентрацаараа нөлөөлөхгүй."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] CH₄(х) + H₂O(уур) ⇌ CO(х) + 3H₂(х) системд даралтыг ИХЭСГЭХЭД H₂-ийн гарц яах вэ?",
+          options: [
+            "Буурна (зүүн талд 2 моль, баруун талд 4 моль хий тул даралт өсөхөд зүүн тийш шилжинэ)",
+            "Өснө",
+            "Өөрчлөгдөхгүй",
+            "Тэг болно"
+          ],
+          correct: 0,
+          explain: "2 моль vs 4 моль → даралт өсөхөд 2 моль тал (зүүн) руу шилжиж H₂ багасна."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Концентрацийг өөрчлөхөд тэнцвэрийн тогтмол (K_c) өөрчлөгддөг үү?",
+          options: [
+            "Үгүй, K_c зөвхөн ТЕМПЕРАТУР-аас хамаарна",
+            "Тийм, концентраци өсөхөд K_c өснө",
+            "Даралт өсөхөд K_c өөрчлөгдөнө",
+            "Катализатор K_c-г өсгөнө"
+          ],
+          correct: 0,
+          explain: "K_c болон K_p тэнцвэрийн тогтмол нь ЗӨВХӨН температураас хамаарна!"
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] BiCl₃ + H₂O ⇌ BiOCl↓(цагаан тунадас) + 2HCl урвалд ус нэмэхэд цагаан тунадас яах вэ?",
+          options: [
+            "Илүү их цагаан тунадас бууна (эх бодис H₂O нэмсэн тул баруун тийш шилжинэ)",
+            "Тунадас бүрэн уусна",
+            "Юу ч болохгүй",
+            "Шар тунадас болно"
+          ],
+          correct: 0,
+          explain: "H₂O энд уусгагч биш урвалж тул баруун тийш шилжинэ; харин HCl нэмбэл зүүн тийш шилжиж тунадас уусна."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] Аль урвалын тэнцвэр даралтын өөрчлөлтөд ОГТ МЭДРЭМТГИЙ БИШ вэ?",
+          options: [
+            "N₂(х) + O₂(х) ⇌ 2NO(х)",
+            "2NO(х) + O₂(х) ⇌ 2NO₂(х)",
+            "N₂(х) + 3H₂(х) ⇌ 2NH₃(х)",
+            "PCl₅(х) ⇌ PCl₃(х) + Cl₂(х)"
+          ],
+          correct: 0,
+          explain: "N₂ + O₂ (2 моль) ⇌ 2NO (2 моль) тул хоёр талын хийн моль тэнцүү."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Температур ба Катализатор",
+      title: "ГТ III түвшин: Температур ба Катализаторын нөлөө",
+      criteria: "СЗ 11.7.1б • СҮД 11.4.2 (ГТ-III): Экзотерм ба эндотерм тэнцвэрт температурын үзүүлэх нөлөө болон катализаторын үүргийг учирлан тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Экзотерм эргэх урвал (A + B ⇌ C + D, ΔH = -90 кЖ)-ын температурыг ӨСГӨВӨЛ тэнцвэр хаашаа шилжих вэ?",
+          options: [
+            "Зүүн тийш (эндотерм буцах урвал руу, дулаан шингээх зүг рүү)",
+            "Баруун тийш (бүтээгдэхүүн ихэснэ)",
+            "Шилжихгүй",
+            "Катализатор шиг хурдасгана"
+          ],
+          correct: 0,
+          explain: "Температур өсөхөд тэнцвэр үргэлж ЭНДОТЕРМ (дулаан шингээдэг) чиглэлд шилжинэ. Шулуун нь экзотерм бол буцах нь эндотерм тул зүүн тийш шилжинэ."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] N₂O₄(өнгөгүй) ⇌ 2NO₂(хүрэн), ΔH = +57 кЖ урвалтай битүү ампулыг ХАЛУУН усанд хийхэд өнгө нь яагаад хар хүрэн болдог вэ?",
+          options: [
+            "Шулуун урвал эндотерм (+ΔH) тул халаахад баруун тийш шилжиж хүрэн NO₂ хий ихэснэ",
+            "Зүүн тийш шилжинэ",
+            "Шил нь хайлдаг тул",
+            "Ус дотор нь ордог тул"
+          ],
+          correct: 0,
+          explain: "Халаах (T↑) → эндотерм (+57 кЖ) тал буюу NO₂ руу шилжинэ; хөргөхөд цайвар өнгөгүй N₂O₄ руу шилжинэ."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Катализаторын тэнцвэрт үзүүлэх нөлөөг нөхнө үү.",
+          segments: [
+            "Катализатор нь шулуун болон буцах урвалын хурдыг ",
+            { blankId: 0, options: ["адил хэмжээгээр өсгөдөг", "зөвхөн шулууныг өсгөдөг", "бууруулдаг"], correct: "адил хэмжээгээр өсгөдөг" },
+            " тул тэнцвэрийн байрлал болон бүтээгдэхүүний гарцыг ",
+            { blankId: 1, options: ["өөрчлөхгүй", "2 дахин ихэсгэнэ", "тэг болгоно"], correct: "өөрчлөхгүй" },
+            ", харин тэнцвэрт хүрэх хугацааг богиносгоно."
+          ],
+          explain: "Катализатор нь Eₐ-г шулуун ба буцах аль аль чиглэлд ижил хэмжээгээр бууруулна."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] 2SO₂(х) + O₂(х) ⇌ 2SO₃(х), ΔH = -196 кЖ урвалаар SO₃-ийн гарцыг НЭМЭГДҮҮЛЭХ температурын өөрчлөлт аль нь вэ?",
+          options: [
+            "Температурыг бууруулах (хөргөх)",
+            "Температурыг хэт өндөр болгох",
+            "Катализатор нэмэх",
+            "SO₃ нэмэх"
+          ],
+          correct: 0,
+          explain: "Шулуун урвал экзотерм (-196 кЖ) тул температурыг бууруулахад тэнцвэр баруун тийш шилжинэ."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Температурын өөрчлөлт ба ΔH-ийн хамаарлыг харгалзуулна уу.",
+          pairs: [
+            { left: "Экзотерм (ΔH < 0) урвалыг халаах", right: "Зүүн тийш шилжинэ (K буурна)" },
+            { left: "Экзотерм (ΔH < 0) урвалыг хөргөх", right: "Баруун тийш шилжинэ (K өснө)" },
+            { left: "Эндотерм (ΔH > 0) урвалыг халаах", right: "Баруун тийш шилжинэ (K өснө)" }
+          ],
+          explain: "T↑ үргэлж эндотерм руу, T↓ үргэлж экзотерм руу шилжинэ."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] [Co(H₂O)₆]²⁺(ягаан) + 4Cl⁻ ⇌ [CoCl₄]²⁻(хөх) + 6H₂O урвалыг халаахад ягаан уусмал ХӨХ өнгөтэй болов. Шулуун урвал экзотерм үү, эндотерм үү?",
+          options: [
+            "Эндотерм (ΔH > 0, учир нь халаахад баруун тийш шилжсэн)",
+            "Экзотерм (ΔH < 0)",
+            "ΔH = 0",
+            "Тодорхойлох боломжгүй"
+          ],
+          correct: 0,
+          explain: "Халаахад хөх ([CoCl₄]²⁻) тал руу шилжсэн тул шулуун урвал нь дулаан шингээдэг эндотерм юм."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Хэрэв тэнцвэрт системд катализатор нэмбэл тэнцвэрийн тогтмол K яах вэ?",
+          options: ["Өөрчлөгдөхгүй", "Өснө", "Буурна", "Тэг болно"],
+          correct: 0,
+          explain: "K зөвхөн температураас хамаарна."
+        },
+        {
+          id: "III_8", type: "fill",
+          text: "8. [Нөхөх] Нүүрсний хийжүүлэлт: C(хат) + H₂O(уур) ⇌ CO(х) + H₂(х), ΔH = +131 кЖ урвалд CO ба H₂-ийн гарцыг нэмэгдүүлэх нөхцөлийг нөхнө үү.",
+          segments: [
+            "Урвал эндотерм (+131 кЖ) тул температурыг ",
+            { blankId: 0, options: ["өндөрсгөх", "бууруулах", "хөлдөөх"], correct: "өндөрсгөх" },
+            " хэрэгтэй. Харин зүүнд 1 моль, баруунд 2 моль хий байгаа тул даралтыг ",
+            { blankId: 1, options: ["багасгах", "хэт ихэсгэх", "өөрчлөхгүй"], correct: "багасгах" },
+            " нь гарцыг өсгөнө."
+          ],
+          explain: "Эндотерм → өндөр T; 1 моль → 2 моль хий → нам p."
+        },
+        {
+          id: "III_9", type: "mcq",
+          text: "9. [Сонгох] CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (ΔH ≈ 0) эфиржилтийн урвалд концентрацитай H₂SO₄ катализатор ямар 2 үүрэг гүйцэтгэдэг вэ?",
+          options: [
+            "1) Катализатор болж тэнцвэрт хүрэхийг хурдасгана; 2) Усыг шингээж авснаар тэнцвэрийг баруун тийш шилжүүлнэ",
+            "Зөвхөн уусмалыг хөргөнө",
+            "Эфирийг устгана",
+            "Тэнцвэрийг зүүн тийш шилжүүлнэ"
+          ],
+          correct: 0,
+          explain: "Усыг холбон авч байгаа тул тэнцвэр эфир үүсэх баруун тал руу шилжинэ!"
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Химийн урвалын хурдыг ихэсгэх бүх арга (T↑, p↑, концентраци↑, катализатор) нь тэнцвэрийн гарцыг үргэлж ихэсгэдэг үү?",
+          options: [
+            "Үгүй! Жишээ нь экзотерм урвалыг халаахад хурд өсөх боловч тэнцвэр зүүн шилжиж гарц буурна; катализатор гарцад нөлөөлөхгүй",
+            "Тийм, хурд ихэсвэл гарц заавал өснө",
+            "Зөвхөн катализатор гарцыг 100% болгодог",
+            "Хурд ба тэнцвэр яг ижил ойлголт"
+          ],
+          correct: 0,
+          explain: "Кинетик (хурд) ба Термодинамик (тэнцвэрийн гарц) хоёр өөр зүйл бөгөөд үйлдвэрт энэ хоёрын оновчтой дундажийг олдог!"
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Температурыг бууруулахад шулуун болон буцах урвалын хурд яах вэ?",
+          options: [
+            "Хоёулаа буурна (гэхдээ аль нэг нь илүү бага буурч тэнцвэр шилжинэ)",
+            "Хоёулаа өснө",
+            "Зөвхөн шулуун нь өснө",
+            "Өөрчлөгдөхгүй"
+          ],
+          correct: 0,
+          explain: "Температур буурахад молекулын энерги багасах тул хоёр чиглэлийн хурд буурна."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Битүү саванд ууссан CO₂ хий: CO₂(х) ⇌ CO₂(уус), ΔH < 0. Газтай ундааг халаахад яагаад хий нь хурдан гардаг вэ?",
+          options: [
+            "Уусах нь экзотерм тул халаахад тэнцвэр зүүн тийш (хийн төлөв рүү) шилжинэ",
+            "Уусах нь эндотерм тул",
+            "Ус хөлддөг тул",
+            "Сахар урвалд ордог тул"
+          ],
+          correct: 0,
+          explain: "Хийн уусах нь экзотерм тул хүйтэн ундаанд илүү их CO₂ ууссан байдаг."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Габер ба Контактын процесс",
+      title: "ГТ IV түвшин: Габер болон Контактын процессын оновчтой нөхцөл ба Үйлдвэрлэл",
+      criteria: "СЗ 11.7.1в • СҮД 11.4.2 (ГТ-IV): Габер (NH₃) ба Контакт (H₂SO₄)-ын процесст температур, даралт, катализаторыг хэрхэн оновчтой сонгодгийг Ле Шательен зарчим ба урвалын хурдаар учирлан тайлбарлах.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Габерын процесс: N₂(х) + 3H₂(х) ⇌ 2NH₃(х), ΔH = -92 кЖ. Ле Шательен зарчмаар аммиакийн хамгийн их гарц авах онолын нөхцөл аль нь вэ?",
+          options: [
+            "Бага температур (экзотерм тул) ба өндөр даралт (4 моль → 2 моль тул)",
+            "Өндөр температур ба нам даралт",
+            "Бага температур ба нам даралт",
+            "Өндөр температур ба катализаторгүй"
+          ],
+          correct: 0,
+          explain: "Онолын хувьд бага T + өндөр p үед гарц хамгийн их. Гэвч бодит үйлдвэрт хурд ба өртгийг бодолцдог."
+        },
+        {
+          id: "IV_2", type: "mcq",
+          text: "2. [Сонгох] Габерын процесст яагаад хэт бага температур (жишээ нь 50°C) биш, 450°C-ийг 'оновчтой температур' болгож сонгодог вэ?",
+          options: [
+            "Бага температурт гарц өндөр ч урвалын хурд ХЭТ УДААН тул эдийн засгийн хувьд ашиггүй; 450°C нь хангалттай хурд ба боломжит гарцын дундаж юм",
+            "450°C-д NH₃ хамгийн их 100% гардаг тул",
+            "Азот 50°C-д хөлддөг тул",
+            "Төмөр катализатор 450°C-д хайлдаг тул"
+          ],
+          correct: 0,
+          explain: "Хурд ба гарцын хоорондох алтан дундаж (compromise temperature) = 450°C!"
+        },
+        {
+          id: "IV_3", type: "fill",
+          text: "3. [Нөхөх] Габерын процесст даралт ба катализаторын сонголтыг нөхнө үү.",
+          segments: [
+            "Габерын процесст ",
+            { blankId: 0, options: ["200 атм (20,000 кПа)", "1 атм", "10,000 атм"], correct: "200 атм (20,000 кПа)" },
+            " даралт ба ",
+            { blankId: 1, options: ["төмөр (Fe)", "ванадийн оксид (V₂O₅)", "зэс"], correct: "төмөр (Fe)" },
+            " катализатор ашигладаг. Хэт өндөр (>500 атм) даралт нь зузаан ган хоолой ба их эрчим хүч шаардах тул аюултай ба үнэтэй."
+          ],
+          explain: "Габер: 450°C, 200 атм, Fe катализатор; үүссэн NH₃-ийг хөргөж шингэрүүлэн авч, үлдсэн N₂/H₂-ийг эргүүлж ашиглана."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] Контактын процесст SO₂-ийг SO₃ болгож исэлдүүлэх урвал: 2SO₂(х) + O₂(х) ⇌ 2SO₃(х), ΔH = -196 кЖ. Ямар катализатор ашигладаг вэ?",
+          options: [
+            "Төмөр (Fe)",
+            "Ванади (V)-ийн оксид (V₂O₅)",
+            "Никель (Ni)",
+            "Зэс (Cu)"
+          ],
+          correct: 1,
+          explain: "Контактын процессын катализатор = V₂O₅."
+        },
+        {
+          id: "IV_5", type: "mcq",
+          text: "5. [Сонгох] Контактын процесст даралтыг ихэсгэхэд SO₃-ийн гарц өсөх ч бодит үйлдвэрт яагаад ердөө 1–2 атм (бага даралт) хэрэглэдэг вэ?",
+          options: [
+            "Учир нь 450°C ба V₂O₅ катализатортой 1–2 атм дээр ч SO₃-ийн хувирал аль хэдийн ~99% хүрдэг тул үнэтэй өндөр даралтын төхөөрөмж шаардлагагүй",
+            "Даралт өсгөвөл SO₃ дэлбэрдэг тул",
+            "V₂O₅ өндөр даралтад ууршдаг тул",
+            "2SO₂ + O₂ ⇌ 2SO₃-д молийн тоо тэнцүү тул"
+          ],
+          correct: 0,
+          explain: "99% гарцтай байхад 200 атм барих нь эдийн засгийн хувьд ашиггүй зардал болно."
+        },
+        {
+          id: "IV_6", type: "match",
+          text: "6. [Харгалзуулах] Габер ба Контактын процессын үйлдвэрлэлийн нөхцөлийг харгалзуулна уу.",
+          pairs: [
+            { left: "Габерын процесс (NH₃)", right: "450°C, 200 атм, Fe катализатор" },
+            { left: "Контактын процесс (SO₃ → H₂SO₄)", right: "450°C, 1–2 атм, V₂O₅ катализатор" },
+            { left: "Аммиак үйлдвэрлэлийн дахин эргэлт", right: "Урвалд ороогүй N₂, H₂-ийг реактор руу буцаан шахах" }
+          ],
+          explain: "Хоёуланд нь 450°C температур ба катализатор ашигладаг боловч даралт ба катализатор нь ялгаатай."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] Габерын процесст үүссэн NH₃ хийг реактороос яагаад хөргөж шингэрүүлэн тасралтгүй гаргаж авдаг вэ?",
+          options: [
+            "Бүтээгдэхүүн NH₃-ийг зайлуулснаар тэнцвэр баруун тийш тасралтгүй шилжиж нийт гарц өснө",
+            "Аммиак шатдаг тул",
+            "Азотыг устгахын тулд",
+            "Катализаторыг хөргөхийн тулд"
+          ],
+          correct: 0,
+          explain: "Бүтээгдэхүүнийг авснаар Ле Шательен зарчмаар шулуун урвал тасралтгүй явагдана."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Контактын процесст SO₃-ийг яагаад шууд усанд уусгадаггүй, харин концентраттай H₂SO₄-т шингээж олеум үүсгэдгийг нөхнө үү.",
+          segments: [
+            "SO₃-ийг шууд усанд уусгахад урвал маш хүчтэй ",
+            { blankId: 0, options: ["экзотерм", "эндотерм", "удаан"], correct: "экзотерм" },
+            " тул аюултай хүхрийн хүчлийн манан үүсдэг. Тиймээс эхлээд 98%-ийн H₂SO₄-т уусгаж ",
+            { blankId: 1, options: ["олеум (H₂S₂O₇)", "эфир", "аммиак"], correct: "олеум (H₂S₂O₇)" },
+            " гарган авч, дараа нь усаар шингэлнэ."
+          ],
+          explain: "SO₃ + H₂SO₄ → H₂S₂O₇ (олеум); H₂S₂O₇ + H₂O → 2H₂SO₄."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Габерын процесст илүүдэл агаар биш, N₂ ба H₂-ийг яг 1 : 3 молийн харьцаатай авдаг ба V₂O₅-ийн процесст илүүдэл агаар (O₂) авдгийн учир юу вэ?",
+          options: [
+            "Агаар нь үнэгүй тул Контактын процесст O₂ илүүдлээр авч SO₂-ийг бүрэн исэлдүүлнэ; харин H₂ нь үнэтэй тул Габерт 1:3 стехиометрээр авна",
+            "O₂ нь урвалд орохгүй тул",
+            "N₂ нь катализаторыг хордуулдаг тул",
+            "H₂ агаарт байдаг тул"
+          ],
+          correct: 0,
+          explain: "Эдийн засгийн үндэслэл: хямд агаарыг илүүдэл авч тэнцвэрийг баруун тийш шилжүүлнэ."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Үйлдвэрт аммиакийг голчлон юунд ашигладаг вэ?",
+          options: [
+            "Азотын бордоо (NH₄NO₃, мочевин) ба азотын хүчил (HNO₃) үйлдвэрлэхэд",
+            "Зөвхөн шил хийхэд",
+            "Зөвхөн төмөр хайлуулахад",
+            "Хүнсний давс хийхэд"
+          ],
+          correct: 0,
+          explain: "Аммиак бол дэлхийн хөдөө аж ахуйн бордооны гол түүхий эд юм."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Хэрэв Контактын процессын реактор доторх температурыг 450°C-аас 700°C болгож хэт халаавал юу болох вэ?",
+          options: [
+            "Экзотерм урвал тул тэнцвэр зүүн тийш шилжиж SO₃-ийн гарц огцом буурна",
+            "SO₃-ийн гарц 100% болно",
+            "Тэнцвэр шилжихгүй",
+            "V₂O₅ төмөр болно"
+          ],
+          correct: 0,
+          explain: "ΔH = -196 кЖ экзотерм тул хэт халаавал буцах урвал давамгайлна."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] Химийн үйлдвэрт технологич инженер тэнцвэртэй урвалын нөхцөлийг сонгохдоо ямар 3 зүйлийг тэнцвэржүүлэх ёстой вэ?",
+          options: [
+            "1) Тэнцвэрийн гарц (Ле Шателье); 2) Урвалын хурд (кинетик); 3) Тоног төхөөрөмжийн өртөг ба аюулгүй байдал",
+            "Зөвхөн шил савны өнгө ба хэлбэр",
+            "Зөвхөн усны буцлах цэг",
+            "Зөвхөн атомын масс"
+          ],
+          correct: 0,
+          explain: "Үйлдвэрийн химийн үндсэн зарчим: Гарц × Хурд × Эдийн засаг."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Динамик тэнцвэрийн үед шулуун ба буцах урвалын хурд ямар байх вэ?", options: ["Хоорондоо тэнцүү (v₁ = v₂)", "Тэг (зогссон)", "Шулуун нь их"], correct: 0, explain: "v₁ = v₂ > 0." },
+      { type: "mcq", text: "Нөхөх 2: Тэнцвэр тогтохын тулд систем ямар байх ёстой вэ?", options: ["Битүү (хаалттай)", "Задгай", "Зөвхөн хөлдүү"], correct: 0, explain: "Бодис гадагш алдагдахгүй битүү систем." },
+      { type: "mcq", text: "Нөхөх 3: Тэнцвэрийн үед концентрациуд заавал тэнцүү байх уу?", options: ["Үгүй, зөвхөн тогтмол болно", "Тийм, заавал 50/50", "Тэг болно"], correct: 0, explain: "Хурд тэнцүү, концентраци тогтмол байна." },
+      { type: "mcq", text: "Нөхөх 4: Тэнцвэр 'баруун тийш' шилжихэд аль бодис өсөх вэ?", options: ["Бүтээгдэхүүн бодис", "Эх бодис", "Аль нь ч биш"], correct: 0, explain: "Шулуун урвал давамгайлж бүтээгдэхүүн өснө." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Системд эх бодис нэмбэл тэнцвэр аль тийш шилжих вэ?", options: ["Баруун тийш (нэмсэн бодисыг зарцуулах зүгт)", "Зүүн тийш", "Шилжихгүй"], correct: 0, explain: "Эсрэг тал руу шилжинэ." },
+      { type: "mcq", text: "Нөхөх 2: Хийн даралтыг ихэсгэхэд тэнцвэр аль тал руу шилжих вэ?", options: ["Хийн молийн тоо БАГА тал руу", "Хийн молийн тоо ИХ тал руу", "Шилжихгүй"], correct: 0, explain: "Моль бага тал руу шилжиж даралтыг бууруулна." },
+      { type: "mcq", text: "Нөхөх 3: Хоёр талд хийн молийн тоо тэнцүү бол даралт нөлөөлөх үү?", options: ["Үгүй, шилжихгүй", "Тийм", "Тэг болно"], correct: 0, explain: "Δn = 0 үед даралт нөлөөлөхгүй." },
+      { type: "mcq", text: "Нөхөх 4: Хатуу бодис нэмэхэд тэнцвэр шилжих үү?", options: ["Үгүй", "Тийм, баруун руу", "Тийм, зүүн рүү"], correct: 0, explain: "Хатуу бодис тэнцвэрт нөлөөлөхгүй." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Температур өсгөхөд тэнцвэр аль чиглэлд шилжих вэ?", options: ["Эндотерм (+ΔH) чиглэлд", "Экзотерм (-ΔH) чиглэлд", "Шилжихгүй"], correct: 0, explain: "Халаахад дулаан шингээх тал руу шилжинэ." },
+      { type: "mcq", text: "Нөхөх 2: Катализатор тэнцвэрийг шилжүүлэх үү?", options: ["Үгүй, зөвхөн тэнцвэрт хүрэхийг хурдасгана", "Тийм, баруун тийш", "Гарцыг 100% болгоно"], correct: 0, explain: "Шулуун ба буцахыг ижил хурдасгана." },
+      { type: "mcq", text: "Нөхөх 3: Экзотерм урвалын бүтээгдэхүүнийг ихэсгэхийн тулд температурыг яах вэ?", options: ["Бууруулах", "Хэт өсгөх", "Өөрчлөхгүй"], correct: 0, explain: "Хөргөхөд экзотерм тал руу шилжинэ." },
+      { type: "mcq", text: "Нөхөх 4: Тэнцвэрийн тогтмол (K) зөвхөн юунаас хамаардаг вэ?", options: ["Температураас", "Даралтаас", "Катализатораас"], correct: 0, explain: "K зөвхөн T-ээс хамаарна." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Габерын процесст ямар катализатор хэрэглэдэг вэ?", options: ["Төмөр (Fe)", "V₂O₅", "Хүхрийн хүчил"], correct: 0, explain: "Габер (NH₃) → Fe; Контакт (SO₃) → V₂O₅." },
+      { type: "mcq", text: "Нөхөх 2: Яагаад Габерт 450°C оновчтой температур сонгодог вэ?", options: ["Хангалттай хурд ба боломжит гарцын дундаж тул", "Хамгийн их гарц гардаг тул", "Хөлдөхөөс сэргийлж"], correct: 0, explain: "Бага T-д урвал хэт удаан байдаг." },
+      { type: "mcq", text: "Нөхөх 3: Контактын процесст яагаад 1–2 атм даралт хангалттай вэ?", options: ["Энэ даралтад аль хэдийн ~99% SO₃ үүсдэг тул", "Өндөр даралтад урвал явагдахгүй", "Агаар байхгүй"], correct: 0, explain: "Үнэтэй өндөр даралт шаардлагагүй." },
+      { type: "mcq", text: "Нөхөх 4: Габерын процесст үүссэн NH₃-ийг хөргөж шингэрүүлэн авах нь ямар ашигтай вэ?", options: ["Тэнцвэрийг баруун тийш шилжүүлж гарцыг өсгөнө", "Урвалыг зогсооно", "Даралтыг тэглэнэ"], correct: 0, explain: "Бүтээгдэхүүнийг зайлуулахад шулуун урвал үргэлжилнэ." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-р анги: Химийн тэнцвэр",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+
+  function showToast(msg, type = "warn") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim " +
+      (type === "success"
+        ? "bg-emerald-900 text-emerald-50 border-emerald-500"
+        : "bg-amber-950 text-amber-100 border-amber-400");
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_11angi_tentsver_v1_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.qStates) {
+        qStates = parsed.qStates;
+        if (parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) { qStates = {}; }
+  }
+
+  function persistState() {
+    try { localStorage.setItem(getLocalStateKey(), JSON.stringify({ qStates, currentLevel, currentMainTab })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    persistState();
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+    showToast(`🔄 ${lvl} түвшний 12 даалгаврыг шинэчиллээ. Дахин ажиллана уу!`, "success");
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    document.getElementById("btn-retake-level").classList.toggle("hidden", !hasChecked);
+    document.getElementById("btn-next-level").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map(q => renderQuestionCard(q)).join("");
+  }
+
+  function renderQuestionCard(q) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+        const isSel = st.userAns === oIdx;
+        let style = "border-slate-200 bg-white hover:border-sky-400";
+        if (st.checked) {
+          if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+          else if (isSel) style = "border-rose-400 bg-rose-50 text-rose-950";
+          else style = "border-slate-200 bg-slate-50 opacity-70";
+        } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+        return `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+          <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-sky-600" : "border-slate-400"}">
+            ${isSel ? `<span class="w-2 h-2 rounded-full bg-sky-600"></span>` : ""}
+          </span>
+          <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+        </div>`;
+      }).join("")}</div>`;
+    } else if (q.type === "fill") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      bodyHtml = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${q.segments.map(seg => {
+        if (typeof seg === "string") return `<span>${seg}</span>`;
+        const val = ansObj[seg.blankId] !== undefined ? ansObj[seg.blankId] : "";
+        const opts = seg.options.map((o, idx) => `<option value="${idx}" ${String(val) === String(idx) ? "selected" : ""}>${o}</option>`).join("");
+        const chosenText = val !== "" ? seg.options[Number(val)] : "";
+        const hint = (st.checked && chosenText !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+        return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 border-sky-400 bg-sky-50 font-extrabold text-xs sm:text-sm"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+      }).join("")}</div>`;
+    } else if (q.type === "match") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const sortedIndices = q.pairs.map((_, i) => i).sort((a, b) => q.pairs[a].right.localeCompare(q.pairs[b].right));
+      bodyHtml = `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+        const val = ansObj[pIdx] !== undefined ? ansObj[pIdx] : "";
+        const hint = (st.checked && Number(val) !== pIdx) ? `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>` : "";
+        return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 border-slate-200 bg-white">
+          <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800">${pIdx + 1}. ${pair.left}</div>
+          <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+          <div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"><option value="">-- Тохирохыг сонгоно уу --</option>${sortedIndices.map(origIdx => `<option value="${origIdx}" ${String(val) === String(origIdx) ? "selected" : ""}>${q.pairs[origIdx].right}</option>`).join("")}</select>${hint}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! 1 оноо авлаа.</b><br/>💡 ${q.explain}</div>`;
+      } else {
+        const remHtml = q.remediation.map((rq, rIdx) => {
+          const chosen = st.remAnswers[rIdx];
+          return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              const style = isSel ? "border-amber-500 bg-amber-50 font-bold" : "border-slate-200 bg-slate-50";
+              return `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-amber-600" : "border-slate-400"}">
+                  ${isSel ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>` : ""}
+                </span>
+                <span>${opt}</span>
+              </div>`;
+            }).join("")}</div>
+            ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? "text-emerald-700" : "text-rose-700"}">${chosen === rq.correct ? "✓ +0.25: " : "✕ 0: "}${rq.explain}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        postCheckHtml = `<div class="mt-4 space-y-4">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-2.5">
+            <div class="text-xs sm:text-sm font-extrabold text-sky-950">📖 ${q.inlineTheory.title}</div>
+            <div class="text-xs sm:text-sm text-slate-800 bg-white rounded-xl p-3.5 border border-sky-200">${q.inlineTheory.content}</div>
+            ${!st.theoryRead ? `<div class="flex justify-end"><button type="button" onclick="markTheoryStudied('${q.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">📖 Онолыг судалсан → Нөхөх 4 асуулт</button></div>` : ""}
+          </div>
+          ${st.theoryRead ? `<div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Оноо нөхөх 4 асуулт (4 × 0.25 = 1 оноо)</span>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">+${st.recoveryScore} / 1 оноо</span>` : ""}</div>
+            <div class="space-y-3">${remHtml}</div>
+            ${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">✅ Нөхөх 4 асуултыг шалгах</button></div>` : ""}
+          </div>` : ""}
+        </div>`;
+      }
+    }
+
+    return `<div id="card_${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? "border-emerald-300" : "border-amber-300") : "border-slate-200 bg-slate-50/50"} p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>
+      <div>${bodyHtml}</div>
+      ${!st.checked ? `<div class="mt-4 flex justify-end"><button type="button" onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">✅ Хариу шалгах</button></div>` : ""}
+      ${postCheckHtml}
+    </div>`;
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; persistState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[bId] = val; persistState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pIdx] = val; persistState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; persistState(); renderCurrentLevel(); } }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    let ok = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) return showToast("⚠️ Хариултын хувилбараас нэгийг сонгоно уу!");
+      ok = Number(st.userAns) === Number(q.correct);
+    } else if (q.type === "fill") {
+      const a = st.userAns || {};
+      const bl = q.segments.filter(s => typeof s === "object");
+      if (bl.some(b => a[b.blankId] === undefined || a[b.blankId] === "")) return showToast("⚠️ Хоосон нүднүүдийг бүгдийг нь сонгож бөглөнө үү!");
+      ok = bl.every(b => b.options[Number(a[b.blankId])] === b.correct);
+    } else if (q.type === "match") {
+      const a = st.userAns || {};
+      if (q.pairs.some((_, i) => a[i] === undefined || a[i] === "")) return showToast("⚠️ Бүх мөрийг харгалзуулан сонгоно уу!");
+      ok = q.pairs.every((_, i) => Number(a[i]) === i);
+    }
+
+    st.checked = true;
+    st.initialScore = ok ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(ok ? "✅ Зөв хариуллаа! +1 оноо" : "📘 Хариу буруу байна. Доорх онолыг уншаад оноогоо нөхөөрэй!", ok ? "success" : "warn");
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined) return showToast(`⚠️ ${i + 1}-р нөхөх асуултын хариуг сонгоно уу!`);
+    }
+    let right = 0;
+    q.remediation.forEach((rq, i) => { if (Number(st.remAnswers[i]) === Number(rq.correct)) right++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(right * 0.25);
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(`✅ Нөхөх шалгалт дууслаа: +${st.recoveryScore} оноо нэмэгдлээ!`, "success");
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { grandTotal = round2(grandTotal + getLevelScoreBreakdown(lvl).ets); });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      document.getElementById(`badge-${lvl}`).textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}`;
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${ansCount} / 48`;
+    document.getElementById("sum-grade-badge").textContent = ansCount === 0 ? "Эхлээгүй" : (grand.grandPct >= 80 ? "🌟 Сайн / Маш сайн" : "📘 Сэргээн бататгах");
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600"; let pts = "—";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: ДИНАМИК ТЭНЦВЭР
+  let l1Prog = 0, l1Anim = null;
+  const rCan = document.getElementById("lab1-rate-can"), rCtx = rCan.getContext("2d");
+  const cCan = document.getElementById("lab1-conc-can"), cCtx = cCan.getContext("2d");
+
+  function replayLab1Eq() {
+    l1Prog = 0;
+    if (l1Anim) cancelAnimationFrame(l1Anim);
+    drawLab1Frame();
+  }
+
+  function drawLab1Frame() {
+    if (l1Prog < 1) l1Prog = Math.min(1, l1Prog + 0.015);
+    // Хурдны график
+    rCtx.clearRect(0, 0, rCan.width, rCan.height);
+    rCtx.strokeStyle = "#475569"; rCtx.lineWidth = 1.2;
+    rCtx.beginPath(); rCtx.moveTo(26, 14); rCtx.lineTo(26, 142); rCtx.lineTo(196, 142); rCtx.stroke();
+    rCtx.fillStyle = "#94a3b8"; rCtx.font = "bold 9px Inter"; rCtx.fillText("Хурд", 4, 14); rCtx.fillText("t", 190, 155);
+
+    const steps = Math.max(2, Math.floor(l1Prog * 40));
+    rCtx.strokeStyle = "#38bdf8"; rCtx.lineWidth = 2.2; rCtx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const f = i / 40;
+      const y = 80 - 52 * Math.exp(-4.5 * f);
+      const x = 26 + f * 165;
+      if (i === 0) rCtx.moveTo(x, y); else rCtx.lineTo(x, y);
+    }
+    rCtx.stroke();
+    rCtx.strokeStyle = "#fbbf24"; rCtx.lineWidth = 2.2; rCtx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const f = i / 40;
+      const y = 80 + 55 * Math.exp(-4.5 * f);
+      const x = 26 + f * 165;
+      if (i === 0) rCtx.moveTo(x, y); else rCtx.lineTo(x, y);
+    }
+    rCtx.stroke();
+    rCtx.fillStyle = "#34d399"; rCtx.fillText("v₁ = v₂ (тэнцвэр)", 102, 72);
+
+    // Концентрацийн график
+    cCtx.clearRect(0, 0, cCan.width, cCan.height);
+    cCtx.strokeStyle = "#475569"; cCtx.lineWidth = 1.2;
+    cCtx.beginPath(); cCtx.moveTo(26, 14); cCtx.lineTo(26, 142); cCtx.lineTo(196, 142); cCtx.stroke();
+    cCtx.fillStyle = "#94a3b8"; cCtx.fillText("C", 8, 14); cCtx.fillText("t", 190, 155);
+
+    cCtx.strokeStyle = "#f43f5e"; cCtx.lineWidth = 2.2; cCtx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const f = i / 40;
+      const y = 96 - 68 * Math.exp(-4.2 * f);
+      const x = 26 + f * 165;
+      if (i === 0) cCtx.moveTo(x, y); else cCtx.lineTo(x, y);
+    }
+    cCtx.stroke();
+    cCtx.strokeStyle = "#34d399"; cCtx.lineWidth = 2.2; cCtx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const f = i / 40;
+      const y = 55 + 80 * Math.exp(-4.2 * f);
+      const x = 26 + f * 165;
+      if (i === 0) cCtx.moveTo(x, y); else cCtx.lineTo(x, y);
+    }
+    cCtx.stroke();
+    cCtx.fillStyle = "#34d399"; cCtx.fillText("Бүтээгдэхүүн", 115, 47);
+    cCtx.fillStyle = "#fda4af"; cCtx.fillText("Эх бодис", 125, 112);
+
+    if (l1Prog < 1) l1Anim = requestAnimationFrame(drawLab1Frame);
+  }
+
+  // LAB 2: ЛЕ ШАТЕЛЬЕ
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function applyLab2Action(act) {
+    ["heat", "cool", "press", "add", "cat"].forEach(k => document.getElementById(`l2a-${k}`).classList.toggle("active", k === act));
+    const map = {
+      heat:  { brown: 0.85, title: "🔥 Халаах (T↑): Баруун тийш шилжлээ → ХАР ХҮРЭН өнгө!", desc: "Шулуун урвал эндотерм (+57 кЖ) тул дулааныг шингээхээр 2NO₂ (хүрэн хий) тал руу шилжинэ." },
+      cool:  { brown: 0.15, title: "❄️ Хөргөх (T↓): Зүүн тийш шилжлээ → ЦАЙВАР/ӨНГӨГҮЙ!", desc: "Тэнцвэр дулаан ялгаруулах экзотерм тал буюу өнгөгүй N₂O₄ руу шилжинэ." },
+      press: { brown: 0.25, title: "⬇️ Даралт ихэсгэх (p↑): Зүүн тийш шилжлээ (2 моль → 1 моль)", desc: "Даралтыг багасгахын тулд хийн молийн тоо бага тал буюу N₂O₄ (1 моль) руу шилжинэ." },
+      add:   { brown: 0.72, title: "➕ N₂O₄ нэмэх: Баруун тийш шилжлээ → NO₂ нэмэгдэнэ", desc: "Илүү орсон N₂O₄-ийг зарцуулахын тулд тэнцвэр баруун тал руу шилжинэ." },
+      cat:   { brown: 0.45, title: "⚡ Катализатор: Тэнцвэр ШИЛЖИХГҮЙ! (Өнгө хэвээрээ)", desc: "Катализатор нь шулуун ба буцах хурдыг ижил өсгөх тул тэнцвэрийн байрлалд нөлөөлөхгүй." }
+    };
+    const info = map[act];
+    document.getElementById("l2-shift-desc").innerHTML = `<div class="font-extrabold text-indigo-950">${info.title}</div><p>${info.desc}</p>`;
+
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    l2Ctx.fillStyle = `rgba(180, 83, 9, ${info.brown})`;
+    l2Ctx.fillRect(110, 22, 200, 120);
+    l2Ctx.strokeStyle = "#cbd5e1"; l2Ctx.lineWidth = 2.5;
+    l2Ctx.strokeRect(110, 22, 200, 120);
+    l2Ctx.fillStyle = "#fff"; l2Ctx.font = "bold 12px Inter";
+    l2Ctx.fillText(`NO₂ (хүрэн) эзлэх хувь: ${Math.round(info.brown * 100)}%`, 125, 158);
+  }
+
+  // LAB 3: ГАБЕР БА КОНТАКТ
+  function setLab3Ind(k) {
+    document.getElementById("l3i-haber").classList.toggle("active", k === "haber");
+    document.getElementById("l3i-contact").classList.toggle("active", k === "contact");
+    const box = document.getElementById("l3-ind-box");
+    if (k === "haber") {
+      box.innerHTML = `
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><b>1. Температур (450°C):</b><br/>Экзотерм (-92 кЖ) тул бага T хэрэгтэй ч хурд хэт удааширна. 450°C нь хурд ба гарцын оновчтой дундаж.</div>
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><b>2. Даралт (200 атм):</b><br/>4 моль → 2 моль тул өндөр даралт гарцыг өсгөнө. 200 атм нь зардал ба аюулгүй байдлын оновчтой хязгаар.</div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><b>3. Катализатор (Fe):</b><br/>Тэнцвэрт хүрэх хугацааг богиносгоно. Мөн NH₃-ийг хөргөж шингэрүүлэн авна.</div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><b>1. Температур (450°C):</b><br/>2SO₂ + O₂ ⇌ 2SO₃ (-196 кЖ) экзотерм тул 450°C нь катализатор ажиллах ба гарц өндөр байх оновчтой цэг.</div>
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><b>2. Даралт (1–2 атм):</b><br/>3 моль → 2 моль боловч 1–2 атм дээр аль хэдийн ~99% хувирдаг тул өндөр даралт шаардлагагүй.</div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><b>3. Катализатор (V₂O₅):</b><br/>Урвалыг хурдасгана. Үүссэн SO₃-ийг 98% H₂SO₄-т уусгаж олеум гарган авна.</div>
+      `;
+    }
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  replayLab1Eq();
+  applyLab2Action("heat");
+  setLab3Ind("haber");
+</script>
+</body>
+</html>

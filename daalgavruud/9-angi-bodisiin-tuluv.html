@@ -1,0 +1,3645 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9-р анги: Бодисын төлөв (Үнэлгээний нэгж 1 • 48 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>9-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>4.2.1. Үнэлгээний нэгж 1: Бодисын төлөв</span>
+          <span>•</span>
+          <span>СҮДШ: 9.1.1.1, 9.1.1.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Молекул кинетикийн онол: Төлвийн шилжилт, Броуны хөдөлгөөн ба Диффузи
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 48 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>⚛️</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (48 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ ХҮСНЭГТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">⚛️ Молекул кинетикийн онол (МКО) — Нэгдсэн хүснэгт</h2>
+            <p class="text-xs text-slate-500">Бүх бодис тасралтгүй хөдөлж буй жижиг хэсгээс тогтох бөгөөд хурд ба таталцлын хүч төлөвийг тодорхойлно</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold">СҮДШ 9.1.1.1 &amp; 9.1.1.2</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse rounded-2xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-900 text-white font-extrabold">
+                <th class="p-2.5">Төлөв</th>
+                <th class="p-2.5">Байрлал ба Таталцал</th>
+                <th class="p-2.5">Хөдөлгөөн ба Кинетик/Потенциал энерги</th>
+                <th class="p-2.5">Диффузи ба Броун</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-sky-50/40">
+                <td class="p-2.5 font-extrabold text-sky-900">🧊 Хатуу</td>
+                <td class="p-2.5">Нягт, эмх цэгцтэй; таталцал <b>хамгийн их</b></td>
+                <td class="p-2.5">Зөвхөн байрандаа хэлбэлзэнэ; E_p хамгийн бага</td>
+                <td class="p-2.5">Диффузи <b>маш удаан</b> (сар/жилээр)</td>
+              </tr>
+              <tr class="bg-teal-50/40">
+                <td class="p-2.5 font-extrabold text-teal-900">💧 Шингэн</td>
+                <td class="p-2.5">Ойрхон ч эмх цэгцгүй; таталцал дунд зэрэг</td>
+                <td class="p-2.5">Бие биеийн дээгүүр гулсана; урсамтгай</td>
+                <td class="p-2.5">Диффузи дунд зэрэг; <b>Броуны хөдөлгөөн</b> тод ажиглагдана</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="p-2.5 font-extrabold text-amber-900">💨 Хий</td>
+                <td class="p-2.5">Зай маш их; таталцал бараг тэг</td>
+                <td class="p-2.5">Хурдан, чөлөөтэй ниснэ; E_p хамгийн их</td>
+                <td class="p-2.5">Диффузи <b>хамгийн хурдан</b> (секундэд); Броун хүчтэй</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: БОДИСЫН ТӨЛӨВ БА ХАЛААЛТЫН МУРУЙ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Төлвийн шилжилт ба E_k / E_p энерги (СҮДШ 9.1.1.1-I–IV)</h2>
+            <p class="text-xs text-slate-500">Температурын бүсийг сонгож жижиг хэсгийн хөдөлгөөн, таталцлын хүч, экзо/эндотерм шинжийг ажиглана уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button onclick="runG9Lab1('ice')" id="g9l1-ice" class="g9l1-btn p-2.5 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">🧊 -15 °C Мөс</div>
+            <div class="text-[11px] text-sky-700 font-bold">Хатуу төлөв</div>
+          </button>
+          <button onclick="runG9Lab1('melt')" id="g9l1-melt" class="g9l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">🌡️ 0 °C Хайлах</div>
+            <div class="text-[11px] text-amber-700 font-bold">E_p ↑ (Эндотерм)</div>
+          </button>
+          <button onclick="runG9Lab1('liquid')" id="g9l1-liquid" class="g9l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">💧 50 °C Ус</div>
+            <div class="text-[11px] text-teal-700 font-bold">Шингэн (E_k ↑)</div>
+          </button>
+          <button onclick="runG9Lab1('boil')" id="g9l1-boil" class="g9l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">♨️ 100 °C Буцлах</div>
+            <div class="text-[11px] text-rose-700 font-bold">E_p ↑↑ (Эндотерм)</div>
+          </button>
+          <button onclick="runG9Lab1('gas')" id="g9l1-gas" class="g9l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left col-span-2 sm:col-span-1">
+            <div class="text-xs font-extrabold text-slate-900">💨 120 °C Уур</div>
+            <div class="text-[11px] text-purple-700 font-bold">Хий төлөв</div>
+          </button>
+        </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-center border border-slate-800">
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div id="g9l1-title" class="font-extrabold text-base text-sky-300"></div>
+            <p id="g9l1-desc" class="text-slate-300 leading-relaxed"></p>
+            <div id="g9l1-energy" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-amber-300 font-bold text-xs"></div>
+          </div>
+          <svg id="g9l1-svg" viewBox="0 0 300 130" class="w-full bg-slate-800/80 rounded-2xl border border-slate-700 p-2"></svg>
+        </div>
+      </div>
+
+      <!-- ЛАБ 2: БРОУНЫ ХӨДӨЛГӨӨН (LIVE CANVAS) -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Броуны хөдөлгөөний микроскоп симулятор (СҮДШ 9.1.1.2-III, IV)</h2>
+              <p class="text-xs text-slate-500">Үл үзэгдэх ус/агаарын молекулуудын мөргөлтөөр тоосны ширхэг хэрхэн зигзаг хөдөлдөгийг ажиглана уу</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-700">Температур:</span>
+            <input type="range" id="g9l2-temp" min="1" max="5" value="2" class="w-24 accent-amber-600" oninput="document.getElementById('g9l2-tval').textContent=this.value*20+'°C'">
+            <span id="g9l2-tval" class="text-xs font-extrabold text-amber-700">40°C</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <canvas id="g9l2-canvas" width="360" height="190" class="w-full rounded-2xl bg-slate-950 border border-slate-800"></canvas>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2 text-xs sm:text-sm text-slate-700">
+            <div class="font-extrabold text-amber-950">🔬 Юу ажиглагдаж байна вэ?</div>
+            <p>Шар өнгийн том <b>цэцгийн тоос/утааны ширхэг</b> нь жижиг цэнхэр молекулуудын тасралтгүй, санамсаргүй мөргөлдөөнөөр <b>зигзаг (улаан мөр)</b> хөдөлгөөн хийж байна.</p>
+            <p><b>Туршаад үз:</b> Температурыг 100°C хүртэл өсгөхөд молекулуудын хурд нэмэгдэж Броуны хөдөлгөөн эрс ширүүснэ!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 3: NH3 + HCl ДИФФУЗИЙН ТУРШИЛТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Диффузийн хурд — Масс ба Температурын туршилт (СҮДШ 9.1.1.2)</h2>
+            <p class="text-xs text-slate-500">Хоёр хийн молийн масс болон температурын нөлөөг туршилтаар шалгана уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runG9Lab3('nh3_hcl')" id="g9l3-nh3_hcl" class="g9l3-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🧪 NH₃ (M=17) vs HCl (M=36.5)</button>
+          <button onclick="runG9Lab3('kmno4_temp')" id="g9l3-kmno4_temp" class="g9l3-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">🌡️ KMnO₄: 10 °C vs 70 °C ус</button>
+          <button onclick="runG9Lab3('size')" id="g9l3-size" class="g9l3-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">📏 Хэмжээ: Жижиг (M=352) vs Том (M=796)</button>
+        </div>
+        <div id="g9l3-stage" class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 space-y-3 border border-slate-800"></div>
+      </div>
+
+      <!-- ЛАБ 4: ДИФФУЗИЙН ХУРДЫГ УДИРДАХ ПРАКТИК СОНГОЛТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Диффузийн хурдыг өөрчлөх арга зам (СҮДШ 9.1.1.2-IV)</h2>
+            <p class="text-xs text-slate-500">Нөхцөлүүдийг тохируулж диффузийн харьцангуй хурдыг тооцоолно уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="font-extrabold text-slate-800">1. Төлөв сонгох:</label>
+            <select id="g9l4-state" onchange="calcG9Lab4()" class="w-full p-2 rounded-xl border border-slate-300 bg-white font-bold">
+              <option value="10">Хий (хамгийн хурдан)</option>
+              <option value="3" selected>Шингэн (дунд зэрэг)</option>
+              <option value="0.2">Хатуу (маш удаан)</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="font-extrabold text-slate-800">2. Температур:</label>
+            <select id="g9l4-temp" onchange="calcG9Lab4()" class="w-full p-2 rounded-xl border border-slate-300 bg-white font-bold">
+              <option value="0.5">Хүйтэн (5 °C)</option>
+              <option value="1" selected>Тасалгааны (25 °C)</option>
+              <option value="3">Халуун (80 °C)</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="font-extrabold text-slate-800">3. Масс ба Хэмжээ:</label>
+            <select id="g9l4-mass" onchange="calcG9Lab4()" class="w-full p-2 rounded-xl border border-slate-300 bg-white font-bold">
+              <option value="2.5">Хөнгөн, жижиг (жишээ нь H₂, NH₃)</option>
+              <option value="1" selected>Дунд зэрэг (HCl, KMnO₄)</option>
+              <option value="0.4">Хүнд, том молекул (Уураг, цардуул)</option>
+            </select>
+          </div>
+        </div>
+        <div id="g9l4-out" class="rounded-2xl bg-purple-50 border border-purple-200 p-4 text-xs sm:text-sm font-bold text-purple-950"></div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (48 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Хурд ба Диффузи</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Энерги ба Жишээ</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Экзо/Эндо ба Броун</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Учирлал ба Арга</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Хурд, Таталцал ба Диффузи",
+    "title": "I түвшин: Жижиг хэсгийн хурд, таталцах хүч ба Диффузлэгдэх шинж",
+    "criteria": "Шалгуур (9.1.1.1-I, 9.1.1.2-I): Төлвийн шилжилтийг хурд, таталцах хүчээр тайлбарлах; хатуу, шингэн, хийн диффузи ба масс, хэмжээний нөлөөг МКО-оор тайлбарлах.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "1. [9.1.1.1 • Сонгох] Зурагт бодисын 3 төлөв дэх жижиг хэсгийн байрлалыг үзүүлэв. Аль төлөвт жижиг хэсгүүдийн хоорондох ТАТАЛЦАХ ХҮЧ хамгийн ИХ, хөдөлгөөн нь зөвхөн БАЙРАН ДЭЭРЭЭ ХЭЛБЭЛЗЭХ хэлбэртэй байдаг вэ?",
+        "svg": "<svg viewBox=\"0 0 360 95\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"18\" y=\"14\" width=\"90\" height=\"58\" rx=\"8\" fill=\"rgba(56,189,248,0.12)\" stroke=\"#38bdf8\"/>\n                  <circle cx=\"42\" cy=\"30\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"58\" cy=\"30\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"74\" cy=\"30\" r=\"6\" fill=\"#38bdf8\"/>\n                  <circle cx=\"42\" cy=\"46\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"58\" cy=\"46\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"74\" cy=\"46\" r=\"6\" fill=\"#38bdf8\"/>\n                  <text x=\"63\" y=\"86\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"10\" font-weight=\"bold\">А төлөв</text>\n                  <rect x=\"135\" y=\"14\" width=\"90\" height=\"58\" rx=\"8\" fill=\"rgba(20,184,166,0.12)\" stroke=\"#2dd4bf\"/>\n                  <circle cx=\"155\" cy=\"54\" r=\"6\" fill=\"#2dd4bf\"/><circle cx=\"174\" cy=\"48\" r=\"6\" fill=\"#2dd4bf\"/><circle cx=\"192\" cy=\"56\" r=\"6\" fill=\"#2dd4bf\"/><circle cx=\"164\" cy=\"36\" r=\"6\" fill=\"#2dd4bf\"/><circle cx=\"184\" cy=\"38\" r=\"6\" fill=\"#2dd4bf\"/>\n                  <text x=\"180\" y=\"86\" text-anchor=\"middle\" fill=\"#99f6e4\" font-size=\"10\" font-weight=\"bold\">Б төлөв</text>\n                  <rect x=\"252\" y=\"14\" width=\"90\" height=\"58\" rx=\"8\" fill=\"rgba(245,158,11,0.12)\" stroke=\"#fbbf24\"/>\n                  <circle cx=\"270\" cy=\"28\" r=\"5\" fill=\"#fbbf24\"/><circle cx=\"318\" cy=\"34\" r=\"5\" fill=\"#fbbf24\"/><circle cx=\"288\" cy=\"58\" r=\"5\" fill=\"#fbbf24\"/><circle cx=\"326\" cy=\"56\" r=\"5\" fill=\"#fbbf24\"/>\n                  <text x=\"297\" y=\"86\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"10\" font-weight=\"bold\">В төлөв</text>\n                </svg>",
+        "options": [
+          "Бүх төлөвт таталцах хүч тэнцүү",
+          "В төлөв (Хий) — жижиг хэсэг огт хөдөлдөггүй",
+          "Б төлөв (Шингэн) — таталцал хамгийн их",
+          "А төлөв (Хатуу) — жижиг хэсэг нягт, таталцал хамгийн их"
+        ],
+        "correct": 3,
+        "explain": "Хатуу төлөвт (А) жижиг хэсгүүд маш ойр, эмх цэгцтэй байрлаж, таталцах хүч хамгийн их тул зөвхөн байран дээрээ хэлбэлздэг.",
+        "inlineTheory": {
+          "title": "3 төлөвийн МКО-ын шинж",
+          "content": "• <b>Хатуу:</b> Таталцал их, байрандаа хэлбэлзэнэ.<br>• <b>Шингэн:</b> Дунд зэрэг таталцал, гулсаж шилжинэ.<br>• <b>Хий:</b> Таталцал маш сул, хурдан эмх замбараагүй ниснэ."
+        },
+        "remediation": [
+          {
+            "q": "Аль төлөвт жижиг хэсгүүдийн хоорондох зай хамгийн ИХ байдаг вэ?",
+            "opts": [
+              "Хатуу төлөв",
+              "Хий төлөв"
+            ],
+            "correct": 1,
+            "explain": "Хийд зай маш их."
+          },
+          {
+            "q": "Шингэн яагаад урсах чадвартай байдаг вэ?",
+            "opts": [
+              "Огт таталцахгүй тул",
+              "Жижиг хэсгүүд бие биеийнхээ дээгүүр гулсаж хөдөлж чаддаг тул"
+            ],
+            "correct": 1,
+            "explain": "Шингэнд шилжих хөдөлгөөн бий."
+          },
+          {
+            "q": "Температур нэмэгдэхэд жижиг хэсгийн хөдөлгөөний хурд яах вэ?",
+            "opts": [
+              "Хурдасна",
+              "Удааширна"
+            ],
+            "correct": 0,
+            "explain": "Халаахад хурд өснө."
+          },
+          {
+            "q": "Хатуу биеийг шахахад яагаад хэлбэрээ амархан өөрчилдөггүй вэ?",
+            "opts": [
+              "Жижиг хэсгүүд аль хэдийн маш нягт, таталцах хүч их тул",
+              "Жижиг хэсэг байхгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Зай маш бага."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "9.1.1.1",
+        "type": "fill",
+        "text": "2. [9.1.1.1 • Нөхөх] Хатуу биеийг халааж хайлуулах болон ууршуулах үед жижиг хэсгийн хурд ба таталцах хүч хэрхэн өөрчлөгдөхийг нөхнө үү.",
+        "segments": [
+          "1) Мөсийг халаахад жижиг хэсгүүдийн хэлбэлзэх хурд ",
+          {
+            "blankId": 0,
+            "options": [
+              "буурна",
+              "нэмэгдэнэ",
+              "өөрчлөгдөхгүй"
+            ],
+            "correct": "нэмэгдэнэ"
+          },
+          ".<br>2) Хайлах үед жижиг хэсгүүд хоорондын таталцах хүчийг ",
+          {
+            "blankId": 1,
+            "options": [
+              "улам чангалснаар",
+              "бүрэн устгаснаар",
+              "сулруулж даван туулснаар"
+            ],
+            "correct": "сулруулж даван туулснаар"
+          },
+          " шингэн төлөвт шилжинэ.<br>3) Шингэнийг буцалгахад хурд нь таталцлаас давж, жижиг хэсгүүд ",
+          {
+            "blankId": 2,
+            "options": [
+              "шахагдсан хатуу бие",
+              "эмх цэгцтэй талст",
+              "чөлөөтэй тархан хий"
+            ],
+            "correct": "чөлөөтэй тархан хий"
+          },
+          " болно."
+        ],
+        "explain": "Халаах тусам жижиг хэсгийн хөдөлгөөний хурд ихсэж, хоорондын таталцах хүчийг ялснаар хатуу → шингэн → хий төлөвт шилжинэ.",
+        "inlineTheory": {
+          "title": "Хурд ба Таталцлын тэмцэл",
+          "content": "Төлөв нь <b>жижиг хэсгийн хөдөлгөөний хурд (дулаан)</b> ба <b>таталцах хүч</b> хоёрын харьцаанаас хамаарна."
+        },
+        "remediation": [
+          {
+            "q": "Бодисыг хөргөхөд жижиг хэсгийн хурд яах вэ?",
+            "opts": [
+              "Хурдасна",
+              "Удааширна"
+            ],
+            "correct": 1,
+            "explain": "Температур буурахад хурд багасна."
+          },
+          {
+            "q": "Хурд удаашрахад аль хүч давамгайлж бодисыг нягтруулах вэ?",
+            "opts": [
+              "Түлхэлцэх хүч",
+              "Жижиг хэсэг хоорондын таталцах хүч"
+            ],
+            "correct": 1,
+            "explain": "Таталцах хүч жижиг хэсгүүдийг ойртуулна."
+          },
+          {
+            "q": "Усны уур хөрж шингэн ус болоход жижиг хэсгүүдийн хоорондох зай яах вэ?",
+            "opts": [
+              "Ихэснэ",
+              "Огцом багасна"
+            ],
+            "correct": 1,
+            "explain": "Хийнээс шингэн болоход нягтарна."
+          },
+          {
+            "q": "Мөс хайлахад усны молекулын өөрийнх нь бүтэц (H₂O) өөрчлөгдөх үү?",
+            "opts": [
+              "Үгүй, зөвхөн байрлал, хөдөлгөөн өөрчлөгдөнө",
+              "Тийм, шинэ бодис үүснэ"
+            ],
+            "correct": 0,
+            "explain": "Төлвийн шилжилт бол физик үзэгдэл."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "9.1.1.1",
+        "type": "match",
+        "text": "3. [9.1.1.1 • Харгалзуулах] Төлвийн шилжилтийн 4 үзэгдлийг жижиг хэсгийн хөдөлгөөн ба таталцах хүчний өөрчлөлттэй харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Хайлах (Хатуу → Шингэн)",
+            "right": "Хурд өсөж талстын холбоо сулран жижиг хэсэг гулсаж эхэлнэ"
+          },
+          {
+            "left": "Хөлдөх (Шингэн → Хатуу)",
+            "right": "Хурд буурч таталцах хүч дийлэн жижиг хэсэг байрандаа бэхлэгдэнэ"
+          },
+          {
+            "left": "Уурших / Буцлах (Шингэн → Хий)",
+            "right": "Хурд маш их болж таталцлаас бүрэн тасран ниснэ"
+          },
+          {
+            "left": "Конденсац (Хий → Шингэн)",
+            "right": "Хийн жижиг хэсэг хөрч удаашран таталцлаар бөөгнөрч дусал болно"
+          }
+        ],
+        "explain": "Шилжилт бүр хурд ихсэх/багасах болон таталцах хүч сулрах/нэмэгдэхээр тайлбарлагдана.",
+        "inlineTheory": {
+          "title": "Төлвийн шилжилтийн 6 нэршил",
+          "content": "• Хайлах / Хөлдөх<br>• Уурших / Конденсац<br>• Сублимаци (Хатуу → Хий) / Десублимаци (Хий → Хатуу)"
+        },
+        "remediation": [
+          {
+            "q": "Өвлийн хүйтэнд цонхны шилэн дээр уур шууд мөсөн хээ болж тогтох нь юу вэ?",
+            "opts": [
+              "Хайлах",
+              "Десублимаци (Хий → Хатуу)"
+            ],
+            "correct": 1,
+            "explain": "Хийнээс шууд хатуу болох."
+          },
+          {
+            "q": "Хуурай мөс (хатуу CO₂) шингэн бололгүй шууд уур болох үзэгдлийг юу гэдэг вэ?",
+            "opts": [
+              "Сублимаци (Хатуу → Хий)",
+              "Конденсац"
+            ],
+            "correct": 0,
+            "explain": "Шууд хий болох нь сублимаци."
+          },
+          {
+            "q": "Конденсацийн үед хийн жижиг хэсгийн хурд яах вэ?",
+            "opts": [
+              "Хурдасна",
+              "Удааширна"
+            ],
+            "correct": 1,
+            "explain": "Хөрөх үед удааширна."
+          },
+          {
+            "q": "Уурших ба буцлах хоёрын ялгаа юу вэ?",
+            "opts": [
+              "Ямар ч ялгаагүй",
+              "Ууршилт зөвхөн гадаргуугаас ямар ч температурт; буцлах шингэний бүх эзэлхүүнээс тодорхой температурт явагдана"
+            ],
+            "correct": 1,
+            "explain": "Буцлах нь дотроосоо бөмбөлөг үүсгэнэ."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "4. [9.1.1.1 • Сонгох] 100 °C-аас дээш температуртай усны уурыг хөргөхөд жижиг хэсгүүд хоорондоо ойртож шингэн ус үүсдэг. Яагаад хийн молекулууд хөрөхөөрөө буцаж нийлдэг вэ?",
+        "options": [
+          "Хөрөх үед молекулын хөдөлгөөний хурд буурч, хоорондын таталцах хүч тэднийг барьж тогтоож чаддаг болдог тул",
+          "Молекулууд зогсоод устдаг тул",
+          "Таталцах хүч шинээр гэнэт үүсдэг тул",
+          "Молекулын хэмжээ томорч гацдаг тул"
+        ],
+        "correct": 0,
+        "explain": "Өндөр температурт хурдан хөдөлж таталцлыг үл тоож байсан молекулууд хөрөх үед удааширч, молекул хоорондын таталцах хүчинд баригдан шингэн үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Конденсацийн шалтгаан",
+          "content": "Таталцах хүч хийн үед ч байдаг, гэхдээ хурд багассан үед л молекулуудыг бөөгнөрүүлж чадна."
+        },
+        "remediation": [
+          {
+            "q": "Хийн төлөвт жижиг хэсгүүдийн хоорондох таталцах хүч ямар байх вэ?",
+            "opts": [
+              "Хатуу биеийнхээс их",
+              "Зай их тул маш сул (бараг тэг)"
+            ],
+            "correct": 1,
+            "explain": "Хол зайд таталцал сул."
+          },
+          {
+            "q": "Уурыг шахах (даралт ихэсгэх) нь конденсацад туслах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, молекулуудыг ойртуулж таталцах хүчийг нэмэгдүүлнэ"
+            ],
+            "correct": 1,
+            "explain": "Даралт молекулуудыг ойртуулна."
+          },
+          {
+            "q": "Хүйтэн өдөр амнаас цагаан уур гарах нь ямар шилжилт вэ?",
+            "opts": [
+              "Дулаан уур хүйтэн агаарт конденсацлагдаж жижиг дусал болох",
+              "Сублимаци"
+            ],
+            "correct": 0,
+            "explain": "Конденсац."
+          },
+          {
+            "q": "Температур 0 К (-273 °C) дөхөхөд жижиг хэсгийн хөдөлгөөн яах вэ?",
+            "opts": [
+              "Бараг зогсох шахам удааширна",
+              "Хязгааргүй хурдасна"
+            ],
+            "correct": 0,
+            "explain": "Абсолют тэг температурт хөдөлгөөн хамгийн бага."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "5. [9.1.1.1 • Сонгох] Төмөр ба лааны тос (парафин)-ны хайлах температур ялгаатай: төмөр 1538 °C, лаа ~55 °C-т хайлдаг. Молекул кинетикийн онолоор үүнийг хэрхэн тайлбарлах вэ?",
+        "options": [
+          "Төмрийн жижиг хэсэг халуунд урвалд ордоггүй",
+          "Лааны тос жижиг хэсгээс тогтдоггүй",
+          "Лааны тос нь шингэн биш хий юм",
+          "Төмрийн жижиг хэсгүүдийн хоорондох таталцах хүч лааны тосныхаас хамаагүй их тул салгахын тулд илүү өндөр хурд (температур) шаардлагатай"
+        ],
+        "correct": 3,
+        "explain": "Хайлах ба буцлах температур өндөр байх тусам тухайн бодисын жижиг хэсгүүд хоорондын таталцах хүч төдий чинээ хүчтэй байдаг.",
+        "inlineTheory": {
+          "title": "Хайлах цэг ба Таталцах хүч",
+          "content": "<b>Таталцах хүч их → Хайлах, буцлах температур өндөр</b> (Жишээ нь: Алмаз, Төмөр &gt; Ус &gt; Хүчилтөрөгч)."
+        },
+        "remediation": [
+          {
+            "q": "Ус 100 °C-т буцалдаг бол этанол спирт 78 °C-т буцалдаг. Аль бодисын молекул хоорондын таталцал их вэ?",
+            "opts": [
+              "Этанол",
+              "Ус (H₂O)"
+            ],
+            "correct": 1,
+            "explain": "Буцлах цэг өндөр тул таталцал их."
+          },
+          {
+            "q": "Хүчилтөрөгч -183 °C-т шингэрдэг нь түүний таталцах хүч ямар болохыг илтгэх вэ?",
+            "opts": [
+              "Маш сул",
+              "Маш хүчтэй"
+            ],
+            "correct": 0,
+            "explain": "Маш бага температурт л сая нэгддэг."
+          },
+          {
+            "q": "Давс (NaCl) 801 °C-т хайлдаг. Давсны ионуудын хоорондох таталцал ямар вэ?",
+            "opts": [
+              "Маш хүчтэй",
+              "Лаанаас сул"
+            ],
+            "correct": 0,
+            "explain": "Ионы холбоо маш бат бөх."
+          },
+          {
+            "q": "Тасалгааны температурт (20 °C) яагаад төмөр хатуу, ус шингэн, азот хий байдаг вэ?",
+            "opts": [
+              "Температур өөр тул",
+              "Жижиг хэсгүүд хоорондын таталцах хүч ялгаатай учраас"
+            ],
+            "correct": 1,
+            "explain": "20 °C нь төмрийн хайлах цэгээс бага, усныхаас их."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "6. [9.1.1.1 • Сонгох] Молекул кинетикийн онолын 3 үндсэн заалтад аль нь ХАМААРАХГҮЙ вэ?",
+        "options": [
+          "Бодис хөдлөхгүй зогсоход жижиг хэсгүүд өөрөө уусаж алга болно",
+          "Бүх бодис маш жижиг хэсгүүдээс (атом, молекул, ион) тогтоно",
+          "Жижиг хэсгүүдийн хооронд таталцах ба түлхэлцэх хүч үйлчилнэ",
+          "Жижиг хэсгүүд тасралтгүй, эмх замбараагүй хөдөлгөөнд оршино"
+        ],
+        "correct": 0,
+        "explain": "МКО-ын 3 тулгуур: (1) Бүх бодис жижиг хэсгээс тогтоно; (2) Жижиг хэсгүүд тасралтгүй хөдөлдөг; (3) Хоорондоо харилцан үйлчилнэ. Жижиг хэсэг устаж алга болохгүй.",
+        "inlineTheory": {
+          "title": "МКО-ын 3 тулгуур заалт",
+          "content": "1. Дискрет бүтэц (жижиг хэсэг ба зай)<br>2. Тасралтгүй дулааны хөдөлгөөн<br>3. Харилцан таталцах ба түлхэлцэх хүч"
+        },
+        "remediation": [
+          {
+            "q": "25 мл ус + 25 мл спирт холиход нийлбэр эзэлхүүн 48.5 мл болж багасдаг. Яагаад?",
+            "opts": [
+              "Жижиг хэсгүүдийн хооронд хоосон зай байдаг тул бие биеийнхээ зайнд ордог",
+              "Шингэн ууршсан"
+            ],
+            "correct": 0,
+            "explain": "Жижиг хэсгийн хооронд зай бий."
+          },
+          {
+            "q": "Халаахад бие тэлдэг нь жижиг хэсэг өөрөө томорсных уу?",
+            "opts": [
+              "Үгүй, хурд өсөж хоорондын зай нь ихэссэнийх",
+              "Тийм, молекул хавддаг"
+            ],
+            "correct": 0,
+            "explain": "Молекулын хэмжээ өөрчлөгдөхгүй, зай нь ихсэнэ."
+          },
+          {
+            "q": "Хатуу биеийн жижиг хэсгүүд огт хөдөлдөггүй гэвэл үнэн үү?",
+            "opts": [
+              "Худал, тэнцвэрийн байрлал орчимдоо байнга хэлбэлздэг",
+              "Үнэн"
+            ],
+            "correct": 0,
+            "explain": "Байрандаа хэлбэлзэнэ."
+          },
+          {
+            "q": "Бодисын төлөв өөрчлөгдөхөд жижиг хэсгийн масс өөрчлөгдөх үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй, масс хэвээр хадгалагдана"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн хөдөлгөөн, зай өөрчлөгдөнө."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "7. [9.1.1.2 • Сонгох] Хатуу, шингэн, хий 3 төлөвийн алинд нь ДИФФУЗИ хамгийн ХУРДАН явагдах, харин алинд нь МАШ УДААН (бараг ажиглагдахгүй) явагдах вэ?",
+        "options": [
+          "Хамгийн хурдан: Хатуу; Удаан: Хий",
+          "Зөвхөн шингэнд л диффузи явагдана, хийд явагдахгүй",
+          "Гурван төлөвт ижил хурдтай явагдана",
+          "Хамгийн хурдан: Хий; Маш удаан: Хатуу (жилээр хэмжигдэнэ)"
+        ],
+        "correct": 3,
+        "explain": "Диффузи нь жижиг хэсгүүд хоорондын зайд чөлөөтэй шилжих үзэгдэл. Хийд зай их, хурд өндөр тул секундэд; шингэнд минут/цагаар; хатууд маш нягт тул сар/жилээр маш удаан явагдана.",
+        "inlineTheory": {
+          "title": "3 төлөв дэх диффузи",
+          "content": "• <b>Хий:</b> Секундэд (маш хурдан)<br>• <b>Шингэн:</b> Минут/цагт (дунд зэрэг)<br>• <b>Хатуу:</b> Сар/жилд (жишээ нь алт-хар тугалга наалдуулах, маш удаан)"
+        },
+        "remediation": [
+          {
+            "q": "Хатуу биед диффузи огт явагддаггүй гэж хэлж болох уу?",
+            "opts": [
+              "Үгүй, маш удаан боловч явагддаг (алт ба хар тугалга 5 жилд ~1 мм нэвчсэн)",
+              "Тийм, огт боломжгүй"
+            ],
+            "correct": 0,
+            "explain": "Хатууд ч хэлбэлзэл байгаа тул маш удаан нэвчинэ."
+          },
+          {
+            "q": "Хий дотор диффузи яагаад шингэнээс хамаагүй хурдан байдаг вэ?",
+            "opts": [
+              "Хийн жижиг хэсгүүдийн хурд их, хоорондох зай асар их тул",
+              "Хий хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Мөргөлдөх саад бага, хурд их."
+          },
+          {
+            "q": "Диффузи явагдахын тулд заавал халбагаар хутгах шаардлагатай юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, жижиг хэсгийн өөрийн дулааны хөдөлгөөнөөр аяндаа холилдоно"
+            ],
+            "correct": 1,
+            "explain": "Диффузи бол аяндаа явагдах процесс."
+          },
+          {
+            "q": "Шингэн доторх диффузийг хурдасгахын тулд яах вэ?",
+            "opts": [
+              "Усыг халаах",
+              "Хөргөх"
+            ],
+            "correct": 0,
+            "explain": "Температур өсөхөд хөдөлгөөн хурдсана."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "9.1.1.2",
+        "type": "fill",
+        "text": "8. [9.1.1.2 • Нөхөх] Диффузийн хурдад ЖИЖИГ ХЭСГИЙН МАСС ба ХЭМЖЭЭ хэрхэн нөлөөлөхийг жижиг хэсгийн онолоор нөхнө үү.",
+        "segments": [
+          "1) Ижил температурт ",
+          {
+            "blankId": 0,
+            "options": [
+              "хөнгөн (бага масстай)",
+              "хүнд (их масстай)",
+              "маш том"
+            ],
+            "correct": "хөнгөн (бага масстай)"
+          },
+          " молекулууд илүү хурдан хөдөлдөг тул диффузи хурдан явагдана.<br>2) Жижиг хэсгийн хэмжээ ",
+          {
+            "blankId": 1,
+            "options": [
+              "жижиг байх тусам",
+              "хязгааргүй өсөхөд",
+              "том байх тусам"
+            ],
+            "correct": "жижиг байх тусам"
+          },
+          " бусад молекулын завсраар хялбар нэвтэрч диффузи хурдасна.<br>3) Иймд NH₃ (M=17) нь HCl (M=36.5)-аас ",
+          {
+            "blankId": 2,
+            "options": [
+              "илүү удаан",
+              "илүү хурдан",
+              "ижил хурдаар"
+            ],
+            "correct": "илүү хурдан"
+          },
+          " диффузлэгдэнэ."
+        ],
+        "explain": "Бага молийн масстай (хөнгөн), жижиг хэмжээтэй жижиг хэсгүүд ижил кинетик энергитэй үед илүү их хурдтай ($v \\propto 1/\\sqrt{M}$) хөдөлж хурдан тархдаг.",
+        "inlineTheory": {
+          "title": "Масс ба Хэмжээний нөлөө",
+          "content": "• <b>Хөнгөн масс (M бага) → Хурдан диффузи</b><br>• <b>Жижиг хэмжээ → Хялбар нэвчилт, хурдан диффузи</b>"
+        },
+        "remediation": [
+          {
+            "q": "Устөрөгч (H₂, M=2) ба Хүчилтөрөгч (O₂, M=32) хоёрын аль нь агаарт илүү хурдан диффузлэгдэх вэ?",
+            "opts": [
+              "Хүчилтөрөгч (O₂)",
+              "Устөрөгч (H₂) — 16 дахин хөнгөн тул"
+            ],
+            "correct": 1,
+            "explain": "M=2 нь маш хөнгөн."
+          },
+          {
+            "q": "Хүнд молекулууд яагаад ижил температурт хөнгөнөөсөө удаан хөдөлдөг вэ?",
+            "opts": [
+              "Ижил дулааны энергитэй үед их масстай биеийн хурд бага байдаг тул",
+              "Тэд хөдөлдөггүй тул"
+            ],
+            "correct": 0,
+            "explain": "E_k = 1/2 mv² тул m ихсэхэд v багасна."
+          },
+          {
+            "q": "Том уургийн молекул ба жижиг глюкозын молекулын аль нь мембранаар хурдан диффузлэгдэх вэ?",
+            "opts": [
+              "Жижиг глюкозын молекул",
+              "Том уургийн молекул"
+            ],
+            "correct": 0,
+            "explain": "Жижиг хэмжээ хурдан нэвтэрнэ."
+          },
+          {
+            "q": "Бромын уур (Br₂, M=160) ба Аммиак (NH₃, M=17)-ийн аль нь илүү удаан тархах вэ?",
+            "opts": [
+              "Аммиак (M=17)",
+              "Бромын уур (M=160)"
+            ],
+            "correct": 1,
+            "explain": "Бром маш хүнд."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "9. [9.1.1.2 • Сонгох] Шилэн хоолойн хоёр үзүүрт аммиак (NH₃, M=17) ба давсны хүчил (HCl, M=36.5) шингээсэн хөвөн тавихад цагаан утаа (NH₄Cl) хаана үүсэх вэ?",
+        "svg": "<svg viewBox=\"0 0 360 75\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"30\" y=\"22\" width=\"300\" height=\"30\" rx=\"6\" fill=\"rgba(148,163,184,0.15)\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <circle cx=\"38\" cy=\"37\" r=\"10\" fill=\"#38bdf8\"/><text x=\"38\" y=\"67\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"9\" font-weight=\"bold\">NH₃ (M=17)</text>\n                  <circle cx=\"322\" cy=\"37\" r=\"10\" fill=\"#fb7185\"/><text x=\"322\" y=\"67\" text-anchor=\"middle\" fill=\"#fda4af\" font-size=\"9\" font-weight=\"bold\">HCl (M=36.5)</text>\n                  <text x=\"110\" y=\"40\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"10\">А</text>\n                  <text x=\"180\" y=\"40\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"10\">Б (Төв)</text>\n                  <text x=\"242\" y=\"40\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"11\" font-weight=\"bold\">В (HCl талд)</text>\n                </svg>",
+        "options": [
+          "Б цэгт (яг голд нь)",
+          "Цагаан цагираг огт үүсэхгүй",
+          "В цэгт (HCl-ийн талд илүү ойр), учир нь хөнгөн NH₃ илүү хурдан диффузлэгдэж хол зам туулна",
+          "А цэгт (NH₃-ийн талд ойр)"
+        ],
+        "correct": 2,
+        "explain": "NH₃ (M=17) нь HCl (M=36.5)-аас хөнгөн тул ~1.47 дахин хурдан хөдөлж, хоолойн HCl талын хэсэгт уулзаж NH₄Cl-ийн цагаан цагираг үүсгэнэ.",
+        "inlineTheory": {
+          "title": "NH₃ + HCl туршилт (Грэмийн хууль)",
+          "content": "Хөнгөн хий (NH₃) хурдан гүйнэ → хүнд хий (HCl)-тэй <b>хүнд хийнх нь талд ойр</b> мөргөлдөнө."
+        },
+        "remediation": [
+          {
+            "q": "NH₃ ба HCl-ийн аль нь илүү ХӨНГӨН молекултай вэ?",
+            "opts": [
+              "NH₃ (M=17)",
+              "HCl (M=36.5)"
+            ],
+            "correct": 0,
+            "explain": "17 < 36.5."
+          },
+          {
+            "q": "Хөнгөн молекул ижил хугацаанд хол явах уу, ойр явах уу?",
+            "opts": [
+              "Илүү хол зам туулна",
+              "Ойр явна"
+            ],
+            "correct": 0,
+            "explain": "Хурд их тул зам их."
+          },
+          {
+            "q": "Хоёр хий уулзахдаа ямар өнгөтэй давс (NH₄Cl) үүсгэдэг вэ?",
+            "opts": [
+              "Хар шингэн",
+              "Цагаан утаан цагираг"
+            ],
+            "correct": 1,
+            "explain": "Аммонийн хлорид цагаан утаа үүсгэдэг."
+          },
+          {
+            "q": "Хэрэв хоолойг бүхэлд нь халаавал цагаан цагираг илүү хурдан үүсэх үү?",
+            "opts": [
+              "Тийм, температур өсөхөд хоёулаа хурдсана",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Дулаан диффузийг хурдасгана."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "9.1.1.2",
+        "type": "match",
+        "text": "10. [9.1.1.2 • Харгалзуулах] Диффузийн үзэгдэлтэй холбоотой 4 ойлголтыг тайлбартай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Диффузи гэж юу вэ?",
+            "right": "Хоёр бодисын жижиг хэсгүүд дулааны хөдөлгөөнөөр бие биедээ аяндаа нэвчиж жигд холилдох"
+          },
+          {
+            "left": "Концентрацын зөрүү (градиент)",
+            "right": "Жижиг хэсэг их концентрацтай газраас бага концентрацтай газар руу шилжих чиглэл"
+          },
+          {
+            "left": "Тэнцвэрийн төлөв",
+            "right": "Бүх хэсэгт концентрац жигд болсон ч жижиг хэсгүүд хөдөлсөөр байх үе"
+          },
+          {
+            "left": "Диффузи явагдахгүй нөхцөл",
+            "right": "Боломжгүй (зөвхөн -273 °C абсолют тэгт хөдөлгөөн зогсоно)"
+          }
+        ],
+        "explain": "Диффузи нь концентрац ихээс бага руу чиглэж, жигдэрсний дараа ч динамик хөдөлгөөн үргэлжилсээр байдаг.",
+        "inlineTheory": {
+          "title": "Диффузийн мөн чанар",
+          "content": "Тархалт жигдэрсэн ч <b>жижиг хэсгүүд зогсохгүй</b> — зүгээр л хоёр тийш тэнцүү хурдаар солилцоно."
+        },
+        "remediation": [
+          {
+            "q": "Хүнсний будаг усанд бүрэн тархаж жигд өнгөтэй болсны дараа усны молекулууд зогсох уу?",
+            "opts": [
+              "Тийм, бүрэн зогсоно",
+              "Үгүй, тасралтгүй хөдөлсөөр байна"
+            ],
+            "correct": 1,
+            "explain": "Дулааны хөдөлгөөн хэзээ ч зогсохгүй."
+          },
+          {
+            "q": "Үнэртэй усны үнэр өрөөнд хаашаа чиглэж тархдаг вэ?",
+            "opts": [
+              "Үнэр ихтэй шилнээс үнэргүй хоосон хэсэг рүү",
+              "Хоосноос шил рүү"
+            ],
+            "correct": 0,
+            "explain": "Ихээс бага руу."
+          },
+          {
+            "q": "Яагаад вакуум (агааргүй) орчинд хийн диффузи агаартаасаа ч хурдан байдаг вэ?",
+            "opts": [
+              "Вакуум халуун тул",
+              "Саад болох агаарын молекул байхгүй тул мөргөлдөхгүйгээр ниснэ"
+            ],
+            "correct": 1,
+            "explain": "Мөргөлдөөн багасах тусам тархалт хурдан."
+          },
+          {
+            "q": "Диффузид энерги гаднаас заавал насосоор шахах хэрэгтэй юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, дотоод дулааны энергиэр аяндаа явагдана"
+            ],
+            "correct": 1,
+            "explain": "Идэвхгүй, аяндаа явагдах процесс."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "11. [9.1.1.2 • Сонгох] Хоёр ижил саванд нэгэнд нь жижиг ионы будаг (`KMnO₄`, жижиг хэсэг), нөгөөд нь маш том молекултай цардуулын будаг хийж ижил усанд ажиглажээ. Аль нь хурдан тархах вэ?",
+        "options": [
+          "Цардуул — том учраас хүчтэй түлхэж хурдан тархана",
+          "KMnO₄ — жижиг хэсгийн хэмжээ ба масс бага тул усны молекулуудын завсраар хурдан нэвчинэ",
+          "Аль нь ч усанд тархахгүй",
+          "Хоёулаа яг ижил секундэд тархана"
+        ],
+        "correct": 1,
+        "explain": "Жижиг хэмжээтэй, хөнгөн ион/молекул нь уусгагчийн молекулуудын хоорондох зайд хялбар шилжиж, том молекулаас олон дахин хурдан диффузлэгддэг.",
+        "inlineTheory": {
+          "title": "Жижиг хэсгийн хэмжээний нөлөө",
+          "content": "<b>Жижиг + Хөнгөн</b> = хурдан диффузи; <b>Том + Хүнд</b> (полимер, уураг, цардуул) = удаан диффузи."
+        },
+        "remediation": [
+          {
+            "q": "Бүтэн нэг цагийн дараа аль савны ус илүү жигд өнгөтэй болсон байх вэ?",
+            "opts": [
+              "Жижиг ионтой KMnO₄-ийн сав",
+              "Том молекултай цардуулын сав"
+            ],
+            "correct": 0,
+            "explain": "KMnO₄ хурдан тархана."
+          },
+          {
+            "q": "Хүний биеийн эсийн мембранаар хүчилтөрөгч (O₂) ба том уургийн аль нь диффузээр ордог вэ?",
+            "opts": [
+              "Жижиг O₂ молекул",
+              "Том уураг"
+            ],
+            "correct": 0,
+            "explain": "Том уураг сүвээр багтахгүй."
+          },
+          {
+            "q": "Молекулын масс (M) ихсэхэд диффузийн хурд яах вэ?",
+            "opts": [
+              "Өснө",
+              "Буурна (удааширна)"
+            ],
+            "correct": 1,
+            "explain": "Урвуу хамааралтай."
+          },
+          {
+            "q": "Калийн перманганат (KMnO₄) усанд ороход ямар өнгө өгдөг вэ?",
+            "opts": [
+              "Улаан хүрэн зэв",
+              "Тод ягаан (нил ягаан)"
+            ],
+            "correct": 1,
+            "explain": "Перманганат тод нил ягаан өнгөтэй."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "12. [9.1.1.2 • Сонгох] 9-р ангийн сурагч хатуу зэс ба цайрын ялтсыг толигор өнгөлж, чанга шахан 1000 °C орчимд удаан халаахад хоёр металл хоорондоо барьцалдаж гууль үүссэнийг харжээ. Энэ юуг нотлох вэ?",
+        "options": [
+          "Зөвхөн шингэн л холилддогийг",
+          "Хатуу биед ч диффузи явагддаг бөгөөд өндөр температурт жижиг хэсгүүдийн хэлбэлзэл эрчимжсэнээр хурдасдагийг",
+          "Цахилгаан гүйдэл үүссэнийг",
+          "Хатуу биед диффузи огт байхгүйг"
+        ],
+        "correct": 1,
+        "explain": "Хатуу биед тасалгааны температурт диффузи хэдэн жил үргэлжилдэг бол өндөр температурт (хайлахаас доош ч) атомууд хөрш байрлал руу хурдан үсэрч хатуу төлвийн диффузи эрчимждэг.",
+        "inlineTheory": {
+          "title": "Хатуу биеийн диффузи",
+          "content": "Хатуу металлын атомууд маш удаан ч гэсэн бие бие рүүгээ шилжин орж чаддаг (металлургид гадаргууг бат бөх болгоход ашигладаг)."
+        },
+        "remediation": [
+          {
+            "q": "Тасалгааны температурт (20 °C) зэс ба цайрыг нийлүүлж тавивал 1 цагийн дотор мэдэгдэхүйц холилдох уу?",
+            "opts": [
+              "Тийм, бүрэн хайлна",
+              "Үгүй, хатуу төлөвт маш удаан тул 1 цагт мэдэгдэхгүй"
+            ],
+            "correct": 1,
+            "explain": "Тасалгааны температурт жилээр хэмжигдэнэ."
+          },
+          {
+            "q": "Халааснаар хатуу металлын диффузи яагаад хурдассан бэ?",
+            "opts": [
+              "Атомууд жижгэрсэн тул",
+              "Атомуудын хэлбэлзэх хурд ба энерги ихэссэн тул"
+            ],
+            "correct": 1,
+            "explain": "Дулаан хөдөлгөөнийг хурдасгана."
+          },
+          {
+            "q": "Ус ба сүү холилдох нь ямар төлөвийн диффузи вэ?",
+            "opts": [
+              "Шингэн дэх диффузи",
+              "Хатуу дахь диффузи"
+            ],
+            "correct": 0,
+            "explain": "Хоёр шингэн."
+          },
+          {
+            "q": "Агаарт утаа тархах нь ямар төлөвийн диффузи вэ?",
+            "opts": [
+              "Хий дэх диффузи",
+              "Хатуу дахь диффузи"
+            ],
+            "correct": 0,
+            "explain": "Хийн төлөв."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Энерги ба Амьдралын жишээ",
+    "title": "II түвшин: Кинетик ба потенциал энерги, Диффузийн жишээ ба Чанарын туршилт",
+    "criteria": "Шалгуур (9.1.1.1-II, 9.1.1.2-II): Кинетик, потенциал энергиэр төлвийн шилжилтийг тайлбарлах; амьдралын жишээ гаргах; заавраар диффузийг чанарын хувьд тогтоох.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "1. [9.1.1.1 • Сонгох] Усны халаалтын муруйн (Heating Curve) АВ ба CD налуу хэсэгт температур өсөж байна, харин ВС (0 °C) ба DE (100 °C) хэвтээ хэсэгт температур ТОГТМОЛ байна. Энэ үед ямар энерги өөрчлөгддөг вэ?",
+        "svg": "<svg viewBox=\"0 0 360 115\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <line x1=\"36\" y1=\"95\" x2=\"340\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n                  <line x1=\"36\" y1=\"12\" x2=\"36\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n                  <polyline points=\"40,88 85,68 145,68 210,32 280,32 325,14\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n                  <text x=\"58\" y=\"83\" fill=\"#bae6fd\" font-size=\"9\" font-weight=\"bold\">А→В</text>\n                  <text x=\"115\" y=\"62\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"9\" font-weight=\"bold\">В→С (0°C хайлах)</text>\n                  <text x=\"172\" y=\"54\" fill=\"#2dd4bf\" font-size=\"9\" font-weight=\"bold\">С→D</text>\n                  <text x=\"245\" y=\"26\" text-anchor=\"middle\" fill=\"#fda4af\" font-size=\"9\" font-weight=\"bold\">D→Е (100°C буцлах)</text>\n                  <text x=\"200\" y=\"109\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9\">Халаах хугацаа →</text>\n                </svg>",
+        "options": [
+          "Налуу хэсэгт температур буурна",
+          "Хэвтээ хэсэгт кинетик энерги өснө",
+          "Налуу хэсэгт жижиг хэсгийн КИНЕТИК энерги (хөдөлгөөн) өснө; Хэвтээ хэсэгт ПОТЕНЦИАЛ энерги өсөж таталцлын хүчийг тасална",
+          "Хэвтээ хэсэгт дулаан огт зарцуулагдахгүй"
+        ],
+        "correct": 2,
+        "explain": "Температур нь жижиг хэсгийн дундаж кинетик энергийн ($E_k$) хэмжүүр. Хайлах, буцлах үед температур өсөхгүйгээр өгсөн дулаан нь жижиг хэсэг хоорондын холбоог таслах буюу потенциал энергийг ($E_p$) нэмэгдүүлдэг.",
+        "inlineTheory": {
+          "title": "Кинетик (E_k) ба Потенциал (E_p) энерги",
+          "content": "• <b>Налуу хэсэг (T өсөх):</b> <b>E_k</b> нэмэгдэнэ (хурд өснө).<br>• <b>Хэвтээ хэсэг (T тогтмол):</b> <b>E_p</b> нэмэгдэнэ (холбоо тасарч зай ихсэнэ)."
+        },
+        "remediation": [
+          {
+            "q": "0 °C мөс хайлж 0 °C ус болоход аль энерги нь нэмэгдэх вэ?",
+            "opts": [
+              "Кинетик энерги (E_k)",
+              "Потенциал энерги (E_p)"
+            ],
+            "correct": 1,
+            "explain": "Температур 0°C хэвээр тул E_k тогтмол, E_p өснө."
+          },
+          {
+            "q": "Температур 20 °C-аас 80 °C болж өсөхөд усны молекулын аль энерги өсөх вэ?",
+            "opts": [
+              "Кинетик энерги (E_k)",
+              "Потенциал энерги"
+            ],
+            "correct": 0,
+            "explain": "T өсөх = E_k өсөх."
+          },
+          {
+            "q": "Ус буцалж байхад галыг чангалбал буцлах температур 100 °C-аас дээш гарах уу?",
+            "opts": [
+              "Үгүй, 100 °C хэвээрээ илүү хурдан ууршина",
+              "Тийм, 150 °C болно"
+            ],
+            "correct": 0,
+            "explain": "Ердийн даралтад цэвэр ус 100 °C-т буцална."
+          },
+          {
+            "q": "Хөлдөх (шүүгдэж мөс болох) үед усны потенциал энерги яах вэ?",
+            "opts": [
+              "Буурна (дулаан ялгаруулна)",
+              "Өснө"
+            ],
+            "correct": 0,
+            "explain": "Холбоо үүсэхэд E_p багасна."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "9.1.1.1",
+        "type": "fill",
+        "text": "2. [9.1.1.1 • Нөхөх] Бодисын төлөвийн шилжилт дэх кинетик ба потенциал энергийн тодорхойлолтыг нөхнө үү.",
+        "segments": [
+          "1) Жижиг хэсгийн хөдөлгөөний хурдаас хамаарах энергийг ",
+          {
+            "blankId": 0,
+            "options": [
+              "кинетик энерги",
+              "потенциал энерги",
+              "химийн энерги"
+            ],
+            "correct": "кинетик энерги"
+          },
+          " гэх бөгөөд температур өсөхөд өснө.<br>2) Жижиг хэсгүүдийн харилцан байрлал, таталцлын холбооноос хамаарах энергийг ",
+          {
+            "blankId": 1,
+            "options": [
+              "дууны энерги",
+              "гэрлийн энерги",
+              "потенциал энерги"
+            ],
+            "correct": "потенциал энерги"
+          },
+          " гэнэ.<br>3) Ижил 100 °C-т буй усны уурын потенциал энерги шингэн усныхаас ",
+          {
+            "blankId": 2,
+            "options": [
+              "их",
+              "бага",
+              "тэнцүү"
+            ],
+            "correct": "их"
+          },
+          " тул уур илүү хүчтэй түлдэг."
+        ],
+        "explain": "100 °C ус ба 100 °C уур нь кинетик энерги ижил боловч уур нь ууршилтын нууц дулаан буюу их потенциал энерги агуулдаг.",
+        "inlineTheory": {
+          "title": "Яагаад 100 °C уур 100 °C уснаас их түлдэг вэ?",
+          "content": "Учир нь уур нь шингэн болохдоо илүүдэл <b>потенциал энергиэ</b> (нууц дулаан) арьсанд ялгаруулдаг!"
+        },
+        "remediation": [
+          {
+            "q": "Жижиг хэсгийн дундаж кинетик энергийг ямар хэмжигдэхүүнээр хэмждэг вэ?",
+            "opts": [
+              "Температураар",
+              "Уртаар"
+            ],
+            "correct": 0,
+            "explain": "Температур бол E_k-ийн шууд илэрхийлэл."
+          },
+          {
+            "q": "Шингэн уснаас хий (уур) болоход жижиг хэсгийн хоорондох зай ихэссэн тул потенциал энерги яах вэ?",
+            "opts": [
+              "Нэмэгдэнэ",
+              "Багасна"
+            ],
+            "correct": 0,
+            "explain": "Таталцлыг давахад E_p өснө."
+          },
+          {
+            "q": "0 °C мөс ба 0 °C усны аль нь их дотоод энергитэй вэ?",
+            "opts": [
+              "0 °C мөс",
+              "0 °C ус (хайлах дулаан шингээсэн тул E_p их)"
+            ],
+            "correct": 1,
+            "explain": "Ус илүү их E_p-тэй."
+          },
+          {
+            "q": "Хийнээс шингэн рүү шилжихэд аль энерги нь орчинд дулаан болж гарах вэ?",
+            "opts": [
+              "Гэрлийн энерги",
+              "Потенциал энерги"
+            ],
+            "correct": 1,
+            "explain": "Конденсацаар E_p буурч дулаан ялгарна."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "3. [9.1.1.1 • Сонгох] 100 °C-тай уурыг хөргөж -10 °C-тай мөс болгох хөргөлтийн муруй дээр хий → шингэн (100 °C) хэвтээ шатанд юу болж байна вэ?",
+        "options": [
+          "Уурын кинетик энерги огцом нэмэгдэнэ",
+          "Жижиг хэсгүүд ойртож холбоо үүсгэн потенциал энергиэ бууруулж, илүүдэл дулааныг орчинд ялгаруулна (температур тогтмол)",
+          "Ус буцална",
+          "Температур 100 °C-аас 0 °C руу шууд унана"
+        ],
+        "correct": 1,
+        "explain": "Конденсац болон хөлдөлтийн хэвтээ шатуудад жижиг хэсгүүдийн потенциал энерги буурч, ялгарсан дулаан нь температурыг түр тогтмол барьдаг.",
+        "inlineTheory": {
+          "title": "Хөргөлтийн муруй",
+          "content": "Халаалтын урвуу процесс: <b>Хэвтээ шатанд E_p буурч дулаан ялгарна</b>; налуу шатанд <b>E_k буурч температур унана</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хөргөлтийн муруйн налуу хэсэгт температур буурахад жижиг хэсгийн хурд яах вэ?",
+            "opts": [
+              "Хурдасна",
+              "Удааширна (E_k буурна)"
+            ],
+            "correct": 1,
+            "explain": "Температур буурах = хурд буурах."
+          },
+          {
+            "q": "Ус 0 °C-т хөлдөж байх зуур термометр ямар заалт харуулах вэ?",
+            "opts": [
+              "Бүх ус мөс болтол 0 °C тогтмол байна",
+              "-20 °C болно"
+            ],
+            "correct": 0,
+            "explain": "Хөлдөх цэг дээр температур тогтмол."
+          },
+          {
+            "q": "Уурын халаагуур (паар)-т яагаад халуун уур ашиглахад өрөө хурдан дулаардаг вэ?",
+            "opts": [
+              "Уур конденсацлагдахдаа их потенциал энергиэ (дулаан) ялгаруулдаг тул",
+              "Уур хүйтэн тул"
+            ],
+            "correct": 0,
+            "explain": "Конденсацийн дулаан маш их."
+          },
+          {
+            "q": "Абсолют тэг температурт (0 К) аль энерги тэгд дөхөх вэ?",
+            "opts": [
+              "Кинетик энерги",
+              "Атомын цөмийн масс"
+            ],
+            "correct": 0,
+            "explain": "Хөдөлгөөн зогсоход E_k → 0."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "9.1.1.1",
+        "type": "match",
+        "text": "4. [9.1.1.1 • Харгалзуулах] Усны 4 төлөвийн шилжилтийн шатыг энергийн өөрчлөлттэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Мөсийг -15 °C-аас 0 °C хүртэл халаах",
+            "right": "Төлөв солигдохгүй, зөвхөн кинетик энерги (E_k) өснө"
+          },
+          {
+            "left": "0 °C мөсийг 0 °C ус болгох",
+            "right": "Температур тогтмол, потенциал энерги (E_p) өснө"
+          },
+          {
+            "left": "100 °C уурыг 100 °C ус болгох",
+            "right": "Температур тогтмол, потенциал энерги (E_p) буурна"
+          },
+          {
+            "left": "80 °C усыг 20 °C хүртэл хөргөх",
+            "right": "Төлөв солигдохгүй, кинетик энерги (E_k) буурна"
+          }
+        ],
+        "explain": "Температур өөрчлөгдөхөд E_k, харин төлөв солигдоход (T тогтмол үед) E_p өөрчлөгдөнө.",
+        "inlineTheory": {
+          "title": "Энергийн энгийн дүрэм",
+          "content": "<b>ΔT ≠ 0 → E_k өөрчлөгдөнө</b>; <b>Төлөв солигдох (ΔT = 0) → E_p өөрчлөгдөнө</b>."
+        },
+        "remediation": [
+          {
+            "q": "Шингэн спирт 25 °C-аас 60 °C хүртэл халахад аль энерги өсөх вэ?",
+            "opts": [
+              "Потенциал энерги",
+              "Кинетик энерги (E_k)"
+            ],
+            "correct": 1,
+            "explain": "Температур өссөн, төлөв солигдоогүй."
+          },
+          {
+            "q": "Хайлж буй лааны тосны температур яагаад хэсэг хугацаанд тогтмол байдаг вэ?",
+            "opts": [
+              "Халаагуур унтарсан тул",
+              "Өгсөн дулаан потенциал энергийг нэмэгдүүлж талстыг эвдэхэд зарцуулагддаг тул"
+            ],
+            "correct": 1,
+            "explain": "Хайлах нууц дулаан E_p-д орно."
+          },
+          {
+            "q": "Ус ууршихад арьс яагаад сэрүүцдэг вэ?",
+            "opts": [
+              "Агаар хөлддөг тул",
+              "Молекулууд E_p-ээ нэмж хий болохын тулд арьснаас дулаан (E_k) авдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Хурдан молекулууд дулаан авч ууршина."
+          },
+          {
+            "q": "3 төлөвийн алинд нь жижиг хэсгийн потенциал энерги хамгийн ИХ вэ?",
+            "opts": [
+              "Хий төлөв",
+              "Хатуу төлөв"
+            ],
+            "correct": 0,
+            "explain": "Таталцлаас салсан хийд E_p хамгийн их."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "5. [9.1.1.1 • Сонгох] Зуны халуун өдөр усанд орж гарч ирсний дараа бие даардаг нь ямар энергийн шилжилттэй холбоотой вэ?",
+        "options": [
+          "Арьсан дээрх усны хамгийн өндөр кинетик энергитэй молекулууд биеэс дулаан авч ууршсанаар үлдсэн ус ба арьсны дундаж кинетик энерги (температур) буурдаг",
+          "Арьс дулаан ялгаруулдаггүй",
+          "Ус хөлдөж мөс болдог",
+          "Нарны гэрэл хүйтэн байдаг"
+        ],
+        "correct": 0,
+        "explain": "Ууршилт нь зөвхөн хурдан (өндөр E_k) молекулууд гадаргуугаас тасарч гарах процесс тул үлдсэн шингэний дундаж E_k буурч хөрдөг.",
+        "inlineTheory": {
+          "title": "Ууршилтын хөргөх үйлчилгээ",
+          "content": "Спирт эсвэл ацетон арьсанд түрхэхэд хурдан ууршиж дулаан шингээдэг нь мөн адил <b>өндөр E_k-тай молекулууд нисэж гардагтай</b> холбоотой."
+        },
+        "remediation": [
+          {
+            "q": "Хөлрөх нь хүний биеийг яагаад сэрүүцүүлдэг вэ?",
+            "opts": [
+              "Хөлс ууршихдаа биеэс дулаан шингээдэг тул",
+              "Хөлс хөлддөг тул"
+            ],
+            "correct": 0,
+            "explain": "Ууршилт биеийг хөргөнө."
+          },
+          {
+            "q": "Шавар домбонд хийсэн ус яагаад сэрүүхэн байдаг вэ?",
+            "opts": [
+              "Нүх сүвээр нэвчсэн ус гаднаас нь ууршиж доторх усыг хөргөдөг тул",
+              "Шавар мөс шиг хүйтэн тул"
+            ],
+            "correct": 0,
+            "explain": "Уламжлалт физик-химийн арга."
+          },
+          {
+            "q": "Салхитай үед ууршилт хурдсаж илүү их даардаг нь яагаад вэ?",
+            "opts": [
+              "Салхи гадаргуугаас ууршсан молекулуудыг хөөж ууршилтыг түргэсгэдэг тул",
+              "Салхи ус нэмдэг тул"
+            ],
+            "correct": 0,
+            "explain": "Ууршилт хурдсах тусам дулаан их алдана."
+          },
+          {
+            "q": "Ууршсан молекулууд шингэндээ буцаж унавал температур яах вэ?",
+            "opts": [
+              "Нэмэгдэнэ (конденсац)",
+              "Буурна"
+            ],
+            "correct": 0,
+            "explain": "Конденсацаар дулаан ялгарна."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "6. [9.1.1.1 • Сонгох] Хэрэв 1 кг цэвэр мөсийг 0 °C-аас 100 °C уур болгоход хайлах дулаан 334 кЖ, харин уурших дулаан 2260 кЖ шаардагддаг бол яагаад ууршихад хайлахаас ~7 дахин их энерги ордог вэ?",
+        "options": [
+          "Хайлахад холбоог зөвхөн сулруулдаг бол ууршихад жижиг хэсгүүдийг таталцлаас БҮРЭН салгаж их зайнд холдуулах (их потенциал энерги) шаардлагатай тул",
+          "Уурших үед усны масс 7 дахин өсдөг тул",
+          "100 °C бол 0 °C-аас 7 дахин их тоо тул",
+          "Мөс дулаан огт авдаггүй тул"
+        ],
+        "correct": 0,
+        "explain": "Шингэн төлөвт жижиг хэсгүүд ойрхон таталцсан хэвээр байдаг бол хий болоход хоорондын таталцах хүчийг бүрэн таслах тул асар их потенциал энерги шаарддаг.",
+        "inlineTheory": {
+          "title": "Хайлах vs Уурших энерги",
+          "content": "<b>Шингэн → Хий</b> шилжилт нь таталцлыг 100% тасалдаг учраас <b>Хатуу → Шингэн</b>-ээс хамаагүй их потенциал энерги шаардана."
+        },
+        "remediation": [
+          {
+            "q": "Уурших үед жижиг хэсгүүдийн хоорондох зай хэр их өөрчлөгдөх вэ?",
+            "opts": [
+              "Маш ихээр (олон зуу дахин) тэлнэ",
+              "Бараг өөрчлөгдөхгүй"
+            ],
+            "correct": 0,
+            "explain": "18 г ус 18 мл-ээс 22.4 литр уур болно."
+          },
+          {
+            "q": "Хайлах үед эзэлхүүн яагаад хий шиг огцом тэлдэггүй вэ?",
+            "opts": [
+              "Жижиг хэсгүүд ойрхон, таталцсан хэвээр үлддэг тул",
+              "Учир нь хөрдөг"
+            ],
+            "correct": 0,
+            "explain": "Хатуу ба шингэний нягт ойролцоо."
+          },
+          {
+            "q": "Конденсацлагдах үед 1 кг уур хэдий хэмжээний дулаан ялгаруулах вэ?",
+            "opts": [
+              "Яг шингээсэн 2260 кЖ дулаанаа буцааж ялгаруулна",
+              "0 кЖ"
+            ],
+            "correct": 0,
+            "explain": "Энерги хадгалагдах хууль."
+          },
+          {
+            "q": "Энэ баримт аль энергийн өөрчлөлтийг харуулж байна вэ?",
+            "opts": [
+              "Потенциал энерги (E_p)",
+              "Цөмийн энерги"
+            ],
+            "correct": 0,
+            "explain": "Нууц дулаан = потенциал энергийн өөрчлөлт."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "9.1.1.2",
+        "type": "match",
+        "text": "7. [9.1.1.2 • Харгалзуулах] Хатуу, шингэн, хий бодисын диффузийн БОДИТ АМЬДРАЛЫН 4 жишээг зөв ангилалд харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Гал тогоонд хоол буцалгах үед үнэр нь бүх өрөөнд тархах",
+            "right": "Хийн төлөвийн диффузи (хамгийн хурдан)"
+          },
+          {
+            "left": "Халуун усанд цайны идээ хандлагдаж усыг өнгөтэй болгох",
+            "right": "Шингэн төлөвийн диффузи"
+          },
+          {
+            "left": "Модны ногоон навч болон хүний уушгинд хий солилцох",
+            "right": "Амьд байгаль дахь O₂ ба CO₂-ийн диффузи"
+          },
+          {
+            "left": "Ган төмрийг нүүрс нунтагт улайсган гадаргууг нь хатууруулах",
+            "right": "Хатуу төлөвийн диффузи (цементаци)"
+          }
+        ],
+        "explain": "Диффузи нь бидний гэр ахуй, биологийн амьсгал болон үйлдвэрлэлд өдөр тутам ашиглагддаг.",
+        "inlineTheory": {
+          "title": "Амьдрал дахь диффузи",
+          "content": "• Хоол, сүрчиг үнэртэх (хий)<br>• Цай хандлах, өргөст хэмх давслах (шингэн)<br>• Уушгины цулцангийн O₂/CO₂ солилцоо (биологи)<br>• Металл бэхжүүлэх (хатуу)"
+        },
+        "remediation": [
+          {
+            "q": "Өргөст хэмхийг давстай усанд дарахад давс дотор нь шингэх нь ямар үзэгдэл вэ?",
+            "opts": [
+              "Хайлалт",
+              "Шингэнээс эс рүү явагдах диффузи"
+            ],
+            "correct": 1,
+            "explain": "Давсны ионууд диффузлэгдэнэ."
+          },
+          {
+            "q": "Загас уснаас ууссан хүчилтөрөгчийг заламгайгаараа авах нь ямар үзэгдэлд тулгуурлах вэ?",
+            "opts": [
+              "Шаталт",
+              "Диффузи"
+            ],
+            "correct": 1,
+            "explain": "Концентрац их уснаас цус руу диффузлэгдэнэ."
+          },
+          {
+            "q": "Тасалгааны нэг буланд сүрчиг цацахад нөгөө буланд яагаад тэр дороо үнэртдэг вэ?",
+            "opts": [
+              "Хатуу диффузи учраас",
+              "Хийн диффузи маш хурдан учраас"
+            ],
+            "correct": 1,
+            "explain": "Агаарын молекулуудтай мөргөлдөн тархана."
+          },
+          {
+            "q": "Хөрсний чийг ба эрдэс ургамлын үндсэнд нэвчихэд диффузи оролцдог уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, эрдэс ионууд диффузээр ордог"
+            ],
+            "correct": 1,
+            "explain": "Байгаль дахь бодисын солилцооны үндэс."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "8. [9.1.1.2 • Сонгох] Зааврын дагуу чанарын туршилт хийхдээ хоёр шилэн аяганд ижил хэмжээтэй ус авч, А аяганд 1 ширхэг KMnO₄ талст, Б аяганд ижил масстай 1 ширхэг том уургийн будаг (хүнд молекул) хийжээ. 10 минутын дараа ямар үр дүн ажиглагдах вэ?",
+        "options": [
+          "А аяганд ягаан өнгө илүү хол тархсан, Б аяганд маш бага тархсан — жижиг хэсгийн хэмжээ, масс бага байх тусам диффузи хурдан болохыг тогтооно",
+          "Хоёулаа адилхан тархсан",
+          "Аль ч аяганд уусаагүй",
+          "Б аяганд илүү хурдан тархсан"
+        ],
+        "correct": 0,
+        "explain": "Өгсөн зааврын дагуу ижил температур ба усанд ялгаатай масс, хэмжээтэй бодис хийснээр жижиг хэсэг бага байх тусам хурдан тархахыг чанарын хувьд нотолж байна.",
+        "inlineTheory": {
+          "title": "Чанарын туршилт ба Хяналттай нөхцөл",
+          "content": "Масс ба хэмжээний нөлөөг шалгахдаа <b>температур ба усны хэмжээг ижил</b> байлгах ёстой."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад туршилтад хоёр аяганы усны температурыг ижил байлгах ёстой вэ?",
+            "opts": [
+              "Температурын нөлөөг хасаж зөвхөн масс, хэмжээний нөлөөг шалгахын тулд",
+              "Ус өнгөтэй болохын тулд"
+            ],
+            "correct": 0,
+            "explain": "Шудрага (хяналттай) туршилт."
+          },
+          {
+            "q": "Аягыг сэгсрэх буюу халбагаар хутгавал туршилтын үр дүн зөв гарах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, механик хутгалт диффузийн цэвэр хурдыг алдагдуулна"
+            ],
+            "correct": 1,
+            "explain": "Хөдөлгөөнгүй тавих ёстой."
+          },
+          {
+            "q": "Аль аяганд диффузийн хурд бага байсан бэ?",
+            "opts": [
+              "Том, хүнд молекултай Б аяганд",
+              "А аяганд"
+            ],
+            "correct": 0,
+            "explain": "Том молекул удаан хөдөлнө."
+          },
+          {
+            "q": "Хэмжээ ба массыг тогтмол байлгаад температурыг өөрчилбөл юуг шалгах вэ?",
+            "opts": [
+              "Температурын нөлөөг",
+              "Өнгөний нөлөөг"
+            ],
+            "correct": 0,
+            "explain": "Нэг хувьсагчийг өөрчилж шалгана."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "9.1.1.2",
+        "type": "fill",
+        "text": "9. [9.1.1.2 • Нөхөх] Хүнсний будаг ба хийн диффузийн туршилтын дүгнэлтийг гүйцээнэ үү.",
+        "segments": [
+          "1) Ижил ширхэгтэй цайны идээг 20 °C ба 80 °C усанд хийхэд ",
+          {
+            "blankId": 0,
+            "options": [
+              "хөлдүү мөсөнд",
+              "80 °C усанд",
+              "20 °C усанд"
+            ],
+            "correct": "80 °C усанд"
+          },
+          " диффузи хурдан явагдана.<br>2) Шилэн саванд хүнд бромын уур (Br₂, M=160) дээр хөнгөн агаар хийхэд хэсэг хугацааны дараа сав ",
+          {
+            "blankId": 1,
+            "options": [
+              "бүхэлдээ хүрэн улаан",
+              "зөвхөн дээр нь",
+              "зөвхөн доор нь"
+            ],
+            "correct": "бүхэлдээ хүрэн улаан"
+          },
+          " болно.<br>3) Хэдийгээр Br₂ хүнд ч гэсэн ",
+          {
+            "blankId": 2,
+            "options": [
+              "молекулууд дээш тасралтгүй хөдөлдөг",
+              "соронзоор татагддаг",
+              "хүндийн хүч байхгүй"
+            ],
+            "correct": "молекулууд дээш тасралтгүй хөдөлдөг"
+          },
+          " тул дээш тархдаг."
+        ],
+        "explain": "Агаараас хүнд Br₂ уур ч гэсэн дулааны хөдөлгөөнөөр таталцлыг үл хамааран дээш диффузлэгдэж савыг жигд дүүргэдэг.",
+        "inlineTheory": {
+          "title": "Хүнд хий ч дээш диффузлэгдэнэ!",
+          "content": "Br₂ агаараас 5.5 дахин хүнд боловч дулааны хөдөлгөөнөөр <b>бүх чиглэлд тархаж</b> савыг жигд өнгөтэй болгоно."
+        },
+        "remediation": [
+          {
+            "q": "Бромын уур шилэн саванд дээш тархаж байгаа нь юуг баталдаг вэ?",
+            "opts": [
+              "Хийн молекулууд бүх чиглэлд тасралтгүй хөдөлдөгийг",
+              "Бром агаараас хөнгөн болохыг"
+            ],
+            "correct": 0,
+            "explain": "Хүнд байсан ч дулааны хөдөлгөөнөөр тархдаг."
+          },
+          {
+            "q": "Хүйтэн усанд элсэн чихэр уусгахад яагаад удаан уусдаг вэ?",
+            "opts": [
+              "Ус ба чихрийн жижиг хэсгийн хөдөлгөөн удаан тул",
+              "Хүйтэн ус уусгадаггүй"
+            ],
+            "correct": 0,
+            "explain": "Бага температурт диффузи удаан."
+          },
+          {
+            "q": "Бромын туршилтыг яагаад татах шүүгээнд хийх ёстой вэ?",
+            "opts": [
+              "Бромын уур маш хортой тул",
+              "Сайхан үнэртэй тул"
+            ],
+            "correct": 0,
+            "explain": "Аюулгүй ажиллагаа чухал."
+          },
+          {
+            "q": "80 °C цайнд буй молекулуудын хөдөлгөөн 20 °C-аас ямар вэ?",
+            "opts": [
+              "Удаан",
+              "Илүү хурдан"
+            ],
+            "correct": 1,
+            "explain": "Өндөр T = өндөр хурд."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "10. [9.1.1.2 • Сонгох] 200 мл агар-агар цэлцэгнүүр (гель) бүхий хоолойн нэг үзүүрт хөх будаг (M=796), нөгөөд нь шар будаг (M=352) хийж 24 цаг ажиглахад аль будаг нь илүү ХОЛ зайд тархсан байх вэ?",
+        "options": [
+          "Хөх будаг (M=796) — хүнд учраас илүү хол шидэгдэнэ",
+          "Ижил зайд тархана",
+          "Хоёулаа огт хөдлөхгүй",
+          "Шар будаг (M=352) — молийн масс ба хэмжээ нь хөх будагнаас бага тул гель дундуур илүү хурдан диффузлэгдэнэ"
+        ],
+        "correct": 3,
+        "explain": "Молекулын масс (352 < 796) бага байх тусам гелийн сүвээр хурдан нэвчиж илүү хол зайг туулна.",
+        "inlineTheory": {
+          "title": "Агар гель дэх диффузи",
+          "content": "Агар гель нь шингэнийг хөдөлгөөнгүй тогтоодог тул конвекц (урсгал) үүсэлгүй <b>цэвэр диффузийн хурдыг</b> масс, хэмжээгээр хэмжихэд тохиромжтой."
+        },
+        "remediation": [
+          {
+            "q": "Агар гель ашиглахын давуу тал юу вэ?",
+            "opts": [
+              "Усыг хурдан буцалгана",
+              "Шингэний урсгал (конвекц) үүсэхгүй, зөвхөн цэвэр диффузийг хэмжинэ"
+            ],
+            "correct": 1,
+            "explain": "Гель дотор урсгал гарахгүй."
+          },
+          {
+            "q": "796 ба 352-ийн аль нь хүнд молекул вэ?",
+            "opts": [
+              "796 (хөх будаг)",
+              "352 (шар будаг)"
+            ],
+            "correct": 0,
+            "explain": "796 > 352."
+          },
+          {
+            "q": "Хэрэв M=160-тай гуравдагч будаг нэмбэл тэр нь хөх, шараас хурдан тархах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хамгийн хөнгөн тул хамгийн хурдан тархана"
+            ],
+            "correct": 1,
+            "explain": "160 < 352 < 796."
+          },
+          {
+            "q": "Гелийг дулаан газар тавьбал хоёр будгийн тархалт яах вэ?",
+            "opts": [
+              "Хоёулаа илүү хурдасна",
+              "Зогсоно"
+            ],
+            "correct": 0,
+            "explain": "Температур нэмэгдвэл хөдөлгөөн өснө."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "11. [9.1.1.2 • Сонгох] Хоолны ширээн дээр шинэхэн талх ба хөлдөөсөн мөхөөлдөс хоёр тавьжээ. Яагаад шинэхэн халуун талхны үнэр өрөөнд шууд тархдаг хэрнээ хөлдөөсөн мөхөөлдөсний үнэр бараг гарахгүй байна вэ?",
+        "options": [
+          "Хүйтэн агаарт диффузи урвуу явагддаг",
+          "Өндөр температурт талхны үнэрийн молекулууд хурдан ууршиж, өндөр хурдтайгаар агаарт диффузлэгддэг бол хүйтэнд хөдөлгөөн маш удаан",
+          "Талх жижиг хэсгээ гадагш шиддэг пүрштэй",
+          "Мөхөөлдөс ямар ч молекулаас тогтдоггүй"
+        ],
+        "correct": 1,
+        "explain": "Температур өндөр байх тусам дэгдэмхий үнэрийн молекулууд хийн төлөвт хурдан шилжиж, илүү их кинетик энергиэр өрөөнд диффузлэгддэг.",
+        "inlineTheory": {
+          "title": "Температур ба Үнэрийн тархалт",
+          "content": "Халуун хоолны үнэр хүйтэн хоолноос хурдан үнэртэх нь <b>температур өсөхөд ууршилт + диффузи хурдасдаг</b> сонгодог жишээ."
+        },
+        "remediation": [
+          {
+            "q": "Халуун шөл хөрсөн шөлнөөс яагаад илүү хурц үнэртдэг вэ?",
+            "opts": [
+              "Дулааны хөдөлгөөн их тул үнэрийн молекулууд агаарт хурдан тархдаг",
+              "Хүйтэн шөл үнэргүй"
+            ],
+            "correct": 0,
+            "explain": "Температур өсөхөд диффузи хурдасна."
+          },
+          {
+            "q": "Хөлдөөгчинд байгаа бүтээгдэхүүний үнэр холилддог ч яагаад маш удаан явагддаг вэ?",
+            "opts": [
+              "-18 °C хүйтэнд молекулын хурд бага тул",
+              "Огт холилдохгүй"
+            ],
+            "correct": 0,
+            "explain": "Бага температурт удааширна."
+          },
+          {
+            "q": "Талхны үнэр агаарт тархах нь ямар төлөвийн диффузи вэ?",
+            "opts": [
+              "Хийн диффузи",
+              "Хатуу диффузи"
+            ],
+            "correct": 0,
+            "explain": "Агаарт тархах хийн молекулууд."
+          },
+          {
+            "q": "Хэрэв өрөөнд сэнс ажиллуулбал үнэр бүр хурдан тархах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, агаарын урсгал (конвекц) нэмэгдэнэ"
+            ],
+            "correct": 1,
+            "explain": "Механик урсгал холилтыг түргэсгэнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "12. [9.1.1.2 • Сонгох] Хүний уушгинд хүчилтөрөгч (O₂) цусанд шингэж, нүүрсхүчлийн хий (CO₂) гадагшилдаг нь ямар зүй тогтлоор явагддаг вэ?",
+        "options": [
+          "Зөвхөн буцалгах замаар",
+          "Хий нь өндөр концентрацтай хэсгээс бага концентрацтай хэсэг рүү диффузээр шилждэг (цулцанд O₂ их → цус руу; цусанд CO₂ их → цулцан руу)",
+          "Зөвхөн хатуу биеийн тэлэлтээр",
+          "Концентрац багаас их рүү аяндаа шилжинэ"
+        ],
+        "correct": 1,
+        "explain": "Амьсгалын цулцангийн нимгэн ханаар O₂ (их → бага) цус руу, CO₂ (их → бага) гадагш диффузлэгддэг нь амьд биеийн амин чухал үйл явц юм.",
+        "inlineTheory": {
+          "title": "Амьсгалын хийн солилцоо",
+          "content": "Уушгины цулцан ба хялгасан судасны хооронд <b>диффузи</b> тасралтгүй явагдсанаар эд эрхтэн хүчилтөрөгчөөр хангагдана."
+        },
+        "remediation": [
+          {
+            "q": "Венийн цусанд ямар хийн концентрац их байдаг тул уушги руу диффузлэгддэг вэ?",
+            "opts": [
+              "CO₂",
+              "O₂"
+            ],
+            "correct": 0,
+            "explain": "Эдээс ирэх цус CO₂-оор баялаг."
+          },
+          {
+            "q": "Мөн цулцан дотор ямар хий их тул цус руу шилждэг вэ?",
+            "opts": [
+              "Алт",
+              "O₂"
+            ],
+            "correct": 1,
+            "explain": "Амьсгалсан агаар O₂ ихтэй."
+          },
+          {
+            "q": "O₂ (M=32) ба CO₂ (M=44) хоёрын аль нь хөнгөн бэ?",
+            "opts": [
+              "O₂ (M=32)",
+              "CO₂ (M=44)"
+            ],
+            "correct": 0,
+            "explain": "32 < 44."
+          },
+          {
+            "q": "Энэ амьд биеийн үзэгдэл ямар хууль дээр үндэслэсэн бэ?",
+            "opts": [
+              "Молекул кинетикийн онол ба диффузи",
+              "Металлын идэвхийн эгнээ"
+            ],
+            "correct": 0,
+            "explain": "Хийн диффузи."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Экзо/Эндо ба Броун, Туршилт",
+    "title": "III түвшин: Экзотермик/Эндотермик шилжилт, Броуны зураг ба Бие даасан туршилт",
+    "criteria": "Шалгуур (9.1.1.1-III, 9.1.1.2-III): Төлвийн шилжилтийг экзо/эндотермээр ангилах; Броуны хөдөлгөөнийг зургаар тайлбарлах; масс, хэмжээ, температурын нөлөөг бие даан турших.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "1. [9.1.1.1 • Сонгох] Дараах төлвийн шилжилтүүдийн аль бүлэг нь ЗӨВХӨН ЭНДОТЕРМИЙН (дулаан шингээдэг) шилжилтүүдээс бүрдсэн бэ?",
+        "options": [
+          "Хайлах, Хөлдөх, Конденсац",
+          "Уурших, Хөлдөх, Десублимаци",
+          "Хайлах, Уурших (буцлах), Сублимаци",
+          "Хөлдөх, Конденсац, Десублимаци"
+        ],
+        "correct": 2,
+        "explain": "Хатуу → Шингэн (хайлах), Шингэн → Хий (уурших/буцлах), Хатуу → Хий (сублимаци) шилжилтүүд нь жижиг хэсгийн холбоог таслахын тулд гаднаас дулаан шингээдэг тул ЭНДОТЕРМИЙН шилжилт юм.",
+        "inlineTheory": {
+          "title": "Эндотерм vs Экзотерм шилжилт",
+          "content": "• <b>Эндотерм (дулаан авна):</b> Хайлах, Уурших, Сублимаци<br>• <b>Экзотерм (дулаан өгнө):</b> Хөлдөх, Конденсац, Десублимаци"
+        },
+        "remediation": [
+          {
+            "q": "Мөс хайлах нь дулаан шингээх үү, ялгаруулах уу?",
+            "opts": [
+              "Дулаан ялгаруулна",
+              "Дулаан шингээнэ (эндотерм)"
+            ],
+            "correct": 1,
+            "explain": "Халааж байж хайлна."
+          },
+          {
+            "q": "Сублимаци (жишээ нь хуурай мөс уурших) ямар шилжилт вэ?",
+            "opts": [
+              "Экзотерм",
+              "Эндотерм"
+            ],
+            "correct": 1,
+            "explain": "Хатуугаас шууд хий болоход дулаан авна."
+          },
+          {
+            "q": "Хөлдөх нь яагаад экзотерм вэ?",
+            "opts": [
+              "Хүйтэн авдаг тул",
+              "Холбоо үүсэж хөлдөхдөө илүүдэл дулаанаа орчинд өгдөг тул"
+            ],
+            "correct": 1,
+            "explain": "Шингэн дулаанаа алдаж байж хөлдөнө."
+          },
+          {
+            "q": "Уур ус болж конденсацлагдах нь ямар шилжилт вэ?",
+            "opts": [
+              "Эндотерм",
+              "Экзотерм"
+            ],
+            "correct": 1,
+            "explain": "Дулаан ялгаруулна."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "9.1.1.1",
+        "type": "fill",
+        "text": "2. [9.1.1.1 • Нөхөх] Төлвийн шилжилтийн 6 процессыг экзотерм ба эндотермээр ангилна уу.",
+        "segments": [
+          "1) Өглөө өвсөн дээр шүүдэр буух (Конденсац) нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "экзотермийн",
+              "эндотермийн",
+              "урвал биш"
+            ],
+            "correct": "экзотермийн"
+          },
+          " шилжилт юм.<br>2) Наранд нойтон хувцас хатах (Уурших) нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "хөлдөх",
+              "экзотермийн",
+              "эндотермийн"
+            ],
+            "correct": "эндотермийн"
+          },
+          " шилжилт юм.<br>3) Мөсөн дээр хайлсан шоколад царцаж хатуурах (Хөлдөх) нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "эндотермийн",
+              "сублимаци",
+              "экзотермийн"
+            ],
+            "correct": "экзотермийн"
+          },
+          " шилжилт юм."
+        ],
+        "explain": "Шүүдэр буух (хий → шингэн) ба царцах (шингэн → хатуу) нь дулаан ялгаруулдаг экзотерм; хувцас хатах (шингэн → хий) нь дулаан шингээдэг эндотерм юм.",
+        "inlineTheory": {
+          "title": "Чиглэлийн энгийн санамж",
+          "content": "Эмх цэгц рүү (Хий → Шингэн → Хатуу) явбал <b>Экзотерм</b>; Задрах руу (Хатуу → Шингэн → Хий) явбал <b>Эндотерм</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хавар гол мөрний мөс хайлахад орчны агаарыг яагаад сэрүүн байлгадаг вэ?",
+            "opts": [
+              "Мөс хайлахдаа орчноос дулаан шингээдэг (эндотерм) тул",
+              "Мөс дулаан гаргадаг тул"
+            ],
+            "correct": 0,
+            "explain": "Хайлах процесс дулаан сордог."
+          },
+          {
+            "q": "Хөлдүү мах гэсэх (хайлах) нь ямар шилжилт вэ?",
+            "opts": [
+              "Эндотерм",
+              "Экзотерм"
+            ],
+            "correct": 0,
+            "explain": "Дулаан авч хайлна."
+          },
+          {
+            "q": "Намрын орой хяруу унах (десублимаци) нь ямар шилжилт вэ?",
+            "opts": [
+              "Эндотерм",
+              "Экзотерм"
+            ],
+            "correct": 1,
+            "explain": "Уур шууд талст болж дулаан ялгаруулна."
+          },
+          {
+            "q": "Хөргөгчний доторх шингэн фреон ууршихдаа хоол хүнснээс юу авдаг вэ?",
+            "opts": [
+              "Хүйтэн өгнө",
+              "Дулаан шингээнэ (эндотерм), тиймээс хөргөгч хүйтэн болно"
+            ],
+            "correct": 1,
+            "explain": "Хөргөгч эндотерм ууршилт дээр ажилладаг!"
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "9.1.1.1",
+        "type": "match",
+        "text": "3. [9.1.1.1 • Харгалзуулах] Бодит жишээнүүдийг экзотерм эсвэл эндотерм шилжилттэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Хуурай мөс (хатуу CO₂) тайзан дээр ууршиж манан гаргах",
+            "right": "Эндотермийн шилжилт (Сублимаци)"
+          },
+          {
+            "left": "Хүйтэн цонхон дээр амьсгалын уур цан болж тогтох",
+            "right": "Экзотермийн шилжилт (Десублимаци)"
+          },
+          {
+            "left": "Хөнгөн цагаан савтай усыг плитк дээр буцалгах",
+            "right": "Эндотермийн шилжилт (Буцлах)"
+          },
+          {
+            "left": "Хайлсан металл хэвэнд цутгаад хөрч хатуурах",
+            "right": "Экзотермийн шилжилт (Талстжих/Хөлдөх)"
+          }
+        ],
+        "explain": "Сублимаци ба буцлах нь дулаан авдаг эндотерм; десублимаци ба хөлдөх нь дулаан өгдөг экзотерм.",
+        "inlineTheory": {
+          "title": "Энергийн сумны чиглэл",
+          "content": "Хатуу ──(+Q Эндо)──▶ Шингэн ──(+Q Эндо)──▶ Хий<br>Хий ──(-Q Экзо)──▶ Шингэн ──(-Q Экзо)──▶ Хатуу"
+        },
+        "remediation": [
+          {
+            "q": "Хайлсан алтыг хэвэнд цутгаж бөгж хийгээд хөргөхөд алт ямар шилжилт хийх вэ?",
+            "opts": [
+              "Талстжих / Хөлдөх (Экзотерм)",
+              "Буцлах"
+            ],
+            "correct": 0,
+            "explain": "Шингэн → Хатуу."
+          },
+          {
+            "q": "Ацетон уурших нь эндотерм мөн үү?",
+            "opts": [
+              "Тийм, шингэн → хий тул",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Ууршилт бүр эндотерм."
+          },
+          {
+            "q": "Хүйтэн ундааны лаазны гадна талд усан дусал тогтох нь ямар шилжилт вэ?",
+            "opts": [
+              "Конденсац (Экзотерм)",
+              "Хайлах"
+            ],
+            "correct": 0,
+            "explain": "Агаарын уур хөрч шингэн болно."
+          },
+          {
+            "q": "Эндотермийн шилжилтийн үед системийн энтальпи (дотор энерги) яах вэ?",
+            "opts": [
+              "Буурна",
+              "Өснө (ΔH > 0)"
+            ],
+            "correct": 1,
+            "explain": "Гаднаас дулаан авна."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "4. [9.1.1.1 • Сонгох] Жимсний модыг хаврын шөнийн цочир хүйтрэлтээс хамгаалахын тулд цэцэрлэгчид орой нь мод руу ус шүршдэг. Ус шөнө хөлдөхөд модыг хэрхэн дулаацуулдаг вэ?",
+        "options": [
+          "Мөс дулаан шингээдэг эндотерм тул",
+          "Ус модыг галаар шатаадаг тул",
+          "Ус хөлдөх (шингэн → мөс) нь ЭКЗОТЕРМИЙН шилжилт тул хөлдөх явцдаа 0 °C дулаан ялгаруулж, модны нахиаг -5 °C-т хөлдөхөөс хамгаална",
+          "Мөс нь ууршдаг тул"
+        ],
+        "correct": 2,
+        "explain": "Шингэн ус мөс болохдоо (хөлдөх) экзотерм процессоор грам бүрд 334 Жоуль дулаан ялгаруулдаг нь ургамлын эсийг гүн хөлдөхөөс авардаг бодит агротехнологи юм.",
+        "inlineTheory": {
+          "title": "Экзотерм хөлдөлтийн практик ач холбогдол",
+          "content": "Хүйтэн агуулахад хүнсний ногоо хөлдөөхгүйн тулд том савтай ус тавьдаг — ус хөлдөхдөө дулаан ялгаруулж агаарыг зөөлрүүлдэг."
+        },
+        "remediation": [
+          {
+            "q": "Шингэн ус хөлдөхдөө дулаан ялгаруулах нь экзотерм мөн үү?",
+            "opts": [
+              "Үгүй, эндотерм",
+              "Тийм, экзотерм"
+            ],
+            "correct": 1,
+            "explain": "Шингэн → хатуу бол экзотерм."
+          },
+          {
+            "q": "Агуулах дахь ус хөлдөж байх зуур өрөөний температур хэр байх вэ?",
+            "opts": [
+              "Шууд -40 °C болно",
+              "0 °C орчимд тогтож илүү хүйтрэхийг сааруулна"
+            ],
+            "correct": 1,
+            "explain": "Ялгарсан дулаан өрөөг хамгаална."
+          },
+          {
+            "q": "Хэрэв ус хөлдөх биш ууршсан бол мод яах байсан бэ?",
+            "opts": [
+              "Дулаацуулна",
+              "Эндотерм тул дулаан сорж модыг бүр их дааруулах байсан"
+            ],
+            "correct": 1,
+            "explain": "Ууршилт хөргөнө."
+          },
+          {
+            "q": "Мөсөн давхарга доорх нахиа хэдэн градуст байдаг вэ?",
+            "opts": [
+              "+50 °C",
+              "0 °C (аюулгүй хязгаар)"
+            ],
+            "correct": 1,
+            "explain": "0°C нь нахиа үхэх -4°C-аас дулаан."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "5. [9.1.1.1 • Сонгох] Үнэлгээний ширээн дээрх 4 шилжилтийн аль нь ЭКЗОТЕРМИЙН биш вэ?",
+        "options": [
+          "Хайлсан лаа ширээн дээр дусаад хатуурах",
+          "Усны уур хүйтэн толин дээр манантах",
+          "Шөнийн жавраар агаарын чийг цонхон дээр цантах",
+          "Иод (I₂) талстыг халаахад нил ягаан уур болох (сублимаци)"
+        ],
+        "correct": 3,
+        "explain": "Иод хатуу төлөвөөс шууд хий болох (сублимаци) нь халаалт буюу дулаан шаарддаг ЭНДОТЕРМИЙН шилжилт юм.",
+        "inlineTheory": {
+          "title": "Иодын сублимаци",
+          "content": "<b>I₂ (хатуу) + Дулаан → I₂ (нил ягаан хий)</b>. Энэ нь сонгодог эндотермийн сублимаци юм."
+        },
+        "remediation": [
+          {
+            "q": "Иод (I₂) халаахад шингэн төлөвийг алгасаж хий болохыг юу гэдэг вэ?",
+            "opts": [
+              "Сублимаци",
+              "Конденсац"
+            ],
+            "correct": 0,
+            "explain": "Хатуу → Хий = Сублимаци."
+          },
+          {
+            "q": "Лаа ширээн дээр дусаад хатуурах нь ямар шилжилт вэ?",
+            "opts": [
+              "Сублимаци",
+              "Хөлдөх / царцах (Экзотерм)"
+            ],
+            "correct": 1,
+            "explain": "Шингэн → Хатуу."
+          },
+          {
+            "q": "Толин дээр уур манантах нь ямар процесс вэ?",
+            "opts": [
+              "Конденсац (Экзотерм)",
+              "Уурших"
+            ],
+            "correct": 0,
+            "explain": "Хий → Шингэн."
+          },
+          {
+            "q": "Бүх эндотермийн шилжилтэд жижиг хэсгийн хоорондох зай яах вэ?",
+            "opts": [
+              "Багасна",
+              "Ихсэнэ"
+            ],
+            "correct": 1,
+            "explain": "Таталцал суларч зай ихсэнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "6. [9.1.1.1 • Сонгох] «Өвлийн улиралд хувцсаа гадаа өлгөхөд эхлээд хөлдөөд мөс болсон хэрнээ хэдэн өдрийн дараа хатчихдаг» нь ямар эндотермийн шилжилтээр тайлбарлагдах вэ?",
+        "options": [
+          "Сублимаци — мөс хайлалгүйгээр шууд хийн төлөвт (усны уур) шилжин ууршдаг",
+          "Хөлдөх — ус нэмж үүссэн",
+          "Хайлах — гадаа +30 °C болсон",
+          "Конденсац — агаараас ус нэмэгдсэн"
+        ],
+        "correct": 0,
+        "explain": "0 °C-аас доош ч мөсний гадаргуугийн молекулууд нар/салхинаас энерги авч шингэн бололгүйгээр шууд уур болдог (сублимаци).",
+        "inlineTheory": {
+          "title": "Өвлийн хувцас хатах нууц",
+          "content": "Мөс (хатуу) → Усны уур (хий) нь <b>сублимаци</b> бөгөөд нар, салхинаас дулаан авдаг эндотерм процесс."
+        },
+        "remediation": [
+          {
+            "q": "Гадаа -15 °C байхад мөс хайлж шингэн ус болсон уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, шингэн шатыг алгасаж уур болсон"
+            ],
+            "correct": 1,
+            "explain": "-15 °C нь хайлах цэгээс доогуур."
+          },
+          {
+            "q": "Энэ үзэгдэл ямар энерги шингээдэг вэ?",
+            "opts": [
+              "Огт дулаан авахгүй",
+              "Нарны дулаан болон орчны дулааныг (эндотерм)"
+            ],
+            "correct": 1,
+            "explain": "Сублимаци эндотерм."
+          },
+          {
+            "q": "Өвлийн цас хайлалгүйгээр багасдаг нь мөн ижил шалтгаантай юу?",
+            "opts": [
+              "Тийм, сублимаци",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Цас ч мөн сублимацлагддаг."
+          },
+          {
+            "q": "Салхитай өдөр хөлдсөн хувцас илүү хурдан хатдаг нь яагаад вэ?",
+            "opts": [
+              "Ууршсан усны молекулыг салхи хөөж авч явдаг тул",
+              "Салхи хөлдөөдөг тул"
+            ],
+            "correct": 0,
+            "explain": "Концентрацийн зөрүүг хадгална."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "7. [9.1.1.2 • Сонгох] Зурагт микроскопоор усанд буй цэцгийн тоосны ширхгийн (эсвэл агаар дахь утааны ширхгийн) БРОУНЫ ХӨДӨЛГӨӨНИЙГ үзүүлжээ. Тоосны ширхэг яагаад зураг дээрх шиг ЗИГЗАГ, эмх замбараагүй хөдөлдөг вэ?",
+        "svg": "<svg viewBox=\"0 0 360 100\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <polyline points=\"60,70 95,42 120,66 155,30 190,58 235,24 265,55 305,36\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n                  <circle cx=\"305\" cy=\"36\" r=\"10\" fill=\"#f59e0b\" stroke=\"#fde68a\" stroke-width=\"2\"/>\n                  <circle cx=\"290\" cy=\"24\" r=\"3\" fill=\"#38bdf8\"/><circle cx=\"320\" cy=\"48\" r=\"3\" fill=\"#38bdf8\"/><circle cx=\"294\" cy=\"48\" r=\"3\" fill=\"#38bdf8\"/><circle cx=\"318\" cy=\"26\" r=\"3\" fill=\"#38bdf8\"/>\n                  <text x=\"180\" y=\"90\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9.5\" font-weight=\"bold\">Том ширхэг (шар) ← Ус/агаарын жижиг молекулуудын (цэнхэр) мөргөлт</text>\n                </svg>",
+        "options": [
+          "Нүдэнд үл үзэгдэх ус эсвэл агаарын жижиг молекулууд тасралтгүй, эмх замбараагүй хөдөлж том ширхгийг бүх талаас тэнцүү бус хүчээр мөргөдөг тул",
+          "Цэцгийн тоос амьд учраас өөрөө сэлдэг тул",
+          "Шингэн дотор ямар ч молекул байдаггүй тул",
+          "Зөвхөн хүндийн хүч доош татдаг тул"
+        ],
+        "correct": 0,
+        "explain": "1827 онд Роберт Броуны ажигласан энэ хөдөлгөөн нь үл үзэгдэх ус/агаарын молекулууд байнгын эмх замбараагүй хөдөлгөөнтэйг баталдаг.",
+        "inlineTheory": {
+          "title": "Броуны хөдөлгөөн (Зурган тайлбар)",
+          "content": "• <b>Тоос/утааны ширхэг:</b> Микроскопоор харагдана.<br>• <b>Ус/агаарын молекул:</b> Үл үзэгдэнэ, гэхдээ тэдний <b>эмх замбараагүй мөргөлт</b> тоосны ширхгийг зигзаг хөдөлгөөнөөр түлхдэг."
+        },
+        "remediation": [
+          {
+            "q": "Броуны хөдөлгөөнд бидний микроскопоор шууд хардаг нь аль нь вэ?",
+            "opts": [
+              "Усны молекулд мөргөгдөж буй тоос/утааны ширхэг",
+              "Усны молекул өөрөө"
+            ],
+            "correct": 0,
+            "explain": "Усны молекул хэт жижиг тул шууд харагдахгүй."
+          },
+          {
+            "q": "Амьгүй будгийн ширхэг ч усанд Броуны хөдөлгөөн хийдэг нь юуг нотлох вэ?",
+            "opts": [
+              "Будаг амьд болохыг",
+              "Энэ нь амьд биетийн сэлэлт биш, усны молекулуудын мөргөлт болохыг"
+            ],
+            "correct": 1,
+            "explain": "Амьгүй тоосонцор ч ижил хөдөлнө."
+          },
+          {
+            "q": "Хэрэв усны молекулууд бүх талаас яг тэнцүү хүчээр мөргөдөг байсан бол ширхэг хөдлөх байсан уу?",
+            "opts": [
+              "Үгүй, хүчнүүд тэнцэж хөдлөхгүй байсан",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Санамсаргүй тэгш бус мөргөлт ширхгийг түлхдэг."
+          },
+          {
+            "q": "Усны температурыг өсгөвөл Броуны хөдөлгөөн яах вэ?",
+            "opts": [
+              "Зогсоно",
+              "Илүү хурдан, огцом зигзаг болно"
+            ],
+            "correct": 1,
+            "explain": "Молекулуудын мөргөлт ширүүснэ."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "9.1.1.2",
+        "type": "fill",
+        "text": "8. [9.1.1.2 • Нөхөх] Бие даасан туршилт: 3 хувьсагчийн (температур, масс, хэмжээ) диффузийн хурдад үзүүлэх нөлөөг шалгах туршилтын төлөвлөгөөг нөхнө үү.",
+        "segments": [
+          "1) Зөвхөн <b>температурын</b> нөлөөг шалгахдаа бодисын төрөл ба хэмжээг ижил байлгаж, усыг ",
+          {
+            "blankId": 0,
+            "options": [
+              "50 мл ба 500 мл",
+              "10 °C ба 60 °C",
+              "давстай ба чихэртэй"
+            ],
+            "correct": "10 °C ба 60 °C"
+          },
+          " гэж ялгана.<br>2) Зөвхөн <b>масс/хэмжээний</b> нөлөөг шалгахдаа ",
+          {
+            "blankId": 1,
+            "options": [
+              "температурыг өөр",
+              "нэгийг нь хутгаж",
+              "температурыг ижил (20 °C)"
+            ],
+            "correct": "температурыг ижил (20 °C)"
+          },
+          " байлгаад хөнгөн vs хүнд бодис сонгоно.<br>3) Туршилтын үед хутгахгүйгээр ",
+          {
+            "blankId": 2,
+            "options": [
+              "жилжих хугацаа буюу тархсан зайг",
+              "өрөөний өндрийг",
+              "шилний өнгийг"
+            ],
+            "correct": "жилжих хугацаа буюу тархсан зайг"
+          },
+          " хэмжинэ."
+        ],
+        "explain": "Шинжлэх ухааны бие даасан туршилтад нэг удаа зөвхөн НЭГ хувьсагчийг өөрчилж, бусад нөхцөлийг (хяналттай хувьсагч) ижил байлгах ёстой.",
+        "inlineTheory": {
+          "title": "Бие даасан туршилтын алтан дүрэм",
+          "content": "• Өөрчлөх хувьсагч = 1 ширхэг<br>• Хэмжих хувьсагч = Хугацаа эсвэл тархсан зай (мм)<br>• Тогтмол байлгах = Бусад бүх нөхцөл"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв А аяганд хүйтэн усанд хүнд будаг, Б аяганд халуун усанд хөнгөн будаг хийвэл аль хувьсагч нөлөөлснийг мэдэж чадах уу?",
+            "opts": [
+              "Тийм, маш сайн туршилт",
+              "Үгүй, 2 хувьсагч зэрэг өөрчилсөн тул буруу туршилт"
+            ],
+            "correct": 1,
+            "explain": "Нэг удаа зөвхөн 1 хувьсагч өөрчилнө."
+          },
+          {
+            "q": "Диффузийн хурдыг ямар багажаар хэмжих нь тохиромжтой вэ?",
+            "opts": [
+              "Барометр",
+              "Секундомер ба шугам (хугацаа, зай)"
+            ],
+            "correct": 1,
+            "explain": "Зам ба хугацаа хурдыг илэрхийлнэ."
+          },
+          {
+            "q": "Агар гельтэй 2 петрийн аяганд ижил будаг тавиад нэгийг нь 5 °C хөргөгчинд, нөгөөг нь 35 °C шүүгээнд тавибал юуг туршиж байна вэ?",
+            "opts": [
+              "Массын нөлөөг",
+              "Температурын нөлөөг"
+            ],
+            "correct": 1,
+            "explain": "Ялгаатай T, ижил бодис."
+          },
+          {
+            "q": "Температур өсөхөд тархсан цагирагийн диаметр яах вэ?",
+            "opts": [
+              "Жижигрэнэ",
+              "Томорно"
+            ],
+            "correct": 1,
+            "explain": "Диффузи хурдасна."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "9. [9.1.1.2 • Сонгох] Сурагч бие даан 4 хийн диффузийн хугацааг 1 м хоолойд хэмжжээ: H₂ (M=2): 3 сек; CH₄ (M=16): 8 сек; N₂ (M=28): 11 сек; CO₂ (M=44): 14 сек. Хүснэгтээс ямар зүй тогтол батлагдах вэ?",
+        "options": [
+          "Диффузийн хурд массаас огт хамаарахгүй",
+          "Ижил температурт хийн молийн масс (M) өсөх тусам 1 м туулах хугацаа уртасч, диффузийн хурд удааширдаг",
+          "CO₂ хамгийн хурдан хий юм",
+          "Хийн масс өсөх тусам хурд нэмэгддэг"
+        ],
+        "correct": 1,
+        "explain": "M=2 үед 3 сек, M=44 үед 14 сек зарцуулж байгаа нь хөнгөн хий хурдан, хүнд хий удаан диффузлэгдэхийг тоон баримтаар нотолж байна.",
+        "inlineTheory": {
+          "title": "Тоон баримтаар нотлох",
+          "content": "<b>M: 2 → 16 → 28 → 44</b> өсөхөд <b>Хугацаа: 3 → 8 → 11 → 14 сек</b> болж өсөж байна (Хурд буурч байна)."
+        },
+        "remediation": [
+          {
+            "q": "Хүснэгтийн 4 хий дотроос аль нь хамгийн хурдан диффузлэгдсэн бэ?",
+            "opts": [
+              "CO₂ (14 сек)",
+              "H₂ (3 сек)"
+            ],
+            "correct": 1,
+            "explain": "Бага хугацаа = өндөр хурд."
+          },
+          {
+            "q": "Хэрэв Ne (M=20) хийг ижил хоолойгоор явуулбал хугацаа нь хэд орчим секунд байх вэ?",
+            "opts": [
+              "8–11 секундийн хооронд (~9 сек)",
+              "2 секунд"
+            ],
+            "correct": 0,
+            "explain": "M=20 нь 16 ба 28-ийн хооронд."
+          },
+          {
+            "q": "Яагаад M=2 ба M=44-ийн хооронд 22 дахин массын зөрүү байгаа ч хугацаа нь 4.7 дахин зөрүүтэй байна вэ?",
+            "opts": [
+              "Алдаа гарсан",
+              "Учир нь хурд нь массын квадрат язгуурт урвуу хамааралтай (√22 ≈ 4.7)"
+            ],
+            "correct": 1,
+            "explain": "Грэмийн хууль: v ∝ 1/√M!"
+          },
+          {
+            "q": "Хэрэв хоолойг 20 °C-аас 60 °C болгож халаавал бүх хийн хугацаа яах вэ?",
+            "opts": [
+              "Бүгд ихэснэ",
+              "Бүгд багасна (хурдасна)"
+            ],
+            "correct": 1,
+            "explain": "Өндөр температурт бүх хий хурдасна."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "9.1.1.2",
+        "type": "match",
+        "text": "10. [9.1.1.2 • Харгалзуулах] Броуны хөдөлгөөн ба Диффузийн туршилтын 4 ажиглалтыг тайлбартай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Утааны ширхэг агаарт чичирч зигзаг хөдлөх",
+            "right": "Үл үзэгдэх агаарын молекулууд ширхгийг мөргөж байгаагийн баталгаа"
+          },
+          {
+            "left": "Уулын хүйтэн булагт биш халуун цайнд сахар хурдан уусах",
+            "right": "Өндөр температурт жижиг хэсгийн хурд өсөж диффузи хурдсах"
+          },
+          {
+            "left": "Броуны ширхгийн хэмжээ том байх тусам чичиргээ багасах",
+            "right": "Том ширхэг инерци ихтэй бөгөөд хоёр талын мөргөлт ойролцоо тэнцэнэ"
+          },
+          {
+            "left": "Агаарт сүрчиг хурдан, усанд бэх удаан тархах",
+            "right": "Хийд жижиг хэсгийн зай их ба мөргөлдөх саад бага"
+          }
+        ],
+        "explain": "Бүх ажиглалт молекул кинетикийн онолоор нэгдмэл тайлбарлагддаг.",
+        "inlineTheory": {
+          "title": "Броун vs Диффузи",
+          "content": "• <b>Броун:</b> Том ширхэг + үл үзэгдэх молекулын мөргөлт (зигзаг).<br>• <b>Диффузи:</b> Хоёр бодисын жижиг хэсгүүд хоорондоо холилдох."
+        },
+        "remediation": [
+          {
+            "q": "Шингэн доторх Броуны хөдөлгөөнийг энгийн нүдээр харж чадах уу?",
+            "opts": [
+              "Үгүй, микроскопоор харна",
+              "Тийм, 10 метрээс"
+            ],
+            "correct": 0,
+            "explain": "Цэцгийн тоос/сүүний дусал маш жижиг тул микроскоп хэрэгтэй."
+          },
+          {
+            "q": "Сүүг усаар шингэлээд микроскопоор харвал юу Броуны хөдөлгөөн хийх вэ?",
+            "opts": [
+              "Усны том чулуу",
+              "Сүүний өөхний жижиг бөмбөлгүүд"
+            ],
+            "correct": 1,
+            "explain": "Сүүний өөхний дусал усны молекулд мөргөгдөн хөдөлнө."
+          },
+          {
+            "q": "Тоосны ширхэг том байх тусам Броуны хөдөлгөөн яагаад мэдэгдэхээ больдог вэ?",
+            "opts": [
+              "Талуудаас мөргөх тоо олон болж хүч нь тэнцдэг тул",
+              "Молекулууд айдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Том ширхэгт нийлбэр түлхэлт тэг рүү дөхнө."
+          },
+          {
+            "q": "Броуны хөдөлгөөн бодисын төлөв бүрээс хамаарч хатуу биед ижил харагдах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, зөвхөн шингэн ба хийд шилжин хөдөлнө"
+            ],
+            "correct": 1,
+            "explain": "Шингэн ба хий дэх жижиг хэсэг чөлөөтэй."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "11. [9.1.1.2 • Сонгох] Сурагч нэгэн туршилтад 10 °C, 30 °C, 60 °C усанд 1 дусал бэх дусааж, ус бүхэлдээ цэнхэр болох хугацааг хэмжихэд: 10 °C → 25 мин; 30 °C → 9 мин; 60 °C → 2.5 мин гарчээ. Үүнд ямар дүгнэлт хийх вэ?",
+        "options": [
+          "Бэх зөвхөн 60 °C-т уусдаг",
+          "Температур өсөхөд диффузи удааширсан",
+          "Температур 10 °C-аас 60 °C хүртэл өсөхөд ус болон бэхний молекулын хөдөлгөөний хурд ихсэж диффузи ~10 дахин хурдассан",
+          "Хугацаа ба температур хамааралгүй"
+        ],
+        "correct": 2,
+        "explain": "25 мин → 2.5 мин болж хугацаа 10 дахин багассан нь температур өсөх тусам диффузи эрс хурдасдагийг бие даасан туршилтаар баталж байна.",
+        "inlineTheory": {
+          "title": "Температур ба Диффузийн хугацаа",
+          "content": "<b>T ↑ → E_k ↑ → v ↑ → Тархах хугацаа ↓ (Диффузийн хурд ↑)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв 45 °C усанд туршилт хийвэл хугацаа ойролцоогоор хэд байх вэ?",
+            "opts": [
+              "30 минут",
+              "2.5–9 минутын хооронд (~5 мин)"
+            ],
+            "correct": 1,
+            "explain": "45 °C нь 30 ба 60-ын дунд."
+          },
+          {
+            "q": "Энэ туршилтад усны хэмжээг 3 аяганд өөр өөр (50, 200, 500 мл) авч болох уу?",
+            "opts": [
+              "Үгүй, заавал ижил эзэлхүүнтэй авах ёстой",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Эзэлхүүн тогтмол байх ёстой."
+          },
+          {
+            "q": "Бэхийг дусаахдаа яагаад пипеткээр зөөлөн дусаах ёстой вэ?",
+            "opts": [
+              "Хүчтэй дусаавал ус хөдөлж механик холилт үүсэх тул",
+              "Хурдан асгахын тулд"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр диффузийг хэмжих зорилготой."
+          },
+          {
+            "q": "0 °C мөсөн дээр бэх дусаавал хэр удаан нэвчих вэ?",
+            "opts": [
+              "Маш удаан (бараг гадаргуу дээр үлдэнэ)",
+              "1 секундэд"
+            ],
+            "correct": 0,
+            "explain": "Хатуу төлөвт диффузи маш удаан."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "12. [9.1.1.2 • Сонгох] Нарны гэрлийн нарийн туяанд өрөөний тоосны ширхгүүд дээш доош эмх замбараагүй бүжиглэн хөдөлж байгаа нь харагддаг. Энэ үзэгдэл ямар хөдөлгөөнтэй төстэй вэ?",
+        "options": [
+          "Зэврэлт (коррози)",
+          "Хий дэх Броуны хөдөлгөөн (мөн өрөөний жижиг агаарын урсгал)",
+          "Эндотермик хайлалт",
+          "Хатуу төлөвийн талстжилт"
+        ],
+        "correct": 1,
+        "explain": "Агаар дахь жижиг тоосны ширхэг агаарын молекулуудын тасралтгүй мөргөлдөөнөөр хөдөлдөг нь хий дэх Броуны хөдөлгөөний тод жишээ юм.",
+        "inlineTheory": {
+          "title": "Хий дэх Броуны хөдөлгөөн",
+          "content": "Лабораторид шилэн хоргонд <b>утаа оруулаад</b> микроскопоор харахад утааны ширхгүүд яг ижилхэн зигзаг хөдөлдөг."
+        },
+        "remediation": [
+          {
+            "q": "Шилэн хоргонд утаа хийж микроскопоор харахад юу юуг мөргөж байгаа вэ?",
+            "opts": [
+              "Утаа өөрөө гүйж байна",
+              "Үл үзэгдэх агаарын молекулууд (N₂, O₂) утааны ширхгийг мөргөнө"
+            ],
+            "correct": 1,
+            "explain": "Хийн молекулуудын дулааны хөдөлгөөн."
+          },
+          {
+            "q": "Тоосны ширхэг агаарын молекулаас том уу, жижиг үү?",
+            "opts": [
+              "Жижиг",
+              "Олон мянга дахин том"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс л бидэнд харагддаг."
+          },
+          {
+            "q": "Өрөөний агаар халбал утааны ширхгийн Броуны хөдөлгөөн яах вэ?",
+            "opts": [
+              "Удааширна",
+              "Хурдасна"
+            ],
+            "correct": 1,
+            "explain": "Агаарын молекулууд хурдасна."
+          },
+          {
+            "q": "Броуны хөдөлгөөн нь МКО-ын аль заалтыг шууд нотолдог вэ?",
+            "opts": [
+              "Жижиг хэсгүүд тасралтгүй эмх замбараагүй хөдөлдөгийг",
+              "Зөвхөн таталцлыг"
+            ],
+            "correct": 0,
+            "explain": "Тасралтгүй дулааны хөдөлгөөний хамгийн том баталгаа."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "МКО Учирлал ба Арга сонгох",
+    "title": "IV түвшин: МКО-оор экзо/эндотерм тайлбарлах, Броуны нотолгоо ба Диффузи удирдах",
+    "criteria": "Шалгуур (9.1.1.1-IV, 9.1.1.2-IV): МКО-оор экзо/эндотерм шилжилтийг учирлах; Броуны хөдөлгөөнийг туршилтаар нотлох; диффузийн хурдыг өөрчлөх тохирох аргыг сонгох.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "1. [9.1.1.1 • Сонгох] Молекул кинетикийн онолоор ЭНДОТЕРМИЙН шилжилтийн (жишээ нь 0 °C мөс хайлах) үед ЯАГААД заавал дулаан шингээх шаардлагатай болдог вэ?",
+        "options": [
+          "Шинэ атом үүсгэхийн тулд",
+          "Талст оронт тор дахь жижиг хэсэг хоорондын таталцлын хүчийг даван туулж, холбоог сулруулан потенциал энергийг (E_p) нэмэгдүүлэхэд энерги шаардагддаг тул",
+          "Температурыг тэг болгохын тулд",
+          "Жижиг хэсгийн хэмжээг томруулахын тулд"
+        ],
+        "correct": 1,
+        "explain": "Таталцаж буй жижиг хэсгүүдийг салгах буюу сулруулахад ажил хийх (энерги зарцуулах) шаардлагатай. Тэрхүү шингэсэн дулаан нь жижиг хэсгүүдийн потенциал энерги болж хадгалагддаг.",
+        "inlineTheory": {
+          "title": "Эндотерм шилжилтийн МКО учирлал",
+          "content": "<b>Дулаан шингээх → Таталцлын хүчийг таслах/сулруулах ажил хийх → Потенциал энерги (E_p) өсөх</b>."
+        },
+        "remediation": [
+          {
+            "q": "Жижиг хэсэг хоорондын таталцах хүчийг таслахад энерги шаардагдах уу, ялгарах уу?",
+            "opts": [
+              "Шаардагдана (эндотерм)",
+              "Ялгарна"
+            ],
+            "correct": 0,
+            "explain": "Хоёр соронзыг салгахад хүч/энерги зарцуулдагтай адил."
+          },
+          {
+            "q": "Хайлах үед шингэсэн дулаан термометрийн заалтыг өсгөж чаддаг уу?",
+            "opts": [
+              "Үгүй, кинетик энерги биш потенциал энерги рүү ордог тул",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Температур тогтмол байна."
+          },
+          {
+            "q": "Таталцах хүч ихтэй бодис хайлахдаа бага таталцалтайгаас их дулаан шингээх үү?",
+            "opts": [
+              "Тийм, салгах ажил их",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Хүчтэй холбоог таслахад их энерги хэрэгтэй."
+          },
+          {
+            "q": "Эсрэгээр, холбоо шинээр үүсэхэд (конденсац, хөлдөх) энерги яах вэ?",
+            "opts": [
+              "Шингээгдэнэ",
+              "Гадагш ялгарна (экзотерм)"
+            ],
+            "correct": 1,
+            "explain": "Холбоо үүсэхэд E_p буурч дулаан гарна."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "9.1.1.1",
+        "type": "fill",
+        "text": "2. [9.1.1.1 • Нөхөх] Молекул кинетикийн онолоор ЭКЗОТЕРМИЙН ба ЭНДОТЕРМИЙН шилжилтийн механизмыг учирлан нөхнө үү.",
+        "segments": [
+          "1) Хийн молекулууд хөрч конденсацлагдах үед тэдгээрийн хурд удааширч, ",
+          {
+            "blankId": 0,
+            "options": [
+              "түлхэлцэх хүчээр холдон",
+              "таталцах хүчний үйлчлэлээр ойртон",
+              "цөм нь задарч"
+            ],
+            "correct": "таталцах хүчний үйлчлэлээр ойртон"
+          },
+          " шингэн үүсгэнэ.<br>2) Ингэж ойртоход алдагдсан потенциал энерги нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "хүрээлэн буй орчинд дулаан болж ялгарах",
+              "молекулыг устгах",
+              "температурыг бууруулах"
+            ],
+            "correct": "хүрээлэн буй орчинд дулаан болж ялгарах"
+          },
+          " тул экзотермийн шилжилт болно.<br>3) Харин буцлах үед гаднаас өгсөн дулаан нь молекулуудыг ",
+          {
+            "blankId": 2,
+            "options": [
+              "таталцлаас бүрэн чөлөөлж",
+              "хөлдөөж",
+              "талст оронт торонд түгжиж"
+            ],
+            "correct": "таталцлаас бүрэн чөлөөлж"
+          },
+          " хий болгоно."
+        ],
+        "explain": "Холбоо үүсэх (хий → шингэн → хатуу) нь потенциал энергийг бууруулж дулаан ялгаруулдаг (экзотерм); холбоо тасрах нь дулаан шингээдэг (эндотерм).",
+        "inlineTheory": {
+          "title": "Энерги-Холбооны алтан зарчим",
+          "content": "• <b>Холбоо тасрах = Дулаан авна (Эндотерм)</b><br>• <b>Холбоо үүсэх = Дулаан өгнө (Экзотерм)</b>"
+        },
+        "remediation": [
+          {
+            "q": "Хоёр молекул таталцаж нийлэхэд энерги ялгарах уу, шингээгдэх үү?",
+            "opts": [
+              "Шингээгдэнэ",
+              "Ялгарна (экзотерм)"
+            ],
+            "correct": 1,
+            "explain": "Тогтвортой холбоо үүсэхэд энерги гадагшилна."
+          },
+          {
+            "q": "Хөлдөх үед шингэн доторх жижиг хэсгүүд ямар хөдөлгөөнд шилждэг вэ?",
+            "opts": [
+              "Шилжих хөдөлгөөн зогсож зөвхөн байрандаа хэлбэлзэнэ",
+              "Илүү хурдан ниснэ"
+            ],
+            "correct": 0,
+            "explain": "Талст оронт торонд бэхлэгдэнэ."
+          },
+          {
+            "q": "Ус буцалж байх үед дотор нь яагаад уурын бөмбөлөг үүсдэг вэ?",
+            "opts": [
+              "Молекулууд таталцлаас салж хий болж тэлснээс",
+              "Агаар доороос орсноос"
+            ],
+            "correct": 0,
+            "explain": "Доторх уурын даралт гадна даралттай тэнцэнэ."
+          },
+          {
+            "q": "Десублимаци (хий → хатуу) экзотерм мөн үү?",
+            "opts": [
+              "Тийм, хамгийн их холбоо шууд үүсдэг тул",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Их хэмжээний дулаан ялгаруулна."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "3. [9.1.1.1 • Сонгох] 100 °C уураар түлэгдэх нь 100 °C буцалсан усаар түлэгдэхээс ХАМААГҮЙ АЮУЛТАЙ байдгийг МКО-оор хэрхэн учирлан тайлбарлах вэ?",
+        "options": [
+          "Уур нь хүчиллэг химийн бодис тул",
+          "100 °C уур арьсан дээр хүрмэгц эхлээд 100 °C ус болж ЭКЗОТЕРМИЙН конденсац хийхдээ асар их потенциал энергиэ (нууц дулаан) нэмж ялгаруулдаг, дараа нь 100 °C → 37 °C болж дахин дулаан өгдөг тул",
+          "Уурын температур 500 °C байдаг тул",
+          "Ус арьсыг хөргөдөг тул"
+        ],
+        "correct": 1,
+        "explain": "Уур ба ус ижил 100 °C буюу ижил кинетик энергитэй ч, уур конденсацлагдахдаа грам бүрд 2260 Ж нэмэлт потенциал энергиэ ялгаруулдаг.",
+        "inlineTheory": {
+          "title": "Уурын түлэлтийн МКО тайлбар",
+          "content": "100°C уур → <b>100°C ус (+2260 Ж/г экзотерм!)</b> → 37°C ус (+263 Ж/г). Нийт ~9.5 дахин их дулаан арьсанд өгнө."
+        },
+        "remediation": [
+          {
+            "q": "100 °C уур ба 100 °C усны молекулуудын дундаж КИНЕТИК энерги тэнцүү юу?",
+            "opts": [
+              "Тийм, температур ижил тул E_k тэнцүү",
+              "Үгүй, уурынх 100 дахин их"
+            ],
+            "correct": 0,
+            "explain": "Температур бол E_k-ийн хэмжүүр."
+          },
+          {
+            "q": "Тэгвэл яагаад уур илүү их дулаан өгдөг вэ?",
+            "opts": [
+              "Учир нь уур нь конденсацлагдах үед ялгардаг илүүдэл ПОТЕНЦИАЛ энергитэй",
+              "Учир нь уур хүнд"
+            ],
+            "correct": 0,
+            "explain": "E_p-ийн зөрүү нь 2260 Ж/г."
+          },
+          {
+            "q": "Конденсац нь эндотерм уу, экзотерм уу?",
+            "opts": [
+              "Экзотерм",
+              "Эндотерм"
+            ],
+            "correct": 0,
+            "explain": "Дулаан ялгаруулна."
+          },
+          {
+            "q": "Гал тогоонд буцалж буй тогооны тагийг онгойлгохдоо яагаад өөрөөсөө гадагш нээх ёстой вэ?",
+            "opts": [
+              "Таг угаахын тулд",
+              "Халуун уур нүүр, гар руу цохиж конденсацын хүнд түлэлт үүсгэхээс сэргийлж"
+            ],
+            "correct": 1,
+            "explain": "Аюулгүй ажиллагааны чухал дүрэм."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "4. [9.1.1.1 • Сонгох] Хөргөлтийн үед яагаад шүүгдэхгүй цэвэр ус 0 °C-т хөлдөх үедээ температур нь ХЭСЭГ ХУГАЦААНД 0 °C-т тогтдог вэ?",
+        "options": [
+          "Мөс дулаан шингээдэг тул",
+          "Учир нь молекулууд талст оронт торонд орохдоо потенциал энергиэ алдаж дулаан (экзотерм) ялгаруулдаг бөгөөд энэ ялгарсан дулаан нь орчин руу алдах дулааныг нөхөж E_k-г бууруулахгүй барьдаг",
+          "Хөргөгч 0 °C-т унтардаг тул",
+          "Усны молекулууд 0 °C-т алга болдог тул"
+        ],
+        "correct": 1,
+        "explain": "Хэрэв экзотерм дулаан ялгардаггүй байсан бол температур тасралтгүй доошлох байсан. Ялгарч буй хөлдөлтийн дулаан нь температурыг түр тогтмол барина.",
+        "inlineTheory": {
+          "title": "Хөлдөлтийн плато (тэгш хэсэг)",
+          "content": "<b>Орчинд алдах дулаан = Хөлдөлтөөр ялгарах E_p дулаан</b> → Иймд E_k буюу T тогтмол 0°C!"
+        },
+        "remediation": [
+          {
+            "q": "Бүх ус бүрэн мөс болж дуусмагц температур яах вэ?",
+            "opts": [
+              "Үргэлж 0 °C байна",
+              "Дахин буурч эхэлнэ (жишээ нь -10 °C)"
+            ],
+            "correct": 1,
+            "explain": "Хөлдөлт дуусахад E_p ялгарах нь зогсоно."
+          },
+          {
+            "q": "Талст оронт тор үүсгэхэд молекулуудын байрлал ямар болох вэ?",
+            "opts": [
+              "Эмх цэгцтэй, тодорхой зайд бэхлэгдэнэ",
+              "Эмх замбараагүй ниснэ"
+            ],
+            "correct": 0,
+            "explain": "Хатуу төлөв үүснэ."
+          },
+          {
+            "q": "Давстай ус 0 °C-аас доош (-5 °C гэх мэт) хөлддөг нь яагаад вэ?",
+            "opts": [
+              "Давсны ионууд усны молекулыг талст үүсгэхэд саад болдог тул",
+              "Давс халуун тул"
+            ],
+            "correct": 0,
+            "explain": "Өвлийн зам дээр давс цацдаг шалтгаан!"
+          },
+          {
+            "q": "Энэ процесс экзотерм болохыг юугаар баталж болох вэ?",
+            "opts": [
+              "Сарны гэрлээр",
+              "Температур буурахгүй түр тогтож дулаан ялгарч байгаагаар"
+            ],
+            "correct": 1,
+            "explain": "Дулаан ялгараагүй бол шууд унах байсан."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "9.1.1.1",
+        "type": "match",
+        "text": "5. [9.1.1.1 • Харгалзуулах] МКО ба Энергийн нарийн 4 асуултыг зөв учирлалтай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Хайлах үед температур тогтмол байх шалтгаан",
+            "right": "Өгсөн дулаан таталцлыг сулруулах E_p-д орж, E_k өсөхгүй"
+          },
+          {
+            "left": "Өндөр ууланд ус 100 °C хүрэхгүй ~88 °C-т буцлах",
+            "right": "Агаарын даралт бага тул молекулууд тасарч гарах саад багасна"
+          },
+          {
+            "left": "Өглөө зүлэг цантах (хий → хатуу) экзотерм байх",
+            "right": "Агаарын уур шууд талст болж их E_p дулаан орчинд ялгаруулна"
+          },
+          {
+            "left": "Хатуу шилэн дэх цахиурын диоксидын диффузи маш удаан",
+            "right": "Атомууд маш хүчтэй холбоонд баригдсан, хэлбэлзэх зай бага"
+          }
+        ],
+        "explain": "Даралт, таталцлын хүч, E_k/E_p шилжилт нь төлвийн бүх үзэгдлийг учирлан тайлбарладаг.",
+        "inlineTheory": {
+          "title": "Даралт ба Буцлах цэг",
+          "content": "Агаарын даралт буурахад (уул) шингэний гадаргуу дээрх даралт багасаж, молекулууд бага температурт хий рүү тасарч гардаг."
+        },
+        "remediation": [
+          {
+            "q": "Даралтын тогоонд (скороварка) хоол яагаад хурдан болдог вэ?",
+            "opts": [
+              "Даралт их тул ус 100 °C-аас дээш (~120 °C) буцалж хоолыг хурдан болгоно",
+              "Ус хөлддөг тул"
+            ],
+            "correct": 0,
+            "explain": "Өндөр даралт → өндөр буцлах цэг."
+          },
+          {
+            "q": "Хөвсгөл эсвэл Отгонтэнгэр уулын оройд цай буцалгахад яах вэ?",
+            "opts": [
+              "100 °C-аас доош температурт буцална",
+              "200 °C-т буцална"
+            ],
+            "correct": 0,
+            "explain": "Агаарын даралт бага."
+          },
+          {
+            "q": "Хайлах ба буцлах аль нь ч эндотерм мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хоёулаа E_p нэмэгдүүлдэг"
+            ],
+            "correct": 1,
+            "explain": "Хоёулаа дулаан шингээнэ."
+          },
+          {
+            "q": "Ямар ч төлвийн шилжилтийн үед нийт масс өөрчлөгддөг үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй, битүү саванд масс тогтмол хадгалагдана"
+            ],
+            "correct": 1,
+            "explain": "Масс хадгалагдах хууль."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "9.1.1.1",
+        "type": "mcq",
+        "text": "6. [9.1.1.1 • Сонгох] 20 °C-т байгаа шингэн галли (Ga) металлыг гартаа барихад (биеийн температур 37 °C) хайлдаг (Ga-ийн хайлах цэг 29.8 °C). Үүнийг МКО ба экзо/эндотермээр хэрхэн тайлбарлах вэ?",
+        "options": [
+          "Галли нь хүний гарнаас дулаан шингээж (эндотерм), 29.8 °C хүрмэгц атомууд талст оронт тороо эвдэх хангалттай хурдтай болж шингэн төлөвт шилждэг",
+          "Гар хүйтэн учраас галли хөлддөг",
+          "Галлийн атомууд устдаг",
+          "Галли гарнаас химийн урвалд орж ууршдаг"
+        ],
+        "correct": 0,
+        "explain": "37 °C > 29.8 °C тул галли гарнаас дулаан авч (гар сэрүүцнэ — эндотерм), талстын холбоог сулруулан шингэн болдог.",
+        "inlineTheory": {
+          "title": "Гар дээр хайлдаг галли (Ga)",
+          "content": "Талст тор эвдрэхэд гарнаас дулаан авдаг тул галли хайлах үед алга сэрүүцэж мэдрэгдэнэ."
+        },
+        "remediation": [
+          {
+            "q": "Галли гарт хайлах нь экзотерм уу, эндотерм уу?",
+            "opts": [
+              "Эндотерм (гарнаас дулаан шингээнэ)",
+              "Экзотерм"
+            ],
+            "correct": 0,
+            "explain": "Хатуу → шингэн дулаан авна."
+          },
+          {
+            "q": "Хайлсан галлиг 15 °C ширээн дээр тавивал яах вэ?",
+            "opts": [
+              "Ууршина",
+              "Орчинд дулаан ялгаруулж (экзотерм) буцаж хатуу болно"
+            ],
+            "correct": 1,
+            "explain": "15 °C < 29.8 °C тул хөлдөнө."
+          },
+          {
+            "q": "Галлийн атомууд хайлсны дараа шингэн дотор ямар хөдөлгөөнтэй байх вэ?",
+            "opts": [
+              "Нисэж алга болно",
+              "Бие биеийнхээ дээгүүр гулсаж шилжинэ"
+            ],
+            "correct": 1,
+            "explain": "Шингэн төлөв."
+          },
+          {
+            "q": "29.8 °C-т галли хайлж байх зуур температур нь яах вэ?",
+            "opts": [
+              "Бүрэн хайлж дуустал 29.8 °C тогтмол байна",
+              "Шууд 100 °C болно"
+            ],
+            "correct": 0,
+            "explain": "Хайлах цэг дээр T тогтмол."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "7. [9.1.1.2 • Сонгох] Шингэн болон хий дэх жижиг хэсгүүд тасралтгүй хөдөлдөг болохыг БРОУНЫ ХӨДӨЛГӨӨНӨӨР нотлох туршилтын хамгийн зөв аргачлал аль нь вэ?",
+        "options": [
+          "Саванд том чулуу хийж хөдлөх эсэхийг харах",
+          "Усанд нарийн цэцгийн тоос (эсвэл шилэн хоргонд утаа) хийж микроскопоор ширхгийн замыг зурж ажиглах, дараа нь температурыг өсгөн хөдөлгөөн ширүүсэхийг баталгаажуулах",
+          "Зөвхөн усыг энгийн нүдээр хараад суух",
+          "Халбагаар хурдан хутгаж эргүүлэг үүсгэх"
+        ],
+        "correct": 1,
+        "explain": "Микроскопоор хөдөлгөөнгүй усан дахь жижиг тоос эсвэл утааны ширхгийн зигзаг замыг бүртгэж, температур өсөхөд хурдсахыг харуулах нь Броуны хөдөлгөөний бүрэн нотолгоо юм.",
+        "inlineTheory": {
+          "title": "Броуны туршилтын нотолгоо",
+          "content": "1. Амьгүй жижиг тоос/утаа авах<br>2. Механик хөдөлгөөнгүй (салхигүй, хутгахгүй) байлгах<br>3. Микроскопоор зигзаг зам + <b>T ↑ → хурд ↑</b>-ийг батлах"
+        },
+        "remediation": [
+          {
+            "q": "Броуны хөдөлгөөний туршилтад яагаад амьд нян биш, цэцгийн тоос эсвэл утаа авдаг вэ?",
+            "opts": [
+              "Амьд биет өөрөө сэлдэг бол амьгүй ширхэг зөвхөн молекулд мөргөгдөж хөдөлдөг тул",
+              "Амьд нян харагддаггүй тул"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр физик мөргөлдөөнийг нотлохын тулд амьгүй тоос авна."
+          },
+          {
+            "q": "Микроскоп дээр яагаад шилэн тагийг битүү тавих ёстой вэ?",
+            "opts": [
+              "Гэрэл хаахын тулд",
+              "Агаарын урсгал болон ууршилтаас үүсэх урсгалыг хаахын тулд"
+            ],
+            "correct": 1,
+            "explain": "Гадны урсгал туршилтыг будилуулна."
+          },
+          {
+            "q": "Энэ туршилтаар бид юуны хөдөлгөөнийг шууд бусаар нотолж байна вэ?",
+            "opts": [
+              "Нүдэнд үл үзэгдэх ус болон хийн молекулуудын тасралтгүй хөдөлгөөнийг",
+              "Зөвхөн гэрлийн хурдыг"
+            ],
+            "correct": 0,
+            "explain": "Үл үзэгдэх молекулын мөргөлдөөний ул мөр."
+          },
+          {
+            "q": "Хөргөсөн усанд Броуны хөдөлгөөн хэрхэн өөрчлөгдөх вэ?",
+            "opts": [
+              "Удааширна",
+              "Хурдасна"
+            ],
+            "correct": 0,
+            "explain": "Молекулын хурд багасна."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "9.1.1.2",
+        "type": "fill",
+        "text": "8. [9.1.1.2 • Нөхөх] Практикт диффузийн хурдыг ЗОРИУДААР ӨӨРЧЛӨХ (хурдасгах эсвэл удаашруулах) тохирох аргыг нөхнө үү.",
+        "segments": [
+          "1) Эмийн бодисыг цусанд маш хурдан тараах шаардлагатай үед ",
+          {
+            "blankId": 0,
+            "options": [
+              "хөлдөөсөн том шахмалаар",
+              "жижиг молекултай уусгагчид уусгаж эсвэл тарилгаар",
+              "хатуу хальсаар бүрж"
+            ],
+            "correct": "жижиг молекултай уусгагчид уусгаж эсвэл тарилгаар"
+          },
+          " өгдөг.<br>2) Сүү, хүнсийг муудаж исэх (бактерийн бохирдлын диффузи) хурдыг удаашруулахын тулд ",
+          {
+            "blankId": 1,
+            "options": [
+              "зуухны дэргэд тавих",
+              "задгай орхих",
+              "хөргөгчид (температур бууруулах)"
+            ],
+            "correct": "хөргөгчид (температур бууруулах)"
+          },
+          " аргыг сонгоно.<br>3) Цайг хурдан хандлахын тулд ",
+          {
+            "blankId": 2,
+            "options": [
+              "хүйтэн ус ба бүхэл мөчир",
+              "битүү мөс",
+              "буцалсан халуун ус ба жижиглэсэн навч"
+            ],
+            "correct": "буцалсан халуун ус ба жижиглэсэн навч"
+          },
+          " ашиглана."
+        ],
+        "explain": "Диффузийг хурдасгах: температур өсгөх, жижиг хэсэг/талбай багасгах, шингэн/хий төлөв сонгох; удаашруулах: хөргөх, битүүмжлэх.",
+        "inlineTheory": {
+          "title": "Диффузийг удирдах 4 хөшүүрэг",
+          "content": "• <b>Температур</b> (халаах ↑ / хөргөх ↓)<br>• <b>Масс ба Хэмжээ</b> (жижиг ↑ / том ↓)<br>• <b>Гадаргуугийн талбай</b> (нунтаглах ↑)<br>• <b>Төлөв</b> (хий &gt; шингэн &gt; хатуу)"
+        },
+        "remediation": [
+          {
+            "q": "Уушгиар дамждаг мэдээ алдуулагч хий яагаад шингэн эмээс хурдан үйлчилдэг вэ?",
+            "opts": [
+              "Хийн төлөвт диффузи хамгийн хурдан тул",
+              "Хий хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Хийн диффузи секундэд явагдана."
+          },
+          {
+            "q": "Хүнсний ногоог хурдан давслахын тулд яах нь зөв бэ?",
+            "opts": [
+              "Нимгэн хэрчиж, бүлээн давстай усанд хийх",
+              "Бүхлээр нь мөсөнд хийх"
+            ],
+            "correct": 0,
+            "explain": "Гадаргуугийн талбай ба температур өсгөнө."
+          },
+          {
+            "q": "Хөргөгч нь зөвхөн бактерийг биш, хүнсэнд үнэр шингэх диффузийг ч удаашруулах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, бүх молекулын хөдөлгөөн удааширна"
+            ],
+            "correct": 1,
+            "explain": "Бага температурт диффузи удаан."
+          },
+          {
+            "q": "Хагас нэвтрүүлэх мембранаар шүүх (диализ) эмчилгээнд ямар бодис гадагшилдаг вэ?",
+            "opts": [
+              "Том эсүүд",
+              "Жижиг молекултай хорт бодис, давс (том уураг, цусны эс үлдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "Жижиг хэмжээтэй хэсэг хурдан диффузлэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "9. [9.1.1.2 • Сонгох] Үйлдвэрт ган эдлэлийн гадаргууг бат бөх болгохын тулд гаднаас нь нүүрстөрөгчийн атомуудыг төмөр рүү диффузлэн оруулдаг (цементаци). Гэвч тасалгааны температурт энэ процесс 100 жил шаардана. Инженер ямар аргыг сонговол диффузийг хэдэн цагт хийж чадах вэ?",
+        "options": [
+          "Температурыг ~900 °C хүртэл өсгөх (атомуудын хэлбэлзэл эрчимжиж нүүрстөрөгч төмрийн оронт тор руу хурдан нэвчинэ)",
+          "Ганг усанд дүрэх",
+          "Нүүрстөрөгчийн оронд том чулуу тавих",
+          "Ганг -50 °C-т хөлдөөх"
+        ],
+        "correct": 0,
+        "explain": "Хатуу төлөв дэх диффузи температурт маш мэдрэг. 900 °C хүртэл халааснаар хайлуулахгүйгээр атомуудын дулааны энергийг өсгөж диффузийг олон мянга дахин хурдасгадаг.",
+        "inlineTheory": {
+          "title": "Металлургийн диффузи",
+          "content": "Хатуу биеийг хайлах цэгээс нь доош өндөр температурт халааснаар гадаргуугийн диффузийг хурдасгаж ганг хатуурүүлдэг."
+        },
+        "remediation": [
+          {
+            "q": "Нүүрстөрөгч (C, M=12) ба Вольфрам (W, M=184) хоёрын аль нь төмрийн тор руу хурдан диффузлэгдэх вэ?",
+            "opts": [
+              "Нүүрстөрөгч — жижиг хэмжээ ба бага масстай тул",
+              "Вольфрам"
+            ],
+            "correct": 0,
+            "explain": "Жижиг атом завсраар хялбар орно."
+          },
+          {
+            "q": "Яагаад ганг хайлуулж 1600 °C болгохгүйгээр 900 °C-т барьдаг вэ?",
+            "opts": [
+              "1600 °C-т диффузи зогсдог тул",
+              "Эдлэлийн хэлбэрийг алдагдуулахгүйгээр зөвхөн гадаргууд нь диффузи явуулахын тулд"
+            ],
+            "correct": 1,
+            "explain": "Хэлбэрээ хадгалсан гадаргуугийн боловсруулалт."
+          },
+          {
+            "q": "Хөргөхөд нүүрстөрөгчийн атомууд төмрийн дотроос буцаад гарчихдаг уу?",
+            "opts": [
+              "Үгүй, хүйтэнд хатуу диффузи зогсох шахам удааширч гацаж үлдэнэ",
+              "Тийм, бүгд гарна"
+            ],
+            "correct": 0,
+            "explain": "Тасалгааны температурт гацна."
+          },
+          {
+            "q": "Энэ жишээнд диффузийг өөрчлөх аль хөшүүргийг ашигласан бэ?",
+            "opts": [
+              "Ус",
+              "Температур ба жижиг атомын хэмжээ"
+            ],
+            "correct": 1,
+            "explain": "T өсгөх ба жижиг C атом."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "9.1.1.2",
+        "type": "match",
+        "text": "10. [9.1.1.2 • Харгалзуулах] Практик 4 зорилгод диффузийн хурдыг өөрчлөх ХАМГИЙН ТОХИРОХ аргыг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Бөөр орлуулах (гемодиализ) аппаратаар цуснаас хорт бодис шүүх",
+            "right": "Жижиг молекулууд (мочевин) хурдан нэвчиж, том уураг үлдэх сүвтэй мембран сонгох"
+          },
+          {
+            "left": "Хот дотор байгалийн хий (метан) алдагдлыг хурдан мэдрүүлэх",
+            "right": "Үнэргүй метанд хурдан диффузлэгддэг хурц үнэртэй дэгдэмхий бодис (меркаптан) холих"
+          },
+          {
+            "left": "Эмийн капсулыг ходоодонд биш, гэдсэнд удаан уусгах",
+            "right": "Том полимер бүрхүүл хийж диффузийг сааруулах"
+          },
+          {
+            "left": "Химийн урвалын хурдыг шингэн дотор нэмэгдүүлэх",
+            "right": "Температурыг өсгөж, бодисыг жижиглэн урвалжуулагчийн диффузийг хурдасгах"
+          }
+        ],
+        "explain": "Анагаах ухаан, аюулгүй байдал, химийн технологид диффузийг зориудаар хурдасгах ба сааруулах аргуудыг өргөн ашигладаг.",
+        "inlineTheory": {
+          "title": "Инженерийн шийдэл",
+          "content": "Заримдаа бидэнд <b>удаан</b> диффузи (эмийн бүрхүүл, хүнс хадгалах), заримдаа <b>хурдан</b> диффузи (хий алдалтын дохио, диализ) хэрэгтэй!"
+        },
+        "remediation": [
+          {
+            "q": "Байгалийн хий (CH₄) өөрөө ямар үнэртэй вэ?",
+            "opts": [
+              "Өнгөгүй, үнэргүй тул аюулгүй байдлын үүднээс үнэр оруулагч нэмдэг",
+              "Сармисны үнэртэй"
+            ],
+            "correct": 0,
+            "explain": "Үнэр оруулагч хурдан диффузлэгдэж анхааруулдаг."
+          },
+          {
+            "q": "Яагаад удаан үйлчилгээтэй (12 цагийн) эм болон капсулыг зажилж уухыг хориглодог вэ?",
+            "opts": [
+              "Зажилбал бүрхүүл эвдэрч эм нэг дор хурдан диффузлэгдэж хордуулах эрсдэлтэй",
+              "Амттай тул"
+            ],
+            "correct": 0,
+            "explain": "Том бүрхүүл диффузийг зохицуулдаг."
+          },
+          {
+            "q": "Гемодиализд яагаад улаан эс мембранаар гарч алдагддаггүй вэ?",
+            "opts": [
+              "Улаан эс хүнд металл тул",
+              "Улаан эс нүх сүвнээс хэтэрхий том тул"
+            ],
+            "correct": 1,
+            "explain": "Хэмжээний ялгаагаар шүүнэ."
+          },
+          {
+            "q": "Ууссан бодисыг хөдөлгөөнт уусмалд хутгах нь диффузийн замыг яах вэ?",
+            "opts": [
+              "Уртасгана",
+              "Богиносгож жигд холилтыг хурдасгана"
+            ],
+            "correct": 1,
+            "explain": "Конвекц + диффузи."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "11. [9.1.1.2 • Сонгох] Зарим хүмүүс «Өндөр уулын оройд цэвэр ус 100 °C-т биш 88 °C-т буцалдаг бол цай хийхэд яагаад тэгш газраас удаан хандлагддаг вэ?» гэж асуужээ. Зөв тайлбар аль нь вэ?",
+        "options": [
+          "Ууланд цайны навч ургадаггүй",
+          "Буцалсан усны хамгийн дээд температур ердөө 88 °C байгаа тул цайны молекулуудын кинетик энерги ба диффузийн хурд 100 °C-аас бага байна",
+          "Ууланд диффузи эсрэгээрээ явагддаг",
+          "88 °C ус 100 °C-аас халуун"
+        ],
+        "correct": 1,
+        "explain": "Ус 88 °C-т буцалж байгаа ч молекулын дундаж кинетик энерги 100 °C-аас бага тул навчнаас өнгө, амт уусах диффузи болон буцлалт удаан явагддаг.",
+        "inlineTheory": {
+          "title": "Төлөв + Диффузийн уялдаа",
+          "content": "Буцалж харагдах нь биш, <b>бодит температур (°C)</b> нь молекулын хурд ба диффузийн хурдыг тодорхойлдог!"
+        },
+        "remediation": [
+          {
+            "q": "88 °C ба 100 °C буцалж буй усны аль нь өндөр кинетик энергитэй вэ?",
+            "opts": [
+              "100 °C ус",
+              "88 °C ус"
+            ],
+            "correct": 0,
+            "explain": "100 > 88."
+          },
+          {
+            "q": "Ууланд цайгаа илүү хурдан, сайн хандлахын тулд ямар сав ашиглаж болох вэ?",
+            "opts": [
+              "Өргөн хүйтэн таваг",
+              "Даралтын таглаатай сав (буцлах цэгийг 100 °C болгох)"
+            ],
+            "correct": 1,
+            "explain": "Даралт нэмснээр температур өснө."
+          },
+          {
+            "q": "Цайны навчийг нунтаглах (хэмжээг багасгах) нь хандлах хурдад яаж нөлөөлөх вэ?",
+            "opts": [
+              "Талбай ихсэж диффузи хурдасна",
+              "Удааширна"
+            ],
+            "correct": 0,
+            "explain": "Нунтаг цай хурдан хандлагддаг."
+          },
+          {
+            "q": "Энэ бодлого 9.1.1.1 болон 9.1.1.2-ыг хоёуланг нь холбож байна уу?",
+            "opts": [
+              "Тийм, буцлах цэг (төлөв) ба диффузийн хурд",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Цогц мэдлэгийн жишээ."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "9.1.1.2",
+        "type": "mcq",
+        "text": "12. [9.1.1.2 • Сонгох] Үнэлгээний нэгж 1 (Бодисын төлөв)-ийн нэгдсэн дүгнэлт: Молекул кинетикийн онолоор ТӨЛВИЙН ШИЛЖИЛТ ба ДИФФУЗИ хоёрын нийтлэг үндэс нь юу вэ?",
+        "options": [
+          "Температур жижиг хэсэгт нөлөөлдөггүй",
+          "Бүх бодис цул, тасралтгүй бүтэцтэй",
+          "Бодис бүр жижиг хэсгээс тогтож, тэдгээр нь тасралтгүй дулааны хөдөлгөөнд орших бөгөөд температур, масс, таталцлын хүч нь бодисын бүх физик төлөв ба тархалтыг удирддаг",
+          "Зөвхөн хий л жижиг хэсгээс тогтоно"
+        ],
+        "correct": 2,
+        "explain": "Жижиг хэсгийн тасралтгүй хөдөлгөөн, харилцан таталцал ба кинетик энерги нь төлвийн шилжилт, Броуны хөдөлгөөн, диффузийг бүгдийг нь нэгдмэл онолоор тайлбарладаг.",
+        "inlineTheory": {
+          "title": "9.1.1 — Нэгдсэн дүгнэлт",
+          "content": "МКО = <b>Төлвийн шилжилт (E_k, E_p, Экзо/Эндо) + Броуны хөдөлгөөн + Диффузи (T, M, Хэмжээ)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Жижиг хэсэг тасралтгүй хөдөлдөгийг шууд баталдаг 2 үзэгдэл аль нь вэ?",
+            "opts": [
+              "Диффузи ба Броуны хөдөлгөөн",
+              "Зэврэлт ба шаталт"
+            ],
+            "correct": 0,
+            "explain": "МКО-ын хоёр гол туршилтын баталгаа."
+          },
+          {
+            "q": "Температур өсөхөд аль аль нь хурдасдаг вэ?",
+            "opts": [
+              "Бүгд удааширна",
+              "Ууршилт, Броуны хөдөлгөөн ба Диффузи бүгд хурдасна"
+            ],
+            "correct": 1,
+            "explain": "Кинетик энерги өсөх тул бүх дулааны процесс хурдасна."
+          },
+          {
+            "q": "Ижил температурт хөнгөн ба хүнд хийн аль нь хурдан тархах вэ?",
+            "opts": [
+              "Хүнд хий",
+              "Хөнгөн хий (бага масстай)"
+            ],
+            "correct": 1,
+            "explain": "Масс бага = хурд их."
+          },
+          {
+            "q": "Экзотермийн шилжилтэд потенциал энерги яадаг вэ?",
+            "opts": [
+              "Буурч дулаан ялгаруулна",
+              "Өсөж дулаан авна"
+            ],
+            "correct": 0,
+            "explain": "Холбоо үүсэхэд E_p буурна."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "9-р анги: Бодисын төлөв (Үнэлгээний нэгж 1)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 48`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 48) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+const G9L1 = {
+  ice: {
+    title: "🧊 -15 °C Мөс (Хатуу төлөв)",
+    desc: "Молекулууд талст оронт торонд маш нягт, таталцах хүч хамгийн их тул зөвхөн байрандаа хэлбэлзэнэ.",
+    energy: "Кинетик энерги (E_k): Бага • Потенциал энерги (E_p): Хамгийн бага",
+    pts: [[90,45],[120,45],[150,45],[180,45],[90,75],[120,75],[150,75],[180,75]], col: "#38bdf8"
+  },
+  melt: {
+    title: "🌡️ 0 °C Хайлах (Хатуу → Шингэн • Эндотерм)",
+    desc: "Температур 0 °C хэвээр байх ч авсан дулаан нь талст холбоог сулруулахад зарцуулагдана.",
+    energy: "Кинетик энерги (E_k): Тогтмол • Потенциал энерги (E_p): Өсөж байна (+334 кЖ/кг)",
+    pts: [[80,50],[115,44],[152,54],[188,46],[92,82],[130,76],[168,84],[202,75]], col: "#fbbf24"
+  },
+  liquid: {
+    title: "💧 50 °C Ус (Шингэн төлөв)",
+    desc: "Жижиг хэсгүүд бие биеийнхээ дээгүүр гулсаж хурдан шилжинэ. Температур өсөхийн хэрээр хурд өснө.",
+    energy: "Кинетик энерги (E_k): Өсөж байна • Потенциал энерги (E_p): Дунд зэрэг",
+    pts: [[65,65],[105,82],[145,58],[185,78],[225,62],[90,98],[160,96],[210,92]], col: "#2dd4bf"
+  },
+  boil: {
+    title: "♨️ 100 °C Буцлах (Шингэн → Хий • Эндотерм)",
+    desc: "Температур 100 °C тогтмол. Өгсөн дулаан нь молекулуудыг таталцлаас БҮРЭН салгахад зарцуулагдана.",
+    energy: "Кинетик энерги (E_k): Тогтмол • Потенциал энерги (E_p): Огцом өснө (+2260 кЖ/кг)",
+    pts: [[55,88],[115,92],[175,85],[235,90],[85,35],[165,28],[220,42],[255,65]], col: "#fb7185"
+  },
+  gas: {
+    title: "💨 120 °C Уур (Хий төлөв)",
+    desc: "Таталцлаас бүрэн чөлөөлөгдсөн молекулууд сав дүүрэн маш хурдан, эмх замбараагүй ниснэ.",
+    energy: "Кинетик энерги (E_k): Хамгийн их • Потенциал энерги (E_p): Хамгийн их",
+    pts: [[40,25],[130,38],[240,22],[75,95],[185,72],[265,98],[110,60],[215,48]], col: "#c084fc"
+  }
+};
+
+function runG9Lab1(key) {
+  const d = G9L1[key];
+  if (!d) return;
+  document.querySelectorAll('.g9l1-btn').forEach(b => b.className = 'g9l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left');
+  const active = document.getElementById('g9l1-' + key);
+  if (active) active.className = 'g9l1-btn p-2.5 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left shadow-sm';
+  document.getElementById('g9l1-title').textContent = d.title;
+  document.getElementById('g9l1-desc').textContent = d.desc;
+  document.getElementById('g9l1-energy').textContent = d.energy;
+  let svg = `<rect x="20" y="12" width="260" height="106" rx="12" fill="rgba(15,23,42,0.5)" stroke="#475569" stroke-width="1.5"/>`;
+  d.pts.forEach(([x, y]) => {
+    svg += `<circle cx="${x}" cy="${y}" r="9" fill="${d.col}" opacity="0.9"/>`;
+  });
+  document.getElementById('g9l1-svg').innerHTML = svg;
+}
+
+// Lab 2 Brownian motion live canvas
+let brownianStarted = false;
+function initG9Lab2() {
+  if (brownianStarted) return;
+  const cvs = document.getElementById('g9l2-canvas');
+  if (!cvs) return;
+  brownianStarted = true;
+  const ctx = cvs.getContext('2d');
+  const mols = Array.from({length: 42}, () => ({
+    x: Math.random() * 340 + 10, y: Math.random() * 170 + 10,
+    vx: (Math.random() - 0.5) * 3, vy: (Math.random() - 0.5) * 3
+  }));
+  const pollen = { x: 180, y: 95, trail: [{x: 180, y: 95}] };
+  function tick() {
+    const tScale = Number((document.getElementById('g9l2-temp') || {value: 2}).value) * 0.7;
+    ctx.clearRect(0, 0, 360, 190);
+    mols.forEach(m => {
+      m.x += m.vx * tScale; m.y += m.vy * tScale;
+      if (m.x < 5 || m.x > 355) m.vx *= -1;
+      if (m.y < 5 || m.y > 185) m.vy *= -1;
+      const dx = pollen.x - m.x, dy = pollen.y - m.y;
+      if (dx*dx + dy*dy < 225) {
+        pollen.x = Math.max(20, Math.min(340, pollen.x + m.vx * 2.2 * tScale));
+        pollen.y = Math.max(20, Math.min(170, pollen.y + m.vy * 2.2 * tScale));
+        m.vx *= -1; m.vy *= -1;
+      }
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(m.x, m.y, 2.8, 0, Math.PI * 2); ctx.fill();
+    });
+    pollen.trail.push({x: pollen.x, y: pollen.y});
+    if (pollen.trail.length > 90) pollen.trail.shift();
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    pollen.trail.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.stroke();
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.arc(pollen.x, pollen.y, 11, 0, Math.PI * 2); ctx.fill();
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+const G9L3 = {
+  nh3_hcl: `<div class="font-extrabold text-emerald-300 text-sm">🧪 NH₃ (M=17) + HCl (M=36.5) → NH₄Cl (цагаан цагираг)</div><p class="text-xs sm:text-sm text-slate-300">Хөнгөн аммиак (NH₃) нь хүнд давсны хүчлээс ~1.47 дахин хурдан диффузлэгддэг тул цагаан цагираг хоолойн <b>HCl талд ойр</b> үүснэ.</p><svg viewBox="0 0 360 64" class="w-full bg-slate-800 rounded-xl p-1"><rect x="20" y="16" width="320" height="24" rx="6" fill="rgba(148,163,184,0.15)" stroke="#94a3b8"/><circle cx="28" cy="28" r="8" fill="#38bdf8"/><circle cx="332" cy="28" r="8" fill="#fb7185"/><line x1="235" y1="12" x2="235" y2="44" stroke="#ffffff" stroke-width="5"/><text x="235" y="57" text-anchor="middle" fill="#fde047" font-size="9" font-weight="bold">NH₄Cl (HCl талд ойр!)</text></svg>`,
+  kmno4_temp: `<div class="font-extrabold text-amber-300 text-sm">🌡️ KMnO₄ усанд тархах: 10 °C vs 70 °C</div><p class="text-xs sm:text-sm text-slate-300">70 °C халуун усанд ус болон KMnO₄ ионууд илүү их кинетик энергитэй тул <b>10 °C-аас 5–8 дахин хурдан</b> жигд ягаан болно.</p>`,
+  size: `<div class="font-extrabold text-sky-300 text-sm">📏 Агар гель дэх хэмжээ ба массын нөлөө</div><p class="text-xs sm:text-sm text-slate-300">Жижиг шар будаг (M=352) нь том хүнд хөх будагнаас (M=796) 24 цагийн дотор <b>илүү хол зайд</b> нэвчин тархдаг.</p>`
+};
+
+function runG9Lab3(key) {
+  document.querySelectorAll('.g9l3-btn').forEach(b => b.className = 'g9l3-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold');
+  const active = document.getElementById('g9l3-' + key);
+  if (active) active.className = 'g9l3-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold';
+  document.getElementById('g9l3-stage').innerHTML = G9L3[key] || '';
+}
+
+function calcG9Lab4() {
+  const s = Number(document.getElementById('g9l4-state').value);
+  const t = Number(document.getElementById('g9l4-temp').value);
+  const m = Number(document.getElementById('g9l4-mass').value);
+  const score = (s * t * m).toFixed(1);
+  let txt = `Харьцангуй диффузийн хурд: ${score}× — `;
+  if (score >= 20) txt += "Маш хурдан! (Хий/Халуун/Хөнгөн нөхцөл)";
+  else if (score >= 3) txt += "Дунд зэргийн хурдтай.";
+  else txt += "Маш удаан! (Хүйтэн эсвэл Хатуу/Хүнд молекул)";
+  document.getElementById('g9l4-out').textContent = txt;
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "9-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "9-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "9-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runG9Lab1('ice'); initG9Lab2(); runG9Lab3('nh3_hcl'); calcG9Lab4(); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

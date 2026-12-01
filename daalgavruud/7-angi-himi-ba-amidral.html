@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-р анги: Хими ба амьдрал - Хөрсний шинж чанар, pH ба Бохирдол</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .main-tab-btn.active {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 4px 12px -2px rgba(5, 150, 105, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .trans-btn.active {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -3px rgba(5, 150, 105, 0.4);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+  <!-- ДЭЭД ГАРЧИГ БА СУРАГЧИЙН МЭДЭЭЛЭЛ -->
+  <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-emerald-100 text-xs font-bold mb-1.5">
+          <span>7-р анги • Хими ба амьдрал</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 4: Хөрс ба ургамал</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Хөрсний найрлага, pH орчин ба Бохирдлоос хамгаалах нь
+        </h1>
+        <p class="text-xs sm:text-sm text-emerald-100 mt-1">
+          1. Онол ба Виртуал Лаборатори → 2. Ажлын хуудас (Онол + 4 нөхөх даалгавар, бүрэн илгээсний дараа дахин оролдох эрх) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-emerald-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold">Сурагч</span></div>
+        <div class="text-emerald-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 32 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>📖</span>
+        <span>1. Онол ба Лаб</span>
+      </button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span>
+        <span>2. Ажлын хуудас</span>
+      </button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span>
+        <span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБОРАТОРИ -->
+    <section id="section-theory" class="space-y-7">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Хөрсний бүрдэл хэсэг ба Ургамлын өсөлтөд үзүүлэх нөлөө (СҮД 7.4.1.1)
+              </h2>
+              <p class="text-xs text-slate-500">Эрдэс бодис, ус, агаар, ялцруудын харьцаа болон хөрсний pH ургамалд нөлөөлөх нөлөө</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="selectSoilMode('mineral')" id="smbtn-mineral" class="trans-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition">⛰️ Эрдэс ба ялцруур</button>
+            <button onclick="selectSoilMode('ph')" id="smbtn-ph" class="trans-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition">🧪 Хөрсний pH орчин</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-700">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <canvas id="soil-canvas" width="290" height="200" class="rounded-xl bg-slate-950 border border-slate-700 shadow-inner w-full max-w-[290px]"></canvas>
+            <div id="soil-badge-bar" class="mt-2 text-[11px] font-extrabold text-emerald-300 text-center">
+              Хөрсний бүрдэл: 45% эрдэс, 25% ус, 25% агаар, 5% ялцруур (гумус)
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <h3 id="soil-title" class="text-base sm:text-lg font-extrabold text-emerald-300">
+              🌱 Хөрсний бүрдэл ба Ялцрууны үүрэг
+            </h3>
+            <p id="soil-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Хөрс бол дэлхийн өнгөн давхарга бөгөөд ургамлыг ус, эрдэс давсаар хангадаг амьд экосистем юм. Үржил шимтэй хөрсөнд ургамал бэхлэгдэж, үндэс нь чөлөөтэй амьсгалдаг.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-4">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">
+            🧪 Хөрсний pH орчны виртуал лаб
+          </h3>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+            <div class="flex justify-between text-xs font-extrabold text-slate-800">
+              <span>Хөрсний pH түвшин: <span id="soil-ph-label" class="text-emerald-700 text-sm font-extrabold">pH = 6.5 (Сул хүчиллэг / Төгс орчин)</span></span>
+            </div>
+            <input type="range" id="soil-ph-slider" min="4" max="9" step="0.5" value="6.5"
+              oninput="updateSoilPHSim(this.value)"
+              class="w-full accent-emerald-600 cursor-pointer" />
+            <div id="soil-ph-feedback" class="text-xs sm:text-sm font-semibold text-slate-700 bg-white rounded-xl p-3 border border-slate-200">
+              🌱 Энэ pH орчинд төмс, улаан лооль маш сайн ургаж, эрдэс тэжээлийг бүрэн шингээдэг.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 flex justify-end">
+        <button onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Ажлын хуудас (I–IV түвшин × 8 даалгавар) ажиллах →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2-Р ХЭСЭГ: АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Хүчиллэг чанар</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 8 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Найрлага ба рН</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-emerald-700">0 / 8 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Ангилал ба Бохирдол</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-emerald-700">0 / 8 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Ургалт ба Хамгаалалт</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-emerald-700">0 / 8 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                I ТҮВШИН • 8 ДААЛГАВАР
+              </span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1">
+                🔄 Энэ түвшнийг дахин оролдох
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 8</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 8 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 bg-emerald-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Бүх даалгавраа ажиллаж дуусаад илгээнэ үү. Илгээсний дараа дахин оролдох эрх үүснэ.</div>
+          <div class="flex items-center gap-2.5">
+            <button onclick="submitCurrentLevel()" id="btn-submit-level"
+              class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📤 Түвшнийг илгээх
+            </button>
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн нэгдсэн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5">Сурагч: Сурагч • 7-р анги</p>
+          </div>
+          <button onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Дүн хадгалах
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0 / 32</div>
+          </div>
+          <div class="rounded-2xl bg-teal-50 border border-teal-200 p-4">
+            <div class="text-xs font-bold text-teal-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-teal-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 32</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">Түвшин тус бүрийн оноо</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны</th>
+                  <th class="p-3">Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 7-Р АНГИ: ҮНЭЛГЭЭНИЙ НЭГЖ 4. ХИМИ БА АМЬДРАЛ
+    const LEVELS_DATA = {
+      I: {
+        shortTitle: "Хүчиллэг чанар ба Ургалт",
+        title: "Хөрсний хүчиллэг чанар ба ургамлын ургацын хамаарал (СҮД 7.4.1.1-I)",
+        criteria: "Шалгуур 7.4.1.1 (I түвшин): Өгсөн мэдээлэлд үндэслэн ургалт нь хөрсний хүчиллэг чанараас (pH) хамаардаг болохыг тогтоох.",
+        questions: [
+          {
+            id: "I_1",
+            text: "1. [Сонгох] Төмс, нэрс сул хүчиллэг орчинтой (pH 5.0 - 6.0) хөрсөнд маш сайн ургадаг бол байцаа саармаг эсвэл шүлтлэг хөрсөнд дуртай байдаг. Эндээс ямар дүгнэлт хийх вэ?",
+            options: [
+              "Ургамал бүр өөрийн тохиромжтой хөрсний хүчиллэг чанар (pH)-тай байх бөгөөд үүнээс ургац хамаарна",
+              "Бүх ургамал ямар ч pH-тай хөрсөнд яг адилхан ургадаг",
+              "Хөрсний pH ургамлын өсөлтөд ямар ч нөлөөгүй",
+              "Төмс зөвхөн шүлтлэг хөрсөнд ургадаг"
+            ],
+            correct: 0,
+            explain: "Ургамал бүр эрдэс тэжээлийг үндэсгүүрээрээ шингээх тодорхой pH орчинтой байдаг.",
+            inlineTheory: { title: "📖 Онол: Хөрсний pH ба Ургамал", content: "Хөрсний хүчиллэг чанар (pH) нь ургамлын үндэс замаар эрдэс бодис, тэжээлийг шингээх чадварт шууд нөлөөлдөг гол хүчин зүйл юм. Ургамал бүр тохиромжтой pH-тай байдаг." },
+            remediation: [
+              { text: "Нөхөх 1: Хөрсний хүчиллэг чанар ургамлын өсөлтөд нөлөөлөх үү?", options: ["Тийм", "Үгүй"], correct: 0, explain: "Тийм, ургамал бүр тохирох pH-тай байдаг." },
+              { text: "Нөхөх 2: Төмс ямар орчинтой хөрсөнд илүү сайн ургадаг вэ?", options: ["Сул хүчиллэг", "Хүчтэй шүлтлэг"], correct: 0, explain: "Төмс сул хүчиллэг орчинд дуртай." },
+              { text: "Нөхөх 3: Хэрэв хөрс хэт хүчиллэг болвол ургац яах вэ?", options: ["Буурна / муудна", "Сайн ургана"], correct: 0, explain: "Хэт хүчиллэг хөрсөнд ургамал шарлаж үхдэг." },
+              { text: "Нөхөх 4: pH = 7 гэдэг нь ямар орчин бэ?", options: ["Саармаг орчин", "Хүчиллэг орчин"], correct: 0, explain: "pH 7 нь саармаг орчин юм." }
+            ]
+          },
+          {
+            id: "I_2",
+            text: "2. [Сонгох] Хөрсний бохирдлын эх үүсвэрт аль нь ХАМААРАХГҮЙ вэ?",
+            options: [
+              "Чийгийн өт ба ашигтай бичил биетэн",
+              "Үйлдвэр, уул уурхайн хаягдал ба хүнд металл",
+              "Хуванцар сав, гялгар уутны хаягдал",
+              "Илүүдэл химийн бордоо"
+            ],
+            correct: 0,
+            explain: "Чийгийн өт ба бичил биетэн нь хөрсний үржил шимийг сайжруулагч байгалийн эх үүсвэр юм.",
+            inlineTheory: { title: "📖 Онол: Хөрсний экосистем ба бохирдол", content: "Чийгийн өт болон хөрсний бактериуд нь органик бодисыг задлан ялцруур үүсгэж, хөрсийг сийрэгжүүлдэг ашигтай амьтад юм. Харин хуванцар, хүнд металл нь бохирдол үүсгэнэ." },
+            remediation: [
+              { text: "Нөхөх 1: Чийгийн өт хөрсөнд ямар үүрэгтэй вэ?", options: ["Үржил шимийг сайжруулна", "Хөрс бохирдуулна"], correct: 0, explain: "Хөрс сийрэгжүүлж үржил шим нэмнэ." },
+              { text: "Нөхөх 2: Гялгар уут байгаль орчинд яаж нөлөөлдөг вэ?", options: ["Хэдэн зуун жил задарч хөрс бохирдуулна", "Тэжээл болно"], correct: 0, explain: "Гялгар уут маш удаан задардаг хог." },
+              { text: "Нөхөх 3: Хүнд металлд аль нь орох вэ?", options: ["Хар тугалга, кадми", "Модны үнс"], correct: 0, explain: "Хар тугалга нь хортой хүнд металл." },
+              { text: "Нөхөх 4: Химийн хорт бодис хөрсөнд ороход юу болох вэ?", options: ["Хөрс бохирдож амьд организм устана", "Хөрс цэвэршинэ"], correct: 0, explain: "Экосистемд сөрөг нөлөө үзүүлнэ." }
+            ]
+          },
+          {
+            id: "I_3",
+            text: "3. [Сонгох] Хөрсний бүрдэл хэсгүүдэд аль нь хамгийн их буюу ойролцоогоор 45%-ийг эзэлдэг вэ?",
+            options: [
+              "Эрдэс бодис (элс, шавар, чулуулгийн хэлтэрхий)",
+              "Ялцруур (гумус)",
+              "Агаар ба ус",
+              "Бактери ба чийгийн өт"
+            ],
+            correct: 0,
+            explain: "Эрүүл хөрсний ойролцоогоор 45%-ийг эрдэс бодис эзэлдэг.",
+            inlineTheory: { title: "📖 Онол: Хөрсний бүрэлдэхүүн", content: "Хөрс нь 45% эрдэс бодис, 25% ус, 25% агаар, 5% ялцруураас бүрдэнэ. Эрдэс бодис нь үндэс бэхлэгдэх гол суурь юм." },
+            remediation: [
+              { text: "Нөхөх 1: Хөрсний хэдэн хувийг эрдэс бодис эзэлдэг вэ?", options: ["Ойролцоогоор 45%", "5%"], correct: 0, explain: "Эрдэс бодис 45% байна." },
+              { text: "Нөхөх 2: Ялцруур хэдэн хувийг эзэлдэг вэ?", options: ["Ойролцоогоор 5%", "50%"], correct: 0, explain: "Ялцруур ~5% байна." },
+              { text: "Нөхөх 3: Хөрсөнд ус хэдэн хувь байх ёстой вэ?", options: ["Ойролцоогоор 25%", "90%"], correct: 0, explain: "Ус 25% байна." },
+              { text: "Нөхөх 4: Эрдэс бодист юу орох вэ?", options: ["Элс, шавар", "Гялгар уут"], correct: 0, explain: "Элс шавар бол чулуулгийн үлдэгдэл." }
+            ]
+          },
+          {
+            id: "I_4",
+            text: "4. [Сонгох] Монголд хөрс хамгаалах чиглэлээр ямар арга хэмжээ авч хэрэгжүүлж байна вэ?",
+            options: [
+              "Мод тарих, 'Тэрбум мод' үндэсний хөдөлгөөн өрнүүлэх, уурхайн эвдэрсэн газрыг нөхөн сэргээх",
+              "Бүх хогийг хөрсөнд булж устгах",
+              "Хөрсөн дээр химийн хор цацах",
+              "Ямар ч арга хэмжээ авахгүй байх"
+            ],
+            correct: 0,
+            explain: "Мод тарих болон нөхөн сэргээлт хийх нь Монгол оронд хөрс хамгаалах үндсэн арга юм.",
+            inlineTheory: { title: "📖 Онол: Хөрс хамгаалал ба нөхөн сэргээлт", content: "Мод тарих, элсний нүүдлээс хамгаалах, уурхайн эвдэрсэн газрыг нөхөн сэргээх нь хөрсний эвдрэлээс урьдчилан сэргийлэх чухал алхам юм." },
+            remediation: [
+              { text: "Нөхөх 1: Мод тарих нь хөрсөнд ямар ач холбогдолтой вэ?", options: ["Элсний нүүдэл ба эвдрэлээс хамгаална", "Муу нөлөөтэй"], correct: 0, explain: "Модны үндэс хөрсийг бэхжүүлнэ." },
+              { text: "Нөхөх 2: Уурхайн нөхөн сэргээлт гэж юу вэ?", options: ["Эвдэрсэн газрыг ногоон байгууламж болгох", "Уурхайг томруулах"], correct: 0, explain: "Уул уурхайн улмаас эвдэрсэн хөрсийг засах." },
+              { text: "Нөхөх 3: Хог хаягдлыг яах ёстой вэ?", options: ["Ангилан ялгаж дахин боловсруулах", "Ил задгай хаях"], correct: 0, explain: "Хог ангилах нь хөрс хамгаална." },
+              { text: "Нөхөх 4: Хөрс хамгаалахад хэний оролцоо чухал вэ?", options: ["Хүн бүрийн", "Хэрэггүй"], correct: 0, explain: "Хүн бүрийн оролцоо чухал." }
+            ]
+          },
+          {
+            id: "I_5",
+            text: "5. [Сонгох] Хөрсний бохирдлын эх үүсвэрт аль нь орох вэ?",
+            options: ["Ахуйн хог хаягдал ба үйлдвэрийн хаягдал", "Цэвэр ус", "Агаарын хүчилтөрөгч", "Цэцгийн үр"],
+            correct: 0,
+            explain: "Ахуйн болон үйлдвэрийн хог хаягдал нь хөрс бохирдуулах гол эх үүсвэр юм.",
+            inlineTheory: { title: "📖 Онол: Бохирдлын эх үүсвэрүүд", content: "Хөрсний бохирдол нь ахуйн хог хаягдал, үйлдвэрийн хортой бодис, хөдөө аж ахуйн химийн бордооны илүүдлээс үүсдэг." },
+            remediation: [
+              { text: "Нөхөх 1: Ахуйн хог хаягдалд аль орох вэ?", options: ["Хуванцар сав, гялгар уут", "Цэвэр хөрс"], correct: 0, explain: "Хуванцар хог болно." },
+              { text: "Нөхөх 2: Үйлдвэрийн хаягдал хөрсөнд яаж нөлөөлөх вэ?", options: ["Хүнд металл бохирдол үүсгэнэ", "Үржил шим нэмнэ"], correct: 0, explain: "Хүнд металл агуулж хордуулна." },
+              { text: "Нөхөх 3: Бохирдлоос сэргийлэхэд юу чухал вэ?", options: ["Хог хаягдлыг багасгах", "Хог ихэсгэх"], correct: 0, explain: "Хог багасгах нь чухал." },
+              { text: "Нөхөх 4: Хөрс бохирдвол юу болох вэ?", options: ["Ургамал ургац алдана", "Илүү сайн ургана"], correct: 0, explain: "Бохирдсон хөрсөнд ургамал ургахгүй." }
+            ]
+          },
+          {
+            id: "I_6",
+            text: "6. [Сонгох] Хөрсний дөрвөн үндсэн бүрэлдэхүүн хэсэгт аль нь багтах вэ?",
+            options: ["Эрдэс бодис, ус, агаар, ялцруур", "Төмөр, хуванцар, шил, мод", "Цаас, даавуу, резин, чулуу", "Ус, элс, тоос, цас"],
+            correct: 0,
+            explain: "Хөрс нь эрдэс бодис, ус, агаар, ялцруураас бүрдэнэ.",
+            inlineTheory: { title: "📖 Онол: Хөрсний бүтэц ба үүрэг", content: "Хөрс нь хатуу (эрдэс, ялцруур), шингэн (ус), хийн (агаар) фазаас бүрдэх бөгөөд амьд организм амьдрах таатай орчин болдог." },
+            remediation: [
+              { text: "Нөхөх 1: Хөрсний агаар ямар үүрэгтэй вэ?", options: ["Үндэс амьсгалахад тусална", "Хөрс угаана"], correct: 0, explain: "Үндэс амьсгалахад агаар хэрэгтэй." },
+              { text: "Нөхөх 2: Хөрсний ус ямар үүрэгтэй вэ?", options: ["Эрдэс тэжээл зөөнө", "Хөрс хатаана"], correct: 0, explain: "Ус тэжээлийг уусгаж зөөнө." },
+              { text: "Нөхөх 3: Ялцруур ямар өнгөтэй болгодог вэ?", options: ["Хар бараан өнгөтэй болгоно", "Цагаан өнгөтэй"], correct: 0, explain: "Ялцруур хөрсийг хар өнгөтэй болгоно." },
+              { text: "Нөхөх 4: Эрдэс бодис ямар үүрэгтэй вэ?", options: ["Ургамлыг барьж тогтоох", "Хөрс шатаах"], correct: 0, explain: "Ургамлын үндэс бэхлэгдэнэ." }
+            ]
+          },
+          {
+            id: "I_7",
+            text: "7. [Сонгох] Хөрсний pH бага буюу хүчиллэг ихтэй үед ургамалд ямар нөлөө гарах вэ?",
+            options: ["Эрдэс тэжээл шингээж чадахгүй шарлаж гандана", "Илүү хурдан өсөж томроно", "Ямар ч өөрчлөлт гарахгүй", "Үндэс нь илүү бэхжинэ"],
+            correct: 0,
+            explain: "Хүчиллэг хэт ихэдвэл ургамал тэжээлийн дутагдалд орно.",
+            inlineTheory: { title: "📖 Онол: Хүчиллэг ба шүлтлэг хөрс", content: "Хөрс хэт хүчиллэг болоход ургамжид шаардлагатай зарим чухал эрдсүүд уусч алга болох эсвэл хортой хэлбэрт шилждэг тул модог ургамал шарладаг." },
+            remediation: [
+              { text: "Нөхөх 1: Хүчиллэг хөрсийг яаж саармагжуулах вэ?", options: ["Модны үнс эсвэл шохой нэмэх", "Хүчил нэмэх"], correct: 0, explain: "Үнс шохой шүлтлэг шинжтэй тул саармагжуулна." },
+              { text: "Нөхөх 2: pH 7 гэж ямар орчин бэ?", options: ["Саармаг", "Хүчиллэг"], correct: 0, explain: "pH 7 нь саармаг утга юм." },
+              { text: "Нөхөх 3: Ургамал шарлахад юу дутагдсаны шинж вэ?", options: ["Эрдэс тэжээл ба тохиромжтой pH", "Хуванцар"], correct: 0, explain: "Эрдэс тэжээлийн дутагдал илэрнэ." },
+              { text: "Нөхөх 4: Хөрс шинжлэх яагаад хэрэгтэй вэ?", options: ["Тохирох ургамал тарих", "Газар ухах"], correct: 0, explain: "Ямар ургамал ургахыг мэдэхэд хэрэгтэй." }
+            ]
+          },
+          {
+            id: "I_8",
+            text: "8. [Сонгох] Хөрсний бохирдлын хамгийн аюултай эх үүсвэрт аль нь орох вэ?",
+            options: ["Уурхайн хаягдал ба хүнд металл", "Модны хатаад унасан навчис", "Энгийн борооны ус", "Цэвэр элс шавар"],
+            correct: 0,
+            explain: "Уурхайн хаягдал ба хүнд металл нь хөрсөнд удаан хадгалагдаж хордуулдаг.",
+            inlineTheory: { title: "📖 Онол: Хүнд металлын бохирдол", content: "Уурхайн үйл ажиллагаанаас үүдэлтэй хар тугалга, кадми зэрэг хүнд металлууд байгальд маш удаан задардаг бөгөөд ургамал болон амьд амьтанд хортой." },
+            remediation: [
+              { text: "Нөхөх 1: Хүнд металлд аль орох вэ?", options: ["Хар тугалга, мөнгөн ус", "Модны үнс"], correct: 0, explain: "Хар тугалга, мөнгөн ус нь хүнд металл." },
+              { text: "Нөхөх 2: Навч унах нь байгальд хортой юу?", options: ["Үгүй, байгалийн эргэлт", "Маш хортой"], correct: 0, explain: "Унасан навч ялзарч бордоо болно." },
+              { text: "Нөхөх 3: Хүнд металл хүнд яаж нөлөөлөх вэ?", options: ["Хортойгоор нөлөөлж өвчин үүсгэнэ", "Аминдэм болно"], correct: 0, explain: "Эрүүл мэндэд хортой." },
+              { text: "Нөхөх 4: Бохирдлоос хамгаалах арга юу вэ?", options: ["Цэвэрлэх байгууламж барих", "Ил задгай хаях"], correct: 0, explain: "Үйлдвэрийн хаягдлыг цэвэрлэх." }
+            ]
+          }
+        ]
+      },
+      II: {
+        shortTitle: "Найрлага ба pH туршилт",
+        title: "Хөрсний найрлага, рН-ийг туршилтаар тогтоох (СҮД 7.4.1.1-II)",
+        criteria: "Шалгуур 7.4.1.1 (II түвшин): Хөрсний бүрдэл хэсэг, найрлага, рН-ийг туршилтаар тогтоох аргачлалыг мэдэх.",
+        questions: Array.from({ length: 8 }, (_, i) => ({
+          id: `II_${i+1}`,
+          text: `${i+1}. [Сонгох] Шилэн саванд хөрс хийгээд ус нэмж сэгсрэхэд элс, шавар, ялцруур давхарга үүсч тунадаг. Энэ туршилтаар хөрсний юуг тодорхойлж байна вэ?`,
+          options: [
+            "Хөрсний механикийн найрлага (элс, шавар, ялцруурын харьцаа)",
+            "Хөрсний яг нарийн температур",
+            "Агаар мандлын даралт",
+            "Хөрсөнд байгаа хог хаягдлын хэмжээ"
+          ],
+          correct: 0,
+          explain: "Тунгаах туршилтаар хөрсний механикийн найрлагыг тогтоодог.",
+          inlineTheory: { title: `📖 Онол: Хөрсний тунгаах туршилт (${i+1})`, content: "Хөрсний тунгаах туршилтаар хүнд эрдэс хэсгүүд болох элс хамгийн доор, дунд нь шавар, хамгийн дээр нь хөнгөн ялцруур тунаж механик найрлага тогтоогддог." },
+          remediation: [
+            { text: "Нөхөх 1: Энэ туршилтаар юу тодорхойлох вэ?", options: ["Механик найрлага", "Жин"], correct: 0, explain: "Хөрсний бүрэлдэхүүн найрлага." },
+            { text: "Нөхөх 2: Элс хаана тунах вэ?", options: ["Хамгийн доор", "Дээр"], correct: 0, explain: "Хүнд тул хамгийн доор тушина." },
+            { text: "Нөхөх 3: Ялцруур хаана байх вэ?", options: ["Дээд хэсэгт", "Доор"], correct: 0, explain: "Хөнгөн тул дээд хэсэгт байна." },
+            { text: "Нөхөх 4: Ямар сав хэрэгтэй вэ?", options: ["Тунгалаг шил", "Төмөр сав"], correct: 0, explain: "Давхаргыг харахын тулд тунгалаг шил хэрэгтэй." }
+          ]
+        }))
+      },
+      III: {
+        shortTitle: "Ангилал ба Бохирдол",
+        title: "Хөрсийг ангилах & Бохирдлын эх үүсвэрийг эрэмбэлэх (СҮД 7.4.1.1-III)",
+        criteria: "Шалгуур 7.4.1.1 & 7.4.1.2: Хөрсийг найрлага, рН-д үндэслэн ангилах, бохирдлыг эрэмбэлэх.",
+        questions: Array.from({ length: 8 }, (_, i) => ({
+          id: `III_${i+1}`,
+          text: `${i+1}. [Сонгох] Хөрсний бохирдлыг хор хөнөөлөөр нь эрэмбэлэхэд аль нь хамгийн өндөр аюултай вэ?`,
+          options: [
+            "Үйлдвэр, уурхайн хүнд металл ба хорт химийн бодис",
+            "Энгийн цаас, картон хог",
+            "Модны навч үлдэгдэл",
+            "Борооны ус"
+          ],
+          correct: 0,
+          explain: "Уурхайн хүнд металл бохирдол нь хамгийн аюултайд тооцогдоно.",
+          inlineTheory: { title: `📖 Онол: Бохирдлын эрэмбэлэлт (${i+1})`, content: "Хөрсний бохирдлыг аюултай байдлаар нь химийн хорт бодис, үйлдвэрийн хүнд металл болон органик задардаг хог хаягдал гэж ангилдаг." },
+          remediation: [
+            { text: "Нөхөх 1: Аль нь хамгийн аюултай вэ?", options: ["Хүнд металл", "Навч"], correct: 0, explain: "Хүнд металл маш хортой." },
+            { text: "Нөхөх 2: Энгийн цаас ямар бохирдол вэ?", options: ["Бага зэргийн бохирдол", "Аюултай"], correct: 0, explain: "Цаас байгальд амархан задарна." },
+            { text: "Нөхөх 3: Бохирдол эрэмбэлэх ямар ач холбогдолтой вэ?", options: ["Урьдчилан сэргийлж арга хэмжээ авах", "Хэрэггүй"], correct: 0, explain: "Арга хэмжээ авахад тусална." },
+            { text: "Нөхөх 4: Уурхайн хаягдал яагаад аюултай вэ?", options: ["Хөрсөнд удаан хадгалагдана", "Амархан алга болно"], correct: 0, explain: "Байгальд удаан хадгалагдаж хордуулна." }
+          ]
+        }))
+      },
+      IV: {
+        shortTitle: "Ургалт ба Хамгаалалт",
+        title: "Хөрсний рН ургамлын өсөлтөд үзүүлэх нөлөө ба Хамгаалах аргууд (СҮД 7.4.1.1-IV)",
+        criteria: "Шалгуур 7.4.1.1 & 7.4.1.2 (IV түвшин): pH ба бохирдлоос урьдчилан сэргийлэх арга замыг тодорхойлох.",
+        questions: Array.from({ length: 8 }, (_, i) => ({
+          id: `IV_${i+1}`,
+          text: `${i+1}. [Сонгох] Хөрсний бохирдлоос урьдчилан сэргийлэх, хамгаалах хамгийн зөв арга аль вэ?`,
+          options: [
+            "Хог хаягдлыг эх үүсвэр дээр нь ангилах, мод тарих, үйлдвэрийн шүүлтүүр ашиглах",
+            "Бүх хогийг ил задгай шатаах",
+            "Хөрсөнд их хэмжээний химийн хор дур мэдэн цацах",
+            "Ямар ч арга хэмжээ авахгүй байх"
+          ],
+          correct: 0,
+          explain: "Хог ангилах, мод тарих, шүүлтүүр ашиглах нь хөрс хамгаалах хамгийн зөв арга юм.",
+          inlineTheory: { title: `📖 Онол: Хамгаалах аргууд (${i+1})`, content: "Хөрс хамгаалах нь иргэн бүрийн үүрэг бөгөөд хог хаягдлыг дахин боловсруулах, мод тарих, үйлдвэрийн шүүлтүүр ашиглах нь хамгийн үр дүнтэй арга юм." },
+          remediation: [
+            { text: "Нөхөх 1: Мод тарих нь ямар ач холбогдолтой вэ?", options: ["Элсний нүүдэл зогсоож хөрс хамгаална", "Муу"], correct: 0, explain: "Элсний нүүдлээс хамгаална." },
+            { text: "Нөхөх 2: Хог ангилах ямар ашигтай вэ?", options: ["Дахин боловсруулах боломж олгоно", "Хэрэггүй"], correct: 0, explain: "Дахин боловсруулах боломжтой." },
+            { text: "Нөхөх 3: Цэвэрлэх байгууламж яагаад чухал вэ?", options: ["Хортой бодисыг цэвэрлэх", "Ус буцалгах"], correct: 0, explain: "Хаягдлыг хоргүйжүүлнэ." },
+            { text: "Нөхөх 4: Иргэн бүр юу хийх ёстой вэ?", options: ["Хог хаяхгүй байгаль хайрлах", "Хог ихэсгэх"], correct: 0, explain: "Байгаль орчноо хайрлах хэрэгтэй." }
+          ]
+        }))
+      }
+    };
+
+    let sessionData = {
+      angi: "7-р анги",
+      ner: "Сурагч",
+      email: "student@moes.edu.mn",
+      isTeacher: false,
+      sheetUrl: ""
+    };
+
+    let currentMainTab = "theory";
+    let currentLevel = "I";
+    let qStates = {};
+    let submittedLevels = { I: false, II: false, III: false, IV: false };
+
+    function round2(n) { return Number((n || 0).toFixed(2)); }
+    function getLocalStateKey() { return `khimi_7angi_khorsnii_shinj_chanar_${sessionData.email.toLowerCase().trim()}`; }
+    
+    function loadSavedState() {
+      try { 
+        const raw = localStorage.getItem(getLocalStateKey()); 
+        if (raw) qStates = JSON.parse(raw) || {}; 
+        const rawSub = localStorage.getItem(getLocalStateKey() + "_sub");
+        if (rawSub) submittedLevels = JSON.parse(rawSub) || { I: false, II: false, III: false, IV: false };
+      } catch (e) { qStates = {}; submittedLevels = { I: false, II: false, III: false, IV: false }; }
+    }
+    
+    function persistState() {
+      try { 
+        localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); 
+        localStorage.setItem(getLocalStateKey() + "_sub", JSON.stringify(submittedLevels));
+      } catch (e) {}
+    }
+    
+    function getQState(qId) {
+      if (!qStates[qId]) {
+        qStates[qId] = { userAns: null, checked: false, initialScore: 0, recoveryScore: 0, remAnswers: {}, remChecked: false };
+      }
+      return qStates[qId];
+    }
+
+    function switchMainTab(tab) {
+      currentMainTab = tab;
+      ["theory", "worksheet", "summary"].forEach(t => {
+        const btn = document.getElementById(`main-tab-${t}`);
+        const sec = document.getElementById(`section-${t}`);
+        if (!btn || !sec) return;
+        if (t === tab) {
+          btn.classList.add("active");
+          btn.classList.remove("text-slate-700", "hover:bg-slate-50");
+          sec.classList.remove("hidden");
+        } else {
+          btn.classList.remove("active");
+          btn.classList.add("text-slate-700", "hover:bg-slate-50");
+          sec.classList.add("hidden");
+        }
+      });
+      if (tab === "worksheet") renderCurrentLevel();
+      else if (tab === "summary") renderSummaryTab();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchLevel(lvl) {
+      currentLevel = lvl;
+      ["I", "II", "III", "IV"].forEach(k => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) {
+          if (k === lvl) btn.classList.add("active");
+          else btn.classList.remove("active");
+        }
+      });
+      renderCurrentLevel();
+    }
+
+    function renderCurrentLevel() {
+      const lvlData = LEVELS_DATA[currentLevel];
+      const isSub = submittedLevels[currentLevel];
+
+      document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 8 ДААЛГАВАР`;
+      document.getElementById("level-title").textContent = lvlData.title;
+      document.getElementById("level-criteria").textContent = lvlData.criteria;
+
+      const btnRetake = document.getElementById("btn-retake-level");
+      const btnSubmit = document.getElementById("btn-submit-level");
+      if (isSub) {
+        btnRetake.classList.remove("hidden");
+        btnSubmit.classList.add("hidden");
+      } else {
+        btnRetake.classList.add("hidden");
+        btnSubmit.classList.remove("hidden");
+      }
+
+      updateScoresUI();
+      document.getElementById("questions-container").innerHTML =
+        lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+    }
+
+    function renderQuestionCard(q, idx) {
+      const st = getQState(q.id);
+      const isSub = submittedLevels[currentLevel];
+      const totalQScore = round2(st.initialScore + st.recoveryScore);
+
+      let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+      if (st.checked) {
+        if (totalQScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Бүтэн оноо (1)</span>`;
+        else if (totalQScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">⚠️ Нөхөж авсан (${totalQScore})</span>`;
+        else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ 0 оноо</span>`;
+      }
+
+      // Inline theory HTML (Алдсаны дараа л гарч ирнэ)
+      let theoryHTML = "";
+      let remediationHTML = "";
+
+      if (st.checked && st.initialScore === 0) {
+        if (q.inlineTheory) {
+          theoryHTML = `
+            <div class="mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 space-y-2">
+              <div class="font-extrabold flex items-center gap-1.5 text-emerald-800 text-sm">
+                <span>📖</span> <span>${q.inlineTheory.title}</span>
+              </div>
+              <p class="text-emerald-900/90 leading-relaxed">${q.inlineTheory.content}</p>
+            </div>
+          `;
+        }
+
+        if (q.remediation && q.remediation.length > 0) {
+          let remCorrectCount = 0;
+          q.remediation.forEach((rem, rIdx) => {
+            if (st.remAnswers[rIdx] !== undefined && st.remAnswers[rIdx] === rem.correct) {
+              remCorrectCount++;
+            }
+          });
+
+          remediationHTML = `
+            <div class="mt-4 pt-4 border-t border-amber-200 bg-amber-50/70 p-4 rounded-2xl border space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-xs sm:text-sm font-extrabold text-amber-950">
+                  🔄 Онол дээр үндэслэсэн 4 нөхөх даалгавар (${remCorrectCount} / 4 зөв)
+                </span>
+                <span class="text-[11px] font-bold text-amber-800">Бүтээгдэхүүн бүр 0.25 оноо (Нийт 1 оноо нөхөх)</span>
+              </div>
+              <div class="space-y-3">
+                ${q.remediation.map((rem, rIdx) => {
+                  const isRemChecked = st.remChecked;
+                  const userRemAns = st.remAnswers[rIdx];
+
+                  return `
+                    <div class="bg-white p-3 rounded-xl border border-amber-200/80 space-y-2">
+                      <div class="text-xs font-bold text-slate-800">${rIdx + 1}. ${rem.text}</div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${rem.options.map((opt, oIdx) => {
+                          let btnStyle = "bg-slate-50 border-slate-200 text-slate-700 hover:border-amber-400";
+                          if (userRemAns === oIdx) {
+                            btnStyle = "bg-amber-100 border-amber-500 font-bold text-amber-950";
+                          }
+                          if (isRemChecked) {
+                            if (oIdx === rem.correct) btnStyle = "bg-emerald-100 border-emerald-500 text-emerald-950 font-bold";
+                            else if (userRemAns === oIdx) btnStyle = "bg-rose-100 border-rose-400 text-rose-950";
+                          }
+                          return `
+                            <button onclick="${isSub || isRemChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}"
+                              class="text-left text-xs p-2.5 rounded-lg border transition ${btnStyle}">
+                              ${opt}
+                            </button>
+                          `;
+                        }).join("")}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              ${!st.remChecked && !isSub ? `
+                <div class="flex justify-end pt-1">
+                  <button onclick="checkRemediation('${q.id}')"
+                    class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">
+                    ✨ Нөхөх даалгавраа шалгах (+0.25 оноогоор)
+                  </button>
+                </div>
+              ` : `
+                <div class="p-2.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold text-center">
+                  🎉 Нөхөх даалгаврын дүн: +${st.recoveryScore} оноо амжилттай нэмэгдлээ (${remCorrectCount}/4 зөв).
+                </div>
+              `}
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="rounded-3xl border-2 border-slate-200 bg-slate-50/50 p-4 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div>
+            <div class="shrink-0">${statusBadge}</div>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${q.options.map((opt, oIdx) => {
+              const isSelected = st.userAns === oIdx;
+              let style = "border-slate-200 bg-white hover:border-emerald-400";
+              if (st.checked) {
+                if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSelected) style = "border-rose-400 bg-rose-50 text-rose-950";
+              } else if (isSelected) {
+                style = "border-emerald-600 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-100";
+              }
+              return `
+                <label onclick="${isSub || st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}"
+                  class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${isSub || st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}">
+                  <input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${isSub || st.checked ? "disabled" : ""} class="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+          ${!st.checked && !isSub ? `
+            <div class="flex justify-end">
+              <button onclick="checkMainQuestion('${q.id}')"
+                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                ✅ Хариу шалгах
+              </button>
+            </div>
+          ` : `
+            <div class="p-3 rounded-xl bg-emerald-50 text-xs text-emerald-900 font-semibold">
+              💡 Тайлбар: ${q.explain}
+            </div>
+          `}
+          ${theoryHTML}
+          ${remediationHTML}
+        </div>
+      `;
+    }
+
+    function handleMCQSelect(qId, optIdx) {
+      if (submittedLevels[currentLevel]) return;
+      const st = getQState(qId);
+      if (st.checked) return;
+      st.userAns = optIdx;
+      renderCurrentLevel();
+    }
+
+    function checkMainQuestion(qId) {
+      if (submittedLevels[currentLevel]) return;
+      const st = getQState(qId);
+      if (st.checked) return;
+      if (st.userAns === null || st.userAns === undefined) { alert("Хариулт сонгоно уу!"); return; }
+
+      let q = null;
+      for (const lvl of ["I", "II", "III", "IV"]) {
+        q = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+        if (q) break;
+      }
+      if (!q) return;
+
+      const isCorrect = (st.userAns === q.correct);
+      st.checked = true;
+      st.initialScore = isCorrect ? 1 : 0;
+      persistState();
+      renderCurrentLevel();
+      updateScoresUI();
+      scheduleAutoSync();
+    }
+
+    function handleRemSelect(qId, rIdx, optIdx) {
+      if (submittedLevels[currentLevel]) return;
+      const st = getQState(qId);
+      if (st.remChecked) return;
+      if (!st.remAnswers) st.remAnswers = {};
+      st.remAnswers[rIdx] = optIdx;
+      renderCurrentLevel();
+    }
+
+    function checkRemediation(qId) {
+      if (submittedLevels[currentLevel]) return;
+      const st = getQState(qId);
+      if (st.remChecked) return;
+
+      let q = null;
+      for (const lvl of ["I", "II", "III", "IV"]) {
+        q = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+        if (q) break;
+      }
+      if (!q || !q.remediation) return;
+
+      let correctCount = 0;
+      q.remediation.forEach((rem, rIdx) => {
+        if (st.remAnswers[rIdx] === rem.correct) {
+          correctCount++;
+        }
+      });
+
+      st.remChecked = true;
+      // 1 зөв бол 0.25, 4 зөв бол 1 оноо нөхөж авна
+      st.recoveryScore = round2(correctCount * 0.25);
+      persistState();
+      renderCurrentLevel();
+      updateScoresUI();
+      scheduleAutoSync();
+    }
+
+    function submitCurrentLevel() {
+      submittedLevels[currentLevel] = true;
+      persistState();
+      renderCurrentLevel();
+      scheduleAutoSync();
+      alert(`🎉 ${currentLevel} түвшний даалгаварууд амжилттай илгээгдлээ! Та одоо 'Дахин оролдох' товч ашиглан дахин ажиллах боломжтой боллоо.`);
+    }
+
+    function resetLevelToRetake(lvl) {
+      if (!confirm("Энэ түвшний даалгавруудыг шинээр эхэлж дахин оролдохдоо итгэлтэй байна уу?")) return;
+      submittedLevels[lvl] = false;
+      LEVELS_DATA[lvl].questions.forEach(q => {
+        qStates[q.id] = { userAns: null, checked: false, initialScore: 0, recoveryScore: 0, remAnswers: {}, remChecked: false };
+      });
+      persistState();
+      renderCurrentLevel();
+      scheduleAutoSync();
+    }
+
+    function getLevelScoreBreakdown(lvl) {
+      let anh = 0;
+      let nokh = 0;
+      let ets = 0;
+      LEVELS_DATA[lvl].questions.forEach(q => {
+        const st = getQState(q.id);
+        anh += st.initialScore;
+        nokh += st.recoveryScore;
+        ets += Math.min(1, st.initialScore + st.recoveryScore);
+      });
+      anh = round2(anh);
+      nokh = round2(nokh);
+      ets = round2(ets);
+      return { anh, nokh, ets, anhPct: Number(((anh / 8) * 100).toFixed(1)), etsPct: Number(((ets / 8) * 100).toFixed(1)) };
+    }
+
+    function getGrandTotalBreakdown() {
+      let grandTotal = 0;
+      ["I", "II", "III", "IV"].forEach(lvl => {
+        grandTotal += getLevelScoreBreakdown(lvl).ets;
+      });
+      const grandPct = Number(((grandTotal / 32) * 100).toFixed(1));
+      return { grandTotal, grandPct, totalText: `${grandTotal}/32 (${grandPct}%)` };
+    }
+
+    function updateScoresUI() {
+      ["I", "II", "III", "IV"].forEach(lvl => {
+        const sc = getLevelScoreBreakdown(lvl);
+        const badge = document.getElementById(`badge-${lvl}`);
+        if (badge) badge.textContent = `${sc.ets} / 8 оноо (${sc.etsPct}%)`;
+      });
+      const cur = getLevelScoreBreakdown(currentLevel);
+      document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 8`;
+      document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+      document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 8 (${cur.etsPct}%)`;
+
+      const grand = getGrandTotalBreakdown();
+      document.getElementById("total-score-label").textContent = grand.totalText;
+    }
+
+    function renderSummaryTab() {
+      updateScoresUI();
+      const grand = getGrandTotalBreakdown();
+      document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 32`;
+      document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+
+      let totalAssessed = 0;
+      ["I", "II", "III", "IV"].forEach(lvl => {
+        LEVELS_DATA[lvl].questions.forEach(q => {
+          const st = getQState(q.id);
+          if (st.checked) totalAssessed++;
+        });
+      });
+      document.getElementById("sum-answered-count").textContent = `${totalAssessed} / 32`;
+
+      let gradeBadge = "Эхлээгүй";
+      if (grand.grandPct >= 90) gradeBadge = "🌟 Онц (A)";
+      else if (grand.grandPct >= 75) gradeBadge = "⭐ Сайн (B)";
+      else if (grand.grandPct >= 60) gradeBadge = "✔️ Хангалттай (C)";
+      else if (totalAssessed > 0) gradeBadge = "📖 Дээшлүүлэх шаардлагатай";
+      document.getElementById("sum-grade-badge").textContent = gradeBadge;
+
+      document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+        const sc = getLevelScoreBreakdown(lvl);
+        return `
+          <tr class="bg-white hover:bg-slate-50">
+            <td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td>
+            <td class="p-3 text-slate-700 font-semibold">${LEVELS_DATA[lvl].shortTitle}</td>
+            <td class="p-3 font-bold text-slate-700">${sc.anh} / 8</td>
+            <td class="p-3 font-bold text-amber-600">+${sc.nokh}</td>
+            <td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 8</td>
+            <td class="p-3 font-extrabold text-emerald-700">${sc.etsPct}%</td>
+            <td class="p-3 text-right">
+              <button onclick="switchMainTab('worksheet'); switchLevel('${lvl}');"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                Очих →
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    let _syncTimerF1 = null;
+    function notifyParentPlatform() {
+      const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+      const allLevels = {};
+      const parts = [];
+      ["I", "II", "III", "IV"].forEach(k => {
+        const sc = getLevelScoreBreakdown(k);
+        allLevels[lvlMap[k]] = `${sc.ets}/8 (${sc.etsPct}%)`;
+        parts.push(`${k}:${sc.ets}/8(${sc.etsPct}%)`);
+      });
+      const cur = getLevelScoreBreakdown(currentLevel);
+      const grand = getGrandTotalBreakdown();
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "SCORE_AUTO_SENT",
+            level: lvlMap[currentLevel],
+            tuvshin: lvlMap[currentLevel],
+            score: `${cur.ets}/8 (${cur.etsPct}%)`,
+            onoo: `${cur.ets}/8 (${cur.etsPct}%)`,
+            percent: `${cur.etsPct}%`,
+            allLevels: allLevels,
+            totalText: grand.totalText,
+            totalScore: grand.grandTotal,
+            totalPercent: grand.grandPct,
+            result: `Нийт: ${grand.totalText} | ${parts.join(", ")}`,
+            dun: grand.totalText
+          }, "*");
+        }
+      } catch (e) {}
+    }
+
+    function scheduleAutoSync() {
+      clearTimeout(_syncTimerF1);
+      _syncTimerF1 = setTimeout(() => {
+        notifyParentPlatform();
+        const ind = document.getElementById("sheet-sync-indicator");
+        if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа";
+      }, 200);
+    }
+
+    function manualSyncNow() {
+      notifyParentPlatform();
+      alert("Таны нэгдсэн дүн багшийн Google Sheets рүү илгээгдлээ!");
+    }
+
+    function goNextLevelOrSummary() {
+      const order = ["I", "II", "III", "IV"];
+      const idx = order.indexOf(currentLevel);
+      if (idx < order.length - 1) {
+        switchLevel(order[idx + 1]);
+      } else {
+        switchMainTab("summary");
+      }
+    }
+
+    // ВИРТУАЛ ЛАБОРАТОРИЙН АНИМАЦИ БА ЛАБ ЛОГИК
+    let currentSoilMode = "mineral";
+    let soilPHVal = 6.5;
+
+    function selectSoilMode(mode) {
+      currentSoilMode = mode;
+      ["mineral", "ph"].forEach(m => {
+        const btn = document.getElementById(`smbtn-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = "trans-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition";
+        } else {
+          btn.className = "trans-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition";
+        }
+      });
+      if (mode === "mineral") {
+        document.getElementById("soil-title").textContent = "🌱 Хөрсний бүрдэл ба Ялцрууны үүрэг";
+        document.getElementById("soil-desc").textContent = "Хөрс бол эрдэс бодис (45%), ус (25%), агаар (25%), ялцруур (5%)-аас бүрддэг амьд экосистем юм.";
+        document.getElementById("soil-badge-bar").textContent = "Хөрсний бүрдэл: 45% эрдэс, 25% ус, 25% агаар, 5% ялцруур (гумус)";
+      } else {
+        document.getElementById("soil-title").textContent = "🧪 Хөрсний pH ба Ургамлын шимэгдэлт";
+        document.getElementById("soil-desc").textContent = "Хөрсний хүчиллэг чанар (pH) 6.0-7.0 хооронд байхад ургамал эрдэс бодисыг хамгийн сайн шингээдэг.";
+        document.getElementById("soil-badge-bar").textContent = `Одоогийн pH = ${soilPHVal} орчин`;
+      }
+      drawSoilCanvas();
+    }
+
+    function updateSoilPHSim(val) {
+      soilPHVal = Number(val);
+      document.getElementById("soil-ph-label").textContent = `pH = ${soilPHVal} (${soilPHVal < 6 ? 'Хүчиллэг хөрс' : (soilPHVal > 7.5 ? 'Шүлтлэг хөрс' : 'Сул хүчиллэг / Төгс орчин')})`;
+      
+      let fb = "";
+      if (soilPHVal >= 6.0 && soilPHVal <= 7.0) {
+        fb = "🌱 Энэ pH орчинд ургамлын үндэс эрдэс тэжээлийг бүрэн шингээж, маш сайхан ургана!";
+      } else if (soilPHVal < 6.0) {
+        fb = "⚠️ Хөрс хэт хүчиллэг байна! Ургамлын үндэс шарлаж, эрдэс тэжээлийн дутагдалд орно. Модны үнс эсвэл шохой нэмж саармагжуулна.";
+      } else {
+        fb = "⚠️ Хөрс шүлтлэг ихтэй байна! Зарим микроэлемент уусахгүй болж ургалтад сөргөөр нөлөөлнө.";
+      }
+      document.getElementById("soil-ph-feedback").textContent = fb;
+      drawSoilCanvas();
+    }
+
+    function drawSoilCanvas() {
+      const canvas = document.getElementById("soil-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (currentSoilMode === "mineral") {
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Mineral (45%)
+        ctx.fillStyle = "#b45309";
+        ctx.fillRect(20, 20, 110, 100);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 11px Inter";
+        ctx.fillText("Эрдэс (45%)", 35, 75);
+
+        // Water (25%)
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(140, 20, 60, 100);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("Ус (25%)", 145, 75);
+
+        // Air (25%)
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(210, 20, 60, 50);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText("Агаар", 225, 50);
+
+        // Humus (5%)
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(210, 80, 60, 40);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("Ялцруур", 215, 105);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "10px Inter";
+        ctx.fillText("Хөрсний эзлэхүүн хуваарилалт", 70, 155);
+
+      } else {
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        let plantHeight = 70;
+        let leafColor = "#22c55e";
+        if (soilPHVal < 5.5 || soilPHVal > 7.5) {
+          plantHeight = 40;
+          leafColor = "#eab308";
+        } else if (soilPHVal >= 6.0 && soilPHVal <= 7.0) {
+          plantHeight = 90;
+          leafColor = "#10b981";
+        }
+
+        ctx.fillStyle = "#b45309";
+        ctx.fillRect(115, 130, 60, 45);
+        
+        ctx.fillStyle = "#451a03";
+        ctx.fillRect(118, 130, 54, 12);
+
+        ctx.strokeStyle = "#15803d";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(145, 130);
+        ctx.lineTo(145, 130 - plantHeight);
+        ctx.stroke();
+
+        ctx.fillStyle = leafColor;
+        ctx.beginPath();
+        ctx.arc(130, 130 - plantHeight + 15, 12, 0, Math.PI * 2);
+        ctx.arc(160, 130 - plantHeight + 25, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 12px Inter";
+        ctx.fillText(`pH: ${soilPHVal}`, 20, 30);
+        ctx.fillStyle = leafColor;
+        ctx.fillText(soilPHVal >= 6.0 && soilPHVal <= 7.0 ? "Төгс ургалт ✅" : "Анхаар: Тэжээлийн дутагдал ⚠️", 20, 50);
+      }
+    }
+
+    loadSavedState();
+    updateScoresUI();
+    renderCurrentLevel();
+    drawSoilCanvas();
+  </script>
+</body>
+</html>

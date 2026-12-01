@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6-р анги: Бодисын төлөв ба жижиг хэсгийн онол</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .main-tab-btn.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    input[type="range"].v-slider {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      appearance: slider-vertical;
+      width: 28px;
+      height: 250px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- НЭВТРЭЭГҮЙ ҮЕД ХАРАГДАХ НҮҮР ХУУДАС РУУ ОЧИХ ХЭСЭГ -->
+  <div id="auth-guard-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-900/90 fixed inset-0 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mx-auto font-extrabold">
+        🧪
+      </div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+        Эхлээд нүүр хуудсаар бүртгүүлнэ үү
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж <b>Сургууль, Анги, Нэр болон PIN</b> кодоо оруулна уу.
+      </p>
+      <a href="../index.html" target="_top"
+        class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">
+        🏠 Нүүр хуудас руу очиж бүртгүүлэх →
+      </a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ БА СУРАГЧИЙН МЭДЭЭЛЭЛ -->
+  <div class="bg-gradient-to-r from-sky-900 via-sky-800 to-indigo-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>6-р анги • Хими</span>
+          <span>•</span>
+          <span>СЗ: Х6.1а, Х6.1б</span>
+          <span>•</span>
+          <span>СҮД-6.1.1</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Бодисын төлөв, төлвийн шилжилт ба жижиг хэсгийн онол
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб ба Онол судлах → 2. Ажлын хуудас (4 түвшин) ажиллах → 3. Нэгдсэн дүнгээ хянах
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 24 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🔬</span>
+        <span>1. Онол ба Виртуал лаб</span>
+      </button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span>
+        <span>2. Ажлын хуудас</span>
+      </button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span>
+        <span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- 1. БОДИСЫН 3 ТӨЛӨВ: БОДИТ ЗУРАГ + АМЬД ЖИЖИГ ХЭСГИЙН ЗАГВАР + ШАХАЛТЫН ТУРШИЛТ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Бодисын 3 төлөв: Бодит дүрслэл ба жижиг хэсгийн хөдөлгөөн</h2>
+              <p class="text-xs text-slate-500">Төлөв бүр дээрх бодит зураг болон нүдэнд үл үзэгдэх жижиг хэсгийн загварыг харьцуулан ажиглаарай.</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleCompressionTest()" id="btn-compress-test"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition shrink-0">
+            🗜️ Тариураар шахаж үзэх (Туршилт)
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+          Бүх бодис нүдэнд үл үзэгдэх өчүүхэн жижиг хэсгүүдээс тогтоно. Бодис <b>Хатуу, Шингэн, Хий</b> гэсэн 3 төлөвт орших нь жижиг хэсгүүдийн <b>хоорондын зай, таталцлын хүч, хөдөлгөөний хурднаас</b> шалтгаална. (Төлөв өөрчлөгдөхөд жижиг хэсэг өөрөө томрохгүй, жижгэрэхгүй — зөвхөн хоорондын зай ба хөдөлгөөн өөрчлөгдөнө).
+        </p>
+
+        <!-- 3 ТӨЛӨВИЙН ВИРТУАЛ КАРТ -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- ХАТУУ -->
+          <div class="rounded-2xl border-2 border-sky-200 bg-gradient-to-b from-sky-50/70 to-white p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold">🧊 Хатуу төлөв</span>
+              <span class="text-[11px] font-bold text-sky-800">Мөс, төмөр, давс</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 items-center">
+              <!-- Бодит дүрс -->
+              <div class="bg-white rounded-xl border border-sky-200 p-2 flex flex-col items-center justify-center h-[126px]">
+                <svg viewBox="0 0 110 95" class="w-full h-24">
+                  <rect x="20" y="14" width="70" height="72" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+                  <!-- Тариурын бүлүүр (шахагдахгүй) -->
+                  <rect id="piston-solid" x="23" y="18" width="64" height="8" rx="2" fill="#475569"/>
+                  <polygon points="35,78 75,78 70,48 40,48" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+                  <polygon points="40,48 70,48 64,40 46,40" fill="#bae6fd"/>
+                </svg>
+                <span class="text-[10px] font-bold text-slate-600">Бодит харагдац</span>
+              </div>
+              <!-- Амьд жижиг хэсэг -->
+              <div class="bg-slate-900 rounded-xl border border-slate-700 p-1 flex flex-col items-center justify-center h-[126px]">
+                <canvas id="mini-canvas-solid" width="120" height="96" class="w-full h-24 rounded-lg"></canvas>
+                <span class="text-[10px] font-bold text-sky-300">Жижиг хэсэг</span>
+              </div>
+            </div>
+            <ul class="text-xs space-y-1.5 text-slate-700">
+              <li><b>Байрлал:</b> Маш нягт, тэгш эгнэсэн эмх цэгцтэй</li>
+              <li><b>Хөдөлгөөн:</b> Зөвхөн байрандаа чичирхийлнэ</li>
+              <li><b>Хэлбэр, эзлэхүүн:</b> Хоёулаа тогтмол</li>
+              <li><b>Шахагдах чанар:</b> <span id="comp-label-solid" class="font-bold text-sky-700">Шахагдахгүй</span></li>
+            </ul>
+          </div>
+
+          <!-- ШИНГЭН -->
+          <div class="rounded-2xl border-2 border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-white p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">💧 Шингэн төлөв</span>
+              <span class="text-[11px] font-bold text-emerald-800">Ус, сүү, тос, спирт</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 items-center">
+              <div class="bg-white rounded-xl border border-emerald-200 p-2 flex flex-col items-center justify-center h-[126px]">
+                <svg viewBox="0 0 110 95" class="w-full h-24">
+                  <rect x="20" y="14" width="70" height="72" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+                  <rect id="piston-liquid" x="23" y="18" width="64" height="8" rx="2" fill="#475569"/>
+                  <path d="M22,52 Q40,48 55,52 T88,52 L88,83 Q88,84 86,84 L24,84 Q22,84 22,83 Z" fill="#34d399" opacity="0.85"/>
+                </svg>
+                <span class="text-[10px] font-bold text-slate-600">Бодит харагдац</span>
+              </div>
+              <div class="bg-slate-900 rounded-xl border border-slate-700 p-1 flex flex-col items-center justify-center h-[126px]">
+                <canvas id="mini-canvas-liquid" width="120" height="96" class="w-full h-24 rounded-lg"></canvas>
+                <span class="text-[10px] font-bold text-emerald-300">Жижиг хэсэг</span>
+              </div>
+            </div>
+            <ul class="text-xs space-y-1.5 text-slate-700">
+              <li><b>Байрлал:</b> Ойрхон боловч эмх цэгцгүй холилдсон</li>
+              <li><b>Хөдөлгөөн:</b> Бие биеэ дээгүүр гулсан шилжинэ</li>
+              <li><b>Хэлбэр, эзлэхүүн:</b> Саваа дагана, эзлэхүүн тогтмол</li>
+              <li><b>Шахагдах чанар:</b> <span id="comp-label-liquid" class="font-bold text-emerald-700">Бараг шахагдахгүй</span></li>
+            </ul>
+          </div>
+
+          <!-- ХИЙ -->
+          <div class="rounded-2xl border-2 border-pink-200 bg-gradient-to-b from-pink-50/70 to-white p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-pink-600 text-white text-xs font-extrabold">💨 Хийн төлөв</span>
+              <span class="text-[11px] font-bold text-pink-800">Агаар, уур, O₂</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 items-center">
+              <div class="bg-white rounded-xl border border-pink-200 p-2 flex flex-col items-center justify-center h-[126px]">
+                <svg viewBox="0 0 110 95" class="w-full h-24">
+                  <rect x="20" y="14" width="70" height="72" rx="6" fill="#fdf2f8" stroke="#64748b" stroke-width="2"/>
+                  <rect id="piston-gas" x="23" y="18" width="64" height="8" rx="2" fill="#475569"/>
+                  <text id="gas-macro-txt" x="55" y="58" text-anchor="middle" fill="#db2777" font-size="10" font-weight="bold">ХИЙ (Дүүрэн)</text>
+                </svg>
+                <span class="text-[10px] font-bold text-slate-600">Бодит харагдац</span>
+              </div>
+              <div class="bg-slate-900 rounded-xl border border-slate-700 p-1 flex flex-col items-center justify-center h-[126px]">
+                <canvas id="mini-canvas-gas" width="120" height="96" class="w-full h-24 rounded-lg"></canvas>
+                <span class="text-[10px] font-bold text-pink-300">Жижиг хэсэг</span>
+              </div>
+            </div>
+            <ul class="text-xs space-y-1.5 text-slate-700">
+              <li><b>Байрлал:</b> Хоорондоо маш хол, эмх замбараагүй</li>
+              <li><b>Хөдөлгөөн:</b> Бүх чиглэлд хурдтай ниснэ</li>
+              <li><b>Хэлбэр, эзлэхүүн:</b> Савыг бүхэлд нь дүүргэнэ</li>
+              <li><b>Шахагдах чанар:</b> <span id="comp-label-gas" class="font-bold text-pink-700">Маш амархан шахагдана</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ТӨЛӨВИЙН ШИЛЖИЛТ БА ДУЛААНЫ ӨӨРЧЛӨЛТ (ХӨДӨЛГӨӨНТЭЙ ДҮРСЛЭЛ) -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-extrabold text-sm flex items-center justify-center">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Төлвийн шилжилт ба дулааны өөрчлөлтийн хөдөлгөөнт загвар</h2>
+              <p class="text-xs text-slate-500">Товч дээр дарж дулаан өгөх (+) эсвэл дулаан авах (-) үед жижиг хэсгүүд хэрхэн шилжихийг хараарай.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="playTransitionDemo('melt')" id="tr-btn-melt"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">🔥 Хайлах</button>
+            <button type="button" onclick="playTransitionDemo('boil')" id="tr-btn-boil"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-900 hover:bg-rose-200 transition">🔥 Буцлах / Уурших</button>
+            <button type="button" onclick="playTransitionDemo('condense')" id="tr-btn-condense"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-100 text-sky-900 hover:bg-sky-200 transition">❄️ Шингэрэх</button>
+            <button type="button" onclick="playTransitionDemo('freeze')" id="tr-btn-freeze"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-100 text-indigo-900 hover:bg-indigo-200 transition">❄️ Хөлдөх</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-900 rounded-2xl p-4 text-white">
+          <div class="md:col-span-5 flex flex-col items-center">
+            <canvas id="transition-canvas" width="280" height="165" class="w-full max-w-[280px] rounded-xl bg-slate-950 border border-slate-700"></canvas>
+          </div>
+          <div class="md:col-span-7 space-y-3">
+            <div class="flex items-center gap-2">
+              <span id="tr-badge" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">🔥 ХАЙЛАХ (Хатуу → Шингэн)</span>
+              <span id="tr-heat-tag" class="text-xs font-bold text-amber-300">+ Дулаан энерги авна</span>
+            </div>
+            <p id="tr-explain" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Хатуу бодис дулаан авснаар жижиг хэсгүүдийн чичирхийлэл хүчтэй болж, эмх цэгцтэй холбоо нь тасран бие биеэ дээгүүр гулсах шингэн төлөвт шилжинэ.
+            </p>
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+              <div class="bg-slate-800 rounded-xl p-2 border border-slate-700">
+                <div class="text-slate-400">Хөдөлгөөний хурд</div>
+                <div id="tr-speed-val" class="font-extrabold text-amber-300 mt-0.5">Ихэснэ ↑</div>
+              </div>
+              <div class="bg-slate-800 rounded-xl p-2 border border-slate-700">
+                <div class="text-slate-400">Хоорондын зай</div>
+                <div id="tr-space-val" class="font-extrabold text-amber-300 mt-0.5">Бага зэрэг холдоно</div>
+              </div>
+              <div class="bg-slate-800 rounded-xl p-2 border border-slate-700">
+                <div class="text-slate-400">Эмх цэгц</div>
+                <div id="tr-order-val" class="font-extrabold text-rose-300 mt-0.5">Алдагдана</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. СОНГОДОГ ВИРТУАЛ ЛАБ: 6 БОДИС + БОСОО ТЭНХЛЭГ (ХАЙЛАХ/БУЦЛАХ ЦЭГ) + АМЬД ЗАГВАР -->
+      <div class="bg-white rounded-3xl border-2 border-indigo-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Сонгодог Виртуал Лаб: Хайлах, буцлах цэг ба Төлвийн шилжилт</h2>
+              <p class="text-xs text-slate-500">Хатуу, шингэн, хийн төлөвтэй 6 бодисоос сонгож, босоо тэнхлэг дээрх температурыг өөрчлөн туршаарай.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 БОДИС СОНГОХ ТОВЧ -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-extrabold text-sky-800 uppercase">🧊 Тасалгаанд ХАТУУ (2 жишээ)</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="selectLabSubstance('sulfur')" id="lab-sub-sulfur"
+                class="lab-sub-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:border-sky-500">
+                Хүхэр (S)
+              </button>
+              <button type="button" onclick="selectLabSubstance('iron')" id="lab-sub-iron"
+                class="lab-sub-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:border-sky-500">
+                Төмөр (Fe)
+              </button>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-extrabold text-emerald-800 uppercase">💧 Тасалгаанд ШИНГЭН (2 жишээ)</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="selectLabSubstance('water')" id="lab-sub-water"
+                class="lab-sub-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm">
+                Цэвэр ус
+              </button>
+              <button type="button" onclick="selectLabSubstance('ethanol')" id="lab-sub-ethanol"
+                class="lab-sub-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:border-emerald-500">
+                Спирт (Этанол)
+              </button>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-extrabold text-pink-800 uppercase">💨 Тасалгаанд ХИЙ (2 жишээ)</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="selectLabSubstance('oxygen')" id="lab-sub-oxygen"
+                class="lab-sub-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:border-pink-500">
+                Хүчилтөрөгч
+              </button>
+              <button type="button" onclick="selectLabSubstance('nitrogen')" id="lab-sub-nitrogen"
+                class="lab-sub-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:border-pink-500">
+                Азот (N₂)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ЛАБЫН ҮНДСЭН ТАЛБАР -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- ЗҮҮН: БОСОО ТЭНХЛЭГ БА ТЕМПЕРАТУРЫН УДИРДЛАГА -->
+          <div class="lg:col-span-4 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-700">🌡️ Босоо тэнхлэг (°C)</span>
+              <span id="lab-temp-readout" class="px-3 py-1 rounded-xl bg-slate-900 text-amber-300 text-sm font-extrabold">+20°C</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-4 py-1">
+              <!-- Босоо тэнхлэгийн шкала (SVG) -->
+              <div id="lab-vertical-axis" class="w-36 h-[250px] relative"></div>
+              <!-- Босоо гулгуур -->
+              <input id="lab-temp-slider" type="range" min="-250" max="200" value="20" oninput="onLabTempChange(this.value)" class="v-slider accent-indigo-600" />
+            </div>
+
+            <!-- Түргэн товч ба Халаах/Хөргөх автомат горим -->
+            <div class="space-y-2">
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="toggleLabAutoHeat(1)" id="btn-lab-heat"
+                  class="py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition">
+                  🔥 Аажмаар халаах
+                </button>
+                <button type="button" onclick="toggleLabAutoHeat(-1)" id="btn-lab-cool"
+                  class="py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition">
+                  ❄️ Аажмаар хөргөх
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 justify-center">
+                <button type="button" onclick="jumpLabTemp('mp')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">Хайлах цэг</button>
+                <button type="button" onclick="jumpLabTemp('room')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">+20°C</button>
+                <button type="button" onclick="jumpLabTemp('bp')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100">Буцлах цэг</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- БАРУУН: БОДИТ ЗУРАГ + АМЬД ЖИЖИГ ХЭСЭГ + ШИНЖ ЧАНАР -->
+          <div class="lg:col-span-8 flex flex-col justify-between space-y-4">
+            <!-- Бодисын мэдээлэл ба Хайлах/Буцлах цэг -->
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 id="lab-sub-name" class="text-base sm:text-lg font-extrabold text-indigo-950">Цэвэр ус (H₂O)</h3>
+                <p id="lab-sub-info" class="text-xs text-indigo-800">Тасалгааны температурт (+20°C) шингэн төлөвт оршдог түгээмэл уусгагч.</p>
+              </div>
+              <div class="flex gap-2 text-xs">
+                <div class="bg-white border border-sky-300 rounded-xl px-3 py-1.5 text-center">
+                  <div class="text-[10px] font-bold text-slate-500">Хайлах цэг</div>
+                  <div id="lab-mp-val" class="font-extrabold text-sky-700">0°C</div>
+                </div>
+                <div class="bg-white border border-pink-300 rounded-xl px-3 py-1.5 text-center">
+                  <div class="text-[10px] font-bold text-slate-500">Буцлах цэг</div>
+                  <div id="lab-bp-val" class="font-extrabold text-pink-700">100°C</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Бодит зураг (Макро) ба Жижиг хэсгийн загвар (Микро) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col items-center justify-between">
+                <div class="text-xs font-extrabold text-slate-500 uppercase mb-2">👁️ Нүдэнд үзэгдэх бодит байдал</div>
+                <div id="lab-macro-svg" class="w-full h-40 flex items-center justify-center"></div>
+                <div id="lab-state-badge" class="mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+                  💧 Шингэн төлөв
+                </div>
+              </div>
+              <div class="bg-slate-900 rounded-2xl border border-slate-700 p-4 flex flex-col items-center justify-between text-white">
+                <div class="text-xs font-extrabold text-sky-300 uppercase mb-2">🔬 Жижиг хэсгийн загвар</div>
+                <canvas id="lab-particle-canvas" width="240" height="160" class="w-full max-w-[240px] h-40 rounded-xl bg-slate-950 border border-slate-800"></canvas>
+                <div id="lab-micro-badge" class="mt-2 text-[11px] font-bold text-slate-300 text-center">
+                  Хөдөлгөөн: Бие биеэ дээгүүр гулсана
+                </div>
+              </div>
+            </div>
+
+            <!-- Нүдэнд үзэгдэх ба бичил шинжийн тайлбар -->
+            <div id="lab-observation-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end">
+          <button onclick="switchMainTab('worksheet')"
+            class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Туршилт ба онолоо шалгая → Ажлын хуудас (I–IV түвшин) →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2-Р ХЭСЭГ: АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Төлөв ба шилжилт</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 6 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Загвар ба Цэгүүд</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 6 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Туршилт ба Нотолгоо</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 6 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Лаб ба Харьцуулалт</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 6 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 6 ДААЛГАВАР
+              </span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 6</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 6 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг Google Sheets рүү илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 24</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 24</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Түвшин тус бүрийн сүүлийн шинэчилсэн оноо
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            24 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  // ==========================================================
+  // ДААЛГАВРЫН САН (ЗӨВ ХАРИУЛТ БҮХ ХУВИЛБАРТ ЖИГД ХУВААРИЛАГДСАН)
+  // ==========================================================
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Төлөв ба шилжилт",
+      title: "Бодисын төлөв ба төлвийн шилжилтийг таних",
+      criteria: "Шалгуур: Өгсөн жишээг бодисын төлөв, төлвийн шилжилтээр нь ялгах; халаах ба хөргөх үеийн жижиг хэсгийн хөдөлгөөнийг дүрслэх.",
+      questions: [
+        {
+          id: "I_1",
+          type: "mcq",
+          text: "1. [Сонгох] Доорх 3 саванд буй бодисуудын төлөвийг зөв дарааллаар нэрлэсэн хувилбарыг сонгоно уу.",
+          svg: `<svg viewBox="0 0 360 95" class="w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="20" y="18" width="85" height="62" rx="6" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                  <polygon points="38,76 87,76 80,45 45,45" fill="#38bdf8"/>
+                  <text x="62" y="13" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">1. Мөсөн шоо</text>
+                  <rect x="138" y="18" width="85" height="62" rx="6" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                  <rect x="140" y="48" width="81" height="30" rx="3" fill="#34d399"/>
+                  <text x="180" y="13" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">2. Цэвэр ус</text>
+                  <rect x="256" y="18" width="85" height="62" rx="6" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                  <circle cx="272" cy="35" r="4" fill="#f472b6"/><circle cx="320" cy="32" r="4" fill="#f472b6"/>
+                  <circle cx="295" cy="52" r="4" fill="#f472b6"/><circle cx="275" cy="68" r="4" fill="#f472b6"/><circle cx="325" cy="65" r="4" fill="#f472b6"/>
+                  <text x="298" y="13" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">3. Усны уур</text>
+                </svg>`,
+          options: [
+            "1-Шингэн, 2-Хатуу, 3-Хий",
+            "1-Хатуу, 2-Шингэн, 3-Хий",
+            "1-Хатуу, 2-Хий, 3-Шингэн",
+            "1-Хий, 2-Шингэн, 3-Хатуу"
+          ],
+          correct: 1,
+          explain: "Мөс өөрийн хэлбэрээ хадгалдаг (хатуу), ус савныхаа ёроолын хэлбэрийг дагадаг (шингэн), уур бүх савыг дүүргэдэг (хий).",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Бодисын 3 төлөвийн ялгаа",
+            content: "Байгаль дээр бодис <b>Хатуу, Шингэн, Хий</b> гэсэн 3 үндсэн төлөвт оршино.<br>• <b>Хатуу (мөс, төмөр, хүхэр):</b> Өөрийн тогтмол хэлбэр ба эзлэхүүнтэй.<br>• <b>Шингэн (ус, сүү, спирт):</b> Урсамтгай, савныхаа хэлбэрийг дагадаг боловч эзлэхүүн нь тогтмол.<br>• <b>Хий (агаар, хүчилтөрөгч, уур):</b> Тогтмол хэлбэргүй, савыг бүхэлд нь дүүргэдэг."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аль төлөв өөрийн тогтмол хэлбэрээ хадгалдаг вэ?", options: ["Шингэн", "Хатуу", "Хий"], correct: 1, explain: "Хатуу бодисын жижиг хэсгүүд нягт эгнэдэг тул хэлбэрээ хадгална." },
+            { type: "mcq", text: "Нөхөх 2: Сүү, ургамлын тос, спирт ямар төлөвийн бодисууд вэ?", options: ["Хий", "Хатуу", "Шингэн"], correct: 2, explain: "Эдгээр нь урсамтгай шингэн төлөвт оршино." },
+            { type: "mcq", text: "Нөхөх 3: Битүү савыг бүхэлд нь дүүргэж тархдаг төлөв аль нь вэ?", options: ["Хий", "Шингэн", "Хатуу"], correct: 0, explain: "Хийн жижиг хэсгүүд хоорондоо хол зайтай бөгөөд савыг бүрэн дүүргэдэг." },
+            { type: "mcq", text: "Нөхөх 4: Хүчилтөрөгч, азот, усны уур гурав ямар төлөвт орших вэ?", options: ["Хатуу", "Хий", "Шингэн"], correct: 1, explain: "Эдгээр нь тасалгааны нөхцөлд хийн төлөвт оршино." }
+          ]
+        },
+        {
+          id: "I_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Бодисын төлвийн шилжилт тус бүрийг байгаль ба ахуйн зөв жишээтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Хайлах (Хатуу → Шингэн)", right: "Наранд тавьсан цөцгийн тос шингэрч урсах" },
+            { left: "Хөлдөх (Шингэн → Хатуу)", right: "Өвлийн хүйтэнд гол мөрний ус мөс болох" },
+            { left: "Уурших (Шингэн → Хий)", right: "Угаасан нойтон хувцас гадаа хатах" },
+            { left: "Шингэрэх (Хий → Шингэн)", right: "Өглөө өвс навчин дээр шүүдэр буух" }
+          ],
+          explain: "Хайлах, уурших нь дулаан авч явагдах бол хөлдөх, шингэрэх (конденсац) нь дулаан алдаж явагдана.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Төлвийн 4 үндсэн шилжилт",
+            content: "• <b>Хайлах (Хатуу → Шингэн):</b> Дулаан авч шингэрэх.<br>• <b>Хөлдөх (Шингэн → Хатуу):</b> Дулаан алдаж хатуурах.<br>• <b>Уурших (Шингэн → Хий):</b> Гадаргуугаас хий болон дэгдэх.<br>• <b>Шингэрэх (Хий → Шингэн):</b> Уур хүйтэн гадаргууд хүрч усны дусал болох."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хатуу бодис дулаан авч шингэн болох үзэгдэл аль нь вэ?", options: ["Хөлдөх", "Шингэрэх", "Хайлах"], correct: 2, explain: "Хатуугаас шингэн болох шилжилтийг хайлах гэнэ." },
+            { type: "mcq", text: "Нөхөх 2: Шингэн бодис хөрч хатуу төлөвт шилжихийг юу гэх вэ?", options: ["Хөлдөх", "Хайлах", "Уурших"], correct: 0, explain: "Шингэнээс хатуу болохыг хөлдөх гэнэ." },
+            { type: "mcq", text: "Нөхөх 3: Шингэн бодис хий болон агаарт дэгдэхийг юу гэх вэ?", options: ["Шингэрэх", "Уурших", "Хөлдөх"], correct: 1, explain: "Шингэнээс хий болохыг уурших гэнэ." },
+            { type: "mcq", text: "Нөхөх 4: Хүйтэн цонхны шилэнд усны уур хүрч дусал тогтох нь ямар үзэгдэл вэ?", options: ["Уурших", "Хайлах", "Шингэрэх (Конденсац)"], correct: 2, explain: "Хийнээс шингэн болохыг шингэрэх буюу конденсац гэнэ." }
+          ]
+        },
+        {
+          id: "I_3",
+          type: "fill",
+          text: "3. [Нөхөх] Хатуу бодисыг халаах үед жижиг хэсгүүдийн хөдөлгөөн хэрхэн өөрчлөгдөхийг зөв үгээр нөхнө үү.",
+          segments: [
+            "Бодисыг халаахад жижиг хэсгүүд дулаан энерги авч хөдөлгөөний хурд нь ",
+            { blankId: 0, options: ["буурна", "ихэснэ", "зогсоно"], correct: "ихэснэ" },
+            ", жижиг хэсгүүдийн хоорондын зай ",
+            { blankId: 1, options: ["ойртоно", "өөрчлөгдөхгүй", "холдоно"], correct: "холдоно" },
+            ", харин эмх цэгц нь ",
+            { blankId: 2, options: ["алдагдана", "нэмэгдэнэ", "хэвээр үлдэнэ"], correct: "алдагдана" },
+            "."
+          ],
+          explain: "Халаахад жижиг хэсгүүд хурдан хөдөлж, бие биеэсээ холдон эмх цэгц нь алдагддаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Халаах үеийн бичил өөрчлөлт",
+            content: "Виртуал лаб дээр ажигласнаар халаах үед жижиг хэсгүүд:<br>1. Илүү <b>хурдан хөдөлнө</b>.<br>2. Хоорондын зай нь <b>холдоно</b>.<br>3. Анхны эмх цэгц нь <b>алдагдана</b> (жижиг хэсэг өөрөө томрохгүй!)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Халаахад жижиг хэсгүүдийн хөдөлгөөний хурд яах вэ?", options: ["Удааширна", "Хурдасна", "Зогсоно"], correct: 1, explain: "Дулаан энерги авснаар илүү хурдан хөдөлнө." },
+            { type: "mcq", text: "Нөхөх 2: Халаахад жижиг хэсгүүдийн хоорондын зай яах вэ?", options: ["Агшина", "Ойртоно", "Холдоно (тэлнэ)"], correct: 2, explain: "Хурдан хөдөлснөөр бие биеэсээ холдоно." },
+            { type: "mcq", text: "Нөхөх 3: Мөсийг халаахад эмх цэгцтэй бүтэц нь яах вэ?", options: ["Алдагдаж суларна", "Улам нягтарна", "Өөрчлөгдөхгүй"], correct: 0, explain: "Халаахад эмх цэгц эвдэрч шингэн болно." },
+            { type: "mcq", text: "Нөхөх 4: Халаах үед жижиг хэсгийн өөрийнх нь хэмжээ өөрчлөгдөх үү?", options: ["Тийм, томорно", "Үгүй, зөвхөн хоорондын зай нь холдоно", "Тийм, хуваагдана"], correct: 1, explain: "Жижиг хэсэг өөрөө томрохгүй, зөвхөн зай нь холдоно." }
+          ]
+        },
+        {
+          id: "I_4",
+          type: "mcq",
+          text: "4. [Сонгох] Халуун усны уурыг хөргөх үед жижиг хэсгүүдийн хөдөлгөөн ба байрлал хэрхэн өөрчлөгддөг вэ?",
+          options: [
+            "Хөдөлгөөн нь хурдасч, хоорондын зай нь улам холдоно",
+            "Жижиг хэсгүүдийн хэмжээ жижгэрч, савны ёроолд унана",
+            "Хөдөлгөөн нь удааширч, хоорондоо ойртон эмх цэгцтэй болно",
+            "Энерги нь нэмэгдэж, илүү чөлөөтэй нисэж эхэлнэ"
+          ],
+          correct: 2,
+          explain: "Хөргөхөд дулаан энерги орчиндоо алдагддаг тул жижиг хэсгүүд удааширч ойртон эмх цэгцэд ордог.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Хөргөх үед юу болдог вэ?",
+            content: "Бодисыг хөргөхөд жижиг хэсгүүд дулаанаа <b>алдаж</b>, хөдөлгөөний хурд нь <b>удааширна</b>. Ингэснээр хоорондоо <b>ойртон эмх цэгцтэй</b> болж шингэн эсвэл хатуу төлөвт орно."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хөргөх үед бодис дулаан энерги авах уу, алдах уу?", options: ["Дулаан авна", "Дулаанаа алдана", "Аль нь ч биш"], correct: 1, explain: "Хөргөх үед дулаан энергиэ орчиндоо алдана." },
+            { type: "mcq", text: "Нөхөх 2: Хөргөхөд жижиг хэсгүүдийн хөдөлгөөний хурд яах вэ?", options: ["Хурдасна", "Өөрчлөгдөхгүй", "Удааширна"], correct: 2, explain: "Энерги алдсанаар хурд нь удааширна." },
+            { type: "mcq", text: "Нөхөх 3: Хөргөхөд жижиг хэсгүүдийн хоорондын зай яах вэ?", options: ["Ойртоно", "Холдоно", "Алга болно"], correct: 0, explain: "Удааширснаар таталцлын хүч давамгайлж ойртоно." },
+            { type: "mcq", text: "Нөхөх 4: Усыг 0°C хүртэл хөргөхөд ямар төлөвт шилжих вэ?", options: ["Хий", "Шингэн", "Хатуу (мөс)"], correct: 2, explain: "0°C-д ус хөлдөж хатуу мөс болно." }
+          ]
+        },
+        {
+          id: "I_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Бодисын 3 төлөвийг жижиг хэсгийн хөдөлгөөн, байрлалын тайлбартай нь зөв харгалзуулна уу.",
+          pairs: [
+            { left: "Хатуу төлөв", right: "Нягт эгнэсэн, зөвхөн байрандаа чичирхийлнэ" },
+            { left: "Шингэн төлөв", right: "Ойрхон боловч эмх цэгцгүй, бие биеэ дээгүүр гулсана" },
+            { left: "Хийн төлөв", right: "Хоорондоо маш хол зайтай, бүх чиглэлд хурдтай ниснэ" }
+          ],
+          explain: "Хатуу нь чичирхийлнэ, шингэн нь гулсана, хий нь бүх чиглэлд чөлөөтэй ниснэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Жижиг хэсгийн хөдөлгөөний 3 хэлбэр",
+            content: "• <b>Хатуу:</b> Нягт эгнэсэн, байрандаа <b>чичирхийлнэ</b>.<br>• <b>Шингэн:</b> Ойрхон, бие биеэ дээгүүр <b>гулсана</b>.<br>• <b>Хий:</b> Хол зайтай, хурдтай <b>ниснэ</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аль төлөвт жижиг хэсгүүд зөвхөн байрандаа чичирхийлдэг вэ?", options: ["Шингэн", "Хий", "Хатуу"], correct: 2, explain: "Хатуу биеийн жижиг хэсгүүд байрандаа чичирхийлнэ." },
+            { type: "mcq", text: "Нөхөх 2: Аль төлөвт жижиг хэсгүүд бие биеэ дээгүүр гулсан шилждэг вэ?", options: ["Шингэн", "Хатуу", "Хий"], correct: 0, explain: "Шингэний жижиг хэсгүүд гулсах хөдөлгөөн хийдэг." },
+            { type: "mcq", text: "Нөхөх 3: Аль төлөвт жижиг хэсгүүд хамгийн хурдан нисдэг вэ?", options: ["Хатуу", "Хий", "Шингэн"], correct: 1, explain: "Хийн жижиг хэсгүүд маш өндөр хурдтай нисдэг." },
+            { type: "mcq", text: "Нөхөх 4: Аль төлөвт эмх цэгц хамгийн өндөр байдаг вэ?", options: ["Хий", "Шингэн", "Хатуу"], correct: 2, explain: "Хатуу төлөвт жижиг хэсгүүд тэгш эгнэсэн эмх цэгцтэй байна." }
+          ]
+        },
+        {
+          id: "I_6",
+          type: "fill",
+          text: "6. [Нөхөх] Усны төлвийн өөрчлөлтийн өгүүлбэрийг тохирох төлвийн шилжилтийн нэрээр нөхнө үү.",
+          segments: [
+            "Мөсийг халаахад ",
+            { blankId: 0, options: ["хөлдөж", "хайлж", "шингэрч"], correct: "хайлж" },
+            " ус болно. Усыг 100°C хүртэл халаахад ",
+            { blankId: 1, options: ["буцалж", "хөлдөж", "хайлж"], correct: "буцалж" },
+            " усны уур үүснэ. Харин уурыг хөргөхөд ",
+            { blankId: 2, options: ["хайлж", "ууршиж", "шингэрч"], correct: "шингэрч" },
+            " буцаад ус болно."
+          ],
+          explain: "Мөс → Ус (хайлах), Ус → Уур (буцлах), Уур → Ус (шингэрэх).",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Усны төлвийн эргэх цикл",
+            content: "• <b>Мөс + Дулаан → Хайлж</b> ус болно.<br>• <b>Ус + Дулаан (100°C) → Буцалж</b> усны уур болно.<br>• <b>Усны уур − Дулаан → Шингэрч</b> буцаад ус болно."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Мөснөөс шингэн ус үүсэх үзэгдэл аль нь вэ?", options: ["Буцлах", "Хайлах", "Хөлдөх"], correct: 1, explain: "Мөс хайлж шингэн ус болно." },
+            { type: "mcq", text: "Нөхөх 2: Ус 100°C-д эрчимтэй хий болохыг юу гэх вэ?", options: ["Буцлах", "Хайлах", "Хөлдөх"], correct: 0, explain: "100°C-д ус буцалдаг." },
+            { type: "mcq", text: "Нөхөх 3: Уурыг хөргөж шингэн ус болгохыг юу гэх вэ?", options: ["Хайлах", "Уурших", "Шингэрэх"], correct: 2, explain: "Уур шингэрч ус болно." },
+            { type: "mcq", text: "Нөхөх 4: Хөлдөх үед бодис ямар төлөвөөс ямар төлөвт шилжих вэ?", options: ["Хатуугаас шингэн", "Шингэнээс хатуу", "Хийгээс шингэн"], correct: 1, explain: "Хөлдөх нь шингэнээс хатуу болох шилжилт юм." }
+          ]
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Загвар ба Цэгүүд",
+      title: "Виртуал лаб: Хайлах, буцлах цэг ба Төлөв таамаглах",
+      criteria: "Шалгуур: Виртуал лабын босоо тэнхлэг дээрх хайлах, буцлах цэгийн өгөгдлөөр өгсөн температурт бодис ямар төлөвт оршихыг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1",
+          type: "mcq",
+          text: "1. [Сонгох] Виртуал лаб дээр Хүхэр (хайлах цэг 115°C, буцлах цэг 445°C)-ийг +150°C хүртэл халаахад ямар төлөвт орших ба жижиг хэсгүүд нь хэрхэн хөдлөх вэ?",
+          options: [
+            "Хатуу төлөвт, жижиг хэсгүүд байрандаа чичирхийлнэ",
+            "Хийн төлөвт, жижиг хэсгүүд савыг дүүргэн ниснэ",
+            "Шингэн төлөвт, жижиг хэсгүүд бие биеэ дээгүүр гулсана",
+            "Шингэн ба хий холилдсон байдалд огт хөдлөхгүй"
+          ],
+          correct: 2,
+          explain: "+150°C нь хүхрийн хайлах цэг (115°C) ба буцлах цэг (445°C)-ийн хооронд тул шингэн төлөвт оршиж, жижиг хэсгүүд гулсан шилжинэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Босоо тэнхлэгээр төлөв тодорхойлох",
+            content: "Виртуал лабын босоо тэнхлэгийг санаарай:<br>• Хэрэв температур <b>хайлах цэгээс БАГА</b> бол → <b>Хатуу</b><br>• Хэрэв температур <b>хайлах ба буцлах цэгийн ХООРОНД</b> бол → <b>Шингэн</b><br>• Хэрэв температур <b>буцлах цэгээс ИХ</b> бол → <b>Хий</b>"
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хүхэр 115°C-д хайлдаг бол +20°C тасалгааны температурт ямар төлөвт байх вэ?", options: ["Шингэн", "Хатуу", "Хий"], correct: 1, explain: "20°C < 115°C тул хатуу төлөвт байна." },
+            { type: "mcq", text: "Нөхөх 2: Хэрэв температурыг 500°C болговол хүхэр ямар төлөвт орох вэ?", options: ["Хатуу", "Шингэн", "Хий"], correct: 2, explain: "500°C > 445°C тул буцалж хийн төлөвт шилжинэ." },
+            { type: "mcq", text: "Нөхөх 3: Шингэн төлөвт жижиг хэсгүүд ямар хөдөлгөөн хийдэг вэ?", options: ["Бие биеэ дээгүүр гулсана", "Байрандаа чичирхийлнэ", "Огт хөдлөхгүй"], correct: 0, explain: "Шингэн төлөвт жижиг хэсгүүд гулсаж шилжинэ." },
+            { type: "mcq", text: "Нөхөх 4: Бодис хайлж дуусаад шингэн болох үед эзлэхүүн нь ямар байх вэ?", options: ["Савыг бүхэлд нь дүүргэнэ", "Тогтмол, савныхаа ёроолын хэлбэрийг дагана", "Тогтмол хэлбэртэй"], correct: 1, explain: "Шингэн саваа дагаж урсах боловч эзлэхүүн нь тогтмол." }
+          ]
+        },
+        {
+          id: "II_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Тасалгааны температурт (+20°C) эдгээр бодисууд ямар төлөвт оршихыг хайлах, буцлах цэгтэй нь уялдуулан харгалзуулна уу.",
+          pairs: [
+            { left: "Төмөр (хайлах 1538°C, буцлах 2862°C)", right: "Хатуу төлөв (+20°C нь хайлах цэгээс бага)" },
+            { left: "Цэвэр ус (хайлах 0°C, буцлах 100°C)", right: "Шингэн төлөв (+20°C нь 0°C ба 100°C хооронд)" },
+            { left: "Хүчилтөрөгч (хайлах -218°C, буцлах -183°C)", right: "Хийн төлөв (+20°C нь буцлах цэгээс их)" }
+          ],
+          explain: "+20°C нь төмрийн хайлах цэгээс доогуур (хатуу), усны хайлах ба буцлах цэгийн дунд (шингэн), хүчилтөрөгчийн буцлах цэгээс дээгүүр (хий) байна.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: +20°C-ийг босоо тэнхлэгт байршуулах",
+            content: "• Төмөр: 20°C < 1538°C → <b>Хатуу</b>.<br>• Ус: 0°C < 20°C < 100°C → <b>Шингэн</b>.<br>• Хүчилтөрөгч: 20°C > -183°C → <b>Хий</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Температур хайлах цэгээс БАГА байвал бодис ямар төлөвт байх вэ?", options: ["Шингэн", "Хатуу", "Хий"], correct: 1, explain: "Хайлах цэгтээ хүрээгүй тул хатуу байна." },
+            { type: "mcq", text: "Нөхөх 2: Температур хайлах ба буцлах цэгийн ДУНД байвал ямар төлөв вэ?", options: ["Хатуу", "Хий", "Шингэн"], correct: 2, explain: "Хайлсан боловч буцлаагүй тул шингэн байна." },
+            { type: "mcq", text: "Нөхөх 3: Температур буцлах цэгээс ИХ байвал ямар төлөвт орших вэ?", options: ["Хий", "Шингэн", "Хатуу"], correct: 0, explain: "Буцлах цэгээс давсан тул хий болсон байна." },
+            { type: "mcq", text: "Нөхөх 4: Хүчилтөрөгчийг -200°C хүртэл хөргөвөл (-218°C ба -183°C хооронд) ямар төлөвт орох вэ?", options: ["Хатуу", "Шингэн", "Хий"], correct: 1, explain: "-218°C < -200°C < -183°C тул шингэн хүчилтөрөгч болно." }
+          ]
+        },
+        {
+          id: "II_3",
+          type: "fill",
+          text: "3. [Нөхөх] Виртуал лабын Спирт (Этанол: хайлах -114°C, буцлах +78°C)-ийн төлөвийг өгөгдсөн температурт нөхнө үү.",
+          segments: [
+            "Этанол нь -120°C-д хайлах цэгээсээ доош тул ",
+            { blankId: 0, options: ["шингэн", "хатуу", "хий"], correct: "хатуу" },
+            " төлөвт, тасалгааны +20°C-д ",
+            { blankId: 1, options: ["хатуу", "хий", "шингэн"], correct: "шингэн" },
+            " төлөвт, харин +85°C-д буцлах цэгээсээ давсан тул ",
+            { blankId: 2, options: ["хийн", "хатуу", "шингэн"], correct: "хийн" },
+            " төлөвт оршино."
+          ],
+          explain: "-120°C < -114°C (хатуу); -114°C < +20°C < +78°C (шингэн); +85°C > +78°C (хий).",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Сөрөг температурыг жиших",
+            content: "Тооны шулуун дээр <b>-120°C</b> нь <b>-114°C</b>-ээс доор (илүү хүйтэн) тул <b>хатуу</b>. Харин +20°C нь -114°C ба +78°C хооронд тул <b>шингэн</b>, +85°C нь +78°C-ээс их тул <b>хий</b> байна."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: -120°C нь -114°C-ээс хүйтэн үү, дулаан уу?", options: ["Дулаан (их)", "Хүйтэн (бага)", "Тэнцүү"], correct: 1, explain: "Сөрөг тоо ихсэх тусам илүү хүйтэн буюу бага болдог." },
+            { type: "mcq", text: "Нөхөх 2: Тиймээс -120°C-д этанол ямар төлөвт орших вэ?", options: ["Шингэн", "Хий", "Хатуу"], correct: 2, explain: "Хайлах цэгээс бага тул хатуу төлөвт байна." },
+            { type: "mcq", text: "Нөхөх 3: +85°C-д этанол буцалж амжсан уу?", options: ["Тийм, 78°C-ээс их тул хий болсон", "Үгүй, шингэн хэвээр", "Үгүй, хөлдсөн"], correct: 0, explain: "85 > 78 тул буцалж хий болсон байна." },
+            { type: "mcq", text: "Нөхөх 4: +50°C температурт этанол ямар төлөвт байх вэ?", options: ["Хатуу", "Шингэн", "Хий"], correct: 1, explain: "-114°C ба +78°C-ийн хооронд шингэн төлөвт байна." }
+          ]
+        },
+        {
+          id: "II_4",
+          type: "mcq",
+          text: "4. [Сонгох] Хошууг нь тагласан тариурт агаар хийгээд бүлүүрийг дарахад амархан шахагддаг бол ус хийгээд дарахад огт шахагддаггүй. Үүний гол шалтгаан юу вэ?",
+          options: [
+            "Агаарын жижиг хэсгүүд зөөлөн тул жижгэрдэг, харин усных хатуу тул агшдаггүй",
+            "Усны жижиг хэсгүүд хоорондоо огт хөдөлдөггүй гацсан байдаг",
+            "Дарах үед агаарын жижиг хэсгүүд тариурын ханаар нэвчин гардаг",
+            "Хийн жижиг хэсгүүдийн хооронд их сул зай байдаг тул ойртдог, харин шингэнийх ойрхон байдаг"
+          ],
+          correct: 3,
+          explain: "Хийн жижиг хэсгүүдийн хоорондох сул зай их тул шахагдана. Шингэний жижиг хэсгүүд аль хэдийн ойрхон тул шахагдахгүй.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Яагаад хий шахагддаг вэ?",
+            content: "Хийн төлөвт жижиг хэсгүүдийн хооронд <b>маш их хоосон зай</b> байдаг тул дарахад бие биедээ ойртдог. Харин шингэн ба хатуу биед жижиг хэсгүүд аль хэдийн ойрхон тул шахагддаггүй."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аль төлөвт жижиг хэсгүүдийн хоорондын сул зай хамгийн их вэ?", options: ["Шингэн", "Хий", "Хатуу"], correct: 1, explain: "Хийн жижиг хэсгүүд хоорондоо маш хол зайтай." },
+            { type: "mcq", text: "Нөхөх 2: Бөмбөгөнд агаар шахахад жижиг хэсгүүдэд ямар өөрчлөлт гарах вэ?", options: ["Жижиг хэсгүүд хоорондоо ойртоно", "Жижиг хэсэг өөрөө жижгэрнэ", "Тоо нь багасна"], correct: 0, explain: "Шахахад зөвхөн хоорондын зай нь ойртож нягтарна." },
+            { type: "mcq", text: "Нөхөх 3: Хатуу биеийг гараараа шахаж агшааж болох уу?", options: ["Тийм, амархан агшина", "Зөвхөн усанд хийвэл агшина", "Үгүй, жижиг хэсгүүд нягт тул шахагдахгүй"], correct: 2, explain: "Хатуу биеийн жижиг хэсгүүд маш нягт эгнэсэн байдаг." },
+            { type: "mcq", text: "Нөхөх 4: Шингэн яагаад бараг шахагддаггүй вэ?", options: ["Жижиг хэсгүүд аль хэдийн ойрхон байрладаг тул", "Хөдөлдөггүй тул", "Хөлдүү байдаг тул"], correct: 0, explain: "Шингэний жижиг хэсгүүд хоорондоо зай багатай ойр байрладаг." }
+          ]
+        },
+        {
+          id: "II_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Үл мэдэгдэх X, Y, Z бодисуудын хайлах, буцлах цэгээс +50°C температурт орших төлөвийг тодорхойлно уу.",
+          pairs: [
+            { left: "X бодис (хайлах -40°C, буцлах +35°C)", right: "Хийн төлөв (+50°C нь буцлах +35°C-ээс их)" },
+            { left: "Y бодис (хайлах +10°C, буцлах +140°C)", right: "Шингэн төлөв (+50°C нь 10°C ба 140°C хооронд)" },
+            { left: "Z бодис (хайлах +80°C, буцлах +210°C)", right: "Хатуу төлөв (+50°C нь хайлах +80°C-ээс бага)" }
+          ],
+          explain: "X нь 35°C-д буцалсан тул 50°C-д хий; Y нь 10°C-д хайлсан ч 140°C хүрээгүй тул шингэн; Z нь 80°C хүрээгүй тул хатуу байна.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: +50°C температурыг жиших",
+            content: "• X: +50°C > +35°C → <b>Хий</b>.<br>• Y: +10°C < +50°C < +140°C → <b>Шингэн</b>.<br>• Z: +50°C < +80°C → <b>Хатуу</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: X бодис 35°C-д буцалдаг бол 50°C-д ямар төлөвт байх вэ?", options: ["Шингэн", "Хий", "Хатуу"], correct: 1, explain: "50°C > 35°C тул хий болсон байна." },
+            { type: "mcq", text: "Нөхөх 2: Z бодис 80°C-д хайлдаг бол 50°C-д хайлсан уу?", options: ["Тийм, шингэн болсон", "Үгүй, хатуу хэвээр байна", "Хий болсон"], correct: 1, explain: "50°C < 80°C тул хайлаагүй, хатуу хэвээр байна." },
+            { type: "mcq", text: "Нөхөх 3: Y бодис +50°C-д ямар төлөвт орших вэ?", options: ["Шингэн", "Хатуу", "Хий"], correct: 0, explain: "10°C ба 140°C-ийн дунд шингэн байна." },
+            { type: "mcq", text: "Нөхөх 4: Температурыг +250°C болговол X, Y, Z гурав ямар төлөвт орох вэ?", options: ["Бүгд хатуу", "Бүгд шингэн", "Бүгд хийн төлөвт"], correct: 2, explain: "250°C нь гурвуулангийнх нь буцлах цэгээс их тул бүгд хий болно." }
+          ]
+        },
+        {
+          id: "II_6",
+          type: "fill",
+          text: "6. [Нөхөх] Жижиг хэсгийн загвар дээр үндэслэн хийг хөргөх үеийн өөрчлөлтийг нөхнө үү.",
+          segments: [
+            "Саванд байгаа усны уурыг хөргөхөд жижиг хэсгүүдийн хурд ",
+            { blankId: 0, options: ["хурдасч", "удааширч", "ихэсч"], correct: "удааширч" },
+            ", хоорондоо ойртон ",
+            { blankId: 1, options: ["хатуу", "хий", "шингэн"], correct: "шингэн" },
+            " төлөвт шилжинэ. Үүнийг ",
+            { blankId: 2, options: ["хайлах", "шингэрэх (конденсац)", "уурших"], correct: "шингэрэх (конденсац)" },
+            " гэнэ."
+          ],
+          explain: "Хийн жижиг хэсгүүд хөрч удаашрахад хоорондоо татагдан ойртож шингэн дусал (конденсац) үүсгэдэг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Шингэрэх (Конденсац) үзэгдэл",
+            content: "Хийг хөргөхөд жижиг хэсгүүдийн <b>хурд удааширч</b>, хоорондоо ойртон <b>шингэн</b> болдог. Үүнийг <b>шингэрэх буюу конденсац</b> гэнэ."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хийнээс шингэн төлөвт шилжих үзэгдлийг юу гэдэг вэ?", options: ["Хайлах", "Уурших", "Шингэрэх (конденсац)"], correct: 2, explain: "Хий → Шингэн шилжилтийг конденсац гэнэ." },
+            { type: "mcq", text: "Нөхөх 2: Конденсац явагдахын тулд хийг яах ёстой вэ?", options: ["Хөргөх", "Халаах", "Сэгсрэх"], correct: 0, explain: "Хийг хөргөхөд дулаанаа алдаж шингэрдэг." },
+            { type: "mcq", text: "Нөхөх 3: Хөргөх үед жижиг хэсгүүдийн хоорондын зай яах вэ?", options: ["Холдоно", "Ойртоно", "Өөрчлөгдөхгүй"], correct: 1, explain: "Хурд саарахад жижиг хэсгүүд ойртоно." },
+            { type: "mcq", text: "Нөхөх 4: Хүйтэн ундааны лаазны гадна талд усны дусал тогтох нь ямар үзэгдэл вэ?", options: ["Агаар дахь усны уур шингэрсэн", "Лааз цоорсон", "Мөс хайлсан"], correct: 0, explain: "Агаар дахь усны уур хүйтэн гадаргууд хүрч шингэрсэн хэрэг." }
+          ]
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Туршилт ба Нотолгоо",
+      title: "Бодисын төлөвийн жишээ гаргах ба Туршилтаар нотлох",
+      criteria: "Шалгуур: Жижиг хэсгийн загварт тохирох бодит жишээг сонгох; буцлах, уурших үзэгдэл төлвийн шилжилттэй холбоотойг туршилтаар нотлох.",
+      questions: [
+        {
+          id: "III_1",
+          type: "mcq",
+          text: "1. [Сонгох] «Хурдан нисэж байсан хийн жижиг хэсгүүд хүйтэн гадаргууд хүрч энергиэ алдан, хоорондоо ойртож шингэн дусал болон бөөгнөрөв» гэсэн загварт тохирох жишээ аль нь вэ?",
+          options: [
+            "Хавар дулаарахад цас хайлж горхи урсах",
+            "Өглөө эрт сэрүүнд өвс, навчин дээр шүүдэр буух",
+            "Зуны халуунд шалбааг хатаж ширгэх",
+            "Өвөл гол мөрний ус хөлдөх"
+          ],
+          correct: 1,
+          explain: "Агаар дахь үл үзэгдэх усны уур (хий) хүйтэн навчинд хүрч шингэрэн усны дусал (шүүдэр) болдог.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Загварт тохирох байгалийн үзэгдлийг олох",
+            content: "Загварт <b>хий → шингэн</b> болох үйл явц дүрслэгдсэн. Өглөө өвс навчин дээр <b>шүүдэр буух</b> нь агаарын усны уур шингэрч дусал болж буй үзэгдэл юм."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Шүүдэр нь ямар төлөвөөс шилжиж үүссэн ус вэ?", options: ["Хатуугаас шингэн", "Хийнээс шингэн", "Шингэнээс хатуу"], correct: 1, explain: "Агаар дахь усны уур (хий) шингэн дусал болсон." },
+            { type: "mcq", text: "Нөхөх 2: Өвөл дулаан өрөөний цонх хөлрөх нь ямар үзэгдэл вэ?", options: ["Цонх хайлах", "Усны уур шингэрэх (конденсац)", "Ус буцлах"], correct: 1, explain: "Өрөөний уур хүйтэн шилэнд хүрч шингэрдэг." },
+            { type: "mcq", text: "Нөхөх 3: Цас хайлах нь ямар шилжилт вэ?", options: ["Хатуу → Шингэн", "Хий → Шингэн", "Шингэн → Хий"], correct: 0, explain: "Цас (хатуу) хайлж ус (шингэн) болно." },
+            { type: "mcq", text: "Нөхөх 4: Шалбааг хатах нь ямар шилжилт вэ?", options: ["Хий → Шингэн", "Хатуу → Шингэн", "Шингэн → Хий"], correct: 2, explain: "Шингэн ус ууршиж хий болно." }
+          ]
+        },
+        {
+          id: "III_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Дараах 3 туршилтын ажиглалтыг жижиг хэсгийн онолын зөв нотолгоотой харгалзуулна уу.",
+          pairs: [
+            { left: "Туршилт 1: Наранд тавьсан тавагтай ус сүүдэрт тавьснаас хурдан багасав", right: "Дулаан ихсэхэд гадаргуугийн жижиг хэсгүүд хурдтай хөдөлж хий болон хурдан тасарна" },
+            { left: "Туршилт 2: Буцалж буй усны дээр хүйтэн таг барихад усны дусал тогтов", right: "Буцлахад үүссэн хийн төлөвийн уур хөрөхөөрөө буцаад шингэн ус болж шилжинэ" },
+            { left: "Туршилт 3: Хатуу төмрийг зууханд 1550°C-д халаахад урсамтгай болов", right: "Өндөр дулаан жижиг хэсгүүдийн бат бөх холбоог сулруулж гулсах хөдөлгөөнд оруулна" }
+          ],
+          explain: "Туршилт бүр нь төлвийн шилжилтийн явцад бодис устахгүй, харин жижиг хэсгийн хөдөлгөөн, байрлал өөрчлөгддөгийг нотолдог.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Туршилтын үр дүнг тайлбарлах",
+            content: "Төлөв өөрчлөгдөхөд бодис өөр шинэ бодис болж хувирахгүй, зөвхөн <b>жижиг хэсгүүдийн хөдөлгөөн ба холбоо</b> өөрчлөгддөг."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Наранд ус хурдан ууршдаг нь юутай холбоотой вэ?", options: ["Сүүдэр усыг хөлдөөдөг", "Дулаан авахад жижиг хэсгүүд хурдан хөдөлдөг", "Усны жижиг хэсэг жижгэрдэг"], correct: 1, explain: "Дулаан нь жижиг хэсгүүдийн хурдыг нэмэгдүүлдэг." },
+            { type: "mcq", text: "Нөхөх 2: Буцалж буй усны уурыг хөргөхөд ямар бодис үүсэх вэ?", options: ["Буцаад цэвэр ус үүснэ", "Тос үүснэ", "Давс үүснэ"], correct: 0, explain: "Усны уур хөрөхөд буцаад цэвэр ус болно." },
+            { type: "mcq", text: "Нөхөх 3: Төмөр хайлахад төмрийн жижиг хэсгүүд өөрчлөгдөх үү?", options: ["Тийм, ус болж хувирна", "Тийм, устаж алга болно", "Үгүй, зөвхөн гулсах хөдөлгөөнд орно"], correct: 2, explain: "Төмөр хэвээр үлдэж шингэн төлөвт шилжинэ." },
+            { type: "mcq", text: "Нөхөх 4: Буцлах ба хайлах нь ямар төрлийн өөрчлөлт вэ?", options: ["Бодисын төлвийн шилжилт", "Шатах урвал", "Зэврэх үзэгдэл"], correct: 0, explain: "Эдгээр нь төлвийн шилжилт юм." }
+          ]
+        },
+        {
+          id: "III_3",
+          type: "fill",
+          text: "3. [Нөхөх] Буцлах үзэгдэл төлвийн шилжилттэй холбоотой болохыг нотолсон туршилтын дүгнэлтийг нөхнө үү.",
+          segments: [
+            "Ус буцлах үед шингэн ус нь ",
+            { blankId: 0, options: ["хатуу", "хийн", "мөсөн"], correct: "хийн" },
+            " төлөвт (усны уур) шилжин дэгдэнэ. Уурын замд хүйтэн шил барихад уур дулаанаа алдан ",
+            { blankId: 1, options: ["шингэн", "хатуу", "хий"], correct: "шингэн" },
+            " ус болж хувирна. Энэ нь буцлах үзэгдэл бол бодисын ",
+            { blankId: 2, options: ["устаж алга болох үзэгдэл", "шатах үзэгдэл", "төлвийн шилжилт"], correct: "төлвийн шилжилт" },
+            " болохыг нотолно."
+          ],
+          explain: "Ус буцалж уур болоод, хөрөхдөө буцаад ус болж байгаа нь зөвхөн төлөв нь шилжсэнийг баталдаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Буцлах үзэгдлийг туршилтаар нотлох",
+            content: "Ус буцлахад <b>хийн төлөвт</b> шилжиж, хүйтэн шилэнд хүрэхэд буцаад <b>шингэн ус</b> болдог нь <b>төлвийн шилжилт</b> гэдгийг нотолно."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Ус буцлахад саван доторх ус багасдаг нь хаашаа орсон хэрэг вэ?", options: ["Сав руу шингэсэн", "Хийн төлөвт шилжиж агаарт дэгдсэн", "Хөлдөж агшсан"], correct: 1, explain: "Усны уур болж агаарт шилжсэн." },
+            { type: "mcq", text: "Нөхөх 2: Жинхэнэ усны уур нүдэнд харагддаг уу?", options: ["Үгүй, өнгөгүй үл үзэгдэх хий", "Тийм, хар утаа", "Тийм, цагаан шороо"], correct: 0, explain: "Усны уур өнгөгүй хий тул нүдэнд харагдахгүй." },
+            { type: "mcq", text: "Нөхөх 3: Хүйтэн шилэн дээр тогтсон дусал ямар бодис вэ?", options: ["Спирт", "Тос", "Цэвэр ус"], correct: 2, explain: "Усны уур хөрсөн тул цэвэр ус үүснэ." },
+            { type: "mcq", text: "Нөхөх 4: Буцлах нь эргэх өөрчлөлт мөн үү?", options: ["Биш, буцааж болохгүй", "Мөн, уурыг хөргөөд буцааж ус болгож болно", "Зөвхөн өвөл эргэнэ"], correct: 1, explain: "Төлвийн шилжилт нь эргэх өөрчлөлт юм." }
+          ]
+        },
+        {
+          id: "III_4",
+          type: "mcq",
+          text: "4. [Сонгох] Хоёр ижил тавганд тус бүр 50 мл ус хийж, А тавгийг дулаан наранд, Б тавгийг сүүдэрт 3 цаг тавихад А-д 15 мл, Б-д 40 мл үлджээ. Энэ туршилтаас ямар дүгнэлт хийх вэ?",
+          options: [
+            "Ус зөвхөн нарны гэрэл туссан үед л ууршдаг, сүүдэрт огт ууршдаггүй",
+            "А тавагны усны жижиг хэсгүүд халуунаас болж жижгэрч агшсан",
+            "Ус 100°C хүрээгүй ч ууршдаг бөгөөд температур өсөхөд уурших хурд нэмэгддэг",
+            "Б тавагны ус сүүдэрт хүйтэн байсан тул хөлдөж багассан"
+          ],
+          correct: 2,
+          explain: "Хоёр тавагны ус хоёулаа багассан нь 100°C хүрээгүй үед ч ууршдагийг, наранд илүү багассан нь дулаан ууршилтыг хурдасгадагийг нотолно.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Температур ба уурших хурд",
+            content: "Ус 100°C хүрээгүй ч ямар ч температурт уурших бөгөөд температур өндөр байх тусам жижиг хэсгүүд хурдан хөдөлж илүү хурдан ууршдаг."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Б тавагны ус 50 мл-ээс 40 мл болж багассан нь юуг харуулж байна вэ?", options: ["Сүүдэрт ч гэсэн ус ууршдаг болохыг", "Ус тавагнаас асгарсныг", "Ус мөс болсныг"], correct: 0, explain: "Уурших үзэгдэл ямар ч температурт явагддаг." },
+            { type: "mcq", text: "Нөхөх 2: Аль тавагнаас илүү их ус ууршсан бэ?", options: ["Б таваг (Сүүдэрт)", "А таваг (Наранд)", "Хоёулаа ижил"], correct: 1, explain: "А тавагнаас 35 мл ус ууршсан." },
+            { type: "mcq", text: "Нөхөх 3: Температур өсөхөд уурших хурд яах вэ?", options: ["Удааширна", "Өөрчлөгдөхгүй", "Хурдасна"], correct: 2, explain: "Температур өндөр байх тусам хурдан ууршина." },
+            { type: "mcq", text: "Нөхөх 4: Уурших үед ус аль хэсгээсээ хийн төлөвт шилждэг вэ?", options: ["Зөвхөн ёроолоосоо", "Зөвхөн гадаргуугаасаа", "Бүх гүнээсээ"], correct: 1, explain: "Уурших үзэгдэл зөвхөн шингэний гадаргуугаас явагдана." }
+          ]
+        },
+        {
+          id: "III_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Бодисын жижиг хэсгийн загварт тохирох бодит амьдралын жишээг харгалзуулна уу.",
+          pairs: [
+            { left: "Загвар 1: Нягт эгнэсэн жижиг хэсгүүд хүчтэй цохилтод ч хэлбэрээ хадгална", right: "Төмөр алх ба чулуун баримал" },
+            { left: "Загвар 2: Хоорондоо ойрхон боловч гулсах тул саванд юүлэхэд хэлбэрээ өөрчилнө", right: "Шилэн аяганд юүлсэн сүү ба ургамлын тос" },
+            { left: "Загвар 3: Хол зайтай хурдтай нисэх тул өрөөний нэг буланд цацахад бүх өрөөнд тархана", right: "Үнэртэй усны үнэр өрөөнд тархах" }
+          ],
+          explain: "Хатуу (хэлбэр тогтмол), шингэн (саваа дагана), хий (бүх орон зайд тархана).",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Жижиг хэсгийн загвараар шинж чанарыг тайлбарлах",
+            content: "• Хатуу: Хэлбэрээ хадгална.<br>• Шингэн: Савныхаа хэлбэрийг дагана.<br>• Хий: Бүх өрөөгөөр тархана."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Үнэртэй усны үнэр өрөөгөөр хурдан тархдаг нь ямар төлөвийн шинж вэ?", options: ["Хатуу төлөв", "Хийн төлөв", "Шингэн төлөв"], correct: 1, explain: "Хийн жижиг хэсгүүд бүх чиглэлд хурдан тархдаг." },
+            { type: "mcq", text: "Нөхөх 2: Чулууг дугуй аяганд хийхэд дугуй хэлбэртэй болох уу?", options: ["Үгүй, хатуу бие хэлбэрээ хадгална", "Тийм, аяганы хэлбэрийг дагана", "Хайлж урсана"], correct: 0, explain: "Хатуу биеийн хэлбэр тогтмол." },
+            { type: "mcq", text: "Нөхөх 3: 1 литр сүүг нарийн шилнээс өргөн саванд хийхэд хэмжээ нь өөрчлөгдөх үү?", options: ["Тийм, 2 литр болно", "Тийм, багасна", "Үгүй, эзлэхүүн нь 1 литр хэвээр байна"], correct: 2, explain: "Шингэний эзлэхүүн тогтмол байдаг." },
+            { type: "mcq", text: "Нөхөх 4: Яагаад шингэн урсамтгай байдаг вэ?", options: ["Жижиг хэсгүүд бие биеэ дээгүүр гулсан шилждэг тул", "Жижиг хэсгүүд хол зайтай тул", "Жижиг хэсгүүд байрандаа чичирхийлдэг тул"], correct: 0, explain: "Гулсах хөдөлгөөн урсамтгай чанарыг бий болгоно." }
+          ]
+        },
+        {
+          id: "III_6",
+          type: "fill",
+          text: "6. [Нөхөх] Стакантай усыг хавтгай тавган дээр асгахад гарах өөрчлөлтийг жижиг хэсгийн онолоор тайлбарлан нөхнө үү.",
+          segments: [
+            "Усыг тавган дээр асгахад түүний ",
+            { blankId: 0, options: ["эзлэхүүн", "хэлбэр", "жин"], correct: "хэлбэр" },
+            " нь өөрчлөгдөж тархах боловч ",
+            { blankId: 1, options: ["эзлэхүүн", "хэлбэр", "өнгө"], correct: "эзлэхүүн" },
+            " нь өөрчлөгдөхгүй. Учир нь шингэний жижиг хэсгүүд бие биеэ дээгүүр ",
+            { blankId: 2, options: ["байрандаа чичирхийлдэг", "холдон нисдэг", "гулсан шилждэг"], correct: "гулсан шилждэг" },
+            " ч хоорондын зай нь ойрхон хэвээр байдаг."
+          ],
+          explain: "Шингэний хэлбэр өөрчлөгддөг (гулсдаг тул), харин эзлэхүүн тогтмол (ойрхон тул).",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Шингэний хэлбэр ба эзлэхүүн",
+            content: "Шингэн гулсдаг тул <b>хэлбэр</b> нь өөрчлөгдөнө, харин ойрхон хэвээр байдаг тул <b>эзлэхүүн</b> нь өөрчлөгдөхгүй."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Шингэний хэлбэр тогтмол уу, тогтмол бус уу?", options: ["Тогтмол", "Тогтмол бус (саваа дагана)", "Зөвхөн дөрвөлжин"], correct: 1, explain: "Шингэн савныхаа хэлбэрийг дагадаг." },
+            { type: "mcq", text: "Нөхөх 2: Шингэний эзлэхүүн тогтмол уу?", options: ["Тийм, тогтмол", "Үгүй, саваа дүүргэж тэлнэ", "Тодорхойгүй"], correct: 0, explain: "Шингэний эзлэхүүн тогтмол байдаг." },
+            { type: "mcq", text: "Нөхөх 3: Аль төлөв хэлбэр ч үгүй, эзлэхүүн ч тогтмол бус вэ?", options: ["Шингэн", "Хатуу", "Хий"], correct: 2, explain: "Хийн хэлбэр ба эзлэхүүн хоёулаа тогтмол бус." },
+            { type: "mcq", text: "Нөхөх 4: Аль төлөв хэлбэр ба эзлэхүүн хоёулаа тогтмол вэ?", options: ["Шингэн", "Хатуу", "Хий"], correct: 1, explain: "Хатуу биеийн хэлбэр, эзлэхүүн хоёулаа тогтмол." }
+          ]
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Лаб ба Харьцуулалт",
+      title: "Виртуал лабын ажиглалт ба Уурших, буцлах үзэгдлийг харьцуулах",
+      criteria: "Шалгуур: Виртуал лабаар ажигласан төлвийн шилжилтийн цэгүүдийг тайлбарлах; буцлах, уурших үзэгдлийн төсөөтэй ба ялгаатай талыг жижиг хэсгийн загвараар харьцуулах.",
+      questions: [
+        {
+          id: "IV_1",
+          type: "mcq",
+          text: "1. [Сонгох] Виртуал лаб дээр мөсийг халааж яг 0°C-д хүрэхэд мөс хайлж дуустал температур өсөхгүй хэсэг хугацаанд тогтворждог. Энэ үед өгч буй дулаан энерги юунд зарцуулагдах вэ?",
+          options: [
+            "Усны жижиг хэсгүүдийн хэмжээг томруулахад зарцуулагдана",
+            "Дулаан савны ханаар бүрэн алдагдаж юунд ч зарцуулагдахгүй",
+            "Термометрийн шингэн хөдлөхөө больсноос заалт түр гацна",
+            "Жижиг хэсгүүдийн хоорондын холбоог тасалж төлөв шилжүүлэхэд зарцуулагдана"
+          ],
+          correct: 3,
+          explain: "Төлвийн шилжилтийн үед өгөгдсөн дулаан температур өсгөх бус, жижиг хэсгүүдийн хоорондын холбоог сулруулах/таслахад зарцуулагддаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Хайлах ба буцлах цэг дээр яагаад температур тогтмол байдаг вэ?",
+            content: "Яг хайлах цэг (0°C) ба буцлах цэг (100°C) дээр өгч буй дулаан энерги <b>жижиг хэсгүүдийн хоорондын таталцлын холбоог тасалж төлөв өөрчлөхөд</b> зарцуулагддаг тул бүрэн шилжиж дуустал температур өсдөггүй."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Цэвэр мөс бүрэн хайлж дуустал температур хэдэн градуст тогтмол байх вэ?", options: ["50 °C", "0 °C", "100 °C"], correct: 1, explain: "Цэвэр мөс 0°C-д хайлдаг." },
+            { type: "mcq", text: "Нөхөх 2: Цэвэр ус буцалж байх үед температур хэдэн градуст тогтмол байх вэ?", options: ["0 °C", "20 °C", "100 °C"], correct: 2, explain: "Цэвэр ус 100°C-д буцалдаг." },
+            { type: "mcq", text: "Нөхөх 3: Хайлах үед дулаан энерги юуг эвдэхэд зарцуулагддаг вэ?", options: ["Жижиг хэсгүүдийн эмх цэгцтэй холбоог", "Шилэн савыг", "Жижиг хэсгийн өөрийг нь"], correct: 0, explain: "Хатуу төлөвийн эмх цэгцтэй холбоог тасалдаг." },
+            { type: "mcq", text: "Нөхөх 4: Мөс бүрэн хайлж дууссаны дараа үргэлжлүүлэн халаавал температур яах вэ?", options: ["0°C хэвээр үлдэнэ", "Доошилно", "Дахин өсөж эхэлнэ"], correct: 2, explain: "Бүрэн шингэн болсны дараа температур 100°C хүртэл өснө." }
+          ]
+        },
+        {
+          id: "IV_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Усыг -10°C-ээс +110°C хүртэл халаах үеийн 4 үе шатыг жижиг хэсгийн хөдөлгөөний өөрчлөлттэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "1-р үе (-10°C → 0°C, Мөс)", right: "Нягт эгнэсэн жижиг хэсгүүд байрандаа улам хүчтэй чичирхийлнэ" },
+            { left: "2-р үе (0°C, Хайлах үе)", right: "Эмх цэгцтэй эгнээ эвдэрч, жижиг хэсгүүд гулсах хөдөлгөөнд шилжинэ" },
+            { left: "3-р үе (0°C → 100°C, Ус)", right: "Шингэний жижиг хэсгүүд улам хурдтай гулсан шилжинэ" },
+            { left: "4-р үе (100°C, Буцлах үе)", right: "Бүх гүнээс жижиг хэсгүүд тасарч хийн бөмбөлөг үүсгэн ниснэ" }
+          ],
+          explain: "Мөс чичирхийлэх → Хайлж гулсах → Ус хурдан гулсах → Буцалж хий болон нисэх дарааллаар явагдана.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Халаах үеийн 4 үе шат",
+            content: "Виртуал лаб дээр 'Аажмаар халаах' товчийг дарж ажигласнаар:<br>1. Мөс чичирхийлнэ → 2. 0°C-д хайлж гулсана → 3. Ус хурдан гулсана → 4. 100°C-д буцалж хий болно."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 0°C-ээс доош (-10°C) температурт ус ямар төлөвт байх вэ?", options: ["Шингэн", "Хатуу (мөс)", "Хий"], correct: 1, explain: "0°C-ээс доош хатуу төлөвт байна." },
+            { type: "mcq", text: "Нөхөх 2: 0°C-ээс 100°C-ийн хооронд ус ямар төлөвт байх вэ?", options: ["Хатуу", "Хий", "Шингэн"], correct: 2, explain: "0°C ба 100°C-ийн дунд шингэн байна." },
+            { type: "mcq", text: "Нөхөх 3: Аль температурт шингэний бүх гүнээс хийн бөмбөлөг гарч буцлах вэ?", options: ["100°C", "0°C", "20°C"], correct: 0, explain: "100°C-д ус буцална." },
+            { type: "mcq", text: "Нөхөх 4: Халаах тусам жижиг хэсгүүдийн хөдөлгөөний хурд яах вэ?", options: ["Буурна", "Зогсоно", "Тасралтгүй нэмэгдэнэ"], correct: 2, explain: "Дулаан авах тусам хөдөлгөөн эрчимждэг." }
+          ]
+        },
+        {
+          id: "IV_3",
+          type: "fill",
+          text: "3. [Нөхөх] Виртуал лаб дээр +110°C халуун усны уурыг аажмаар -10°C хүртэл хөргөх үеийн жижиг хэсгийн хөдөлгөөний дарааллыг нөхнө үү.",
+          segments: [
+            "Уурыг хөргөхөд эхлээд хийн жижиг хэсгүүдийн хурд ",
+            { blankId: 0, options: ["нэмэгдэж", "саарч", "өөрчлөгдөхгүй"], correct: "саарч" },
+            ", 100°C-д хоорондоо ойртон ",
+            { blankId: 1, options: ["нисэх", "чичирхийлэх", "гулсах"], correct: "гулсах" },
+            " хөдөлгөөнтэй шингэн ус болно. Цааш 0°C хүртэл хөргөхөд эмх цэгцтэй эгнэж зөвхөн байрандаа ",
+            { blankId: 2, options: ["чичирхийлэх", "нисэх", "гулсах"], correct: "чичирхийлэх" },
+            " хөдөлгөөнд шилжинэ."
+          ],
+          explain: "Хөргөхөд Хий (нисэх) → Шингэн (гулсах) → Хатуу (чичирхийлэх) гэсэн дарааллаар хөдөлгөөн өөрчлөгдөнө.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Хөргөх үеийн хөдөлгөөний өөрчлөлт",
+            content: "Хөргөх үед хурд <b>саарч</b>, шингэн үед <b>гулсах</b>, хатуу үед <b>чичирхийлэх</b> хөдөлгөөнд орно."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: +110°C-д ус ямар төлөвт байх вэ?", options: ["Шингэн", "Хий (уур)", "Хатуу"], correct: 1, explain: "100°C-ээс дээш хий байна." },
+            { type: "mcq", text: "Нөхөх 2: Уурыг 100°C хүртэл хөргөхөд ямар төлөвт шилжих вэ?", options: ["Хатуу", "Хий хэвээр", "Шингэн"], correct: 2, explain: "Шингэрч шингэн ус болно." },
+            { type: "mcq", text: "Нөхөх 3: 0°C-д шингэн ус ямар төлөвт шилжих вэ?", options: ["Хатуу (мөс)", "Хий", "Шингэн хэвээр"], correct: 0, explain: "Хөлдөж хатуу мөс болно." },
+            { type: "mcq", text: "Нөхөх 4: Хөргөх үед жижиг хэсгүүдийн эмх цэгц яах вэ?", options: ["Алдагдана", "Нэмэгдэж цэгцэрнэ", "Өөрчлөгдөхгүй"], correct: 1, explain: "Хөргөхөд эмх цэгцтэй болдог." }
+          ]
+        },
+        {
+          id: "IV_4",
+          type: "mcq",
+          text: "4. [Сонгох] УУРШИХ ба БУЦЛАХ үзэгдлийн ТӨСӨӨТЭЙ талыг жижиг хэсгийн загвараар хамгийн зөв илэрхийлсэн нь аль вэ?",
+          options: [
+            "Хоёулаа зөвхөн 100°C температурт эрчимтэй явагддаг",
+            "Хоёуланд нь шингэний жижиг хэсгүүд дулаан авч хийн төлөвт шилждэг",
+            "Хоёуланд нь хийн жижиг хэсгүүд хөрч шингэн дусал болдог",
+            "Хоёулаа зөвхөн савны ёроолоос хийн бөмбөлөг үүсгэж эхэлдэг"
+          ],
+          correct: 1,
+          explain: "Уурших ба буцлах аль аль нь шингэнээс хийн төлөвт шилжих өөрчлөлт бөгөөд жижиг хэсгүүд дулаан энерги авч тасардаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Уурших ба Буцлахын төсөөтэй тал",
+            content: "Хоёулаа <b>шингэн төлөвөөс хийн төлөвт</b> шилжих үзэгдэл бөгөөд жижиг хэсгүүд дулаан энерги авч хоорондын таталцлаа тасалдаг."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Уурших ба буцлах үед эцсийн дүнд ямар төлөв үүсдэг вэ?", options: ["Хатуу төлөв", "Хийн төлөв", "Шингэн төлөв"], correct: 1, explain: "Хоёуланд нь хийн төлөв үүснэ." },
+            { type: "mcq", text: "Нөхөх 2: Энэ хоёр үзэгдэл ямар төлөвөөс эхэлдэг вэ?", options: ["Шингэн төлөвөөс", "Хатуу төлөвөөс", "Хийн төлөвөөс"], correct: 0, explain: "Хоёулаа шингэн төлөвөөс эхэлнэ." },
+            { type: "mcq", text: "Нөхөх 3: Шингэнээс тасрахын тулд жижиг хэсгүүд юу авах шаардлагатай вэ?", options: ["Хүйтэн агаар", "Мөс", "Дулаан энерги"], correct: 2, explain: "Дулаан энерги авч таталцлаа тасална." },
+            { type: "mcq", text: "Нөхөх 4: Хоёр үзэгдлийн аль алинд нь ус өөр бодис болон хувирах уу?", options: ["Үгүй, ус хэвээрээ үлдэнэ", "Тийм, агаар болно", "Тийм, давс болно"], correct: 0, explain: "Төлвийн шилжилт тул ус хэвээр үлдэнэ." }
+          ]
+        },
+        {
+          id: "IV_5",
+          type: "match",
+          text: "5. [Харгалзуулах] УУРШИХ ба БУЦЛАХ үзэгдлийн ялгаатай шинжүүдийг зөв ангилж харгалзуулна уу.",
+          pairs: [
+            { left: "Зөвхөн шингэний ГАДАРГУУГИЙН жижиг хэсгүүд тасарч хий болно", right: "Уурших үзэгдэл" },
+            { left: "Шингэний БҮХ ГҮНЭЭС хийн бөмбөлөг үүсгэн эрчимтэй хий болно", right: "Буцлах үзэгдэл" },
+            { left: "Буцлах цэгт хүрээгүй ямар ч температурт аажмаар явагдана", right: "Уурших үзэгдэл" },
+            { left: "Зөвхөн тухайн бодисын тодорхой буцлах цэгт (ус 100°C) явагдана", right: "Буцлах үзэгдэл" }
+          ],
+          explain: "Уурших нь ямар ч температурт зөвхөн гадаргуугаас, харин буцлах нь тодорхой буцлах цэгт бүх эзлэхүүнээс явагддаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Уурших ба Буцлахын ялгаа",
+            content: "• <b>Уурших:</b> Зөвхөн гадаргуугаас ямар ч температурт аажмаар явагдана.<br>• <b>Буцлах:</b> Зөвхөн буцлах цэгт (100°C) бүх гүнээс эрчимтэй явагдана."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аль нь зөвхөн шингэний гадаргуугаас явагддаг вэ?", options: ["Буцлах", "Уурших", "Хөлдөх"], correct: 1, explain: "Уурших нь гадаргуугаас явагдана." },
+            { type: "mcq", text: "Нөхөх 2: Аль нь шингэний дотор хийн бөмбөлөг үүсгэдэг вэ?", options: ["Буцлах", "Уурших", "Шингэрэх"], correct: 0, explain: "Буцлах үед гүнээс хийн бөмбөлөг үүснэ." },
+            { type: "mcq", text: "Нөхөх 3: Ус 25°C температурт буцлах уу, уурших уу?", options: ["Буцална", "Хөлдөнө", "Ууршина"], correct: 2, explain: "25°C-д зөвхөн гадаргуугаасаа ууршина." },
+            { type: "mcq", text: "Нөхөх 4: Аль нь илүү хурдан, эрчимтэй явагддаг вэ?", options: ["Уурших", "Буцлах", "Ижил хурдтай"], correct: 1, explain: "Буцлах нь бүх гүнээс явагддаг тул маш эрчимтэй." }
+          ]
+        },
+        {
+          id: "IV_6",
+          type: "fill",
+          text: "6. [Нөхөх] Нойтон алчуурыг бөөрөнхийлж базсанаас дэлгэж тавихад хурдан хатдаг шалтгааныг жижиг хэсгийн онолоор нөхнө үү.",
+          segments: [
+            "Уурших үзэгдэл нь зөвхөн шингэний ",
+            { blankId: 0, options: ["ёроолоос", "гадаргуугаас", "дотор талаас"], correct: "гадаргуугаас" },
+            " явагддаг. Алчуурыг дэлгэхэд агаартай шүргэлцэх гадаргуугийн талбай ",
+            { blankId: 1, options: ["багасч", "өөрчлөгдөхгүй", "ихэсч"], correct: "ихэсч" },
+            ", нэгэн зэрэг хийн төлөвт тасран гарах усны жижиг хэсгүүдийн тоо ",
+            { blankId: 2, options: ["олон болдог", "цөөрдөг", "зогсдог"], correct: "олон болдог" },
+            "."
+          ],
+          explain: "Гадаргуугийн талбай томрох тусам гадаргуу дээр байгаа жижиг хэсгүүдийн тоо олон болж, уурших хурд нэмэгддэг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Гадаргуугийн талбай ба ууршилт",
+            content: "Уурших үзэгдэл зөвхөн <b>гадаргуугаас</b> явагддаг тул талбай <b>ихэсч</b>, хийн төлөвт тасрах жижиг хэсгийн тоо <b>олон болдог</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Гадаргуугийн талбай ихсэхэд уурших хурд яах вэ?", options: ["Удааширна", "Хурдасна", "Өөрчлөгдөхгүй"], correct: 1, explain: "Талбай ихсэхэд хурдан ууршина." },
+            { type: "mcq", text: "Нөхөх 2: Нарийн аяга ба өргөн таваг хоёрын аль нь усыг хурдан ууршуулах вэ?", options: ["Нарийн аяга", "Ижил хурдтай", "Өргөн таваг"], correct: 2, explain: "Өргөн тавагны гадаргуугийн талбай их." },
+            { type: "mcq", text: "Нөхөх 3: Яагаад өргөн тавагнаас хурдан ууршдаг вэ?", options: ["Гадаргуу дээрх жижиг хэсэг олон тул", "Ус нь халдаг тул", "Хүйтэн тул"], correct: 0, explain: "Агаарт тасран гарах гадаргуугийн жижиг хэсэг олон байдаг." },
+            { type: "mcq", text: "Нөхөх 4: Салхитай үед хувцас хурдан хатдаг нь ямар учиртай вэ?", options: ["Салхи хувцсыг хөлдөөдөг тул", "Тасарсан уурын жижиг хэсгийг салхи зайлуулдаг тул", "Салхи дулаан нэмдэггүй"], correct: 1, explain: "Гадаргуу дээрх уурыг салхи тууж зайлуулснаар ууршилтыг түргэсгэнэ." }
+          ]
+        }
+      ]
+    }
+  };
+
+  let sessionData = {
+    angi: "",
+    ner: "",
+    email: "",
+    isTeacher: false,
+    daalgavar: "Бодисын төлөв, төлвийн шилжилт ба жижиг хэсгийн онол",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+
+  function round2(n) {
+    return Number((n || 0).toFixed(2));
+  }
+
+  function getLocalStateKey() {
+    const userPart = (sessionData.email || sessionData.ner || "guest").toLowerCase().trim();
+    return `khimi_6angi_state_${userPart}`;
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      if (raw) qStates = JSON.parse(raw) || {};
+    } catch (e) {
+      qStates = {};
+    }
+  }
+
+  function persistState() {
+    try {
+      qStates["_updatedAt"] = new Date().toLocaleString("mn-MN");
+      localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates));
+    } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = {
+        userAns: null,
+        checked: false,
+        initialScore: 0,
+        theoryRead: false,
+        recoveryScore: 0,
+        remAnswers: {},
+        remChecked: false
+      };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) {
+        btn.classList.add("active");
+        btn.classList.remove("text-slate-700", "hover:bg-slate-50");
+        sec.classList.remove("hidden");
+      } else {
+        btn.classList.remove("active");
+        btn.classList.add("text-slate-700", "hover:bg-slate-50");
+        sec.classList.add("hidden");
+      }
+    });
+
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) {
+    switchMainTab("worksheet");
+    switchLevel(lvl);
+  }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) {
+      switchLevel(order[idx + 1]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      switchMainTab("summary");
+    }
+  }
+
+  function resetLevelToRetake(lvl) {
+    if (!confirm(`${lvl} түвшний даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 6 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+
+    const hasCheckedInLevel = lvlData.questions.some(q => getQState(q.id).checked);
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) {
+      if (hasCheckedInLevel) retakeBtn.classList.remove("hidden");
+      else retakeBtn.classList.add("hidden");
+    }
+
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) {
+      nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    }
+
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML =
+      lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") bodyHtml = renderMCQBody(q, st);
+    else if (q.type === "fill") bodyHtml = renderFillBody(q, st);
+    else if (q.type === "match") bodyHtml = renderMatchBody(q, st);
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `
+          <div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">
+            🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/>
+            <span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span>
+          </div>
+        `;
+      } else {
+        const theoryTitle = (q.inlineTheory && q.inlineTheory.title) ? q.inlineTheory.title : "Онолын сэргээлт";
+        const theoryContent = (q.inlineTheory && q.inlineTheory.content) ? q.inlineTheory.content : q.explain;
+
+        postCheckHtml = `
+          <div class="mt-4 space-y-4">
+            <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span>
+                <span>📖 ${theoryTitle}</span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">
+                ${theoryContent}
+              </div>
+              ${!st.theoryRead ? `
+                <div class="flex justify-end pt-1">
+                  <button onclick="markTheoryStudied('${q.id}')"
+                    class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+                    📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)
+                  </button>
+                </div>
+              ` : `
+                <div class="text-xs font-extrabold text-emerald-700">
+                  ✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:
+                </div>
+              `}
+            </div>
+            ${st.theoryRead ? renderRemediationBox(q, st) : ""}
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>
+          <div class="shrink-0">${statusBadge}</div>
+        </div>
+        ${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}
+        <div class="mt-3">${bodyHtml}</div>
+        ${!st.checked ? `
+          <div class="mt-4 flex justify-end">
+            <button onclick="checkMainQuestion('${q.id}')"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              ✅ Хариу шалгах
+            </button>
+          </div>
+        ` : ""}
+        ${postCheckHtml}
+      </div>
+    `;
+  }
+
+  function renderMCQBody(q, st) {
+    return `
+      <div class="grid grid-cols-1 gap-2.5">
+        ${q.options.map((opt, oIdx) => {
+          const isSelected = st.userAns === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400";
+          let tag = "";
+          if (st.checked) {
+            if (oIdx === q.correct) {
+              style = "border-emerald-500 bg-emerald-50 text-emerald-950";
+              tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`;
+            } else if (isSelected && oIdx !== q.correct) {
+              style = "border-rose-400 bg-rose-50 text-rose-950";
+              tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`;
+            } else {
+              style = "border-slate-200 bg-slate-50 opacity-70";
+            }
+          } else if (isSelected) {
+            style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+          }
+
+          return `
+            <label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}"
+              class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}">
+              <input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+              ${tag}
+            </label>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) {
+        selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      }
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const correctionHint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+
+      return `
+        <span class="inline-flex items-center my-1">
+          <select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""}
+            class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}">
+            <option value="">-- сонгох --</option>
+            ${opts}
+          </select>
+          ${correctionHint}
+        </span>
+      `;
+    }).join("");
+
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+
+    return `
+      <div class="space-y-2.5">
+        ${q.pairs.map((pair, pIdx) => {
+          const val = ansObj[pIdx] || "";
+          let rowStyle = "border-slate-200 bg-white";
+          let statusIcon = "";
+          if (st.checked) {
+            if (val === pair.right) {
+              rowStyle = "border-emerald-400 bg-emerald-50";
+              statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`;
+            } else {
+              rowStyle = "border-rose-400 bg-rose-50";
+              statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`;
+            }
+          }
+
+          return `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}">
+              <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span>
+                <span>${pair.left}</span>
+              </div>
+              <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+              <div class="md:col-span-6">
+                <select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""}
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600">
+                  <option value="">-- Тохирох тайлбарыг сонгоно уу --</option>
+                  ${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}
+                </select>
+                ${statusIcon}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `
+        <div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div>
+            <span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold";
+                else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950";
+              } else if (isSel) {
+                optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+              }
+              return `
+                <label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}"
+                  class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}">
+                  <input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <span>${opt}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+          ${st.remChecked ? `
+            <div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">
+              ${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-950">
+            🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)
+          </div>
+          ${st.remChecked ? `
+            <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">
+              Нөхөж авсан: +${st.recoveryScore} / 1 оноо
+            </span>
+          ` : ""}
+        </div>
+        <div class="space-y-3">${remHtml}</div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          ${!st.remChecked ? `
+            <button onclick="checkRemediation('${q.id}')"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">
+              ✅ Нөхөх 4 даалгаврыг шалгах
+            </button>
+          ` : (st.recoveryScore < 1 ? `
+            <button onclick="retryRemediation('${q.id}')"
+              class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">
+              ↻ Онолыг дахин харж нөхөх даалгаврыг давтах
+            </button>
+          ` : "")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+
+    document.getElementById("summary-student-meta").textContent =
+      `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+
+    let answeredTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      LEVELS_DATA[lvl].questions.forEach(q => {
+        if (getQState(q.id).checked) answeredTotal++;
+      });
+    });
+
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 24`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 24`;
+
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) {
+      if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)";
+      else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)";
+      else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)";
+      else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)";
+      else gradeLabel = "🔄 Дахин судлах (F)";
+    }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const lvlObj = LEVELS_DATA[lvl];
+      const hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+
+      return `
+        <tr class="bg-white hover:bg-slate-50">
+          <td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td>
+          <td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td>
+          <td class="p-3 font-bold text-slate-700">${sc.anh} / 6</td>
+          <td class="p-3 font-bold text-amber-600">+${sc.nokh}</td>
+          <td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 6</td>
+          <td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td>
+          <td class="p-3 text-right">
+            <button onclick="openLevelFromSummary('${lvl}')"
+              class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">
+              ${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600";
+        let pts = "—";
+        if (st.checked) {
+          const totalQ = round2(st.initialScore + st.recoveryScore);
+          pts = `${totalQ}`;
+          if (st.initialScore === 1) bg = "bg-emerald-500 text-white";
+          else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950";
+          else bg = "bg-rose-500 text-white";
+        }
+        return `
+          <div class="rounded-lg p-1.5 text-center text-[11px] font-extrabold ${bg}">
+            <div>#${idx + 1}</div>
+            <div>${pts}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+          <div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин (${LEVELS_DATA[lvl].shortTitle})</div>
+          <div class="grid grid-cols-6 gap-1.5">${pills}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    st.userAns = optIdx;
+    renderCurrentLevel();
+  }
+
+  function handleFillChange(qId, blankId, val) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    if (!st.userAns || typeof st.userAns !== "object") st.userAns = {};
+    st.userAns[blankId] = val;
+  }
+
+  function handleMatchChange(qId, pairIdx, val) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    if (!st.userAns || typeof st.userAns !== "object") st.userAns = {};
+    st.userAns[pairIdx] = val;
+  }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    if (!q) return;
+    const st = getQState(qId);
+    if (st.checked) return;
+
+    let isCorrect = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; }
+      isCorrect = (st.userAns === q.correct);
+    } else if (q.type === "fill") {
+      const ansObj = st.userAns || {};
+      const blanks = q.segments.filter(s => typeof s === "object");
+      if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; }
+      isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct);
+    } else if (q.type === "match") {
+      const ansObj = st.userAns || {};
+      if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; }
+      isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right);
+    }
+
+    st.checked = true;
+    st.initialScore = isCorrect ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+  }
+
+  function markTheoryStudied(qId) {
+    const st = getQState(qId);
+    st.theoryRead = true;
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function handleRemSelect(qId, rIdx, oIdx) {
+    const st = getQState(qId);
+    if (st.remChecked) return;
+    st.remAnswers[rIdx] = oIdx;
+    renderCurrentLevel();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    if (!q) return;
+    const st = getQState(qId);
+
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) {
+        alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`);
+        return;
+      }
+    }
+
+    let correctCount = 0;
+    q.remediation.forEach((rq, idx) => {
+      if (st.remAnswers[idx] === rq.correct) correctCount++;
+    });
+
+    st.remChecked = true;
+    st.recoveryScore = round2(correctCount * 0.25);
+
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+  }
+
+  function retryRemediation(qId) {
+    const st = getQState(qId);
+    st.remChecked = false;
+    st.remAnswers = {};
+    renderCurrentLevel();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    const questions = LEVELS_DATA[lvl].questions;
+    let anh = 0, nokh = 0;
+    questions.forEach(q => {
+      const st = getQState(q.id);
+      anh += st.initialScore;
+      nokh += st.recoveryScore;
+    });
+    anh = round2(anh);
+    nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return {
+      anh, nokh, ets,
+      anhPct: Number(((anh / 6) * 100).toFixed(1)),
+      etsPct: Number(((ets / 6) * 100).toFixed(1))
+    };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    const allLevels = {};
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      grandTotal = round2(grandTotal + sc.ets);
+      allLevels[mapNames[lvl]] = `${sc.ets}/6 (${sc.etsPct}%)`;
+    });
+
+    const grandPct = Number(((grandTotal / 24) * 100).toFixed(1));
+    return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/24 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 6 оноо (${sc.etsPct}%)`;
+    });
+
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 6`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 6 (${cur.etsPct}%)`;
+
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = grand.totalText;
+  }
+
+  function buildSheetResultString() {
+    const grand = getGrandTotalBreakdown();
+    const parts = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `${lvl}:${sc.ets}/6(${sc.etsPct}%)`;
+    });
+    return `Нийт: ${grand.totalText} | ${parts.join(", ")}`;
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    const ind = document.getElementById("sheet-sync-indicator");
+    if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна...";
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600);
+  }
+
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн багшийн Google Sheets хүснэгтэд илгээгдлээ!");
+  }
+
+  function notifyParentPlatform() {
+    const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const sc = getLevelScoreBreakdown(currentLevel);
+    const grand = getGrandTotalBreakdown();
+
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        level: lvlMap[currentLevel],
+        tuvshin: lvlMap[currentLevel],
+        score: `${sc.ets}/6 (${sc.etsPct}%)`,
+        onoo: `${sc.ets}/6 (${sc.etsPct}%)`,
+        percent: `${sc.etsPct}%`,
+        allLevels: grand.allLevels,
+        totalText: grand.totalText
+      }, "*");
+      const s1 = getLevelScoreBreakdown("I");
+      const s2 = getLevelScoreBreakdown("II");
+      const s3 = getLevelScoreBreakdown("III");
+      const s4 = getLevelScoreBreakdown("IV");
+      let answeredCount = 0;
+      ["I", "II", "III", "IV"].forEach(lvl => {
+        LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredCount++; });
+      });
+      if (answeredCount === 0) return;
+
+      window.parent.postMessage({
+        type: "CHEM_TASK_COMPLETE",
+        taskId: "6-1",
+        taskTitle: "Бодисын төлөв, төлвийн шилжилт ба жижиг хэсгийн онол",
+        score: grand.grandPct,
+        dun: grand.totalText,
+        result: buildSheetResultString(),
+        tuvshin1: `${s1.ets}/6 (${s1.etsPct}%)`,
+        tuvshin2: `${s2.ets}/6 (${s2.etsPct}%)`,
+        tuvshin3: `${s3.ets}/6 (${s3.etsPct}%)`,
+        tuvshin4: `${s4.ets}/6 (${s4.etsPct}%)`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function sendToGoogleSheet(forceDirect) {
+    if (!sessionData.sheetUrl) return;
+    // index.html дотор нээгдсэн үед давхар илгээхгүйн тулд эцэг хуудсаар дамжуулна
+    if (!forceDirect && window.self !== window.top && sessionData.studentId) return;
+    const s1 = getLevelScoreBreakdown("I");
+    const s2 = getLevelScoreBreakdown("II");
+    const s3 = getLevelScoreBreakdown("III");
+    const s4 = getLevelScoreBreakdown("IV");
+    const grand = getGrandTotalBreakdown();
+    const fullResult = buildSheetResultString();
+
+    const payload = {
+      action: "submitScore",
+      angi: sessionData.angi || "",
+      className: sessionData.angi || "",
+      ner: sessionData.ner || "",
+      studentName: sessionData.ner || "",
+      studentId: sessionData.studentId || "",
+      email: sessionData.email || "",
+      teacherId: sessionData.teacherId || "",
+      teacherName: sessionData.teacherName || "",
+      school: sessionData.school || "",
+      submittedAtIso: new Date().toISOString().slice(0, 10),
+      taskId: "6-1",
+      taskTitle: sessionData.daalgavar || "6-р анги: Бодисын төлөв ба жижиг хэсгийн онол",
+      daalgavar: sessionData.daalgavar || "6-р анги: Бодисын төлөв ба жижиг хэсгийн онол",
+      result: fullResult,
+      onoo: fullResult,
+      score: fullResult,
+      dun: grand.totalText,
+      niit: grand.totalText,
+      totalScore: grand.grandTotal,
+      percent: `${grand.grandPct}%`,
+      tuvshin1: `${s1.ets}/6 (${s1.etsPct}%)`,
+      tuvshin2: `${s2.ets}/6 (${s2.etsPct}%)`,
+      tuvshin3: `${s3.ets}/6 (${s3.etsPct}%)`,
+      tuvshin4: `${s4.ets}/6 (${s4.etsPct}%)`
+    };
+
+    fetch(sessionData.sheetUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д сүүлийн оноо хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  // ==========================================================
+  // 1-Р ХЭСЭГ: 3 ЖИЖИГ ХЭСГИЙН МИНИ-АНИМАЦИ + ШАХАЛТЫН ТУРШИЛТ
+  // ==========================================================
+  let isCompressed = false;
+  const miniSolid = [];
+  const miniLiquid = [];
+  const miniGas = [];
+
+  function initMiniCanvases() {
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 4; c++) {
+        miniSolid.push({ bx: 28 + c * 21, by: 36 + r * 20, x: 0, y: 0 });
+      }
+    }
+    for (let i = 0; i < 12; i++) {
+      miniLiquid.push({
+        x: 16 + Math.random() * 88, y: 48 + Math.random() * 38,
+        vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 0.8
+      });
+    }
+    for (let i = 0; i < 10; i++) {
+      miniGas.push({
+        x: 14 + Math.random() * 92, y: 14 + Math.random() * 68,
+        vx: (Math.random() - 0.5) * 3.8, vy: (Math.random() - 0.5) * 3.8
+      });
+    }
+  }
+
+  function toggleCompressionTest() {
+    isCompressed = !isCompressed;
+    const btn = document.getElementById("btn-compress-test");
+    const pGas = document.getElementById("piston-gas");
+    const gasTxt = document.getElementById("gas-macro-txt");
+
+    if (isCompressed) {
+      btn.textContent = "🔄 Даралтыг суллах";
+      btn.className = "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition shrink-0";
+      if (pGas) pGas.setAttribute("y", "48");
+      if (gasTxt) { gasTxt.setAttribute("y", "72"); gasTxt.textContent = "ШАХАГДСАН!"; }
+      document.getElementById("comp-label-solid").textContent = "Өөрчлөгдсөнгүй (Нягт)";
+      document.getElementById("comp-label-liquid").textContent = "Өөрчлөгдсөнгүй (Ойрхон)";
+      document.getElementById("comp-label-gas").textContent = "Эзлэхүүн нь агшиж шахагдлаа!";
+    } else {
+      btn.textContent = "🗜️ Тариураар шахаж үзэх (Туршилт)";
+      btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition shrink-0";
+      if (pGas) pGas.setAttribute("y", "18");
+      if (gasTxt) { gasTxt.setAttribute("y", "58"); gasTxt.textContent = "ХИЙ (Дүүрэн)"; }
+      document.getElementById("comp-label-solid").textContent = "Шахагдахгүй";
+      document.getElementById("comp-label-liquid").textContent = "Бараг шахагдахгүй";
+      document.getElementById("comp-label-gas").textContent = "Маш амархан шахагдана";
+    }
+  }
+
+  function animateMiniCanvases() {
+    const cS = document.getElementById("mini-canvas-solid");
+    const cL = document.getElementById("mini-canvas-liquid");
+    const cG = document.getElementById("mini-canvas-gas");
+
+    if (cS) {
+      const x = cS.getContext("2d");
+      x.clearRect(0, 0, 120, 96);
+      miniSolid.forEach(p => {
+        p.x = p.bx + (Math.random() - 0.5) * 1.8;
+        p.y = p.by + (Math.random() - 0.5) * 1.8;
+        x.beginPath(); x.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        x.fillStyle = "#38bdf8"; x.fill();
+      });
+    }
+    if (cL) {
+      const x = cL.getContext("2d");
+      x.clearRect(0, 0, 120, 96);
+      miniLiquid.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 10 || p.x > 110) p.vx *= -1;
+        if (p.y < 42 || p.y > 88) p.vy *= -1;
+        x.beginPath(); x.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        x.fillStyle = "#34d399"; x.fill();
+      });
+    }
+    if (cG) {
+      const x = cG.getContext("2d");
+      x.clearRect(0, 0, 120, 96);
+      const minY = isCompressed ? 52 : 10;
+      if (isCompressed) {
+        x.fillStyle = "rgba(244,114,182,0.18)";
+        x.fillRect(0, 0, 120, 46);
+        x.strokeStyle = "#f472b6";
+        x.beginPath(); x.moveTo(0, 46); x.lineTo(120, 46); x.stroke();
+      }
+      miniGas.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 8 || p.x > 112) p.vx *= -1;
+        if (p.y < minY) { p.y = minY; p.vy = Math.abs(p.vy); }
+        if (p.y > 88) { p.y = 88; p.vy = -Math.abs(p.vy); }
+        x.beginPath(); x.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+        x.fillStyle = "#f472b6"; x.fill();
+      });
+    }
+  }
+
+  // ==========================================================
+  // 2-Р ХЭСЭГ: ТӨЛӨВИЙН ШИЛЖИЛТИЙН ХӨДӨЛГӨӨНТ ДЕМО
+  // ==========================================================
+  let trMode = "melt";
+  let trProgress = 0;
+  const trParticles = [];
+
+  function initTransitionDemo() {
+    trParticles.length = 0;
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 5; c++) {
+        trParticles.push({
+          bx: 75 + c * 32, by: 78 + r * 24,
+          x: 75 + c * 32, y: 78 + r * 24,
+          vx: (Math.random() - 0.5) * 2.5, vy: (Math.random() - 0.5) * 2.5
+        });
+      }
+    }
+  }
+
+  function playTransitionDemo(mode) {
+    trMode = mode;
+    trProgress = 0;
+    const badge = document.getElementById("tr-badge");
+    const heat = document.getElementById("tr-heat-tag");
+    const exp = document.getElementById("tr-explain");
+    const spd = document.getElementById("tr-speed-val");
+    const spc = document.getElementById("tr-space-val");
+    const ord = document.getElementById("tr-order-val");
+
+    if (mode === "melt") {
+      badge.className = "px-3 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold";
+      badge.textContent = "🔥 ХАЙЛАХ (Хатуу → Шингэн)";
+      heat.className = "text-xs font-bold text-amber-300"; heat.textContent = "+ Дулаан энерги авна";
+      exp.textContent = "Хатуу бодис дулаан авснаар жижиг хэсгүүдийн чичирхийлэл хүчтэй болж, эмх цэгцтэй холбоо нь тасран бие биеэ дээгүүр гулсах шингэн төлөвт шилжинэ.";
+      spd.textContent = "Ихэснэ ↑"; spc.textContent = "Бага зэрэг холдоно"; ord.textContent = "Алдагдана";
+    } else if (mode === "boil") {
+      badge.className = "px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-extrabold";
+      badge.textContent = "🔥 БУЦЛАХ / УУРШИХ (Шингэн → Хий)";
+      heat.className = "text-xs font-bold text-amber-300"; heat.textContent = "+ Дулаан энерги авна";
+      exp.textContent = "Шингэн дулаан ихээр авснаар жижиг хэсгүүд таталцлын хүчээ бүрэн тасалж, асар хурдтайгаар бүх чиглэлд нисэн хийн төлөвт шилжинэ.";
+      spd.textContent = "Маш ихэснэ ↑↑"; spc.textContent = "Маш холдоно"; ord.textContent = "Бүрэн алдагдана";
+    } else if (mode === "condense") {
+      badge.className = "px-3 py-1 rounded-lg bg-sky-500 text-white text-xs font-extrabold";
+      badge.textContent = "❄️ ШИНГЭРЭХ (Хий → Шингэн)";
+      heat.className = "text-xs font-bold text-sky-300"; heat.textContent = "− Дулаан энерги алдана";
+      exp.textContent = "Хий хөрөх үед жижиг хэсгүүд дулаанаа орчиндоо алдаж хурд нь удааширна. Ингээд таталцлын хүчээр ойртон шингэн дусал үүсгэнэ.";
+      spd.textContent = "Удааширна ↓"; spc.textContent = "Ойртоно"; ord.textContent = "Нэмэгдэнэ";
+    } else {
+      badge.className = "px-3 py-1 rounded-lg bg-indigo-500 text-white text-xs font-extrabold";
+      badge.textContent = "❄️ ХӨЛДӨХ (Шингэн → Хатуу)";
+      heat.className = "text-xs font-bold text-sky-300"; heat.textContent = "− Дулаан энерги алдана";
+      exp.textContent = "Шингэн дулаанаа алдсанаар жижиг хэсгүүдийн гулсах хөдөлгөөн зогсож, тэгш эгнэн зөвхөн байрандаа чичирхийлэх хатуу төлөвт орно.";
+      spd.textContent = "Маш удааширна ↓↓"; spc.textContent = "Маш нягтарна"; ord.textContent = "Эмх цэгцтэй болно";
+    }
+  }
+
+  function animateTransitionCanvas() {
+    const c = document.getElementById("transition-canvas");
+    if (!c) return;
+    const x = c.getContext("2d");
+    x.clearRect(0, 0, 280, 165);
+
+    trProgress = Math.min(1, trProgress + 0.004);
+    const t = trProgress;
+
+    trParticles.forEach((p, idx) => {
+      let color = "#38bdf8";
+      if (trMode === "melt") {
+        if (t < 0.35) {
+          p.x = p.bx + (Math.random() - 0.5) * (2 + t * 14);
+          p.y = p.by + (Math.random() - 0.5) * (2 + t * 14);
+          color = "#38bdf8";
+        } else {
+          p.x += p.vx * 0.6; p.y += p.vy * 0.4;
+          if (p.x < 35 || p.x > 245) p.vx *= -1;
+          if (p.y < 80 || p.y > 148) p.vy *= -1;
+          color = "#34d399";
+        }
+      } else if (trMode === "boil") {
+        const speed = 0.6 + t * 2.2;
+        p.x += p.vx * speed; p.y += p.vy * speed;
+        if (p.x < 16 || p.x > 264) p.vx *= -1;
+        if (p.y < (t < 0.3 ? 80 : 16) || p.y > 150) p.vy *= -1;
+        color = t < 0.3 ? "#34d399" : "#f472b6";
+      } else if (trMode === "condense") {
+        const speed = Math.max(0.4, 2.2 - t * 1.6);
+        p.x += p.vx * speed; p.y += p.vy * speed;
+        const topLim = 16 + t * 72;
+        if (p.x < 25 || p.x > 255) p.vx *= -1;
+        if (p.y < topLim) { p.y = topLim; p.vy = Math.abs(p.vy); }
+        if (p.y > 150) { p.y = 150; p.vy = -Math.abs(p.vy); }
+        color = t < 0.55 ? "#f472b6" : "#34d399";
+      } else {
+        if (t < 0.55) {
+          p.x += p.vx * (1 - t); p.y += p.vy * (1 - t);
+          if (p.x < 35 || p.x > 245) p.vx *= -1;
+          if (p.y < 80 || p.y > 148) p.vy *= -1;
+          color = "#34d399";
+        } else {
+          p.x += (p.bx - p.x) * 0.08 + (Math.random() - 0.5) * 1.4;
+          p.y += (p.by - p.y) * 0.08 + (Math.random() - 0.5) * 1.4;
+          color = "#38bdf8";
+        }
+      }
+      x.beginPath(); x.arc(p.x, p.y, 7, 0, Math.PI * 2);
+      x.fillStyle = color; x.fill();
+      x.strokeStyle = "rgba(255,255,255,0.3)"; x.lineWidth = 1.2; x.stroke();
+    });
+  }
+
+  // ==========================================================
+  // 3-Р ХЭСЭГ: СОНГОДОГ ВИРТУАЛ ЛАБ (6 БОДИС + БОСОО ТЭНХЛЭГ)
+  // ==========================================================
+  const LAB_SUBSTANCES = {
+    sulfur: {
+      name: "Хүхэр (S)",
+      info: "Тасалгааны температурт (+20°C) шар өнгийн хатуу талст бодис.",
+      mp: 115, bp: 445, minT: -50, maxT: 550,
+      solidColor: "#eab308", liquidColor: "#d97706", gasColor: "#fde047"
+    },
+    iron: {
+      name: "Төмөр (Fe)",
+      info: "Тасалгааны температурт (+20°C) маш бат бөх саарал өнгийн хатуу металл.",
+      mp: 1538, bp: 2862, minT: 0, maxT: 3100,
+      solidColor: "#64748b", liquidColor: "#f97316", gasColor: "#fb923c"
+    },
+    water: {
+      name: "Цэвэр ус (H₂O)",
+      info: "Тасалгааны температурт (+20°C) өнгөгүй шингэн төлөвт оршдог түгээмэл бодис.",
+      mp: 0, bp: 100, minT: -40, maxT: 140,
+      solidColor: "#38bdf8", liquidColor: "#0ea5e9", gasColor: "#f472b6"
+    },
+    ethanol: {
+      name: "Спирт — Этанол (C₂H₅OH)",
+      info: "Тасалгааны температурт (+20°C) тунгалаг, дэгдэмхий шингэн бодис.",
+      mp: -114, bp: 78, minT: -150, maxT: 120,
+      solidColor: "#67e8f9", liquidColor: "#34d399", gasColor: "#f472b6"
+    },
+    oxygen: {
+      name: "Хүчилтөрөгч (O₂)",
+      info: "Амьсгалахад зайлшгүй шаардлагатай, тасалгааны (+20°C) хийн төлөвт бодис.",
+      mp: -218, bp: -183, minT: -240, maxT: 40,
+      solidColor: "#93c5fd", liquidColor: "#3b82f6", gasColor: "#f472b6"
+    },
+    nitrogen: {
+      name: "Азот (N₂)",
+      info: "Агаарын 78%-ийг бүрдүүлдэг, тасалгааны (+20°C) өнгөгүй хий.",
+      mp: -210, bp: -196, minT: -240, maxT: 40,
+      solidColor: "#a5b4fc", liquidColor: "#6366f1", gasColor: "#e879f9"
+    }
+  };
+
+  let labSubKey = "water";
+  let labTemp = 20;
+  let labAutoTimer = null;
+  const labParticles = [];
+
+  function initLabParticles() {
+    labParticles.length = 0;
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 6; c++) {
+        labParticles.push({
+          bx: 50 + c * 28, by: 68 + r * 24,
+          x: 50 + c * 28, y: 68 + r * 24,
+          vx: (Math.random() - 0.5) * 3, vy: (Math.random() - 0.5) * 3
+        });
+      }
+    }
+  }
+
+  function selectLabSubstance(key) {
+    stopLabAuto();
+    labSubKey = key;
+    const sub = LAB_SUBSTANCES[key];
+    document.querySelectorAll(".lab-sub-btn").forEach(b => {
+      b.className = "lab-sub-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:border-indigo-400";
+    });
+    const activeBtn = document.getElementById("lab-sub-" + key);
+    if (activeBtn) {
+      activeBtn.className = "lab-sub-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm";
+    }
+
+    const slider = document.getElementById("lab-temp-slider");
+    slider.min = sub.minT;
+    slider.max = sub.maxT;
+    labTemp = 20;
+    if (labTemp < sub.minT) labTemp = sub.minT;
+    if (labTemp > sub.maxT) labTemp = sub.maxT;
+    slider.value = labTemp;
+
+    document.getElementById("lab-sub-name").textContent = sub.name;
+    document.getElementById("lab-sub-info").textContent = sub.info;
+    document.getElementById("lab-mp-val").textContent = sub.mp + "°C";
+    document.getElementById("lab-bp-val").textContent = sub.bp + "°C";
+
+    updateLabView();
+  }
+
+  function onLabTempChange(val) {
+    stopLabAuto();
+    labTemp = Number(val);
+    updateLabView();
+  }
+
+  function jumpLabTemp(target) {
+    stopLabAuto();
+    const sub = LAB_SUBSTANCES[labSubKey];
+    if (target === "mp") labTemp = sub.mp;
+    else if (target === "bp") labTemp = sub.bp;
+    else labTemp = 20;
+    document.getElementById("lab-temp-slider").value = labTemp;
+    updateLabView();
+  }
+
+  function stopLabAuto() {
+    if (labAutoTimer) {
+      clearInterval(labAutoTimer);
+      labAutoTimer = null;
+    }
+  }
+
+  function toggleLabAutoHeat(dir) {
+    if (labAutoTimer) {
+      stopLabAuto();
+      return;
+    }
+    const sub = LAB_SUBSTANCES[labSubKey];
+    const step = Math.max(1, Math.round((sub.maxT - sub.minT) / 90));
+    labAutoTimer = setInterval(() => {
+      labTemp += dir * step;
+      if (labTemp >= sub.maxT) { labTemp = sub.maxT; stopLabAuto(); }
+      if (labTemp <= sub.minT) { labTemp = sub.minT; stopLabAuto(); }
+      document.getElementById("lab-temp-slider").value = labTemp;
+      updateLabView();
+    }, 90);
+  }
+
+  function getLabStateInfo() {
+    const sub = LAB_SUBSTANCES[labSubKey];
+    if (labTemp < sub.mp) return { state: "solid", label: "🧊 Хатуу төлөв" };
+    if (labTemp === sub.mp) return { state: "melting", label: "🔥 Хайлах / Хөлдөх шилжилтийн цэг" };
+    if (labTemp < sub.bp) return { state: "liquid", label: "💧 Шингэн төлөв" };
+    if (labTemp === sub.bp) return { state: "boiling", label: "💨 Буцлах / Шингэрэх шилжилтийн цэг" };
+    return { state: "gas", label: "💨 Хийн төлөв" };
+  }
+
+  function updateLabView() {
+    const sub = LAB_SUBSTANCES[labSubKey];
+    const info = getLabStateInfo();
+    document.getElementById("lab-temp-readout").textContent = (labTemp > 0 ? "+" : "") + labTemp + "°C";
+
+    // Босоо тэнхлэг зурах
+    const pct = (t) => Math.max(4, Math.min(96, ((t - sub.minT) / (sub.maxT - sub.minT)) * 100));
+    const yFromPct = (p) => 240 - (p / 100) * 220;
+    const mpY = yFromPct(pct(sub.mp));
+    const bpY = yFromPct(pct(sub.bp));
+    const curY = yFromPct(pct(labTemp));
+
+    document.getElementById("lab-vertical-axis").innerHTML = `
+      <svg viewBox="0 0 150 250" class="w-full h-full">
+        <!-- Бүсүүд -->
+        <rect x="65" y="15" width="16" height="${Math.max(2, bpY - 15)}" fill="#fce7f3" rx="4"/>
+        <rect x="65" y="${bpY}" width="16" height="${Math.max(2, mpY - bpY)}" fill="#d1fae5"/>
+        <rect x="65" y="${mpY}" width="16" height="${Math.max(2, 240 - mpY)}" fill="#e0f2fe" rx="4"/>
+        <rect x="65" y="15" width="16" height="225" fill="none" stroke="#64748b" stroke-width="1.5" rx="4"/>
+
+        <!-- Буцлах цэг -->
+        <line x1="58" y1="${bpY}" x2="90" y2="${bpY}" stroke="#db2777" stroke-width="2" stroke-dasharray="3,2"/>
+        <text x="94" y="${bpY + 3}" fill="#be185d" font-size="9" font-weight="bold">Буцлах ${sub.bp}°C</text>
+
+        <!-- Хайлах цэг -->
+        <line x1="58" y1="${mpY}" x2="90" y2="${mpY}" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,2"/>
+        <text x="94" y="${mpY + 3}" fill="#0369a1" font-size="9" font-weight="bold">Хайлах ${sub.mp}°C</text>
+
+        <!-- Одоогийн температур заагч -->
+        <circle cx="73" cy="${curY}" r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+        <text x="53" y="${curY + 3}" text-anchor="end" fill="#0f172a" font-size="10" font-weight="bold">${labTemp}°C</text>
+      </svg>
+    `;
+
+    // Макро дүрслэл
+    let macro = "";
+    if (info.state === "solid") {
+      macro = `<svg viewBox="0 0 140 130" class="w-36 h-36">
+        <path d="M30,20 L30,110 Q30,118 38,118 L102,118 Q110,118 110,110 L110,20" fill="none" stroke="#64748b" stroke-width="3"/>
+        <polygon points="48,114 92,114 87,68 53,68" fill="${sub.solidColor}" stroke="#1e293b" stroke-width="1.5"/>
+      </svg>`;
+    } else if (info.state === "melting") {
+      macro = `<svg viewBox="0 0 140 130" class="w-36 h-36">
+        <path d="M30,20 L30,110 Q30,118 38,118 L102,118 Q110,118 110,110 L110,20" fill="none" stroke="#64748b" stroke-width="3"/>
+        <rect x="32" y="95" width="76" height="21" rx="4" fill="${sub.liquidColor}" opacity="0.75"/>
+        <polygon points="52,108 88,108 83,76 57,76" fill="${sub.solidColor}" stroke="#1e293b" stroke-width="1.5"/>
+      </svg>`;
+    } else if (info.state === "liquid") {
+      macro = `<svg viewBox="0 0 140 130" class="w-36 h-36">
+        <path d="M30,20 L30,110 Q30,118 38,118 L102,118 Q110,118 110,110 L110,20" fill="none" stroke="#64748b" stroke-width="3"/>
+        <path d="M32,68 Q52,63 70,68 T108,68 L108,115 Q108,116 106,116 L34,116 Q32,116 32,115 Z" fill="${sub.liquidColor}" opacity="0.85"/>
+      </svg>`;
+    } else if (info.state === "boiling") {
+      macro = `<svg viewBox="0 0 140 130" class="w-36 h-36">
+        <path d="M30,20 L30,110 Q30,118 38,118 L102,118 Q110,118 110,110 L110,20" fill="none" stroke="#64748b" stroke-width="3"/>
+        <path d="M32,72 Q52,66 70,72 T108,72 L108,115 Q108,116 106,116 L34,116 Q32,116 32,115 Z" fill="${sub.liquidColor}" opacity="0.85"/>
+        <circle cx="52" cy="96" r="5" fill="#ffffff" opacity="0.8"/><circle cx="72" cy="84" r="6" fill="#ffffff" opacity="0.85"/>
+        <circle cx="88" cy="100" r="4" fill="#ffffff" opacity="0.8"/><circle cx="65" cy="50" r="4" fill="${sub.gasColor}" opacity="0.7"/>
+        <circle cx="80" cy="36" r="5" fill="${sub.gasColor}" opacity="0.6"/>
+      </svg>`;
+    } else {
+      macro = `<svg viewBox="0 0 140 130" class="w-36 h-36">
+        <rect x="30" y="20" width="80" height="98" rx="8" fill="${sub.gasColor}" fill-opacity="0.16" stroke="#64748b" stroke-width="3"/>
+        <rect x="52" y="12" width="36" height="10" rx="3" fill="#334155"/>
+        <text x="70" y="72" text-anchor="middle" fill="#db2777" font-size="11" font-weight="bold">ХИЙ (Дүүрэн)</text>
+      </svg>`;
+    }
+    document.getElementById("lab-macro-svg").innerHTML = macro;
+
+    const stBadge = document.getElementById("lab-state-badge");
+    const microBadge = document.getElementById("lab-micro-badge");
+    const obsBox = document.getElementById("lab-observation-box");
+
+    stBadge.textContent = info.label;
+    if (info.state === "solid") {
+      stBadge.className = "mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800";
+      microBadge.textContent = "Хөдөлгөөн: Байрандаа чичирхийлнэ";
+      obsBox.innerHTML = `<b>Ажиглалт (${labTemp}°C):</b> Температур хайлах цэг (<b>${sub.mp}°C</b>)-ээс бага тул бодис <b>хатуу</b> төлөвт байна. Нүдэнд өөрийн хэлбэрээ хадгалсан хатуу биет харагдана. Жижиг хэсгүүд нягт эгнэн зөвхөн байрандаа чичирхийлнэ.`;
+    } else if (info.state === "melting") {
+      stBadge.className = "mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900";
+      microBadge.textContent = "Шилжилт: Эмх цэгц эвдэрч гулсаж эхэлнэ";
+      obsBox.innerHTML = `<b>Төлвийн шилжилт (${labTemp}°C):</b> Яг хайлах цэг дээр хатуу ба шингэн төлөв хамт ажиглагдана. Дулаан энерги жижиг хэсгүүдийн эмх цэгцтэй холбоог таслахад зарцуулагдаж байна.`;
+    } else if (info.state === "liquid") {
+      stBadge.className = "mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800";
+      microBadge.textContent = "Хөдөлгөөн: Бие биеэ дээгүүр гулсана";
+      obsBox.innerHTML = `<b>Ажиглалт (${labTemp}°C):</b> Температур хайлах цэг (<b>${sub.mp}°C</b>) ба буцлах цэг (<b>${sub.bp}°C</b>)-ийн хооронд тул бодис <b>шингэн</b> төлөвт байна. Савныхаа хэлбэрийг дагаж урсах ба гадаргуугаас нь аажмаар ууршилт явагдана.`;
+    } else if (info.state === "boiling") {
+      stBadge.className = "mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-900";
+      microBadge.textContent = "Шилжилт: Бүх гүнээс хий болж ниснэ";
+      obsBox.innerHTML = `<b>Төлвийн шилжилт (${labTemp}°C):</b> Яг буцлах цэг дээр шингэний бүх гүнээс хийн бөмбөлөг гарч эрчимтэй буцална. Жижиг хэсгүүд таталцлаа таслан хийн төлөвт шилжиж байна.`;
+    } else {
+      stBadge.className = "mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-800";
+      microBadge.textContent = "Хөдөлгөөн: Бүх чиглэлд хурдтай ниснэ";
+      obsBox.innerHTML = `<b>Ажиглалт (${labTemp}°C):</b> Температур буцлах цэг (<b>${sub.bp}°C</b>)-ээс их тул бодис бүрэн <b>хийн</b> төлөвт оржээ. Савыг бүхэлд нь дүүргэж, жижиг хэсгүүд хол зайтайгаар маш хурдтай ниснэ.`;
+    }
+  }
+
+  function animateLabParticles() {
+    const c = document.getElementById("lab-particle-canvas");
+    if (!c) return;
+    const x = c.getContext("2d");
+    x.clearRect(0, 0, 240, 160);
+
+    const sub = LAB_SUBSTANCES[labSubKey];
+    const info = getLabStateInfo();
+
+    labParticles.forEach((p, idx) => {
+      let color = sub.solidColor;
+      if (info.state === "solid") {
+        const amp = 1.2 + Math.max(0, (labTemp - sub.minT) / Math.max(1, sub.mp - sub.minT)) * 1.8;
+        p.x = p.bx + (Math.random() - 0.5) * amp;
+        p.y = p.by + (Math.random() - 0.5) * amp;
+      } else if (info.state === "melting") {
+        if (idx % 2 === 0) {
+          p.x = p.bx + (Math.random() - 0.5) * 3.5;
+          p.y = p.by + (Math.random() - 0.5) * 3.5;
+          color = sub.solidColor;
+        } else {
+          p.x += p.vx * 0.5; p.y += p.vy * 0.35;
+          if (p.x < 24 || p.x > 216) p.vx *= -1;
+          if (p.y < 84 || p.y > 144) p.vy *= -1;
+          color = sub.liquidColor;
+        }
+      } else if (info.state === "liquid") {
+        const spd = 0.45 + Math.max(0, (labTemp - sub.mp) / Math.max(1, sub.bp - sub.mp)) * 0.6;
+        p.x += p.vx * spd; p.y += p.vy * spd;
+        if (p.x < 24 || p.x > 216) p.vx *= -1;
+        if (p.y < 76 || p.y > 146) p.vy *= -1;
+        color = sub.liquidColor;
+      } else if (info.state === "boiling") {
+        const spd = idx % 3 === 0 ? 1.8 : 0.8;
+        p.x += p.vx * spd; p.y += p.vy * spd;
+        if (p.x < 16 || p.x > 224) p.vx *= -1;
+        if (p.y < (idx % 3 === 0 ? 16 : 78) || p.y > 146) p.vy *= -1;
+        color = idx % 3 === 0 ? sub.gasColor : sub.liquidColor;
+      } else {
+        const spd = 1.6 + Math.min(1.5, Math.max(0, (labTemp - sub.bp) / 100));
+        p.x += p.vx * spd; p.y += p.vy * spd;
+        if (p.x < 14 || p.x > 226) p.vx *= -1;
+        if (p.y < 14 || p.y > 146) p.vy *= -1;
+        color = sub.gasColor;
+      }
+
+      x.beginPath(); x.arc(p.x, p.y, 7, 0, Math.PI * 2);
+      x.fillStyle = color; x.fill();
+      x.strokeStyle = "rgba(255,255,255,0.35)"; x.lineWidth = 1.3; x.stroke();
+    });
+  }
+
+  function mainAnimLoop() {
+    animateMiniCanvases();
+    animateTransitionCanvas();
+    animateLabParticles();
+    requestAnimationFrame(mainAnimLoop);
+  }
+
+  // ==========================================================
+  // НЭВТРЭЛТИЙГ ОЛОН СУВГААР ШАЛГАХ (SessionStorage + LocalStorage + Hash + PostMessage)
+  // ==========================================================
+  function tryReadSessionFromStorage() {
+    try {
+      // Шинэ index.html-ийн sessionStorage шалгах
+      const sessRaw = sessionStorage.getItem("dornod_chem_session_v1");
+      if (sessRaw) {
+        const p = JSON.parse(sessRaw);
+        if (p && (p.role === "student" || p.role === "teacher" || p.role === "admin")) {
+          return {
+            angi: p.className || (p.role === "teacher" ? "Багш" : "Админ"),
+            ner: p.name || "Хэрэглэгч",
+            email: p.email || "",
+            studentId: p.studentId || "",
+            teacherId: p.teacherId || "",
+            teacherName: p.teacherName || "",
+            school: p.school || "",
+            isTeacher: p.role !== "student"
+          };
+        }
+      }
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        const val = localStorage.getItem(key);
+        if (val && val.startsWith("{") && val.includes('"angi"') && val.includes('"ner"')) {
+          const parsed = JSON.parse(val);
+          if (parsed && parsed.angi && (parsed.email || parsed.isTeacher)) {
+            return parsed;
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function applySessionAndUnlock() {
+    document.getElementById("auth-guard-screen").classList.add("hidden");
+    document.getElementById("student-label").textContent = sessionData.ner;
+    loadSavedState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    notifyParentPlatform();
+  }
+
+  function initSessionAndPage() {
+    try {
+      if (window.location.hash && window.location.hash.includes("session=")) {
+        const raw = decodeURIComponent(window.location.hash.split("session=")[1]);
+        const parsed = JSON.parse(raw);
+        sessionData = Object.assign(sessionData, parsed);
+      }
+    } catch (e) {}
+
+    if (!sessionData.angi) {
+      const stored = tryReadSessionFromStorage();
+      if (stored) {
+        sessionData = Object.assign(sessionData, stored);
+      }
+    }
+
+    if (sessionData.angi && (sessionData.isTeacher || sessionData.email || sessionData.ner)) {
+      applySessionAndUnlock();
+      return;
+    }
+
+    const isInsideIframe = (window.self !== window.top);
+    setTimeout(() => {
+      if (!sessionData.angi || (!sessionData.isTeacher && !sessionData.email && !sessionData.ner)) {
+        document.getElementById("auth-guard-screen").classList.remove("hidden");
+      }
+    }, isInsideIframe ? 800 : 100);
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "INIT_SESSION" && event.data.payload) {
+      sessionData = Object.assign(sessionData, event.data.payload);
+      applySessionAndUnlock();
+    }
+  });
+
+  initMiniCanvases();
+  initTransitionDemo();
+  playTransitionDemo("melt");
+  initLabParticles();
+  selectLabSubstance("water");
+  mainAnimLoop();
+  initSessionAndPage();
+</script>
+</body>
+</html>

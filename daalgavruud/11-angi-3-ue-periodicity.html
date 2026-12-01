@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Үелэх хүснэгт ба 3-р үеийн элементүүд</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 8: Органик биш хими (Үелэх хандлага)</span>
+          <span>•</span>
+          <span>СҮД 11.5.2 (11.9.1а–в, 11.9.2а–г, 11.2.2г)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Үелэх хүснэгт ба 3-р үеийн элементүүд (Na → Ar)
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>📈</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: 3-Р ҮЕИЙН ЭЛЕМЕНТҮҮДИЙН ҮЕЛЭХ ХАНДЛАГА -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: 3-р үеийн элементүүдийн (Na → Ar) үелэх хандлагын график
+              </h2>
+              <p class="text-xs text-slate-500">СҮДШ 11.5.2.1, 11.5.2.2 • Атом, ионы радиус, 1-р иончлолын энерги ба хайлах цэгийг Na-аас Ar хүртэл харьцуулаарай</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetLab1()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition shrink-0">
+            🔄 Анхны төлөв
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">График сонгох:</span>
+            <button type="button" onclick="setLab1Metric('atomic')" id="l1m-atomic" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-700 bg-sky-600 text-white transition">⚛️ Атомын радиус (нм)</button>
+            <button type="button" onclick="setLab1Metric('ionic')" id="l1m-ionic" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">🔵 Ионы радиус (нм)</button>
+            <button type="button" onclick="setLab1Metric('ie1')" id="l1m-ie1" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100 transition">⚡ 1-р Иончлолын энерги</button>
+            <button type="button" onclick="setLab1Metric('melt')" id="l1m-melt" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-rose-300 bg-rose-50 text-rose-950 hover:bg-rose-100 transition">🌡️ Хайлах цэг (°C)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Элемент:</span>
+            <div id="l1-el-btns" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-2.5">
+            <canvas id="lab1-canvas" width="480" height="275" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div id="l1-canvas-legend" class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold px-1 text-slate-300"></div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div id="l1-el-card" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs"></div>
+            <div id="l1-trend-box" class="rounded-2xl bg-sky-50 border border-sky-200 p-4 text-xs text-slate-800 space-y-1.5 leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: 3-Р ҮЕИЙН ОКСИД БА ХЛОРИДУУДЫН УРВАЛ, pH БА ХҮЧИЛ-СУУРИЙН ТӨРХ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: 3-р үеийн оксид, хлоридуудын урвал ба pH-ийн шинжилгээ
+              </h2>
+              <p class="text-xs text-slate-500">СҮДШ 11.5.2.3 • Оксид, хлорид дахь исэлдэхүйн хэм (+1 → +7), усан уусмалын pH ба амфотер шинжийг туршаарай</p>
+            </div>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" onclick="setLab2Type('oxide')" id="l2t-oxide" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition">🧪 Оксидууд</button>
+            <button type="button" onclick="setLab2Type('chloride')" id="l2t-chloride" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">💧 Хлоридууд</button>
+          </div>
+        </div>
+
+        <div id="l2-comp-btns" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-2">
+            <canvas id="lab2-canvas" width="420" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="flex justify-between text-[11px] font-bold text-slate-300 px-1">
+              <span>🔴 pH 1–2 (Хүчтэй хүчил)</span>
+              <span>🟢 pH 7 (Саармаг)</span>
+              <span>🔵 pH 9–14 (Шүлт)</span>
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l2-detail-box" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-2 text-slate-800"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3">
+                <div class="font-extrabold text-sky-950">💧 Na ба Mg устай урвалдах</div>
+                <p class="text-slate-700 mt-0.5"><b>Na</b> хүйтэн устай хүчтэй урвалдаж <b>NaOH + H₂</b> үүсгэнэ; <b>Mg</b> хүйтэнд маш удаан, ууртай <b>MgO + H₂</b> үүсгэнэ.</p>
+              </div>
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+                <div class="font-extrabold text-amber-950">⚖️ Al₂O₃ — Амфотер оксид</div>
+                <p class="text-slate-700 mt-0.5">Усанд уусахгүй ч хүчил (HCl) болон шүлт (NaOH) хоёулантай урвалдаж давс үүсгэнэ!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Үелэх хандлагын үндэс</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Радиус, Хайлах цэг, Урвал</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Иончлол ба Оксид/Хлорид</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Амфотер ба Таамаглал</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • Үелэх хүснэгт ба 3-р үеийн элементүүд (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Үелэх хандлагын үндэс",
+      title: "ГТ I түвшин: 3-р үеийн элементүүд, Иончлолын энерги ба Цахилгаан дамжуулалт",
+      criteria: "СЗ 11.9.1а, 11.2.2г • СҮД 11.5.2 (ГТ-I): Атомын радиус, 1-р иончлолын энерги, цахилгаан дамжуулалт ба исэлдэхүйн хэмийг тодорхойлох.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] 1-р иончлолын энерги (IE₁) гэж юу вэ?",
+          options: [
+            "Хатуу металлын талст оронт торыг хайлуулж шингэн төлөвт шилжүүлэх дулааны энерги",
+            "Хий төлөвт байгаа 1 моль саармаг атомаас тус бүр 1 электроныг салгахад шаардагдах энерги",
+            "Хий төлөвт байгаа атомд гаднаас 1 электрон нэмж сөрөг ион үүсгэхэд ялгарах энерги",
+            "Молекул доторх ковалент холбоог таслан саармаг чөлөөт радикал үүсгэх энерги"
+          ],
+          correct: 1,
+          explain: "СЗ 11.2.2г: M(х) → M⁺(х) + e⁻ урвалд шаардагдах хамгийн бага энерги бол 1-р иончлолын энерги."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] 3-р үеийн дагуу Na-аас Cl хүртэл явахад атомын радиус яаж өөрчлөгдөх вэ?",
+          options: [
+            "Электрон давхрааны тоо нэмэгдэх тул атомын радиус тасралтгүй томорно",
+            "Бүх элемент 3 давхраатай учир атомын радиус бүгд ижил хэвээр үлдэнэ",
+            "Эхэндээ буураад цахиур дээр огцом өсч дараа нь дахин буурна",
+            "Цөмийн цэнэг өсөх боловч давхрааны тоо ижил (3) тул радиус багасна"
+          ],
+          correct: 3,
+          explain: "Үеийн дагуу электрон ижил 3-р давхраанд нэмэгдэх тул халхлалт бараг өөрчлөгдөхгүй, харин цөм хүчтэй татаж радиусыг багасгана."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] 3-р үеийн элементүүдийн металл ба металл биш шинжийн шилжилтийг нөхнө үү.",
+          segments: [
+            "3-р үеийн зүүн талд ",
+            { blankId: 0, options: ["P, S, Cl", "Na, Mg, Al", "Si, Ar"], correct: "Na, Mg, Al" },
+            " нь металл шинжтэй ба цахилгаан сайн дамжуулдаг бол ",
+            { blankId: 1, options: ["цахиур (Si)", "натри (Na)", "хүхэр (S)"], correct: "цахиур (Si)" },
+            " нь хагас дамжуулагч, баруун талын P, S, Cl, Ar нь тусгаарлагч юм."
+          ],
+          explain: "Na, Mg, Al чөлөөт электроноор дамжуулна; Si хагас дамжуулагч; P, S, Cl, Ar цахилгаан дамжуулахгүй."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] 3-р үеийн элементүүдийг талст оронт торын төрөлтэй нь холбоно уу.",
+          pairs: [
+            { left: "Na, Mg, Al", right: "Металлын талст оронт тор (чөлөөт электронтой)" },
+            { left: "Si (Цахиур)", right: "Атомт (аварга ковалент) талст оронт тор" },
+            { left: "P₄, S₈, Cl₂", right: "Молекулт талст оронт тор (сул Ван-дер-Ваальс)" }
+          ],
+          explain: "Талст оронт торын төрөл нь хайлах цэг ба цахилгаан дамжуулах чанарыг шууд тодорхойлно."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] 3-р үеийн Na, Mg, Al металлуудаас аль нь хамгийн сайн цахилгаан дамжуулах вэ?",
+          options: [
+            "Хөнгөнцагаан (Al), учир нь атом бүр 3 чөлөөт (делокализ) электрон хандивладаг",
+            "Натри (Na), учир нь атомын радиус хамгийн том бөгөөд зөөлөн металл юм",
+            "Магни (Mg), учир нь түүний валентын электронууд цөмдөө хамгийн ойр байрладаг",
+            "Гурвуулаа ижил 3 электрон давхраатай тул цахилгаан дамжуулалт нь яг тэнцүү"
+          ],
+          correct: 0,
+          explain: "Na (+1e), Mg (+2e), Al (+3e) тул Al хамгийн олон чөлөөт электронтой учраас цахилгаан дамжуулалтаараа тэргүүлнэ."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Na₂O, MgO, Al₂O₃, SiO₂, P₄O₁₀, SO₃ дээд оксидуудад элементийн исэлдэхүйн хэм хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "Na₂O-оос SO₃ хүртэл бүх оксид дахь элементийн исэлдэхүйн хэм +2 тогтмол байна",
+            "Валентын электроны тоотой тэнцүүгээр +1-ээс +6 хүртэл шат дараалан өснө",
+            "Металлын оксидод эерэг, харин металл бишийн оксидод сөрөг утгатай болно",
+            "Үеийн дагуу +7-оос +1 хүртэл тасралтгүй буурч тэг рүү дөхнө"
+          ],
+          correct: 1,
+          explain: "Na(+1), Mg(+2), Al(+3), Si(+4), P(+5), S(+6) буюу бүлгийн дугаартай тэнцүү дээд исэлдэхүйн хэмтэй."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Хүчилтөрөгчтэй урвалд орж SO₂ ба SO₃ үүсгэдэг 3-р үеийн элемент аль нь вэ?",
+          options: [
+            "Цахиур (Si), учир нь 14-р бүлгийн элемент хоёр төрлийн хий оксид өгдөг",
+            "Фосфор (P), учир нь агаарт амархан шатаж хүхэрлэг хий ялгаруулдаг",
+            "Хүхэр (S), учир нь шатахад SO₂, цааш V₂O₅ дээр исэлдэхэд SO₃ үүсгэнэ",
+            "Хлор (Cl), учир нь хүчилтөрөгчтэй шууд шатаж тогтвортой триоксид өгдөг"
+          ],
+          correct: 2,
+          explain: "СЗ 11.9.2а: S + O₂ → SO₂ ба 2SO₂ + O₂ ⇌ 2SO₃."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Натри ба хлорын урвалаар үүсэх нэгдлийг нөхнө үү.",
+          segments: [
+            "Натри нь хлортой эрчимтэй урвалдаж ",
+            { blankId: 0, options: ["ковалент", "ионт", "металл"], correct: "ионт" },
+            " холбоотой ",
+            { blankId: 1, options: ["NaCl₂", "Na₂Cl", "NaCl"], correct: "NaCl" },
+            " цагаан талст давс үүсгэнэ."
+          ],
+          explain: "2Na + Cl₂ → 2NaCl (Na⁺ ба Cl⁻ ионт холбоо)."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] 3-р үеийн элементүүдийн 1-р иончлолын энергийн ЕРӨНХИЙ хандлага ямар вэ?",
+          options: [
+            "Үеийн дагуу Na-аас Ar хүртэл ерөнхийдөө өсөх хандлагатай байна",
+            "Үеийн дагуу Na-аас Ar хүртэл тасралтгүй буурах хандлагатай байна",
+            "Атомын радиус багасах тул иончлолын энерги бүх элементэд тэг байна",
+            "Металлуудад өндөр, харин инертийн хий Ar-д хамгийн бага байна"
+          ],
+          correct: 0,
+          explain: "Цөмийн цэнэг өсч, радиус багасах тул электроныг салгахад илүү их энерги шаардагдана (Ar хамгийн их)."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] SiCl₄ ба PCl₅ нэгдлүүдэд ямар төрлийн химийн холбоо зонхилох вэ?",
+          options: [
+            "Устөрөгчийн холбоо",
+            "Металлын холбоо",
+            "Ионт холбоо",
+            "Ковалент холбоо"
+          ],
+          correct: 3,
+          explain: "Si, P ба Cl-ийн цахилгаан сөрөг чанарын зөрүү бага тул ковалент холбоотой молекул үүсгэнэ."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] 3-р үеийн аль элемент хүйтэн устай ТҮРГЭН урвалдаж устөрөгчийн хий ба шүлт үүсгэдэг вэ?",
+          options: [
+            "Натри (Na): 2Na + 2H₂O → 2NaOH + H₂↑",
+            "Хөнгөнцагаан (Al): хүйтэн усанд бүрэн уусаж шүлт үүсгэнэ",
+            "Цахиур (Si): хүйтэн устай шатаж устөрөгч ялгаруулна",
+            "Аргон (Ar): устай урвалдаж хүчтэй шүлтлэг уусмал өгнө"
+          ],
+          correct: 0,
+          explain: "СЗ 11.9.2а: Na хүйтэн устай эрчимтэй урвалдана, харин Mg хүйтэн устай маш удаан урвалдана."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Аргон (Ar) яагаад 3-р үед хамгийн их 1-р иончлолын энергитэй байдаг вэ?",
+          options: [
+            "3s ба 3p дэд давхраа нь бүрэн хоосон байдаг учраас",
+            "Хамгийн их цөмийн цэнэг (+18) ба тогтвортой 3s²3p⁶ октет бүтэцтэй тул",
+            "Атомын радиус нь 3-р үед хамгийн том байдаг учраас",
+            "Металлын хүчтэй талст оронт тор үүсгэдэг учраас"
+          ],
+          correct: 1,
+          explain: "Ar нь +18 цөмийн цэнэгтэй, гадаад давхраа нь бүрэн дүүрсэн (3s²3p⁶) тул электрон салгахад хамгийн их энерги (1521 кЖ/моль) шаардана."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Радиус, Хайлах цэг, Урвал",
+      title: "ГТ II түвшин: Ионы радиус, Хайлах цэг ба Хүчилтөрөгч, Хлор, Устай урвалдах",
+      criteria: "СЗ 11.9.1б, 11.9.2а • СҮД 11.5.2 (ГТ-II): Ионы радиусын үсрэлт, хайлах цэгийн муруйг холбоогоор тайлбарлах, үндсэн урвал бичих.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] 3-р үеийн металл катионуудын (Na⁺, Mg²⁺, Al³⁺) радиус яагаад саармаг атомаасаа эрс ЖИЖИГ байдаг вэ?",
+          options: [
+            "Нэмэлт электрон орж 4-р давхраа үүсгэдэг учраас радиус багасна",
+            "Гадаад 3-р давхрааны электроноо алдаж 2 давхраатай болох ба цөмийн татах хүч өснө",
+            "Катион үүсэхэд атомын цөм дэх протоны тоо 2 дахин буурдаг учраас",
+            "Металлын холбоо тасарч хий төлөвт шилжсэнээр хэмжээ нь агшдаг"
+          ],
+          correct: 1,
+          explain: "Na⁺, Mg²⁺, Al³⁺ бүгд [Ne] (10 электрон, 2 давхраа) бүтэцтэй болж, протон нь 11 → 12 → 13 өсөх тул улам жижигрэнэ."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Ионы радиусын график дээр Al³⁺-аас P³⁻ рүү шилжихэд яагаад ОГЦОМ ӨСӨЛТ (үсрэлт) ажиглагддаг вэ?",
+          options: [
+            "Al³⁺ нь 3 давхраатай бол P³⁻ нь ердөө 1 давхраатай байдаг учраас",
+            "P³⁻ нь Al³⁺-аас илүү олон протонтой тул электроныг хүчтэй татдаг",
+            "Ионт холбоо ковалент холбоонд шилжихэд бүх ион тэлдэг учраас",
+            "Al³⁺ нь 2 давхраатай (10e⁻) бол P³⁻ нь 3 давхраатай (18e⁻) бөгөөд электрон түлхэлцэл их"
+          ],
+          correct: 3,
+          explain: "Катионууд 2 давхраатай, харин анионууд (P³⁻, S²⁻, Cl⁻) 3 давхраатай (18e⁻) учраас огцом том байдаг."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] 3-р үеийн металлуудын хайлах цэг яагаад Na < Mg < Al дарааллаар өсдөгийг нөхнө үү.",
+          segments: [
+            "Na⁺-аас Al³⁺ руу ионы цэнэг өсч, ионы радиус багасан, ",
+            { blankId: 0, options: ["чөлөөт электроны тоо", "нейтроны тоо", "атомт талст тор"], correct: "чөлөөт электроны тоо" },
+            " (1 → 2 → 3) нэмэгдэх тул ",
+            { blankId: 1, options: ["Ван-дер-Ваальсын хүч", "металлын холбоо", "устөрөгчийн холбоо"], correct: "металлын холбоо" },
+            " хүчтэй болж хайлах цэг өснө."
+          ],
+          explain: "Цэнэгийн нягт ба чөлөөт электроны тоо өсөх тусам металлын холбоог таслахад их энерги орно."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] 3-р үед яагаад ЦАХИУР (Si) хамгийн өндөр хайлах цэгтэй (1414°C) байдаг вэ?",
+          options: [
+            "Атом бүр 4 ковалент холбоо үүсгэсэн аварга 3D атомт талст тортой тул таслахад их энерги орно",
+            "Цахиур нь металлын холбоотой бөгөөд 14 чөлөөт электронтой байдаг учраас",
+            "Цахиур нь Si₈ хэлбэрийн маш том молекул үүсгэж хүчтэй устөрөгчийн холбоо тогтоодог",
+            "Цөмд нь хамгийн их масстай протон, нейтрон агуулагддаг учраас"
+          ],
+          correct: 0,
+          explain: "СЗ 11.9.1б: Si нь алмазтай ижил аварга атомт талст оронт тортой тул хайлах цэг хамгийн өндөр."
+        },
+        {
+          id: "II_5", type: "mcq",
+          text: "5. [Сонгох] Хүхэр (S₈), Фосфор (P₄), Хлор (Cl₂), Аргон (Ar)-ын хайлах цэг яагаад S₈ > P₄ > Cl₂ > Ar дарааллаар буурдаг вэ?",
+          options: [
+            "Тэдгээрийн доторх ковалент холбооны бат бөх чанар аажмаар сулардаг тул",
+            "Молекулын хэмжээ ба электроны тоо багасах тусам молекул хоорондын Ван-дер-Ваальсын хүч суларна",
+            "Хүхэр нь ионт талст тортой, харин хлор нь металлын талст тортой байдаг тул",
+            "Аргоны атомын цөмд протон байхгүй тул татах хүч үйлчилдэггүй"
+          ],
+          correct: 1,
+          explain: "S₈ (128e⁻) > P₄ (60e⁻) > Cl₂ (34e⁻) > Ar (18e⁻) тул Лондоны сарнилын хүч энэ дарааллаар суларна."
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] Магни ба хүчилтөрөгчийн болон усны ууртай урвалдах урвалыг нөхнө үү.",
+          segments: [
+            "Магни хүчилтөрөгчид хурц цагаан дөлөөр шатаж ",
+            { blankId: 0, options: ["Mg₂O", "MgO₂", "MgO"], correct: "MgO" },
+            " үүсгэнэ. Мөн халуун усны ууртай урвалдаж MgO ба ",
+            { blankId: 1, options: ["O₂ хий", "H₂ хий", "Cl₂ хий"], correct: "H₂ хий" },
+            " ялгаруулна."
+          ],
+          explain: "2Mg + O₂ → 2MgO; Mg(хат) + H₂O(хий) → MgO(хат) + H₂(хий)."
+        },
+        {
+          id: "II_7", type: "match",
+          text: "7. [Харгалзуулах] 3-р үеийн хлоридуудыг томьёо ба исэлдэхүйн хэмтэй нь холбоно уу.",
+          pairs: [
+            { left: "MgCl₂", right: "Ионт холбоо, Mg-ийн исэлдэхүйн хэм +2" },
+            { left: "SiCl₄", right: "Ковалент холбоо, Si-ийн исэлдэхүйн хэм +4" },
+            { left: "PCl₅", right: "Ковалент холбоо, P-ийн исэлдэхүйн хэм +5" }
+          ],
+          explain: "СЗ 11.9.2а, 11.9.2б: Валентын электроноос хамаарч хлорид дахь исэлдэхүйн хэм +1 → +5 өснө."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] 3-р үеийн анионуудын (P³⁻, S²⁻, Cl⁻) радиусын зөв дараалал аль нь вэ?",
+          options: [
+            "Cl⁻ > S²⁻ > P³⁻, учир нь хлор хамгийн их протонтой тул электроны үүл нь томорно",
+            "P³⁻ = S²⁻ = Cl⁻, учир нь бүгд яг ижил 18 электронтой изоэлектрон эгнээ",
+            "P³⁻ > S²⁻ > Cl⁻, учир нь бүгд 18e⁻-той ч P³⁻ хамгийн цөөн (15) протонтой тул тэлнэ",
+            "S²⁻ > P³⁻ > Cl⁻, учир нь хүхрийн р-орбитальд хосолсон электрон их байдаг"
+          ],
+          correct: 2,
+          explain: "Изоэлектрон 18e⁻ ионуудад протон цөөн байх тусам (15 < 16 < 17) цөмийн таталт сул тул радиус том байна."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] 3-р үеийн дараах нэгдлүүдээс аль нь ионт холбоотой БӨГӨӨД хайлах цэг өндөр (801°C) хатуу бодис вэ?",
+          options: [
+            "NaCl (Натрийн хлорид)",
+            "SiCl₄ (Цахиурын тетрахлорид)",
+            "PCl₅ (Фосфорын пентахлорид)",
+            "SO₃ (Хүхрийн триоксид)"
+          ],
+          correct: 0,
+          explain: "NaCl нь Na⁺ ба Cl⁻ ионуудаас тогтох ионт талст оронт тортой тул хайлах цэг өндөр (801°C)."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] 4Al + 3O₂ → 2Al₂O₃ урвалаар үүссэн хөнгөнцагааны оксид нь яагаад металл Al-ийг цааш исэлдэхээс хамгаалдаг вэ?",
+          options: [
+            "Al₂O₃ нь усанд амархан уусч урсдаг учраас гадаргууг байнга цэвэрлэнэ",
+            "Al₂O₃ нь хий төлөвтэй тул агаарт дэгдэн хүчилтөрөгчийг түлхэнэ",
+            "Гадаргуу дээр нягт, бат бөх, усанд уусдаггүй хамгаалах хальс үүсгэдэг тул",
+            "Алюминий исэлдэхүйн хэм +1 болж буурдаг тул урвалд орохгүй"
+          ],
+          correct: 2,
+          explain: "Al₂O₃-ийн нягт оксидын хальс (пассиваци) нь доторх металлыг агаар, устай хүрэлцэхээс хамгаална."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Натри ба магни металлын усанд хандах идэвхийн ялгааг зөв тодорхойлсон мөр аль нь вэ?",
+          options: [
+            "Хоёулаа хүйтэн усанд дүрэхэд тэсрэлт үүсгэж тэнцүү хурдтай урвалдана",
+            "Магни нь натриас илүү идэвхтэй тул хүйтэн устай агшин зуур урвалдана",
+            "Аль нь ч устай урвалдахгүй, зөвхөн хүчтэй хүчилд л уусдаг",
+            "Na хүйтэн устай эрчимтэй урвалдана; Mg хүйтэнд маш удаан, харин ууртай хурдан урвалдана"
+          ],
+          correct: 3,
+          explain: "Na-ийн 1-р иончлолын энерги Mg-ээс бага тул электроноо амархан алдаж устай илүү идэвхтэй урвалдана."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] 3-р үеийн Na₂O → SO₃ оксидуудын хайлах цэг ерөнхийдөө хэрхэн өөрчлөгддөг вэ?",
+          options: [
+            "Ионт оксидууд (Na₂O, MgO, Al₂O₃) ба атомт SiO₂ маш өндөр, харин молекулт P₄O₁₀, SO₃ нам байна",
+            "Na₂O-оос SO₃ хүртэл бүх оксидын хайлах цэг тасралтгүй өсч SO₃ дээр оргилдоо хүрнэ",
+            "Бүх металлын оксидууд хий төлөвт, харин металл бишийн оксидууд өндөр температурт хайлдаг",
+            "Бүх 3-р үеийн оксидууд устөрөгчийн холбоотой тул ижил 100°C орчимд хайлдаг"
+          ],
+          correct: 0,
+          explain: "Na₂O, MgO, Al₂O₃ (ионт) ба SiO₂ (атомт) > 1200°C; харин P₄O₁₀, SO₂, SO₃ (молекулт) нам хайлах цэгтэй."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Иончлол ба Оксид/Хлорид",
+      title: "ГТ III түвшин: 1-р иончлолын энергийн гажиг ба Оксид, Хлоридын уусмалын pH",
+      criteria: "СЗ 11.9.1в, 11.9.2б, 11.9.2г • СҮД 11.5.2 (ГТ-III): Mg→Al, P→S иончлолын уналтын шалтгаан ба оксид, хлоридын pH-ийг тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] 3-р үед яагаад Al-ийн 1-р иончлолын энерги (578) нь Mg-ийнхээс (738 кЖ/моль) БАГА байдаг вэ?",
+          options: [
+            "Al-ийн цөмийн цэнэг Mg-ээс бага байдаг учраас электроноо сул татна",
+            "Al-ийн гадаад электрон нь илүү өндөр энергитэй, цөмөөс хол 3p¹ орбитальд ордог тул амархан сална",
+            "Al нь металл биш элементэд ордог тул электрон авах дуртай байдаг",
+            "Mg-ийн атомын радиус Al-аас жижиг учраас электроныг сул татдаг"
+          ],
+          correct: 1,
+          explain: "СЗ 11.9.1в: Mg ([Ne]3s²) ба Al ([Ne]3s²3p¹). 3p орбиталь нь 3s-ээс өндөр энергитэй, 3s²-аар халхлагддаг тул салгахад хялбар."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Яагаад хүхэр (S, 1000)-ийн 1-р иончлолын энерги фосфор (P, 1012 кЖ/моль)-ынхоос БАГА байдаг вэ?",
+          options: [
+            "Хүхэр нь фосфороос цөөн протонтой тул цөмийн таталт сул байна",
+            "Фосфорын гадаад электрон 3d орбитальд ордог тул илүү тогтвортой байдаг",
+            "S-ийн 3p⁴ дээр нэг орбитальд 2 электрон хослон түлхэлцэх тул салгахад амархан",
+            "Хүхэр нь өрөөний температурт хий төлөвт оршдог тул амархан иончлогдоно"
+          ],
+          correct: 2,
+          explain: "P ([Ne]3s²3p³) — 3 орбитальд тус бүр 1 электрон; S ([Ne]3s²3p⁴) — хосолсон хос электроны түлхэлцэл энергийг бууруулна."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Na₂O ба SO₃-ийн усанд уусах урвал ба орчны pH-ийг нөхнө үү.",
+          segments: [
+            "Na₂O усанд уусаж ",
+            { blankId: 0, options: ["хүчтэй хүчил (pH 1)", "хүчтэй шүлт NaOH (pH 13–14)", "саармаг уусмал (pH 7)"], correct: "хүчтэй шүлт NaOH (pH 13–14)" },
+            " үүсгэдэг бол SO₃ усанд уусаж ",
+            { blankId: 1, options: ["хүхрийн хүчил H₂SO₄ (pH 1)", "суурь Mg(OH)₂", "саармаг давс"], correct: "хүхрийн хүчил H₂SO₄ (pH 1)" },
+            " үүсгэнэ."
+          ],
+          explain: "Na₂O + H₂O → 2NaOH (суурийн оксид); SO₃ + H₂O → H₂SO₄ (хүчлийн оксид)."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] 3-р үеийн хлоридуудаас аль нь усанд зөвхөн уусах бус, хүчтэй ГИДРОЛИЗД орж HCl хий ялгаруулан pH 1–2 хүчиллэг орчин үүсгэдэг вэ?",
+          options: [
+            "NaCl, учир нь натрийн хлорид усанд задарч хүчтэй хүчил үүсгэдэг",
+            "ArCl, учир нь аргоны хлорид устай тэсрэлттэй урвалд ордог",
+            "KCl, учир нь хлорын ион уснаас устөрөгчийг салгаж авдаг",
+            "SiCl₄ ба PCl₅, учир нь ковалент хлоридууд устай урвалдаж HCl үүсгэнэ"
+          ],
+          correct: 3,
+          explain: "SiCl₄ + 2H₂O → SiO₂ + 4HCl; PCl₅ + 4H₂O → H₃PO₄ + 5HCl. Харин NaCl зүгээр л уусч pH 7 өгнө."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] 3-р үеийн оксидуудыг усанд хандах төлөв ба pH-тай нь харгалзуулна уу.",
+          pairs: [
+            { left: "Na₂O", right: "Усанд сайн уусч хүчтэй шүлт (pH ≈ 14) үүсгэнэ" },
+            { left: "MgO", right: "Усанд бага уусч сул шүлтлэг (pH ≈ 9) уусмал өгнө" },
+            { left: "P₄O₁₀", right: "Устай эрчимтэй урвалдаж H₃PO₄ (pH ≈ 1–2) үүсгэнэ" }
+          ],
+          explain: "Оксидуудын төрх 3-р үеийн дагуу хүчтэй суурь → сул суурь → амфотер → хүчил болон хувирна."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] NaCl ба MgCl₂-ийн усан уусмалын pH яагаад ялгаатай (7 vs ~6.5) байдаг вэ?",
+          options: [
+            "Mg²⁺ ион жижиг бөгөөд +2 өндөр цэнэгтэй тул усны молекулыг туйлшруулан бага зэрэг H⁺ ялгаруулна",
+            "Na⁺ ион нь +1 цэнэгтэй тул усны молекулыг бүрэн задалж хүчил болгодог",
+            "MgCl₂ нь цэвэр ковалент хий учраас усанд уусахдаа шууд HCl болдог",
+            "NaCl нь усанд огт уусдаггүй тул индикаторын өнгийг өөрчилдөггүй"
+          ],
+          correct: 0,
+          explain: "Na⁺ цэнэгийн нягт бага тул гидролиз болохгүй (pH = 7); Mg²⁺ нь [Mg(H₂O)₆]²⁺ үүсгэж сул хүчиллэг (pH ≈ 6.5) болгоно."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] SiO₂ (кварц элс) яагаад усанд уусдаггүй мөртлөө ХҮЧЛИЙН ОКСИД гэж ангилагддаг вэ?",
+          options: [
+            "Усанд уусахгүй ч гэсэн хатуу HCl хүчилтэй амархан урвалдаж давс үүсгэдэг тул",
+            "Хайлмал буюу халуун төвлөрсөн NaOH шүлттэй урвалдаж силикат (Na₂SiO₃) үүсгэдэг тул",
+            "Цахиур нь 3-р үеийн металл учраас бүх оксид нь хүчиллэг шинжтэй байдаг",
+            "Усанд хийхэд шууд уусахгүй ч 1 цагийн дараа бүрэн уусаж pH 1 өгдөг"
+          ],
+          correct: 1,
+          explain: "SiO₂ + 2NaOH(халуун) → Na₂SiO₃ + H₂O. Шүлттэй урвалдаж давс үүсгэдэг тул хүчлийн оксид юм."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] PCl₅ + 4H₂O → H₃PO₄ + 5HCl урвалд фосфор (P)-ын исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+3-аас +5 болж исэлдэнэ",
+            "+1-ээс +7 болж өөрчлөгдөнө",
+            "+5 хэвээр өөрчлөгдөхгүй үлдэнэ",
+            "−3 болж ангижрана"
+          ],
+          correct: 2,
+          explain: "PCl₅-д P нь +5; H₃PO₄-д мөн P нь +5 тул гидролиз исэлдэх-ангижрах урвал биш."
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] 3-р үеийн элементүүдийн исэлдэхүйн хэм ба валентын электроны холбоог нөхнө үү.",
+          segments: [
+            "Хлортой үүсгэх дээд хлорид нь NaCl, MgCl₂, AlCl₃, SiCl₄, ",
+            { blankId: 0, options: ["PCl₃", "PCl₅", "PCl₂"], correct: "PCl₅" },
+            " байх ба элементийн дээд эерэг исэлдэхүйн хэм нь ",
+            { blankId: 1, options: ["цөмийн масстай", "нейтроны тоотой", "валентын электроны тоотой"], correct: "валентын электроны тоотой" },
+            " тэнцүү байна."
+          ],
+          explain: "СЗ 11.9.2б: Na(1), Mg(2), Al(3), Si(4), P(5) валентын электроноо ашиглана."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Дараах 4 элементийн аль хос нь 3-р үеийн 1-р иончлолын энергийн график дээр 'жижиг уналт' үүсгэдэг шилжилтүүд вэ?",
+          options: [
+            "Na → Mg ба Si → P",
+            "Al → Si ба S → Cl",
+            "Cl → Ar ба Na → Al",
+            "Mg → Al ба P → S"
+          ],
+          correct: 3,
+          explain: "Mg(738) → Al(578) ба P(1012) → S(1000) хоёрт иончлолын энерги бага зэрэг буурдаг."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Al₂O₃ ба MgO нунтагуудыг тус тусад нь NaOH-ийн уусмалд хийвэл юу ажиглагдах вэ?",
+          options: [
+            "Зөвхөн Al₂O₃ нь амфотер шинжтэй тул NaOH-д уусч давс (NaAl(OH)₄) үүсгэнэ; MgO урвалдахгүй",
+            "Зөвхөн MgO нь NaOH-д уусч хүчтэй устөрөгчийн хий ялгаруулна; Al₂O₃ урвалдахгүй",
+            "Хоёулаа суурийн оксид тул NaOH шүлттэй ямар ч урвалд орохгүй тунадас хэвээр үлдэнэ",
+            "Хоёулаа шүлтэд бүрэн уусч хүчлийн уусмал болж хувирна"
+          ],
+          correct: 0,
+          explain: "MgO нь цэвэр суурийн оксид тул шүлттэй урвалдахгүй; харин Al₂O₃ амфотер тул шүлттэй урвалдана."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] SO₂ + 2NaOH → Na₂SO₃ + H₂O урвал нь SO₂-ийн ямар шинжийг баталж байна вэ?",
+          options: [
+            "Суурийн оксид болохыг",
+            "Хүчлийн оксид болохыг",
+            "Саармаг (давс үүсгэдэггүй) оксид болохыг",
+            "Металл шинжтэй оксид болохыг"
+          ],
+          correct: 1,
+          explain: "Хүчлийн оксид шүлттэй урвалдаж давс + ус үүсгэдэг."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Амфотер ба Таамаглал",
+      title: "ГТ IV түвшин: Амфотер төрх, Холбооны таамаглал ба Нарийн урвалын тооцоолол",
+      criteria: "СҮДШ 11.5.2.4, СЗ 11.9.2г, 11.9.3г • СҮД 11.5.2 (ГТ-IV): Үл мэдэгдэх элементийг таамаглах, амфотер урвал ба стехиометр бодох.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Al₂O₃-ийн амфотер шинжийг илтгэх 2 тэгшитгэлийн зөв хос аль нь вэ?",
+          options: [
+            "Al₂O₃ + H₂O → 2Al(OH)₃  БА  Al₂O₃ + NaCl → AlCl₃ + Na₂O",
+            "Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O  БА  Al₂O₃ + 2NaOH + 3H₂O → 2Na[Al(OH)₄]",
+            "Al₂O₃ + 3H₂ → 2Al + 3H₂O  БА  Al₂O₃ + CO₂ → Al₂(CO₃)₃",
+            "2Al₂O₃ → 4Al + 3O₂  БА  Al₂O₃ + 2Na → 2Al + Na₂O₃"
+          ],
+          correct: 1,
+          explain: "СЗ 11.9.2г: Амфотер оксид нь хүчил (HCl) ба шүлт (NaOH) хоёулантай урвалдаж давс үүсгэнэ."
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Үелэх хүснэгтэд 3-р үеийн 15-р бүлэгт орших элемент X-ийн шинжийг таамаглана уу.",
+          segments: [
+            "X элемент нь валентын ",
+            { blankId: 0, options: ["3", "5", "7"], correct: "5" },
+            " электронтой тул дээд оксид X₄O₁₀ нь усанд уусаж ",
+            { blankId: 1, options: ["хүчтэй шүлт", "хүчиллэг уусмал (H₃XO₄)", "саармаг уусмал"], correct: "хүчиллэг уусмал (H₃XO₄)" },
+            " үүсгэх ковалент нэгдэл юм."
+          ],
+          explain: "3-р үе, 15-р бүлэг = Фосфор (P). Дээд исэлдэхүйн хэм +5, оксид нь P₄O₁₀ (хүчлийн оксид)."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] Үл мэдэгдэх элемент Z нь өндөр хайлах цэгтэй (1414°C), хагас дамжуулагч, харин ZCl₄ хлорид нь шингэн бөгөөд устай урвалдаж HCl ялгаруулна. Z аль элемент вэ?",
+          options: [
+            "Цахиур (Si)",
+            "Хөнгөнцагаан (Al)",
+            "Магни (Mg)",
+            "Хүхэр (S)"
+          ],
+          correct: 0,
+          explain: "Аварга атомт тортой хагас дамжуулагч + шингэн ZCl₄ гидролиз → Si (14-р бүлэг)."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] Дараах 3-р үеийн 4 элементийн 1-р иончлолын энергийн утгууд өгөгдөв: 496, 738, 578, 789 кЖ/моль. Эдгээрийн аль нь Al-д харгалзах вэ?",
+          options: [
+            "496 кЖ/моль, учир нь Al-ийн атомын радиус 3-р үед хамгийн том",
+            "789 кЖ/моль, учир нь Al нь 3 чөлөөт электронтой тул хамгийн их энергитэй",
+            "738 кЖ/моль, учир нь Al нь 3s² дүүрсэн дэд давхраанаас электрон алддаг",
+            "578 кЖ/моль, учир нь Na(496) < Al(578) < Mg(738) < Si(789) дарааллаар Mg-ээс бага"
+          ],
+          correct: 3,
+          explain: "Na(496), Mg(738), Al(578), Si(789) — Al нь Mg-ээс бага (3p¹ уналт) боловч Na-аас их!"
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] 3-р үеийн хлоридуудын төлөв ба устай урвалдах үр дүнг холбоно уу.",
+          pairs: [
+            { left: "NaCl (хатуу, 801°C)", right: "Усанд зүгээр уусна, pH = 7 (гидролизгүй)" },
+            { left: "AlCl₃ / Al₂Cl₆", right: "Усанд хүчтэй гидролизд орж pH ≈ 3 хүчиллэг уусмал өгнө" },
+            { left: "SiCl₄ (шингэн, -69°C)", right: "Устай эрчимтэй урвалдаж цагаан SiO₂ тунадас + HCl хий өгнө" }
+          ],
+          explain: "Ионт хлоридоос ковалент хлорид руу шилжихэд хайлах цэг буурч, гидролиз эрчимжинэ."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] Изоэлектрон эгнээ: Al³⁺, Mg²⁺, Na⁺, F⁻, O²⁻, N³⁻ бүгд 10 электронтой. Эдгээрээс аль нь ХАМГИЙН БАГА радиустай вэ?",
+          options: [
+            "N³⁻, учир нь хамгийн цөөн протонтой бөгөөд сөрөг цэнэг их",
+            "Al³⁺, учир нь хамгийн олон протон (13) 10 электроныг хамгийн хүчтэй татдаг",
+            "Na⁺, учир нь 3-р үеийн эхэнд байрладаг шүлтийн металл",
+            "O²⁻, учир нь хүчилтөрөгчийн электронууд гадаад давхраанд нягт шахагдсан"
+          ],
+          correct: 1,
+          explain: "Бүгд 10 электронтой тул цөмийн цэнэг (+13) хамгийн их байгаа Al³⁺ хамгийн жижиг байна."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] 3-р үеийн элемент X ба Y нь 2-р бүлэг ба 17-р бүлэгт тус тус оршино. Тэдгээрийн үүсгэх нэгдлийн томьёо, холбоо ба уусмалын pH ямар байх вэ?",
+          options: [
+            "XY, ковалент холбоо, усанд уусаж pH 1 хүчтэй хүчил үүсгэнэ",
+            "X₂Y, металлын холбоо, усанд огт уусдаггүй саармаг тунадас болно",
+            "XY₂ (MgCl₂), ионт холбоо, усанд сайн уусаж pH ≈ 6.5–7 уусмал өгнө",
+            "XY₃, устөрөгчийн холбоо, усанд уусаж pH 14 хүчтэй шүлт болно"
+          ],
+          correct: 2,
+          explain: "2-р бүлэг = Mg (+2), 17-р бүлэг = Cl (−1) → MgCl₂, ионт холбоо."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Алт ба Хөнгөнцагаан зэрэг хязгаарлагдмал нөөцийг дахин ашиглахын ач холбогдлыг нөхнө үү.",
+          segments: [
+            "Хөнгөнцагааныг хүдрээс (Al₂O₃) электролизоор ялгахад асар их ",
+            { blankId: 0, options: ["ус", "цахилгаан эрчим хүч", "азот"], correct: "цахилгаан эрчим хүч" },
+            " зарцуулдаг тул хаягдал хөнгөнцагааныг дахин хайлуулах нь эрчим хүчийг ",
+            { blankId: 1, options: ["~95% хэмнэнэ", "2 дахин өсгөнө", "огт хэмнэхгүй"], correct: "~95% хэмнэнэ" },
+            "."
+          ],
+          explain: "СЗ 11.4.3в: Металлыг дахин боловсруулах нь бокситын нөөц ба эрчим хүчийг асар их хэмнэдэг."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] 0.10 моль P₄O₁₀ нь илүүдэл устай бүрэн урвалдахад (P₄O₁₀ + 6H₂O → 4H₃PO₄) хэдэн моль ортофосфорын хүчил үүсэх вэ?",
+          options: [
+            "0.10 моль H₃PO₄, учир нь коэффициентийн харьцаа 1 : 1 байна",
+            "0.60 моль H₃PO₄, учир нь усны коэффициент 6-аар үржүүлж бодно",
+            "0.025 моль H₃PO₄, учир нь 0.10-ийг 4-д хувааж гаргана",
+            "0.40 моль H₃PO₄, учир нь n(H₃PO₄) = 4 × n(P₄O₁₀) = 4 × 0.10"
+          ],
+          correct: 3,
+          explain: "1 моль P₄O₁₀-аас 4 моль H₃PO₄ үүсэх тул 0.10 × 4 = 0.40 моль."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] 3-р үеийн оксидуудын холбооны шинж Na₂O-оос SO₃ руу явахад яагаад ионтоос ковалент руу шилждэг вэ?",
+          options: [
+            "Хүчилтөрөгчтэй харьцуулахад элементийн цахилгаан сөрөг чанар өсч, ΔЭН зөрүү багасдаг тул",
+            "Элементүүдийн атомын радиус Na-аас S рүү тасралтгүй томордог тул электроноо алдана",
+            "Na₂O нь устөрөгчийн холбоотой, харин SO₃ нь цэвэр металлын холбоотой тул",
+            "Хүчилтөрөгчийн исэлдэхүйн хэм +2-оос −2 болж өөрчлөгддөг тул"
+          ],
+          correct: 0,
+          explain: "Na (0.9) ба O (3.4) ΔЭН = 2.5 (ионт); S (2.6) ба O (3.4) ΔЭН = 0.8 (ковалент)."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Al(OH)₃ нь амфотер гидроксид. Хэрэв Al(OH)₃ тунадас дээр илүүдэл NaOH нэмбэл юу болох вэ?",
+          options: [
+            "Тунадас огт уусахгүй, харин улаан өнгөтэй болж хувирна",
+            "Тунадас уусаж өнгөгүй Na[Al(OH)₄] уусмал үүсгэнэ",
+            "Маш их хэмжээний H₂ хий ялгарч уусмал буцална",
+            "Цэвэр металл хөнгөнцагаан савны ёроолд тунаж бууна"
+          ],
+          correct: 1,
+          explain: "Al(OH)₃ + NaOH → Na[Al(OH)₄] (натрийн тетрагидроксоалюминат)."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] 3-р үеийн элементүүдийн (Na → Ar) үелэх хандлагын нэгдсэн дүгнэлт аль нь вэ?",
+          options: [
+            "Үеийн дагуу атомын радиус өсч, иончлолын энерги буурч, суурийн шинж хүчтэй болно",
+            "Бүх 3-р үеийн элемент ижил металлын холбоотой тул хайлах цэг нь жигд өснө",
+            "Цөмийн цэнэг өсөхөд радиус багасч, иончлол өсч, оксидууд суурь → амфотер → хүчил болон шилжинэ",
+            "Зөвхөн 18-р бүлгийн аргон л усанд уусаж хүчтэй хүчил үүсгэх чадвартай"
+          ],
+          correct: 2,
+          explain: "Энэ нь СҮД 11.5.2-ийн цогц үелэх хандлагын дүгнэлт юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: 3-р үеийн дагуу атомын радиус яах вэ?", options: ["Цөмийн цэнэг өсөх тул багасна", "Давхраа нэмэгдэж томорно", "Бүгд тэнцүү хэвээр үлдэнэ"], correct: 0, explain: "Ижил 3 давхраа + өсөх цөм → радиус багасна." },
+      { type: "mcq", text: "Нөхөх 2: 3-р үеийн аль элементүүд цахилгаан сайн дамжуулах вэ?", options: ["P, S, Cl", "Na, Mg, Al", "Ar, Cl₂"], correct: 1, explain: "Металлууд чөлөөт электроноор дамжуулна." },
+      { type: "mcq", text: "Нөхөх 3: Si ямар талст оронт тортой вэ?", options: ["Молекулт тор", "Ионт тор", "Атомт (аварга ковалент) тор"], correct: 2, explain: "Цахиур 3D атомт тортой." },
+      { type: "mcq", text: "Нөхөх 4: 3-р үед 1-р иончлолын энерги хамгийн их элемент аль нь вэ?", options: ["Натри (Na)", "Аргон (Ar)", "Хөнгөнцагаан (Al)"], correct: 1, explain: "Ar бүрэн октет (3s²3p⁶) ба хамгийн их цөмийн цэнэгтэй." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Na⁺, Mg²⁺, Al³⁺ катионууд яагаад саармаг атомаасаа жижиг вэ?", options: ["3-р давхраагаа алдаж 2 давхраатай болсон тул", "Нэмэлт давхраа үүссэн тул", "Протон цөөрсөн тул"], correct: 0, explain: "Давхраа цөөрсөн + цөмийн таталт их." },
+      { type: "mcq", text: "Нөхөх 2: 3-р үед хайлах цэг хамгийн өндөр (1414°C) элемент аль нь вэ?", options: ["Натри (Na)", "Хүхэр (S₈)", "Цахиур (Si)"], correct: 2, explain: "Si аварга атомт тортой тул оргил хайлах цэгтэй." },
+      { type: "mcq", text: "Нөхөх 3: S₈, P₄, Cl₂ хайлах цэг яагаад нам бэ?", options: ["Металлын холбоо маш хүчтэй тул", "Сул Ван-дер-Ваальсын хүчээр холбогддог тул", "Ионт тортой тул"], correct: 1, explain: "Молекул хоорондын хүч сул." },
+      { type: "mcq", text: "Нөхөх 4: Na ба Mg-ийн аль нь хүйтэн устай хурдан урвалдах вэ?", options: ["Магни (Mg)", "Натри (Na)", "Хоёулаа урвалдахгүй"], correct: 1, explain: "Na хүйтэн устай эрчимтэй урвалдана." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Al-ийн IE₁ яагаад Mg-ийнхээс бага вэ?", options: ["Al-ийн гадаад электрон 3p¹ өндөр энергитэй орбитальд ордог тул", "Al бага протонтой тул", "Al хий төлөвт байдаг тул"], correct: 0, explain: "3p¹ нь 3s²-ээс салгахад амархан." },
+      { type: "mcq", text: "Нөхөх 2: Na₂O усанд уусахад ямар орчин үүсэх вэ?", options: ["Хүчтэй хүчил (pH 1)", "Хүчтэй шүлт (pH 13–14)", "Саармаг (pH 7)"], correct: 1, explain: "Na₂O + H₂O → 2NaOH." },
+      { type: "mcq", text: "Нөхөх 3: SiCl₄ ба PCl₅ устай урвалдахад ямар хий ялгарах вэ?", options: ["Устөрөгч (H₂)", "Хүчилтөрөгч (O₂)", "Устөрөгчийн хлорид (HCl)"], correct: 2, explain: "Ковалент хлоридууд гидролизд орж HCl өгнө." },
+      { type: "mcq", text: "Нөхөх 4: P-ээс S рүү IE₁ бага зэрэг буурах шалтгаан юу вэ?", options: ["S-ийн 3p⁴ дээр хосолсон электроны түлхэлцэл их тул", "S нь металл тул", "S нь 2 давхраатай тул"], correct: 0, explain: "Хосолсон электроны түлхэлцэл салгахад хялбар болгоно." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Амфотер оксид (Al₂O₃) гэж юу вэ?", options: ["Зөвхөн хүчилтэй урвалддаг оксид", "Хүчил ба шүлт хоёулантай урвалддаг оксид", "Зөвхөн усанд уусдаг оксид"], correct: 1, explain: "Al₂O₃ ба Al(OH)₃ нь амфотер шинжтэй." },
+      { type: "mcq", text: "Нөхөх 2: SiO₂ яагаад хүчлийн оксид вэ?", options: ["Усанд амархан уусаж H₂SiO₃ болдог тул", "Шүлттэй (NaOH) урвалдаж силикат давс үүсгэдэг тул", "Хүчилтэй урвалддаг тул"], correct: 1, explain: "SiO₂ + 2NaOH → Na₂SiO₃ + H₂O." },
+      { type: "mcq", text: "Нөхөх 3: Изоэлектрон (10e⁻) эгнээнээс Al³⁺ ба N³⁻ хоёрын аль нь жижиг вэ?", options: ["N³⁻ (7 протон)", "Тэнцүү", "Al³⁺ (13 протон)"], correct: 2, explain: "Протон их байх тусам электроныг хүчтэй татаж жижигрүүлнэ." },
+      { type: "mcq", text: "Нөхөх 4: Al-ийг дахин боловсруулахын гол давуу тал юу вэ?", options: ["Цахилгаан эрчим хүчийг ~95% хэмнэнэ", "Атомын радиусыг томосгоно", "Иончлолын энергийг тэг болгоно"], correct: 0, explain: "Хүдрээс гаргахаас хамаагүй бага эрчим хүч орно." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-3-ue-periodicity.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_periodicity_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: 3-Р ҮЕИЙН ЭЛЕМЕНТҮҮДИЙН ҮЕЛЭХ ХАНДЛАГА
+  const PERIOD3_DATA = [
+    { sym: "Na", name: "Натри", Z: 11, config: "[Ne] 3s¹", atomic: 0.186, ionic: 0.095, ionLabel: "Na⁺", ie1: 496, melt: 98, cond: "Сайн (+1e⁻)", bond: "Металлын холбоо", why: "Хамгийн бага цөмийн цэнэг (+11), том радиустай тул 3s¹ электроноо амархан алдана." },
+    { sym: "Mg", name: "Магни", Z: 12, config: "[Ne] 3s²", atomic: 0.160, ionic: 0.065, ionLabel: "Mg²⁺", ie1: 738, melt: 650, cond: "Илүү сайн (+2e⁻)", bond: "Металлын холбоо", why: "Mg²⁺ ион жижиг, +2 цэнэгтэй тул металлын холбоо Na-аас хамаагүй бат бөх." },
+    { sym: "Al", name: "Хөнгөнцагаан", Z: 13, config: "[Ne] 3s²3p¹", atomic: 0.143, ionic: 0.050, ionLabel: "Al³⁺", ie1: 578, melt: 660, cond: "Хамгийн сайн (+3e⁻)", bond: "Металлын холбоо", why: "3p¹ электрон өндөр энергитэй тул IE₁ нь Mg-ээс бага (578 < 738), харин +3e⁻-оор цахилгаан дамжуулалт дээд!" },
+    { sym: "Si", name: "Цахиур", Z: 14, config: "[Ne] 3s²3p²", atomic: 0.117, ionic: null, ionLabel: "—", ie1: 789, melt: 1414, cond: "Хагас дамжуулагч", bond: "Аварга атомт (ковалент)", why: "Атом бүр 4 бат бөх ковалент холбоогоор 3D тор үүсгэдэг тул хайлах цэг 3-р үед оргил (1414°C)!" },
+    { sym: "P", name: "Фосфор (P₄)", Z: 15, config: "[Ne] 3s²3p³", atomic: 0.110, ionic: 0.212, ionLabel: "P³⁻", ie1: 1012, melt: 44, cond: "Тусгаарлагч", bond: "Молекулт тор (P₄)", why: "P³⁻ анион 3 давхраатай тул радиус огцом том (0.212 нм); 3p³ хагас дүүрсэн тул IE₁ өндөр." },
+    { sym: "S", name: "Хүхэр (S₈)", Z: 16, config: "[Ne] 3s²3p⁴", atomic: 0.104, ionic: 0.184, ionLabel: "S²⁻", ie1: 1000, melt: 115, cond: "Тусгаарлагч", bond: "Молекулт тор (S₈)", why: "3p⁴ дээр хосолсон электроны түлхэлцлээс IE₁ нь P-ээс бага (1000 < 1012); S₈ том молекул тул P₄-өөс их хайлах цэгтэй." },
+    { sym: "Cl", name: "Хлор (Cl₂)", Z: 17, config: "[Ne] 3s²3p⁵", atomic: 0.099, ionic: 0.181, ionLabel: "Cl⁻", ie1: 1251, melt: -101, cond: "Тусгаарлагч", bond: "Молекулт тор (Cl₂)", why: "Жижиг Cl₂ молекул тул Ван-дер-Ваальсын хүч сул, өрөөний температурт хий (−101°C)." },
+    { sym: "Ar", name: "Аргон", Z: 18, config: "[Ne] 3s²3p⁶", atomic: null, ionic: null, ionLabel: "—", ie1: 1521, melt: -189, cond: "Тусгаарлагч", bond: "Нэг атомт хий", why: "Бүрэн октет (3s²3p⁶) ба +18 цөмтэй тул 1-р иончлолын энерги хамгийн их (1521 кЖ/моль)." }
+  ];
+
+  let lab1Metric = "atomic";
+  let lab1Selected = 0;
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function renderLab1ElButtons() {
+    const wrap = document.getElementById("l1-el-btns");
+    wrap.innerHTML = PERIOD3_DATA.map((el, idx) => `
+      <button type="button" onclick="selectLab1El(${idx})"
+        class="px-2.5 py-1 rounded-lg text-xs font-extrabold border transition ${idx === lab1Selected ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-200"}">
+        ${el.sym}
+      </button>
+    `).join("");
+  }
+
+  function selectLab1El(idx) {
+    lab1Selected = idx;
+    renderLab1ElButtons();
+    drawLab1Chart();
+  }
+
+  function setLab1Metric(m) {
+    lab1Metric = m;
+    const styles = {
+      atomic: ["border-sky-700 bg-sky-600 text-white", "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"],
+      ionic: ["border-indigo-700 bg-indigo-600 text-white", "border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100"],
+      ie1: ["border-amber-700 bg-amber-600 text-white", "border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100"],
+      melt: ["border-rose-700 bg-rose-600 text-white", "border-rose-300 bg-rose-50 text-rose-950 hover:bg-rose-100"]
+    };
+    ["atomic", "ionic", "ie1", "melt"].forEach(k => {
+      const b = document.getElementById(`l1m-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === m ? styles[k][0] : styles[k][1]}`;
+    });
+    drawLab1Chart();
+  }
+
+  function resetLab1() {
+    lab1Selected = 0;
+    renderLab1ElButtons();
+    setLab1Metric("atomic");
+  }
+
+  function drawLab1Chart() {
+    const x0 = 48, y0 = 232, plotW = 408, plotH = 195;
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+
+    const cfg = {
+      atomic: { label: "Атомын радиус (нм)", min: 0, max: 0.22, color: "#38bdf8", unit: "нм", trend: "<b>Үелэх хандлага:</b> Na (0.186) → Cl (0.099 нм) хүртэл <b>тасралтгүй буурна</b>. Учир нь 3 давхраа хэвээр ч цөмийн цэнэг (+11 → +17) өсч электронуудыг хүчтэй татдаг." },
+      ionic: { label: "Ионы радиус (нм)", min: 0, max: 0.25, color: "#818cf8", unit: "нм", trend: "<b>Гол онцлог (Үсрэлт):</b> Катионууд (Na⁺→Al³⁺) 2 давхраатай тул жижиг, харин P³⁻ дээр <b>3 давхраа</b> нэмэгдэж огцом том (0.212 нм) болно!" },
+      ie1: { label: "1-р Иончлолын энерги (кЖ/моль)", min: 300, max: 1650, color: "#fbbf24", unit: "кЖ/моль", trend: "<b>2 гажиг анхаар!</b> Ерөнхийдөө өсөх боловч <b>Mg→Al</b> (3p¹ орбиталь өндөр энергитэй) болон <b>P→S</b> (3p⁴ хосолсон электрон түлхэлцэл) дээр бага зэрэг унадаг." },
+      melt: { label: "Хайлах цэг (°C)", min: -250, max: 1550, color: "#fb7185", unit: "°C", trend: "<b>Холбоогоор тайлбарлах:</b> Na &lt; Mg &lt; Al (металлын холбоо өснө) → <b>Si (1414°C оргил, атомт тор)</b> → S₈ &gt; P₄ &gt; Cl₂ &gt; Ar (сул молекулт тор)." }
+    }[lab1Metric];
+
+    // Grid & axes
+    l1Ctx.strokeStyle = "rgba(148,163,184,0.18)"; l1Ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const gy = y0 - (i / 4) * plotH;
+      const val = cfg.min + (i / 4) * (cfg.max - cfg.min);
+      l1Ctx.beginPath(); l1Ctx.moveTo(x0, gy); l1Ctx.lineTo(x0 + plotW, gy); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#94a3b8"; l1Ctx.font = "10px Inter";
+      l1Ctx.fillText(lab1Metric === "atomic" || lab1Metric === "ionic" ? val.toFixed(2) : Math.round(val), 6, gy + 3);
+    }
+    l1Ctx.strokeStyle = "#64748b"; l1Ctx.lineWidth = 1.6;
+    l1Ctx.beginPath(); l1Ctx.moveTo(x0, 20); l1Ctx.lineTo(x0, y0); l1Ctx.lineTo(x0 + plotW + 10, y0); l1Ctx.stroke();
+    l1Ctx.fillStyle = "#e2e8f0"; l1Ctx.font = "bold 10px Inter";
+    l1Ctx.fillText(cfg.label, 8, 13);
+
+    const pts = PERIOD3_DATA.map((el, i) => {
+      const px = x0 + 22 + (i / 7) * (plotW - 44);
+      const raw = el[lab1Metric];
+      const py = raw === null ? null : y0 - ((raw - cfg.min) / (cfg.max - cfg.min)) * plotH;
+      return { px, py, raw, el, i };
+    });
+
+    // Connect lines (break on null for ionic Si)
+    l1Ctx.strokeStyle = cfg.color; l1Ctx.lineWidth = 2.6;
+    l1Ctx.beginPath();
+    let started = false;
+    pts.forEach(p => {
+      if (p.py === null) { started = false; return; }
+      if (!started) { l1Ctx.moveTo(p.px, p.py); started = true; }
+      else l1Ctx.lineTo(p.px, p.py);
+    });
+    l1Ctx.stroke();
+
+    // Points & X labels
+    pts.forEach(p => {
+      l1Ctx.fillStyle = p.i === lab1Selected ? "#fbbf24" : "#cbd5e1";
+      l1Ctx.font = p.i === lab1Selected ? "bold 11px Inter" : "10px Inter";
+      l1Ctx.fillText(lab1Metric === "ionic" ? p.el.ionLabel : p.el.sym, p.px - 9, y0 + 16);
+
+      if (p.py !== null) {
+        l1Ctx.beginPath(); l1Ctx.arc(p.px, p.py, p.i === lab1Selected ? 6.5 : 4.2, 0, Math.PI * 2);
+        l1Ctx.fillStyle = p.i === lab1Selected ? "#fbbf24" : cfg.color;
+        l1Ctx.fill();
+        if (p.i === lab1Selected) {
+          l1Ctx.strokeStyle = "#fff"; l1Ctx.lineWidth = 1.8; l1Ctx.stroke();
+          l1Ctx.fillStyle = "#fde68a"; l1Ctx.font = "bold 10px Inter";
+          l1Ctx.fillText(`${p.raw}`, p.px - 10, p.py - 10);
+        }
+      }
+    });
+
+    // Anomaly callouts for ie1
+    if (lab1Metric === "ie1") {
+      l1Ctx.fillStyle = "#fda4af"; l1Ctx.font = "bold 10px Inter";
+      l1Ctx.fillText("↓ 3p¹ уналт", pts[2].px - 20, pts[2].py + 18);
+      l1Ctx.fillText("↓ 3p⁴ түлхэлцэл", pts[5].px - 24, pts[5].py + 18);
+    }
+
+    const sel = PERIOD3_DATA[lab1Selected];
+    const selVal = sel[lab1Metric] === null ? "Байхгүй" : `${sel[lab1Metric]} ${cfg.unit}`;
+    document.getElementById("l1-canvas-legend").innerHTML = `<span>Сонгосон: <b class="text-amber-300">${sel.name} (${sel.sym})</b></span><span>Утга: <b class="text-sky-300">${selVal}</b></span>`;
+    document.getElementById("l1-el-card").innerHTML = `
+      <div class="flex items-center justify-between">
+        <div class="text-base font-extrabold text-slate-900">${sel.name} (${sel.sym}, Z=${sel.Z})</div>
+        <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-900 font-mono font-bold">${sel.config}</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="rounded-xl bg-white border border-slate-200 p-2"><div class="text-[10px] text-slate-500 font-bold">Холбоо / Тор</div><div class="font-extrabold text-slate-900">${sel.bond}</div></div>
+        <div class="rounded-xl bg-white border border-slate-200 p-2"><div class="text-[10px] text-slate-500 font-bold">Цахилгаан дамжуулалт</div><div class="font-extrabold text-slate-900">${sel.cond}</div></div>
+      </div>
+      <div class="rounded-xl bg-white border border-sky-200 p-2.5 text-slate-700 leading-relaxed">${sel.why}</div>
+    `;
+    document.getElementById("l1-trend-box").innerHTML = cfg.trend;
+  }
+
+  // LAB 2: 3-Р ҮЕИЙН ОКСИД БА ХЛОРИДУУДЫН УРВАЛ БА pH
+  const COMPOUNDS_LAB2 = {
+    oxide: [
+      { id: "Na2O", label: "Na₂O (+1)", ox: "+1", bond: "Ионт тор", ph: 14, color: "#3b82f6", phText: "pH ≈ 14 (Хүчтэй шүлт)", eq: "Na₂O(х) + H₂O(ш) → 2NaOH(уус)", desc: "Усанд эрчимтэй уусаж хүчтэй натрийн гидроксид (шүлт) үүсгэнэ. Хүчилтэй урвалдаж давс + ус өгнө." },
+      { id: "MgO", label: "MgO (+2)", ox: "+2", bond: "Ионт тор", ph: 9, color: "#06b6d4", phText: "pH ≈ 9 (Сул шүлт)", eq: "MgO(х) + H₂O(ш) → Mg(OH)₂(уус)", desc: "Ионт талст тор бат бөх тул усанд бага зэрэг уусч сул шүлтлэг орчин үүсгэнэ. Суурийн оксид." },
+      { id: "Al2O3", label: "Al₂O₃ (+3)", ox: "+3", bond: "Ионт + Ковалент", ph: 7, color: "#10b981", phText: "Усанд уусахгүй (Амфотер!)", eq: "Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O | Al₂O₃ + 2NaOH + 3H₂O → 2Na[Al(OH)₄]", desc: "Усанд уусахгүй боловч хүчил болон шүлт хоёулантай урвалдаж давс үүсгэдэг амфотер оксид." },
+      { id: "SiO2", label: "SiO₂ (+4)", ox: "+4", bond: "Аварга атомт тор", ph: 7, color: "#eab308", phText: "Усанд уусахгүй (Хүчлийн оксид)", eq: "SiO₂(х) + 2NaOH(халуун) → Na₂SiO₃ + H₂O", desc: "Ковалент тор маш бат бөх тул усанд уусахгүй; харин халуун шүлттэй урвалдаж силикат давс үүсгэдэг." },
+      { id: "P4O10", label: "P₄O₁₀ (+5)", ox: "+5", bond: "Молекулт (ковалент)", ph: 1.5, color: "#f43f5e", phText: "pH ≈ 1–2 (Хүчтэй хүчил)", eq: "P₄O₁₀(х) + 6H₂O(ш) → 4H₃PO₄(уус)", desc: "Устай эрчимтэй урвалдаж фосфорын хүчил үүсгэнэ. Хүчлийн оксид." },
+      { id: "SO3", label: "SO₃ (+6)", ox: "+6", bond: "Молекулт (ковалент)", ph: 1, color: "#e11d48", phText: "pH ≈ 1 (Маш хүчтэй хүчил)", eq: "SO₃(ш) + H₂O(ш) → H₂SO₄(уус)", desc: "Усанд уусаж хүчтэй хүхрийн хүчил үүсгэнэ (SO₂ + H₂O → H₂SO₃ сул хүчил)." }
+    ],
+    chloride: [
+      { id: "NaCl", label: "NaCl (+1)", ox: "+1", bond: "Ионт тор", ph: 7, color: "#22c55e", phText: "pH = 7 (Саармаг уусмал)", eq: "NaCl(х) → Na⁺(уус) + Cl⁻(уус)", desc: "Цэвэр ионт давс тул усанд зөвхөн гидратацид орж уусна, гидролиз явагдахгүй." },
+      { id: "MgCl2", label: "MgCl₂ (+2)", ox: "+2", bond: "Ионт тор", ph: 6.5, color: "#84cc16", phText: "pH ≈ 6.5 (Сул хүчиллэг)", eq: "[Mg(H₂O)₆]²⁺ ⇌ [Mg(H₂O)₅(OH)]⁺ + H⁺", desc: "Mg²⁺ ион +2 өндөр цэнэгтэй тул усны молекулыг бага зэрэг туйлшруулна." },
+      { id: "AlCl3", label: "AlCl₃ (+3)", ox: "+3", bond: "Ковалент (Al₂Cl₆)", ph: 3, color: "#f97316", phText: "pH ≈ 3 (Хүчиллэг уусмал)", eq: "[Al(H₂O)₆]³⁺ ⇌ [Al(H₂O)₅(OH)]²⁺ + H⁺", desc: "Al³⁺ ионы цэнэгийн нягт маш их тул усны молекулаас протон хүчтэй салгаж хүчиллэг болгоно." },
+      { id: "SiCl4", label: "SiCl₄ (+4)", ox: "+4", bond: "Ковалент шингэн", ph: 1.5, color: "#f43f5e", phText: "pH ≈ 1–2 (HCl уур + SiO₂)", eq: "SiCl₄(ш) + 2H₂O(ш) → SiO₂(х) + 4HCl(хий)", desc: "Хүчтэй гидролизд орж цагаан SiO₂ тунадас ба идэмхий HCl уур үүсгэнэ." },
+      { id: "PCl5", label: "PCl₅ (+5)", ox: "+5", bond: "Ковалент хатуу", ph: 1, color: "#e11d48", phText: "pH ≈ 1 (H₃PO₄ + 5HCl)", eq: "PCl₅(х) + 4H₂O(ш) → H₃PO₄(уус) + 5HCl(хий)", desc: "Устай эрчимтэй урвалдаж фосфорын хүчил ба давсны хүчлийн холимог өгнө." }
+    ]
+  };
+
+  let lab2Type = "oxide";
+  let lab2Idx = 0;
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function setLab2Type(t) {
+    lab2Type = t; lab2Idx = 0;
+    document.getElementById("l2t-oxide").className = t === "oxide"
+      ? "px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition"
+      : "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition";
+    document.getElementById("l2t-chloride").className = t === "chloride"
+      ? "px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition"
+      : "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition";
+    renderLab2Buttons();
+    drawLab2Beaker();
+  }
+
+  function renderLab2Buttons() {
+    const list = COMPOUNDS_LAB2[lab2Type];
+    document.getElementById("l2-comp-btns").innerHTML = list.map((c, idx) => `
+      <button type="button" onclick="selectLab2Comp(${idx})"
+        class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${idx === lab2Idx ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-200"}">
+        ${c.label}
+      </button>
+    `).join("");
+  }
+
+  function selectLab2Comp(idx) {
+    lab2Idx = idx;
+    renderLab2Buttons();
+    drawLab2Beaker();
+  }
+
+  function drawLab2Beaker() {
+    const comp = COMPOUNDS_LAB2[lab2Type][lab2Idx];
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+
+    // Beaker outline
+    l2Ctx.strokeStyle = "#94a3b8"; l2Ctx.lineWidth = 2.5;
+    l2Ctx.beginPath(); l2Ctx.moveTo(55, 36); l2Ctx.lineTo(55, 175); l2Ctx.lineTo(185, 175); l2Ctx.lineTo(185, 36); l2Ctx.stroke();
+
+    // Liquid with pH indicator color
+    l2Ctx.fillStyle = comp.color + "55";
+    l2Ctx.fillRect(57, 88, 126, 85);
+    l2Ctx.strokeStyle = comp.color; l2Ctx.lineWidth = 2;
+    l2Ctx.beginPath(); l2Ctx.moveTo(57, 88); l2Ctx.lineTo(183, 88); l2Ctx.stroke();
+
+    // Precipitate if insoluble oxide or SiCl4
+    if (comp.id === "Al2O3" || comp.id === "SiO2" || comp.id === "SiCl4") {
+      l2Ctx.fillStyle = "#e2e8f0";
+      for (let x = 68; x <= 172; x += 14) {
+        l2Ctx.beginPath(); l2Ctx.arc(x, 166, 4.5, 0, Math.PI * 2); l2Ctx.fill();
+      }
+    }
+
+    // pH scale bar on right
+    const barX = 225, barY = 54, barW = 165, barH = 18;
+    const grad = l2Ctx.createLinearGradient(barX, 0, barX + barW, 0);
+    grad.addColorStop(0, "#e11d48");
+    grad.addColorStop(0.5, "#22c55e");
+    grad.addColorStop(1, "#3b82f6");
+    l2Ctx.fillStyle = grad;
+    l2Ctx.fillRect(barX, barY, barW, barH);
+    l2Ctx.strokeStyle = "#475569"; l2Ctx.strokeRect(barX, barY, barW, barH);
+
+    // pH pointer
+    const px = barX + (comp.ph / 14) * barW;
+    l2Ctx.fillStyle = "#fbbf24";
+    l2Ctx.beginPath(); l2Ctx.moveTo(px, barY - 3); l2Ctx.lineTo(px - 6, barY - 12); l2Ctx.lineTo(px + 6, barY - 12); l2Ctx.closePath(); l2Ctx.fill();
+
+    l2Ctx.fillStyle = "#f8fafc"; l2Ctx.font = "bold 12px Inter";
+    l2Ctx.fillText(`${comp.id} + H₂O`, 86, 134);
+    l2Ctx.fillText(comp.phText, barX, 102);
+    l2Ctx.fillStyle = "#cbd5e1"; l2Ctx.font = "11px Inter";
+    l2Ctx.fillText(`Исэлдэхүйн хэм: ${comp.ox}`, barX, 128);
+    l2Ctx.fillText(`Холбоо: ${comp.bond}`, barX, 148);
+    l2Ctx.fillStyle = "#94a3b8"; l2Ctx.font = "10px Inter";
+    l2Ctx.fillText("pH 0", barX, barY + 32); l2Ctx.fillText("7", barX + barW / 2 - 3, barY + 32); l2Ctx.fillText("14", barX + barW - 14, barY + 32);
+
+    document.getElementById("l2-detail-box").innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-extrabold text-indigo-950 text-sm">${comp.label} — ${comp.phText}</span>
+        <span class="px-2 py-0.5 rounded-lg bg-white border border-indigo-200 font-bold text-indigo-900">${comp.bond}</span>
+      </div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-indigo-100 text-slate-900 font-bold">${comp.eq}</div>
+      <p class="text-slate-700">${comp.desc}</p>
+    `;
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  renderLab1ElButtons();
+  setLab1Metric("atomic");
+  setLab2Type("oxide");
+</script>
+</body>
+</html>

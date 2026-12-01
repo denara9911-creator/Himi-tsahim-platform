@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Органик хими 3 — Спирт, Альдегид ба Кетон</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Органик хими (3-р хэсэг)</span>
+          <span>•</span>
+          <span>СҮД 11.8.1 (11.14а–б, 11.15а–б)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Хүчилтөрөгчтэй органик нэгдэл: Спирт, Альдегид ба Кетон
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🧪</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: 1°, 2°, 3° СПИРТИЙН ИСЭЛДЭЛТ (K2Cr2O7 / H+) -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: 1°, 2°, 3° Спиртийн исэлдэлт (K₂Cr₂O₇ / H⁺) ба Аппарат
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.14б, 11.15а • Анхдагч, хоёрдогч, гуравдагч спиртийг нэрэх болон буцаах хөргөгчтэй халаахад юу үүсдгийг туршаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Спиртийн төрөл:</span>
+            <button type="button" onclick="setLab1Alc('1')" id="l1a-1" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-700 bg-sky-600 text-white transition">1° Анхдагч (Пропан-1-ол)</button>
+            <button type="button" onclick="setLab1Alc('2')" id="l1a-2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">2° Хоёрдогч (Пропан-2-ол)</button>
+            <button type="button" onclick="setLab1Alc('3')" id="l1a-3" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100 transition">3° Гуравдагч (2-метилпропан-2-ол)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Халаах арга:</span>
+            <button type="button" onclick="setLab1Method('distill')" id="l1m-distill" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-900 bg-slate-900 text-white transition">⚗️ Шууд нэрэх (Distillation)</button>
+            <button type="button" onclick="setLab1Method('reflux')" id="l1m-reflux" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">🔥 Буцаах хөргөгч (Reflux)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="440" height="230" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l1-info-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2"></div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-slate-700">
+              <b>💡 Яагаад 3° спирт исэлддэггүй вэ?</b><br/>
+              Исэлдэхийн тулд −OH бүлэгтэй холбогдсон нүүрстөрөгчийн атом дээр дор хаяж <b>1 ширхэг C–H</b> холбоо байх ёстой. 3° спиртэд ийм устөрөгч байхгүй тул Cr₂O₇²⁻ улбар шар хэвээр үлдэнэ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: АЛЬДЕГИД БА КЕТОНЫ ЧАНАРЫН УРВАЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Альдегид ба Кетоны чанарын урвал (2,4-ДНФГ, Толленс, Фелинг)
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.15б • Карбонил (C=O) бүлгийг таних ба альдегидыг кетоноос ялгах 3 сонгодог сорилыг туршаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Карбонильт нэгдэл:</span>
+            <button type="button" onclick="setLab2Sub('ald')" id="l2s-ald" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-900 bg-slate-900 text-white transition">Этаналь (CH₃CHO — Альдегид)</button>
+            <button type="button" onclick="setLab2Sub('ket')" id="l2s-ket" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">Пропанон (CH₃COCH₃ — Кетон)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Урвалж:</span>
+            <button type="button" onclick="setLab2Test('dnph')" id="l2t-dnph" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-orange-700 bg-orange-600 text-white transition">1. 2,4-ДНФГ (C=O сорил)</button>
+            <button type="button" onclick="setLab2Test('tollens')" id="l2t-tollens" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">2. Толленс (Мөнгөн толь)</button>
+            <button type="button" onclick="setLab2Test('fehling')" id="l2t-fehling" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100 transition">3. Фелинг (Cu²⁺ → Cu₂O)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab2-canvas" width="380" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-7 space-y-3 text-xs leading-relaxed">
+            <div id="l2-info-box" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-2 text-slate-800"></div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-slate-700">
+              <b>🧲 Ангижрах урвал (NaBH₄ эсвэл LiAlH₄):</b><br/>
+              Альдегид + 2[H] → <b>1° спирт</b> &nbsp;|&nbsp; Кетон + 2[H] → <b>2° спирт</b> (Исэлдэлтийн яг эсрэг процесс!).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Спиртийн ангилал ба Шинж</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Спиртийн исэлдэлт</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Альдегид, Кетон сорил</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Синтез ба Тооцоолол</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • Органик хими 3: Спирт, Альдегид, Кетон (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Спиртийн ангилал ба Шинж",
+      title: "ГТ I түвшин: 1°, 2°, 3° Спиртийн ангилал, Устөрөгчийн холбоо ба Этанолын шинж",
+      criteria: "СЗ 11.14а, 11.14б • СҮД 11.8.1 (ГТ-I): Спиртийг ангилах, устөрөгчийн холбоогоор физик шинжийг, Na ба шатах урвалаар химийн шинжийг тайлбарлах.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] 2-метилпропан-2-ол ((CH₃)₃COH) нь ямар ангиллын спирт вэ?",
+          options: [
+            "Анхдагч (1°) спирт",
+            "Хоёрдогч (2°) спирт",
+            "Гуравдагч (3°) спирт (учир нь −OH-той C атом өөр 3 C атомтай холбогдсон)",
+            "Хоёр атомт спирт (диол)"
+          ],
+          correct: 2,
+          explain: "СЗ 11.14б: −OH бүлэгтэй холбогдсон C нь 3 алкил бүлэгтэй (C–H холбоогүй) тул 3° спирт."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] Этанол (C₂H₅OH, 78°C) яагаад ижил молийн масстай пропан (C₃H₈, −42°C)-аас хамаагүй ӨНДӨР буцлах цэгтэй бөгөөд усанд сайн уусдаг вэ?",
+          options: [
+            "Этанолын молекулууд өөр хоорондоо болон устай хүчтэй УСТӨРӨГЧИЙН ХОЛБОО үүсгэдэг тул",
+            "Этанол нь ионт талст оронт тортой хатуу бодис учраас",
+            "Этанол нь пропанаас илүү хүнд молийн масстай учраас",
+            "Устөрөгчийн атом нь нүүрстөрөгчтэй давхар холбоогоор холбогддог тул"
+          ],
+          correct: 0,
+          explain: "−OH бүлгийн Oδ⁻ ба Hδ⁺ нь молекул хоорондын устөрөгчийн холбоо үүсгэнэ."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Этанол ба Натри металлын урвалыг нөхнө үү.",
+          segments: [
+            "2CH₃CH₂OH + 2Na → ",
+            { blankId: 0, options: ["2CH₃CH₂ONa (натрийн этилат)", "2CH₃COONa", "2NaOH"], correct: "2CH₃CH₂ONa (натрийн этилат)" },
+            " + ",
+            { blankId: 1, options: ["O₂↑", "H₂↑", "CO₂↑"], correct: "H₂↑" },
+            " (устай адилхан ч илүү аажуу явагдана)."
+          ],
+          explain: "СЗ 11.14а: Спиртийн −OH бүлгийн H нь идэвхтэй металл Na-аар халагдаж H₂ хий ялгаруулна."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Спиртүүдийг ангилалтай нь холбоно уу.",
+          pairs: [
+            { left: "Бутан-1-ол (CH₃CH₂CH₂CH₂OH)", right: "Анхдагч (1°) спирт" },
+            { left: "Бутан-2-ол (CH₃CH(OH)CH₂CH₃)", right: "Хоёрдогч (2°) спирт" },
+            { left: "2-метилбутан-2-ол", right: "Гуравдагч (3°) спирт" }
+          ],
+          explain: "−OH-той нүүрстөрөгч хэдэн C атомтай шууд холбогдсоноор 1°, 2°, 3° гэж ангилна."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Этанолыг биотүлш болгон бүрэн шатаахад (C₂H₅OH + 3O₂ → ?) юу үүсэх вэ?",
+          options: [
+            "2CO + 3H₂",
+            "2CO₂ + 3H₂O",
+            "CH₃COOH + H₂O",
+            "2C + 3H₂O"
+          ],
+          correct: 1,
+          explain: "Органик бодис илүүдэл O₂-т бүрэн шатахад үргэлж CO₂ + H₂O үүснэ."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Этанолыг PCl₅ (фосфорын пентахлорид)-тай урвалдуулахад ямар бүтээгдэхүүн ба хий ялгарах вэ?",
+          options: [
+            "Хлорэтен + H₂ хий",
+            "Этаналь + Cl₂ хий",
+            "Хлорэтан (C₂H₅Cl) + POCl₃ + HCl↑ (цагаан утаа)",
+            "Ямар ч урвал явагдахгүй"
+          ],
+          correct: 2,
+          explain: "R–OH + PCl₅ → R–Cl + POCl₃ + HCl↑ (молекулд −OH бүлэг байгааг таних сорил!)."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Чихрийн уусмалаас (глюкоз) дрожжийн ферментээр этанол гаргах исэлдэх бус биологийн аргыг юу гэдэг вэ?",
+          options: [
+            "Гидратаци",
+            "Эфиржилт",
+            "Крекинг",
+            "Исгэлт (Ферментаци: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂↑)"
+          ],
+          correct: 3,
+          explain: "Исгэлт нь 35°C-д агааргүй (анаэроб) орчинд дрожжийн ферментээр явагдана."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Спиртээс алкен гарган авах дегидратацийн урвалыг нөхнө үү.",
+          segments: [
+            "Этанолыг илүүдэл өтгөн H₂SO₄ (эсвэл халуун Al₂O₃)-тай 170°C-д халаахад ус ялгарч ",
+            { blankId: 0, options: ["этен (CH₂=CH₂)", "этан", "этаналь"], correct: "этен (CH₂=CH₂)" },
+            " үүсэх ба энэ нь ",
+            { blankId: 1, options: ["нэгдэх", "ялгаруулах (элиминаци)", "халалцах"], correct: "ялгаруулах (элиминаци)" },
+            " урвал юм."
+          ],
+          explain: "C₂H₅OH —(H₂SO₄, 170°C)→ CH₂=CH₂ + H₂O."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Пентан-1-ол (C₅H₁₁OH) яагаад этанол (C₂H₅OH)-оос усанд ХАМААГҮЙ МУУ уусдаг вэ?",
+          options: [
+            "Урт туйлгүй нүүрсустөрөгчийн сүүл (C₅H₁₁−) нь усны устөрөгчийн холбоог тасалдуулдаг тул",
+            "Пентан-1-ол нь −OH бүлэггүй учраас",
+            "Этанол нь хатуу бодис тул усанд сайн уусдаг",
+            "Пентан-1-ол нь усанд уусаад шууд алкен болдог"
+          ],
+          correct: 0,
+          explain: "C₁–C₃ спирт усанд бүрэн уусдаг; C гинж уртсах тусам гидрофоб шинж давамгайлна."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Метанол, этанол, пропан-1-ол гурвын аль нь ХАМГИЙН ӨНДӨР буцлах цэгтэй вэ?",
+          options: [
+            "Метанол (65°C)",
+            "Пропан-1-ол (97°C, учир нь H-холбооноос гадна Ван-дер-Ваальсын хүч их)",
+            "Этанол (78°C)",
+            "Бүгд яг ижил буцлах цэгтэй"
+          ],
+          correct: 1,
+          explain: "Гурвуулаа H-холбоотой боловч гинж уртсах тусам Лондоны сарнилын хүч өснө."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] Пропан-2-олыг HBr (NaBr + өтгөн H₂SO₄)-тай халаахад ямар галогеналкил үүсэх вэ?",
+          options: [
+            "1-бромпропан",
+            "Пропен",
+            "2-бромпропан (CH₃CHBrCH₃ + H₂O)",
+            "Пропанон"
+          ],
+          correct: 2,
+          explain: "−OH бүлэг −Br-оор нуклеофиль халалцаж 2-бромпропан үүснэ."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Спиртүүдийн 1°, 2°, 3° ангилалд хамаарах C₃H₇OH томьёотой хэдэн спирт байдаг вэ?",
+          options: [
+            "1 ширхэг 1°, 1 ширхэг 2°, 1 ширхэг 3°",
+            "Зөвхөн 2 ширхэг 1° спирт",
+            "3 ширхэг спирт",
+            "1 ширхэг 1° (пропан-1-ол) ба 1 ширхэг 2° (пропан-2-ол)"
+          ],
+          correct: 3,
+          explain: "3° спирт хамгийн багадаа 4 нүүрстөрөгчөөс (2-метилпропан-2-ол) эхэлнэ."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Спиртийн исэлдэлт",
+      title: "ГТ II түвшин: K₂Cr₂O₇/H⁺-аар 1°, 2°, 3° спиртийг исэлдүүлэх",
+      criteria: "СЗ 11.15а • СҮД 11.8.1 (ГТ-II): Исэлдэлтийн өнгөний өөрчлөлт болон нэрэх vs буцаах хөргөгчөөр гарах бүтээгдэхүүнийг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Анхдагч (1°) спирт, жишээ нь этанолыг хүчиллэгжүүлсэн K₂Cr₂O₇-тай хольж ШУУД НЭРЭХ (distillation)эд юу гарах вэ?",
+          options: [
+            "Этаналь (альдегид: CH₃CHO), учир нь буцлах цэг нам (21°C) тул цааш исэлдэхээс өмнө ууршин гарна",
+            "Этаны хүчил (CH₃COOH)",
+            "Пропанон (кетон)",
+            "Этен хий"
+          ],
+          correct: 0,
+          explain: "СЗ 11.15а: CH₃CH₂OH + [O] → CH₃CHO + H₂O. Альдегид H-холбоогүй тул спирт ба хүчлээс нам температурт буцалж гарна!"
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Хэрэв этанолыг ИЛҮҮДЭЛ K₂Cr₂O₇/H⁺-тай БУЦААХ ХӨРГӨГЧТЭЙ (reflux) удаан халаавал эцсийн бүтээгдэхүүн юу болох вэ?",
+          options: [
+            "Зөвхөн этаналь дээр зогсоно",
+            "Этаны хүчил (CH₃COOH), учир нь этаналь буцаж унаад бүрэн исэлдэнэ",
+            "Диметилийн эфир",
+            "Метаны хүчил"
+          ],
+          correct: 1,
+          explain: "Reflux үед ууршсан альдегид хөрч буцаж колбонд ороод карбон хүчил болтлоо исэлдэнэ."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Хоёрдогч (2°) спиртийн исэлдэлтийг нөхнө үү.",
+          segments: [
+            "Пропан-2-ол (CH₃CH(OH)CH₃) + [O] —(K₂Cr₂O₇/H⁺)→ ",
+            { blankId: 0, options: ["пропаналь", "пропанон (кетон)", "пропаны хүчил"], correct: "пропанон (кетон)" },
+            " + H₂O. Энэ урвалын үед уусмалын өнгө улбар шараас ",
+            { blankId: 1, options: ["ногоон (Cr³⁺)", "өнгөгүй", "хөх"], correct: "ногоон (Cr³⁺)" },
+            " болж хувирна."
+          ],
+          explain: "2° спирт исэлдэж кетон (CH₃COCH₃) үүсгэнэ; кетон цааш K₂Cr₂O₇-оор исэлдэхгүй."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Гуравдагч (3°) спиртийг (жишээ нь 2-метилпропан-2-ол) хүчиллэгжүүлсэн K₂Cr₂O₇-той халаахад ямар өнгө ажиглагдах вэ?",
+          options: [
+            "Уусмал ногоон болж кетон үүснэ",
+            "Уусмал өнгөгүй болж альдегид үүснэ",
+            "Улбар шар хэвээр үлдэнэ (3° спирт K₂Cr₂O₇-оор исэлдэхгүй)",
+            "Мөнгөн толь үүснэ"
+          ],
+          correct: 2,
+          explain: "C–OH дээр устөрөгч (C–H) байхгүй тул исэлдэлт явагдахгүй!"
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] Исэлдүүлж буй спирт ба нөхцөлийг үүсэх бүтээгдэхүүнтэй нь холбоно уу.",
+          pairs: [
+            { left: "1° спирт + K₂Cr₂O₇/H⁺ (Шууд нэрэх)", right: "Альдегид (R–CHO)" },
+            { left: "1° спирт + илүүдэл K₂Cr₂O₇/H⁺ (Reflux)", right: "Карбон хүчил (R–COOH)" },
+            { left: "2° спирт + K₂Cr₂O₇/H⁺ (Халаах)", right: "Кетон (R–CO–R')" }
+          ],
+          explain: "СЗ 11.15а: Энэ 3 ялгаа нь органик химийн хамгийн гол загвар юм."
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] Урвалд орсон ба ороогүй дихромат ионы өнгө ба исэлдэхүйн хэмийг нөхнө үү.",
+          segments: [
+            "Улбар шар өнгийн ",
+            { blankId: 0, options: ["Cr₂O₇²⁻ (+6)", "MnO₄⁻ (+7)", "Cr³⁺ (+3)"], correct: "Cr₂O₇²⁻ (+6)" },
+            " ион нь спиртийг исэлдүүлэхдээ электрон авч ",
+            { blankId: 1, options: ["ногоон Cr³⁺ (+3)", "шар CrO₄²⁻", "улаан Cu₂O"], correct: "ногоон Cr³⁺ (+3)" },
+            " болж ангижирна."
+          ],
+          explain: "Cr(+6, улбар шар) → Cr(+3, ногоон)."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] Бутан-1-олыг буцаах хөргөгчтэй илүүдэл K₂Cr₂O₇/H⁺-аар халаавал ямар бодис үүсэх вэ?",
+          options: [
+            "Бутаналь",
+            "Бутанон",
+            "Бутан",
+            "Бутаны хүчил (CH₃CH₂CH₂COOH)"
+          ],
+          correct: 3,
+          explain: "1° спирт + reflux → карбон хүчил (4 нүүрстөрөгчтэй бутаны хүчил)."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Яагаад альдегид нь ижил нүүрстөрөгчийн тоотой спирт ба карбон хүчлээс хамаагүй НАМ температурт буцалдаг тул нэрэх замаар салгаж авч чаддаг вэ?",
+          options: [
+            "Альдегидын молекулууд өөр хоорондоо устөрөгчийн холбоо үүсгэж чаддаггүй тул",
+            "Альдегидын молийн масс 2 дахин бага тул",
+            "Альдегид нь усанд уусаад буцлах цэгээ бууруулдаг тул",
+            "Карбон хүчил нь хий төлөвтэй тул"
+          ],
+          correct: 0,
+          explain: "Этаналь (21°C) нь устөрөгчийн холбоогүй; харин этанол (78°C) ба этаны хүчил (118°C) нь H-холбоотой!"
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Үл мэдэгдэх спирт X нь K₂Cr₂O₇/H⁺-тай халаахад уусмалыг ногоон болгосон. X нь ямар спирт БАЙХ БОЛОМЖГҮЙ вэ?",
+          options: [
+            "Пропан-1-ол",
+            "2-метилпропан-2-ол (3° спирт)",
+            "Пропан-2-ол",
+            "Бутан-2-ол"
+          ],
+          correct: 1,
+          explain: "Улбар шарыг ногоон болгосон тул 1° эсвэл 2° спирт мөн; 3° спирт исэлдэхгүй."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Замын цагдаагийн амьсгалын сорилд (breathalyzer) яагаад K₂Cr₂O₇ ашигладаг байсан бэ?",
+          options: [
+            "Амьсгал дахь этанол уур дихроматыг улбар шараас ногоон болгон исэлддэг тул",
+            "Этанол нь мөнгөн толь үүсгэдэг тул",
+            "CO₂ хий дихроматыг ногоон болгодог тул",
+            "Усны уур дихроматыг улаан болгодог тул"
+          ],
+          correct: 0,
+          explain: "Этанол исэлдэж Cr³⁺ (ногоон) үүсгэх хэмжээгээр согтолтыг хэмждэг байсан."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Метилпропан-1-ол ((CH₃)₂CHCH₂OH)-ийг илүүдэл K₂Cr₂O₇/H⁺-аар reflux хийхэд ямар бүтээгдэхүүн үүсэх вэ?",
+          options: [
+            "Бутанон",
+            "2-метилпропанон",
+            "2-метилпропаны хүчил ((CH₃)₂CHCOOH)",
+            "Исэлдэхгүй"
+          ],
+          correct: 2,
+          explain: "−CH₂OH төгсгөлтэй тул 1° спирт → 2-метилпропаны хүчил."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] CH₃CH₂OH + [O] → CH₃CHO + H₂O урвалд нийт хэдэн электрон шилжсэн бэ (буюу C1-ийн исэлдэхүйн хэм яаж өөрчлөгдсөн бэ)?",
+          options: [
+            "C1 нь +3-аас +1 болж буурсан",
+            "Өөрчлөгдөөгүй",
+            "C1 нь −3-аас +3 болсон",
+            "C1 нь −1-ээс +1 болж 2 электрон алдаж исэлдсэн"
+          ],
+          correct: 3,
+          explain: "CH₃–CH₂OH (C1 = −1) → CH₃–CHO (C1 = +1) → 2e⁻ алдаж исэлдсэн."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Альдегид, Кетон сорил",
+      title: "ГТ III түвшин: 2,4-ДНФГ, Толленсын мөнгөн толь, Фелингийн урвал ба Ангижрах",
+      criteria: "СЗ 11.15б • СҮД 11.8.1 (ГТ-III): Альдегид ба кетоныг чанарын урвалаар таних, ангижруулах урвал бичих.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] 2,4-ДНФГ (2,4-динитрофенилгидразин) урвалжийг ямар зорилгоор ашигладаг бөгөөд ямар үр дүн гардаг вэ?",
+          options: [
+            "Зөвхөн карбон хүчлийг таньдаг ба цагаан тунадас бууна",
+            "Альдегид ба кетон (C=O карбонил бүлэг)-ий аль алинтай урвалдаж тод УЛБАР-ШАР тунадас үүсгэнэ",
+            "Зөвхөн спиртийг таньж ногоон өнгө өгнө",
+            "Зөвхөн альдегидтэй мөнгөн толь үүсгэнэ"
+          ],
+          correct: 1,
+          explain: "СЗ 11.15б: 2,4-ДНФГ нь C=O бүлгийг таних ерөнхий урвалж (альдегид, кетон хоёуланд нь улбар-шар тунадас)."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Этаналь (альдегид) ба Пропанон (кетон) хоёрыг ЯЛГАН ТАНИХЫН тулд Толленсын урвалж ([Ag(NH₃)₂]⁺) нэмж бүлээтгэвэл юу харагдах вэ?",
+          options: [
+            "Этаналь дээр хуруу шилний хананд гялалзсан МӨНГӨН ТОЛЬ (Ag↓) үүснэ; пропанон өөрчлөгдөхгүй",
+            "Пропанон дээр мөнгөн толь үүсч, этаналь өнгөгүй хэвээр үлдэнэ",
+            "Хоёуланд нь улаан Cu₂O тунадас бууна",
+            "Хоёуланд нь улбар-шар тунадас бууна"
+          ],
+          correct: 0,
+          explain: "Альдегид амархан карбон хүчил болж исэлддэг тул Ag⁺-ийг мөнгө (Ag) болтол ангижруулна; кетон исэлдэхгүй."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Фелингийн урвалжаар альдегидыг таних сорилыг нөхнө үү.",
+          segments: [
+            "Цэнхэр өнгийн Фелингийн урвалж (Cu²⁺/шүлт)-ийг альдегидтэй халаахад Cu²⁺ нь ",
+            { blankId: 0, options: ["тоосгон улаан Cu₂O↓", "хар CuO↓", "мөнгөн толь"], correct: "тоосгон улаан Cu₂O↓" },
+            " тунадас болж ангижирна; харин кетонтой урвалд ",
+            { blankId: 1, options: ["орж ногоон болно", "орохгүй, цэнхэр хэвээр үлдэнэ", "цагаан болно"], correct: "орохгүй, цэнхэр хэвээр үлдэнэ" },
+            "."
+          ],
+          explain: "Cu²⁺ (+2, цэнхэр) → Cu₂O (+1, тоосгон улаан тунадас)."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Пропанон (CH₃COCH₃)-ийг NaBH₄ (натрийн тетрагидроборат)-аар ангижруулахад ямар бүтээгдэхүүн үүсэх вэ?",
+          options: [
+            "Пропан-1-ол",
+            "Пропаны хүчил",
+            "Пропен",
+            "Пропан-2-ол (CH₃CH(OH)CH₃ — 2° спирт)"
+          ],
+          correct: 3,
+          explain: "Кетон + 2[H] (NaBH₄) → Хоёрдогч (2°) спирт."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] 3 урвалжийг альдегид ба кетонд үзүүлэх үр дүнтэй нь холбоно уу.",
+          pairs: [
+            { left: "2,4-ДНФГ", right: "Альдегид ба Кетон хоёуланд нь улбар-шар тунадас" },
+            { left: "Толленсын урвалж", right: "Зөвхөн альдегидад мөнгөн толь (Ag↓)" },
+            { left: "Фелингийн урвалж", right: "Зөвхөн альдегидад тоосгон улаан тунадас (Cu₂O↓)" }
+          ],
+          explain: "Эхлээд 2,4-ДНФГ-аар C=O байгаа эсэхийг, дараа нь Толленс/Фелингээр альдегид мөн эсэхийг шалгана!"
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Альдегидын карбонил бүлэгт (Cδ⁺=Oδ⁻) NaBH₄ ямар механизмаар нэгддэг вэ?",
+          options: [
+            "Нуклеофиль нэгдэх (гидрид ион :H⁻ нь эерэг Cδ⁺ руу довтолно)",
+            "Радикал халалцах",
+            "Электрофиль нэгдэх",
+            "Дегидратаци"
+          ],
+          correct: 0,
+          explain: "Алкен C=C электрофиль нэгдэлд ордог бол карбонил Cδ⁺=Oδ⁻ нь нуклеофиль нэгдэлд орно!"
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Бутаналь (CH₃CH₂CH₂CHO) нь NaBH₄-оор ангижирвал юу үүсэх вэ?",
+          options: [
+            "Бутан-2-ол",
+            "Бутан-1-ол (1° спирт)",
+            "Бутаны хүчил",
+            "Бутан"
+          ],
+          correct: 1,
+          explain: "Альдегид + 2[H] → 1° спирт."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] Үл мэдэгдэх шингэн Z нь: (1) 2,4-ДНФГ-тай улбар-шар тунадас өгсөн; (2) Толленсын урвалжтай мөнгөн толь ҮҮСГЭЭГҮЙ; (3) K₂Cr₂O₇/H⁺-ыг ногоон болгоогүй. Z аль бодис вэ?",
+          options: [
+            "Этаналь",
+            "Этанол",
+            "Пентан-3-он (Кетон)",
+            "Этаны хүчил"
+          ],
+          correct: 2,
+          explain: "2,4-ДНФГ (+) ба Толленс (−) → Кетон!"
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Альдегид ба Кетоны буцлах цэг ба усанд уусах чанарыг нөхнө үү.",
+          segments: [
+            "Альдегид ба кетонууд нь C=O ",
+            { blankId: 0, options: ["туйлтай", "туйлгүй", "ионт"], correct: "туйлтай" },
+            " бүлэгтэй тул алканаас өндөр буцлах цэгтэй бөгөөд усны молекултай ",
+            { blankId: 1, options: ["устөрөгчийн холбоо", "ковалент холбоо", "металлын холбоо"], correct: "устөрөгчийн холбоо" },
+            " үүсгэж жижиг гишүүд нь усанд сайн уусна."
+          ],
+          explain: "C=O-ийн O атом дээрх чөлөөт хосууд усны Hδ⁺-тай H-холбоо үүсгэнэ (өөр хоорондоо H-холбоо үүсгэхгүй)."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] CH₃CHO + HCN → CH₃CH(OH)CN урвалд ямар шинэ бүлгүүд үүссэн ба энэ ямар ач холбогдолтой вэ?",
+          options: [
+            "Спирт (−OH) ба нитрил (−CN) бүлэг бүхий гидроксинитрил үүсч, C гинж 1-ээр уртасна",
+            "Зөвхөн карбон хүчил үүснэ",
+            "Давхар холбоо үүсч алкен болно",
+            "C гинж 1-ээр богиносно"
+          ],
+          correct: 0,
+          explain: "HCN нь карбонилд нуклеофиль нэгдэл хийж нүүрстөрөгчийн гинжийг 1 атомоор сунгадаг."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Тодорхой бус 2,4-ДНФГ тунадасыг шүүж цэвэрлээд ямар физик хэмжигдэхүүнийг нь хэмжсэнээр яг ямар альдегид/кетон байсныг тогтоодог вэ?",
+          options: [
+            "pH утга",
+            "Хайлах цэг (melting point)-ийг лавлах хүснэгттэй тулгах",
+            "Цахилгаан дамжуулалт",
+            "Уусах чанар"
+          ],
+          correct: 1,
+          explain: "2,4-ДНФГ уламжлал бүр яг тодорхой хайлах цэгтэй талст байдаг."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Яагаад этаналь (CH₃CHO) Толленсын урвалжаар исэлдэж чаддаг мөртлөө пропанон (CH₃COCH₃) исэлддэггүй вэ?",
+          options: [
+            "Пропанон нь усанд уусдаггүй",
+            "Этаналь нь хий төлөвтэй",
+            "Этанальд −CHO бүлэгт C–H холбоо байгаа тул амархан −COOH болдог; кетонд тийм H байхгүй",
+            "Пропанон нь суурь шинжтэй"
+          ],
+          correct: 2,
+          explain: "Кетоны карбонил C нь хоёр C–C холбоотой тул зөөлөн исэлдүүлэгчид тэсвэртэй."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Синтез ба Тооцоолол",
+      title: "ГТ IV түвшин: Олон шатны органик синтез, Изомер таних ба Стехиометрийн тооцоо",
+      criteria: "СЗ 11.14, 11.15 • СҮД 11.8.1 (ГТ-IV): Алкен/галогеналкилаас спирт, альдегид, кетон гаргах синтезийн зам ба тооцоо.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Пропен (CH₃–CH=CH₂)-ээс 2 шатаар ПРОПАНОН (CH₃COCH₃) гарган авах зөв зам аль нь вэ?",
+          options: [
+            "1) Пропен + H₂O(H₃PO₄) → Пропан-2-ол (гол);  2) Пропан-2-ол + K₂Cr₂O₇/H⁺ → Пропанон",
+            "1) Пропен + H₂ → Пропан;  2) Пропан + K₂Cr₂O₇ → Пропанон",
+            "1) Пропен + Br₂ → 1,2-дибромпропан;  2) + H₂O → Пропанон",
+            "1) Пропен + NaOH → Пропанон шууд урвал"
+          ],
+          correct: 0,
+          explain: "Марковниковоор 2° спирт (пропан-2-ол) үүсгэж, дараа нь исэлдүүлж кетон болгоно!"
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Буцлах цэгийн өсөх дарааллыг (молекул хоорондын хүчээр) нөхнө үү.",
+          segments: [
+            "Ижил C₃-тай нэгдлүүдийг харьцуулахад: Пропан (−42°C) < ",
+            { blankId: 0, options: ["Пропаналь (49°C)", "Пропан-1-ол (97°C)", "Пропаны хүчил"], correct: "Пропаналь (49°C)" },
+            " < ",
+            { blankId: 1, options: ["Пропан-1-ол (97°C)", "Пропен", "Диметилийн эфир"], correct: "Пропан-1-ол (97°C)" },
+            " дарааллаар өснө."
+          ],
+          explain: "Туйлгүй (Ван-дер-Ваальс) < Туйлтай (диполь-диполь) < Устөрөгчийн холбоо!"
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] C₄H₁₀O молекулын томьёотой 4 спиртийн изомер дотроос K₂Cr₂O₇/H⁺-аар исэлдүүлэхэд КЕТОН үүсгэдэг нь аль вэ?",
+          options: [
+            "Бутан-1-ол",
+            "2-метилпропан-1-ол",
+            "Бутан-2-ол (2° спирт → Бутанон)",
+            "2-метилпропан-2-ол"
+          ],
+          correct: 2,
+          explain: "Зөвхөн 2° спирт болох бутан-2-ол л исэлдэж кетон (бутанон) өгнө."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] 9.2 г этанолыг (M = 46 г/моль) илүүдэл Na металлтай бүрэн урвалдуулахад тасалгааны нөхцөлд (Vm = 24 дм³/моль) хэдэн дм³ H₂ хий ялгарах вэ?",
+          options: [
+            "4.8 дм³ H₂",
+            "2.4 дм³ H₂ (n(C₂H₅OH) = 0.20 моль → n(H₂) = 0.10 моль → V = 2.4 дм³)",
+            "1.2 дм³ H₂",
+            "9.6 дм³ H₂"
+          ],
+          correct: 1,
+          explain: "2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑ (2 : 1 харьцаа). n(спирт) = 9.2/46 = 0.20 → n(H₂) = 0.10 моль."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Үл мэдэгдэх бодисуудыг сорилын үр дүнгээр нь таньж холбоно уу.",
+          pairs: [
+            { left: "2,4-ДНФГ (+), Толленс (+)", right: "Альдегид (жишээ нь CH₃CHO)" },
+            { left: "2,4-ДНФГ (+), Толленс (−)", right: "Кетон (жишээ нь CH₃COCH₃)" },
+            { left: "PCl₅ (+ HCl↑), K₂Cr₂O₇/H⁺ (−)", right: "Гуравдагч (3°) спирт" }
+          ],
+          explain: "Чанарын урвалуудын хослолоор ямар ч органик ангийг ялгаж танина."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] 1-бромпропаныг усан NaOH-тай халааж гаргасан бүтээгдэхүүнийг дараа нь K₂Cr₂O₇/H⁺-аар шууд нэрбэл эцсийн бодис юу болох вэ?",
+          options: [
+            "Пропанон",
+            "Пропаны хүчил",
+            "Пропен",
+            "Пропаналь (CH₃CH₂CHO)"
+          ],
+          correct: 3,
+          explain: "1-бромпропан → (NaOH уус) → пропан-1-ол (1°) → (нэрэх, K₂Cr₂O₇) → пропаналь."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] 2-бромбутанаас спиртэн KOH-аар бут-2-ен гаргаад, дараа нь уур H₂O (H₃PO₄) нэмбэл ямар спирт үүсч, тэр нь K₂Cr₂O₇/H⁺-аар юу болох вэ?",
+          options: [
+            "Бутан-2-ол (2°) → Бутанон",
+            "Бутан-1-ол (1°) → Бутаналь",
+            "2-метилпропан-2-ол (3°) → Урвалгүй",
+            "Бутаны хүчил"
+          ],
+          correct: 0,
+          explain: "Бут-2-ен + H₂O → бутан-2-ол → бутанон."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Иодоформын сорил (CHI₃)-ыг нөхнө үү (CH₃–CO– эсвэл CH₃–CH(OH)– бүлэг таних).",
+          segments: [
+            "Этаналь, этанол ба пропанон зэрэг CH₃CO− бүлэгтэй нэгдлийг I₂ ба шүлт (NaOH)-тэй халаахад анхилуун үнэртэй ",
+            { blankId: 0, options: ["шар CHI₃ тунадас", "цагаан AgCl", "мөнгөн толь"], correct: "шар CHI₃ тунадас" },
+            " буудаг бол метанол ба пропан-1-ол ",
+            { blankId: 1, options: ["өгөхгүй", "шар тунадас өгнө", "ногоон болно"], correct: "өгөхгүй" },
+            "."
+          ],
+          explain: "Этанолыг метанолоос, бутан-2-оныг пентан-3-оноос ялгахад их тустай."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] 18.0 г пропан-1-ол (M = 60 г/моль)-ыг 80%-ийн гарцтайгаар исэлдүүлж пропаналь (M = 58 г/моль) гаргав. Хэдэн грамм пропаналь үүссэн бэ?",
+          options: [
+            "17.4 г",
+            "13.92 г (0.30 моль × 0.80 = 0.24 моль → 0.24 × 58 = 13.92 г)",
+            "18.0 г",
+            "14.4 г"
+          ],
+          correct: 1,
+          explain: "n(спирт) = 18.0/60 = 0.30 моль; бодит n(пропаналь) = 0.30 × 0.80 = 0.24 моль → m = 13.92 г."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Пент-2-он ба Пент-3-он хоёр изомерыг 2,4-ДНФГ ба Толленсын урвалжаар ялгаж чадах уу?",
+          options: [
+            "Үгүй, учир нь хоёулаа кетон тул 2,4-ДНФГ (+) ба Толленс (−) ижил хариу өгнө",
+            "Тийм, Толленс пент-2-онтой урвалдана",
+            "Тийм, 2,4-ДНФГ зөвхөн пент-3-онтой тунадас өгнө",
+            "Тийм, K₂Cr₂O₇ пент-2-оныг исэлдүүлнэ"
+          ],
+          correct: 0,
+          explain: "Хоёулаа кетон тул адил хариу өгнө (иодоформ эсвэл 2,4-ДНФГ тунадасны хайлах цэгээр ялгана!)."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Пропаналь ба Пропаноныг ангижруулахад үүсэх 2 спиртийн ялгаа юу вэ?",
+          options: [
+            "Хоёулаа ижил пропан-1-ол үүсгэнэ",
+            "Пропаналь → 2° спирт; Пропанон → 1° спирт",
+            "Пропаналь → Пропан-1-ол (1°); Пропанон → Пропан-2-ол (2°)",
+            "Хоёулаа 3° спирт болно"
+          ],
+          correct: 2,
+          explain: "Альдегид → 1° спирт; Кетон → 2° спирт."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] Спирт, Альдегид, Кетоны нэгдсэн дүгнэлт аль нь вэ?",
+          options: [
+            "1°, 2°, 3° спирт бүгд K₂Cr₂O₇-оор исэлдэж хүчил үүсгэдэг",
+            "Альдегид ба кетон хоёулаа мөнгөн толь үүсгэж чадна",
+            "Спиртийн H-холбоо нь өндөр буцлах цэг өгдөг; 1° спирт→альдегид→хүчил, 2° спирт→кетон; альдегид Толленс/Фелинг (+)",
+            "Спирт нь усанд огт уусдаггүй туйлгүй нэгдэл юм"
+          ],
+          correct: 2,
+          explain: "Энэ нь СҮД 11.8.1-ийн бүрэн дүгнэлт юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Этанол яагаад усанд сайн уусдаг вэ?", options: ["Устай устөрөгчийн холбоо үүсгэдэг тул", "Ионт холбоотой тул", "Хий төлөвтэй тул"], correct: 0, explain: "−OH бүлэг устай H-холбоо үүсгэнэ." },
+      { type: "mcq", text: "Нөхөх 2: 2C₂H₅OH + 2Na урвалаар ямар хий гарах вэ?", options: ["O₂", "H₂", "CO₂"], correct: 1, explain: "2C₂H₅ONa + H₂↑." },
+      { type: "mcq", text: "Нөхөх 3: (CH₃)₃COH ямар ангиллын спирт вэ?", options: ["1°", "2°", "3° гуравдагч спирт"], correct: 2, explain: "−OH-той C нь 3 ширхэг CH₃-тай." },
+      { type: "mcq", text: "Нөхөх 4: Этанол дегидратацад орвол юу үүсэх вэ?", options: ["Этан", "Этен (CH₂=CH₂)", "Метан"], correct: 1, explain: "H₂O ялгарч алкен үүснэ." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: 1° спиртийг нэрэхэд (K₂Cr₂O₇/H⁺) юу үүсэх вэ?", options: ["Альдегид", "Кетон", "Алкан"], correct: 0, explain: "Шууд нэрэхэд альдегид ууршин гарна." },
+      { type: "mcq", text: "Нөхөх 2: 2° спирт исэлдэхэд юу үүсэх вэ?", options: ["Карбон хүчил", "Кетон", "Урвалгүй"], correct: 1, explain: "2° спирт → Кетон." },
+      { type: "mcq", text: "Нөхөх 3: 3° спирт K₂Cr₂O₇-оор исэлдэх үү?", options: ["Тийм, хүчил болно", "Тийм, кетон болно", "Үгүй, улбар шар хэвээр үлдэнэ"], correct: 2, explain: "C–H холбоо байхгүй тул исэлдэхгүй." },
+      { type: "mcq", text: "Нөхөх 4: Дихромат (Cr₂O₇²⁻) исэлдүүлэхэд ямар өнгөтэй болох вэ?", options: ["Ягаан", "Ногоон (Cr³⁺)", "Шар"], correct: 1, explain: "Cr(+6) улбар шар → Cr(+3) ногоон." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: 2,4-ДНФГ нь ямар бүлгийг таньдаг вэ?", options: ["Карбонил C=O (альдегид, кетон)", "Спирт −OH", "Алкан C–C"], correct: 0, explain: "Улбар-шар тунадас үүсгэнэ." },
+      { type: "mcq", text: "Нөхөх 2: Толленсын урвалжтай аль нь мөнгөн толь үүсгэх вэ?", options: ["Кетон", "Альдегид", "Спирт"], correct: 1, explain: "Зөвхөн альдегид Ag⁺-ийг ангижруулна." },
+      { type: "mcq", text: "Нөхөх 3: Фелингийн урвалжтай альдегид ямар өнгөтэй тунадас өгөх вэ?", options: ["Ногоон", "Цагаан", "Тоосгон улаан Cu₂O"], correct: 2, explain: "Cu²⁺ → Cu₂O↓." },
+      { type: "mcq", text: "Нөхөх 4: Кетон NaBH₄-оор ангижирвал юу болох вэ?", options: ["1° спирт", "2° спирт", "Карбон хүчил"], correct: 1, explain: "Кетон + 2[H] → 2° спирт." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Аль нь хамгийн өндөр буцлах цэгтэй вэ?", options: ["Пропан-1-ол (H-холбоотой)", "Пропаналь", "Пропан"], correct: 0, explain: "H-холбоо > диполь > Ван-дер-Ваальс." },
+      { type: "mcq", text: "Нөхөх 2: Пропен + H₂O → ? + K₂Cr₂O₇ → юу үүсэх вэ?", options: ["Пропаналь", "Пропанон", "Этанол"], correct: 1, explain: "Пропен → Пропан-2-ол → Пропанон." },
+      { type: "mcq", text: "Нөхөх 3: 2 моль этанол + Na → хэдэн моль H₂ гарах вэ?", options: ["2 моль", "0.5 моль", "1 моль"], correct: 2, explain: "2 : 1 харьцаатай." },
+      { type: "mcq", text: "Нөхөх 4: 2,4-ДНФГ (+), Толленс (−) бол ямар бодис вэ?", options: ["Альдегид", "Кетон", "Спирт"], correct: 1, explain: "Кетон C=O-той ч исэлдэхгүй." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-spirt-aldegid-keton.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_org_part3_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: 1°, 2°, 3° СПИРТИЙН ИСЭЛДЭЛТ
+  let lab1Alc = "1", lab1Method = "distill";
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1Alc(a) {
+    lab1Alc = a;
+    const st = {
+      "1": ["border-sky-700 bg-sky-600 text-white", "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"],
+      "2": ["border-indigo-700 bg-indigo-600 text-white", "border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100"],
+      "3": ["border-amber-700 bg-amber-600 text-white", "border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100"]
+    };
+    ["1", "2", "3"].forEach(k => {
+      const b = document.getElementById(`l1a-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === a ? st[k][0] : st[k][1]}`;
+    });
+    drawLab1();
+  }
+
+  function setLab1Method(m) {
+    lab1Method = m;
+    ["distill", "reflux"].forEach(k => {
+      const b = document.getElementById(`l1m-${k}`);
+      if (b) b.className = `px-3 py-1 rounded-lg text-xs font-extrabold border transition ${k === m ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200"}`;
+    });
+    drawLab1();
+  }
+
+  function drawLab1() {
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    const ox = lab1Alc !== "3";
+    const endCol = ox ? "#16a34a" : "#f97316";
+    const endTxt = ox ? "Ногоон (Cr³⁺ үүслээ!)" : "Улбар шар хэвээр (Урвалгүй)";
+
+    [[45, "#f97316", "Өмнө: Cr₂O₇²⁻ (+6)"], [255, endCol, `Дараа: ${endTxt}`]].forEach(([bx, col, lbl]) => {
+      l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2.2;
+      l1Ctx.beginPath(); l1Ctx.moveTo(bx, 50); l1Ctx.lineTo(bx, 172); l1Ctx.lineTo(bx + 110, 172); l1Ctx.lineTo(bx + 110, 50); l1Ctx.stroke();
+      l1Ctx.fillStyle = col; l1Ctx.globalAlpha = 0.78;
+      l1Ctx.fillRect(bx + 2, 92, 106, 78); l1Ctx.globalAlpha = 1;
+      l1Ctx.fillStyle = "#e2e8f0"; l1Ctx.font = "bold 10px Inter"; l1Ctx.fillText(lbl, bx - 4, 38);
+    });
+
+    l1Ctx.fillStyle = "#38bdf8"; l1Ctx.font = "bold 13px Inter"; l1Ctx.fillText(lab1Method === "distill" ? "⚗️ Нэрэх →" : "🔥 Reflux →", 168, 128);
+
+    let title = "", eq = "", desc = "";
+    if (lab1Alc === "1" && lab1Method === "distill") {
+      title = "1° Спирт + Шууд нэрэх → Альдегид";
+      eq = "CH₃CH₂CH₂OH + [O] → CH₃CH₂CHO (Пропаналь) + H₂O";
+      desc = "Альдегид H-холбоогүй тул буцлах цэг нам бөгөөд цааш исэлдэхээс өмнө ууршиж гарна.";
+    } else if (lab1Alc === "1" && lab1Method === "reflux") {
+      title = "1° Спирт + Reflux → Карбон хүчил";
+      eq = "CH₃CH₂CH₂OH + 2[O] → CH₃CH₂COOH (Пропаны хүчил) + H₂O";
+      desc = "Буцаах хөргөгчтэй халаахад альдегид буцаж унаад бүрэн исэлдэж карбон хүчил болно.";
+    } else if (lab1Alc === "2") {
+      title = "2° Спирт → Кетон (Аль ч аргаар)";
+      eq = "CH₃CH(OH)CH₃ + [O] → CH₃COCH₃ (Пропанон) + H₂O";
+      desc = "Хоёрдогч спирт нь кетон болтол исэлдээд зогсоно (цааш исэлдэхгүй).";
+    } else {
+      title = "3° Спирт → Исэлдэхгүй!";
+      eq = "(CH₃)₃COH + K₂Cr₂O₇/H⁺ → Урвал явагдахгүй";
+      desc = "−OH-той нүүрстөрөгчид устөрөгчийн атом байхгүй тул улбар шар өнгө хэвээр үлдэнэ.";
+    }
+    l1Ctx.fillStyle = "#fde047"; l1Ctx.font = "bold 11px Inter"; l1Ctx.fillText(title, 45, 204);
+    document.getElementById("l1-info-box").innerHTML = `
+      <div class="font-extrabold text-slate-900 text-sm">${title}</div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-sky-200 font-bold text-slate-900">${eq}</div>
+      <p class="text-slate-700">${desc}</p>
+    `;
+  }
+
+  // LAB 2: АЛЬДЕГИД БА КЕТОНЫ СОРИЛ
+  let lab2Sub = "ald", lab2Test = "dnph";
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function setLab2Sub(s) {
+    lab2Sub = s;
+    ["ald", "ket"].forEach(k => {
+      const b = document.getElementById(`l2s-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === s ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200"}`;
+    });
+    drawLab2();
+  }
+
+  function setLab2Test(t) {
+    lab2Test = t;
+    const st = {
+      dnph: ["border-orange-700 bg-orange-600 text-white", "border-orange-300 bg-orange-50 text-orange-950 hover:bg-orange-100"],
+      tollens: ["border-indigo-700 bg-indigo-600 text-white", "border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100"],
+      fehling: ["border-sky-700 bg-sky-600 text-white", "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"]
+    };
+    ["dnph", "tollens", "fehling"].forEach(k => {
+      const b = document.getElementById(`l2t-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === t ? st[k][0] : st[k][1]}`;
+    });
+    drawLab2();
+  }
+
+  function drawLab2() {
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    l2Ctx.strokeStyle = "#94a3b8"; l2Ctx.lineWidth = 2.5;
+    l2Ctx.beginPath(); l2Ctx.moveTo(70, 35); l2Ctx.lineTo(70, 175); l2Ctx.arc(110, 175, 40, Math.PI, 0, true); l2Ctx.lineTo(150, 35); l2Ctx.stroke();
+
+    let title = "", eq = "", desc = "", liqCol = "rgba(56,189,248,0.22)", pptCol = null, mirror = false;
+    if (lab2Test === "dnph") {
+      pptCol = "#f97316";
+      title = "✅ Улбар-шар тунадас үүслээ!";
+      eq = `${lab2Sub === "ald" ? "CH₃CHO" : "CH₃COCH₃"} + 2,4-ДНФГ → Улбар-шар гидразон↓`;
+      desc = "2,4-ДНФГ нь альдегид ба кетоны аль алинтай нь урвалдаж C=O карбонил бүлэг байгааг баталдаг.";
+    } else if (lab2Test === "tollens") {
+      if (lab2Sub === "ald") {
+        mirror = true;
+        title = "✅ Мөнгөн толь (Ag↓) үүслээ!";
+        eq = "CH₃CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → CH₃COO⁻ + 2Ag↓ + 4NH₃ + 2H₂O";
+        desc = "Этаналь нь Ag⁺ ионыг металл мөнгө болтол ангижруулж хуруу шилний хананд толь тогтооно.";
+      } else {
+        title = "⏸️ Мөнгөн толь үүсэхгүй (Урвалгүй)";
+        eq = "CH₃COCH₃ + [Ag(NH₃)₂]⁺ → Өөрчлөгдөхгүй";
+        desc = "Пропанон (кетон) нь Толленсын урвалжаар исэлдэхгүй.";
+      }
+    } else {
+      if (lab2Sub === "ald") {
+        liqCol = "rgba(56,189,248,0.18)"; pptCol = "#dc2626";
+        title = "✅ Тоосгон улаан Cu₂O↓ тунадас!";
+        eq = "CH₃CHO + 2Cu²⁺ + 5OH⁻ → CH₃COO⁻ + Cu₂O↓ + 3H₂O";
+        desc = "Цэнхэр Cu²⁺ ион нь тоосгон улаан Cu₂O тунадас болж ангижирлаа.";
+      } else {
+        liqCol = "rgba(37,99,235,0.65)";
+        title = "⏸️ Цэнхэр хэвээр үлдлээ (Урвалгүй)";
+        eq = "CH₃COCH₃ + Cu²⁺ → Өөрчлөгдөхгүй";
+        desc = "Кетон нь Фелингийн урвалжийг ангижруулж чадахгүй тул уусмал цэнхэр хэвээр байна.";
+      }
+    }
+
+    l2Ctx.fillStyle = liqCol; l2Ctx.fillRect(72, 95, 76, 85);
+    if (mirror) {
+      l2Ctx.strokeStyle = "#f1f5f9"; l2Ctx.lineWidth = 5;
+      l2Ctx.beginPath(); l2Ctx.moveTo(73, 100); l2Ctx.lineTo(73, 175); l2Ctx.arc(110, 175, 37, Math.PI, 0, true); l2Ctx.lineTo(147, 100); l2Ctx.stroke();
+    }
+    if (pptCol) {
+      l2Ctx.fillStyle = pptCol;
+      l2Ctx.beginPath(); l2Ctx.arc(110, 175, 36, 0, Math.PI, false); l2Ctx.fill();
+      l2Ctx.fillRect(74, 160, 72, 16);
+    }
+    l2Ctx.fillStyle = "#fde047"; l2Ctx.font = "bold 12px Inter"; l2Ctx.fillText(title, 170, 118);
+
+    document.getElementById("l2-info-box").innerHTML = `
+      <div class="font-extrabold text-indigo-950 text-sm">${title}</div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-indigo-200 font-bold text-slate-900">${eq}</div>
+      <p class="text-slate-700">${desc}</p>
+    `;
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Alc("1");
+  setLab1Method("distill");
+  setLab2Sub("ald");
+  setLab2Test("dnph");
+</script>
+</body>
+</html>

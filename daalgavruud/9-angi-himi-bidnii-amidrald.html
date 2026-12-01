@@ -1,0 +1,3538 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9-р анги: Хими бидний амьдралд (Үнэлгээний нэгж 4 • 48 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>9-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>4.2.4. Үнэлгээний нэгж 4: Хими бидний амьдралд</span>
+          <span>•</span>
+          <span>СҮДШ: 9.4.1.1 (Ус, Агаар ба Бохирдол)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Усны нөөц, Цэвэршүүлэлт, Агаарын хэсэгчилсэн нэрлэг, Хүчиллэг бороо ба Хүлэмж
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 48 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🌍</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (48 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🌍 Ус ба Агаарын нөөц, Найрлага ба Экологийн хими (Хими 9)</h2>
+            <p class="text-xs text-slate-500">Ундны ус цэвэршүүлэлт, шингэн агаарын хэсэгчилсэн нэрлэг, хүчиллэг бороо ба хүлэмжийн урвал</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">СҮДШ 9.4.1.1</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 space-y-1">
+            <div class="font-extrabold text-sky-950">💧 Усны нөөц ба Цэвэршүүлэлт</div>
+            <p class="text-slate-700">Нийт усны 2.5% цэнгэг (&lt;1% ашиглах боломжтой). Үйлдвэрт: <b>Тор → Коагулянт &amp; Тунгаах → Элс/Нүүрс шүүлтүүр → Хлор/Озон</b>.</p>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5 space-y-1">
+            <div class="font-extrabold text-indigo-950">🌬️ Агаарын найрлага ба Нэрлэг</div>
+            <p class="text-slate-700">Хуурай агаар: <b>78% N₂, 21% O₂, 0.93% Ar, 0.04% CO₂</b>. -200 °C шингэрүүлж буцлах цэгээр (-196°, -186°, -183°) ялгана.</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3.5 space-y-1">
+            <div class="font-extrabold text-rose-950">🌧️ Хүчиллэг бороо vs Хүлэмж</div>
+            <p class="text-slate-700"><b>Хүчиллэг бороо:</b> SO₂/NOₓ → H₂SO₄/HNO₃ (pH &lt; 5.6). <b>Хүлэмжийн нөлөө:</b> CO₂, CH₄ дулаан барина.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: УНДНЫ УС ЦЭВЭРШҮҮЛЭХ ҮЙЛДВЭР -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Ундны ус цэвэршүүлэх үйлдвэрийн 4 үе шат (СҮДШ 9.4.1.1)</h2>
+            <p class="text-xs text-slate-500">Үе шат бүрийг дарж ямар бохирдуулагчийг хэрхэн зайлуулдгийг шалгана уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="runG95Lab1(1)" id="g95l1-1" class="g95l1-btn p-2.5 rounded-2xl border-2 border-sky-500 bg-sky-50 text-xs font-extrabold">1️⃣ Тор шүүлтүүр</button>
+          <button onclick="runG95Lab1(2)" id="g95l1-2" class="g95l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-xs font-extrabold">2️⃣ Коагулянт &amp; Тунгаах</button>
+          <button onclick="runG95Lab1(3)" id="g95l1-3" class="g95l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-xs font-extrabold">3️⃣ Элс &amp; Нүүрс шүүлтүүр</button>
+          <button onclick="runG95Lab1(4)" id="g95l1-4" class="g95l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-xs font-extrabold">4️⃣ Хлор / Озон ариутгал</button>
+        </div>
+        <div id="g95l1-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-1"></div>
+      </div>
+
+      <!-- ЛАБ 2: АГААРЫН ХЭСЭГЧИЛСЭН НЭРЛЭГ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Шингэрүүлсэн агаарын хэсэгчилсэн нэрлэгийн цамхаг</h2>
+            <p class="text-xs text-slate-500">Цамхагийн температурыг гулсуулж аль хий түрүүлж ууршин ялгарахыг ажиглана уу</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-100 p-3 rounded-2xl border border-slate-200">
+          <span class="text-xs font-extrabold">Температур:</span>
+          <input type="range" id="g95l2-temp" min="-205" max="-175" value="-196" oninput="runG95Lab2()" class="flex-1 accent-indigo-600">
+          <span id="g95l2-tval" class="text-xs font-black text-indigo-700">-196 °C</span>
+        </div>
+        <div id="g95l2-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- ЛАБ 3: ХҮЧИЛЛЭГ БОРОО БА ХҮЛЭМЖИЙН УРВАЛ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Агаарын бохирдлын химийн урвал ба Үр дагавар</h2>
+            <p class="text-xs text-slate-500">Хийг сонгож үүсэх урвал, экологи ба эрүүл мэндийн нөлөөг харна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runG95Lab3('so2')" id="g95l3-so2" class="g95l3-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">🌧️ SO₂ (Хүчиллэг бороо)</button>
+          <button onclick="runG95Lab3('nox')" id="g95l3-nox" class="g95l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🚗 NOₓ (Хүчиллэг бороо &amp; Смог)</button>
+          <button onclick="runG95Lab3('ghg')" id="g95l3-ghg" class="g95l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🌡️ CO₂ &amp; CH₄ (Хүлэмжийн нөлөө)</button>
+          <button onclick="runG95Lab3('co')" id="g95l3-co" class="g95l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">⚠️ CO (Угаарын хий)</button>
+        </div>
+        <div id="g95l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-1.5 border border-slate-800"></div>
+      </div>
+
+      <!-- ЛАБ 4: НЭГ ӨДРИЙН УСНЫ ХЭРЭГЛЭЭ ТООЦООЛУУР -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Миний нэг өдрийн усны хэрэглээ ба Хэмнэлт</h2>
+            <p class="text-xs text-slate-500">Хэрэглээгээ тохируулж өдөр болон жилд хэдэн литр ус хэрэглэдгээ тооцоолно уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <label class="font-extrabold">🚿 Шүршүүр (минут): <b id="g95-shval">8 мин</b></label>
+            <input type="range" id="g95-sh" min="2" max="15" value="8" oninput="calcG95Lab4()" class="w-full accent-emerald-600">
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <label class="font-extrabold">🚽 00 татах (удаа): <b id="g95-wcval">5 удаа</b></label>
+            <input type="range" id="g95-wc" min="2" max="10" value="5" oninput="calcG95Lab4()" class="w-full accent-emerald-600">
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <label class="font-extrabold">🪥 Шүд угаахад крант хаах уу?</label>
+            <select id="g95-tap" onchange="calcG95Lab4()" class="w-full p-1.5 rounded-lg border border-slate-300 bg-white font-bold">
+              <option value="2">Тийм, аягаар угаана (2 л)</option>
+              <option value="24">Үгүй, нээлттэй орхино (24 л)</option>
+            </select>
+          </div>
+        </div>
+        <div id="g95l4-out" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm font-extrabold text-emerald-950 text-center"></div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (48 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Усны нөөц & Агаарын найрлага</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Хэмнэлт, Шат & Нөлөө</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Нэрлэг & Химийн урвал</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Бүдүүвч & Цогц шийдэл</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Усны нөөц, Хуурай агаар & Бохирдуулагч",
+    "title": "I түвшин: Цэвэр усны нөөц, Ус цэвэршүүлэх үе шат, Агаарын найрлага ба Бохирдуулагчид",
+    "criteria": "Шалгуур (9.4.1.1-I): Дэлхийн цэвэр усны нөөц ба ундны ус цэвэршүүлэх үе шат; Хуурай ба ердийн агаарын найрлага; Агаарын үндсэн бохирдуулагчдыг нэрлэх.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "1. [9.4.1.1 • Сонгох] Дэлхийн гадаргын ~71%-ийг ус эзэлдэг ч үүний хэд орчим хувь нь ЦЭНГЭГ УС бөгөөд хүн төрөлхтөн шууд ашиглах боломжтой шингэн цэнгэг ус (гол, нуур, гүний ус) хэдэн хувь байдаг вэ?",
+        "svg": "<svg viewBox=\"0 0 360 85\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"20\" y=\"18\" width=\"270\" height=\"24\" rx=\"4\" fill=\"#0284c7\"/><text x=\"155\" y=\"34\" text-anchor=\"middle\" fill=\"#e0f2fe\" font-size=\"10\" font-weight=\"bold\">Далайн давстай ус (~97.5%)</text>\n                  <rect x=\"292\" y=\"18\" width=\"48\" height=\"24\" rx=\"4\" fill=\"#2dd4bf\"/><text x=\"316\" y=\"34\" text-anchor=\"middle\" fill=\"#0f172a\" font-size=\"9\" font-weight=\"bold\">2.5%</text>\n                  <text x=\"180\" y=\"64\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"9.5\" font-weight=\"bold\">Цэнгэг усны ~69% нь мөсөн гол, туйлын мөс; ~30% нь гүний ус; &lt;1% нь гол нуур!</text>\n                </svg>",
+        "options": [
+          "Гол мөрөн дэлхийн нийт усны 30%-ийг эзэлдэг",
+          "Нийт усны 97.5% нь ундны цэнгэг ус",
+          "Нийт усны ~2.5% нь цэнгэг ус, үүнээс хүн шууд ашиглах боломжтой нь < 1% орчим",
+          "Нийт усны 50% нь цэнгэг ус"
+        ],
+        "correct": 2,
+        "explain": "Дэлхийн усны 97.5% нь давстай далай тэнгис, ердөө 2.5% нь цэнгэг ус бөгөөд түүний ихэнх нь мөсөн голд түгжигдсэн тул хүний хэрэглэх боломжтой нь 1%-иас бага байдаг.",
+        "inlineTheory": {
+          "title": "Дэлхийн усны нөөцийн хуваарилалт",
+          "content": "• <b>Далайн ус:</b> 97.5% • <b>Цэнгэг ус:</b> 2.5% (Мөс ~69%, Гүний ус ~30%, Гол нуур ~0.3%)."
+        },
+        "remediation": [
+          {
+            "q": "Дэлхийн нийт усны дийлэнх (97.5%) хэсэг нь ямар ус вэ?",
+            "opts": [
+              "Далай тэнгисийн давстай ус",
+              "Ундны цэвэр ус"
+            ],
+            "correct": 0,
+            "explain": "Унданд шууд хэрэглэх боломжгүй давстай ус."
+          },
+          {
+            "q": "Цэнгэг усны хамгийн их хувь хаана хуримтлагдсан байдаг вэ?",
+            "opts": [
+              "Туйлын мөсөн бүрхүүл ба өндөр уулын мөсөн голд",
+              "Усны цоргонд"
+            ],
+            "correct": 0,
+            "explain": "Цэнгэг усны ~69% нь мөс."
+          },
+          {
+            "q": "1 хүний нэг өдрийн ахуйн усны дундаж хэрэглээнд аль нь хамаарах вэ?",
+            "opts": [
+              "Уух, хоол хийх, шүршүүр, гар угаах, 00 татах, цэвэрлэгээ",
+              "Зөвхөн уух 2 л ус"
+            ],
+            "correct": 0,
+            "explain": "Ахуйн нийт хэрэглээ ~100–200 л/өдөр."
+          },
+          {
+            "q": "Цэнгэг ус хязгаарлагдмал тул бид яах ёстой вэ?",
+            "opts": [
+              "Хязгааргүй асгах",
+              "Усыг хэмнэж, бохирдлоос хамгаалах"
+            ],
+            "correct": 1,
+            "explain": "Ховор нөөц."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "2. [9.4.1.1 • Нөхөх] Хот суурин газрын ундны усыг цэвэршүүлэх үйлдвэрийн үндсэн 4 үе шатыг зөв дарааллаар нөхнө үү.",
+        "segments": [
+          "1) Эхлээд гол, худгийн уснаас том хог, мөчрийг тороор шүүсний дараа нарийн шаврыг бөөгнөрүүлж суулгах ",
+          {
+            "blankId": 0,
+            "options": [
+              "тунгаах (коагуляци ба седиментаци)",
+              "буцалгах",
+              "нэрэх"
+            ],
+            "correct": "тунгаах (коагуляци ба седиментаци)"
+          },
+          " шатанд орно.<br>2) Дараа нь жижиг ширхэгүүдийг барихын тулд ",
+          {
+            "blankId": 1,
+            "options": [
+              "давс нэмэх",
+              "хөлдөөх",
+              "элс, хайрга ба идэвхжүүлсэн нүүрсээр шүүх"
+            ],
+            "correct": "элс, хайрга ба идэвхжүүлсэн нүүрсээр шүүх"
+          },
+          " шатыг дамжина.<br>3) Эцэст нь нян, бактерийг устгахын тулд ",
+          {
+            "blankId": 2,
+            "options": [
+              "хлоржуулах эсвэл озон/UV туяагаар ариутгах",
+              "будаг нэмэх",
+              "элс хийх"
+            ],
+            "correct": "хлоржуулах эсвэл озон/UV туяагаар ариутгах"
+          },
+          " шатыг хийнэ."
+        ],
+        "explain": "Ундны ус цэвэршүүлэх 4 гол шат: Тор → Коагулянт & Тунгаах → Элс/Нүүрсэн шүүлтүүр → Хлоржуулах (халдваргүйжүүлэх).",
+        "inlineTheory": {
+          "title": "Ундны ус цэвэршүүлэх үе шат",
+          "content": "<b>1. Шүүр (том хог) → 2. Коагулянт & Тунгаах → 3. Элс, нүүрс шүүлтүүр → 4. Хлор/Озон/UV ариутгал</b>."
+        },
+        "remediation": [
+          {
+            "q": "Ус цэвэршүүлэх үйлдвэрийн хамгийн сүүлийн буюу нян устгах шат аль нь вэ?",
+            "opts": [
+              "Хлоржуулах / озонжуулах",
+              "Том тороор шүүх"
+            ],
+            "correct": 0,
+            "explain": "Халдваргүйжүүлэлт."
+          },
+          {
+            "q": "Хөвсгөр шаврыг доош суулгахын тулд ямар бодис (коагулянт) нэмдэг вэ?",
+            "opts": [
+              "Бензин",
+              "Хөнгөнцагааны сульфат Al₂(SO₄)₃"
+            ],
+            "correct": 1,
+            "explain": "Коагулянт шаврыг бөөгнөрүүлнэ."
+          },
+          {
+            "q": "Тунгаагуурт булингар тунгалагжсаны дараа үлдсэн нарийн ширхгийг юугаар шүүх вэ?",
+            "opts": [
+              "Элс, хайрганы шүүлтүүрээр",
+              "Төмөр тороор"
+            ],
+            "correct": 0,
+            "explain": "Нарийн шүүлтүүр."
+          },
+          {
+            "q": "Усанд муухай үнэр, өнгө байвал аль шүүлтүүр хамгийн сайн шингээдэг вэ?",
+            "opts": [
+              "Идэвхжүүлсэн нүүрс (адсорбци)",
+              "Том чулуу"
+            ],
+            "correct": 0,
+            "explain": "Идэвхжүүлсэн нүүрс хий ба органик бодисыг шингээнэ."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "3. [9.4.1.1 • Сонгох] ХУУРАЙ цэвэр агаарын (усны уургүй) эзэлхүүний химийн найрлага ямар байдаг вэ?",
+        "svg": "<svg viewBox=\"0 0 360 80\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"20\" y=\"22\" width=\"248\" height=\"28\" fill=\"#0284c7\"/><text x=\"144\" y=\"40\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">Азот (N₂) — 78%</text>\n                  <rect x=\"268\" y=\"22\" width=\"67\" height=\"28\" fill=\"#10b981\"/><text x=\"301\" y=\"40\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"10\" font-weight=\"bold\">O₂ 21%</text>\n                  <rect x=\"335\" y=\"22\" width=\"6\" height=\"28\" fill=\"#f59e0b\"/>\n                  <text x=\"180\" y=\"68\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"9.5\" font-weight=\"bold\">Үлдсэн ~1%: Аргон (Ar) 0.93% + Нүүрсхүчлийн хий (CO₂) 0.04% + бусад инерт хий</text>\n                </svg>",
+        "options": [
+          "78% Азот (N₂), 21% Хүчилтөрөгч (O₂), 0.93% Аргон (Ar), 0.04% Нүүрсхүчлийн хий (CO₂)",
+          "78% CO₂, 21% O₂, 1% N₂",
+          "50% Азот, 50% Хүчилтөрөгч",
+          "78% Хүчилтөрөгч, 21% Азот, 1% Устөрөгч"
+        ],
+        "correct": 0,
+        "explain": "Хуурай цэвэр агаар нь ойролцоогоор 78% N₂, 21% O₂, ~0.93% Ar болон ~0.04% CO₂-оос тогтдог.",
+        "inlineTheory": {
+          "title": "Хуурай агаарын найрлага",
+          "content": "<b>N₂ (78%) + O₂ (21%) = 99%</b>; үлдсэн <b>1%</b> нь <b>Ar (0.93%) + CO₂ (0.04%)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Агаарт хамгийн их хувийг эзэлдэг хий аль нь вэ?",
+            "opts": [
+              "Азот (N₂ — 78%)",
+              "Хүчилтөрөгч (21%)"
+            ],
+            "correct": 0,
+            "explain": "Азот 78%."
+          },
+          {
+            "q": "Амьсгал болон шаталтыг дэмждэг 21%-ийн хий аль нь вэ?",
+            "opts": [
+              "Аргон (Ar)",
+              "Хүчилтөрөгч (O₂)"
+            ],
+            "correct": 1,
+            "explain": "Хүчилтөрөгч 21%."
+          },
+          {
+            "q": "Агаар дахь инертийн хий дундаас хамгийн их хувь эзэлдэг нь аль вэ?",
+            "opts": [
+              "Аргон (Ar — 0.93%)",
+              "Гели"
+            ],
+            "correct": 0,
+            "explain": "0.93% буюу CO₂-оос 23 дахин их!"
+          },
+          {
+            "q": "Ердийн (чийгтэй) агаарт хуурай агаараас гадна өөр юу хувьсах хэмжээгээр (0–4%) байдаг вэ?",
+            "opts": [
+              "Алт",
+              "Усны уур (H₂O) ба тоос"
+            ],
+            "correct": 1,
+            "explain": "Чийгшил газар, улирлаас хамаарч өөрчлөгдөнө."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "9.4.1.1",
+        "type": "match",
+        "text": "4. [9.4.1.1 • Харгалзуулах] Агаарын үндсэн 4 бохирдуулагчийг тэдгээрийн ГОЛ ЭХ ҮҮСВЭРТЭЙ нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Угаарын хий (CO)",
+            "right": "Авто машин ба зууханд түлш хүчилтөрөгчийн дутагдалтай ДУТУУ шатах"
+          },
+          {
+            "left": "Хүхрийн диоксид (SO₂)",
+            "right": "Хүхрийн агууламжтай нүүрс, мазут шатаах ДЦС ба металл хайлуулах үйлдвэр"
+          },
+          {
+            "left": "Азотын оксидууд (NO, NO₂)",
+            "right": "Авто машины хөдөлгүүрийн өндөр температурт агаарын N₂ ба O₂ урвалдах"
+          },
+          {
+            "left": "Метан (CH₄)",
+            "right": "Малын гүзээний хий, хогийн цэгийн ялзрал, намаг, нүүрсний уурхай"
+          }
+        ],
+        "explain": "Агаарын бохирдуулагч бүр тодорхой химийн шаталт ба биологийн процессоос үүсдэг.",
+        "inlineTheory": {
+          "title": "4 гол бохирдуулагч ба Эх үүсвэр",
+          "content": "• <b>CO:</b> Дутуу шаталт • <b>SO₂:</b> Нүүрсний хүхэр<br>• <b>NOₓ:</b> Хөдөлгүүрийн өндөр T • <b>CH₄:</b> Мал аж ахуй, хог"
+        },
+        "remediation": [
+          {
+            "q": "Нүүрс хүчилтөрөгч хангалтгүй орчинд дутуу шатахад ямар хорт хий үүсэх вэ?",
+            "opts": [
+              "CO (угаарын хий)",
+              "O₂"
+            ],
+            "correct": 0,
+            "explain": "2C + O₂ → 2CO."
+          },
+          {
+            "q": "Хүхэртэй нүүрс шатаахад ямар хий агаарт гарах вэ?",
+            "opts": [
+              "SO₂ (S + O₂ → SO₂)",
+              "NH₃"
+            ],
+            "correct": 0,
+            "explain": "Хүхрийн диоксид."
+          },
+          {
+            "q": "NOₓ хий хөдөлгүүрт яагаад үүсдэг вэ?",
+            "opts": [
+              "Бензин нь цэвэр азот тул",
+              "Өндөр температурт агаарын N₂ ба O₂ хоорондоо урвалд ордог тул"
+            ],
+            "correct": 1,
+            "explain": "N₂ + O₂ → 2NO."
+          },
+          {
+            "q": "Бүдүүн ба нарийн тоосонцор (PM10, PM2.5) хаанаас их үүсэх вэ?",
+            "opts": [
+              "Нүүрсний утаа, шороон зам, барилгын тоос",
+              "Цэвэр бороо"
+            ],
+            "correct": 0,
+            "explain": "Хатуу бичил ширхгүүд."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "5. [9.4.1.1 • Сонгох] 1 хүний нэг өдрийн усны хэрэглээний судалгаагаар: Шүршүүр (8 мин) = 80 л, 00 татах (5 удаа) = 45 л, Гар/шүд угаах = 25 л, Хоол унд = 10 л, Хувцас/гэр цэвэрлэгээ = 40 л гарчээ. Нийт хэдэн литр ба хамгийн их ус орсон хэсэг нь аль вэ?",
+        "options": [
+          "Нийт 150 литр; бүгд тэнцүү",
+          "Нийт 100 литр; хамгийн их нь Хоол унд",
+          "Нийт 250 литр; хамгийн их нь 00 татах",
+          "Нийт 200 литр; хамгийн их нь Шүршүүр (80 л — 40%)"
+        ],
+        "correct": 3,
+        "explain": "80 + 45 + 25 + 10 + 40 = 200 литр. Үүнээс усанд орох (шүршүүр) хамгийн их буюу 40%-ийг эзэлж байна.",
+        "inlineTheory": {
+          "title": "Өдрийн усны хэрэглээний аудит",
+          "content": "Ахуйн хэрэглээний <b>60–70%</b> нь усанд орох (шүршүүр) ба 00-д зарцуулагддаг."
+        },
+        "remediation": [
+          {
+            "q": "Шүршүүрт орох хугацааг 8 минутаас 4 минут болговол өдөрт хэдэн литр ус хэмнэх вэ?",
+            "opts": [
+              "5 литр",
+              "40 литр (тал хувийг)"
+            ],
+            "correct": 1,
+            "explain": "80 / 2 = 40 л хэмнэлт."
+          },
+          {
+            "q": "00-ийн суултуурт 2 товчлууртай (бага/их) ус татагч ашиглах нь ямар ашигтай вэ?",
+            "opts": [
+              "Хэрэглээг 30–50% хэмнэнэ",
+              "Ус бохирдуулна"
+            ],
+            "correct": 0,
+            "explain": "Зохистой хэрэглээ."
+          },
+          {
+            "q": "Нэг хүний өдрийн уух цэвэр ус (2–3 л) нь нийт хэрэглээний хэдэн хувь бэ?",
+            "opts": [
+              "Ердөө 1–1.5%",
+              "50%"
+            ],
+            "correct": 0,
+            "explain": "Ариун цэвэр, угаалга ихэнхийг эзэлнэ."
+          },
+          {
+            "q": "Монгол Улсад гэр хорооллын 1 хүн ба орон сууцны 1 хүний усны хэрэглээ ялгаатай юу?",
+            "opts": [
+              "Тийм, зөөврийн ус (~10–20 л) ба төвийн шугам (~150–200 л) их ялгаатай",
+              "Яг ижил"
+            ],
+            "correct": 0,
+            "explain": "Тэгш хүртээмж ба хэмнэлт чухал."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "6. [9.4.1.1 • Сонгох] Ундны ус цэвэршүүлэх үйлдвэр болон БОХИР УС цэвэрлэх байгууламж хоёрын үндсэн ялгаа аль нь вэ?",
+        "options": [
+          "Ундны ус цэвэршүүлэлт нь гол/гүний усыг уухад аюулгүй болгодог бол бохир ус цэвэрлэх байгууламж нь хотын ашигласан хар/саарал усыг гол руу хаяхаас өмнө цэвэрлэдэг",
+          "Ундны усыг шууд далайд асгадаг",
+          "Хоёулаа ижил үйлдвэр",
+          "Бохир ус цэвэрлэхэд биологийн нян ашигладаггүй"
+        ],
+        "correct": 0,
+        "explain": "Ундны ус цэвэршүүлэлт (физик-химийн шат) → хүн уух ус; Хаягдал бохир ус цэвэрлэгээ (механик + биологийн лаг + ариутгал) → байгальд буцааж нийлүүлэх ус.",
+        "inlineTheory": {
+          "title": "2 төрлийн усны байгууламж",
+          "content": "• <b>Ус суваг / Цэвэр ус:</b> Гол/Гүний ус → Ундны ус<br>• <b>Төв цэвэрлэх:</b> Ахуйн бохир ус → Аюулгүй ус → Гол руу"
+        },
+        "remediation": [
+          {
+            "q": "Бохир ус цэвэрлэхэд органик бохирыг задалж иддэг ямар «туслах» ашигладаг вэ?",
+            "opts": [
+              "Ашигтай бичил биетэн (идэвхт лаг буюу биологийн цэвэрлэгээ)",
+              "Шатаагч"
+            ],
+            "correct": 0,
+            "explain": "Биологийн цэвэрлэгээний үе шат."
+          },
+          {
+            "q": "Ундны усыг хлоржуулсны дараа усанд үлдэх багахан үлдэгдэл хлор ямар үүрэгтэй вэ?",
+            "opts": [
+              "Усыг амттай болгоно",
+              "Шугам хоолойгоор гэр хүртэл явах замд дахин нян үржихээс хамгаална"
+            ],
+            "correct": 1,
+            "explain": "Замдаа бохирдохоос сэргийлнэ."
+          },
+          {
+            "q": "Хэт их хлор хийвэл усанд ямар сөрөг тал гарах вэ?",
+            "opts": [
+              "Ус хөлдөнө",
+              "Эвгүй үнэр амттай болж, органик бодистой урвалдаж хор үүсгэж болно"
+            ],
+            "correct": 1,
+            "explain": "Нарийн тун барих ёстой."
+          },
+          {
+            "q": "Улаанбаатарт худгаас ундны ус авахад мөн шүүлтүүр ба халдваргүйжүүлэлт хийдэг үү?",
+            "opts": [
+              "Тийм, стандартад нийцүүлэн шалгадаг",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Ундны усны стандарт MNS 0900."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "7. [9.4.1.1 • Нөхөх] Агаарын үндсэн найрлага ба бохирдуулагчдын талаарх үндсэн ойлголтыг нөхнө үү.",
+        "segments": [
+          "1) Хуурай агаарын 99%-ийг ",
+          {
+            "blankId": 0,
+            "options": [
+              "нүүрсхүчлийн хий ба устөрөгч",
+              "метан ба озон",
+              "азот (78%) ба хүчилтөрөгч (21%)"
+            ],
+            "correct": "азот (78%) ба хүчилтөрөгч (21%)"
+          },
+          " эзэлдэг.<br>2) Ердийн агаарын чийгшил (усны уур) нь цаг агаараас хамаарч 0–4% байдаг бол ",
+          {
+            "blankId": 1,
+            "options": [
+              "хуурай агаарт 0%",
+              "хуурай агаарт 21%",
+              "хуурай агаарт 78%"
+            ],
+            "correct": "хуурай агаарт 0%"
+          },
+          " байна.<br>3) Цэвэр агаарт маш бага (0.04%) байдаг ч хүлэмжийн дулаарлын гол шалтгаан болдог хий нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "N₂ (азот)",
+              "Ar (аргон)",
+              "CO₂ (нүүрсхүчлийн хий)"
+            ],
+            "correct": "CO₂ (нүүрсхүчлийн хий)"
+          },
+          " юм."
+        ],
+        "explain": "Хуурай агаарт усны уур байхгүй (0%); CO₂ цэвэр агаарт ердөө 0.04% боловч шаталтаас ихэссэнээр дэлхийг дулааруулдаг.",
+        "inlineTheory": {
+          "title": "CO₂ ба Ar-ийн хувь",
+          "content": "• Ar = <b>0.93%</b> (инерт)<br>• CO₂ = <b>0.04%</b> (хүлэмжийн хий, фотосинтезийн түүхий эд)"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв агаарт усны уур 3% байвал бусад хийн хувь багахан буурах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, нийлбэр 100% байх ёстой тул"
+            ],
+            "correct": 1,
+            "explain": "Усны уур нэмэгдвэл хувь нь бага зэрэг өөрчлөгдөнө."
+          },
+          {
+            "q": "Ойн ургамал ямар хийг шингээж O₂ ялгаруулдаг вэ?",
+            "opts": [
+              "CO₂",
+              "Ar"
+            ],
+            "correct": 0,
+            "explain": "Фотосинтез."
+          },
+          {
+            "q": "Агаарт устөрөгч (H₂) яагаад маш өчүүхэн (<0.0001%) байдаг вэ?",
+            "opts": [
+              "Хэт хөнгөн тул сансарт дэгдэж, мөн O₂-той амархан ус болж урвалд ордог",
+              "Үүсдэггүй тул"
+            ],
+            "correct": 0,
+            "explain": "H₂ агаарт тогтохгүй."
+          },
+          {
+            "q": "Аргоныг агаарт яагаад бохирдуулагч гэж үздэггүй вэ?",
+            "opts": [
+              "Байгалийн тогтмол инерт бүрэлдэхүүн бөгөөд хоргүй",
+              "Хортой тул"
+            ],
+            "correct": 0,
+            "explain": "Аюулгүй инертийн хий."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "8. [9.4.1.1 • Сонгох] Хүчиллэг бороо үүсгэдэг 2 гол хийн бохирдуулагч аль нь вэ?",
+        "options": [
+          "Аргон (Ar) ба Неон (Ne)",
+          "Устөрөгч (H₂) ба Метан (CH₄)",
+          "Хүчилтөрөгч (O₂) ба Азот (N₂)",
+          "Хүхрийн диоксид (SO₂) ба Азотын оксидууд (NO, NO₂)"
+        ],
+        "correct": 3,
+        "explain": "SO₂ ба NOₓ нь агаарын чийгтэй урвалд орж H₂SO₄ ба HNO₃ үүсгэснээр борооны pH-ийг 5.6-аас доош буулгадаг.",
+        "inlineTheory": {
+          "title": "Хүчиллэг борооны 2 эзэн",
+          "content": "<b>SO₂</b> (нүүрс/ДЦС) ба <b>NOₓ</b> (авто тээвэр)."
+        },
+        "remediation": [
+          {
+            "q": "Цэвэр борооны усны pH яагаад яг 7.0 биш ~5.6 байдаг вэ?",
+            "opts": [
+              "Агаарын байгалийн CO₂ багахан уусаж сул H₂CO₃ үүсгэдэг тул",
+              "Давстай тул"
+            ],
+            "correct": 0,
+            "explain": "pH < 5.6 үед л хүчиллэг бороо гэнэ!"
+          },
+          {
+            "q": "ДЦС-д нүүрс шатаах үед аль хий их ялгарах вэ?",
+            "opts": [
+              "SO₂ (хүхрийн хольцоос)",
+              "Ar"
+            ],
+            "correct": 0,
+            "explain": "Нүүрсэнд хүхэр агуулагддаг."
+          },
+          {
+            "q": "Хүчиллэг бороонд ямар хүчлүүд үүсдэг вэ?",
+            "opts": [
+              "HCl",
+              "H₂SO₄ ба HNO₃"
+            ],
+            "correct": 1,
+            "explain": "Хүхрийн болон азотын хүчил."
+          },
+          {
+            "q": "Натрийн хлорид (NaCl) агаарт ууршиж хүчиллэг бороо үүсгэх үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй"
+            ],
+            "correct": 1,
+            "explain": "NaCl саармаг давс, ууршихгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "9. [9.4.1.1 • Сонгох] Дараах бохирдуулагчдын аль нь УНДНЫ УСААР дамжин гэдэсний халдварт өвчин (цусан суулга, шар өвчин) үүсгэдэг БИОЛОГИЙН бохирдуулагч вэ?",
+        "options": [
+          "Ууссан хүчилтөрөгч (O₂)",
+          "Шохойн чулууны кальци",
+          "Аргон хий",
+          "Нүхэн жорлон ба бохир уснаас ордог эмгэг төрөгч бактери, вирус (E.coli)"
+        ],
+        "correct": 3,
+        "explain": "Гэдэсний савханцар зэрэг бичил биетэн нь биологийн бохирдол бөгөөд хлоржуулалт, буцалгалтгүй усаар хүнд халдварладаг.",
+        "inlineTheory": {
+          "title": "Усны бохирдлын 3 анги",
+          "content": "• <b>Биологийн:</b> Нян, вирус<br>• <b>Химийн:</b> Нитрат, хүнд металл, пестицид<br>• <b>Механик:</b> Шавар, хуванцар"
+        },
+        "remediation": [
+          {
+            "q": "Булгийн усыг 1–3 минут буцалгахад аль бохирдол устах вэ?",
+            "opts": [
+              "Биологийн (нян, вирус)",
+              "Хүнд металл (Pb, Hg)"
+            ],
+            "correct": 0,
+            "explain": "Өндөр температур нянг устгана, металлыг үгүй."
+          },
+          {
+            "q": "Тариалангийн бордоо усанд орвол ямар химийн ион ихсэх вэ?",
+            "opts": [
+              "Алт",
+              "Нитрат (NO₃⁻) ба Фосфат (PO₄³⁻)"
+            ],
+            "correct": 1,
+            "explain": "Бордооны үндсэн ионууд."
+          },
+          {
+            "q": "Хар тугалга, мөнгөн ус нь усны ямар бохирдолд орох вэ?",
+            "opts": [
+              "Механик",
+              "Химийн бохирдол (хүнд металл)"
+            ],
+            "correct": 1,
+            "explain": "Химийн хор."
+          },
+          {
+            "q": "Голын усанд хөвж буй хуванцар сав ямар бохирдол вэ?",
+            "opts": [
+              "Механик бохирдол",
+              "Биологийн"
+            ],
+            "correct": 0,
+            "explain": "Хатуу хог."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "10. [9.4.1.1 • Сонгох] Хар тугалга (Pb), Мөнгөн ус (Hg) зэрэг хүнд металлууд агаар ба усанд ороход хүний биед ямар хор уршигтай вэ?",
+        "options": [
+          "Амархан ууршаад арилдаг тул хоргүй",
+          "Биед хуримтлагдаж мэдрэлийн систем (тархи), бөөр, элгийг гэмтээдэг",
+          "Ясыг бэхжүүлэх аминдэм болдог",
+          "Зөвхөн үсний өнгө өөрчилнө"
+        ],
+        "correct": 1,
+        "explain": "Хүнд металл биологийн аргаар задардаггүй тул амьд биед хуримтлагдаж ноцтой хордлого үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Хүнд металлын аюул",
+          "content": "Pb (аккумулятор, будаг) ба Hg (алт угаах, ламп) → <b>Тархи, бөөр гэмтээнэ</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хар тугалгатай бензинийг яагаад хориглосон бэ?",
+            "opts": [
+              "Хүүхдийн оюун ухаан, мэдрэлд сөргөөр нөлөөлдөг тул",
+              "Үнэтэй тул"
+            ],
+            "correct": 0,
+            "explain": "Хар тугалгын хордлого."
+          },
+          {
+            "q": "Хагарсан мөнгөн устай термометрийг энгийн хогт хаяж болох уу?",
+            "opts": [
+              "Үгүй, тусгай журмаар устгах ёстой аюултай хог",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Мөнгөн усны уур маш хортой."
+          },
+          {
+            "q": "Усны эхэнд алт олборлоход мөнгөн ус хэрэглэх нь яагаад аюултай вэ?",
+            "opts": [
+              "Алт алга болно",
+              "Голын загас, хүн амыг хордуулна"
+            ],
+            "correct": 1,
+            "explain": "Биохуримтлал."
+          },
+          {
+            "q": "Буцалгахад хүнд металл уснаас алга болох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, шүүх эсвэл ион солилцоогоор цэвэрлэнэ"
+            ],
+            "correct": 1,
+            "explain": "Буцалгалт металлыг арилгахгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "9.4.1.1",
+        "type": "match",
+        "text": "11. [9.4.1.1 • Харгалзуулах] Ундны ус цэвэршүүлэх 4 шатыг гүйцэтгэх үүрэгтэй нь анхан шатанд харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Төмөр шүүр (Тор)",
+            "right": "Навч, мөчир, хуванцар зэрэг том хогийг барих"
+          },
+          {
+            "left": "Коагулянт + Тунгаагуур",
+            "right": "Усанд хөвсөн нарийн шавар, булингарыг бөөгнөрүүлж ёроолд суулгах"
+          },
+          {
+            "left": "Элс, хайрга ба нүүрс шүүлтүүр",
+            "right": "Жижиг ширхэг, үнэр, амтыг шүүж тунгалаг болгох"
+          },
+          {
+            "left": "Хлоржуулах / Озонжуулах",
+            "right": "Өвчин үүсгэгч нян, бактерийг устгаж ариутгах"
+          }
+        ],
+        "explain": "Шат бүр нь том хог → булингар → нарийн үнэр/ширхэг → нян гэсэн дарааллаар усыг цэвэрлэнэ.",
+        "inlineTheory": {
+          "title": "Дарааллын логик",
+          "content": "Эхлээд том, дараа нь дунд, дараа нь жижиг, сүүлд нь бичил нян!"
+        },
+        "remediation": [
+          {
+            "q": "Элс шүүлтүүр рүү шууд булингартай, навчтай ус хийвэл яах вэ?",
+            "opts": [
+              "Сайн ажиллана",
+              "Шүүлтүүр хурдан бөглөрнө"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс эхлээд тор ба тунгаагуур орно."
+          },
+          {
+            "q": "Хлор нь тоос шаврыг шүүх үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй, хлор зөвхөн нянг устгана"
+            ],
+            "correct": 1,
+            "explain": "Халдваргүйжүүлэгч бодис."
+          },
+          {
+            "q": "Идэвхжүүлсэн нүүрс ямар үзэгдлээр үнэрийг дардаг вэ?",
+            "opts": [
+              "Уурших",
+              "Адсорбци (гадаргуу дээрээ шингээх)"
+            ],
+            "correct": 1,
+            "explain": "Сүвэрхэг гадаргуутай."
+          },
+          {
+            "q": "Ариутгалд хлороос гадна ямар туяа эсвэл хий ашиглаж болох вэ?",
+            "opts": [
+              "Нүүрсхүчлийн хий",
+              "Хэт ягаан туяа (UV) эсвэл Озон (O₃)"
+            ],
+            "correct": 1,
+            "explain": "UV ба O₃ нь амт өөрчлөхгүйгээр нян устгана."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "12. [9.4.1.1 • Сонгох] Хүний эрүүл мэндэд CO (угаарын хий) ба PM2.5 (нарийн тоосонцор) ямар хортой нөлөө үзүүлдэг вэ?",
+        "options": [
+          "Хоёулаа уушгийг цэвэрлэнэ",
+          "CO нь цусны гемоглобиныг блоклож хүчилтөрөгчийн дутагдалд оруулна; PM2.5 нь уушгиар дамжин цусанд орж амьсгал, зүрх судасны өвчин үүсгэнэ",
+          "Эрүүл мэндэд ямар ч нөлөөгүй",
+          "Зөвхөн нүдэнд л харагдана"
+        ],
+        "correct": 1,
+        "explain": "CO нь цочмог хордуулж амь насанд аюул учруулдаг бол PM2.5 нь архаг уушги, зүрхний өвчлөлийн гол шалтгаан болдог.",
+        "inlineTheory": {
+          "title": "CO vs PM2.5",
+          "content": "• <b>CO:</b> Гемоглобинд O₂-оос 200 дахин хүчтэй наалдана.<br>• <b>PM2.5:</b> Цулцанд шигдэнэ."
+        },
+        "remediation": [
+          {
+            "q": "PM2.5 ба PM10 хоёрын аль нь уушгины гүн цулцанд нэвтэрч чадах вэ?",
+            "opts": [
+              "PM2.5 (≤ 2.5 мкм хэт нарийн тул)",
+              "Том чулуу"
+            ],
+            "correct": 0,
+            "explain": "Жижиг тусам гүн нэвтэрнэ."
+          },
+          {
+            "q": "Яагаад CO-д хордсон хүнийг шууд цэвэр агаарт гаргах ёстой вэ?",
+            "opts": [
+              "Хөлдөөхийн тулд",
+              "Хүчилтөрөгчөөр амьсгалуулан цусны гемоглобиныг сэргээхийн тулд"
+            ],
+            "correct": 1,
+            "explain": "Яаралтай тусламж."
+          },
+          {
+            "q": "Утаатай өдөр гадаа спорт хийх нь ашигтай юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, гүн амьсгалахад PM2.5 их орно"
+            ],
+            "correct": 1,
+            "explain": "Ачаалал багасгах хэрэгтэй."
+          },
+          {
+            "q": "АЧИ улаан түвшинд ямар маск зүүх нь зөв бэ?",
+            "opts": [
+              "Ямар ч маскгүй",
+              "N95 / KF94 шүүлтүүртэй маск"
+            ],
+            "correct": 1,
+            "explain": "PM2.5-ийг шүүнэ."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Хэмнэлт, Цэвэршүүлэлт & Найрлага",
+    "title": "II түвшин: Усны хэмнэлт, Цэвэршүүлэх шатны үүрэг, Хуурай/Ердийн агаар ба Нөлөөлөл",
+    "criteria": "Шалгуур (9.4.1.1-II): Усны хэрэглээг хянах/хэмнэх; Ус цэвэршүүлэх шатуудын үүргийг тодорхойлох; Хуурай/ердийн агаарын ялгааг баримтаар тайлбарлах; Бохирдуулагчийн нөлөө.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "1. [9.4.1.1 • Сонгох] 9-р ангийн сурагч өөрийн 1 өдрийн усны хэрэглээг хянаж, 200 литрийг 120 литр болгон бууруулжээ. Доорх аргуудаас АЛЬ нь бодитоор хамгийн их ус хэмнэх вэ?",
+        "options": [
+          "Дусаж буй крантыг засахгүй орхих",
+          "Шүршүүрийн оронд ванн дүүргэж орох (~180 л)",
+          "Шүршүүрт орох хугацааг 10-аас 5 мин болгох, крантад аэратор тавих, шүдээ угаахдаа крант хаах, 00-д хэмнэлтийн товч ашиглах",
+          "Уух усаа огт уухгүй байх (эрүүл мэндэд аюултай!)"
+        ],
+        "correct": 2,
+        "explain": "Шүршүүрийн минут багасгах, аэратор суурилуулах, крант хаах нь эрүүл мэндэд сөрөг нөлөөгүйгээр хэрэглээг 40% бууруулдаг; харин ваннд орох нь шүршүүрээс 2–3 дахин их ус орно.",
+        "inlineTheory": {
+          "title": "Ус хэмнэх үр дүнтэй аргууд",
+          "content": "• Ванн (180 л) → <b>Богино шүршүүр (40–50 л)</b><br>• Аэратор → <b>-40%</b> • Шүд угаахдаа крант хаах → <b>-12 л/удаа</b>"
+        },
+        "remediation": [
+          {
+            "q": "Угаалгын машин ба аяга таваг угаагчийг хагас дүүрэн үед нь олон удаа ажиллуулах нь зөв үү?",
+            "opts": [
+              "Үгүй, бүрэн дүүргэж байж ажиллуулбал ус ба цахилгаан хэмнэнэ",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Дүүрэн ачаалалт хамгийн хэмнэлттэй."
+          },
+          {
+            "q": "Жимс ногоогоо гоожиж буй крант доор биш юунд угаавал ус хэмнэх вэ?",
+            "opts": [
+              "Хана руу цацах",
+              "Саванд ус хийж угаагаад, тэр усаараа цэцэг услах"
+            ],
+            "correct": 1,
+            "explain": "Маш их ус хэмнэнэ."
+          },
+          {
+            "q": "Уух цэвэр усны хэрэглээг хасах нь зөв арга мөн үү?",
+            "opts": [
+              "Буруу, хүн өдөрт 1.5–2 л ус заавал уух ёстой",
+              "Зөв"
+            ],
+            "correct": 0,
+            "explain": "Хэрэггүй асгадгийг л хэмнэнэ."
+          },
+          {
+            "q": "Зүлэг, цэцгийг өдрийн халуун нартайд биш орой/өглөө услах нь яагаад ус хэмнэдэг вэ?",
+            "opts": [
+              "Наранд ууршиж алдагдах ус багасдаг тул",
+              "Ургамал унтдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Ууршилтын алдагдал бага."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "2. [9.4.1.1 • Нөхөх] Ундны ус цэвэршүүлэх үйлдвэрийн шат бүрийн ХИМИ БА ФИЗИКИЙН үүргийг тодорхойлно уу.",
+        "segments": [
+          "1) Коагулянт `Al₂(SO₄)₃` нэмэх үүрэг: Усанд хөвсөн сөрөг цэнэгтэй нарийн шаврыг ",
+          {
+            "blankId": 0,
+            "options": [
+              "бөөгнөрүүлэн том лаг болгож тунгаах",
+              "усанд бүрэн уусгах",
+              "нян үржүүлэх"
+            ],
+            "correct": "бөөгнөрүүлэн том лаг болгож тунгаах"
+          },
+          ".<br>2) Идэвхжүүлсэн нүүрсний үүрэг: Сүвэрхэг гадаргуугаараа ",
+          {
+            "blankId": 1,
+            "options": [
+              "органик бодис, пестицид ба эвгүй үнэрийг шингээх",
+              "чулууг бутлах",
+              "усыг буцалгах"
+            ],
+            "correct": "органик бодис, пестицид ба эвгүй үнэрийг шингээх"
+          },
+          ".<br>3) Хлор (`Cl₂`) нэмэх үүрэг: Өвчин үүсгэгч ",
+          {
+            "blankId": 2,
+            "options": [
+              "бактери ба вирусийг устгах",
+              "шавар тунгаах",
+              "давсыг ялгах"
+            ],
+            "correct": "бактери ба вирусийг устгах"
+          },
+          "."
+        ],
+        "explain": "Коагулянт → механик булингар; Идэвхжүүлсэн нүүрс → химийн үнэр/органик бодис; Хлор → биологийн нян устгана.",
+        "inlineTheory": {
+          "title": "Шат бүрийн нарийн үүрэг",
+          "content": "• <b>Al₂(SO₄)₃:</b> Флокуляци/Коагуляци<br>• <b>Нүүрс:</b> Адсорбци<br>• <b>Cl₂ / O₃:</b> Дезинфекц (ариутгал)"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв цэвэршүүлэх үйлдвэрт хлоржуулалтын шатыг алгасвал ямар аюул гарах вэ?",
+            "opts": [
+              "Ус амттай болно",
+              "Усанд нян үлдэж халдварт өвчин тархана"
+            ],
+            "correct": 1,
+            "explain": "Элсэн шүүлтүүр бүх вирусийг барьж чадахгүй."
+          },
+          {
+            "q": "Элсэн шүүлтүүрийн доор яагаад том хайрга давхарга тавьдаг вэ?",
+            "opts": [
+              "Элсийг урсаж алдагдахаас хамгаалж усны урсацыг жигдлэх",
+              "Усыг булингартуулах"
+            ],
+            "correct": 0,
+            "explain": "Дэмжих давхарга."
+          },
+          {
+            "q": "Озоноор (O₃) ариутгах нь хлоржуулалтаас ямар давуу талтай вэ?",
+            "opts": [
+              "Хлорын эвгүй амт, үнэр үлдээхгүйгээр нянг хурдан устгана",
+              "Хямдхан тул"
+            ],
+            "correct": 0,
+            "explain": "Орчин үеийн цэвэр арга."
+          },
+          {
+            "q": "Гэрийн ус шүүгч кувшин дотор ихэвчлэн ямар бодис байдаг вэ?",
+            "opts": [
+              "Элсэн чихэр",
+              "Идэвхжүүлсэн нүүрс ба ион солилцуур давирхай"
+            ],
+            "correct": 1,
+            "explain": "Хлорын үнэр ба хатуулгийг бууруулна."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "3. [9.4.1.1 • Сонгох] Хуурай агаар ба Ердийн агаарын ялгааг БАРИМТ НОТОЛГООГООР хэрхэн баталж болох вэ? (Ангидаа хийх туршилт)",
+        "options": [
+          "Хуурай агаарт хүчилтөрөгч 50% байдаг",
+          "Ердийн агаарт усны уур огт байхгүй",
+          "Лакмусын цаас улаан болдог",
+          "1) Хүйтэн мөстэй стаканы гадна талд усны дусал хөлөрч тогтох (конденсац) ба 2) Цагаан усгүй CuSO₄ нунтаг агаарт цэнхэр болдог нь ердийн агаарт усны уур (H₂O) байгааг нотолно"
+        ],
+        "correct": 3,
+        "explain": "Мөстэй шилний гадна хөлрөх болон цагаан усгүй зэсийн сульфат (CuSO₄) чийг шингээж цэнхэр болох (CuSO₄·5H₂O) нь ердийн агаарт хуурай агаараас ялгаатай усны уур байгаагийн баттай нотолгоо юм.",
+        "inlineTheory": {
+          "title": "Агаарт усны уур байгааг нотлох",
+          "content": "• Физик баталгаа: <b>Мөстэй стакан хөлрөх</b>.<br>• Химийн баталгаа: <b>Цагаан CuSO₄ → Цэнхэр CuSO₄·5H₂O</b>!"
+        },
+        "remediation": [
+          {
+            "q": "Хуурай агаар гарган авахын тулд ердийн агаарыг ямар бодисоор (чийг шингээгч) нэвтрүүлдэг вэ?",
+            "opts": [
+              "Цэвэр ус",
+              "Кальцийн хлорид (CaCl₂) эсвэл концентрацтай H₂SO₄"
+            ],
+            "correct": 1,
+            "explain": "CaCl₂ агаарын чийгийг шингээнэ."
+          },
+          {
+            "q": "Шохойн ус (Ca(OH)₂)-аар ердийн агаар үлээхэд булингартдаг нь агаарт юу байгааг баталдаг вэ?",
+            "opts": [
+              "H₂O",
+              "CO₂ (0.04%)"
+            ],
+            "correct": 1,
+            "explain": "CO₂ таних урвал."
+          },
+          {
+            "q": "Шалгасан чийгтэй агаарт усны уур хэдэн хувь хүртэл хэлбэлздэг вэ?",
+            "opts": [
+              "50%",
+              "0–4% (чийглэг халуун оронд 4%, хуурай цөлд <0.5%)"
+            ],
+            "correct": 1,
+            "explain": "Цаг уураас хамаарна."
+          },
+          {
+            "q": "Цагаан CuSO₄ нь ус таних индикатор мөн үү?",
+            "opts": [
+              "Тийм, ус хүрмэгц цэнхэр болдог",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Ус таних сонгодог тест."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "4. [9.4.1.1 • Сонгох] Хүснэгтэд 4 агаарын бохирдуулагч ба тэдгээрийн байгаль орчин, эрүүл мэндэд үзүүлэх нөлөөг өгчээ. АЛЬ мөр нь БУРУУ мэдээлэлтэй байна вэ?",
+        "options": [
+          "CO — Гемоглобинтой нэгдэж эд эрхтнийг хүчилтөрөгчөөр дутаадаг",
+          "CH₄ — Маш хүчтэй хүлэмжийн хий тул дэлхийн дулаарлыг хурдасгадаг",
+          "SO₂ — Амьсгалын замыг цочроон багтраа сэдрээж, хүчиллэг бороо үүсгэдэг",
+          "Аргон (Ar) — Дэлхийн дулаарал ба хүчиллэг бороо үүсгэдэг гол бохирдуулагч"
+        ],
+        "correct": 3,
+        "explain": "Аргон нь байгалийн 0.93% инертийн хий тул урвалд ордоггүй, хүчиллэг бороо ч үүсгэхгүй, хүлэмжийн хий ч биш!",
+        "inlineTheory": {
+          "title": "Бохирдуулагч vs Инерт бүрэлдэхүүн",
+          "content": "<b>N₂, O₂, Ar</b> нь бохирдуулагч БИШ; харин <b>SO₂, NOₓ, CO, PM2.5, CH₄, илүүдэл CO₂</b> нь бохирдуулагч."
+        },
+        "remediation": [
+          {
+            "q": "Азотын оксидууд (NO, NO₂) эрүүл мэнд ба байгальд ямар нөлөөтэй вэ?",
+            "opts": [
+              "Ашигтай аминдэм болно",
+              "Уушги цочроох, фотохимийн утаа (смог) ба хүчиллэг бороо үүсгэнэ"
+            ],
+            "correct": 1,
+            "explain": "Хортой хий."
+          },
+          {
+            "q": "Савласан ундаа ба хоолны хийд ашигладаг CO₂ нь бага хэмжээнд хортой юу?",
+            "opts": [
+              "Шууд үхэлд хүргэнэ",
+              "Үгүй, харин агаар мандалд хэт ихэссэнээр дэлхийг хэт халаадаг"
+            ],
+            "correct": 1,
+            "explain": "Хүлэмжийн нөлөө нь гол асуудал."
+          },
+          {
+            "q": "Хөдөө аж ахуй, малын ялгадаснаас ялгардаг метан (CH₄) нь ямар ангилалд орох вэ?",
+            "opts": [
+              "Хүлэмжийн хий",
+              "Хүчиллэг борооны хий"
+            ],
+            "correct": 0,
+            "explain": "Дулаан барих чадвар өндөр."
+          },
+          {
+            "q": "Хар тугалга (Pb) тоос нь хүний ямар эрхтэнд хамгийн их хортой вэ?",
+            "opts": [
+              "Тархи, мэдрэл ба бөөр",
+              "Хумс"
+            ],
+            "correct": 0,
+            "explain": "Мэдрэлийн хор."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "9.4.1.1",
+        "type": "match",
+        "text": "5. [9.4.1.1 • Харгалзуулах] Агаарын 4 хийн хэмжээг лабораторид эзэлхүүнээр нь тодорхойлох аргыг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Зэсийг халааж хуурай агаар нэвтрүүлэхэд 100 мл-ээс 79 мл үлдэв",
+            "right": "21% Хүчилтөрөгч (O₂) зэстэй урвалд орсныг нотолно"
+          },
+          {
+            "left": "Кальцийн хлорид (CaCl₂)-аар агаар нэвтрүүлэхэд жин нь нэмэгдэв",
+            "right": "Ердийн агаарт усны уур (H₂O) агуулагдаж байгааг нотолно"
+          },
+          {
+            "left": "Шохойн усаар агаар үлээхэд цагаан булингар үүсэв",
+            "right": "Агаарт нүүрсхүчлийн хий (CO₂) байгааг нотолно"
+          },
+          {
+            "left": "Зэстэй урвалдаж үлдсэн 79 мл хийд асаасан зомгол унтрав",
+            "right": "Ихэнх нь идэвхгүй Азот (78%) ба Аргон (1%) болохыг нотолно"
+          }
+        ],
+        "explain": "2Cu + O₂ → 2CuO туршилтаар хуурай агаарын 21% нь хүчилтөрөгч, 79% нь азот+аргон болохыг хэмждэг.",
+        "inlineTheory": {
+          "title": "Агаарын O₂ (21%)-ийг хэмжих туршилт",
+          "content": "100 мл агаарыг улайсгасан зэс үрэл дундуур гүйлгэхэд зэс харлаж (CuO), эзэлхүүн <b>79 мл</b> болж багасна → <b>21 мл O₂</b>!"
+        },
+        "remediation": [
+          {
+            "q": "2Cu + O₂ → 2CuO урвалд орсон зэс ямар өнгөтэй болох вэ?",
+            "opts": [
+              "Хар (CuO)",
+              "Цэнхэр"
+            ],
+            "correct": 0,
+            "explain": "Зэсийн оксид хар."
+          },
+          {
+            "q": "Хэрэв туршилтад зөвхөн 50 мл хуурай агаар авсан бол төгсгөлд нь хэдэн мл хий үлдэх вэ?",
+            "opts": [
+              "~39.5 мл (50 × 0.79)",
+              "10 мл"
+            ],
+            "correct": 0,
+            "explain": "21% нь зарцуулагдана."
+          },
+          {
+            "q": "Зэстэй урвалд орохгүй үлдсэн хий дотор шаталт явагдах уу?",
+            "opts": [
+              "Үгүй, O₂ дууссан тул зомгол унтарна",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "N₂ ба Ar шаталтыг дэмжихгүй."
+          },
+          {
+            "q": "Яагаад агаар хөргөх хүртэл эзэлхүүнийг уншихгүй хүлээдэг вэ?",
+            "opts": [
+              "Шил хайлдаг тул",
+              "Халуун хий тэлсэн байдаг тул тасалгааны температурт зөв уншихын тулд"
+            ],
+            "correct": 1,
+            "explain": "Хийн эзэлхүүн T-аас хамаарна."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "6. [9.4.1.1 • Сонгох] Хэрэв ундны усыг цэвэршүүлэхдээ элс-нүүрсээр шүүх шатнаас ӨМНӨ коагулянт (Al₂(SO₄)₃) хийж тунгаагаагүй бол ямар асуудал үүсэх вэ?",
+        "options": [
+          "Ус шууд буцална",
+          "Жижиг сөрөг цэнэгтэй шаврын хэсгүүд доош тунахгүй, элсэн шүүлтүүрийг маш хурдан бөглөнө",
+          "Хлор шаардлагагүй болно",
+          "Ус илүү цэвэрхэн гарна"
+        ],
+        "correct": 1,
+        "explain": "Коллоид нарийн шавар нь жижиг тул жирийн тунгаалтаар тунахгүй; коагулянт түүнийг бөөгнөрүүлж томсгосноор тунгааж, шүүлтүүрийн ачааллыг хөнгөлдөг.",
+        "inlineTheory": {
+          "title": "Коагулянтын чухал үүрэг",
+          "content": "Маш жижиг булингар → <b>Al₂(SO₄)₃ нэмэх</b> → Том бөөгнөрөл (флок) → Ёроолд тунах!"
+        },
+        "remediation": [
+          {
+            "q": "Усанд булингар хэд хоног хөдөлгөөнгүй тавьсан ч тунахгүй хөвөөд байдаг шалтгаан юу вэ?",
+            "opts": [
+              "Ус хөлдсөн тул",
+              "Коллоид ширхгүүд ижил цэнэгтэй тул бие биеэ түлхэж бөөгнөрөхгүй"
+            ],
+            "correct": 1,
+            "explain": "Коагулянт цэнэгийг саармагжуулна."
+          },
+          {
+            "q": "Тунгаагуурын ёроолд хуримтлагдсан лагийг яадаг вэ?",
+            "opts": [
+              "Ундны шугам руу шахна",
+              "Тогтмол соруулж зайлуулна"
+            ],
+            "correct": 1,
+            "explain": "Лагийг тусад нь боловсруулна."
+          },
+          {
+            "q": "Шүүлтүүр бөглөрөхөд үйлдвэрт ямар аргаар цэвэрлэдэг вэ?",
+            "opts": [
+              "Эсрэг урсгалаар угаах (backwashing)",
+              "Шинээр барих"
+            ],
+            "correct": 0,
+            "explain": "Доороос нь цэвэр усаар үлээж угаана."
+          },
+          {
+            "q": "Шүүж цэвэрлэсний дараа ус яагаад тунгалаг ч уухад аюулгүй биш байж болох вэ?",
+            "opts": [
+              "Өнгө нь муухай тул",
+              "Учир нь нян, вирус харагдахгүй тул заавал халдваргүйжүүлэлт хэрэгтэй"
+            ],
+            "correct": 1,
+            "explain": "Биологийн аюулгүй байдал."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "7. [9.4.1.1 • Нөхөх] Хот ба орон нутгийн ахуйд усыг хянах, хэмнэх 3 алхмыг нөхнө үү.",
+        "segments": [
+          "1) Тоолуур суурилуулж өдрийн хэрэглээг бүртгэх нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "даралтыг хаах",
+              "илүүдэл алдагдлыг илрүүлэх",
+              "усыг бохирдуулах"
+            ],
+            "correct": "илүүдэл алдагдлыг илрүүлэх"
+          },
+          " эхний алхам юм.<br>2) Хүнсний ногоо угаасан эсвэл борооны усыг ",
+          {
+            "blankId": 1,
+            "options": [
+              "тасалгааны цэцэг, зүлэг услахад",
+              "хоол хийхэд",
+              "зай цэнэглэхэд"
+            ],
+            "correct": "тасалгааны цэцэг, зүлэг услахад"
+          },
+          " дахин ашиглана.<br>3) Цоргоны үзүүрт ",
+          {
+            "blankId": 2,
+            "options": [
+              "хуванцар уут",
+              "аэратор (агаар холигч хошуу)",
+              "цаас"
+            ],
+            "correct": "аэратор (агаар холигч хошуу)"
+          },
+          " суурилуулснаар гар угаах ус 40–50% хэмнэгдэнэ."
+        ],
+        "explain": "Хэмжих (тоолуур) → Дахин ашиглах (бороо/саарал ус) → Техникээр хэмнэх (аэратор) нь усны зохистой менежмент юм.",
+        "inlineTheory": {
+          "title": "Хянах ба Хэмнэх 3 алхам",
+          "content": "1. Тоолуур/Тэмдэглэл 2. Аэратор 3. Саарал/Борооны ус."
+        },
+        "remediation": [
+          {
+            "q": "Тоолуурын заалт шөнө бүх крант хаалттай үед гүйгээд байвал юу гэсэн үг вэ?",
+            "opts": [
+              "Тоолуур эвдэрсэн",
+              "Шугам эсвэл 00-ийн сав ус алдаж (гоожиж) байна"
+            ],
+            "correct": 1,
+            "explain": "Далд алдагдлыг олох сайн арга."
+          },
+          {
+            "q": "00-ийн сав гоожихыг шалгах энгийн арга юу вэ?",
+            "opts": [
+              "Шугамыг таслах",
+              "Саванд хэдэн дусал хүнсний будаг хийж татахгүйгээр 15 мин харах"
+            ],
+            "correct": 1,
+            "explain": "Өнгөт ус урсаж байвал клапан эвдэрсэн."
+          },
+          {
+            "q": "Аэратор усыг яаж хэмнэдэг вэ?",
+            "opts": [
+              "Усыг халаана",
+              "Усны урсгалд агаар хольж даралтыг бууруулахгүйгээр бага ус гаргана"
+            ],
+            "correct": 1,
+            "explain": "Минутад гарах литр багасна."
+          },
+          {
+            "q": "Сурагчид ангиараа ус хэмнэх санамж наах нь үр дүнтэй юу?",
+            "opts": [
+              "Тийм, дадлыг өөрчилнө",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Ангийн хамтын нөлөө."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "8. [9.4.1.1 • Сонгох] Хүхрийн диоксид (SO₂) ба Азотын диоксид (NO₂) нь агаарын чанарыг доройтуулахаас гадна барилга байгууламжид ямар хохирол учруулдаг вэ?",
+        "options": [
+          "Хүчиллэг бороо үүсгэн шохойн чулуу/гантиг хөшөөг уусгаж, төмөр гүүр ба металл хийцийн зэврэлтийг (коррози) хурдасгана",
+          "Бетоныг улам бат бөх болгоно",
+          "Цонхны шилийг цэвэрлэнэ",
+          "Ямар ч хохиролгүй"
+        ],
+        "correct": 0,
+        "explain": "Хүчил нь карбонатын чулууг (CaCO₃ + H₂SO₄) уусгаж, мөн металл хийцтэй урвалд орж зэврэлтийг олон дахин түргэсгэдэг.",
+        "inlineTheory": {
+          "title": "Хүчиллэг борооны материаллаг хохирол",
+          "content": "• <b>Гантиг/Шохой:</b> CaCO₃ + H₂SO₄ → элэгдэл.<br>• <b>Төмөр хийц:</b> Fe + хүчил → хурдан зэврэлт."
+        },
+        "remediation": [
+          {
+            "q": "Гантиг хөшөө хүчиллэг бороонд яагаад нүхэрч элэгддэг вэ?",
+            "opts": [
+              "Зөөлөн мод тул",
+              "Гантиг нь кальцийн карбонат (CaCO₃) тул хүчилд уусдаг"
+            ],
+            "correct": 1,
+            "explain": "Карбонат + Хүчил → CO₂↑."
+          },
+          {
+            "q": "Алтан бүрээстэй сүм хийдийн дээвэр яагаад хүчиллэг бороонд идэгддэггүй вэ?",
+            "opts": [
+              "Алт маш идэвхгүй тул хүчилтэй урвалд ордоггүй",
+              "Алт уусдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Au идэвхийн эгнээний хамгийн сүүлд."
+          },
+          {
+            "q": "Металл дээврийг будах нь хүчиллэг борооноос хамгаалах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хүчил металлд хүрэхийг хаана"
+            ],
+            "correct": 1,
+            "explain": "Хамгаалах давхарга."
+          },
+          {
+            "q": "SO₂-ийг ДЦС-ын яндангаас багасгахын тулд юугаар шүүдэг вэ?",
+            "opts": [
+              "Шохойн чулууны (CaCO₃) уусмалаар (гипс болгон барина)",
+              "Элсэн чихрээр"
+            ],
+            "correct": 0,
+            "explain": "Хүхэргүйжүүлэх шүүлтүүр (desulfurization)."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "9. [9.4.1.1 • Сонгох] Авто тээврийн янданд суурилуулдаг КАТАЛИЗАТОР ХӨРВҮҮЛЭГЧ (catalytic converter) нь ямар хорт хийг хоргүй хий болгон хувиргадаг вэ?",
+        "options": [
+          "SO₂-ийг H₂SO₄ болгодог",
+          "CO ба NO-ийг хоргүй CO₂ ба N₂ болгон хувиргадаг (2CO + 2NO → 2CO₂ + N₂)",
+          "O₂-ийг CO болгодог",
+          "Зөвхөн тоос шүүдэг"
+        ],
+        "correct": 1,
+        "explain": "Pt, Pd, Rh катализатор дээр угаарын хий (CO) ба азотын оксид (NO) хоорондоо урвалд орж хоргүй нүүрсхүчлийн хий (CO₂) ба азот (N₂) болно.",
+        "inlineTheory": {
+          "title": "Яндангийн катализатор",
+          "content": "<b>2CO + 2NO ──(Pt/Rh)──▶ 2CO₂ + N₂</b> (хорт 2 хий → хоргүй 2 хий!)."
+        },
+        "remediation": [
+          {
+            "q": "Урвалын бүтээгдэхүүн N₂ нь агаарын найрлагын хэдэн хувийг эзэлдэг вэ?",
+            "opts": [
+              "78% (цэвэр хоргүй хий)",
+              "1%"
+            ],
+            "correct": 0,
+            "explain": "Агаарын үндсэн хий."
+          },
+          {
+            "q": "Катализатор хөрвүүлэгчид ямар үнэт шилжилтийн металл ордог вэ?",
+            "opts": [
+              "Платин (Pt), Паллади (Pd), Родий (Rh)",
+              "Натри (Na)"
+            ],
+            "correct": 0,
+            "explain": "Шилжилтийн металлууд."
+          },
+          {
+            "q": "Энэ урвал яагаад хуучин (катализаторгүй эсвэл авч хаясан) машинд явагддаггүй вэ?",
+            "opts": [
+              "Түлшгүй тул",
+              "Катализатор байхгүй тул CO ба NO шууд агаарт цацагдана"
+            ],
+            "correct": 1,
+            "explain": "Хуучин машинууд агаарыг их бохирдуулдаг."
+          },
+          {
+            "q": "Катализатор хөрвүүлэгч CO₂ ялгарлыг тэглэдэг үү?",
+            "opts": [
+              "Үгүй, CO-г CO₂ болгодог (CO₂-ийг тэглэхийн тулд цахилгаан машин хэрэгтэй)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Хорт CO ба NOₓ-ийг арилгана."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "10. [9.4.1.1 • Сонгох] Хэрэв Улаанбаатар хотын ундны усны худгийн усанд нитрат (NO₃⁻) стандартаас давсан байвал хамгийн магадлалтай орон нутгийн эх үүсвэр нь юу вэ?",
+        "options": [
+          "Агаарын аргон хий",
+          "Худгийн ойролцоох стандарт бус нүхэн жорлон ба бохирын цооног, эсвэл тариалангийн азотын бордоо",
+          "Үйлдвэрийн ган хоолой",
+          "Цэвэр борооны ус"
+        ],
+        "correct": 1,
+        "explain": "Ахуйн ялгадас, нүхэн жорлон ба азотын бордоон дахь аммонийн/азотын нэгдлүүд хөрсөнд исэлдэж усанд амархан уусдаг нитрат (NO₃⁻) болон гүний усыг бохирдуулдаг.",
+        "inlineTheory": {
+          "title": "Гүний усны нитратын бохирдол",
+          "content": "Нүхэн жорлон → Хөрс → Гүний усны судал → <b>Нитрат (NO₃⁻) + Бактери</b>."
+        },
+        "remediation": [
+          {
+            "q": "Гүний худгийг нүхэн жорлонгоос дор хаяж хэдэн метр зайд барих ёстой вэ?",
+            "opts": [
+              "30–50 метрээс хол, газрын өндөр талд",
+              "1 метр"
+            ],
+            "correct": 0,
+            "explain": "Худгийг дээд талд, хол байрлуулна."
+          },
+          {
+            "q": "Нитраттай усыг буцалгахад нитрат ууршаад алга болдог уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, харин ч концентрац нь өсөж болно (урвуу осмос эсвэл ион солилцуур хэрэгтэй)"
+            ],
+            "correct": 1,
+            "explain": "Буцалгах нь давс/нитратыг арилгахгүй."
+          },
+          {
+            "q": "Нүхэн жорлонг юугаар орлуулбал гүний усыг хамгаалах вэ?",
+            "opts": [
+              "Соруулдаг битүү септик систем эсвэл төвлөрсөн ариутгах татуурга",
+              "Нүхийг гүнзгийрүүлэх"
+            ],
+            "correct": 0,
+            "explain": "Хөрсөнд шингээхгүй байх."
+          },
+          {
+            "q": "Нитрат ихтэй ус нярай хүүхдэд ямар аюултай вэ?",
+            "opts": [
+              "Цусны хүчилтөрөгч зөөх чадварыг бууруулна",
+              "Хоргүй"
+            ],
+            "correct": 0,
+            "explain": "Эрүүл мэндийн ноцтой эрсдэл."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "11. [9.4.1.1 • Сонгох] Агаарын найрлага дахь хүчилтөрөгчийн (21%) хэмжээ өвлийн ой мод нүцгэрсэн үед болон зуны ногоон үед ойролцоогоор тогтмол байдаг. Гэвч хотын доторх CO₂-ийн хэмжээ өвөл яагаад ихэсдэг вэ?",
+        "options": [
+          "Өвөл халаалтын түлш (нүүрс, бензин) их шатааж, харин навчгүй мод фотосинтез хийж CO₂ шингээдэггүй тул",
+          "Цас CO₂ ялгаруулдаг тул",
+          "Зун хүмүүс амьсгалдаггүй тул",
+          "Хүчилтөрөгч өвөл 50% болдог тул"
+        ],
+        "correct": 0,
+        "explain": "Өвөл шаталт (+CO₂) эрс нэмэгдэж, фотосинтез (-CO₂) зогсдог тул хотын агаар дахь CO₂ концентрац өсдөг.",
+        "inlineTheory": {
+          "title": "Улирлын CO₂ тэнцэл",
+          "content": "Өвөл: <b>Шаталт ↑, Фотосинтез ↓ → CO₂ ↑</b>."
+        },
+        "remediation": [
+          {
+            "q": "Фотосинтезийн үгэн тэгшитгэл аль нь вэ?",
+            "opts": [
+              "Глюкоз + O₂ → CO₂ + Ус",
+              "CO₂ + Ус + Гэрэл → Глюкоз + O₂"
+            ],
+            "correct": 1,
+            "explain": "Ургамал CO₂ шингээж O₂ гаргана."
+          },
+          {
+            "q": "Тасалгаанд шөнө гэрэлгүй үед ургамал ямар хий ялгаруулах вэ?",
+            "opts": [
+              "Амьсгалж CO₂ ялгаруулна (гэхдээ өдрийн O₂ ялгаралтаас бага)",
+              "Хлор"
+            ],
+            "correct": 0,
+            "explain": "Гэрэлтэй үед л фотосинтез явагдана."
+          },
+          {
+            "q": "Агаарт хүчилтөрөгчийн хэмжээ 21%-аас хэт их (жишээ нь 35%) байвал ямар аюултай вэ?",
+            "opts": [
+              "Ой хээрийн гал түймэр өчүүхэн очноос маш хурдан авалцаж шатна",
+              "Амархан хөлдөнө"
+            ],
+            "correct": 0,
+            "explain": "21% бол дэлхийн амьдралын төгс тэнцвэр."
+          },
+          {
+            "q": "Аргон ба азот хоёрын аль нь ургамалд бордоо болж (бактериар бэхжиж) ашиглагддаг вэ?",
+            "opts": [
+              "Азот (N₂)",
+              "Аргон (Ar)"
+            ],
+            "correct": 0,
+            "explain": "Буурцагт ургамлын үндэсний бактери N₂-ийг шингээдэг."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "9.4.1.1",
+        "type": "match",
+        "text": "12. [9.4.1.1 • Харгалзуулах] 4 агаар бохирдуулагчийг тэдгээрийг бууруулах оновчтой аргатай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "SO₂ (хүхрийн диоксид)",
+            "right": "Цахилгаан станцын янданд шохойн чулууны (CaCO₃) шүүлтүүр тавих"
+          },
+          {
+            "left": "CO ба NOₓ (яндангийн хий)",
+            "right": "Авто машинд катализатор хөрвүүлэгч ба цахилгаан тээвэр нэвтрүүлэх"
+          },
+          {
+            "left": "PM2.5 (нарийн тоосонцор)",
+            "right": "Сайжруулсан түлш, цахилгаан халаалт, байшингийн дулаалга"
+          },
+          {
+            "left": "CO₂ (хүлэмжийн хий)",
+            "right": "Нар, салхины сэргээгдэх эрчим хүч ба «Тэрбум мод» тарих"
+          }
+        ],
+        "explain": "Бохирдуулагч бүрийн химийн шинжид тохирсон цэвэрлэх ба сэргийлэх технологи бий.",
+        "inlineTheory": {
+          "title": "Бохирдуулагч бүрд Тохирсон шийдэл",
+          "content": "SO₂ → CaCO₃ шүүлтүүр; CO/NOₓ → Катализатор; PM2.5 → Дулаалга/Цэвэр түлш; CO₂ → Сэргээгдэх эрчим хүч."
+        },
+        "remediation": [
+          {
+            "q": "SO₂ + CaCO₃ урвалаар үүсдэг хатуу ашигтай бүтээгдэхүүн юу вэ?",
+            "opts": [
+              "Кальцийн сульфат буюу гипс (барилгад ашиглана)",
+              "Угаарын хий"
+            ],
+            "correct": 0,
+            "explain": "Шүүсэн үлдэгдлээр гипс хийдэг!"
+          },
+          {
+            "q": "Хот дотор нийтийн тээврийг хөгжүүлснээр аль бохирдуулагч хамгийн их буурах вэ?",
+            "opts": [
+              "Аргон",
+              "NOₓ, CO ба CO₂"
+            ],
+            "correct": 1,
+            "explain": "Авто машины яндангийн хий."
+          },
+          {
+            "q": "Гэрийн дулаалгыг сайжруулах нь PM2.5-ийг яагаад бууруулдаг вэ?",
+            "opts": [
+              "Зуухыг хаана",
+              "Түлш бага шатаана"
+            ],
+            "correct": 1,
+            "explain": "Дулааны алдагдалгүй = бага түлш."
+          },
+          {
+            "q": "Нарны цахилгаан станц ашиглах үед SO₂ ба CO₂ ялгарах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, шаталт явагддаггүй тул утаагүй"
+            ],
+            "correct": 1,
+            "explain": "Цэвэр эрчим хүч."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Гүний ус, Хэсэгчилсэн нэрлэг & Урвал",
+    "title": "III түвшин: Усны бохирдлоос сэргийлэх, Агаарын хэсэгчилсэн нэрлэг ба Химийн урвал",
+    "criteria": "Шалгуур (9.4.1.1-III): Гадаргуугийн/гүний усны сэргийлэлт; Хэсэгчилсэн нэрлэгээр N₂, O₂ ялгах зарчим; Хүчиллэг бороо, хүлэмжийн нөлөөг урвалын тэгшитгэлээр тайлбарлах.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "1. [9.4.1.1 • Сонгох] Гадаргуугийн ус (гол, нуур) ба гүний ус (худаг, булаг)-ны зохисгүй хэрэглээ ба бохирдлоос сэргийлэх ШИНЖЛЭХ УХААНЫ ҮНДЭСТЭЙ арга зам аль нь вэ?",
+        "options": [
+          "Гүний усыг хязгааргүй татаж машины дугуй угаах",
+          "Уул уурхайд хаалттай эргэлтийн усан сан ашиглах, газар тариаланд дуслын усалгаа нэвтрүүлэх, голын хамгаалалтын бүсэд септик систем барих",
+          "Үйлдвэрийн хүчиллэг хаягдлыг шүүлгүйгээр нуур руу цутгах",
+          "Голын эргээр мал угааж, нүхэн жорлон олныг барих"
+        ],
+        "correct": 1,
+        "explain": "Хаалттай эргэлтийн усан сан уул уурхайн усны зарцуулалт ба бохирдлыг 80–90% бууруулдаг бол дуслын усалгаа ууршилтыг багасгадаг.",
+        "inlineTheory": {
+          "title": "Гадаргуу ба Гүний ус хамгаалал",
+          "content": "• <b>Уурхай:</b> Хаалттай эргэлт • <b>Тариалан:</b> Дуслын усалгаа<br>• <b>Ахуй:</b> Септик (нүхэн биш) • <b>Төв цэвэрлэх:</b> Стандарт цэвэрлэгээ"
+        },
+        "remediation": [
+          {
+            "q": "Дуслын усалгаа нь энгийн цацаж услахаас яагаад ус хэмнэдэг вэ?",
+            "opts": [
+              "Усыг шууд ургамлын үндсэнд дуслаар өгч ууршилтыг тэглэдэг тул",
+              "Илүү их ус асгадаг тул"
+            ],
+            "correct": 0,
+            "explain": "Ууршилт ба урсацын алдагдал байхгүй."
+          },
+          {
+            "q": "Гүний усны нөөц гадаргуугийн уснаас яагаад илүү УДААН сэргэдэг вэ?",
+            "opts": [
+              "Хөрс, чулуулгаар шүүгдэж олон арван жилээр хуримтлагддаг тул",
+              "Шууд бороо ордог тул"
+            ],
+            "correct": 0,
+            "explain": "Гүний усны бохирдол засахад маш хэцүү."
+          },
+          {
+            "q": "Голын хөвөөнд хавар мод тарих нь усны нөөцөд яаж нөлөөлөх вэ?",
+            "opts": [
+              "Чийгийг барьж голын урсацыг хадгална",
+              "Голыг ширгээнэ"
+            ],
+            "correct": 0,
+            "explain": "Ой нь усыг тогтоогч хөвөн шиг."
+          },
+          {
+            "q": "Уул уурхайн хаягдал усыг гол руу нийлүүлэхээс өмнө яах ёстой вэ?",
+            "opts": [
+              "Шууд асгах",
+              "Цэвэршүүлэх байгууламжаар шүүж, хүнд металл ба pH-ийг стандартад хүргэх"
+            ],
+            "correct": 1,
+            "explain": "Хуулийн шаардлага."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "2. [9.4.1.1 • Нөхөх] Бохир усны бохирдуулагчийг эх үүсвэр болон сэргийлэх аргатай нь холбон нөхнө үү.",
+        "segments": [
+          "1) Тариалангийн газрын илүүдэл бордоо голд орж ",
+          {
+            "blankId": 0,
+            "options": [
+              "металлын холбоо",
+              "хүчиллэг бороо",
+              "эвтрофикаци (замагжилт)"
+            ],
+            "correct": "эвтрофикаци (замагжилт)"
+          },
+          " үүсгэхээс сэргийлж бордоог нормчлон хэрэглэнэ.<br>2) Арьс ширний үйлдвэрээс гарах ",
+          {
+            "blankId": 1,
+            "options": [
+              "хром ба хүнд металлыг",
+              "хүчилтөрөгчийг",
+              "аргоныг"
+            ],
+            "correct": "хром ба хүнд металлыг"
+          },
+          " тусгай тунадасжуулах байгууламжаар шүүнэ.<br>3) Хотын машины тос, шатахуун голд орохоос сэргийлж авто угаалгын газрууд ",
+          {
+            "blankId": 2,
+            "options": [
+              "нүхэн жорлон",
+              "тос баригч ба эргэлтийн усны систем",
+              "элсэн чихэр"
+            ],
+            "correct": "тос баригч ба эргэлтийн усны систем"
+          },
+          " ашиглах ёстой."
+        ],
+        "explain": "Салбар бүр (Хөдөө аж ахуй, Үйлдвэр, Ахуй) өөрийн бохирдуулагч бодисыг эх үүсвэр дээр нь барих тусгай технологи шаарддаг.",
+        "inlineTheory": {
+          "title": "Эх үүсвэр дээр нь сэргийлэх",
+          "content": "Бохир усыг голд орсны дараа биш, <b>гарах цэг дээр нь</b> шүүж цэвэрлэх нь 100 дахин хямд!"
+        },
+        "remediation": [
+          {
+            "q": "Эвтрофикаци (замагжилт) яагаад загасыг үхүүлдэг вэ?",
+            "opts": [
+              "Ууссан хүчилтөрөгчийг (DO) бардаг тул",
+              "Усыг хөлдөөдөг тул"
+            ],
+            "correct": 0,
+            "explain": "Замаг ялзрахдаа O₂ хэрэглэнэ."
+          },
+          {
+            "q": "Машины тос (нефть) усны гадаргуу дээр яагаад хальс үүсгэдэг вэ?",
+            "opts": [
+              "Уснаас хөнгөн бөгөөд уусдаггүй тул (O₂ орохыг хаана)",
+              "Уснаас хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Агаар солилцоог хаана."
+          },
+          {
+            "q": "Сар бүр Туул голын усны дээжийг шинжлэхэд анхаарах гол 3 үзүүлэлт юу вэ?",
+            "opts": [
+              "pH, Ууссан хүчилтөрөгч (DO), Нитрат/Нян",
+              "Өнгө, үнэ ба савны жин"
+            ],
+            "correct": 0,
+            "explain": "Усны чанарын үзүүлэлт."
+          },
+          {
+            "q": "Зэсийн хүдрийн уурхайн хүчиллэг усыг ямар бодисоор саармагжуулах вэ?",
+            "opts": [
+              "Шохой Ca(OH)₂ эсвэл CaCO₃",
+              "Хүхрийн хүчил"
+            ],
+            "correct": 0,
+            "explain": "Шүлт/карбонатаар саармагжуулна."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "3. [9.4.1.1 • Сонгох] Үйлдвэрт агаараас цэвэр АЗОТ (N₂) ба ХҮЧИЛТӨРӨГЧ (O₂)-ийг ямар аргаар ялган авдаг ба тэр нь хийнүүдийн ямар физик шинж дээр үндэслэдэг вэ?",
+        "svg": "<svg viewBox=\"0 0 360 95\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"20\" y=\"25\" width=\"75\" height=\"45\" rx=\"6\" fill=\"#334155\" stroke=\"#94a3b8\"/>\n                  <text x=\"57\" y=\"45\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"8.5\" font-weight=\"bold\">Шүүх + -CO₂,-H₂O</text>\n                  <text x=\"57\" y=\"60\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"8.5\">→ -200°C Шингэрүүлэх</text>\n                  <line x1=\"95\" y1=\"47\" x2=\"135\" y2=\"47\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n                  <rect x=\"135\" y=\"10\" width=\"90\" height=\"75\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"180\" y=\"25\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"9\" font-weight=\"bold\">Дээр: N₂ (-196°C)</text>\n                  <text x=\"180\" y=\"50\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"9\" font-weight=\"bold\">Дунд: Ar (-186°C)</text>\n                  <text x=\"180\" y=\"75\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"9\" font-weight=\"bold\">Доор: O₂ (-183°C)</text>\n                  <text x=\"295\" y=\"42\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">Хэсэгчилсэн</text>\n                  <text x=\"295\" y=\"56\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">нэрлэг</text>\n                </svg>",
+        "options": [
+          "Элсэн шүүлтүүрээр шүүх — молекулын өнгөн дээр үндэслэнэ",
+          "Усанд уусгах — уусах чанар дээр үндэслэнэ",
+          "Соронзоор татах — нягтын ялгаан дээр үндэслэнэ",
+          "Шингэрүүлсэн агаарын ХЭСЭГЧИЛСЭН НЭРЛЭГ (Fractional Distillation) — N₂ (-196 °C), Ar (-186 °C), O₂ (-183 °C)-ийн БУЦЛАХ ЦЭГИЙН ЯЛГААН ДЭЭР үндэслэнэ"
+        ],
+        "correct": 3,
+        "explain": "Агаарыг -200 °C хүртэл хөргөж шингэрүүлээд бага зэрэг халаахад хамгийн бага буцлах цэгтэй Азот (-196 °C) түрүүлж ууршин цамхагийн дээд хэсгээс, харин Хүчилтөрөгч (-183 °C) шингэн хэвээр доор үлдэж ялгарна.",
+        "inlineTheory": {
+          "title": "Агаарын хэсэгчилсэн нэрлэгийн зарчим",
+          "content": "• <b>Буцлах цэг:</b> N₂ (-196 °C) &lt; Ar (-186 °C) &lt; O₂ (-183 °C).<br>• Хамгийн хүйтэнд буцалдаг <b>N₂ түрүүлж дээрээс</b> гарна!"
+        },
+        "remediation": [
+          {
+            "q": "N₂ (-196 °C) ба O₂ (-183 °C)-ийн аль нь илүү БАГА температурт түрүүлж буцалж уурших вэ?",
+            "opts": [
+              "Азот (-196 °C — хамгийн бага буцлах цэгтэй)",
+              "Хүчилтөрөгч (-183 °C)"
+            ],
+            "correct": 0,
+            "explain": "-196 < -183 тул аажмаар халаахад эхэлж -196 °C хүрнэ!"
+          },
+          {
+            "q": "Хэсэгчилсэн нэрлэгийн өмнө яагаад агаараас H₂O ба CO₂-ийг заавал зайлуулдаг вэ?",
+            "opts": [
+              "Хортой тул",
+              "Тэдгээр нь 0 °C ба -78 °C-т хөлдөж хоолойг бөглөхгүйн тулд"
+            ],
+            "correct": 1,
+            "explain": "Хөлдүү мөс ба хуурай мөс хоолойг бөглөнө!"
+          },
+          {
+            "q": "Шингэрүүлсэн агаараас хүчилтөрөгч (O₂) цамхагийн хаанаас шингэнээр гардаг вэ?",
+            "opts": [
+              "Хамгийн дээрээс",
+              "Доод хэсгээс (-183 °C)"
+            ],
+            "correct": 1,
+            "explain": "Буцлах цэг өндөр тул доор үлдэнэ."
+          },
+          {
+            "q": "Агаарын хэсэгчилсэн нэрлэг нь физик үзэгдэл үү, химийн урвал уу?",
+            "opts": [
+              "Физик үзэгдэл (буцлах цэгийн ялгаагаар салгана)",
+              "Химийн урвал"
+            ],
+            "correct": 0,
+            "explain": "Шинэ бодис үүсэхгүй."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "4. [9.4.1.1 • Нөхөх] Агаараас N₂, Ar, O₂ ялгах хэсэгчилсэн нэрлэгийн дарааллыг нөхнө үү.",
+        "segments": [
+          "1) Эхлээд агаарыг шүүж тоосыг цэвэрлээд, NaOH ба хатаагчаар ",
+          {
+            "blankId": 0,
+            "options": [
+              "азот ба хүчилтөрөгчийг",
+              "аргоныг",
+              "CO₂ ба усны уурыг (H₂O)"
+            ],
+            "correct": "CO₂ ба усны уурыг (H₂O)"
+          },
+          " зайлуулна.<br>2) Үлдсэн хуурай агаарыг шахаж ",
+          {
+            "blankId": 1,
+            "options": [
+              "усанд уусгана",
+              "+200 °C халаана",
+              "-200 °C хүртэл хөргөн шингэрүүлнэ"
+            ],
+            "correct": "-200 °C хүртэл хөргөн шингэрүүлнэ"
+          },
+          ".<br>3) Шингэн агаарыг нэрлэгийн цамхагт оруулахад ",
+          {
+            "blankId": 2,
+            "options": [
+              "аргон хөлдөж",
+              "хүчилтөрөгч түрүүлж дээрээс",
+              "азот (-196 °C) түрүүлж хий болж дээрээс"
+            ],
+            "correct": "азот (-196 °C) түрүүлж хий болж дээрээс"
+          },
+          " ялгарна."
+        ],
+        "explain": "Шүүлтүүр + CO₂/H₂O зайлуулах → Шахаж хөргөж шингэрүүлэх (-200 °C) → Буцлах цэгийн зөрүүгээр (-196°, -186°, -183°) салгах.",
+        "inlineTheory": {
+          "title": "Ялгасан хийний хэрэглээ",
+          "content": "• <b>O₂:</b> Эмнэлэг, гагнуур, пуужин<br>• <b>N₂:</b> Хүнс савлах, бордоо (NH₃), криоген хөлдөөлт"
+        },
+        "remediation": [
+          {
+            "q": "Эмнэлгийн хүчилтөрөгчийн баллон дахь O₂-ийг хаанаас гаргаж авдаг вэ?",
+            "opts": [
+              "Уурхайгаас ухаж",
+              "Агаарын хэсэгчилсэн нэрлэгээр"
+            ],
+            "correct": 1,
+            "explain": "Агаарт 21% O₂ бэлэн бий."
+          },
+          {
+            "q": "Хэрэв шингэн агаарыг -190 °C температурт барьвал аль нь ХИЙ, аль нь ШИНГЭН байх вэ?",
+            "opts": [
+              "Бүгд хий",
+              "N₂ (-196 °C) хий болчихсон; O₂ (-183 °C) ба Ar (-186 °C) шингэн хэвээр"
+            ],
+            "correct": 1,
+            "explain": "-190 > -196 (тиймээс N₂ буцалсан), -190 < -183 (O₂ шингэн)."
+          },
+          {
+            "q": "Агаарыг яагаад өндөр даралтаар шахаад дараа нь тэлүүлж хөргөдөг вэ?",
+            "opts": [
+              "Шингэрүүлэхийн тулд -200 °C орчим хэт хүйтэн болгоход",
+              "Урвалд оруулахын тулд"
+            ],
+            "correct": 0,
+            "explain": "Жоуль-Томсоны хөргөлтийн зарчим."
+          },
+          {
+            "q": "CO₂ (-78 °C)-ийг зайлуулахгүй бол шингэн агаарын хоолойд юу болох вэ?",
+            "opts": [
+              "Түрүүлж ууршина",
+              "Хатуу хуурай мөс болж хөлдөн хоолойг бөглөнө"
+            ],
+            "correct": 1,
+            "explain": "-200 °C-т CO₂ хатуу мөс болно."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "5. [9.4.1.1 • Сонгох] Агаарт ялгарсан хүхрийн диоксид (SO₂) нь хүчиллэг бороо (H₂SO₄ ба H₂SO₃) болж хувирах ХИМИЙН УРВАЛЫН зөв дараалал аль нь вэ?",
+        "options": [
+          "SO₂ + H₂ → H₂S + O₂",
+          "1) SO₂ + H₂O → H₂SO₃ (хүхэрлэг хүчил); мөн агаарт исэлдэж: 2SO₂ + O₂ → 2SO₃, дараа нь SO₃ + H₂O → H₂SO₄ (хүхрийн хүчил)",
+          "SO₂ + NaCl → Na₂SO₄ + Cl₂",
+          "SO₂ + CO₂ → H₂SO₄"
+        ],
+        "correct": 1,
+        "explain": "SO₂ устай шууд урвалд орвол сул хүчил H₂SO₃, харин агаарын O₂-той исэлдэж SO₃ болсны дараа устай урвалд орвол хүчтэй H₂SO₄ үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Хүчиллэг борооны урвалууд",
+          "content": "• <b>SO₂ + H₂O → H₂SO₃</b><br>• <b>2SO₂ + O₂ → 2SO₃</b> → <b>SO₃ + H₂O → H₂SO₄</b><br>• <b>4NO₂ + O₂ + 2H₂O → 4HNO₃</b>"
+        },
+        "remediation": [
+          {
+            "q": "SO₃ + H₂O → ямар хүчил үүсэх вэ?",
+            "opts": [
+              "HNO₃",
+              "H₂SO₄ (хүхрийн хүчил)"
+            ],
+            "correct": 1,
+            "explain": "Хүхрийн триоксид + ус = хүхрийн хүчил."
+          },
+          {
+            "q": "Азотын диоксид (NO₂) ус ба хүчилтөрөгчтэй урвалд ороход ямар хүчил үүсэх вэ?",
+            "opts": [
+              "HCl",
+              "HNO₃ (азотын хүчил)"
+            ],
+            "correct": 1,
+            "explain": "4NO₂ + O₂ + 2H₂O → 4HNO₃."
+          },
+          {
+            "q": "Үүссэн H₂SO₄ бороо шохойн чулуун хөшөөтэй (CaCO₃) ямар урвалд орох вэ?",
+            "opts": [
+              "Урвалгүй",
+              "CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂↑"
+            ],
+            "correct": 1,
+            "explain": "Карбонат + Хүчил."
+          },
+          {
+            "q": "Үнэт металл болох зэс ба мөнгөтэй харьцуулахад төмөр (Fe) хүчиллэг бороонд яах вэ?",
+            "opts": [
+              "Fe + H₂SO₄ → FeSO₄ + H₂↑ болж хурдан зэвэрнэ",
+              "Огт зэврэхгүй"
+            ],
+            "correct": 0,
+            "explain": "Төмөр хүчилд идэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "6. [9.4.1.1 • Нөхөх] Хүлэмжийн хийнүүд (CO₂, CH₄) ямар урвалаар үүсдэг болон уур амьсгалд яаж нөлөөлдөгийг нөхнө үү.",
+        "segments": [
+          "1) Нүүрс ба нүүрсустөрөгчийн бүрэн шаталтаар: `C + O₂ → ` ",
+          {
+            "blankId": 0,
+            "options": [
+              "CO",
+              "CO₂",
+              "SO₂"
+            ],
+            "correct": "CO₂"
+          },
+          " ба `CH₄ + 2O₂ → CO₂ + ` ",
+          {
+            "blankId": 1,
+            "options": [
+              "2H₂O",
+              "O₂",
+              "2H₂"
+            ],
+            "correct": "2H₂O"
+          },
+          " үүснэ.<br>2) Эдгээр хүлэмжийн хийнүүд нарны богино долгионы гэрлийг нэвтрүүлж, харин Дэлхийгээс ойсон ",
+          {
+            "blankId": 2,
+            "options": [
+              "дууны долгионыг",
+              "борооны дуслыг",
+              "инфра улаан (дулааны) цацрагийг"
+            ],
+            "correct": "инфра улаан (дулааны) цацрагийг"
+          },
+          " сансарт алдалгүй барьснаар дэлхийг дулааруулдаг."
+        ],
+        "explain": "Шаталтаас гарах CO₂ болон CH₄ нь нарны дулааныг буцааж барих (инфра улаан туяа шингээх) чадвартай тул хүлэмжийн нөлөө үүсгэдэг.",
+        "inlineTheory": {
+          "title": "Хүлэмжийн нөлөөний механизм",
+          "content": "Нарны гэрэл орно → Дэлхий хална → Дэлхий инфра улаан дулаан цацруулна → <b>CO₂, CH₄ дулааныг буцааж барина!</b>"
+        },
+        "remediation": [
+          {
+            "q": "Хүлэмжийн хийнүүдэд аль хий ХАМААРАХГҮЙ вэ?",
+            "opts": [
+              "Азот (N₂) ба Аргон (Ar)",
+              "CO₂ ба CH₄"
+            ],
+            "correct": 0,
+            "explain": "N₂ ба O₂ дулаан барихгүй."
+          },
+          {
+            "q": "CH₄ + 2O₂ → CO₂ + 2H₂O урвал ямар төрлийн урвал вэ?",
+            "opts": [
+              "Шаталтын (экзотерм) урвал",
+              "Нэрэлт"
+            ],
+            "correct": 0,
+            "explain": "Байгалийн хийн шаталт."
+          },
+          {
+            "q": "Малын гүзээ болон хогийн цэгт органик бодис агааргүй задрахад ямар хүлэмжийн хий үүсдэг вэ?",
+            "opts": [
+              "O₂",
+              "Метан (CH₄)"
+            ],
+            "correct": 1,
+            "explain": "Анаэроб задрал."
+          },
+          {
+            "q": "Ургамал CO₂-ийг фотосинтезээр шингээх урвал нь шаталтын эсрэг үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"
+            ],
+            "correct": 1,
+            "explain": "Ургамал CO₂-ийг бууруулна."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "7. [9.4.1.1 • Сонгох] Дотоод шаталтын хөдөлгүүр (авто машин)-т N₂ + O₂ → 2NO урвал яагаад ердийн өрөөний агаарт биш, ЗӨВХӨН хөдөлгүүр дотор эсвэл аянга цахилгааны үед явагддаг вэ?",
+        "options": [
+          "Хүйтэн үед илүү хурдан явагддаг",
+          "Агаарт азот байхгүй тул",
+          "Азотын молекул (N≡N) маш бат бөх гурвалсан холбоотой тул O₂-той урвалд ороход хөдөлгүүрийн оч/аянга шиг МАШ ӨНДӨР ТЕМПЕРАТУР (~2000 °C) шаардлагатай",
+          "Авто машинд зөвхөн усаар ажилладаг тул"
+        ],
+        "correct": 2,
+        "explain": "N₂ маш идэвхгүй ч авто машины хөдөлгүүр доторх өндөр температур, даралт нь N≡N холбоог тасалж NO үүсгэдэг; цааш агаарт 2NO + O₂ → 2NO₂ болно.",
+        "inlineTheory": {
+          "title": "NOₓ үүсэх 2 шат",
+          "content": "1) Хөдөлгүүрт: <b>N₂ + O₂ ──(Өндөр T)──▶ 2NO</b><br>2) Агаарт: <b>2NO + O₂ → 2NO₂</b> (шаргал хүрэн хорт хий)"
+        },
+        "remediation": [
+          {
+            "q": "2NO + O₂ → 2NO₂ урвал явагдахад өнгөгүй NO хий ямар өнгөтэй NO₂ болох вэ?",
+            "opts": [
+              "Улаавтар хүрэн өнгөтэй",
+              "Цэнхэр"
+            ],
+            "correct": 0,
+            "explain": "NO₂ нь хүрэн хий (смог)."
+          },
+          {
+            "q": "Аянга цахихад агаарт мөн бага хэмжээний NO → NO₂ → HNO₃ үүсэж бороогоор хөрсөнд ордог уу?",
+            "opts": [
+              "Тийм, байгалийн азотын эргэлтийн нэг хэсэг",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Байгалийн аянга азотыг хөрсөнд буулгана."
+          },
+          {
+            "q": "Яндангийн катализатор (Pt/Rh) NO-ийг буцааж юу болгодог вэ?",
+            "opts": [
+              "Хоргүй N₂ хий (2CO + 2NO → 2CO₂ + N₂)",
+              "Хүчил"
+            ],
+            "correct": 0,
+            "explain": "Азот ба нүүрсхүчлийн хий."
+          },
+          {
+            "q": "Хөдөлгүүрийн температур хэт халах тусам NOₓ ялгарал яах вэ?",
+            "opts": [
+              "Ихсэнэ",
+              "Буурна"
+            ],
+            "correct": 0,
+            "explain": "Өндөр T нь урвалыг хурдасгана."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "8. [9.4.1.1 • Сонгох] Түлшний утааг шүүх FGD (Flue Gas Desulfurization) технологид: `CaCO₃ + SO₂ → CaSO₃ + CO₂` болон `CaO + SO₂ → CaSO₃` урвалыг ашигладаг. Энэ урвал ямар бохирдлыг зогсоох вэ?",
+        "options": [
+          "Усыг хлоржуулна",
+          "Зөвхөн угаарын хийг (CO) устгана",
+          "Азотын хэсэгчилсэн нэрлэгийг зогсооно",
+          "Хүхрийн диоксид (SO₂)-ийг яндан дотор барьж хүчиллэг бороо үүсэхээс сэргийлнэ"
+        ],
+        "correct": 3,
+        "explain": "Хүхэргүйжүүлэх шүүлтүүр нь ДЦС-ын яндангаас SO₂ агаарт гарахыг 90–95% барьж хүчиллэг бороог эрс бууруулдаг.",
+        "inlineTheory": {
+          "title": "Яндангийн шүүлтүүрийн хими",
+          "content": "Суурилаг оксид/карбонат (<b>CaO, CaCO₃</b>) + Хүчлийн оксид (<b>SO₂</b>) → <b>Хатуу давс (CaSO₃/CaSO₄)</b>!"
+        },
+        "remediation": [
+          {
+            "q": "Энэ урвал яагаад явагдах боломжтой вэ?",
+            "opts": [
+              "CaO/CaCO₃ нь суурилаг шинжтэй, харин SO₂ нь хүчлийн оксид тул",
+              "Хоёулаа хүчил тул"
+            ],
+            "correct": 0,
+            "explain": "Хүчил + Суурь зарчим."
+          },
+          {
+            "q": "Хүхэр багатай нүүрс хэрэглэх нь мөн SO₂-ийг бууруулах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм"
+            ],
+            "correct": 1,
+            "explain": "Эх үүсвэрийг багасгана."
+          },
+          {
+            "q": "Хэрэв ДЦС-аас CaSO₃-ийг агаарт исэлдүүлбэл юу үүсэх вэ?",
+            "opts": [
+              "HCl",
+              "CaSO₄ (гипс — барилгын хавтан хийнэ)"
+            ],
+            "correct": 1,
+            "explain": "2CaSO₃ + O₂ → 2CaSO₄."
+          },
+          {
+            "q": "Хүчиллэг борооноос болж ямар усны амьтад хамгийн түрүүнд устах вэ?",
+            "opts": [
+              "Тэмээ",
+              "Загасны жараахай, түрс ба усан шавьж"
+            ],
+            "correct": 1,
+            "explain": "pH < 5 үед загас үржиж чадахгүй."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "9.4.1.1",
+        "type": "match",
+        "text": "9. [9.4.1.1 • Харгалзуулах] 4 химийн урвалыг байгаль орчны ямар үзэгдэлтэй холбоотой болохыг нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "SO₃ + H₂O → H₂SO₄",
+            "right": "Хүчиллэг бороо үүсэх урвал"
+          },
+          {
+            "left": "2C + O₂ (дутуу) → 2CO",
+            "right": "Үхлийн аюултай угаарын хий үүсэх"
+          },
+          {
+            "left": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+            "right": "Ой мод CO₂ шингээж агаар цэвэрлэх (фотосинтез)"
+          },
+          {
+            "left": "CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂",
+            "right": "Хүчиллэг бороонд гантиг барилга, хөшөө идэгдэх"
+          }
+        ],
+        "explain": "Агаар ба усны бохирдлын үзэгдэл бүр цаанаа тодорхой химийн урвалын тэгшитгэлтэй.",
+        "inlineTheory": {
+          "title": "Экологийн 4 гол тэгшитгэл",
+          "content": "Хүчиллэг бороо (SO₃+H₂O), Дутуу шаталт (2CO), Фотосинтез (CO₂ шингээх), Элэгдэл (CaCO₃+H₂SO₄)."
+        },
+        "remediation": [
+          {
+            "q": "Шатлалаас CO биш зөвхөн CO₂ гаргахын тулд юу хангалттай байх ёстой вэ?",
+            "opts": [
+              "Ус",
+              "Хүчилтөрөгч (агааржуулалт) хангалттай байх"
+            ],
+            "correct": 1,
+            "explain": "Бүрэн шаталт."
+          },
+          {
+            "q": "Фотосинтез ямар эрчим хүчээр явагддаг вэ?",
+            "opts": [
+              "Салхины",
+              "Нарны гэрлийн энерги"
+            ],
+            "correct": 1,
+            "explain": "Хлорофилл гэрэл шингээнэ."
+          },
+          {
+            "q": "CaCO₃ + H₂SO₄ урвалаар ямар хий ялгардаг вэ?",
+            "opts": [
+              "CO₂",
+              "H₂"
+            ],
+            "correct": 0,
+            "explain": "Карбонат + хүчил → CO₂."
+          },
+          {
+            "q": "Хүчиллэг борооны ус голын рН-ийг яах вэ?",
+            "opts": [
+              "Өсгөнө",
+              "Бууруулна (pH < 5.6)"
+            ],
+            "correct": 1,
+            "explain": "Хүчиллэг болоход pH буурна."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "10. [9.4.1.1 • Сонгох] 2020-оод онд зарим хүмүүс «Хүлэмжийн нөлөө нь муу зүйл учраас CO₂-ийг дэлхийн агаар мандлаас 100% устгах хэрэгтэй» гэжээ. Энэ санал шинжлэх ухааны хувьд ЗӨВ үү?",
+        "options": [
+          "Зөв — CO₂ огт хэрэггүй хорт хий",
+          "CO₂ нь хүлэмжийн хий биш",
+          "Зөв — тэгвэл дэлхий +50 °C болно",
+          "Буруу — байгалийн 0.04% CO₂ ба хүлэмжийн нөлөөгүй бол дэлхийн дундаж температур -18 °C болж хөлдөх бөгөөд ургамал фотосинтез хийж чадахгүй; зөвхөн ХҮНИЙ ИЛҮҮДЭЛ ялгарлыг л бууруулах ёстой"
+        ],
+        "correct": 3,
+        "explain": "Байгалийн тэнцвэртэй хүлэмжийн нөлөө Дэлхийг +15 °C амьдралд таатай байлгадаг ба CO₂ нь ургамлын хоол юм. Асуудал нь хүний түлш шаталтаас үүссэн ИЛҮҮДЭЛ CO₂!",
+        "inlineTheory": {
+          "title": "Тэнцвэртэй vs Хэтэрсэн хүлэмжийн нөлөө",
+          "content": "• <b>Хүлэмжийн хийгүй:</b> -18 °C (мөсөн гараг)<br>• <b>Байгалийн (0.03–0.04%):</b> +15 °C (хэвийн)<br>• <b>Илүүдэл CO₂, CH₄:</b> Хэт дулаарал!"
+        },
+        "remediation": [
+          {
+            "q": "Өнөөгийн агаар дахь CO₂-ийн хувь 0.028%-аас хэд болж өссөн бэ?",
+            "opts": [
+              "50%",
+              "~0.042% (420 ppm)"
+            ],
+            "correct": 1,
+            "explain": "Аж үйлдвэржсэнээс хойш ~50% өссөн."
+          },
+          {
+            "q": "Хүлэмжийн нөлөөгүй байсан бол дэлхийн далай яах байсан бэ?",
+            "opts": [
+              "Буцална",
+              "Бүгд хөлдөж мөс болох байсан (-18 °C)"
+            ],
+            "correct": 1,
+            "explain": "Дулаан хадгалах хийгүй бол хүйтэн."
+          },
+          {
+            "q": "Яагаад ургамалд CO₂ зайлшгүй хэрэгтэй вэ?",
+            "opts": [
+              "Фотосинтезээр глюкоз ба хүчилтөрөгч үйлдвэрлэх түүхий эд тул",
+              "Хэрэггүй"
+            ],
+            "correct": 0,
+            "explain": "Бүх хүнсний гинжний эхлэл."
+          },
+          {
+            "q": "Дэлхийн дулаарлыг сааруулахын тулд яах ёстой вэ?",
+            "opts": [
+              "Малтмал түлшнээс сэргээгдэх эрчим хүчинд шилжиж, ойжуулах",
+              "Бүх ургамлыг тайрах"
+            ],
+            "correct": 0,
+            "explain": "Ялгарлыг багасгаж, шингээлтийг нэмэх."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "11. [9.4.1.1 • Сонгох] Үнэлгээний шалгалтад: «Агаарын хэсэгчилсэн нэрлэгээр O₂-ийг ялгах нь усыг электролизээр (2H₂O → 2H₂ + O₂) задалж O₂ гаргахаас үйлдвэрт яагаад илүү хямд вэ?» гэж асуув.",
+        "options": [
+          "Электролизээр хүчилтөрөгч гардаггүй тул",
+          "Агаарт O₂ бэлэн холимог хэлбэрээр (21%) үнэгүй байдаг тул физик нэрлэгээр салгах нь усны хүчтэй химийн холбоог цахилгаанаар таслахаас хамаагүй бага эрчим хүч шаарддаг",
+          "Агаарт ус байхгүй тул",
+          "Агаарын O₂ илүү хүнд тул"
+        ],
+        "correct": 1,
+        "explain": "Агаарын хэсэгчилсэн нэрлэг нь зөвхөн физик аргаар бэлэн O₂-ийг ялгадаг бол усны электролиз нь H–O ковалент холбоог таслахын тулд асар их цахилгаан зарцуулдаг.",
+        "inlineTheory": {
+          "title": "Физик ялгалт vs Химийн задрал",
+          "content": "Агаараас ялгах = <b>Физик арга (хямд, их хэмжээ)</b>; Уснаас гаргах = <b>Химийн электролиз (үнэтэй)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Шумбагч онгоц эсвэл сансрын станц дотор O₂ гаргахад усны электролиз ашиглаж болох уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, тэнд гаднаас агаар авах боломжгүй тул уснаас гаргадаг"
+            ],
+            "correct": 1,
+            "explain": "Тусгай нөхцөлд электролиз хэрэглэнэ."
+          },
+          {
+            "q": "Хэсэгчилсэн нэрлэгээр O₂-оос гадна ямар 2 үнэт хий хамт гарч ирдэг вэ?",
+            "opts": [
+              "Азот (N₂) ба Аргон (Ar)",
+              "Устөрөгч (H₂) ба Хлор"
+            ],
+            "correct": 0,
+            "explain": "Бүх бүрэлдэхүүнийг ашиглана."
+          },
+          {
+            "q": "Агаарт O₂ ба N₂ химийн холбоогоор нэгдсэн байдаг уу?",
+            "opts": [
+              "Үгүй, зөвхөн физик холимог байдлаар холилдсон байдаг",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Агаар бол холимог!"
+          },
+          {
+            "q": "Холимогийг ялгахад ямар арга хэрэглэдэг вэ?",
+            "opts": [
+              "Зөвхөн цөмийн урвал",
+              "Физик арга (нэрлэг, шүүх)"
+            ],
+            "correct": 1,
+            "explain": "Физик аргаар салгана."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "12. [9.4.1.1 • Сонгох] Хүснэгтэд 3 хотын усны бохирдлын шалтгаан өгөгджээ: Хот А (гүний усанд нян + нитрат их), Хот Б (голын усанд замаг их, DO бага), Хот В (уурхайн доор pH=3.5). Зөв сэргийлэлтийн багц аль нь вэ?",
+        "options": [
+          "А: Эко/септик жорлон; Б: Фосфатгүй угаалга ба бордоог нормчлох; В: Уурхайн усыг шохойгоор саармагжуулж эргэлтийн санд барих",
+          "Сэргийлэх боломжгүй",
+          "А: Хлор нэмэхгүй; Б: Бордоо нэмэх; В: Хүчил нэмэх",
+          "Гурвууланд нь зөвхөн шүүр тавих"
+        ],
+        "correct": 0,
+        "explain": "Шалтгаан бүрд тохирсон шийдэл: Нүхэн жорлон → Септик; Эвтрофикаци → Фосфат/бордоо багасгах; Хүчиллэг хаягдал → Шохойгоор саармагжуулах.",
+        "inlineTheory": {
+          "title": "Оношилгоо ба Шийдэл",
+          "content": "• Нитрат/Нян → <b>Септик</b> • Замаг/DO↓ → <b>Бордоо/Фосфат↓</b> • pH↓ → <b>Шохойжуулах</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хот Б-ийн нуурт замаг яагаад их ургасан бэ?",
+            "opts": [
+              "Хүчил асгасан тул",
+              "Бордоо ба фосфат (азот, фосфор) илүүдсэн тул"
+            ],
+            "correct": 1,
+            "explain": "Шим тэжээлийн илүүдэл."
+          },
+          {
+            "q": "Хот В-ийн pH = 3.5 усыг саармагжуулахад pH хэд рүү өсөх вэ?",
+            "opts": [
+              "6.5–7.5 руу",
+              "1.0 руу"
+            ],
+            "correct": 0,
+            "explain": "Хүчлийг суурь/карбонатаар саармагжуулна."
+          },
+          {
+            "q": "Хот А-д худаг ба жорлон хоёрыг ойр барих нь зөв үү?",
+            "opts": [
+              "Буруу, заавал хол байрлуулж битүүмжлэх ёстой",
+              "Зөв"
+            ],
+            "correct": 0,
+            "explain": "Гүний ус хамгаалал."
+          },
+          {
+            "q": "Ус хамгаалахад хүн бүрийн оролцоо хэрэгтэй юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Хамтын хариуцлага."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Бүдүүвч зурах & Гүн шинжилгээ",
+    "title": "IV түвшин: Хэсэгчилсэн нэрлэгийн бүдүүвч, Хүчиллэг бороо/Хүлэмжийн зураглал ба Шийдэл",
+    "criteria": "Шалгуур (9.4.1.1-IV): Хэсэгчилсэн нэрлэгийн бүдүүвч дүрслэх; Хүчиллэг бороо, хүлэмжийн нөлөөг зураг бүдүүвчээр үндэслэлтэй тайлбарлах; Бохирдлоос сэргийлэх цогц арга.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "1. [9.4.1.1 • Сонгох] Зураг дээрх агаарын хэсэгчилсэн нэрлэгийн бүдүүвчийн 1, 2, 3-р цэгүүдэд ямар хий/шингэнүүд гарах вэ? (Буцлах цэг: N₂ = -196 °C, Ar = -186 °C, O₂ = -183 °C)",
+        "svg": "<svg viewBox=\"0 0 360 110\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"20\" y=\"38\" width=\"80\" height=\"36\" rx=\"6\" fill=\"#334155\" stroke=\"#94a3b8\"/>\n                  <text x=\"60\" y=\"55\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"8.5\">Шингэн агаар</text>\n                  <text x=\"60\" y=\"67\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"8.5\">(-200 °C)</text>\n                  <line x1=\"100\" y1=\"56\" x2=\"145\" y2=\"56\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n                  <rect x=\"145\" y=\"12\" width=\"75\" height=\"86\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <line x1=\"220\" y1=\"24\" x2=\"275\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"312\" y=\"27\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"10\" font-weight=\"bold\">1) ? (-196°C)</text>\n                  <line x1=\"220\" y1=\"54\" x2=\"275\" y2=\"54\" stroke=\"#fbbf24\" stroke-width=\"2\"/><text x=\"312\" y=\"57\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"10\" font-weight=\"bold\">2) ? (-186°C)</text>\n                  <line x1=\"220\" y1=\"84\" x2=\"275\" y2=\"84\" stroke=\"#10b981\" stroke-width=\"2\"/><text x=\"312\" y=\"87\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"10\" font-weight=\"bold\">3) ? (-183°C)</text>\n                </svg>",
+        "options": [
+          "1) Хүчилтөрөгч (O₂);  2) Азот (N₂);  3) CO₂",
+          "1) Азот (хий N₂) — дээрээс;  2) Аргон (Ar) — дундаас;  3) Хүчилтөрөгч (шингэн O₂) — доороос",
+          "1) CO₂;  2) Ar;  3) N₂",
+          "1) Усны уур;  2) Метан;  3) Азот"
+        ],
+        "correct": 1,
+        "explain": "Нэрлэгийн цамхагийн дээд тал хүйтэн (-196 °C), доод тал арай бүлээн (-183 °C) байдаг. Хамгийн бага буцлах цэгтэй Азот (-196 °C) түрүүлж дээрээс, O₂ (-183 °C) шингэнээр доороос гарна.",
+        "inlineTheory": {
+          "title": "Бүдүүвч унших түлхүүр",
+          "content": "Цамхагт <b>дээшлэх тусам хүйтэн</b>: Дээр (-196°C) = <b>N₂</b>; Дунд (-186°C) = <b>Ar</b>; Доор (-183°C) = <b>O₂</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв агаарт Криптон (Kr, буцлах цэг -153 °C) байсан бол тэр нь O₂ (-183 °C)-ийн дээр гарах уу, доор үлдэх үү?",
+            "opts": [
+              "Бүр доор үлдэнэ (-153 > -183 тул)",
+              "Дээр гарна"
+            ],
+            "correct": 0,
+            "explain": "-153 °C бол илүү өндөр буцлах цэг."
+          },
+          {
+            "q": "Харин Неон (Ne, -246 °C) хаанаас гарах вэ?",
+            "opts": [
+              "Азотын ч дээрээс (хамгийн оройгоос, -246 < -196)",
+              "Доороос"
+            ],
+            "correct": 0,
+            "explain": "Маш бага буцлах цэгтэй хий оройгоос гарна."
+          },
+          {
+            "q": "Шингэн агаарын температур -200 °C үед O₂ ба N₂ хоёулаа шингэн байх уу?",
+            "opts": [
+              "Тийм (-200 °C нь хоёулангийнх нь буцлах цэгээс бага)",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Азот -210 °C-т, O₂ -218 °C-т хөлддөг."
+          },
+          {
+            "q": "Яагаад энэ бүдүүвчид орохын өмнө CO₂-ийг заавал шүүх вэ?",
+            "opts": [
+              "-200 °C-т хөлдөж бөглөхөөс сэргийлж",
+              "Амт муутай тул"
+            ],
+            "correct": 0,
+            "explain": "CO₂ -78.5 °C-т хуурай мөс болно."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "2. [9.4.1.1 • Нөхөх] Хэсэгчилсэн нэрлэгийн бүдүүвчийн бэлтгэл шатанд агаарын бүрэлдэхүүн хэсгүүдийг яагаад тусгай дарааллаар цэвэрлэдэгийг нөхнө үү.",
+        "segments": [
+          "1) Шүүлтүүрээр ",
+          {
+            "blankId": 0,
+            "options": [
+              "азотыг",
+              "аргоныг",
+              "тоос ба PM10/PM2.5-ийг"
+            ],
+            "correct": "тоос ба PM10/PM2.5-ийг"
+          },
+          " барьж цэвэрлэнэ.<br>2) NaOH уусмалаар нэвтрүүлэхэд `2NaOH + CO₂ → ` ",
+          {
+            "blankId": 1,
+            "options": [
+              "Na₂O + O₂",
+              "NaCl + H₂",
+              "Na₂CO₃ + H₂O"
+            ],
+            "correct": "Na₂CO₃ + H₂O"
+          },
+          " урвалаар CO₂-ийг барьж авна.<br>3) Силикагель эсвэл CaCl₂-оор нэвтрүүлж ",
+          {
+            "blankId": 2,
+            "options": [
+              "хүчилтөрөгчийг (O₂)",
+              "гелийг",
+              "усны уурыг (H₂O)"
+            ],
+            "correct": "усны уурыг (H₂O)"
+          },
+          " шингээсний дараа агаарыг шингэрүүлнэ."
+        ],
+        "explain": "Тоос → NaOH-аар CO₂ шингээх → CaCl₂-оор H₂O шингээх → Шингэрүүлэх (-200 °C) → Нэрэх (-196°, -186°, -183°).",
+        "inlineTheory": {
+          "title": "Бэлтгэл шатны хими",
+          "content": "• <b>CO₂ барих:</b> 2NaOH + CO₂ → Na₂CO₃ + H₂O<br>• <b>H₂O барих:</b> CaCl₂ / Силикагель"
+        },
+        "remediation": [
+          {
+            "q": "NaOH яагаад CO₂-ийг барьж чаддаг вэ?",
+            "opts": [
+              "Хөлдөөдөг тул",
+              "Суурь + Хүчлийн оксид → Давс + Ус урвалаар"
+            ],
+            "correct": 1,
+            "explain": "Химийн саармагжих урвал."
+          },
+          {
+            "q": "Агаарт Ar болон O₂-ийн буцлах цэг маш ойрхон (-186 °C vs -183 °C = 3°-ийн зөрүү) тул юу хэрэгтэй вэ?",
+            "opts": [
+              "Богино аяга",
+              "Олон тавцант урт хэсэгчилсэн нэрлэгийн цамхаг"
+            ],
+            "correct": 1,
+            "explain": "Нарийн ялгахад олон тавцан хэрэгтэй."
+          },
+          {
+            "q": "Энэ процессоор гаргаж авсан шингэн азот (-196 °C)-ыг юунд хэрэглэдэг вэ?",
+            "opts": [
+              "Гал түлэхэд",
+              "Анагаах ухаан, эд эс ба хүнсийг хурдан хөлдөөхөд"
+            ],
+            "correct": 1,
+            "explain": "Криоген хөлдөөгч."
+          },
+          {
+            "q": "Шингэрүүлэх үед даралтыг хэдэн атмосфер орчим өсгөдөг вэ?",
+            "opts": [
+              "~150–200 атм өндөр даралт",
+              "0.1 атм"
+            ],
+            "correct": 0,
+            "explain": "Өндөр даралт молекулуудыг ойртуулна."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "3. [9.4.1.1 • Сонгох] Зурагт үзүүлсэн ХҮЧИЛЛЭГ БОРОО ба ХҮЛЭМЖИЙН НӨЛӨӨНИЙ нэгдсэн бүдүүвчийг шинжлээд АЛЬ тайлбар нь шинжлэх ухааны хувьд бүрэн үндэслэлтэй вэ?",
+        "svg": "<svg viewBox=\"0 0 360 100\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"90\" y=\"20\" text-anchor=\"middle\" fill=\"#fda4af\" font-size=\"9.5\" font-weight=\"bold\">🌧️ ХҮЧИЛЛЭГ БОРОО</text>\n                  <text x=\"90\" y=\"38\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"8.5\">SO₂ + O₂ + H₂O → H₂SO₄</text>\n                  <text x=\"90\" y=\"54\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"8.5\">NO₂ + O₂ + H₂O → HNO₃</text>\n                  <text x=\"90\" y=\"74\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"8.5\">pH &lt; 5.6 → Ой, нуур, хөшөө</text>\n                  <line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"90\" stroke=\"#475569\" stroke-dasharray=\"3 2\"/>\n                  <text x=\"270\" y=\"20\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"9.5\" font-weight=\"bold\">🌡️ ХҮЛЭМЖИЙН НӨЛӨӨ</text>\n                  <text x=\"270\" y=\"38\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"8.5\">Нар (богино долгион) ↓</text>\n                  <text x=\"270\" y=\"54\" text-anchor=\"middle\" fill=\"#fb7185\" font-size=\"8.5\">Дулаан (ИУ туяа) ↑ → CO₂, CH₄ барина</text>\n                  <text x=\"270\" y=\"74\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"8.5\">Мөс хайлах, ган зуд, цөлжилт</text>\n                </svg>",
+        "options": [
+          "Хүчиллэг бороо нь SO₂, NOₓ чийгтэй урвалдаж хүчил үүсгэдэг орон нутгийн/бүсийн ХИМИЙН гэмтэл бол, хүлэмжийн нөлөө нь CO₂, CH₄ инфра улаан дулааныг барьж дэлхийн УУР АМЬСГАЛЫГ халаадаг",
+          "SO₂ нь дэлхийг дулааруулдаг цорын ганц хий",
+          "Хүчиллэг бороог зөвхөн CO₂ үүсгэж дэлхийг хөлдөөнө",
+          "Хүлэмжийн нөлөө ба хүчиллэг бороо хоёр яг ижил үзэгдэл"
+        ],
+        "correct": 0,
+        "explain": "Сурагчид ихэвчлэн хүчиллэг бороо ба хүлэмжийн нөлөөг хольж андуурдаг! Хүчиллэг бороо = SO₂, NOₓ → pH < 5.6 (орон нутаг/бүс); Хүлэмжийн нөлөө = CO₂, CH₄ → инфра улаан дулаан барих (дэлхийн уур амьсгал).",
+        "inlineTheory": {
+          "title": "Түгээмэл андуурлыг залруулах",
+          "content": "• <b>Хүчиллэг бороо:</b> SO₂, NOₓ (CO₂ биш!)<br>• <b>Хүлэмжийн нөлөө:</b> CO₂, CH₄ (SO₂ биш!)<br>• <b>Озоны цоорхой:</b> CFC (CO₂ биш!)"
+        },
+        "remediation": [
+          {
+            "q": "Хүлэмжийн нөлөө үүсгэдэг гол 2 хий аль нь вэ?",
+            "opts": [
+              "SO₂ ба Ar",
+              "CO₂ ба CH₄"
+            ],
+            "correct": 1,
+            "explain": "CO₂ ба CH₄ дулаан барина."
+          },
+          {
+            "q": "Хүчиллэг бороо үүсгэдэг гол 2 хий аль нь вэ?",
+            "opts": [
+              "SO₂ ба NOₓ",
+              "CH₄ ба O₂"
+            ],
+            "correct": 0,
+            "explain": "H₂SO₄ ба HNO₃ үүсгэнэ."
+          },
+          {
+            "q": "Хүчиллэг бороо озоны давхаргыг цоолдог уу?",
+            "opts": [
+              "Үгүй, озоныг зөвхөн CFC (фреон) задалдаг",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Тусдаа 3 өөр үзэгдэл!"
+          },
+          {
+            "q": "Эдгээр 2 асуудлыг хоёуланг нь зэрэг бууруулах шийдэл юу вэ?",
+            "opts": [
+              "Нүүрсийг илүү их түлэх",
+              "Нүүрс, нефтийн шаталтыг багасгаж сэргээгдэх эрчим хүчинд шилжих"
+            ],
+            "correct": 1,
+            "explain": "Шатдаг түлшийг орлуулах нь SO₂, NOₓ, CO₂ бүгдийг бууруулна!"
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "9.4.1.1",
+        "type": "match",
+        "text": "4. [9.4.1.1 • Харгалзуулах] Экологийн 4 том асуудлыг үүсгэгч хий ба шинжлэх ухааны шийдэлтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Хүчиллэг бороо (pH < 5.6)",
+            "right": "SO₂, NOₓ → Яндангийн CaCO₃ шүүлтүүр ба катализатор"
+          },
+          {
+            "left": "Дэлхийн дулаарал (Хүлэмж)",
+            "right": "CO₂, CH₄ → Нар, салхины эрчим хүч, мод тарих"
+          },
+          {
+            "left": "Усны эвтрофикаци (Замагжилт)",
+            "right": "NO₃⁻, PO₄³⁻ → Фосфатгүй угаалга, бордоог нормчлох"
+          },
+          {
+            "left": "Ундны усны нянгийн халдвар",
+            "right": "Бактери, вирус → Септик жорлон, хлор/озон/UV ариутгал"
+          }
+        ],
+        "explain": "Асуудал бүрийн шалтгаан нь өөр тул шийдэл бүр нь тодорхой хими/технологийн аргад тулгуурлана.",
+        "inlineTheory": {
+          "title": "Экологийн 4 матриц",
+          "content": "Асуудал → Химийн бодис → Шинжлэх ухааны шийдэл."
+        },
+        "remediation": [
+          {
+            "q": "Дэлхийн дулаарлыг бууруулахад яндан дээр CaCO₃ шүүлтүүр тавих нь хангалттай юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, CaCO₃ нь SO₂-ийг барьж харин CO₂ ялгаруулдаг тул CO₂-т сэргээгдэх эрчим хүч хэрэгтэй"
+            ],
+            "correct": 1,
+            "explain": "Шийдлийг зөв тааруулах чухал!"
+          },
+          {
+            "q": "Усанд фосфатгүй угаалгын нунтаг хэрэглэх нь аль асуудлыг шийдэх вэ?",
+            "opts": [
+              "Усны эвтрофикаци (замагжилт)",
+              "Агаарын угаарын хий"
+            ],
+            "correct": 0,
+            "explain": "Нуур цөөрмийг хамгаална."
+          },
+          {
+            "q": "Монгол Улс 2020-оод онд байгаль орчны ямар 2 том зорилтыг дэвшүүлсэн бэ?",
+            "opts": [
+              "Зөвхөн түүхий нүүрс нэмэх",
+              "«Тэрбум мод» үндэсний хөдөлгөөн ба сэргээгдэх эрчим хүч/цэвэр ус хамгаалал"
+            ],
+            "correct": 1,
+            "explain": "Тогтвортой хөгжлийн бодлого."
+          },
+          {
+            "q": "Энэ бүх асуудалд хувь хүн ямар хувь нэмэр оруулах вэ?",
+            "opts": [
+              "Ус ба эрчим хүч хэмнэх, хог ангилах, байгальд ээлтэй сонголт хийх",
+              "Юу ч хийхгүй"
+            ],
+            "correct": 0,
+            "explain": "Иргэн бүрийн оролцоо чухал."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "5. [9.4.1.1 • Сонгох] Зарим хотод усны нөөц хомсдох үед ДАЛАЙН ДАВСТАЙ УСЫГ цэнгэгжүүлэх (desalination) үйлдвэр ашигладаг. Далайн уснаас цэвэр ус гаргахад ямар 2 арга хэрэглэдэг вэ?",
+        "options": [
+          "Нэрэх арга (буцалгаж уурыг конденсацлах) болон Урвуу осмос (өндөр даралтаар мембранаар шүүх)",
+          "Хлоржуулах",
+          "Тунгаах",
+          "Зөвхөн элсэн шүүлтүүрээр шүүх (ууссан давс шүүгдэхгүй!)"
+        ],
+        "correct": 0,
+        "explain": "NaCl нь усанд ион байдлаар ууссан тул жирийн элс, цаасан шүүлтүүрээр ялгарахгүй! Зөвхөн нэрэх эсвэл урвуу осмосоор давсыг ялгана.",
+        "inlineTheory": {
+          "title": "Далайн усыг цэнгэгжүүлэх",
+          "content": "• <b>Элс/цаасан шүүлтүүр:</b> Ууссан NaCl-ийг барьж ЧАДАХГҮЙ.<br>• <b>Нэрэх / Урвуу осмос:</b> Цэвэр H₂O-ийг ялгана (их эрчим хүч шаардана)."
+        },
+        "remediation": [
+          {
+            "q": "Давстай усыг цаасан шүүлтүүрээр шүүхэд шүүгдэж гарсан ус давстай хэвээр байх уу?",
+            "opts": [
+              "Тийм, ууссан Na⁺ ба Cl⁻ ионууд нүхээр чөлөөтэй гарна",
+              "Үгүй, цэвэр ус гарна"
+            ],
+            "correct": 0,
+            "explain": "Ууссан давс шүүгдэхгүй."
+          },
+          {
+            "q": "Далайн усыг нэрж цэнгэгжүүлэх нь яагаад их зардалтай вэ?",
+            "opts": [
+              "Далайн ус ховор тул",
+              "Усыг ууршуулахад асар их дулаан/цахилгаан эрчим хүч шаардагддаг тул"
+            ],
+            "correct": 1,
+            "explain": "Эрчим хүч их орно."
+          },
+          {
+            "q": "Тиймээс Монгол шиг эх газрын оронд цэнгэг усны голыг хамгаалах нь ямар үнэ цэнэтэй вэ?",
+            "opts": [
+              "Хэрэггүй",
+              "Байгалийн бэлэн цэнгэг усаа хадгалах нь хамгийн хямд бөгөөд амин чухал"
+            ],
+            "correct": 1,
+            "explain": "Бэлэн нөөцөө хамгаалах."
+          },
+          {
+            "q": "Нэрсэн ус (H₂O) нь дотроо эрдэс давстай юу?",
+            "opts": [
+              "Маш их давстай",
+              "Үгүй, цэвэр H₂O тул ундны усанд бага хэмжээний эрдэс нэмдэг"
+            ],
+            "correct": 1,
+            "explain": "Унданд эрдсийн тэнцвэр хэрэгтэй."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "6. [9.4.1.1 • Сонгох] Улаанбаатарт зуны халуун өдрөөс өвлийн -30 °C жавартай шөнө хүртэл УУСГАГЧ АГААРЫН найрлага дахь хийнүүдийн алинд нь хамгийн их өөрчлөлт гардаг вэ?",
+        "options": [
+          "Хүчилтөрөгч өвөл 5% болж буурна",
+          "Аргон өвөл 20% болно",
+          "Усны уур (H₂O — хүйтэнд <0.1%, халуун чийгт ~3%) болон бохирдуулагчид (PM2.5, CO, SO₂); харин N₂ (78%) ба O₂ (21%) харьцаа тогтмол байна",
+          "Азот өвөл 95% болно"
+        ],
+        "correct": 2,
+        "explain": "Агаарын үндсэн N₂, O₂, Ar харьцаа тогтмол; харин усны уурын хэмжээ температур өсөх тусам ихэсдэг бөгөөд бохирдуулагчид өвөл ихэснэ.",
+        "inlineTheory": {
+          "title": "Ердийн агаарын хувьсамтгай хэсэг",
+          "content": "• <b>Тогтмол:</b> N₂ (78%), O₂ (21%), Ar (0.93%)<br>• <b>Хувьсах:</b> H₂O уур (T↑ бол ↑), CO₂ ба бохирдуулагчид"
+        },
+        "remediation": [
+          {
+            "q": "Хүйтэн өвлийн -30 °C агаарт усны уур яагаад маш бага байдаг вэ?",
+            "opts": [
+              "Ус байхгүй тул",
+              "Хүйтэн агаар их хэмжээний усны уур барьж чадахгүй (конденсац/цан болно)"
+            ],
+            "correct": 1,
+            "explain": "Өвөл агаар маш хуурай байдаг."
+          },
+          {
+            "q": "Тэгвэл яагаад өвөл хотын агаарын бохирдол (PM2.5) ихэсдэг вэ?",
+            "opts": [
+              "Галлагаа ба температурын инверсийн улмаас",
+              "Усны уураас"
+            ],
+            "correct": 0,
+            "explain": "Халаалтын утаа + инверс."
+          },
+          {
+            "q": "Далайн эргийн чийглэг хот ба Говь нутгийн агаарын гол ялгаа юу вэ?",
+            "opts": [
+              "Усны уурын (чийгшил) хувь",
+              "Азотын хувь"
+            ],
+            "correct": 0,
+            "explain": "Чийгшил их ялгаатай."
+          },
+          {
+            "q": "Хуурай агаар гэдэг нь ямар бүрэлдэхүүнийг хассан агаар вэ?",
+            "opts": [
+              "Зөвхөн усны уурыг (H₂O) хассан агаар",
+              "Хүчилтөрөгчийг хассан"
+            ],
+            "correct": 0,
+            "explain": "Усны уургүй агаар."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "9.4.1.1",
+        "type": "fill",
+        "text": "7. [9.4.1.1 • Нөхөх] Хот суурин газрын ундны уснаас гарах СААРАЛ УС ба БОХИР УСЫГ цэвэрлэж дахин ашиглах бүдүүвчийг нөхнө үү.",
+        "segments": [
+          "1) Шүршүүр, угаалтуурын саарал усыг элс-нүүрсээр шүүж ",
+          {
+            "blankId": 0,
+            "options": [
+              "цахилгаан станцын янданд",
+              "шууд ундны усанд",
+              "ногоон байгууламж, 00-д"
+            ],
+            "correct": "ногоон байгууламж, 00-д"
+          },
+          " дахин ашиглавал цэвэр ус 35% хэмнэгдэнэ.<br>2) Төв цэвэрлэх байгууламжийн биологийн шатанд ",
+          {
+            "blankId": 1,
+            "options": [
+              "хүчтэй хүчил",
+              "ашигтай бактери (идэвхт лаг)",
+              "газрын тос"
+            ],
+            "correct": "ашигтай бактери (идэвхт лаг)"
+          },
+          " органик бохирыг задлан цэвэрлэнэ.<br>3) Цэвэрлэсэн лагийг боловсруулж ",
+          {
+            "blankId": 2,
+            "options": [
+              "хуванцар",
+              "хорт хар тугалга",
+              "биохий (CH₄) ба бордоо"
+            ],
+            "correct": "биохий (CH₄) ба бордоо"
+          },
+          " гарган авч болно."
+        ],
+        "explain": "Орчин үеийн цэвэрлэх байгууламж нь усыг цэвэрлээд зогсохгүй лагаас биохий (эрчим хүч) гарган авдаг эргэлтийн эдийн засагт шилжиж байна.",
+        "inlineTheory": {
+          "title": "Эргэлтийн усны менежмент",
+          "content": "Ус цэвэршүүлэлт + Саарал ус + Лагаас биохий (CH₄) = <b>Тогтвортой хот</b>!"
+        },
+        "remediation": [
+          {
+            "q": "Биохий (CH₄)-г цэвэрлэх байгууламжид юунд ашиглаж болох вэ?",
+            "opts": [
+              "Үйлдвэрээ халаах, цахилгаан гаргахад",
+              "Гол руу цацахад"
+            ],
+            "correct": 0,
+            "explain": "Сэргээгдэх эрчим хүч."
+          },
+          {
+            "q": "Саарал усыг яагаад шүүхгүйгээр олон хоног хадгалж болохгүй вэ?",
+            "opts": [
+              "Хөлдөх тул",
+              "Доторх саван, органик үлдэгдэлд нян үржиж өмхийрөх тул"
+            ],
+            "correct": 1,
+            "explain": "Шүүж богино хугацаанд ашиглана."
+          },
+          {
+            "q": "Үйлдвэрийн химийн хортой усыг ахуйн бохирын шугам руу шууд нийлүүлбэл яах вэ?",
+            "opts": [
+              "Сайн цэвэрлэнэ",
+              "Төв цэвэрлэх байгууламжийн ашигтай бактерийг устгаж, голыг хордуулна"
+            ],
+            "correct": 1,
+            "explain": "Үйлдвэр урьдчилсан цэвэрлэгээ заавал хийх ёстой!"
+          },
+          {
+            "q": "Ус цэвэрлэгээнд агааржуулагч (аэраци) ямар үүрэгтэй вэ?",
+            "opts": [
+              "Ус хөлдөөх",
+              "Идэвхт лагийн бактери амьсгалах хүчилтөрөгч (O₂) өгөх"
+            ],
+            "correct": 1,
+            "explain": "Аэроб бактериуд O₂ хэрэглэнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "8. [9.4.1.1 • Сонгох] Хүчиллэг бороо ороход хөрсөн дэх усанд уусдаггүй ХӨНГӨНЦАГААНЫ (Al) нэгдлүүд уусаж, Al³⁺ ион хэлбэрээр гол руу урсан загасны заламгайг гэмтээдэг. Хүчил яагаад металлын нэгдлийг уусгадаг вэ?",
+        "options": [
+          "Хүчил нь шүлтлэг тул",
+          "Хөнгөнцагаан хий болдог тул",
+          "Хүчил (H⁺) нь хөрсний металлын оксид, гидроксидтой урвалд орж уусдаг давс (Al³⁺ ион) үүсгэдэг тул",
+          "Ус хөрсийг хөлдөөдөг тул"
+        ],
+        "correct": 2,
+        "explain": "Al(OH)₃ + 3H⁺ → Al³⁺ + 3H₂O урвалаар уусдаггүй хөнгөнцагааны нэгдэл уусаж, модны үндэс ба загасыг хордуулдаг нь хүчиллэг борооны далд аюул юм.",
+        "inlineTheory": {
+          "title": "Хүчиллэг борооны далд хохирол",
+          "content": "<b>pH↓ → Хөрсний хортой Al³⁺ уусаж чөлөөлөгдөнө → Ой ба загас үхнэ</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хөрсний pH хэвийн (6.5–7) үед Al³⁺ усанд амархан уусдаг уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, уусдаггүй хэлбэртээ аюулгүй байдаг"
+            ],
+            "correct": 1,
+            "explain": "Хүчиллэг орчинд л уусна."
+          },
+          {
+            "q": "Шохойн чулуу (CaCO₃) хөрсөнд цацахад энэ үзэгдлийг зогсоох уу?",
+            "opts": [
+              "Тийм, хүчлийг саармагжуулж pH-ийг өсгөнө",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "pH өсвөл Al³⁺ тунана."
+          },
+          {
+            "q": "Ой мод хатах нь зөвхөн навчийг түлснээс биш, үндэс нь Al³⁺-д хордож тэжээл (Ca²⁺, Mg²⁺) авч чадахгүй болсноос болдог уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм"
+            ],
+            "correct": 1,
+            "explain": "Хөрсний эрдэс угаагдана."
+          },
+          {
+            "q": "Энэ урвал 9.3.2.1 дэх ямар урвалтай холбогдож байна вэ?",
+            "opts": [
+              "Халах урвал",
+              "Оксид/суурь + Хүчил → Давс + Ус"
+            ],
+            "correct": 1,
+            "explain": "Суурилаг/амфотер нэгдэл хүчилд уусах."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "9. [9.4.1.1 • Сонгох] Үнэлгээний шийдэл: «Манай сумын гэр хорооллын 300 өрх нүүрснээс татгалзаж, харин зуны цагт бүгд худаг ба голын усаа хамгаалах цогц төлөвлөгөө» боловсруулахад АЛЬ ХОСОЛСОН ШИЙДЭЛ хамгийн шинжлэх ухаанч вэ?",
+        "options": [
+          "Ямар ч арга хэмжээ шаардлагагүй",
+          "Зөвхөн ундны усаа хлоржуулаад агаарыг тоохгүй байх",
+          "1) Өрхийн дулаалга + цахилгаан/сайжруулсан түлш (PM2.5, SO₂, CO бууруулна); 2) Худаг ба голын хамгаалалтын бүсэд септик жорлон + борооны ус хуримтлуулах (нитрат, нян, усны хомсдол бууруулна)",
+          "1) Нүүрсээ илүү их түлэх; 2) Бүх жорлонг голын эрэгт барих"
+        ],
+        "correct": 2,
+        "explain": "Агаар (дулаалга + цэвэр түлш) ба Ус (септик + борооны ус + хамгаалалтын бүс) хоёрыг хамтад нь шинжлэх ухааны үндэстэй төлөвлөх нь 9.4.1.1-ийн эцсийн зорилго юм.",
+        "inlineTheory": {
+          "title": "9.4.1 — Судалгаанд суурилсан шийдэл",
+          "content": "Агаар (PM2.5/SO₂/CO↓) + Ус (Нитрат/Нян↓, Хэмнэлт↑) = <b>Эрүүл орчин</b>."
+        },
+        "remediation": [
+          {
+            "q": "Гэр хороололд дулаалга сайжруулснаар яагаад ганцхан өрхийн биш бүх сумын агаар цэвэрших вэ?",
+            "opts": [
+              "Нөлөөлөхгүй",
+              "Өрх бүрийн түлшний хэрэглээ 30% багасахад нийт утаа 30% буурдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Нийлбэр үр дүн."
+          },
+          {
+            "q": "Худгийн дэргэдэх нүхэн жорлонг битүү септикээр солиход ямар бохирдуулагч зогсох вэ?",
+            "opts": [
+              "Гүний усны нитрат ба нянгийн бохирдол",
+              "Агаарын аргон"
+            ],
+            "correct": 0,
+            "explain": "Гүний ус цэвэршинэ."
+          },
+          {
+            "q": "Борооны усыг торхонд тосож хашааны ногоо услахад юу хэмнэх вэ?",
+            "opts": [
+              "Худгийн цэвэр ундны усыг",
+              "Агаарын азотыг"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр усны хэмнэлт."
+          },
+          {
+            "q": "9-р ангийн химийн мэдлэгээ ашиглан орон нутагтаа төсөл бичихэд юунд тулгуурлах ёстой вэ?",
+            "opts": [
+              "Бодит хэмжилт, ус-агаарын шинжилгээ ба химийн шинжлэх ухааны баримтад",
+              "Таамаглалд"
+            ],
+            "correct": 0,
+            "explain": "Шинжлэх ухааны үндэслэл."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "10. [9.4.1.1 • Сонгох] Заримдаа хүйтэн өвлийн хотын агаарт NO₂, нарны гэрэл, шатаагүй нүүрсустөрөгчид урвалд орж газрын гадаргуу орчимд ОЗОН (O₃) ба ФОТОХИМИЙН УТАА (Smog) үүсгэдэг. Стратосферийн (дээд) озон ба газрын (доод) озоны ялгаа юу вэ?",
+        "options": [
+          "Дээд давхаргын озон (15–35 км) нарны UV туяанаас биднийг хамгаалдаг АШИГТАЙ озон; харин газрын гадаргууд үүсэх озон нь амьсгалын замыг гэмтээдэг ХОРТОЙ ХОЁРДОГЧ БОХИРДУУЛАГЧ",
+          "Аль аль нь хортой",
+          "Газрын озон нь хүчилтөрөгчтэй адил амьсгалахад сайн",
+          "Аль аль нь зөвхөн ашигтай"
+        ],
+        "correct": 0,
+        "explain": "Химийн томьёо нь адил O₃ боловч байрлалаасаа хамаарч: Дээр = UV хамгаалагч («Good up high»); Газар дээр = NOₓ-аас үүссэн смогийн хортой хий («Bad nearby»).",
+        "inlineTheory": {
+          "title": "Озон (O₃) — Дээр vs Доор",
+          "content": "• <b>Стратосфер (25 км):</b> UV шүүнэ (Ашигтай)<br>• <b>Газрын гадаргуу (0 км):</b> NO₂ + Гэрэл → O₃ (Хортой смог!)"
+        },
+        "remediation": [
+          {
+            "q": "Газар дээрх O₃ яагаад хоёрдогч бохирдуулагч вэ?",
+            "opts": [
+              "Анхдагч тул",
+              "Яндангаас шууд гардаггүй, агаарт NO₂ ба нарны гэрлийн урвалаар үүсдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Фотохимийн урвалаар үүснэ."
+          },
+          {
+            "q": "Фотохимийн утаа (смог) аль үед илүү үүсдэг вэ?",
+            "opts": [
+              "Шөнө бороотойд",
+              "Машины хөдөлгөөн ихтэй, нарлаг өдөр"
+            ],
+            "correct": 1,
+            "explain": "Нарны гэрэл + NO₂ хэрэгтэй."
+          },
+          {
+            "q": "Дээд давхаргын озоныг ямар бодис задалдаг вэ?",
+            "opts": [
+              "N₂",
+              "CFC (фреон)"
+            ],
+            "correct": 1,
+            "explain": "Монреалийн протоколоор хориглосон."
+          },
+          {
+            "q": "Газрын озоныг бууруулахын тулд алийг нь багасгах ёстой вэ?",
+            "opts": [
+              "Усны уурыг",
+              "Авто машины NOₓ ба ууршимтгай нүүрсустөрөгч"
+            ],
+            "correct": 1,
+            "explain": "Анхдагч хийг бууруулах."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "9.4.1.1",
+        "type": "match",
+        "text": "11. [9.4.1.1 • Харгалзуулах] 9-р ангийн «Хими бидний амьдралд» нэгжийн 4 цогц асуудлыг шинжлэх ухааны зарчимтай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Ус цэвэршүүлэлт (Al₂(SO₄)₃ → Элс → Cl₂)",
+            "right": "Булингар тунгаах → Нарийн шүүх → Нян устгах шатлал"
+          },
+          {
+            "left": "Агаарын хэсэгчилсэн нэрлэг (-200 °C)",
+            "right": "Буцлах цэгийн ялгаагаар N₂ (-196°), Ar (-186°), O₂ (-183°) салгах"
+          },
+          {
+            "left": "Хүчиллэг бороо ба Элэгдэл",
+            "right": "SO₂/NOₓ → H₂SO₄/HNO₃ үүсгэж pH < 5.6 болох"
+          },
+          {
+            "left": "Хүлэмжийн нөлөө (Дэлхийн дулаарал)",
+            "right": "CO₂ ба CH₄ нь Дэлхийн инфра улаан дулааныг буцаан барих"
+          }
+        ],
+        "explain": "Ус цэвэршүүлэлт, агаарын нэрлэг, хүчиллэг бороо, хүлэмжийн нөлөө нь байгалийн ба үйлдвэрлэлийн химийн тулгуур сэдвүүд юм.",
+        "inlineTheory": {
+          "title": "9.4.1.1 — Нэгдсэн тойм",
+          "content": "Усны нөөц & Цэвэршүүлэлт + Агаарын найрлага & Нэрлэг + Бохирдлын урвал & Шийдэл."
+        },
+        "remediation": [
+          {
+            "q": "Агаарын хэсэгчилсэн нэрлэгт ашигладаг гол физик тогтмол юу вэ?",
+            "opts": [
+              "Буцлах температур",
+              "Хайлах өнгө"
+            ],
+            "correct": 0,
+            "explain": "Буцлах цэгийн зөрүү."
+          },
+          {
+            "q": "Ундны усыг цэвэршүүлсний дараа яагаад үнэр амтгүй байдаг вэ?",
+            "opts": [
+              "Хлор амт оруулдаг тул",
+              "Идэвхжүүлсэн нүүрс органик бодис ба үнэрийг шингээдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Нүүрсэн шүүлтүүрийн үүрэг."
+          },
+          {
+            "q": "Цэвэр бороо ба Хүчиллэг борооны pH-ийн зааг хэд вэ?",
+            "opts": [
+              "pH = 10",
+              "pH = 5.6"
+            ],
+            "correct": 1,
+            "explain": "pH < 5.6 бол хүчиллэг бороо."
+          },
+          {
+            "q": "Метан (CH₄) ба CO₂-ийн аль нь молекулын тоогоор дулаан барих чадвар өндөртэй вэ?",
+            "opts": [
+              "Метан (CH₄ — ~25 дахин хүчтэй)",
+              "CO₂"
+            ],
+            "correct": 0,
+            "explain": "CH₄ маш хүчтэй хүлэмжийн хий."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "9.4.1.1",
+        "type": "mcq",
+        "text": "12. [9.4.1.1 • Сонгох] Үнэлгээний нэгж 4 (Хими бидний амьдралд)-ийн нэгдсэн дүгнэлт: Сурагч хүрээлэн буй орчны бохирдлоос сэргийлэх шинжлэх ухааны үндэстэй санал дэвшүүлэхдээ ямар зарчмыг баримтлах вэ?",
+        "options": [
+          "Зөвхөн таамгаар ямар нэгэн бодис нэмэхийг санал болгоно",
+          "Байгалийн урвал ба хүний үйл ажиллагааг тусад нь салгана",
+          "Ус, агаарын найрлага ба бохирдуулагчдын химийн урвал, физик шинжид тулгуурлан эх үүсвэр дээр нь сэргийлэх (хэмнэлт, цэвэр технологи, шүүлтүүр, зөв хаягдал) шийдлийг баримтаар нотлон санал болгоно",
+          "Зөвхөн бохирдсоны дараа цэвэрлэнэ"
+        ],
+        "correct": 2,
+        "explain": "Шинжлэх ухааны үндэслэлтэй санал = Баримт (найрлага, pH, AQI) + Химийн/Физикийн механизм + Бодит сэргийлэлт ба технологийн шийдэл.",
+        "inlineTheory": {
+          "title": "9.4.1 — Эцсийн дүгнэлт",
+          "content": "<b>Мэдлэг (Ус, Агаар, Урвал) + Баримт + Тогтвортой шийдэл = Хариуцлагатай иргэн</b>."
+        },
+        "remediation": [
+          {
+            "q": "Дэлхийн цэнгэг усны хэдхэн хувь нь хүний шууд хэрэглээнд байдаг вэ?",
+            "opts": [
+              "50%",
+              "1%-иас бага (<1%)"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс хэмнэлт амин чухал."
+          },
+          {
+            "q": "Агаарын 99%-ийг бүрдүүлдэг 2 хий аль нь вэ?",
+            "opts": [
+              "CO₂ ба Ar",
+              "N₂ (78%) ба O₂ (21%)"
+            ],
+            "correct": 1,
+            "explain": "Үндсэн бүрэлдэхүүн."
+          },
+          {
+            "q": "Хүчиллэг бороо үүсэхээс сэргийлэх хамгийн үр дүнтэй арга юу вэ?",
+            "opts": [
+              "SO₂ ба NOₓ ялгарлыг шүүлтүүр, цэвэр эрчим хүчээр бууруулах",
+              "Бороог шүхрээр хаах"
+            ],
+            "correct": 0,
+            "explain": "Эх үүсвэрийг багасгах."
+          },
+          {
+            "q": "Энэ нэгжээр 9-р ангийн химийн бүх 4 үнэлгээний нэгж амжилттай дууслаа. Танд баяр хүргэе!",
+            "opts": [
+              "Ойлгоогүй",
+              "Бүрэн ойлголоо — цааш бататгана"
+            ],
+            "correct": 1,
+            "explain": "Амжилт хүсье!"
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "9-р анги: Хими бидний амьдралд (Үнэлгээний нэгж 4)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 48`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 48) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+
+const G95L1 = {
+  1: "<b>1-р шат (Механик шүүр):</b> Том тор ашиглан гол, нуурын уснаас мөчир, навч, чулуу, хуванцар хогийг ялгаж авна.",
+  2: "<b>2-р шат (Коагулянт Al₂(SO₄)₃ ба Тунгаагуур):</b> Хөвсөн нарийн шавар, булингарыг бөөгнөрүүлж том лаг болгон ёроолд нь тунгаана.",
+  3: "<b>3-р шат (Элс, Хайрга ба Идэвхжүүлсэн нүүрс):</b> Элс нь үлдсэн жижиг ширхгийг барина; идэвхжүүлсэн нүүрс нь адсорбцоор эвгүй үнэр, пестицидийг шингээнэ.",
+  4: "<b>4-р шат (Хлоржуулах / Озонжуулах / UV):</b> Өвчин үүсгэгч нян, вирусийг бүрэн устгаж ундны усны стандартад (MNS 0900) нийцүүлнэ."
+};
+function runG95Lab1(step) {
+  document.querySelectorAll('.g95l1-btn').forEach(b => b.className = 'g95l1-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-xs font-extrabold');
+  const a = document.getElementById('g95l1-' + step);
+  if (a) a.className = 'g95l1-btn p-2.5 rounded-2xl border-2 border-sky-500 bg-sky-50 text-xs font-extrabold';
+  document.getElementById('g95l1-out').innerHTML = G95L1[step] || '';
+}
+
+function runG95Lab2() {
+  const t = Number(document.getElementById('g95l2-temp').value);
+  document.getElementById('g95l2-tval').textContent = t + ' °C';
+  const n2 = t >= -196 ? '<span class="text-sky-300 font-bold">ХИЙ (дээрээс гарав)</span>' : '<span class="text-slate-400">Шингэн</span>';
+  const ar = t >= -186 ? '<span class="text-amber-300 font-bold">ХИЙ (дундаас гарав)</span>' : '<span class="text-slate-400">Шингэн</span>';
+  const o2 = t >= -183 ? '<span class="text-emerald-300 font-bold">ХИЙ (доороос ууршив)</span>' : '<span class="text-emerald-400 font-bold">Шингэн O₂ (доор үлдэв)</span>';
+  document.getElementById('g95l2-out').innerHTML = `<div>• <b>Азот (-196 °C):</b> ${n2} &nbsp;|&nbsp; • <b>Аргон (-186 °C):</b> ${ar} &nbsp;|&nbsp; • <b>Хүчилтөрөгч (-183 °C):</b> ${o2}</div>`;
+}
+
+const G95L3 = {
+  so2: "<div class='font-extrabold text-rose-300'>🌧️ Хүхрийн диоксид (SO₂) → Хүчиллэг бороо</div><div class='font-mono text-amber-300'>2SO₂ + O₂ → 2SO₃  |  SO₃ + H₂O → H₂SO₄</div><p class='text-slate-300'>ДЦС-ын нүүрснээс үүснэ. Нуурыг хүчиллэгжүүлж загас устгах, гантиг/төмрийг элэгдүүлэх, уушгийг цочроох аюултай.</p>",
+  nox: "<div class='font-extrabold text-amber-300'>🚗 Азотын оксидууд (NO, NO₂)</div><div class='font-mono text-sky-300'>N₂ + O₂ (хөдөлгүүр) → 2NO  |  4NO₂ + O₂ + 2H₂O → 4HNO₃</div><p class='text-slate-300'>Хүчиллэг бороо болон фотохимийн смог (газрын озон O₃) үүсгэнэ. Катализатор хөрвүүлэгчээр бууруулна.</p>",
+  ghg: "<div class='font-extrabold text-sky-300'>🌡️ Хүлэмжийн хийнүүд (CO₂, CH₄)</div><div class='font-mono text-emerald-300'>C + O₂ → CO₂  |  CH₄ + 2O₂ → CO₂ + 2H₂O</div><p class='text-slate-300'>Дэлхийгээс ойх инфра улаан дулааныг барьснаар уур амьсгалын дулаарал, цөлжилт, мөс хайлалтыг эрчимжүүлнэ.</p>",
+  co: "<div class='font-extrabold text-purple-300'>⚠️ Угаарын хий (CO)</div><div class='font-mono text-rose-300'>2C + O₂ (дутуу) → 2CO</div><p class='text-slate-300'>Өнгөгүй, үнэргүй. Цусны гемоглобинтой O₂-оос 200 дахин хурдан холбогдож хүчилтөрөгчийн дутагдалд оруулдаг.</p>"
+};
+function runG95Lab3(k) {
+  document.querySelectorAll('.g95l3-btn').forEach(b => b.className = 'g95l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('g95l3-' + k);
+  if (a) a.className = 'g95l3-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold';
+  document.getElementById('g95l3-out').innerHTML = G95L3[k] || '';
+}
+
+function calcG95Lab4() {
+  const sh = Number(document.getElementById('g95-sh').value);
+  const wc = Number(document.getElementById('g95-wc').value);
+  const tap = Number(document.getElementById('g95-tap').value);
+  document.getElementById('g95-shval').textContent = sh + ' мин';
+  document.getElementById('g95-wcval').textContent = wc + ' удаа';
+  const total = sh * 10 + wc * 9 + tap + 35; // +35 л хоол/цэвэрлэгээ
+  document.getElementById('g95l4-out').innerHTML = `Таны 1 өдрийн тооцоолсон хэрэглээ: <span class="text-emerald-700 text-lg">${total} литр/өдөр</span> (Жилд: ${(total * 365).toLocaleString()} л)`;
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "9-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "9-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "9-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runG95Lab1(1); runG95Lab2(); runG95Lab3('so2'); calcG95Lab4(); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

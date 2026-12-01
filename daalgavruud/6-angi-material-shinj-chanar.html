@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6-р анги: Материалын шинж чанар, металл ба металл биш</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .main-tab-btn.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- ШУУД ЛИНКЭЭР ОРСОН ҮЕД БҮРТГҮҮЛЭХ ХЭСЭГ -->
+  <div id="auth-guard-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-900/90 fixed inset-0 z-50 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mx-auto font-extrabold">
+          🧪
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+          6-р анги: Материалын шинж чанар
+        </h2>
+        <p class="text-xs text-slate-600">
+          Оноог таны нэр дээр хадгалахын тулд мэдээллээ оруулж эхэлнэ үү.
+        </p>
+      </div>
+
+      <div class="space-y-3 text-left">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Анги, бүлэг (Жишээ: 6а)</label>
+          <input id="direct-angi" type="text" placeholder="6а"
+            class="w-full rounded-xl border-2 border-slate-200 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-sky-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Сурагчийн овог, нэр</label>
+          <input id="direct-ner" type="text" placeholder="Б.Бат-Эрдэнэ"
+            class="w-full rounded-xl border-2 border-slate-200 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-sky-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">MOES имэйл хаяг</label>
+          <input id="direct-email" type="email" placeholder="ner@moes.edu.mn"
+            class="w-full rounded-xl border-2 border-slate-200 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-sky-600" />
+        </div>
+      </div>
+
+      <button onclick="submitDirectLogin()"
+        class="w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">
+        🚀 Даалгавар эхлүүлэх →
+      </button>
+
+      <div class="text-center pt-1">
+        <a href="../index.html" target="_top" class="text-xs font-bold text-slate-500 hover:text-sky-700">
+          ← Платформын нүүр хуудас руу очих
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ БА СУРАГЧИЙН МЭДЭЭЛЭЛ -->
+  <div class="bg-gradient-to-r from-sky-900 via-sky-800 to-indigo-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>6-р анги • Хими</span>
+          <span>•</span>
+          <span>СЗ: Х6.2а, Х6.2б</span>
+          <span>•</span>
+          <span>СҮД-6.2.1</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Материалын шинж чанар, металл ба металл биш
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Онол судлах → 2. Ажлын хуудас (4 түвшин) ажиллах → 3. Нэгдсэн дүнгээ хянах
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 24 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>📖</span>
+        <span>1. Онол</span>
+      </button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span>
+        <span>2. Ажлын хуудас</span>
+      </button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span>
+        <span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1-Р ХЭСЭГ: ОНОЛ -->
+    <section id="section-theory" class="space-y-6">
+      <!-- ИНТЕРАКТИВ ЛАБОРАТОРИ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-900 text-[11px] font-extrabold uppercase tracking-wider mb-1">
+              🔬 Интерактив туршилтын лаборатори
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Материалын шинж чанарыг туршиж харьцуулах
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setMatSim('copper')" id="mat-btn-copper"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-sky-600 text-white border-sky-600">
+              🔩 Зэс (Металл)
+            </button>
+            <button onclick="setMatSim('glass')" id="mat-btn-glass"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">
+              🪟 Шил (Металл биш)
+            </button>
+            <button onclick="setMatSim('cotton')" id="mat-btn-cotton"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">
+              🧽 Хөвөн даавуу
+            </button>
+            <button onclick="setMatSim('plastic')" id="mat-btn-plastic"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">
+              🧴 Хуванцар / Резин
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center bg-slate-50 rounded-2xl p-4 border border-slate-200">
+          <div class="flex justify-center">
+            <canvas id="material-canvas" width="250" height="155" class="rounded-xl bg-slate-900 border border-slate-700 shadow-inner"></canvas>
+          </div>
+          <div class="md:col-span-2 space-y-2">
+            <div id="mat-title" class="text-sm sm:text-base font-extrabold text-sky-800">
+              Зэс ба Төмөр (Металл материал)
+            </div>
+            <p id="mat-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Металл гялтганатай, бат бэх, давтагдаж утас ба хавтан болдог. Цахилгаан болон дулааныг маш сайн дамжуулдаг тул цахилгаан хэлхээнд чийдэнг тод асаана. Усыг өөртөө шингээхгүй, гэрэл нэвтрүүлэхгүй (тунгалаг бус).
+            </p>
+            <div id="mat-props" class="flex flex-wrap gap-2 pt-1">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">⚡ Цахилгаан: Сайн дамжуулна</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px] font-bold">💧 Ус: Шингээхгүй</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-bold">🔦 Гэрэл: Нэвтрүүлэхгүй</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ОНОЛ 1: ӨДӨР ТУТМЫН МАТЕРИАЛЫН ШИНЖ ЧАНАР -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center">1</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Өдөр тутмын материалын шинж чанар ба ангилал (Шалгуур 6.2.1.1)</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Бидний эргэн тойронд буй эд зүйлсийг хийсэн бодис буюу <b>материалыг</b> ажиглалт, туршилтын үр дүнд үндэслэн дараах гол физик шинж чанаруудаар нь ангилдаг:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-sky-900">💧 1. Ус шингээх ба ус тусгаарлах чанар</div>
+            <p class="text-slate-700 leading-relaxed">
+              • <b>Ус шингээдэг материал:</b> Хөвөн даавуу, бичгийн цаас, салфетка, хөвөн (сүвэрхэг бүтэцтэй тул усыг өөртөө татаж шингээнэ).<br>
+              • <b>Ус нэвтрүүлдэггүй (тусгаарлагч):</b> Резин, хуванцар, шил, металл (борооны цув, шүхэр, сав суулга хийнэ).
+            </p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-amber-900">🔦 2. Гэрэл нэвтрүүлэх чанар</div>
+            <p class="text-slate-700 leading-relaxed">
+              • <b>Тунгалаг (гэрэл бүрэн нэвтрүүлнэ):</b> Цэвэр шил, тунгалаг хуванцар, цэвэр ус.<br>
+              • <b>Хагас тунгалаг (гэрэл сарниулж нэвтрүүлнэ):</b> Бүрзгэр/сүүн шил, нимгэн цаас.<br>
+              • <b>Тунгалаг бус (гэрэл огт нэвтрүүлэхгүй):</b> Мод, төмөр, чулуу, зузаан картон.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-emerald-900">⚡ 3. Цахилгаан ба дулаан дамжуулах чанар</div>
+            <p class="text-slate-700 leading-relaxed">
+              • <b>Дамжуулагч:</b> Металлууд (мөнгө, зэс, хөнгөн цагаан, төмөр) дулаан ба цахилгааныг маш сайн дамжуулна.<br>
+              • <b>Тусгаарлагч:</b> Хуванцар, резин, мод, шил, агаар нь дулаан ба цахилгааныг муу дамжуулна.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">🔨 4. Бат бэх, уян хатан ба хэврэг чанар</div>
+            <p class="text-slate-700 leading-relaxed">
+              • <b>Уян хатан:</b> Резин, зарим хуванцар (татахад сунаж, тавихад буцаад хэвэндээ орно).<br>
+              • <b>Бат бэх / Хэврэг:</b> Төмөр, ган маш бат бэх бол шил, шаазан, нүүрс нь цохиход хагарч бутардаг <b>хэврэг</b> шинжтэй.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ОНОЛ 2: МЕТАЛЛ БА МЕТАЛЛ БИШ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center">2</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Металл ба Металл бишийн физикийн шинж чанар (Шалгуур 6.2.1.2)</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Химийн элементүүд болон тэдгээрээс тогтох энгийн бодисуудыг физикийн шинж чанарт нь үндэслэн <b>Металл</b> ба <b>Металл биш</b> гэж 2 үндсэн бүлэгт ангилна.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3 rounded-tl-xl">Шинж чанар</th>
+                <th class="p-3 text-sky-300">🔩 Металл</th>
+                <th class="p-3 rounded-tr-xl text-amber-300">🧪 Металл биш</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 border border-slate-200">
+              <tr class="bg-white">
+                <td class="p-3 font-extrabold text-slate-800">Төлөв (20°C-д)</td>
+                <td class="p-3">Бүгд <b>хатуу</b> төлөвт оршино (Зөвхөн <b>мөнгөн ус</b> шингэн).</td>
+                <td class="p-3"><b>Хатуу</b> (нүүрстөрөгч, хүхэр), <b>шингэн</b> (бром), <b>хий</b> (хүчилтөрөгч, азот, устөрөгч) 3 төлөвт оршино.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-extrabold text-slate-800">Гялтгана</td>
+                <td class="p-3">Өвөрмөц <b>металл гялтганатай</b> (гэрэл сайн ойлгоно).</td>
+                <td class="p-3">Ихэнх нь <b>гялтганагүй, бүүдгэр</b> (онцгой: иод, бал чулуу бага зэрэг гялтганана).</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-extrabold text-slate-800">Уян ба давтагдах чанар</td>
+                <td class="p-3"><b>Давтагдаж сунана</b>, нимгэн хавтан, нарийн утас болгож болно.</td>
+                <td class="p-3">Хатуу металл бишүүд <b>хэврэг</b> тул алхаар цохиход үйрч бутарна.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-extrabold text-slate-800">Цахилгаан ба дулаан дамжуулах</td>
+                <td class="p-3">Цахилгаан ба дулааныг <b>маш сайн дамжуулна</b>.</td>
+                <td class="p-3">Цахилгаан ба дулааныг <b>муу дамжуулна / тусгаарлагч</b> (онцгой: бал чулуу цахилгаан дамжуулна).</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-extrabold text-slate-800">Бат бэх ба хайлах цэг</td>
+                <td class="p-3">Ихэвчлэн <b>бат бэх, хүнд</b>, хайлах цэг өндөр.</td>
+                <td class="p-3">Бат бэх чанар сул, <b>хөнгөн</b>, хайлах цэг харьцангуй нам.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-extrabold text-slate-800">Түгээмэл жишээ</td>
+                <td class="p-3">Төмөр (Fe), Зэс (Cu), Хөнгөн цагаан (Al), Алт (Au), Мөнгө (Ag), Цайр (Zn).</td>
+                <td class="p-3">Нүүрстөрөгч (C), Хүхэр (S), Хүчилтөрөгч (O), Азот (N), Устөрөгч (H), Фосфор (P).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ОНОЛ 3: ШИНЖ ЧАНАРТ ҮНДЭСЛЭН ХЭРЭГЛЭЭГ ТОДОРХОЙЛОХ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center">3</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Материалын шинж чанарт үндэслэн хэрэглээг сонгох</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-extrabold text-slate-900">🍳 Хайруулын таваг</div>
+            <p class="text-slate-700">Их биеийг <b>дулаан сайн дамжуулдаг металлаар</b>, бариулыг гар түлэхгүйн тулд <b>дулаан тусгаарлагч хуванцар/модоор</b> хийнэ.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-extrabold text-slate-900">🔌 Цахилгаан утас</div>
+            <p class="text-slate-700">Дотор гол утсыг <b>цахилгаан сайн дамжуулдаг зэсээр</b>, гадуур бүрээсийг тогонд цохиулахгүйн тулд <b>тусгаарлагч резин/хуванцраар</b> хийнэ.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-extrabold text-slate-900">🪟 Цонх ба Хүлэмж</div>
+            <p class="text-slate-700">Нарны гэрлийг чөлөөтэй оруулахын тулд <b>гэрэл нэвтрүүлдэг тунгалаг шил</b> эсвэл тунгалаг хальс ашиглана.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-extrabold text-slate-900">☂️ Шүхэр ба Алчуур</div>
+            <p class="text-slate-700">Шүхрийг <b>ус тусгаарлагч</b> материалаар, харин гар нүүр арчих алчуурыг <b>ус сайн шингээдэг</b> хөвөн даавуугаар хийнэ.</p>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end">
+          <button onclick="switchMainTab('worksheet')"
+            class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Онолтой танилцлаа → Ажлын хуудас (I–IV түвшин) ажиллах →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Р ХЭСЭГ: АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Ажиглалт ба Шинж чанар</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 6 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Туршилт ба Дамжуулалт</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 6 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Эрэмбэ ба Харьцуулалт</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 6 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Хэрэглээ ба Танил бус</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 6 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 6 ДААЛГАВАР
+              </span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 6</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 6 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг Google Sheets рүү илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 24</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 24</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Түвшин тус бүрийн сүүлийн шинэчилсэн оноо
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            24 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Ажиглалт ба Шинж чанар",
+      title: "Ажиглалтаар материалыг ангилах ба Металл, металл бишийн шинжийг тоочих",
+      criteria: "Шалгуур 6.2.1.1 (I) & 6.2.1.2 (I): Ажиглалтын үр дүнд өгсөн материалыг ангилах; металл, металл бишийн түгээмэл шинж чанар (төлөв, гялтгана, уян чанар, бат бэх зэрэг)-ыг тоочих.",
+      questions: [
+        {
+          id: "I_1",
+          type: "mcq",
+          text: "1. [Сонгох] Ширээн дээр тавьсан 3 материалын ажиглалтын шинжийг зөв дарааллаар тодорхойлсон хувилбарыг сонгоно уу.",
+          svg: `<svg viewBox="0 0 360 92" class="w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="20" y="22" width="85" height="54" rx="8" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+                  <line x1="32" y1="32" x2="55" y2="62" stroke="#bae6fd" stroke-width="2"/>
+                  <text x="62" y="15" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">1. Цэвэр шил</text>
+                  <rect x="138" y="22" width="85" height="54" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                  <text x="180" y="53" text-anchor="middle" fill="#334155" font-size="10" font-weight="bold">Сүвэрхэг</text>
+                  <text x="180" y="15" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">2. Хөвөн даавуу</text>
+                  <path d="M262 49 Q298 25 334 49 Q298 73 262 49 Z" fill="#f59e0b" stroke="#fde047" stroke-width="2"/>
+                  <text x="298" y="15" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="bold">3. Резин тууз</text>
+                </svg>`,
+          options: [
+            "1-Гэрэл нэвтрүүлнэ, 2-Ус шингээнэ, 3-Уян хатан",
+            "1-Ус шингээнэ, 2-Гэрэл нэвтрүүлнэ, 3-Хэврэг",
+            "1-Тунгалаг бус, 2-Металл гялтганатай, 3-Ус шингээнэ",
+            "1-Уян хатан, 2-Бат бэх хатуу, 3-Гэрэл нэвтрүүлнэ"
+          ],
+          correct: 0,
+          explain: "Цэвэр шил тунгалаг тул гэрэл нэвтрүүлнэ, хөвөн даавуу усыг сайн шингээнэ, резин сунаж буцаад хэвэндээ ордог тул уян хатан шинжтэй.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Ажиглалтаар материалын шинжийг таних",
+            content: "• <b>Шил:</b> Тунгалаг, гэрэл сайн нэвтрүүлнэ, ус шингээхгүй.<br>• <b>Хөвөн даавуу:</b> Зөөлөн, сүвэрхэг тул усыг өөртөө сайн шингээнэ.<br>• <b>Резин:</b> Татахад сунаж, тавихад хэвэндээ ордог <b>уян хатан</b> шинжтэй."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Цэвэр шил гэрлийг яаж нэвтрүүлдэг вэ?", options: ["Бүрэн нэвтрүүлнэ (тунгалаг)", "Огт нэвтрүүлэхгүй"], correct: 0, explain: "Цэвэр шил гэрлийг бүрэн нэвтрүүлдэг тунгалаг материал." },
+            { type: "mcq", text: "Нөхөх 2: Хөвөн даавуу ба бичгийн цаасны гол шинж аль нь вэ?", options: ["Ус сайн шингээдэг", "Металл гялтганатай"], correct: 0, explain: "Хөвөн ба цаас усыг сайн шингээнэ." },
+            { type: "mcq", text: "Нөхөх 3: Татахад сунаж, тавихад буцаад анхны хэлбэртээ ордог шинжийг юу гэх вэ?", options: ["Уян хатан чанар", "Хэврэг чанар"], correct: 0, explain: "Үүнийг уян хатан чанар гэнэ." },
+            { type: "mcq", text: "Нөхөх 4: Доорх материалуудын аль нь ус шингээхгүй вэ?", options: ["Гялгар уут (хуванцар)", "Цаасан алчуур"], correct: 0, explain: "Хуванцар усыг шингээхгүй тусгаарлана." }
+          ]
+        },
+        {
+          id: "I_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Материалын физик шинж чанарыг тохирох жишээтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Ус шингээдэг материал", right: "Цаасан салфетка ба хөвөн алчуур" },
+            { left: "Ус нэвтрүүлдэггүй материал", right: "Резинэн гутал ба гялгар уут" },
+            { left: "Тунгалаг бус материал", right: "Модон хаалга ба төмөр хавтан" },
+            { left: "Хэврэг материал", right: "Шаазан аяга ба шилэн стакан" }
+          ],
+          explain: "Салфетка ус шингээнэ, резин ус нэвтрүүлэхгүй, мод гэрэл нэвтрүүлэхгүй (тунгалаг бус), шаазан унавал хагардаг (хэврэг).",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Материалын 4 шинж чанар",
+            content: "• <b>Ус шингээдэг:</b> Салфетка, хөвөн.<br>• <b>Ус нэвтрүүлдэггүй:</b> Резин, хуванцар.<br>• <b>Тунгалаг бус:</b> Гэрэл нэвтрүүлдэггүй мод, төмөр.<br>• <b>Хэврэг:</b> Цохиход хагардаг шаазан, шил."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Резинэн гутал ямар шинж чанартай вэ?", options: ["Ус нэвтрүүлдэггүй", "Ус сайн шингээдэг"], correct: 0, explain: "Резин ус нэвтрүүлдэггүй тул гутал хийдэг." },
+            { type: "mcq", text: "Нөхөх 2: Гэрэл огт нэвтрүүлдэггүй материалыг юу гэж нэрлэдэг вэ?", options: ["Тунгалаг бус", "Тунгалаг"], correct: 0, explain: "Гэрэл нэвтрүүлдэггүй бол тунгалаг бус материал гэнэ." },
+            { type: "mcq", text: "Нөхөх 3: Шаазан аяга чулуун дээр унахад хагардаг нь ямар шинж вэ?", options: ["Хэврэг чанар", "Уян хатан чанар"], correct: 0, explain: "Цохилтод хагарч бутардаг бол хэврэг шинжтэй." },
+            { type: "mcq", text: "Нөхөх 4: Асгарсан усыг юугаар арчиж шингээж авах вэ?", options: ["Хөвөн даавуугаар", "Төмөр хавтангаар"], correct: 0, explain: "Хөвөн даавуу ус сайн шингээдэг." }
+          ]
+        },
+        {
+          id: "I_3",
+          type: "fill",
+          text: "3. [Нөхөх] Металлын түгээмэл шинж чанаруудыг зөв үгээр нөхөж гүйцээнэ үү.",
+          segments: [
+            "Металлууд нь тасалгааны температурт ихэвчлэн ",
+            { blankId: 0, options: ["хатуу", "хийн", "уур"], correct: "хатуу" },
+            " төлөвт оршдог, гадаргуу нь өвөрмөц ",
+            { blankId: 1, options: ["гялтганатай", "бүүдгэр", "тунгалаг"], correct: "гялтганатай" },
+            " бөгөөд алхаар давтахад хагарч бутрахгүй ",
+            { blankId: 2, options: ["давтагдаж сунадаг", "үйрч унадаг", "уусдаг"], correct: "давтагдаж сунадаг" },
+            " бат бэх шинжтэй."
+          ],
+          explain: "Металл нь хатуу төлөвтэй, металл гялтганатай, бат бэх бөгөөд давтагдаж сунадаг шинжтэй.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Металлын түгээмэл шинж чанар",
+            content: "Металл нь <b>хатуу</b> төлөвтэй (мөнгөн уснаас бусад нь), <b>гялтганатай</b>, <b>бат бэх</b> бөгөөд <b>давтагдаж сунадаг</b> уян шинжтэй."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Бараг бүх металл тасалгааны температурт ямар төлөвт оршдог вэ?", options: ["Хатуу", "Хий"], correct: 0, explain: "Зөвхөн мөнгөн ус шингэн, бусад бүх металл хатуу байдаг." },
+            { type: "mcq", text: "Нөхөх 2: Шинэхэн зүссэн төмөр, алт, зэсийн гадаргуу ямар харагддаг вэ?", options: ["Гялтганатай", "Бүүдгэр тоос шиг"], correct: 0, explain: "Металлууд гялтганасан гадаргуутай." },
+            { type: "mcq", text: "Нөхөх 3: Металлыг алхаар давтахад яах вэ?", options: ["Хавтан болж сунана", "Шил шиг хагарна"], correct: 0, explain: "Металл давтагдаж сунадаг." },
+            { type: "mcq", text: "Нөхөх 4: Барилгын тулгуур баганыг яагаад ган төмрөөр хийдэг вэ?", options: ["Бат бэх тул", "Хэврэг тул"], correct: 0, explain: "Металл маш бат бэх шинжтэй." }
+          ]
+        },
+        {
+          id: "I_4",
+          type: "mcq",
+          text: "4. [Сонгох] Металл биш элементүүдийн түгээмэл физик шинж чанарыг зөв тоочсон мөрийг олно уу.",
+          options: [
+            "Хатуу, шингэн, хий 3 төлөвт оршдог; гялтганагүй бүүдгэр; хатуу нь хэврэг",
+            "Бүгд хатуу төлөвтэй; гялтганатай; давтагдаж утас болдог",
+            "Зөвхөн шингэн төлөвтэй; маш бат бэх; гэрэл нэвтрүүлдэг",
+            "Бүгд металл гялтганатай; цахилгаан маш сайн дамжуулдаг"
+          ],
+          correct: 0,
+          explain: "Металл бишүүд нь 3 төлөвт орших ба гялтганагүй бүүдгэр, хатуу нь хэврэг бутардаг шинжтэй.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Металл бишийн түгээмэл шинж чанар",
+            content: "Металл бишүүд нь:<br>1. <b>Хатуу, шингэн, хий 3 төлөвт</b> оршино.<br>2. Ихэнх нь <b>гялтганагүй, бүүдгэр</b>.<br>3. Хатуу төлөвтэй нь <b>хэврэг</b> (цохивол үйрч бутарна)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хүчилтөрөгч, азот, устөрөгч ямар төлөвт орших металл бишүүд вэ?", options: ["Хийн төлөв", "Хатуу төлөв"], correct: 0, explain: "Эдгээр нь агаарын найрлага дахь хийн төлөвийн металл бишүүд." },
+            { type: "mcq", text: "Нөхөх 2: Нүүрс ба хүхрийг алхаар цохиход яах вэ?", options: ["Хэврэг тул үйрч бутарна", "Нарийн утас болж сунана"], correct: 0, explain: "Хатуу металл бишүүд хэврэг шинжтэй." },
+            { type: "mcq", text: "Нөхөх 3: Хүхрийн гадаргуу металл шиг гялтганадаг уу?", options: ["Үгүй, гялтганагүй бүүдгэр", "Тийм, толь шиг гялтганана"], correct: 0, explain: "Металл бишүүд гялтганагүй байдаг." },
+            { type: "mcq", text: "Нөхөх 4: Металл биш хэдэн төлөвт оршдог вэ?", options: ["Хатуу, шингэн, хий 3 төлөвт", "Зөвхөн хатуу төлөвт"], correct: 0, explain: "Металл бишүүд 3 төлөвт гурвууланд нь оршдог." }
+          ]
+        },
+        {
+          id: "I_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Өдөр тутам тааралддаг дараах бодисуудыг Металл ба Металл бишээр нь ангилж харгалзуулна уу.",
+          pairs: [
+            { left: "Зэс утас ба Хөнгөн цагаан халбага", right: "Металл (гялтганатай, бат бэх, уян)" },
+            { left: "Алтан бөгж ба Төмөр хадаас", right: "Металл (давтагддаг, хатуу)" },
+            { left: "Шар хүхэр ба Хар нүүрс", right: "Металл биш (гялтганагүй, хэврэг)" },
+            { left: "Агаар дахь хүчилтөрөгч ба азот", right: "Металл биш (хийн төлөвт оршино)" }
+          ],
+          explain: "Зэс, хөнгөн цагаан, алт, төмөр нь металл; хүхэр, нүүрс, хүчилтөрөгч, азот нь металл биш юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Металл ба Металл бишийн жишээ",
+            content: "• <b>Металл:</b> Төмөр, зэс, хөнгөн цагаан, алт, мөнгө.<br>• <b>Металл биш:</b> Нүүрстөрөгч (нүүрс), хүхэр, хүчилтөрөгч, азот, устөрөгч."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хөнгөн цагаан ба зэс аль ангилалд багтах вэ?", options: ["Металл", "Металл биш"], correct: 0, explain: "Хөнгөн цагаан ба зэс бол металл." },
+            { type: "mcq", text: "Нөхөх 2: Хүхэр ба нүүрс аль ангилалд багтах вэ?", options: ["Металл биш", "Металл"], correct: 0, explain: "Хүхэр ба нүүрс бол металл биш." },
+            { type: "mcq", text: "Нөхөх 3: Алт ба мөнгө ямар шинжтэй вэ?", options: ["Металл (гялтганатай, давтагддаг)", "Металл биш (хэврэг)"], correct: 0, explain: "Алт ба мөнгө нь үнэт металлууд юм." },
+            { type: "mcq", text: "Нөхөх 4: Хүчилтөрөгч яагаад металл биш вэ?", options: ["Хийн төлөвтэй, металлын шинжгүй тул", "Гялтганадаг тул"], correct: 0, explain: "Хүчилтөрөгч бол хийн төлөвийн металл биш." }
+          ]
+        },
+        {
+          id: "I_6",
+          type: "fill",
+          text: "6. [Нөхөх] Гэрэл нэвтрүүлэх чанараар нь материалыг ангилсан өгүүлбэрийг нөхнө үү.",
+          segments: [
+            "Гэрлийг бүрэн нэвтрүүлдэг цэвэр шилийг ",
+            { blankId: 0, options: ["тунгалаг", "тунгалаг бус", "хагас тунгалаг"], correct: "тунгалаг" },
+            " материал, гэрлийг бүдэг сарниулж нэвтрүүлдэг нимгэн цаасыг ",
+            { blankId: 1, options: ["хагас тунгалаг", "тунгалаг", "гялтганатай"], correct: "хагас тунгалаг" },
+            ", харин гэрлийг огт нэвтрүүлдэггүй модыг ",
+            { blankId: 2, options: ["тунгалаг бус", "тунгалаг", "уян хатан"], correct: "тунгалаг бус" },
+            " материал гэнэ."
+          ],
+          explain: "Гэрэл бүрэн нэвтэрвэл тунгалаг, хагас сарнивал хагас тунгалаг, огт нэвтрэхгүй бол тунгалаг бус гэнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Гэрэл нэвтрүүлэх 3 зэрэг",
+            content: "1. <b>Тунгалаг:</b> Цэвэр шил, цэвэр ус.<br>2. <b>Хагас тунгалаг:</b> Нимгэн цаас, бүрзгэр шил.<br>3. <b>Тунгалаг бус:</b> Мод, төмөр, чулуу."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Бүрзгэр буюу сүүн шил ямар материалд орох вэ?", options: ["Хагас тунгалаг", "Тунгалаг бус"], correct: 0, explain: "Гэрлийг сарниулж нэвтрүүлдэг тул хагас тунгалаг." },
+            { type: "mcq", text: "Нөхөх 2: Төмөр хавтангийн цаана асаасан гар чийдэнгийн гэрэл харагдах уу?", options: ["Үгүй, төмөр бол тунгалаг бус", "Тийм, бүрэн харагдана"], correct: 0, explain: "Төмөр гэрэл нэвтрүүлэхгүй." },
+            { type: "mcq", text: "Нөхөх 3: Цэвэр усаар дүүргэсэн шилэн аяганы цаадах бичиг харагддаг нь ямар шинж вэ?", options: ["Ус ба шил хоёулаа тунгалаг тул", "Ус гялтганадаг тул"], correct: 0, explain: "Хоёулаа гэрэл нэвтрүүлдэг тунгалаг." },
+            { type: "mcq", text: "Нөхөх 4: Зузаан модон самбар ямар материал вэ?", options: ["Тунгалаг бус", "Тунгалаг"], correct: 0, explain: "Мод гэрэл нэвтрүүлэхгүй." }
+          ]
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Туршилт ба Дамжуулалт",
+      title: "Туршилтын үр дүнгээр материалыг ангилах ба Дамжуулах чанар",
+      criteria: "Шалгуур 6.2.1.1 (II) & 6.2.1.2 (II): Туршилтын үр дүнд материалыг ус шингээх, гэрэл нэвтрүүлэх, цахилгаан, дулаан дамжуулах чанараар нь ангилах; металл, металл бишийн шинжийг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1",
+          type: "mcq",
+          text: "1. [Сонгох] Зурагт үзүүлсэн цахилгаан хэлхээний А ба Б хавчаарын хооронд 4 өөр биет холбож туршихад Төмөр хадаас ба Хөнгөн цагаан халбага холбоход чийдэн асаж, Модон савх ба Хуванцар шугам холбоход чийдэн ассангүй. Энэ туршилтын зөв ангилал аль нь вэ?",
+          svg: `<svg viewBox="0 0 360 95" class="w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="30" y="30" width="38" height="35" rx="4" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+                  <text x="49" y="51" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Зай</text>
+                  <line x1="68" y1="38" x2="145" y2="38" stroke="#fbbf24" stroke-width="2.5"/>
+                  <circle cx="145" cy="38" r="5" fill="#fbbf24"/>
+                  <text x="145" y="27" text-anchor="middle" fill="#fde047" font-size="9" font-weight="bold">А</text>
+                  <rect x="152" y="33" width="60" height="10" rx="3" fill="#34d399"/>
+                  <text x="182" y="23" text-anchor="middle" fill="#a7f3d0" font-size="8.5">Турших биет</text>
+                  <circle cx="218" cy="38" r="5" fill="#fbbf24"/>
+                  <text x="218" y="27" text-anchor="middle" fill="#fde047" font-size="9" font-weight="bold">Б</text>
+                  <line x1="218" y1="38" x2="290" y2="38" stroke="#fbbf24" stroke-width="2.5"/>
+                  <circle cx="290" cy="48" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+                  <text x="290" y="51" text-anchor="middle" fill="#78350f" font-size="8" font-weight="bold">Чийдэн</text>
+                  <polyline points="290,62 290,78 49,78 49,65" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                </svg>`,
+          options: [
+            "Төмөр ба хөнгөн цагаан нь цахилгаан дамжуулагч (металл), мод ба хуванцар нь цахилгаан тусгаарлагч",
+            "Төмөр ба хөнгөн цагаан нь цахилгаан тусгаарлагч, мод ба хуванцар нь дамжуулагч",
+            "Бүх материал цахилгаан дамжуулдаг, зөвхөн чийдэн шатсан",
+            "Мод ба хуванцар нь уян хатан тул чийдэн ассан"
+          ],
+          correct: 0,
+          explain: "Чийдэн ассан бол гүйдэл гүйсэн буюу цахилгаан дамжуулагч (металл), асаагүй бол цахилгаан тусгаарлагч материал юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Цахилгаан хэлхээний туршилт",
+            content: "Хэлхээнд холбоход чийдэн асаж байвал тухайн материал <b>цахилгаан дамжуулагч</b> (жишээ нь металлууд), чийдэн асахгүй бол <b>цахилгаан тусгаарлагч</b> (мод, хуванцар, резин, шил) байна."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хэлхээнд холбоход чийдэн ассан бол тэр биет ямар шинжтэй вэ?", options: ["Цахилгаан дамжуулагч", "Цахилгаан тусгаарлагч"], correct: 0, explain: "Гүйдэл дамжуулсан тул чийдэн ассан." },
+            { type: "mcq", text: "Нөхөх 2: Хуванцар шугам холбоход чийдэн яагаад асаагүй вэ?", options: ["Хуванцар цахилгаан дамжуулдаггүй тусгаарлагч тул", "Хуванцар хайлсан тул"], correct: 0, explain: "Хуванцар бол цахилгаан тусгаарлагч." },
+            { type: "mcq", text: "Нөхөх 3: Аль бүлгийн материалууд цахилгааныг хамгийн сайн дамжуулдаг вэ?", options: ["Металлууд (зэс, төмөр, хөнгөн цагаан)", "Мод ба резин"], correct: 0, explain: "Металлууд цахилгаан сайн дамжуулдаг." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв А ба Б хавчаарт зэс түлхүүр холбовол чийдэн асах уу?", options: ["Тийм, зэс бол металл тул асна", "Үгүй, асахгүй"], correct: 0, explain: "Зэс цахилгаан маш сайн дамжуулна." }
+          ]
+        },
+        {
+          id: "II_2",
+          type: "match",
+          text: "2. [Харгалзуулах] 4 өөр туршилтын ажиглалтын үр дүнг материалын зөв ангилалтай харгалзуулна уу.",
+          pairs: [
+            { left: "Устай аяганд дүрэхэд усны түвшин багасч материал норсон", right: "Ус шингээдэг материал" },
+            { left: "Гар чийдэн тусгахад цаад талын хананд гэрэл туссан", right: "Гэрэл нэвтрүүлдэг (тунгалаг) материал" },
+            { left: "Нэг үзүүрийг халуун усанд хийхэд нөгөө үзүүр нь хурдан халсан", right: "Дулаан сайн дамжуулдаг материал" },
+            { left: "Цахилгаан хэлхээнд холбоход чийдэн асаагүй", right: "Цахилгаан тусгаарлагч материал" }
+          ],
+          explain: "Туршилт бүрийн бодит ажиглалтаас тухайн материалын шинж чанарыг тодорхойлно.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Туршилтын үр дүнг тайлах",
+            content: "• Ус багасвал → <b>Ус шингээдэг</b>.<br>• Гэрэл цаана нь тусвал → <b>Гэрэл нэвтрүүлдэг</b>.<br>• Нөгөө үзүүр нь хурдан халвал → <b>Дулаан дамжуулагч</b>.<br>• Чийдэн асахгүй бол → <b>Цахилгаан тусгаарлагч</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аягатай ус руу хөвөн хийхэд ус багассан нь юуг харуулах вэ?", options: ["Хөвөн ус шингээдэг болохыг", "Ус ууршсан болохыг"], correct: 0, explain: "Хөвөн усыг өөртөө шингээж авсан." },
+            { type: "mcq", text: "Нөхөх 2: Халуун цайнд төмөр халбага хийхэд бариул нь халдаг нь ямар шинж вэ?", options: ["Дулаан дамжуулах чанар", "Ус шингээх чанар"], correct: 0, explain: "Төмөр дулааныг сайн дамжуулдаг." },
+            { type: "mcq", text: "Нөхөх 3: Цахилгаан хэлхээнд резин баллуур холбоход чийдэн асах уу?", options: ["Асахгүй (тусгаарлагч)", "Асна"], correct: 0, explain: "Резин цахилгаан тусгаарлагч." },
+            { type: "mcq", text: "Нөхөх 4: Шилэн аяганы цаанаас гэрэл тусгахад гэрэл нэвтэрч байвал ямар шинж вэ?", options: ["Гэрэл нэвтрүүлэх чанар", "Дулаан дамжуулах чанар"], correct: 0, explain: "Шил гэрлийг нэвтрүүлдэг." }
+          ]
+        },
+        {
+          id: "II_3",
+          type: "fill",
+          text: "3. [Нөхөх] Буцалж буй халуун усанд металл халбага ба модон халбага зэрэг дүрэх туршилтын дүгнэлтийг нөхнө үү.",
+          segments: [
+            "Халуун усанд 2 минут байлгахад ",
+            { blankId: 0, options: ["металл", "модон", "хуванцар"], correct: "металл" },
+            " халбаганы дээд үзүүр маш их халсан байхад ",
+            { blankId: 1, options: ["модон", "төмөр", "зэс"], correct: "модон" },
+            " халбаганы үзүүр хүйтэн хэвээр байв. Учир нь металл бол ",
+            { blankId: 2, options: ["дулаан дамжуулагч", "дулаан тусгаарлагч", "ус шингээгч"], correct: "дулаан дамжуулагч" },
+            " материал юм."
+          ],
+          explain: "Металл нь дулааныг хурдан дамжуулдаг бол мод нь дулаан тусгаарлагч тул халдаггүй.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Дулаан дамжуулах туршилт",
+            content: "Халуун усанд хийхэд <b>металл</b> халбага хурдан хална (<b>дулаан дамжуулагч</b>), харин <b>модон</b> халбага хүйтэн хэвээр үлдэнэ (<b>дулаан тусгаарлагч</b>)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аль халбага илүү хурдан халах вэ?", options: ["Металл халбага", "Модон халбага"], correct: 0, explain: "Металл дулаан сайн дамжуулдаг." },
+            { type: "mcq", text: "Нөхөх 2: Мод яагаад хүйтэн хэвээр үлдсэн бэ?", options: ["Мод бол дулаан тусгаарлагч тул", "Мод усыг хөргөсөн тул"], correct: 0, explain: "Мод дулааныг маш муу дамжуулдаг." },
+            { type: "mcq", text: "Нөхөх 3: Цайны халуун савны дотор ханыг ямар материалаар бүрвэл дулаанаа удаан барих вэ?", options: ["Дулаан тусгаарлагч материалаар", "Дулаан дамжуулагч зэсээр"], correct: 0, explain: "Тусгаарлагч материал дулааныг гадагш алдахгүй." },
+            { type: "mcq", text: "Нөхөх 4: Хөнгөн цагаан сав дулааныг яаж дамжуулах вэ?", options: ["Маш сайн дамжуулна", "Огт дамжуулахгүй"], correct: 0, explain: "Хөнгөн цагаан бол металл тул дулаан сайн дамжуулна." }
+          ]
+        },
+        {
+          id: "II_4",
+          type: "mcq",
+          text: "4. [Сонгох] Металл (зэс, төмөр) ба металл биш (хүхэр, нүүрс)-ийн физик шинжийг туршилтаар шалгахад гардаг гол ялгаа аль нь вэ?",
+          options: [
+            "Металлууд гялтганатай, давтагдаж сунадаг, дулаан ба цахилгаан сайн дамжуулдаг бол металл бишүүд гялтганагүй, хэврэг, дулаан ба цахилгаан муу дамжуулна",
+            "Металлууд хэврэг бутардаг бол металл бишүүд уян хатан сунадаг",
+            "Металлууд гэрэл нэвтрүүлдэг тунгалаг бол металл бишүүд бүгд гялтганадаг",
+            "Металл ба металл биш хоёулаа адилхан цахилгаан дамжуулна"
+          ],
+          correct: 0,
+          explain: "Гялтгана, давтагдах чанар, цахилгаан ба дулаан дамжуулалт нь металлыг металл бишээс ялгах үндсэн физик шинжүүд юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Металл ба металл бишийн цогц ялгаа",
+            content: "• <b>Металл:</b> Гялтганатай + Давтагдаж сунана + Цахилгаан, дулаан сайн дамжуулна.<br>• <b>Металл биш:</b> Гялтганагүй + Хэврэг + Цахилгаан, дулаан муу дамжуулна."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аль нь давтагдаж сунах шинжтэй вэ?", options: ["Зэс ба төмөр (металл)", "Хүхэр ба нүүрс (металл биш)"], correct: 0, explain: "Металлууд давтагдаж сунадаг." },
+            { type: "mcq", text: "Нөхөх 2: Аль нь цахилгаан ба дулааныг муу дамжуулдаг вэ?", options: ["Металл бишүүд", "Металлууд"], correct: 0, explain: "Металл бишүүд муу дамжуулдаг." },
+            { type: "mcq", text: "Нөхөх 3: Цайр (металл) ба фосфор (металл биш) хоёрын аль нь гялтганатай вэ?", options: ["Цайр", "Фосфор"], correct: 0, explain: "Цайр бол металл тул гялтганатай." },
+            { type: "mcq", text: "Нөхөх 4: Хүхрийн талстыг алхаар цохивол яах вэ?", options: ["Нунтаг болж үйрнэ (хэврэг)", "Нимгэн хуудас болно"], correct: 0, explain: "Хүхэр хэврэг металл биш тул үйрнэ." }
+          ]
+        },
+        {
+          id: "II_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Физикийн шинж чанарын нэр томьёог зөв тайлбартай нь харгалзуулна уу.",
+          pairs: [
+            { left: "Давтагдах чанар", right: "Цохиж давтахад хагарахгүйгээр нимгэн хавтан болж сунах" },
+            { left: "Металл гялтгана", right: "Гадаргуу дээр туссан гэрлийг толь мэт ойлгож гялалзах" },
+            { left: "Цахилгаан дамжуулах", right: "Өөрөөрөө цахилгаан гүйдлийг чөлөөтэй нэвтрүүлэх" },
+            { left: "Дулаан тусгаарлах", right: "Нэг хэсгээс нөгөө хэсэг рүү дулааныг маш удаан дамжуулах" }
+          ],
+          explain: "Нэр томьёо тус бүрийн утгыг зөв ойлгох нь туршилтын дүгнэлт гаргахад тусална.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Физик шинж чанарын тайлбар",
+            content: "• <b>Давтагдах:</b> Хавтан болж сунах.<br>• <b>Гялтгана:</b> Гэрэл ойлгож гялалзах.<br>• <b>Цахилгаан дамжуулах:</b> Гүйдэл нэвтрүүлэх.<br>• <b>Дулаан тусгаарлах:</b> Дулаан дамжуулахгүй байх."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Алт, хөнгөн цагааныг маш нимгэн тугалган цаас (фольга) болгодог нь ямар шинж вэ?", options: ["Давтагдах чанар", "Хэврэг чанар"], correct: 0, explain: "Давтагдах чанарын ачаар нимгэн тугалга хийдэг." },
+            { type: "mcq", text: "Нөхөх 2: Мөнгөн халбага гялалзаж харагддаг нь ямар шинж вэ?", options: ["Металл гялтгана", "Ус шингээх чанар"], correct: 0, explain: "Металл гялтгана гэнэ." },
+            { type: "mcq", text: "Нөхөх 3: Хөөсөнцөр ба модыг барилгын дулаалгад хэрэглэдэг нь ямар шинж вэ?", options: ["Дулаан тусгаарлах чанар", "Дулаан дамжуулах чанар"], correct: 0, explain: "Дулаан тусгаарлагч тул дулаан алдахгүй." },
+            { type: "mcq", text: "Нөхөх 4: Зэс утсаар гүйдэл гүйх нь ямар шинж вэ?", options: ["Цахилгаан дамжуулах чанар", "Гэрэл нэвтрүүлэх чанар"], correct: 0, explain: "Зэс цахилгаан дамжуулдаг." }
+          ]
+        },
+        {
+          id: "II_6",
+          type: "fill",
+          text: "6. [Нөхөх] Ус шингээх туршилтын үр дүнг зөв үгээр нөхөж бичнэ үү.",
+          segments: [
+            "Ижил хэмжээтэй 3 саванд тус бүр 100 мл ус хийж, 1-рт хөвөн бөмбөлөг, 2-рт резин бөмбөлөг, 3-рт шилэн үрэл хийгээд гаргахад ",
+            { blankId: 0, options: ["хөвөн", "резин", "шил"], correct: "хөвөн" },
+            " хийсэн савны ус 65 мл болж багассан бол ",
+            { blankId: 1, options: ["резин ба шил", "хөвөн ба цаас", "даавуу"], correct: "резин ба шил" },
+            " хийсэн савны ус 100 мл хэвээр үлдсэн. Иймд хөвөн нь ",
+            { blankId: 2, options: ["ус шингээдэг", "ус тусгаарладаг", "металл"], correct: "ус шингээдэг" },
+            " материал юм."
+          ],
+          explain: "Усны хэмжээ багассан нь хөвөн 35 мл усыг өөртөө шингээснийг харуулна.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Ус шингээх чанарыг хэмжих туршилт",
+            content: "Сав дахь ус 100 мл-ээс 65 мл болж багассан бол 35 мл усыг <b>хөвөн</b> өөртөө шингээсэн гэсэн үг. Харин <b>резин ба шил</b> ус шингээхгүй тул 100 мл хэвээр үлдэнэ."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хөвөн хийсэн савнаас хэдэн мл ус шингээгдсэн бэ?", options: ["35 мл (100 - 65)", "100 мл"], correct: 0, explain: "100 - 65 = 35 мл ус шингээгдсэн." },
+            { type: "mcq", text: "Нөхөх 2: Шилэн үрэл хийхэд ус яагаад 100 мл хэвээр үлдсэн бэ?", options: ["Шил ус шингээдэггүй тул", "Шил уусдаг тул"], correct: 0, explain: "Шил усыг шингээхгүй." },
+            { type: "mcq", text: "Нөхөх 3: Резин ба шил ямар бүлэгт хамаарах вэ?", options: ["Ус шингээдэггүй материал", "Ус шингээдэг материал"], correct: 0, explain: "Аль аль нь ус шингээхгүй." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв хөвөнгийн оронд цаасан салфетка хийвэл усны түвшин яах вэ?", options: ["Багасна (цаас ус шингээнэ)", "Өөрчлөгдөхгүй"], correct: 0, explain: "Цаас усыг шингээнэ." }
+          ]
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Эрэмбэ ба Харьцуулалт",
+      title: "Материалыг шинж чанараар нь эрэмбэлэх ба Төсөөтэй, ялгаатай шинж",
+      criteria: "Шалгуур 6.2.1.1 (III) & 6.2.1.2 (III): Туршилтын үр дүнд үндэслэн материалуудыг ус, гэрэл нэвтрүүлэх, цахилгаан, дулаан дамжуулах чанараар нь эрэмбэлэх; металл, металл бишийг төсөөтэй ба ялгаатай шинжээр нь ангилах.",
+      questions: [
+        {
+          id: "III_1",
+          type: "mcq",
+          text: "1. [Сонгох] 4 ижил хэмжээтэй материалыг усанд 1 минут дүрээд гаргахад өөртөө шингээсэн усны хэмжээ нь: Хөвөн даавуу (28 г), Бичгийн цаас (14 г), Модон хавтан (3 г), Гялгар уут (0 г) байв. Эдгээр материалыг УС ШИНГЭЭХ чанараар нь ИХЭЭС БАГА руу зөв эрэмбэлснийг сонгоно уу.",
+          options: [
+            "Хөвөн даавуу → Бичгийн цаас → Модон хавтан → Гялгар уут",
+            "Гялгар уут → Модон хавтан → Бичгийн цаас → Хөвөн даавуу",
+            "Бичгийн цаас → Хөвөн даавуу → Гялгар уут → Модон хавтан",
+            "Модон хавтан → Гялгар уут → Хөвөн даавуу → Бичгийн цаас"
+          ],
+          correct: 0,
+          explain: "Шингээсэн усны массаар нь (28 г > 14 г > 3 г > 0 г) ихээс бага руу эрэмбэлбэл Хөвөн даавуу → Бичгийн цаас → Модон хавтан → Гялгар уут болно.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Ус шингээх чанараар эрэмбэлэх",
+            content: "Туршилтын тоон өгөгдлийг жишнэ: <b>28 г (Хөвөн) > 14 г (Цаас) > 3 г (Мод) > 0 г (Гялгар уут)</b>. Ихээс бага руу эрэмбэлэхдээ хамгийн их тооноос эхэлнэ."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Өгөгдсөн 4 материалаас хамгийн их ус шингээсэн нь аль вэ?", options: ["Хөвөн даавуу (28 г)", "Модон хавтан (3 г)"], correct: 0, explain: "Хөвөн даавуу 28 г ус шингээсэн." },
+            { type: "mcq", text: "Нөхөх 2: Огт ус шингээгээгүй (0 г) материал аль нь вэ?", options: ["Гялгар уут", "Бичгийн цаас"], correct: 0, explain: "Гялгар уут 0 г ус шингээсэн." },
+            { type: "mcq", text: "Нөхөх 3: Бичгийн цаас ба модон хавтан хоёрын аль нь илүү ус шингээсэн бэ?", options: ["Бичгийн цаас (14 г > 3 г)", "Модон хавтан"], correct: 0, explain: "14 г нь 3 г-аас их." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв УС ТУСГААРЛАХ чанараар нь эрэмбэлбэл хамгийн эхэнд аль нь орох вэ?", options: ["Гялгар уут (0 г ус шингээсэн)", "Хөвөн даавуу"], correct: 0, explain: "Гялгар уут усыг хамгийн сайн тусгаарлана." }
+          ]
+        },
+        {
+          id: "III_2",
+          type: "match",
+          text: "2. [Харгалзуулах] 4 материалыг ГЭРЭЛ НЭВТРҮҮЛЭХ чанараар нь 1-ээс (хамгийн их) 4 хүртэл (огт нэвтрүүлэхгүй) эрэмбэлж харгалзуулна уу.",
+          pairs: [
+            { left: "1-р байр (Хамгийн сайн нэвтрүүлнэ)", right: "Цэвэр тунгалаг цонхны шил" },
+            { left: "2-р байр (Гэрлийг сарниулж нэвтрүүлнэ)", right: "Бүрзгэр буюу сүүн шил" },
+            { left: "3-р байр (Маш бага гэрэл нэвтрүүлнэ)", right: "Нэг давхар нимгэн бичгийн цаас" },
+            { left: "4-р байр (Гэрэл огт нэвтрүүлэхгүй)", right: "Зузаан төмөр хавтан" }
+          ],
+          explain: "Цэвэр шил → Сүүн шил → Нимгэн цаас → Төмөр хавтан гэсэн дарааллаар гэрэл нэвтрүүлэх чанар буурна.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Гэрэл нэвтрүүлэх чанарын эрэмбэ",
+            content: "Хамгийн сайн нэвтрүүлэхээс муу руу: <b>Цэвэр шил → Бүрзгэр шил → Нимгэн цаас → Төмөр хавтан</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Цэвэр шил ба сүүн шил хоёрын аль нь гэрлийг илүү тод нэвтрүүлэх вэ?", options: ["Цэвэр шил", "Сүүн шил"], correct: 0, explain: "Цэвэр шил гэрлийг сарниулахгүй шууд нэвтрүүлнэ." },
+            { type: "mcq", text: "Нөхөх 2: Нимгэн цаас ба төмөр хавтан хоёрын аль нь бага зэрэг гэрэл нэвтрүүлэх вэ?", options: ["Нимгэн цаас", "Төмөр хавтан"], correct: 0, explain: "Нимгэн цаас гэрэлд барихад гэрэл нэвт харагддаг." },
+            { type: "mcq", text: "Нөхөх 3: Аль материал гэрэл нэвтрүүлэх чанараар хамгийн сүүлд орох вэ?", options: ["Төмөр хавтан", "Цэвэр шил"], correct: 0, explain: "Төмөр гэрэл огт нэвтрүүлэхгүй." },
+            { type: "mcq", text: "Нөхөх 4: Гэрэл нэвтрүүлэх чанар буурах дараалал аль нь вэ?", options: ["Тунгалаг → Хагас тунгалаг → Тунгалаг бус", "Тунгалаг бус → Тунгалаг"], correct: 0, explain: "Тунгалагаас тунгалаг бус руу буурна." }
+          ]
+        },
+        {
+          id: "III_3",
+          type: "fill",
+          text: "3. [Нөхөх] Ижил урттай 3 савааны (Зэс, Төмөр, Шил) үзүүрт лааны тос наагаад нөгөө үзүүрээс нь халаахад лааны тос унасан хугацаа: Зэс — 15 сек, Төмөр — 42 сек, Шил — 185 сек байв. Дулаан дамжуулах эрэмбийг нөхнө үү.",
+          segments: [
+            "Лааны тос хамгийн богино хугацаанд унасан ",
+            { blankId: 0, options: ["зэс", "төмөр", "шил"], correct: "зэс" },
+            " нь дулааныг хамгийн сайн дамжуулна. Дулаан дамжуулах чанараар нь сайнаас муу руу эрэмбэлбэл: ",
+            { blankId: 1, options: ["Зэс → Төмөр → Шил", "Шил → Төмөр → Зэс", "Төмөр → Шил → Зэс"], correct: "Зэс → Төмөр → Шил" },
+            " болно. Хамгийн муу дамжуулагч нь ",
+            { blankId: 2, options: ["шил", "зэс", "төмөр"], correct: "шил" },
+            " юм."
+          ],
+          explain: "Хугацаа бага байх тусам дулаан хурдан дамжсан гэсэн үг (15 сек < 42 сек < 185 сек). Иймд Зэс → Төмөр → Шил гэж эрэмбэлэгдэнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Дулаан дамжуулах хурдыг эрэмбэлэх",
+            content: "Лааны тос <b>хурдан</b> хайлж унах тусам тухайн материал дулааныг <b>сайн</b> дамжуулж байна гэсэн үг: <b>15 сек (Зэс) → 42 сек (Төмөр) → 185 сек (Шил)</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аль савааны лааны тос хамгийн түрүүнд унасан бэ?", options: ["Зэс (15 сек)", "Шил (185 сек)"], correct: 0, explain: "Зэс 15 секундэд хамгийн түрүүнд унасан." },
+            { type: "mcq", text: "Нөхөх 2: Тэгвэл зэс ба төмөр хоёрын аль нь дулааныг хурдан дамжуулдаг вэ?", options: ["Зэс", "Төмөр"], correct: 0, explain: "Зэс 15 сек, төмөр 42 сек тул зэс илүү хурдан." },
+            { type: "mcq", text: "Нөхөх 3: Шил яагаад 185 секунд болсон бэ?", options: ["Шил дулаан муу дамжуулдаг тул", "Шил металл тул"], correct: 0, explain: "Шил бол дулаан тусгаарлагч материал." },
+            { type: "mcq", text: "Нөхөх 4: Дулаан дамжуулах чанар нь муугаас сайн руу эрэмбэлбэл аль нь эхэнд орох вэ?", options: ["Шил", "Зэс"], correct: 0, explain: "Муугаас сайн руу бол Шил → Төмөр → Зэс." }
+          ]
+        },
+        {
+          id: "III_4",
+          type: "mcq",
+          text: "4. [Сонгох] Металл ба металл биш элементүүдийн ТӨСӨӨТЭЙ талыг зөв илэрхийлсэн дүгнэлт аль нь вэ?",
+          options: [
+            "Хоёулаа өчүүхэн жижиг хэсгүүдээс тогтсон химийн элементүүд бөгөөд тасалгааны температурт хатуу төлөвт орших бодисууд аль алинд нь бий",
+            "Хоёулаа бүгд металл гялтганатай, давтагдаж утас болдог",
+            "Хоёулаа бүгд хийн төлөвт оршиж агаарт нисдэг",
+            "Хоёулаа бүгд цахилгаан ба дулааныг огт дамжуулдаггүй"
+          ],
+          correct: 0,
+          explain: "Металл (төмөр, зэс) болон зарим металл биш (нүүрс, хүхэр) аль аль нь тасалгааны температурт хатуу төлөвт оршдог бөгөөд жижиг хэсгүүдээс тогтоно.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Металл ба металл бишийн төсөөтэй шинж",
+            content: "• Хоёулаа <b>жижиг хэсгүүдээс</b> тогтсон химийн элементүүд.<br>• Тасалгааны температурт <b>хатуу төлөвт</b> орших бодис (жишээ нь төмөр ба хүхэр) болон <b>шингэн төлөвт</b> орших бодис (мөнгөн ус ба бром) хоёр бүлэгт хоёуланд нь бий."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Тасалгааны температурт хатуу төлөвт орших шинж зөвхөн металлд байдаг уу?", options: ["Үгүй, нүүрс ба хүхэр зэрэг металл бишүүд ч хатуу байдаг", "Тийм, зөвхөн металл хатуу"], correct: 0, explain: "Хоёр бүлэгт хоёуланд нь хатуу төлөвийн бодис бий." },
+            { type: "mcq", text: "Нөхөх 2: Шингэн төлөвт оршдог металл ба металл биш байдаг уу?", options: ["Тийм (мөнгөн ус — металл, бром — металл биш)", "Үгүй"], correct: 0, explain: "Мөнгөн ус ба бром хоёулаа шингэн." },
+            { type: "mcq", text: "Нөхөх 3: Металл ба металл бишийн бүх бодис юунаас тогтдог вэ?", options: ["Өчүүхэн жижиг хэсгүүдээс", "Зөвхөн уснаас"], correct: 0, explain: "Бүх бодис жижиг хэсгүүдээс тогтоно." },
+            { type: "mcq", text: "Нөхөх 4: Бал чулуу (графит) нь металл биш боловч металлтай ямар төсөөтэй шинжтэй вэ?", options: ["Цахилгаан дамжуулдаг", "Хийн төлөвтэй"], correct: 0, explain: "Бал чулуу нь цахилгаан дамжуулдаг онцгой металл биш." }
+          ]
+        },
+        {
+          id: "III_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Металл ба металл бишийн шинж чанаруудыг Төсөөтэй шинж ба Ялгаатай шинжээр нь ангилж харгалзуулна уу.",
+          pairs: [
+            { left: "Тасалгааны температурт хатуу ба шингэн төлөвт орших бодисууд аль алинд нь бий", right: "Төсөөтэй шинж" },
+            { left: "Металл нь давтагдаж сунадаг бол металл биш нь хэврэг бутардаг", right: "Ялгаатай шинж" },
+            { left: "Металл нь цахилгаан, дулаан сайн дамжуулдаг бол металл биш нь муу дамжуулна", right: "Ялгаатай шинж" },
+            { left: "Хоёулаа халаахад тэлж, хөргөхөд агшдаг жижиг хэсгүүдээс тогтоно", right: "Төсөөтэй шинж" }
+          ],
+          explain: "Хоёуланд нь байдаг нийтлэг чанарыг төсөөтэй шинж, эсрэг тэсрэг ялгарах чанарыг ялгаатай шинж гэнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Төсөөтэй ба ялгаатай шинжийг ялгах",
+            content: "• <b>Төсөөтэй:</b> Хоёр бүлэгт хоёуланд нь хамаарах шинж.<br>• <b>Ялгаатай:</b> Нэгэнд нь байгаад нөгөөд нь байхгүй шинж (давтагдах vs хэврэг, дамжуулагч vs тусгаарлагч)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: «Металл гялтганатай, металл биш бүүдгэр» гэдэг нь ямар шинж вэ?", options: ["Ялгаатай шинж", "Төсөөтэй шинж"], correct: 0, explain: "Энэ бол хоёр бүлгийн ялгаатай шинж." },
+            { type: "mcq", text: "Нөхөх 2: «Хоёулаа жижиг хэсгүүдээс тогтдог» гэдэг нь ямар шинж вэ?", options: ["Төсөөтэй шинж", "Ялгаатай шинж"], correct: 0, explain: "Энэ бол нийтлэг төсөөтэй шинж." },
+            { type: "mcq", text: "Нөхөх 3: «Зөвхөн металл бишүүд хийн төлөвт оршдог» гэдэг нь ямар шинж вэ?", options: ["Ялгаатай шинж", "Төсөөтэй шинж"], correct: 0, explain: "Тасалгааны температурт хийн төлөвтэй металл байхгүй тул ялгаатай шинж." },
+            { type: "mcq", text: "Нөхөх 4: «Хатуу төлөвт орших бодис аль алинд нь байдаг» гэдэг нь ямар шинж вэ?", options: ["Төсөөтэй шинж", "Ялгаатай шинж"], correct: 0, explain: "Аль алинд нь хатуу бодис байдаг тул төсөөтэй шинж." }
+          ]
+        },
+        {
+          id: "III_6",
+          type: "fill",
+          text: "6. [Нөхөх] Цахилгаан хэлхээний туршилтад 3 материалыг холбоход: Зэс утас — чийдэн маш тод ассан; Бал чулуу (харандааны гол) — чийдэн бүдэг ассан; Хуванцар шугам — чийдэн огт асаагүй. Цахилгаан дамжуулах эрэмбийг нөхнө үү.",
+          segments: [
+            "Цахилгаан гүйдлийг хамгийн сайн дамжуулсан нь ",
+            { blankId: 0, options: ["зэс утас", "бал чулуу", "хуванцар"], correct: "зэс утас" },
+            " бөгөөд цахилгаан дамжуулах чанараар нь сайн дамжуулагчаас муу руу эрэмбэлбэл: ",
+            { blankId: 1, options: ["Зэс → Бал чулуу → Хуванцар", "Хуванцар → Бал чулуу → Зэс", "Бал чулуу → Хуванцар → Зэс"], correct: "Зэс → Бал чулуу → Хуванцар" },
+            " болно. Харин хуванцар нь цахилгаан ",
+            { blankId: 2, options: ["тусгаарлагч", "дамжуулагч", "металл"], correct: "тусгаарлагч" },
+            " юм."
+          ],
+          explain: "Чийдэнгийн гэрэлтэлтээр (маш тод > бүдэг > асахгүй) эрэмбэлбэл Зэс → Бал чулуу → Хуванцар болно.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Цахилгаан дамжуулах чанарын эрэмбэ",
+            content: "Чийдэн <b>маш тод</b> ассан (Зэс) → <b>бүдэг</b> ассан (Бал чулуу) → <b>огт асаагүй</b> (Хуванцар тусгаарлагч)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Аль материал холбоход чийдэн хамгийн тод ассан бэ?", options: ["Зэс утас", "Бал чулуу"], correct: 0, explain: "Зэс бол металл тул хамгийн сайн дамжуулна." },
+            { type: "mcq", text: "Нөхөх 2: Харандааны бал (бал чулуу) холбоход чийдэн яаж ассан бэ?", options: ["Бүдэг ассан (дунд зэрэг дамжуулна)", "Огт асаагүй"], correct: 0, explain: "Бал чулуу цахилгааныг бага зэрэг дамжуулна." },
+            { type: "mcq", text: "Нөхөх 3: Хуванцар шугам яагаад хамгийн сүүлд эрэмбэлэгдсэн бэ?", options: ["Цахилгаан огт дамжуулахгүй тусгаарлагч тул", "Хэт урт тул"], correct: 0, explain: "Хуванцар гүйдэл дамжуулахгүй." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв зэсний оронд мөнгө эсвэл хөнгөн цагаан холбовол чийдэн яах вэ?", options: ["Тод асна (металл тул)", "Огт асахгүй"], correct: 0, explain: "Металлууд цахилгаан сайн дамжуулна." }
+          ]
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Хэрэглээ ба Танил бус",
+      title: "Материалын хэрэглээг тодорхойлох ба Танил бус материалыг ангилах",
+      criteria: "Шалгуур 6.2.1.1 (IV) & 6.2.1.2 (IV): Материалын ус шингээх, тусгаарлах, гэрэл нэвтрүүлдэг, нэвтрүүлдэггүй шинжид үндэслэн хэрэглээг тодорхойлох; танил бус материалын шинж чанарт үндэслэн металл, металл биш гэж ангилах.",
+      questions: [
+        {
+          id: "IV_1",
+          type: "mcq",
+          text: "1. [Сонгох] Хайруулын тавагны их биеийг хөнгөн цагаанаар, бариулыг хатуу хуванцраар, харин тагийг нь шилээр хийжээ. Эдгээр материалыг сонгосон шалтгааныг зөв тайлбарласан нь аль вэ?",
+          options: [
+            "Хөнгөн цагаан дулаан сайн дамжуулж хоол болгоно, хуванцар дулаан тусгаарлаж гар түлэхээс хамгаална, шил тунгалаг тул тагийг сөхөхгүйгээр хоолыг харна",
+            "Хөнгөн цагаан дулаан тусгаарлана, хуванцар хайлж урсана, шил ус шингээнэ",
+            "Хөнгөн цагаан тунгалаг тул хоол харагдана, хуванцар цахилгаан дамжуулна",
+            "Бүгд зөвхөн гоё харагдуулах зорилготой, шинж чанар нь хамаагүй"
+          ],
+          correct: 0,
+          explain: "Эд зүйл бүрийн хэсэгт тухайн үүрэгт тохирох шинж чанартай (дулаан дамжуулах, дулаан тусгаарлах, гэрэл нэвтрүүлэх) материалыг сонгодог.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Эд зүйлийн хэсэг бүрд тохирох материал сонгох",
+            content: "• <b>Хөнгөн цагаан (их бие):</b> Дулаан сайн дамжуулна.<br>• <b>Хуванцар (бариул):</b> Дулаан тусгаарлана (гар түлэхгүй).<br>• <b>Шил (таг):</b> Гэрэл нэвтрүүлнэ (тунгалаг)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хайруулын тавагны бариулыг яагаад металлаар хийдэггүй вэ?", options: ["Металл дулаан дамжуулж гарыг түлэх тул", "Металл ус шингээдэг тул"], correct: 0, explain: "Металл халдаг тул бариулыг дулаан тусгаарлагчаар хийнэ." },
+            { type: "mcq", text: "Нөхөх 2: Тагийг яагаад төмрөөр бус тунгалаг шилээр хийсэн бэ?", options: ["Гэрэл нэвтрүүлдэг тул доторх хоолыг харах боломжтой", "Шил дулаан сайн дамжуулдаг тул"], correct: 0, explain: "Шил тунгалаг шинжтэй." },
+            { type: "mcq", text: "Нөхөх 3: Хөнгөн цагаан их биеийн гол үүрэг юу вэ?", options: ["Зуухны дулааныг хоолонд хурдан дамжуулах", "Дулааныг хаах"], correct: 0, explain: "Металл дулааныг хурдан дамжуулна." },
+            { type: "mcq", text: "Нөхөх 4: Цахилгаан залгуурын гаднах их биеийг ямар материалаар хийх вэ?", options: ["Цахилгаан тусгаарлагч хуванцраар", "Зэс металлаар"], correct: 0, explain: "Тогонд цохиулахгүйн тулд цахилгаан тусгаарлагчаар хийнэ." }
+          ]
+        },
+        {
+          id: "IV_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Материалын шинж чанарт үндэслэн зөв хэрэглээтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Ус сайн шингээдэг шинж", right: "Нүүр гарын алчуур, эмнэлгийн хөвөн, арчих даавуу" },
+            { left: "Ус нэвтрүүлдэггүй (тусгаарлах) шинж", right: "Борооны цув, шүхэр, усны хоолой" },
+            { left: "Гэрэл нэвтрүүлдэг (тунгалаг) шинж", right: "Нүдний шил, барилгын цонх, аквариум" },
+            { left: "Гэрэл нэвтрүүлдэггүй (тунгалаг бус) шинж", right: "Унтлагын өрөөний зузаан хөшиг, гэрэл зургийн харанхуй өрөө" }
+          ],
+          explain: "Материалын ус ба гэрэлтэй харилцах шинж чанар нь түүний хэрэглээг шууд тодорхойлдог.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Шинж чанар → Хэрэглээ",
+            content: "• <b>Ус шингээх:</b> Алчуур, хөвөн.<br>• <b>Ус тусгаарлах:</b> Борооны цув, шүхэр.<br>• <b>Гэрэл нэвтрүүлэх:</b> Цонх, нүдний шил.<br>• <b>Гэрэл нэвтрүүлэхгүй:</b> Нарны халхавч, зузаан хөшиг."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Бороотой өдөр норгохгүйн тулд ямар шинжтэй хувцас өмсөх вэ?", options: ["Ус тусгаарлагч (ус нэвтрүүлдэггүй)", "Ус сайн шингээдэг"], correct: 0, explain: "Ус нэвтрүүлдэггүй материал борооноос хамгаална." },
+            { type: "mcq", text: "Нөхөх 2: Зуны хурц нарны гэрлийг өрөөнд оруулахгүйн тулд ямар хөшиг өлгөх вэ?", options: ["Гэрэл нэвтрүүлдэггүй (тунгалаг бус)", "Тунгалаг гялгар"], correct: 0, explain: "Тунгалаг бус материал гэрлийг хаана." },
+            { type: "mcq", text: "Нөхөх 3: Загасны аквариумыг яагаад шилээр хийдэг вэ?", options: ["Ус нэвтрүүлэхгүй бөгөөд гэрэл нэвтрүүлдэг тунгалаг тул", "Ус шингээдэг тул"], correct: 0, explain: "Шил ус гоожуулахгүй бас доторх загас харагдана." },
+            { type: "mcq", text: "Нөхөх 4: Спортын дараа хөлс арчихад ямар материал тохиромжтой вэ?", options: ["Ус сайн шингээдэг хөвөн даавуу", "Резинэн хавтан"], correct: 0, explain: "Хөвөн даавуу чийг, усыг сайн шингээнэ." }
+          ]
+        },
+        {
+          id: "IV_3",
+          type: "fill",
+          text: "3. [Нөхөх] Цахилгаанчин хүн өндөр хүчдэлийн шугам дээр ажиллахдаа өмсдөг хамгаалалтын хэрэгслийн материалын сонголтыг нөхнө үү.",
+          segments: [
+            "Цахилгаан дамжуулах утсыг гүйдэл сайн дамжуулдаг ",
+            { blankId: 0, options: ["зэс металлаар", "модоор", "шилээр"], correct: "зэс металлаар" },
+            " хийдэг. Харин цахилгаанчин тогонд цохиулахгүйн тулд цахилгаан ",
+            { blankId: 1, options: ["тусгаарлагч", "дамжуулагч", "уусгагч"], correct: "тусгаарлагч" },
+            " шинжтэй зузаан ",
+            { blankId: 2, options: ["резин", "төмөр", "хөнгөн цагаан"], correct: "резин" },
+            " бээлий ба гутал өмсдөг."
+          ],
+          explain: "Зэс нь цахилгаан дамжуулагч, резин нь цахилгаан тусгаарлагч тул аюулгүй байдлыг хангана.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Цахилгаан дамжуулагч ба тусгаарлагчийн хэрэглээ",
+            content: "Утсыг <b>зэс металлаар</b> (дамжуулагч), хамгаалалтын бээлийг <b>резинээр</b> (<b>тусгаарлагч</b>) хийнэ."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Резин бээлий ямар үүрэгтэй вэ?", options: ["Цахилгаан гүйдлийг тусгаарлаж хүнийг хамгаалах", "Гүйдэл дамжуулах"], correct: 0, explain: "Резин бол сайн тусгаарлагч." },
+            { type: "mcq", text: "Нөхөх 2: Бахь, халив зэрэг багажны бариулыг яагаад хуванцраар бүрсэн байдаг вэ?", options: ["Цахилгаан тусгаарлах зорилгоор", "Хүнд болгох зорилгоор"], correct: 0, explain: "Хуванцар нь цахилгаан тусгаарлагч." },
+            { type: "mcq", text: "Нөхөх 3: Ус чийгтэй гараар цахилгаан хэрэгсэлд хүрч болохгүйн учир юу вэ?", options: ["Бохир ус цахилгаан дамжуулдаг тул", "Ус хатуу тул"], correct: 0, explain: "Ердийн ус гүйдэл дамжуулдаг." },
+            { type: "mcq", text: "Нөхөх 4: Цахилгаан утсанд яагаад зэсийг өргөн ашигладаг вэ?", options: ["Цахилгаан сайн дамжуулдаг бөгөөд уян нугаламтгай тул", "Хэврэг тул"], correct: 0, explain: "Зэс маш сайн дамжуулагч бөгөөд уян." }
+          ]
+        },
+        {
+          id: "IV_4",
+          type: "mcq",
+          text: "4. [Сонгох] Лабораторид танил бус X, Y, Z гурван элементийг шалгахад дараах үр дүн гарчээ:\n• X элемент: Саарал өнгөтэй, гялтганатай, давтахад хавтан болдог, цахилгаан сайн дамжуулна.\n• Y элемент: Шар нунтаг, гялтганагүй, цохиход үйрнэ, цахилгаан дамжуулахгүй.\n• Z элемент: Тасалгааны температурт шингэн, мөнгөлөг гялтганатай, цахилгаан ба дулаан маш сайн дамжуулна.\nЭдгээр танил бус элементүүдийг зөв ангилсан нь аль вэ?",
+          options: [
+            "X — Металл, Y — Металл биш, Z — Металл (мөнгөн усны шинжтэй)",
+            "X — Металл биш, Y — Металл, Z — Металл биш",
+            "X — Металл, Y — Металл, Z — Металл биш",
+            "Гурвуулаа металл биш элементүүд"
+          ],
+          correct: 0,
+          explain: "X нь металлын бүх шинжтэй (металл). Y нь гялтганагүй, хэврэг, дамжуулдаггүй (металл биш). Z нь шингэн боловч металл гялтганатай, цахилгаан сайн дамжуулдаг тул металл (мөнгөн ус) юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Танил бус материалыг шинжээр нь таних",
+            content: "Нэрийг нь мэдэхгүй ч шинж чанараар нь ангилна:<br>• <b>X:</b> Гялтгана + Давтагдах + Дамжуулах = <b>Металл</b>.<br>• <b>Y:</b> Бүүдгэр + Хэврэг + Тусгаарлагч = <b>Металл биш</b>.<br>• <b>Z:</b> Шингэн ч гэсэн <b>металл гялтгана + цахилгаан сайн дамжуулах</b> тул <b>Металл</b> (мөнгөн ус)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: X элемент яагаад металл вэ?", options: ["Гялтганатай, давтагддаг, цахилгаан дамжуулдаг тул", "Саарал өнгөтэй тул"], correct: 0, explain: "Металлын үндсэн шинжүүдийг агуулсан." },
+            { type: "mcq", text: "Нөхөх 2: Y элемент яагаад металл биш вэ?", options: ["Гялтганагүй, хэврэг, цахилгаан дамжуулахгүй тул", "Шар өнгөтэй тул"], correct: 0, explain: "Металл бишийн шинжтэй." },
+            { type: "mcq", text: "Нөхөх 3: Z элемент шингэн боловч яагаад металл гэж ангилагдсан бэ?", options: ["Металл гялтганатай, цахилгаан ба дулаан маш сайн дамжуулдаг тул", "Шингэн бүхэн металл байдаг тул"], correct: 0, explain: "Мөнгөн ус бол цорын ганц шингэн металл." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв танил бус W элемент хийн төлөвтэй, гэрэл нэвтрүүлдэг бол юу вэ?", options: ["Металл биш", "Металл"], correct: 0, explain: "Хийн төлөвийн элементүүд металл биш байдаг." }
+          ]
+        },
+        {
+          id: "IV_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Танил бус 4 материалын шинж чанарын тодорхойлолтоос Металл эсвэл Металл биш болохыг нотолж харгалзуулна уу.",
+          pairs: [
+            { left: "А материал: Улаавтар өнгөтэй, гялтганатай, утас болгон сунгаж болдог", right: "Металл (гялтгана ба давтагдах чанараар нь)" },
+            { left: "Б материал: Хар саарал, хэврэг үйрэмтгий, гялтгана сул боловч цахилгаан дамжуулдаг (бал чулуу)", right: "Металл биш (хэврэг, давтагддаггүй шинжээр нь)" },
+            { left: "В материал: Өнгөгүй хий, цахилгаан ба дулаан огт дамжуулахгүй", right: "Металл биш (хийн төлөв ба тусгаарлагч шинжээр нь)" },
+            { left: "Г материал: Мөнгөлөг цагаан, маш бат бэх, дулаан хурдан дамжуулдаг", right: "Металл (бат бэх, гялтгана, дулаан дамжуулах шинжээр нь)" }
+          ],
+          explain: "Б материал (бал чулуу/графит) цахилгаан дамжуулдаг онцгой тохиолдол боловч хэврэг, давтагддаггүй тул металл биш юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Онцгой шинжтэй танил бус материалыг ангилах",
+            content: "Зарим металл биш (жишээ нь <b>бал чулуу</b>) цахилгаан дамжуулдаг ч <b>хэврэг, давтагддаггүй</b> шинжээрээ металл биш болох нь нотлогддог."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Б материал (бал чулуу) яагаад металл биш вэ?", options: ["Хэврэг үйрэмтгий, давтагдаж сунадаггүй тул", "Хар өнгөтэй тул"], correct: 0, explain: "Металл шиг давтагддаггүй, хэврэг тул металл биш." },
+            { type: "mcq", text: "Нөхөх 2: А материал утас болгон сунгаж болдог нь ямар ангиллын баталгаа вэ?", options: ["Металл", "Металл биш"], correct: 0, explain: "Зөвхөн металлыг утас болгон сунгана." },
+            { type: "mcq", text: "Нөхөх 3: В материал өнгөгүй хий бол ямар ангилалд орох вэ?", options: ["Металл биш", "Металл"], correct: 0, explain: "Хийн төлөвийн элементүүд металл биш." },
+            { type: "mcq", text: "Нөхөх 4: Г материал дулаан хурдан дамжуулдаг, бат бэх бол юу вэ?", options: ["Металл", "Металл биш"], correct: 0, explain: "Металл шинж чанартай." }
+          ]
+        },
+        {
+          id: "IV_6",
+          type: "fill",
+          text: "6. [Нөхөх] Танил бус хатуу материалыг металл эсвэл металл биш болохыг нотлох дүгнэлтийг нөхнө үү.",
+          segments: [
+            "Танил бус хатуу материалыг металл болохыг нотлохын тулд гадаргууг нь зүлгэж ",
+            { blankId: 0, options: ["гялтгана", "үнэр", "амт"], correct: "гялтгана" },
+            " байгаа эсэхийг харж, алхаар цохиж ",
+            { blankId: 1, options: ["давтагдах", "уусах", "шатах"], correct: "давтагдах" },
+            " чанарыг шалгаад, цахилгаан хэлхээнд холбож ",
+            { blankId: 2, options: ["чийдэн асах", "ус шингээх", "тунгалаг болох"], correct: "чийдэн асах" },
+            " эсэхийг туршина."
+          ],
+          explain: "Гялтгана + Давтагдах чанар + Цахилгаан дамжуулах (чийдэн асах) гэсэн 3 шинж зэрэг илэрвэл металл болох нь бүрэн нотлогдоно.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Металлыг нотлох 3 алхамт туршилт",
+            content: "1. Гадаргуугийн <b>гялтгана</b> ажиглах.<br>2. Алхаар цохиж <b>давтагдах</b> чанарыг шалгах.<br>3. Хэлхээнд холбож <b>чийдэн асах</b> (цахилгаан дамжуулах) эсэхийг турших."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Зэвэрсэн буюу бохирдсон металлын гялтганыг яаж шалгах вэ?", options: ["Зүлгүүрээр зүлгэж цэвэрлэнэ", "Усанд уусгана"], correct: 0, explain: "Зүлгэхэд дотроос нь металл гялтгана гарч ирнэ." },
+            { type: "mcq", text: "Нөхөх 2: Хэрэв алхаар цохиход бутарч унавал тэр материал юу вэ?", options: ["Металл биш (хэврэг)", "Металл"], correct: 0, explain: "Бутарч байвал металл биш." },
+            { type: "mcq", text: "Нөхөх 3: Гялтганатай, давтагддаг, чийдэн асаадаг бол ямар материал вэ?", options: ["Металл", "Металл биш"], correct: 0, explain: "Металлын бүх шинж батлагдлаа." },
+            { type: "mcq", text: "Нөхөх 4: Танил бус материалыг амталж эсвэл үнэрлэж шалгаж болох уу?", options: ["Үгүй, химийн лабораторид аюултай тул хориотой", "Тийм, болно"], correct: 0, explain: "Химийн бодисыг хэзээ ч амталж болохгүй." }
+          ]
+        }
+      ]
+    }
+  };
+
+  let sessionData = {
+    angi: "",
+    ner: "",
+    email: "",
+    isTeacher: false,
+    daalgavar: "6-р анги: Материалын шинж чанар, металл ба металл биш",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+
+  function round2(n) {
+    return Number((n || 0).toFixed(2));
+  }
+
+  function getLocalStateKey() {
+    const userPart = (sessionData.email || sessionData.ner || "guest").toLowerCase().trim();
+    return `khimi_6angi_unit2_state_${userPart}`;
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      if (raw) qStates = JSON.parse(raw) || {};
+    } catch (e) {
+      qStates = {};
+    }
+  }
+
+  function persistState() {
+    try {
+      qStates["_updatedAt"] = new Date().toLocaleString("mn-MN");
+      localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates));
+    } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = {
+        userAns: null,
+        checked: false,
+        initialScore: 0,
+        theoryRead: false,
+        recoveryScore: 0,
+        remAnswers: {},
+        remChecked: false
+      };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) {
+        btn.classList.add("active");
+        btn.classList.remove("text-slate-700", "hover:bg-slate-50");
+        sec.classList.remove("hidden");
+      } else {
+        btn.classList.remove("active");
+        btn.classList.add("text-slate-700", "hover:bg-slate-50");
+        sec.classList.add("hidden");
+      }
+    });
+
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) {
+    switchMainTab("worksheet");
+    switchLevel(lvl);
+  }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) {
+      switchLevel(order[idx + 1]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      switchMainTab("summary");
+    }
+  }
+
+  function resetLevelToRetake(lvl) {
+    if (!confirm(`${lvl} түвшний даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 6 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+
+    const hasCheckedInLevel = lvlData.questions.some(q => getQState(q.id).checked);
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) {
+      if (hasCheckedInLevel) retakeBtn.classList.remove("hidden");
+      else retakeBtn.classList.add("hidden");
+    }
+
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) {
+      nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    }
+
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML =
+      lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") bodyHtml = renderMCQBody(q, st);
+    else if (q.type === "fill") bodyHtml = renderFillBody(q, st);
+    else if (q.type === "match") bodyHtml = renderMatchBody(q, st);
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `
+          <div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">
+            🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/>
+            <span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span>
+          </div>
+        `;
+      } else {
+        const theoryTitle = (q.inlineTheory && q.inlineTheory.title) ? q.inlineTheory.title : "Онолын сэргээлт";
+        const theoryContent = (q.inlineTheory && q.inlineTheory.content) ? q.inlineTheory.content : q.explain;
+
+        postCheckHtml = `
+          <div class="mt-4 space-y-4">
+            <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span>
+                <span>📖 ${theoryTitle}</span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">
+                ${theoryContent}
+              </div>
+              ${!st.theoryRead ? `
+                <div class="flex justify-end pt-1">
+                  <button onclick="markTheoryStudied('${q.id}')"
+                    class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+                    📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)
+                  </button>
+                </div>
+              ` : `
+                <div class="text-xs font-extrabold text-emerald-700">
+                  ✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:
+                </div>
+              `}
+            </div>
+            ${st.theoryRead ? renderRemediationBox(q, st) : ""}
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div>
+          <div class="shrink-0">${statusBadge}</div>
+        </div>
+        ${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}
+        <div class="mt-3">${bodyHtml}</div>
+        ${!st.checked ? `
+          <div class="mt-4 flex justify-end">
+            <button onclick="checkMainQuestion('${q.id}')"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              ✅ Хариу шалгах
+            </button>
+          </div>
+        ` : ""}
+        ${postCheckHtml}
+      </div>
+    `;
+  }
+
+  function renderMCQBody(q, st) {
+    return `
+      <div class="grid grid-cols-1 gap-2.5">
+        ${q.options.map((opt, oIdx) => {
+          const isSelected = st.userAns === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400";
+          let tag = "";
+          if (st.checked) {
+            if (oIdx === q.correct) {
+              style = "border-emerald-500 bg-emerald-50 text-emerald-950";
+              tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`;
+            } else if (isSelected && oIdx !== q.correct) {
+              style = "border-rose-400 bg-rose-50 text-rose-950";
+              tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`;
+            } else {
+              style = "border-slate-200 bg-slate-50 opacity-70";
+            }
+          } else if (isSelected) {
+            style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+          }
+
+          return `
+            <label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}"
+              class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}">
+              <input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+              ${tag}
+            </label>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) {
+        selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      }
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const correctionHint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+
+      return `
+        <span class="inline-flex items-center my-1">
+          <select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""}
+            class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}">
+            <option value="">-- сонгох --</option>
+            ${opts}
+          </select>
+          ${correctionHint}
+        </span>
+      `;
+    }).join("");
+
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = [...new Set(q.pairs.map(p => p.right))].sort();
+
+    return `
+      <div class="space-y-2.5">
+        ${q.pairs.map((pair, pIdx) => {
+          const val = ansObj[pIdx] || "";
+          let rowStyle = "border-slate-200 bg-white";
+          let statusIcon = "";
+          if (st.checked) {
+            if (val === pair.right) {
+              rowStyle = "border-emerald-400 bg-emerald-50";
+              statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`;
+            } else {
+              rowStyle = "border-rose-400 bg-rose-50";
+              statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`;
+            }
+          }
+
+          return `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}">
+              <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span>
+                <span>${pair.left}</span>
+              </div>
+              <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+              <div class="md:col-span-6">
+                <select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""}
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600">
+                  <option value="">-- Тохирох тайлбарыг сонгоно уу --</option>
+                  ${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}
+                </select>
+                ${statusIcon}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `
+        <div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div>
+            <span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold";
+                else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950";
+              } else if (isSel) {
+                optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+              }
+              return `
+                <label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}"
+                  class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}">
+                  <input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <span>${opt}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+          ${st.remChecked ? `
+            <div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">
+              ${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-950">
+            🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)
+          </div>
+          ${st.remChecked ? `
+            <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">
+              Нөхөж авсан: +${st.recoveryScore} / 1 оноо
+            </span>
+          ` : ""}
+        </div>
+        <div class="space-y-3">${remHtml}</div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          ${!st.remChecked ? `
+            <button onclick="checkRemediation('${q.id}')"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">
+              ✅ Нөхөх 4 даалгаврыг шалгах
+            </button>
+          ` : (st.recoveryScore < 1 ? `
+            <button onclick="retryRemediation('${q.id}')"
+              class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">
+              ↻ Онолыг дахин харж нөхөх даалгаврыг давтах
+            </button>
+          ` : "")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+
+    document.getElementById("summary-student-meta").textContent =
+      `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+
+    let answeredTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      LEVELS_DATA[lvl].questions.forEach(q => {
+        if (getQState(q.id).checked) answeredTotal++;
+      });
+    });
+
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 24`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 24`;
+
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) {
+      if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)";
+      else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)";
+      else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)";
+      else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)";
+      else gradeLabel = "🔄 Дахин судлах (F)";
+    }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const lvlObj = LEVELS_DATA[lvl];
+      const hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+
+      return `
+        <tr class="bg-white hover:bg-slate-50">
+          <td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td>
+          <td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td>
+          <td class="p-3 font-bold text-slate-700">${sc.anh} / 6</td>
+          <td class="p-3 font-bold text-amber-600">+${sc.nokh}</td>
+          <td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 6</td>
+          <td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td>
+          <td class="p-3 text-right">
+            <button onclick="openLevelFromSummary('${lvl}')"
+              class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">
+              ${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600";
+        let pts = "—";
+        if (st.checked) {
+          const totalQ = round2(st.initialScore + st.recoveryScore);
+          pts = `${totalQ}`;
+          if (st.initialScore === 1) bg = "bg-emerald-500 text-white";
+          else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950";
+          else bg = "bg-rose-500 text-white";
+        }
+        return `
+          <div class="rounded-lg p-1.5 text-center text-[11px] font-extrabold ${bg}">
+            <div>#${idx + 1}</div>
+            <div>${pts}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+          <div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин (${LEVELS_DATA[lvl].shortTitle})</div>
+          <div class="grid grid-cols-6 gap-1.5">${pills}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    st.userAns = optIdx;
+    renderCurrentLevel();
+  }
+
+  function handleFillChange(qId, blankId, val) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    if (!st.userAns || typeof st.userAns !== "object") st.userAns = {};
+    st.userAns[blankId] = val;
+  }
+
+  function handleMatchChange(qId, pairIdx, val) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    if (!st.userAns || typeof st.userAns !== "object") st.userAns = {};
+    st.userAns[pairIdx] = val;
+  }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    if (!q) return;
+    const st = getQState(qId);
+    if (st.checked) return;
+
+    let isCorrect = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; }
+      isCorrect = (st.userAns === q.correct);
+    } else if (q.type === "fill") {
+      const ansObj = st.userAns || {};
+      const blanks = q.segments.filter(s => typeof s === "object");
+      if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; }
+      isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct);
+    } else if (q.type === "match") {
+      const ansObj = st.userAns || {};
+      if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; }
+      isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right);
+    }
+
+    st.checked = true;
+    st.initialScore = isCorrect ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+  }
+
+  function markTheoryStudied(qId) {
+    const st = getQState(qId);
+    st.theoryRead = true;
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function handleRemSelect(qId, rIdx, oIdx) {
+    const st = getQState(qId);
+    if (st.remChecked) return;
+    st.remAnswers[rIdx] = oIdx;
+    renderCurrentLevel();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    if (!q) return;
+    const st = getQState(qId);
+
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) {
+        alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`);
+        return;
+      }
+    }
+
+    let correctCount = 0;
+    q.remediation.forEach((rq, idx) => {
+      if (st.remAnswers[idx] === rq.correct) correctCount++;
+    });
+
+    st.remChecked = true;
+    st.recoveryScore = round2(correctCount * 0.25);
+
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+  }
+
+  function retryRemediation(qId) {
+    const st = getQState(qId);
+    st.remChecked = false;
+    st.remAnswers = {};
+    renderCurrentLevel();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    const questions = LEVELS_DATA[lvl].questions;
+    let anh = 0, nokh = 0;
+    questions.forEach(q => {
+      const st = getQState(q.id);
+      anh += st.initialScore;
+      nokh += st.recoveryScore;
+    });
+    anh = round2(anh);
+    nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return {
+      anh, nokh, ets,
+      anhPct: Number(((anh / 6) * 100).toFixed(1)),
+      etsPct: Number(((ets / 6) * 100).toFixed(1))
+    };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    const allLevels = {};
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      grandTotal = round2(grandTotal + sc.ets);
+      allLevels[mapNames[lvl]] = `${sc.ets}/6 (${sc.etsPct}%)`;
+    });
+
+    const grandPct = Number(((grandTotal / 24) * 100).toFixed(1));
+    return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/24 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 6 оноо (${sc.etsPct}%)`;
+    });
+
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 6`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 6 (${cur.etsPct}%)`;
+
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = grand.totalText;
+  }
+
+  function buildSheetResultString() {
+    const grand = getGrandTotalBreakdown();
+    const parts = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `${lvl}:${sc.ets}/6(${sc.etsPct}%)`;
+    });
+    return `Нийт: ${grand.totalText} | ${parts.join(", ")}`;
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    const ind = document.getElementById("sheet-sync-indicator");
+    const insideIframe = (window.parent && window.parent !== window);
+    if (insideIframe) {
+      if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа";
+      return;
+    }
+    if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна...";
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600);
+  }
+
+  function manualSyncNow() {
+    notifyParentPlatform();
+    const insideIframe = (window.parent && window.parent !== window);
+    if (!insideIframe) {
+      sendToGoogleSheet();
+    }
+    alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн багшийн Google Sheets хүснэгтэд илгээгдлээ!");
+  }
+
+  function notifyParentPlatform() {
+    const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const sc = getLevelScoreBreakdown(currentLevel);
+    const grand = getGrandTotalBreakdown();
+
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        level: lvlMap[currentLevel],
+        tuvshin: lvlMap[currentLevel],
+        score: `${sc.ets}/6 (${sc.etsPct}%)`,
+        onoo: `${sc.ets}/6 (${sc.etsPct}%)`,
+        percent: `${sc.etsPct}%`,
+        allLevels: grand.allLevels,
+        totalText: grand.totalText,
+        totalScore: grand.grandTotal,
+        totalPercent: grand.grandPct,
+        result: buildSheetResultString(),
+        dun: grand.totalText
+      }, "*");
+    } catch (e) {}
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent && window.parent !== window) return;
+    if (!sessionData.sheetUrl) return;
+    if (!sessionData.ner || sessionData.ner === "Сурагч") return;
+    const s1 = getLevelScoreBreakdown("I");
+    const s2 = getLevelScoreBreakdown("II");
+    const s3 = getLevelScoreBreakdown("III");
+    const s4 = getLevelScoreBreakdown("IV");
+    const grand = getGrandTotalBreakdown();
+    const fullResult = buildSheetResultString();
+
+    const payload = {
+      angi: sessionData.angi || "",
+      ner: sessionData.ner || "",
+      email: sessionData.email || "",
+      daalgavar: sessionData.daalgavar || "6-р анги: Материалын шинж чанар, металл ба металл биш",
+      result: fullResult,
+      onoo: fullResult,
+      score: fullResult,
+      dun: grand.totalText,
+      niit: grand.totalText,
+      totalScore: grand.grandTotal,
+      percent: `${grand.grandPct}%`,
+      tuvshin1: `${s1.ets}/6 (${s1.etsPct}%)`,
+      tuvshin2: `${s2.ets}/6 (${s2.etsPct}%)`,
+      tuvshin3: `${s3.ets}/6 (${s3.etsPct}%)`,
+      tuvshin4: `${s4.ets}/6 (${s4.etsPct}%)`
+    };
+
+    fetch(sessionData.sheetUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д сүүлийн оноо хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  // ИНТЕРАКТИВ ТУРШИЛТЫН ЛАБОРАТОРИ (CANVAS)
+  let currentMat = "copper";
+  let animTick = 0;
+  const matCanvas = document.getElementById("material-canvas");
+  const mctx = matCanvas.getContext("2d");
+
+  const MAT_LAB_INFO = {
+    copper: {
+      title: "Зэс ба Төмөр (Металл материал)",
+      desc: "Металл гялтганатай, бат бэх, давтагдаж утас ба хавтан болдог. Цахилгаан болон дулааныг маш сайн дамжуулдаг тул цахилгаан хэлхээнд чийдэнг тод асаана. Усыг өөртөө шингээхгүй, гэрэл нэвтрүүлэхгүй (тунгалаг бус).",
+      badges: [
+        { bg: "bg-amber-100 text-amber-900", text: "⚡ Цахилгаан: Сайн дамжуулна" },
+        { bg: "bg-sky-100 text-sky-800", text: "💧 Ус: Шингээхгүй" },
+        { bg: "bg-slate-200 text-slate-800", text: "🔦 Гэрэл: Тунгалаг бус" }
+      ],
+      conducts: true,
+      absorbsWater: false,
+      transparent: false,
+      color: "#f97316",
+      label: "Зэс (Металл)"
+    },
+    glass: {
+      title: "Цэвэр шил (Металл биш материал)",
+      desc: "Гөлгөр гадаргуутай, гэрлийг бүрэн нэвтрүүлдэг тунгалаг материал. Ус шингээхгүй тул аяга, сав, цонх хийнэ. Цахилгаан ба дулааныг муу дамжуулна, цохивол хагардаг хэврэг шинжтэй.",
+      badges: [
+        { bg: "bg-slate-200 text-slate-800", text: "⚡ Цахилгаан: Дамжуулахгүй" },
+        { bg: "bg-sky-100 text-sky-800", text: "💧 Ус: Шингээхгүй" },
+        { bg: "bg-emerald-100 text-emerald-900", text: "🔦 Гэрэл: Бүрэн нэвтрүүлнэ" }
+      ],
+      conducts: false,
+      absorbsWater: false,
+      transparent: true,
+      color: "#38bdf8",
+      label: "Цэвэр шил"
+    },
+    cotton: {
+      title: "Хөвөн даавуу (Ус шингээгч материал)",
+      desc: "Зөөлөн, сүвэрхэг бүтэцтэй тул усыг өөртөө маш сайн татаж шингээнэ. Гэрэл нэвтрүүлэхгүй, цахилгаан дамжуулахгүй тусгаарлагч. Алчуур, хувцас хийхэд ашиглана.",
+      badges: [
+        { bg: "bg-slate-200 text-slate-800", text: "⚡ Цахилгаан: Дамжуулахгүй" },
+        { bg: "bg-blue-100 text-blue-900", text: "💧 Ус: Маш сайн шингээнэ" },
+        { bg: "bg-slate-200 text-slate-800", text: "🔦 Гэрэл: Тунгалаг бус" }
+      ],
+      conducts: false,
+      absorbsWater: true,
+      transparent: false,
+      color: "#f8fafc",
+      label: "Хөвөн даавуу"
+    },
+    plastic: {
+      title: "Хуванцар ба Резин (Тусгаарлагч материал)",
+      desc: "Усыг огт нэвтрүүлдэггүй, цахилгаан ба дулааныг тусгаарладаг, хөнгөн, уян хатан материал. Цахилгаан утасны бүрээс, тогооны бариул, борооны цув хийдэг.",
+      badges: [
+        { bg: "bg-rose-100 text-rose-900", text: "⚡ Цахилгаан: Тусгаарлагч" },
+        { bg: "bg-sky-100 text-sky-800", text: "💧 Ус: Нэвтрүүлэхгүй" },
+        { bg: "bg-indigo-100 text-indigo-900", text: "🔄 Уян хатан, хөнгөн" }
+      ],
+      conducts: false,
+      absorbsWater: false,
+      transparent: false,
+      color: "#a855f7",
+      label: "Хуванцар/Резин"
+    }
+  };
+
+  function setMatSim(key) {
+    currentMat = key;
+    ["copper", "glass", "cotton", "plastic"].forEach(k => {
+      const btn = document.getElementById(`mat-btn-${k}`);
+      btn.className = k === key
+        ? "px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-sky-600 text-white border-sky-600"
+        : "px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+    });
+
+    const info = MAT_LAB_INFO[key];
+    document.getElementById("mat-title").textContent = info.title;
+    document.getElementById("mat-desc").textContent = info.desc;
+    document.getElementById("mat-props").innerHTML = info.badges
+      .map(b => `<span class="px-2.5 py-0.5 rounded-md ${b.bg} text-[11px] font-bold">${b.text}</span>`)
+      .join("");
+  }
+
+  function animateMatLab() {
+    animTick += 0.06;
+    const info = MAT_LAB_INFO[currentMat];
+    mctx.clearRect(0, 0, matCanvas.width, matCanvas.height);
+
+    // 1. Цахилгаан хэлхээний туршилт (Дээд тал)
+    mctx.strokeStyle = "#64748b";
+    mctx.lineWidth = 2;
+    mctx.strokeRect(22, 22, 206, 44);
+
+    // Зай
+    mctx.fillStyle = "#0284c7";
+    mctx.fillRect(14, 32, 18, 24);
+    mctx.fillStyle = "#fff";
+    mctx.font = "bold 9px Inter";
+    mctx.fillText("+", 20, 47);
+
+    // Турших материал дээж
+    mctx.fillStyle = info.color;
+    mctx.globalAlpha = info.transparent ? 0.45 : 1;
+    mctx.fillRect(88, 15, 74, 15);
+    mctx.globalAlpha = 1;
+    mctx.strokeStyle = "#e2e8f0";
+    mctx.strokeRect(88, 15, 74, 15);
+
+    // Чийдэн
+    mctx.beginPath();
+    mctx.arc(228, 44, 12, 0, Math.PI * 2);
+    if (info.conducts) {
+      const glow = 0.75 + Math.sin(animTick * 2) * 0.25;
+      mctx.fillStyle = `rgba(253, 224, 71, ${glow})`;
+      mctx.fill();
+      mctx.strokeStyle = "#f59e0b";
+      mctx.stroke();
+      mctx.fillStyle = "#fde047";
+      mctx.font = "bold 9px Inter";
+      mctx.fillText("⚡ АСАВ", 198, 76);
+    } else {
+      mctx.fillStyle = "#334155";
+      mctx.fill();
+      mctx.strokeStyle = "#94a3b8";
+      mctx.stroke();
+      mctx.fillStyle = "#94a3b8";
+      mctx.font = "bold 9px Inter";
+      mctx.fillText("✕ АСААГҮЙ", 184, 76);
+    }
+
+    // 2. Ус ба Гэрлийн туршилт (Доод тал)
+    // Зүүн доод: Усны дусал
+    mctx.fillStyle = "#38bdf8";
+    const dropY = 92 + ((animTick * 14) % 24);
+    mctx.beginPath();
+    mctx.arc(58, dropY, 4, 0, Math.PI * 2);
+    mctx.fill();
+
+    mctx.fillStyle = info.color;
+    mctx.globalAlpha = info.transparent ? 0.45 : 1;
+    mctx.fillRect(36, 120, 44, 14);
+    mctx.globalAlpha = 1;
+    mctx.fillStyle = "#bae6fd";
+    mctx.font = "bold 9px Inter";
+    mctx.fillText(info.absorbsWater ? "💧 Шингээнэ" : "💧 Шингээхгүй", 26, 147);
+
+    // Баруун доод: Гэрлийн цацраг
+    mctx.strokeStyle = "#fde047";
+    mctx.lineWidth = 2.5;
+    mctx.beginPath();
+    mctx.moveTo(132, 114);
+    mctx.lineTo(174, 114);
+    mctx.stroke();
+
+    // Хаалт
+    mctx.fillStyle = info.color;
+    mctx.globalAlpha = info.transparent ? 0.35 : 1;
+    mctx.fillRect(175, 96, 10, 36);
+    mctx.globalAlpha = 1;
+    mctx.strokeStyle = "#cbd5e1";
+    mctx.strokeRect(175, 96, 10, 36);
+
+    if (info.transparent) {
+      mctx.strokeStyle = "#fde047";
+      mctx.beginPath();
+      mctx.moveTo(186, 114);
+      mctx.lineTo(228, 114);
+      mctx.stroke();
+      mctx.fillStyle = "#fde047";
+      mctx.fillText("🔦 Нэвтэрнэ", 156, 147);
+    } else {
+      mctx.fillStyle = "#94a3b8";
+      mctx.fillText("🔦 Хаагдана", 156, 147);
+    }
+
+    requestAnimationFrame(animateMatLab);
+  }
+
+  // ШУУД БҮРТГЭЛ БА НЭВТРЭЛТ
+  function submitDirectLogin() {
+    const angi = document.getElementById("direct-angi").value.trim();
+    const ner = document.getElementById("direct-ner").value.trim();
+    const email = document.getElementById("direct-email").value.trim().toLowerCase();
+
+    if (!angi) { alert("Анги, бүлгээ оруулна уу! (Жишээ: 6а)"); return; }
+    if (!ner) { alert("Овог, нэрээ оруулна уу!"); return; }
+
+
+    sessionData.angi = angi;
+    sessionData.ner = ner;
+    sessionData.email = email;
+
+    try {
+      localStorage.setItem("khimi_platform_session", JSON.stringify({ angi, ner, email }));
+    } catch (e) {}
+
+    applySessionAndUnlock();
+  }
+
+  function tryReadSessionFromStorage() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        const val = localStorage.getItem(key);
+        if (val && val.startsWith("{") && val.includes('"angi"') && val.includes('"ner"')) {
+          const parsed = JSON.parse(val);
+          if (parsed && parsed.angi && (parsed.email || parsed.isTeacher)) {
+            return parsed;
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function applySessionAndUnlock() {
+    document.getElementById("auth-guard-screen").classList.add("hidden");
+    document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+    loadSavedState();
+    renderCurrentLevel();
+    renderSummaryTab();
+  }
+
+  function initSessionAndPage() {
+    try {
+      if (window.location.hash && window.location.hash.includes("session=")) {
+        const raw = decodeURIComponent(window.location.hash.split("session=")[1]);
+        const parsed = JSON.parse(raw);
+        sessionData = Object.assign(sessionData, parsed);
+      }
+    } catch (e) {}
+
+    if (!sessionData.angi) {
+      const stored = tryReadSessionFromStorage();
+      if (stored) sessionData = Object.assign(sessionData, stored);
+    }
+
+    const isInsideIframe = (window.self !== window.top);
+    if (isInsideIframe || (sessionData.angi && sessionData.ner)) {
+      applySessionAndUnlock();
+      return;
+    }
+
+    setTimeout(() => {
+      if (!sessionData.angi || !sessionData.ner) {
+        document.getElementById("auth-guard-screen").classList.remove("hidden");
+      }
+    }, 100);
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "INIT_SESSION") {
+      const p = event.data.payload || event.data;
+      sessionData = Object.assign(sessionData, p);
+      applySessionAndUnlock();
+    }
+  });
+
+  setMatSim("copper");
+  animateMatLab();
+  initSessionAndPage();
+</script>
+</body>
+</html>

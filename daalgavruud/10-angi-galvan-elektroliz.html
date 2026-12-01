@@ -1,0 +1,4239 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-р анги: Гальваны ба Электролитийн хэлхээ, Исэлдэхүйн хэм (Үнэлгээний нэгж 4 • Модуль 2 • 60 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>10-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>1.2.4. Үнэлгээний нэгж 4 (Модуль 2): Гальван ба Электролиз</span>
+          <span>•</span>
+          <span>СҮДШ: 10.4.1.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Цахилгаан хими (Модуль 2): Гальваны ба Электролитийн хэлхээ, Исэлдэхүйн хэм, Практик хэрэглээ
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 60 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 60 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🧬</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (60 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1. ОНОЛ & ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">СҮДШ 10.4.1.2 • 10-р анги (Модуль 2)</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Гальваны ба Электролитийн хэлхээ, Исэлдэхүйн хэм (Хурдан давталт)</h2>
+          </div>
+          <a href="https://econtent.edu.mn/book/10rangi" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">📖 10-р ангийн сурах бичиг</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+            <div class="font-extrabold text-sky-950">🔢 1. Исэлдэхүйн хэм &amp; ОВР</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Дан бодис = 0</b>; H = +1; O = -2; Шүлтийн металл = +1.</li>
+              <li><b>ИХ өсөх (Исэлдэх):</b> Электрон алдана → <b>Ангижруулагч</b> (Анод дээр).</li>
+              <li><b>ИХ буурах (Ангижрах):</b> Электрон авна → <b>Исэлдүүлэгч</b> (Катод дээр).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-amber-950">⚔️ 2. Металлын идэвх ба Хүчдэл</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Эгнээ:</b> K &gt; Na &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Pb &gt; (H) &gt; Cu &gt; Ag &gt; Au.</li>
+              <li><b>Халах урвал:</b> Зүүн металл нь баруун ионыг хална (Fe + Cu²⁺ → ✅).</li>
+              <li><b>Гальваны хүчдэл:</b> Эгнээн дэх хоёр металлын зай хол байх тусам хүчдэл өндөр (Mg–Ag &gt; Zn–Cu &gt; Fe–Cu).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="font-extrabold text-emerald-950">⚖️ 3. Төсөө ба Ялгаа</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Ижил:</b> Анод=исэлдэх, Катод=ангижрах; e⁻: Анод→Катод; катион→катод, анион→анод.</li>
+              <li><b>Гальван:</b> Аяндаа (Хими→Цахилгаан), Анод(−), Катод(+), Вольтметр, Давсан гүүр.</li>
+              <li><b>Электролиз:</b> Албадмал (Цахилгаан→Хими), Анод(+), Катод(−), Батарей.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: ИСЭЛДЭХҮЙН ХЭМ ТООЦООЛУУР -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Нэгдэл ба Ион дахь Исэлдэхүйн хэм тооцоолуур (10.4.1.2)</h2>
+            <p class="text-xs text-slate-500">Товч дээр дарж элементийн исэлдэхүйн хэмийг алхам алхмаар тооцох аргыг шалгана уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE102Lab1('kmno4')" id="e102l1-kmno4" class="e102l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">KMnO₄ (Mn)</button>
+          <button onclick="runE102Lab1('h2so4')" id="e102l1-h2so4" class="e102l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">H₂SO₄ (S)</button>
+          <button onclick="runE102Lab1('cr2o7')" id="e102l1-cr2o7" class="e102l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Cr₂O₇²⁻ (Cr)</button>
+          <button onclick="runE102Lab1('no3')" id="e102l1-no3" class="e102l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">NO₃⁻ (N)</button>
+          <button onclick="runE102Lab1('nh3')" id="e102l1-nh3" class="e102l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">NH₃ (N)</button>
+        </div>
+        <div id="e102l1-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-1.5"></div>
+      </div>
+
+      <!-- ЛАБ 2: ИДЭВХИЙН ЭГНЭЭ & ХҮЧДЭЛ ХАРЬЦУУЛАГЧ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Металлын идэвхийн эгнээ ба Гальваны хүчдэл харьцуулагч</h2>
+            <p class="text-xs text-slate-500">2 металл сонгоод аль нь Анод (−), аль нь Катод (+) болох болон хүчдэлийг (В) ажиглаарай</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Электрод 1</label>
+            <select id="e102l2-m1" onchange="runE102Lab2()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="Mg">Магни (Mg, E°=-2.37В)</option>
+              <option value="Al">Хөнгөнцагаан (Al, E°=-1.66В)</option>
+              <option value="Zn" selected>Цайр (Zn, E°=-0.76В)</option>
+              <option value="Fe">Төмөр (Fe, E°=-0.44В)</option>
+              <option value="Cu">Зэс (Cu, E°=+0.34В)</option>
+              <option value="Ag">Мөнгө (Ag, E°=+0.80В)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Электрод 2</label>
+            <select id="e102l2-m2" onchange="runE102Lab2()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="Mg">Магни (Mg, E°=-2.37В)</option>
+              <option value="Al">Хөнгөнцагаан (Al, E°=-1.66В)</option>
+              <option value="Zn">Цайр (Zn, E°=-0.76В)</option>
+              <option value="Fe">Төмөр (Fe, E°=-0.44В)</option>
+              <option value="Cu" selected>Зэс (Cu, E°=+0.34В)</option>
+              <option value="Ag">Мөнгө (Ag, E°=+0.80В)</option>
+            </select>
+          </div>
+        </div>
+        <div id="e102l2-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 3: ГАЛЬВАН БА ЭЛЕКТРОЛИЗЕР ХАРЬЦУУЛАЛТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Хэлхээний бүдүүвч таних &amp; Төсөө/Ялгаа шалгагч</h2>
+            <p class="text-xs text-slate-500">Горимыг сольж электродын цэнэг, урсгалын чиглэл ба багажийн бүрдлийг харьцуулаарай</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE102Lab3('galvanic')" id="e102l3-galvanic" class="e102l3-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🔋 Гальваны хэлхээ</button>
+          <button onclick="runE102Lab3('electrolytic')" id="e102l3-electrolytic" class="e102l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">⚡ Электролитийн хэлхээ</button>
+        </div>
+        <div id="e102l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 4: ПРАКТИК ХЭРЭГЛЭЭ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Бодит амьдралын хэрэглээ (Катодын зэс, Бүрэлт, Батарей)</h2>
+            <p class="text-xs text-slate-500">Үйлдвэрлэл ба техникт ашиглагддаг 3 гол хэрэглээг сонгон судална уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE102Lab4('cathode_cu')" id="e102l4-cathode_cu" class="e102l4-btn px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">🟠 Катодын зэс (99.99%)</button>
+          <button onclick="runE102Lab4('plating')" id="e102l4-plating" class="e102l4-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">💍 Идэвхгүй металлаар бүрэх</button>
+          <button onclick="runE102Lab4('battery')" id="e102l4-battery" class="e102l4-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🔋 Батарей &amp; Түлшний элемент</button>
+        </div>
+        <div id="e102l4-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (60 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Хэсэг нэрлэх, Халах урвал & ИХ</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Үүрэг, Идэвх & Исэлдүүлэгч</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Угсралт, ИХ-ээр ялгах & Хэрэглээ</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Таних, Хүчдэл & Бүрэн харьцуулалт</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Хэсэг нэрлэх, Халах урвал & Исэлдэхүйн хэм",
+    "title": "I түвшин: Хэлхээний хэсгүүд, Халах урвал, Исэлдэхүйн хэм ба Амьдралын жишээ",
+    "criteria": "Шалгуур (10.4.1.2-I): Цахилгаан химийн хэлхээний үндсэн хэсгийг нэрлэх; металлын идэвхээр халах урвал тогтоох; нэгдэл дэх исэлдэхүйн хэм олох; түгээмэл жишээ гаргах.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "1. [10.4.1.2 • Сонгох] Зураг дээрх цахилгаан химийн хэлхээний A, B, C үсгээр тэмдэглэсэн үндсэн хэсгүүдийг зөв нэрлэнэ үү.",
+        "svg": "<svg viewBox=\"0 0 280 115\" class=\"w-72 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"25\" y=\"45\" width=\"75\" height=\"58\" rx=\"6\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <rect x=\"180\" y=\"45\" width=\"75\" height=\"58\" rx=\"6\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <rect x=\"42\" y=\"34\" width=\"12\" height=\"55\" fill=\"#94a3b8\"/>\n                  <rect x=\"226\" y=\"34\" width=\"12\" height=\"55\" fill=\"#d97706\"/>\n                  <path d=\"M90 60 Q140 20 190 60\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"6\"/>\n                  <polyline points=\"48,34 48,14 125,14\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <polyline points=\"155,14 232,14 232,34\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <circle cx=\"140\" cy=\"14\" r=\"11\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n                  <text x=\"140\" y=\"18\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"10\" font-weight=\"bold\">A</text>\n                  <text x=\"140\" y=\"47\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"9\" font-weight=\"bold\">B</text>\n                  <text x=\"48\" y=\"99\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">C (Zn, Cu)</text>\n                </svg>",
+        "options": [
+          "A = Давсан гүүр, B = Вольтметр, C = Электролит",
+          "A = Тэжээлийн үүсгүүр, B = Металл утас, C = Хүчил",
+          "A = Вольтметр, B = Давсан гүүр, C = Электродууд",
+          "A = Термометр, B = Шүүлтүүр, C = Давс"
+        ],
+        "correct": 2,
+        "explain": "Гальваны хэлхээний гадаад утасны дээр байгаа V/A багаж бол вольтметр, хоёр савыг холбосон нум нь давсан гүүр, уусмалд дүрсэн металл ялтсууд нь электродууд юм.",
+        "inlineTheory": {
+          "title": "Хэлхээний 5 үндсэн хэсэг",
+          "content": "1) <b>Электродууд</b> (анод, катод) • 2) <b>Электролит</b> (уусмал/хайлмал) • 3) <b>Гадаад дамжуулагч утас</b> • 4) <b>Вольтметр эсвэл Тэжээлийн үүсгүүр</b> • 5) <b>Давсан гүүр</b> (2 савтай гальванд)."
+        },
+        "remediation": [
+          {
+            "q": "Уусмал эсвэл хайлмал дотор дүрж цахилгаан гүйдэл дамжуулдаг металл буюу графит ялтсыг юу гэдэг вэ?",
+            "opts": [
+              "Электрод",
+              "Электролит"
+            ],
+            "correct": 0,
+            "explain": "Ялтас = электрод."
+          },
+          {
+            "q": "Хэлхээний уусмал болон хайлмалыг ерөнхийд нь юу гэж нэрлэдэг вэ?",
+            "opts": [
+              "Электролит",
+              "Катод"
+            ],
+            "correct": 0,
+            "explain": "Ион дамжуулагч шингэн = электролит."
+          },
+          {
+            "q": "Хоёр хагас савыг холбож буй U хэлбэрийн гуурсыг юу гэдэг вэ?",
+            "opts": [
+              "Давсан гүүр",
+              "Вольтметр"
+            ],
+            "correct": 0,
+            "explain": "Ионоор хэлхээ битүүлэгч давсан гүүр."
+          },
+          {
+            "q": "Гальваны хэлхээнд вольтметр юуг хэмждэг вэ?",
+            "opts": [
+              "Цахилгаан хүчдэл (Вольт)",
+              "Уусмалын нягт"
+            ],
+            "correct": 0,
+            "explain": "Вольтметр потенциалын зөрүүг хэмжинэ."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "2. [10.4.1.2 • Сонгох] Металлын идэвхийн эгнээ: Mg > Zn > Fe > (H) > Cu > Ag. Дараах хосуудаас АЛЬ тохиолдолд халах урвал АЯНДАА ЯВАГДАХ вэ?",
+        "options": [
+          "Зэс ялтсыг төмрийн сульфатын (FeSO₄) уусмалд дүрэх",
+          "Төмөр хадаасыг зэсийн сульфатын (CuSO₄) уусмалд дүрэх",
+          "Мөнгөн зоосыг давсны хүчлийн (HCl) уусмалд хийх",
+          "Зэс утсыг цайрын сульфатын (ZnSO₄) уусмалд дүрэх"
+        ],
+        "correct": 1,
+        "explain": "Идэвхийн эгнээнд зүүн талд байгаа илүү идэвхтэй металл нь баруун талд байгаа идэвх багатай металлыг давсных нь уусмалаас халдаг. Fe нь Cu-аас идэвхтэй тул Fe + CuSO₄ → FeSO₄ + Cu урвал явагдана.",
+        "inlineTheory": {
+          "title": "Металлын идэвхийн эгнээ ба Халах урвал",
+          "content": "<b>Идэвхтэй металл + Идэвхгүй металлын давс → Шинэ давс + Идэвхгүй металл.</b><br>Жишээ: Zn + Cu²⁺ → Zn²⁺ + Cu (✅); харин Cu + Zn²⁺ → ❌ явагдахгүй!"
+        },
+        "remediation": [
+          {
+            "q": "Магни (Mg) нь цайрын (ZnSO₄) уусмалаас цайрыг халж чадах уу?",
+            "opts": [
+              "Тийм, Mg нь Zn-аас идэвхтэй",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Mg > Zn тул Mg + ZnSO₄ → MgSO₄ + Zn."
+          },
+          {
+            "q": "Мөнгө (Ag) нь CuSO₄ уусмалаас зэсийг халж чадах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, Ag нь Cu-аас идэвх багатай"
+            ],
+            "correct": 1,
+            "explain": "Ag нь Cu-ийн баруун талд байрладаг."
+          },
+          {
+            "q": "Цайр (Zn) давсны хүчил (HCl)-тэй урвалдаж устөрөгч (H₂) ялгаруулах уу?",
+            "opts": [
+              "Тийм, Zn нь (H)-ээс идэвхтэй",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Zn + 2HCl → ZnCl₂ + H₂↑."
+          },
+          {
+            "q": "Зэс (Cu) шингэрүүлсэн HCl-ээс устөрөгчийг халж чадах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, Cu нь (H)-ийн баруун талд оршдог идэвхгүй металл"
+            ],
+            "correct": 1,
+            "explain": "Cu, Ag, Au хүчлээс H₂ халдаггүй."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "3. [10.4.1.2 • Нөхөх] Өгөгдсөн химийн нэгдлүүд дэх онцолсон элементийн исэлдэхүйн хэмийг (ИХ) тодорхойлно уу. (O = -2, H = +1, K = +1)",
+        "segments": [
+          "1) <b>S</b>-ийн ИХ, H₂<u>S</u>O₄ дотор: ",
+          {
+            "blankId": 0,
+            "options": [
+              "+6",
+              "+4",
+              "-2"
+            ],
+            "correct": "+6"
+          },
+          "<br>2) <b>Mn</b>-ийн ИХ, K<u>Mn</u>O₄ дотор: ",
+          {
+            "blankId": 1,
+            "options": [
+              "+5",
+              "+7",
+              "+2"
+            ],
+            "correct": "+7"
+          },
+          "<br>3) <b>N</b>-ийн ИХ, <u>N</u>H₃ дотор: ",
+          {
+            "blankId": 2,
+            "options": [
+              "-3",
+              "+5",
+              "+3"
+            ],
+            "correct": "-3"
+          }
+        ],
+        "explain": "Саармаг молекулд ИХ-ийн нийлбэр 0 байна: H₂SO₄ → 2(+1) + x + 4(-2) = 0 ⇒ x = +6; KMnO₄ → +1 + x + 4(-2) = 0 ⇒ x = +7; NH₃ → x + 3(+1) = 0 ⇒ x = -3.",
+        "inlineTheory": {
+          "title": "Исэлдэхүйн хэм (ИХ) тодорхойлох дүрэм",
+          "content": "• Дан бодис: <b>0</b> (Cu, O₂, Zn).<br>• H: ихэвчлэн <b>+1</b>; O: ихэвчлэн <b>-2</b>; Шүлтийн металл (K, Na): <b>+1</b>.<br>• Саармаг нэгдэлд нийт ИХ-ийн нийлбэр = <b>0</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хүчилтөрөгч (O₂) хийн молекул дахь хүчилтөрөгчийн исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "-2",
+              "0 (дан бодис)"
+            ],
+            "correct": 1,
+            "explain": "Бүх дан бодисын ИХ = 0."
+          },
+          {
+            "q": "CO₂ доторх нүүрстөрөгчийн (C) исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "+2",
+              "+4"
+            ],
+            "correct": 1,
+            "explain": "x + 2(-2) = 0 ⇒ x = +4."
+          },
+          {
+            "q": "FeCl₃ нэгдэл дэх төмрийн (Fe) исэлдэхүйн хэм хэд вэ? (Cl = -1)",
+            "opts": [
+              "+3",
+              "+2"
+            ],
+            "correct": 0,
+            "explain": "x + 3(-1) = 0 ⇒ x = +3."
+          },
+          {
+            "q": "K₂Cr₂O₇ доторх хромын (Cr) исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "+6",
+              "+3"
+            ],
+            "correct": 0,
+            "explain": "2(+1) + 2x + 7(-2) = 0 ⇒ 2x = 12 ⇒ x = +6."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "4. [10.4.1.2 • Сонгох] Өдөр тутмын амьдралд тохиолддог дараах үзэгдэл, хэрэгслүүдээс АЛЬ нь цахилгаан химийн хэлхээний (гальван эсвэл электролиз) жишээ БИШ вэ?",
+        "options": [
+          "Мөнгөн болон алтан бүрэлттэй гоёл чимэглэл хийх",
+          "Цахилгаан индүүгээр хувцас индүүдэх (эсэргүүцлийн утас халах физик үзэгдэл)",
+          "Автомашины аккумляторыг цэнэглэх ба асаах",
+          "Гар утасны лити-ион батарей ажиллах"
+        ],
+        "correct": 1,
+        "explain": "Индүү халах нь металл утсаар гүйдэл гүйхэд дулаан ялгарах физикийн үзэгдэл (химийн урвал явагдахгүй). Харин батарей, аккумлятор, металл бүрэлт нь цахилгаан химийн хэлхээ юм.",
+        "inlineTheory": {
+          "title": "Амьдрал дахь цахилгаан хими",
+          "content": "• <b>Гальваны жишээ:</b> Хуруу зай, бугуйн цагны товчин зай, утасны батарей.<br>• <b>Электролизын жишээ:</b> Батарей цэнэглэх, хром/алт бүрэлт, давснаас хлор гаргах."
+        },
+        "remediation": [
+          {
+            "q": "Зурагтын удирдлагын 1.5 В хуруу зай ямар хэлхээний жишээ вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролитийн хэлхээ"
+            ],
+            "correct": 0,
+            "explain": "Химийн урвалаар цахилгаан гаргадаг."
+          },
+          {
+            "q": "Цэвэр алтаар бугуйвч бүрэх нь ямар процесс вэ?",
+            "opts": [
+              "Электролитийн хэлхээ (гальваностеги)",
+              "Халах урвал биш физик халалт"
+            ],
+            "correct": 0,
+            "explain": "Цахилгаанаар ионыг суулгадаг."
+          },
+          {
+            "q": "Түлшний элементтэй (устөрөгчийн) авто машин ямар зарчмаар цахилгаан гаргадаг вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Дулааны хөдөлгүүр"
+            ],
+            "correct": 0,
+            "explain": "H₂ ба O₂-ийн цахилгаан химийн урвал."
+          },
+          {
+            "q": "Хөргөгчний гэрэл асах нь цахилгаан химийн хэлхээ мөн үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй, цахилгаан техникийн хэлхээ"
+            ],
+            "correct": 1,
+            "explain": "Гэрэлтүүлэгт химийн урвал явагдахгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "10.4.1.2",
+        "type": "match",
+        "text": "5. [10.4.1.2 • Харгалзуулах] 4 ион ба нэгдэл дэх онцолсон элементийн исэлдэхүйн хэмийг зөв харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Cu²⁺ ион",
+            "right": "+2"
+          },
+          {
+            "left": "NO₃⁻ доторх N",
+            "right": "+5"
+          },
+          {
+            "left": "SO₃ доторх S",
+            "right": "+6"
+          },
+          {
+            "left": "Fe₂O₃ доторх Fe",
+            "right": "+3"
+          }
+        ],
+        "explain": "Нэг атомт ионы ИХ нь цэнэгтэйгээ тэнцүү (Cu²⁺ = +2). Олон атомт NO₃⁻ ионд: x + 3(-2) = -1 ⇒ x = +5.",
+        "inlineTheory": {
+          "title": "Олон атомт ионы ИХ",
+          "content": "Ионы доторх элементүүдийн ИХ-ийн нийлбэр нь тухайн <b>ионы цэнэгтэй</b> тэнцүү. Жишээ: SO₄²⁻ → x + 4(-2) = -2 ⇒ x = +6."
+        },
+        "remediation": [
+          {
+            "q": "Cr₂O₇²⁻ ион дахь хромын (Cr) исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "+7",
+              "+6"
+            ],
+            "correct": 1,
+            "explain": "2x + 7(-2) = -2 ⇒ 2x = 12 ⇒ +6."
+          },
+          {
+            "q": "MnO₄⁻ ион дахь марганцийн (Mn) исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "+6",
+              "+7"
+            ],
+            "correct": 1,
+            "explain": "x + 4(-2) = -1 ⇒ x = +7."
+          },
+          {
+            "q": "NH₄⁺ ион дахь азотын (N) исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "+3",
+              "-3"
+            ],
+            "correct": 1,
+            "explain": "x + 4(+1) = +1 ⇒ x = -3."
+          },
+          {
+            "q": "Cl⁻ ионы исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "-1",
+              "0"
+            ],
+            "correct": 0,
+            "explain": "Нэг атомт ионы ИХ = цэнэг."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "6. [10.4.1.2 • Сонгох] 4 металлын идэвхийг шалгахад: X нь YSO₄-аас Y-ийг халдаг, харин Z нь XSO₄-аас X-ийг халдаггүй. Y нь ZSO₄-аас Z-ийг халдаг бол металлуудын идэвхийн буурах дараалал аль нь вэ?",
+        "options": [
+          "X > Y > Z",
+          "Y > X > Z",
+          "Z > Y > X",
+          "X > Z > Y"
+        ],
+        "correct": 0,
+        "explain": "X нь Y-ийг хална ⇒ X > Y. Y нь Z-ийг хална ⇒ Y > Z. Иймд X > Y > Z.",
+        "inlineTheory": {
+          "title": "Туршилтаар идэвхийн эгнээ байгуулах",
+          "content": "Халах урвал явуулж чадаж байгаа металл нь үргэлж илүү идэвхтэй (зүүн талд) байна."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв A нь B-г халдаг бол аль нь илүү идэвхтэй вэ?",
+            "opts": [
+              "A",
+              "B"
+            ],
+            "correct": 0,
+            "explain": "Халж чадаж байгаа нь хүчтэй."
+          },
+          {
+            "q": "Zn + FeSO₄ → ZnSO₄ + Fe урвал явагддаг бол Zn ба Fe-ийн аль нь идэвхтэй вэ?",
+            "opts": [
+              "Zn",
+              "Fe"
+            ],
+            "correct": 0,
+            "explain": "Zn > Fe."
+          },
+          {
+            "q": "Ag + Cu(NO₃)₂ → урвал явагдах уу?",
+            "opts": [
+              "Үгүй, Ag нь Cu-аас идэвхгүй",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Cu > Ag."
+          },
+          {
+            "q": "Mg, Zn, Cu гурваас аль нь гальваны хэлхээнд хамгийн амархан электроноо алдах вэ?",
+            "opts": [
+              "Cu",
+              "Mg"
+            ],
+            "correct": 1,
+            "explain": "Хамгийн идэвхтэй металл."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "7. [10.4.1.2 • Нөхөх] Цахилгаан химийн хэлхээний үндсэн нэр томьёог нөхнө үү.",
+        "segments": [
+          "1) Исэлдэх урвал явагддаг электродыг ",
+          {
+            "blankId": 0,
+            "options": [
+              "анод",
+              "давсан гүүр",
+              "катод"
+            ],
+            "correct": "анод"
+          },
+          " гэнэ.<br>2) Ангижрах урвал явагддаг электродыг ",
+          {
+            "blankId": 1,
+            "options": [
+              "анод",
+              "катод",
+              "резистор"
+            ],
+            "correct": "катод"
+          },
+          " гэнэ.<br>3) Металл гадаргууг өөр металлаар цахилгаан гүйдлээр бүрэхэд бүрүүлэх эдлэлийг ",
+          {
+            "blankId": 2,
+            "options": [
+              "катод (−)",
+              "анод (+)",
+              "давсан гүүр"
+            ],
+            "correct": "катод (−)"
+          },
+          " болгоно."
+        ],
+        "explain": "Анод = исэлдэх, Катод = ангижрах. Металл бүрэхэд эдлэл дээр ионууд ангижирч суух ёстой тул эдлэлийг катод (−) болгодог.",
+        "inlineTheory": {
+          "title": "Үндсэн нэршил",
+          "content": "• <b>А</b>нод = <b>И</b>сэлдэх (e⁻ алдана).<br>• <b>К</b>атод = <b>А</b>нгижрах (e⁻ авна)."
+        },
+        "remediation": [
+          {
+            "q": "Төмөр түлхүүрийг зэсээр бүрэхэд түлхүүрийг аль туйлд залгах вэ?",
+            "opts": [
+              "Сөрөг (−) буюу Катод",
+              "Эерэг (+) буюу Анод"
+            ],
+            "correct": 0,
+            "explain": "Cu²⁺ + 2e⁻ → Cu болон түлхүүр дээр сууна."
+          },
+          {
+            "q": "Элемент электрон алдах процессыг юу гэдэг вэ?",
+            "opts": [
+              "Ангижрах",
+              "Исэлдэх"
+            ],
+            "correct": 1,
+            "explain": "Алдах = Исэлдэх."
+          },
+          {
+            "q": "Элемент электрон авах процессыг юу гэдэг вэ?",
+            "opts": [
+              "Исэлдэх",
+              "Ангижрах"
+            ],
+            "correct": 1,
+            "explain": "Авах = Ангижрах."
+          },
+          {
+            "q": "Цэнэгээ алдаж ажиллаж буй утасны батарей нь ямар хэлхээ вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролитийн хэлхээ"
+            ],
+            "correct": 0,
+            "explain": "Цахилгаан үүсгэж буй тул гальваны хэлхээ."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "8. [10.4.1.2 • Сонгох] Дараах урвалуудаас АЛЬ нь исэлдэн-ангижрах урвал (ОВР) буюу элементүүдийн исэлдэхүйн хэм өөрчлөгдсөн урвал вэ?",
+        "options": [
+          "CaCO₃ → CaO + CO₂",
+          "Zn + CuSO₄ → ZnSO₄ + Cu",
+          "NaOH + HCl → NaCl + H₂O",
+          "AgNO₃ + NaCl → AgCl↓ + NaNO₃"
+        ],
+        "correct": 1,
+        "explain": "Zn⁰ → Zn⁺² (исэлдэж өссөн), Cu⁺² → Cu⁰ (ангижирч буурсан). Бусад гурван урвалд аль ч элементийн ИХ өөрчлөгдөөгүй тул ОВР биш.",
+        "inlineTheory": {
+          "title": "ОВР-ыг хэрхэн таних вэ?",
+          "content": "Урвалд <b>дан бодис</b> (Zn, Cu, O₂, Cl₂) оролцож эсвэл үүсэж байвал тэр заавал ИХ өөрчлөгдсөн ОВР байдаг!"
+        },
+        "remediation": [
+          {
+            "q": "NaOH + HCl → NaCl + H₂O саармагжих урвалд натрийн ИХ өөрчлөгдөх үү?",
+            "opts": [
+              "Үгүй (+1 хэвээр)",
+              "Тийм (+2 болно)"
+            ],
+            "correct": 0,
+            "explain": "Саармагжих урвал ОВР биш."
+          },
+          {
+            "q": "2Na + Cl₂ → 2NaCl урвал ОВР мөн үү?",
+            "opts": [
+              "Тийм (Na: 0→+1, Cl: 0→-1)",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Дан бодисоос ион үүссэн."
+          },
+          {
+            "q": "Цайрын ИХ ZnSO₄ дотор хэд вэ?",
+            "opts": [
+              "0",
+              "+2"
+            ],
+            "correct": 1,
+            "explain": "SO₄²⁻ нь -2 тул Zn = +2."
+          },
+          {
+            "q": "Яагаад гальваны хэлхээ зөвхөн ОВР дээр ажилладаг вэ?",
+            "opts": [
+              "Давс уусдаг тул",
+              "Учир нь электрон шилжилт зөвхөн ОВР-ын үед явагддаг тул"
+            ],
+            "correct": 1,
+            "explain": "Электроны урсгал = ОВР."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "9. [10.4.1.2 • Сонгох] Хүчиллэг орчинд Ca + 2H⁺ → Ca²⁺ + H₂ урвал явагдахад кальци ба устөрөгчийн исэлдэхүйн хэм хэрхэн өөрчлөгдсөн бэ?",
+        "options": [
+          "Ca: 0 → +2 болж өссөн;  H: +1 → 0 болж буурсан",
+          "Ca: 0 → -2;  H: +1 → +2",
+          "Аль нь ч өөрчлөгдөөгүй",
+          "Ca: +2 → 0 болж буурсан;  H: 0 → +1 болж өссөн"
+        ],
+        "correct": 0,
+        "explain": "Дан Ca нь 0-ээс +2 болж исэлдсэн, харин H⁺ нь +1-ээс H₂(0) болж ангижирсан.",
+        "inlineTheory": {
+          "title": "Исэлдэх ба Ангижрах",
+          "content": "• ИХ <b>өсөх</b> (0 → +2) = <b>Исэлдэх</b>.<br>• ИХ <b>буурах</b> (+1 → 0) = <b>Ангижрах</b>."
+        },
+        "remediation": [
+          {
+            "q": "Fe²⁺ → Fe³⁺ болоход төмрийн ИХ яасан бэ?",
+            "opts": [
+              "+2-оос +3 болж өссөн (исэлдсэн)",
+              "Буурсан"
+            ],
+            "correct": 0,
+            "explain": "Электрон алдахад цэнэг нэмэгдэнэ."
+          },
+          {
+            "q": "Cl₂(0) → 2Cl⁻(-1) болох нь исэлдэх үү, ангижрах уу?",
+            "opts": [
+              "Ангижрах (ИХ 0-ээс -1 болж буурсан)",
+              "Исэлдэх"
+            ],
+            "correct": 0,
+            "explain": "2 электрон авсан."
+          },
+          {
+            "q": "Хэрэв элементийн ИХ -2-оос 0 болбол юу болсон бэ?",
+            "opts": [
+              "Исэлдсэн (2 электрон алдсан)",
+              "Ангижирсан"
+            ],
+            "correct": 0,
+            "explain": "-2 → 0 өсөлт."
+          },
+          {
+            "q": "H₂O₂ (устөрөгчийн хэт исэл) дотор хүчилтөрөгчийн ИХ хэд байдаг вэ?",
+            "opts": [
+              "-1 (онцгой тохиолдол!)",
+              "-2"
+            ],
+            "correct": 0,
+            "explain": "2(+1) + 2x = 0 ⇒ x = -1."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "10. [10.4.1.2 • Сонгох] Гальваны хэлхээний хамгийн энгийн жишээ болгож сургуулийн лабораторид «Жимсэн зай» хийхэд ямар зүйлс заавал хэрэгтэй вэ?",
+        "options": [
+          "Сахарын уусмал + хуванцар савх",
+          "Нимбэг (эсвэл төмс) + Хоёр өөр металл (Zn ба Cu ялтас) + Холбох утас, LED/вольтметр",
+          "Тэжээлийн залгуур (220 В)",
+          "Зөвхөн 2 ижилхэн зэс хадаас + нэрмэл ус"
+        ],
+        "correct": 1,
+        "explain": "Нимбэгийн шүүс нь хүчиллэг электролит, харин 2 өөр металл (Zn ба Cu) нь анод ба катод болж хүчдэл үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Гальваны элемент бүтээх 3 нөхцөл",
+          "content": "1) <b>2 өөр электрод</b> (идэвхийн ялгаатай) + 2) <b>Электролит</b> (нимбэгийн хүчил, давсны уусмал) + 3) <b>Битүү гадаад хэлхээ</b>."
+        },
+        "remediation": [
+          {
+            "q": "Нимбэгт 2 ширхэг яг ижилхэн төмөр хадаас зоовол вольтметр хэд заах вэ?",
+            "opts": [
+              "0 В (ижил металлын хооронд потенциалын зөрүүгүй)",
+              "1.5 В"
+            ],
+            "correct": 0,
+            "explain": "Хоёр өөр металл хэрэгтэй."
+          },
+          {
+            "q": "Жимсэн зайд нимбэгийн шүүс ямар үүрэгтэй вэ?",
+            "opts": [
+              "Тусгаарлагч",
+              "Электролит (ион дамжуулагч)"
+            ],
+            "correct": 1,
+            "explain": "Хүчиллэг шүүс ион агуулна."
+          },
+          {
+            "q": "1 ширхэг нимбэгийн зай ~0.9 В өгдөг бол 3.0 В-ийн LED асаахын тулд яах вэ?",
+            "opts": [
+              "Нэг нимбэгийг хуваах",
+              "3–4 нимбэгийг цуваа холбох (хүчдэл нэмэгдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "Цуваа холболтоор хүчдэл нийлбэрлэгдэнэ."
+          },
+          {
+            "q": "Машины хар тугалганы аккумлятор дотор электролит нь ямар бодис байдаг вэ?",
+            "opts": [
+              "Элсэн чихэр",
+              "Хүхрийн хүчил (H₂SO₄)-ийн уусмал"
+            ],
+            "correct": 1,
+            "explain": "Хүчлийн аккумлятор H₂SO₄ ашиглана."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "10.4.1.2",
+        "type": "match",
+        "text": "11. [10.4.1.2 • Харгалзуулах] 4 металл ба уусмалын хосыг халах урвал явагдах эсэхтэй нь харгалзуулна уу. (Mg > Zn > Fe > H > Cu > Ag)",
+        "pairs": [
+          {
+            "left": "Mg + CuCl₂(уус)",
+            "right": "Явагдана (Mg нь Cu-аас идэвхтэй)"
+          },
+          {
+            "left": "Cu + AgNO₃(уус)",
+            "right": "Явагдана (Cu нь Ag-аас идэвхтэй)"
+          },
+          {
+            "left": "Fe + ZnSO₄(уус)",
+            "right": "Явагдахгүй (Fe нь Zn-аас идэвхгүй)"
+          },
+          {
+            "left": "Ag + H₂SO₄(шинг.)",
+            "right": "Явагдахгүй (Ag нь H-ээс идэвхгүй)"
+          }
+        ],
+        "explain": "Mg > Cu ба Cu > Ag тул урвал явагдана; харин Fe < Zn ба Ag < H тул урвал явагдахгүй.",
+        "inlineTheory": {
+          "title": "Халах урвалын хурдан шалгуур",
+          "content": "Эгнээнд <b>зүүн талын дан металл</b> нь <b>баруун талын ионыг</b> хална."
+        },
+        "remediation": [
+          {
+            "q": "Зэс утсыг мөнгөний нитрат (AgNO₃)-ын уусмалд дүрвэл уусмалын өнгө яах вэ?",
+            "opts": [
+              "Цэнхэр болж (Cu²⁺ үүснэ), зэсэн дээр мөнгө сууна",
+              "Өөрчлөгдөхгүй"
+            ],
+            "correct": 0,
+            "explain": "Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag."
+          },
+          {
+            "q": "Энэ урвалд аль металл исэлдсэн бэ?",
+            "opts": [
+              "Зэс (Cu → Cu²⁺)",
+              "Мөнгө"
+            ],
+            "correct": 0,
+            "explain": "Cu электроноо Ag⁺-д өгсөн."
+          },
+          {
+            "q": "Цайрыг FeCl₂ уусмалд хийвэл төмөр ялгарах уу?",
+            "opts": [
+              "Тийм, Zn > Fe",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Zn + FeCl₂ → ZnCl₂ + Fe."
+          },
+          {
+            "q": "Алт (Au) нь ямар ч хүчил (дан HCl, дан H₂SO₄)-тэй халах урвалд ордоггүй нь ямар учиртай вэ?",
+            "opts": [
+              "Идэвхийн эгнээний хамгийн төгсгөлд байдаг хамгийн идэвхгүй металл тул",
+              "Хэт хөнгөн тул"
+            ],
+            "correct": 0,
+            "explain": "Au нь H-ээс маш идэвхгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "12. [10.4.1.2 • Сонгох] Гальваны хэлхээ ба Электролитийн хэлхээний багажийг гаднаас нь хараад хамгийн амархан яаж таньж болох вэ?",
+        "options": [
+          "Гальваны хэлхээнд вольтметр/чийдэн залгасан байдаг (өөрөө тог гаргана); Электролитийн хэлхээнд тогтмол гүйдлийн тэжээлийн үүсгүүр (батарей) залгасан байдаг",
+          "Ямар ч ялгаагүй, яг адилхан харагдана",
+          "Электролитийн хэлхээнд электролит байдаггүй",
+          "Гальваны хэлхээнд электрод байдаггүй"
+        ],
+        "correct": 0,
+        "explain": "Гальваны хэлхээ бол үүсгүүр (вольтметр эсвэл хэрэглэгч чийдэн залгана), электролизер бол хэрэглэгч (гаднаас батарей/тог залгана).",
+        "inlineTheory": {
+          "title": "Багажийг нүдээр таних",
+          "content": "• <b>Вольтметр (V) / Чийдэн</b> + 2 сав + Давсан гүүр = <b>Гальван</b>.<br>• <b>Батарей (+|−) / Тэжээл</b> + 1 сав = <b>Электролиз</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэлхээний схем дээр (+|−) батарейн тэмдэг байвал тэр ямар хэлхээ вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролитийн хэлхээ"
+            ],
+            "correct": 1,
+            "explain": "Гадаад тэжээлтэй тул электролиз."
+          },
+          {
+            "q": "Хэлхээний схем дээр (V) вольтметр байвал ямар хэлхээ вэ?",
+            "opts": [
+              "Электролитийн хэлхээ",
+              "Гальваны хэлхээ"
+            ],
+            "correct": 1,
+            "explain": "Үүссэн хүчдэлийг хэмжиж байна."
+          },
+          {
+            "q": "Электролитийн хэлхээнд цахилгааны эх үүсвэр салгавал юу болох вэ?",
+            "opts": [
+              "Вольтметр ажиллана",
+              "Урвал зогсоно"
+            ],
+            "correct": 1,
+            "explain": "Гадаад гүйдэлгүй бол электролиз явагдахгүй."
+          },
+          {
+            "q": "Гальваны хэлхээнд үүссэн гүйдлээр жижиг мотор эргүүлж болох уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, зай нь хэрэглэгчийг тэжээдэг"
+            ],
+            "correct": 1,
+            "explain": "Бүх зөөврийн мотор, тоглоом батарейгаар ажилладаг."
+          }
+        ]
+      },
+      {
+        "id": "I_13",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "13. [10.4.1.2 • Нөхөх] Хүчилтөрөгчийн ба Устөрөгчийн нэгдэл дэх исэлдэхүйн хэмийг нөхөж бичнэ үү.",
+        "segments": [
+          "1) NaClO₃ доторх хлорын (Cl) исэлдэхүйн хэм: ",
+          {
+            "blankId": 0,
+            "options": [
+              "+5",
+              "+3",
+              "-1"
+            ],
+            "correct": "+5"
+          },
+          "<br>2) NaClO (белизна) доторх хлорын (Cl) исэлдэхүйн хэм: ",
+          {
+            "blankId": 1,
+            "options": [
+              "+1",
+              "-1",
+              "+7"
+            ],
+            "correct": "+1"
+          },
+          "<br>3) HClO₄ доторх хлорын (Cl) исэлдэхүйн хэм: ",
+          {
+            "blankId": 2,
+            "options": [
+              "+5",
+              "+7",
+              "+1"
+            ],
+            "correct": "+7"
+          }
+        ],
+        "explain": "Na(+1), O(-2): NaClO₃ → +1+x-6=0 ⇒ x=+5; NaClO → +1+x-2=0 ⇒ x=+1; HClO₄ → +1+x-8=0 ⇒ x=+7.",
+        "inlineTheory": {
+          "title": "Хлорын хувьсах исэлдэхүйн хэм",
+          "content": "Хлор нь -1 (NaCl), 0 (Cl₂), +1 (NaClO), +3 (NaClO₂), +5 (KClO₃), +7 (HClO₄) гэсэн олон ИХ үзүүлдэг."
+        },
+        "remediation": [
+          {
+            "q": "NaCl доторх хлорын ИХ хэд вэ?",
+            "opts": [
+              "+1",
+              "-1"
+            ],
+            "correct": 1,
+            "explain": "+1 + x = 0 ⇒ -1."
+          },
+          {
+            "q": "Cl₂ хийн доторх хлорын ИХ хэд вэ?",
+            "opts": [
+              "0",
+              "-1"
+            ],
+            "correct": 0,
+            "explain": "Дан бодис = 0."
+          },
+          {
+            "q": "KClO₃ (бертолетын давс) доторх хлорын ИХ хэд вэ?",
+            "opts": [
+              "+7",
+              "+5"
+            ],
+            "correct": 1,
+            "explain": "+1 + x - 6 = 0 ⇒ +5."
+          },
+          {
+            "q": "Хлорын хамгийн дээд боломжит исэлдэхүйн хэм хэд вэ? (VIIA бүлэг)",
+            "opts": [
+              "+5",
+              "+7"
+            ],
+            "correct": 1,
+            "explain": "Бүлгийн дугаартай тэнцүү (+7)."
+          }
+        ]
+      },
+      {
+        "id": "I_14",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "14. [10.4.1.2 • Сонгох] Төмрийг зэврэлтээс хамгаалахын тулд цайраар бүрсэн (оцинкованный) дээврийн төмөр хийдэг. Энэ нь ямар цахилгаан химийн зарчим дээр тулгуурладаг вэ?",
+        "options": [
+          "Цайр нь хуванцар шиг тусгаарлагч тул",
+          "Цайр нь усанд уусдаггүй тул",
+          "Цайр (Zn) нь төмрөөс идэвхтэй тул чийгтэй орчинд Zn анод болж өөрөө исэлдээд Fe-ийг хамгаална",
+          "Төмөр нь цайраас идэвхтэй тул"
+        ],
+        "correct": 2,
+        "explain": "Цайрсан төмөр бага зэрэг зурагдсан ч Zn > Fe учир гальваны бичил хос үүсэж, цайр нь анод болон төмрийг зэврэлтээс хамгаалсаар байдаг.",
+        "inlineTheory": {
+          "title": "Цайрдсан төмрийн нууц",
+          "content": "Zn > Fe учраас цайр нь төмрийн өмнөөс исэлдэж («тахилын анод» болж) төмрийг аварна."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв төмөр савыг цайр биш цагаан тугалга (Sn, Sn < Fe)-аар бүрээд зурагдвал юу болох вэ?",
+            "opts": [
+              "Төмөр (Fe) илүү хурдан зэвэрнэ (Fe > Sn тул Fe анод болно)",
+              "Төмөр хамгаалагдана"
+            ],
+            "correct": 0,
+            "explain": "Лаазалсан төмөр зурагдвал хурдан зэвэрдэг."
+          },
+          {
+            "q": "Төмөр ба Цайр хоёрын аль нь идэвхтэй вэ?",
+            "opts": [
+              "Цайр (Zn)",
+              "Төмөр (Fe)"
+            ],
+            "correct": 0,
+            "explain": "Zn > Fe."
+          },
+          {
+            "q": "Зэврэх буюу Fe → Fe²⁺ + 2e⁻ нь ямар процесс вэ?",
+            "opts": [
+              "Исэлдэх",
+              "Ангижрах"
+            ],
+            "correct": 0,
+            "explain": "Төмөр электроноо алдана."
+          },
+          {
+            "q": "Төмрийг хром эсвэл никелээр бүрэхэд ихэвчлэн ямар арга ашигладаг вэ?",
+            "opts": [
+              "Электролиз",
+              "Халах урвал"
+            ],
+            "correct": 0,
+            "explain": "Гальваностеги буюу электролиз."
+          }
+        ]
+      },
+      {
+        "id": "I_15",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "15. [10.4.1.2 • Сонгох] Электролитийн хэлхээгээр ямар ч бодисыг электролиз хийхэд АНОД дээр ЯМАР урвал ЗААВАЛ явагддаг вэ?",
+        "options": [
+          "Исэлдэх урвал (электрон алдах)",
+          "Ангижрах урвал (электрон авах)",
+          "Зөвхөн хайлах процесс",
+          "Саармагжих урвал"
+        ],
+        "correct": 0,
+        "explain": "Гальваны хэлхээнд ч, электролитийн хэлхээнд ч АНОД дээр заавал исэлдэх урвал явагддаг!",
+        "inlineTheory": {
+          "title": "Хэлхээ бүр дэх нийтлэг дүрэм",
+          "content": "• Анод = Исэлдэх.<br>• Катод = Ангижрах."
+        },
+        "remediation": [
+          {
+            "q": "Катод дээр ямар урвал заавал явагддаг вэ?",
+            "opts": [
+              "Ангижрах",
+              "Исэлдэх"
+            ],
+            "correct": 0,
+            "explain": "Катод = Ангижрах."
+          },
+          {
+            "q": "Электролизерын катодын цэнэг ямар байдаг вэ?",
+            "opts": [
+              "Сөрөг (−)",
+              "Эерэг (+)"
+            ],
+            "correct": 0,
+            "explain": "Батарейн (−) туйлд холбогдоно."
+          },
+          {
+            "q": "Гальваны хэлхээний катодын цэнэг ямар байдаг вэ?",
+            "opts": [
+              "Сөрөг (−)",
+              "Эерэг (+)"
+            ],
+            "correct": 1,
+            "explain": "Электрон хүлээн авдаг тул (+)."
+          },
+          {
+            "q": "Электроныг өөрөөсөө алдаж буй бодисыг юу гэдэг вэ?",
+            "opts": [
+              "Исэлдүүлэгч",
+              "Ангижруулагч (өөрөө исэлдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "Бусдыг ангижруулаад өөрөө исэлдэнэ."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Үүрэг, Идэвхийн эгнээ & Исэлдүүлэгч/Ангижруулагч",
+    "title": "II түвшин: Хэсгийн үүрэг, Гальваны урвал бичих, Исэлдүүлэгч ба Электроны урсгал",
+    "criteria": "Шалгуур (10.4.1.2-II): Хэлхээний хэсгүүдийн үүрэг тайлбарлах; идэвхийн эгнээгээр гальваны урвал бичих; хагас урвалаас исэлдүүлэгч/ангижруулагч тогтоох; e⁻ урсгал ба электродын цэнэг.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "10.4.1.2",
+        "type": "match",
+        "text": "1. [10.4.1.2 • Харгалзуулах] Цахилгаан химийн хэлхээний 4 үндсэн хэсгийг нарийн үүрэг, зориулалттай нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "Давсан гүүр (KCl/KNO₃)",
+            "right": "Хоёр савны ионы тэнцвэрийг хадгалан дотоод хэлхээг битүүлнэ"
+          },
+          {
+            "left": "Гадаад металл утас",
+            "right": "Электроныг (e⁻) анодоос катод руу дамжуулна"
+          },
+          {
+            "left": "Тогтмол гүйдлийн үүсгүүр",
+            "right": "Электролизерт албадмал ОВР явуулах энерги өгнө"
+          },
+          {
+            "left": "Электролит уусмал",
+            "right": "Катион ба анионы шилжилтээр дотор гүйдэл дамжуулна"
+          }
+        ],
+        "explain": "Хэсэг бүрийн үүрэг: Гадаад утас электрон зөөнө, уусмал ба давсан гүүр ион зөөнө.",
+        "inlineTheory": {
+          "title": "Хэлхээний хэсгийн үүрэг",
+          "content": "• <b>Давсан гүүр:</b> Анион → Анод руу, Катион → Катод руу шилжүүлж цэнэгийн тэнцвэр барина.<br>• <b>Тэжээлийн үүсгүүр:</b> Электроныг эсрэг/албадмал чиглэлд шахах насос мэт ажиллана."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв гальваны хэлхээнд давсан гүүрийг авч хаявал яах вэ?",
+            "opts": [
+              "Хэлхээ тасарч хүчдэл 0 В болно",
+              "Хүчдэл 2 дахин өснө"
+            ],
+            "correct": 0,
+            "explain": "Цэнэг хуримтлагдаад урвал зогсоно."
+          },
+          {
+            "q": "Давсан гүүр дотор яагаад урвалд ордоггүй инерт давс (KNO₃, KCl) хийдэг вэ?",
+            "opts": [
+              "Уусмалтай тунадас үүсгэхгүйгээр чөлөөтэй ион нийлүүлэхийн тулд",
+              "Өнгө оруулахын тулд"
+            ],
+            "correct": 0,
+            "explain": "Жишээ нь Ag⁺-тай саванд KCl хийвэл AgCl тунадас унах тул KNO₃ авдаг."
+          },
+          {
+            "q": "Гадаад утсаар юу урсдаг вэ?",
+            "opts": [
+              "Зөвхөн электрон (e⁻)",
+              "Зөвхөн ион"
+            ],
+            "correct": 0,
+            "explain": "Металл утсаар электрон урсана."
+          },
+          {
+            "q": "Электролит дотор электрон чөлөөтэй урсах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, ионууд урсана"
+            ],
+            "correct": 1,
+            "explain": "Ион дамжуулалт."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "2. [10.4.1.2 • Сонгох] Металлын идэвхийн эгнээнд Mg > Zn > Fe > Cu > Ag гэж байрладаг. Магни (Mg) ба Мөнгө (Ag) электродуудаар угсарсан гальваны хэлхээний НИЙТ УРВАЛЫН тэгшитгэлийг зөв бичнэ үү.",
+        "options": [
+          "Mg(хат) + 2Ag⁺(уус) → Mg²⁺(уус) + 2Ag(хат)",
+          "Mg(хат) + Ag⁺(уус) → Mg²⁺(уус) + Ag(хат)",
+          "Mg(хат) + Ag(хат) → MgAg",
+          "Mg²⁺(уус) + 2Ag(хат) → Mg(хат) + 2Ag⁺(уус)"
+        ],
+        "correct": 0,
+        "explain": "Mg нь Ag-аас идэвхтэй тул анод дээр Mg → Mg²⁺ + 2e⁻ (2 электрон алдана). Катод дээр 2Ag⁺ + 2e⁻ → 2Ag (2 электрон авна). Нийт: Mg + 2Ag⁺ → Mg²⁺ + 2Ag (цэнэг ба масс тэнцүү!).",
+        "inlineTheory": {
+          "title": "Гальваны хэлхээний нийт урвал бичих",
+          "content": "1) Идэвхтэй металлыг исэлдүүлж анодын хагас урвал бич.<br>2) Идэвхгүй металлын катионыг ангижруулж катодын хагас урвал бич.<br>3) Алдсан, авсан <b>e⁻ тоог тэнцүүлж</b> нэм!"
+        },
+        "remediation": [
+          {
+            "q": "Mg + Ag⁺ → Mg²⁺ + Ag тэгшитгэл яагаад буруу вэ?",
+            "opts": [
+              "Цэнэгийн тэнцэл буруу (зүүнд +1, баруунд +2 байна; Ag⁺-ийн өмнө 2 хэрэгтэй)",
+              "Зөв тэгшитгэл"
+            ],
+            "correct": 0,
+            "explain": "1 Mg нь 2 электрон алдах тул 2 Ag⁺ шаардлагатай."
+          },
+          {
+            "q": "Zn–Ag гальваны хэлхээний нийт ионы тэгшитгэл аль нь вэ?",
+            "opts": [
+              "Zn²⁺ + 2Ag → Zn + 2Ag⁺",
+              "Zn + 2Ag⁺ → Zn²⁺ + 2Ag"
+            ],
+            "correct": 1,
+            "explain": "Zn > Ag."
+          },
+          {
+            "q": "Al–Cu гальваны хэлхээнд: Al → Al³⁺ + 3e⁻ ба Cu²⁺ + 2e⁻ → Cu бол нийт тэгшитгэлд Al ба Cu²⁺-ийн коэффициент хэд байх вэ?",
+            "opts": [
+              "Al + Cu²⁺ → Al³⁺ + Cu",
+              "2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu (6 электрон тэнцэнэ)"
+            ],
+            "correct": 1,
+            "explain": "ХБЕХ(3, 2) = 6 электрон!"
+          },
+          {
+            "q": "Fe–Cu хэлхээнд аль металл исэлдэх вэ?",
+            "opts": [
+              "Cu (Зэс)",
+              "Fe (Төмөр)"
+            ],
+            "correct": 1,
+            "explain": "Fe > Cu."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "3. [10.4.1.2 • Нөхөх] Zn(хат) + Cu²⁺(уус) → Zn²⁺(уус) + Cu(хат) гальваны хэлхээний урвалаас исэлдүүлэгч, ангижруулагчийг тогтооно уу.",
+        "segments": [
+          "1) Zn нь электрон алдаж Zn²⁺ болсон тул ",
+          {
+            "blankId": 0,
+            "options": [
+              "исэлдүүлэгч (өөрөө ангижирсан)",
+              "катализатор",
+              "ангижруулагч (өөрөө исэлдсэн)"
+            ],
+            "correct": "ангижруулагч (өөрөө исэлдсэн)"
+          },
+          " юм.<br>2) Cu²⁺ нь электрон авч Cu болсон тул ",
+          {
+            "blankId": 1,
+            "options": [
+              "ангижруулагч (өөрөө исэлдсэн)",
+              "инерт электрод",
+              "исэлдүүлэгч (өөрөө ангижирсан)"
+            ],
+            "correct": "исэлдүүлэгч (өөрөө ангижирсан)"
+          },
+          " юм."
+        ],
+        "explain": "АЛТАН ДҮРЭМ: Электрон алдагч = Ангижруулагч (өөрөө исэлдэнэ). Электрон авагч = Исэлдүүлэгч (өөрөө ангижирна).",
+        "inlineTheory": {
+          "title": "Исэлдүүлэгч vs Ангижруулагч",
+          "content": "• <b>Ангижруулагч:</b> e⁻ өгөгч (ИХ нь өснө, өөрөө <b>исэлдэнэ</b>).<br>• <b>Исэлдүүлэгч:</b> e⁻ авагч (ИХ нь буурна, өөрөө <b>ангижирна</b>)."
+        },
+        "remediation": [
+          {
+            "q": "Fe + 2Ag⁺ → Fe²⁺ + 2Ag урвалд АЛЬ нь исэлдүүлэгч вэ?",
+            "opts": [
+              "Fe",
+              "Ag⁺ (электрон авч ангижирсан)"
+            ],
+            "correct": 1,
+            "explain": "Ag⁺ (+1 → 0) буурсан."
+          },
+          {
+            "q": "Уг урвалд АЛЬ нь ангижруулагч вэ?",
+            "opts": [
+              "Fe (электрон өгч исэлдсэн)",
+              "Ag⁺"
+            ],
+            "correct": 0,
+            "explain": "Fe (0 → +2) өссөн."
+          },
+          {
+            "q": "Бүх металлын дан бодис (Zn, Mg, Fe, Na) урвалд орохдоо үргэлж ямар үүрэг гүйцэтгэдэг вэ?",
+            "opts": [
+              "Зөвхөн ангижруулагч (металл электрон алддаг)",
+              "Зөвхөн исэлдүүлэгч"
+            ],
+            "correct": 0,
+            "explain": "Металлууд сөрөг ИХ үзүүлдэггүй."
+          },
+          {
+            "q": "2I⁻ → I₂ + 2e⁻ хагас урвалд иодид ион (I⁻) исэлдэж байна уу, ангижирч байна уу?",
+            "opts": [
+              "Ангижирч байна",
+              "Исэлдэж байна (электрон алдсан)"
+            ],
+            "correct": 1,
+            "explain": "-1 → 0 өссөн."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "4. [10.4.1.2 • Сонгох] Хоёр өөр хэлхээний электродын цэнэг ба электроны урсгалыг харьцуулахад АЛЬ нь ЗӨВ бэ?",
+        "options": [
+          "Электролизд электрон Катодоос Анод руу урсдаг",
+          "Гальванд Анод (+), Катод (−) байдаг",
+          "Гальваны хэлхээнд электрон давсан гүүрээр урсдаг",
+          "Гальванд Анод (−), Катод (+); Электролизд Анод (+), Катод (−); гэхдээ хоёуланд нь e⁻ нь Анодоос Катод руу урсдаг"
+        ],
+        "correct": 3,
+        "explain": "Анод ба Катодын цэнэгийн тэмдэг (+/−) нь Гальван ба Электролизерт эсрэг байдаг ч, электроны урсгал үргэлж Анод → Катод хэвээр байна.",
+        "inlineTheory": {
+          "title": "Электроны урсгалын чиглэл",
+          "content": "• Гальван: e⁻ → Анод(−)-оос Катод(+)-руу.<br>• Электролиз: Батарей e⁻-ийг Анод(+)-оос сороод Катод(−)-руу шахна → нийтдээ мөн л Анод → Катод!"
+        },
+        "remediation": [
+          {
+            "q": "Zn–Cu гальваны хэлхээнд Zn нь сөрөг (−) туйл байдаг нь ямар учиртай вэ?",
+            "opts": [
+              "Zn исэлдэж электрон ялгаруулдаг (электрон илүүдэлтэй) тул",
+              "Зэсээс хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Анод дээр электрон хуримтлагддаг."
+          },
+          {
+            "q": "Электролизерын катод яагаад сөрөг (−) байдаг вэ?",
+            "opts": [
+              "Гадаад тэжээлийн үүсгүүрийн сөрөг туйлтай холбогдсон тул",
+              "Электрон алддаг тул"
+            ],
+            "correct": 0,
+            "explain": "Батарейн (−) туйлд залгагддаг."
+          },
+          {
+            "q": "Электролизерын анод яагаад эерэг (+) байдаг вэ?",
+            "opts": [
+              "Устай урвалддаг тул",
+              "Тэжээлийн үүсгүүрийн (+) туйлд холбогдсон тул"
+            ],
+            "correct": 1,
+            "explain": "Батарейн (+) туйл электрон татна."
+          },
+          {
+            "q": "Cu²⁺ катионууд электролизерын аль электрод руу хөдлөх вэ?",
+            "opts": [
+              "Анод (+) руу",
+              "Катод (−) руу"
+            ],
+            "correct": 1,
+            "explain": "Эерэг ион сөрөг электрод руу татагдана."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "5. [10.4.1.2 • Сонгох] Al ба Ni (Al > Ni) металлаар гальваны хэлхээ угсарч, электролитоор Al(NO₃)₃ ба Ni(NO₃)₂ авчээ. Анод ба катод дээр явагдах хагас урвал болон нийт урвалыг олно уу.",
+        "options": [
+          "Анод: Al³⁺ + 3e⁻ → Al;  Катод: Ni → Ni²⁺ + 2e⁻",
+          "Нийт: Al + Ni²⁺ → Al³⁺ + Ni",
+          "Анод: Ni → Ni²⁺ + 2e⁻;  Катод: Al³⁺ + 3e⁻ → Al",
+          "Анод: Al → Al³⁺ + 3e⁻;  Катод: Ni²⁺ + 2e⁻ → Ni;  Нийт: 2Al + 3Ni²⁺ → 2Al³⁺ + 3Ni"
+        ],
+        "correct": 3,
+        "explain": "Al > Ni тул Al исэлдэнэ (Анод), Ni²⁺ ангижирна (Катод). 3 ба 2 электроныг тэнцүүлэхийн тулд Al-ийг 2-оор, Ni²⁺-ийг 3-аар үржүүлнэ (6e⁻).",
+        "inlineTheory": {
+          "title": "Электрон тэнцүүлэх (ХБЕХ)",
+          "content": "Al → Al³⁺ + <b>3e⁻</b> (×2)<br>Ni²⁺ + <b>2e⁻</b> → Ni (×3)<br>⇒ 2Al + 3Ni²⁺ → 2Al³⁺ + 3Ni."
+        },
+        "remediation": [
+          {
+            "q": "Al–Ni хэлхээнд аль металл электрод сөрөг (−) туйл болох вэ?",
+            "opts": [
+              "Al (илүү идэвхтэй анод)",
+              "Ni"
+            ],
+            "correct": 0,
+            "explain": "Идэвхтэй нь анод (−)."
+          },
+          {
+            "q": "Энэ урвалд никелийн ион (Ni²⁺) ямар үүрэгтэй вэ?",
+            "opts": [
+              "Ангижруулагч",
+              "Исэлдүүлэгч (ангижирсан)"
+            ],
+            "correct": 1,
+            "explain": "Ni²⁺ электрон авсан."
+          },
+          {
+            "q": "Хөнгөнцагааны масс урвалын явцад яах вэ?",
+            "opts": [
+              "Өснө",
+              "Багасна (уусаж Al³⁺ болно)"
+            ],
+            "correct": 1,
+            "explain": "Анод элэгдэнэ."
+          },
+          {
+            "q": "Гадаад утсаар электрон хаанаас хаашаа гүйх вэ?",
+            "opts": [
+              "Al-аас Ni рүү",
+              "Ni-ээс Al рүү"
+            ],
+            "correct": 0,
+            "explain": "Анодоос катод руу."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "6. [10.4.1.2 • Сонгох] Гальваны хэлхээнд: Cr(хат) + 3Ag⁺(уус) → Cr³⁺(уус) + 3Ag(хат) урвал явагджээ. 1 моль Cr уусахад гадаад утсаар хэдэн моль электрон гүйх вэ?",
+        "options": [
+          "6 моль электрон",
+          "3 моль электрон",
+          "1 моль электрон",
+          "2 моль электрон"
+        ],
+        "correct": 1,
+        "explain": "Cr → Cr³⁺ + 3e⁻ учир 1 моль хром уусахад яг 3 моль электрон чөлөөлөгдөж катод руу (3 моль Ag⁺ дээр) гүйнэ.",
+        "inlineTheory": {
+          "title": "Электроны тоо ба Моль",
+          "content": "Хагас урвал дахь электроны коэффициент нь 1 моль бодис урвалдахад шилжих электроны молийг шууд харуулна."
+        },
+        "remediation": [
+          {
+            "q": "Mg → Mg²⁺ + 2e⁻ урвалаар 1 моль Mg исэлдэхэд хэдэн моль e⁻ ялгарах вэ?",
+            "opts": [
+              "1 моль e⁻",
+              "2 моль e⁻"
+            ],
+            "correct": 1,
+            "explain": "Цэнэг +2."
+          },
+          {
+            "q": "Уг урвалд Cr ямар үүрэгтэй вэ?",
+            "opts": [
+              "Исэлдүүлэгч",
+              "Ангижруулагч (исэлдсэн)"
+            ],
+            "correct": 1,
+            "explain": "Cr 0 → +3 болсон."
+          },
+          {
+            "q": "Ag⁺ ямар электрод дээр очиж суух вэ?",
+            "opts": [
+              "Катод (+)",
+              "Анод (−)"
+            ],
+            "correct": 0,
+            "explain": "Ангижрах = Катод."
+          },
+          {
+            "q": "Хэрэв 0.5 моль Cr ууссан бол хэдэн моль мөнгө (Ag) ялгарах вэ?",
+            "opts": [
+              "1.5 моль Ag",
+              "0.5 моль Ag"
+            ],
+            "correct": 0,
+            "explain": "1 : 3 харьцаатай (0.5 × 3 = 1.5)."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "10.4.1.2",
+        "type": "match",
+        "text": "7. [10.4.1.2 • Харгалзуулах] 4 хагас урвалыг зөв тодорхойлолттой нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Pb → Pb²⁺ + 2e⁻",
+            "right": "Исэлдэх урвал (Pb нь ангижруулагч)"
+          },
+          {
+            "left": "Cu²⁺ + 2e⁻ → Cu",
+            "right": "Ангижрах урвал (Cu²⁺ нь исэлдүүлэгч)"
+          },
+          {
+            "left": "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+            "right": "Ангижрах урвал (Mn +7 → +2)"
+          },
+          {
+            "left": "2Cl⁻ → Cl₂ + 2e⁻",
+            "right": "Исэлдэх урвал (Cl -1 → 0)"
+          }
+        ],
+        "explain": "Электрон авч ИХ буурч байвал ангижрах урвал (исэлдүүлэгч); электрон алдаж ИХ өсөж байвал исэлдэх урвал (ангижруулагч).",
+        "inlineTheory": {
+          "title": "Хагас урвалын ангилал",
+          "content": "• <b>+ e⁻ зүүнд:</b> Ангижрах (Исэлдүүлэгч).<br>• <b>+ e⁻ баруунд:</b> Исэлдэх (Ангижруулагч)."
+        },
+        "remediation": [
+          {
+            "q": "MnO₄⁻ → Mn²⁺ хувиралд Mn-ийн ИХ хэдээс хэд болж өөрчлөгдсөн бэ?",
+            "opts": [
+              "+4 → +2",
+              "+7 → +2 (5 электрон авсан)"
+            ],
+            "correct": 1,
+            "explain": "Перманганат хүчтэй исэлдүүлэгч."
+          },
+          {
+            "q": "SO₄²⁻ → H₂S хувиралд хүхрийн ИХ хэдээс хэд болсон бэ?",
+            "opts": [
+              "+6 → -2 (ангижирсан)",
+              "-2 → +6"
+            ],
+            "correct": 0,
+            "explain": "+6-аас -2 руу 8 электрон авна."
+          },
+          {
+            "q": "C → CO₂ хувирал нь исэлдэх үү, ангижрах уу?",
+            "opts": [
+              "Исэлдэх (0 → +4)",
+              "Ангижрах"
+            ],
+            "correct": 0,
+            "explain": "Нүүрс шатах бол исэлдэлт."
+          },
+          {
+            "q": "Хэрэв бодис электрон авч байвал тэр ямар нэртэй электрод дээр явагдах вэ?",
+            "opts": [
+              "Анод",
+              "Катод"
+            ],
+            "correct": 1,
+            "explain": "Катод дээр электрон авна."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "8. [10.4.1.2 • Сонгох] Гальваны хэлхээнд зэс (Cu) ба мөнгө (Ag) электродууд ашиглахад зэс нь АНОД болсон. Яагаад өмнө нь Zn–Cu хэлхээнд КАТОД байсан зэс одоо АНОД болов?",
+        "options": [
+          "Зэсийн өнгө өөрчлөгдсөн тул",
+          "Анод ба катод санамсаргүй солигддог тул",
+          "Зэс нь цайраас идэвхгүй тул Zn–Cu-д катод болдог; харин мөнгөнөөс (Ag) илүү идэвхтэй тул Cu–Ag-д анод болж исэлдэнэ",
+          "Мөнгө нь металл биш тул"
+        ],
+        "correct": 2,
+        "explain": "Электродын үүрэг (анод эсвэл катод болох нь) тухайн хоёр металлын ХАРЬЦАНГУЙ идэвхээс хамаарна: Zn > Cu > Ag.",
+        "inlineTheory": {
+          "title": "Харьцангуй идэвхийн зарчим",
+          "content": "• <b>Zn–Cu:</b> Zn > Cu ⇒ Zn=Анод, Cu=Катод.<br>• <b>Cu–Ag:</b> Cu > Ag ⇒ <b>Cu=Анод</b>, Ag=Катод."
+        },
+        "remediation": [
+          {
+            "q": "Cu–Ag гальваны хэлхээнд аль электродын цэнэг сөрөг (−) байх вэ?",
+            "opts": [
+              "Зэс (Cu) — анод тул",
+              "Мөнгө (Ag)"
+            ],
+            "correct": 0,
+            "explain": "Cu нь Ag-аас идэвхтэй."
+          },
+          {
+            "q": "Cu–Ag хэлхээнд электронууд гадаад утсаар аль чиглэлд урсах вэ?",
+            "opts": [
+              "Cu-ээс Ag руу",
+              "Ag-аас Cu рүү"
+            ],
+            "correct": 0,
+            "explain": "Анодоос катод руу."
+          },
+          {
+            "q": "Cu–Ag хэлхээнд аль электродын масс нэмэгдэж зузаарах вэ?",
+            "opts": [
+              "Мөнгө (Ag) катод",
+              "Зэс (Cu)"
+            ],
+            "correct": 0,
+            "explain": "Ag⁺ + e⁻ → Ag."
+          },
+          {
+            "q": "Fe–Zn ба Fe–Cu хэлхээнүүдийн алинд нь төмөр (Fe) КАТОД болж хамгаалагдах вэ?",
+            "opts": [
+              "Fe–Cu хэлхээнд",
+              "Fe–Zn хэлхээнд (учир нь Zn > Fe)"
+            ],
+            "correct": 1,
+            "explain": "Илүү идэвхтэй Zn нь анод болно."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "9. [10.4.1.2 • Нөхөх] Электролитийн хэлхээ (PbBr₂ хайлмал)-ний хэсэг ба урвалыг нөхөж бичнэ үү.",
+        "segments": [
+          "Хайлмал PbBr₂-ыг графит электродоор электролиз хийхэд:<br>1) Батарейн (−) туйлд залгасан ",
+          {
+            "blankId": 0,
+            "options": [
+              "Катод (−)",
+              "Анод (+)",
+              "Давсан гүүр"
+            ],
+            "correct": "Катод (−)"
+          },
+          " дээр Pb²⁺ ионууд ангижирч хар тугалга (Pb) ялгарна.<br>2) Батарейн (+) туйлд залгасан Анод (+) дээр ",
+          {
+            "blankId": 1,
+            "options": [
+              "Pb²⁺ ионууд",
+              "Br⁻ ионууд исэлдэж Br₂ уур",
+              "усны уур"
+            ],
+            "correct": "Br⁻ ионууд исэлдэж Br₂ уур"
+          },
+          " ялгарна.<br>3) Гадаад утсаар электрон нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "Катодоос Анод руу",
+              "Анодоос батарейгаар дамжин Катод руу",
+              "хайлмал дотуур"
+            ],
+            "correct": "Анодоос батарейгаар дамжин Катод руу"
+          },
+          " шилжинэ."
+        ],
+        "explain": "Анион Br⁻ анод (+) дээр 2Br⁻ → Br₂↑ + 2e⁻ болж электрон өгнө; батарей тэр электроныг катод (−) руу шахаж Pb²⁺ + 2e⁻ → Pb явуулна.",
+        "inlineTheory": {
+          "title": "PbBr₂ хайлмалын электролиз",
+          "content": "• Катод (−): Pb²⁺ + 2e⁻ → Pb (саарал металл).<br>• Анод (+): 2Br⁻ → Br₂↑ + 2e⁻ (улаан-хүрэн уур)."
+        },
+        "remediation": [
+          {
+            "q": "Хайлмал PbBr₂ электролизд бромын уур (Br₂) аль электрод дээр гарах вэ?",
+            "opts": [
+              "Катод (−)",
+              "Анод (+)"
+            ],
+            "correct": 1,
+            "explain": "Сөрөг Br⁻ эерэг анод руу очно."
+          },
+          {
+            "q": "Графит электрод энд ямар үүрэгтэй вэ?",
+            "opts": [
+              "Инерт (өөрөө урвалд орохгүйгээр электрон дамжуулагч)",
+              "Идэвхтэй уусагч"
+            ],
+            "correct": 0,
+            "explain": "Графит урвалд орохгүй."
+          },
+          {
+            "q": "Хатуу PbBr₂-д тог залгавал электролиз явагдах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, хатуу төлөвт ионууд хөдлөхгүй тул заавал хайлуулах ёстой"
+            ],
+            "correct": 1,
+            "explain": "Ион хөдөлгөөнтэй байх ёстой."
+          },
+          {
+            "q": "2Br⁻ → Br₂ + 2e⁻ урвалд бромын ИХ яаж өөрчлөгдсөн бэ?",
+            "opts": [
+              "0 → -1",
+              "-1 → 0 болж өссөн (исэлдсэн)"
+            ],
+            "correct": 1,
+            "explain": "Исэлдэлт."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "10. [10.4.1.2 • Сонгох] Гальваны элементэд вольтметрийг яагаад улаан (+) утсыг зэстэй (Cu), хар (−) утсыг цайртай (Zn) холбодог вэ?",
+        "options": [
+          "Холболт хамаагүй",
+          "Зэс нь улаан өнгөтэй тул",
+          "Цайр нь (+) туйл тул",
+          "Zn нь электрон алддаг Анод (−), Cu нь электрон авдаг Катод (+) тул эерэг хүчдэл (+1.10 В) заана"
+        ],
+        "correct": 3,
+        "explain": "Вольтметрийн (+) оролтыг катод (+)-той, (−) буюу COM оролтыг анод (−)-той холбоход эерэг заалт (+1.10 В) гарна. Эсрэг залгавал −1.10 В заана.",
+        "inlineTheory": {
+          "title": "Вольтметрийн заалт ба Туйл",
+          "content": "• COM (−) → Анод (илүү идэвхтэй металл).<br>• V (+) → Катод (идэвхгүй металл)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв вольтметрийн утсыг сольж залгавал дэлгэц дээр ямар тэмдэг гарах вэ?",
+            "opts": [
+              "Хасах (−) тэмдэгтэй хүчдэл (−1.10 В)",
+              "0 В"
+            ],
+            "correct": 0,
+            "explain": "Туйл солигдсоныг хасах тэмдгээр харуулна."
+          },
+          {
+            "q": "Гальваны хэлхээнд электролитын концентраци эсвэл температур өөрчлөгдвөл вольтметрийн заалт өөрчлөгдөх үү?",
+            "opts": [
+              "Тийм, бага зэрэг өөрчлөгдөнө",
+              "Огт өөрчлөгдөхгүй"
+            ],
+            "correct": 0,
+            "explain": "Стандарт нөхцөл 1.0 М, 25 °C үед 1.10 В байна."
+          },
+          {
+            "q": "ZnSO₄ уусмалын үүрэг юу вэ?",
+            "opts": [
+              "Зэсийг уусгах",
+              "Zn электродыг орчинд нь байлгаж ион дамжуулах"
+            ],
+            "correct": 1,
+            "explain": "Электродын хагас эсийн электролит."
+          },
+          {
+            "q": "Зэсийн оронд графит савааг CuSO₄-д дүрээд Zn-тай холбовол гальваны хэлхээ ажиллах уу?",
+            "opts": [
+              "Тийм, графит гадаргуу дээр Cu²⁺ ангижирч зэс сууна",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Инерт катод дээр ч Cu²⁺ ангижирна."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "11. [10.4.1.2 • Сонгох] 2Fe³⁺ + Zn → 2Fe²⁺ + Zn²⁺ урвалыг гальваны хэлхээ болгон явуулахад электрод ба хагас урвалыг тодорхойлно уу.",
+        "options": [
+          "Анод: Fe³⁺ → Fe²⁺; Катод: Zn²⁺ → Zn",
+          "Анод: Zn → Zn²⁺ + 2e⁻ (Zn ангижруулагч); Катод (инерт Pt/C): 2Fe³⁺ + 2e⁻ → 2Fe²⁺ (Fe³⁺ исэлдүүлэгч)",
+          "Урвал явагдахгүй",
+          "Хоёр электрод хоёулаа төмөр байна"
+        ],
+        "correct": 1,
+        "explain": "Zn нь 0 → +2 болж исэлдсэн (Анод, ангижруулагч). Fe³⁺ нь +3 → +2 болж ангижирсан (Катод, исэлдүүлэгч).",
+        "inlineTheory": {
+          "title": "Ионы хоорондох гальваны хагас эс",
+          "content": "Катодын саванд металл биш Fe³⁺/Fe²⁺ ионы хувирал явагдах бол гадаад утсыг залгахад <b>инерт Pt эсвэл Графит</b> электрод ашиглана!"
+        },
+        "remediation": [
+          {
+            "q": "Энэ урвалд төмрийн исэлдэхүйн хэм хэдээс хэд болж өөрчлөгдсөн бэ?",
+            "opts": [
+              "+2 → +3",
+              "+3 → +2 (ангижирсан)"
+            ],
+            "correct": 1,
+            "explain": "1 электрон авч буурсан."
+          },
+          {
+            "q": "Уг урвалд аль бодис исэлдүүлэгч вэ?",
+            "opts": [
+              "Zn",
+              "Fe³⁺ ион"
+            ],
+            "correct": 1,
+            "explain": "Fe³⁺ электрон авсан."
+          },
+          {
+            "q": "ZnSO₄-тай анодын саванд ямар электрод дүрэх вэ?",
+            "opts": [
+              "Цайрын (Zn) ялтас",
+              "Платин ялтас"
+            ],
+            "correct": 0,
+            "explain": "Zn өөрөө урвалд орно."
+          },
+          {
+            "q": "Гадаад утсаар 2 моль электрон гүйхэд хэдэн моль Fe³⁺ ангижрах вэ?",
+            "opts": [
+              "2 моль Fe³⁺",
+              "1 моль Fe³⁺"
+            ],
+            "correct": 0,
+            "explain": "Fe³⁺ бүр 1 электрон авна."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "12. [10.4.1.2 • Сонгох] Электролитийн хэлхээнд тэжээлийн үүсгүүрийн (+) ба (−) туйлын үүрэг юу вэ?",
+        "options": [
+          "Зөвхөн уусмалыг халаах үүрэгтэй",
+          "(+) туйл нь катод руу протон шахна",
+          "(−) туйл нь давсан гүүрний үүрэг гүйцэтгэнэ",
+          "(+) туйл нь Анодоос электроныг татаж авснаар исэлдэх урвал явуулна; (−) туйл нь Катод руу электрон шахаж ангижрах урвал явуулна"
+        ],
+        "correct": 3,
+        "explain": "Тогтмол гүйдлийн үүсгүүр бол «электроны насос»: (+) талаараа анодоос электрон сорж, (−) талаараа катод руу электрон нийлүүлнэ.",
+        "inlineTheory": {
+          "title": "Электролизер дахь электроны эргэлт",
+          "content": "Анион/Ус → (e⁻ өгнө) → <b>Анод(+)</b> → Утас → <b>Тэжээл</b> → Утас → <b>Катод(−)</b> → (e⁻ авна) → Катион/Ус."
+        },
+        "remediation": [
+          {
+            "q": "Тэжээлийн үүсгүүрээс электрон аль электрод руу орж ирэх вэ?",
+            "opts": [
+              "Катод (−)",
+              "Анод (+)"
+            ],
+            "correct": 0,
+            "explain": "Сөрөг туйл электрон гаргана."
+          },
+          {
+            "q": "Электролизын хурдыг (1 секундэд үүсэх металлын массыг) ихэсгэхийн тулд юуг нэмэгдүүлэх вэ?",
+            "opts": [
+              "Гүйдлийн хүчийг (Ампер) ихэсгэх",
+              "Хугацааг багасгах"
+            ],
+            "correct": 0,
+            "explain": "Фарадейн хуулиар m = k·I·t."
+          },
+          {
+            "q": "Хэрэв гүйдлийн хүч (I) ба хугацаа (t) хоёулаа 2 дахин өсвөл ялгарах металлын масс яах вэ?",
+            "opts": [
+              "2 дахин багасна",
+              "4 дахин ихэснэ"
+            ],
+            "correct": 1,
+            "explain": "2 × 2 = 4 дахин."
+          },
+          {
+            "q": "Электролиз явуулахад ямар төрлийн гүйдэл хэрэгтэй вэ?",
+            "opts": [
+              "Хувьсах гүйдэл (AC)",
+              "Тогтмол гүйдэл (DC)"
+            ],
+            "correct": 1,
+            "explain": "Туйлууд тогтмол байх ёстой."
+          }
+        ]
+      },
+      {
+        "id": "II_13",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "13. [10.4.1.2 • Нөхөх] Идэвхтэй металлуудын гальваны хэлхээний урвалыг гүйцээнэ үү. (Mg > Fe > Cu)",
+        "segments": [
+          "Магни ба Төмрийн (Mg–Fe) гальваны хэлхээнд:<br>1) Илүү идэвхтэй тул ",
+          {
+            "blankId": 0,
+            "options": [
+              "Fe анод (−)",
+              "Mg анод (−)",
+              "Cu катод (+)"
+            ],
+            "correct": "Mg анод (−)"
+          },
+          " болж исэлдэнэ.<br>2) Нийт урвал: Mg + Fe²⁺ → ",
+          {
+            "blankId": 1,
+            "options": [
+              "Mg + Fe",
+              "Mg²⁺ + Fe",
+              "Mg²⁺ + Fe³⁺"
+            ],
+            "correct": "Mg²⁺ + Fe"
+          },
+          ".<br>3) Электронууд ",
+          {
+            "blankId": 2,
+            "options": [
+              "Mg-аас Fe рүү",
+              "уусмалаар",
+              "Fe-ээс Mg рүү"
+            ],
+            "correct": "Mg-аас Fe рүү"
+          },
+          " гүйнэ."
+        ],
+        "explain": "Mg > Fe тул Mg исэлдэж Mg²⁺ болно, харин Fe²⁺ ангижирч Fe болно.",
+        "inlineTheory": {
+          "title": "Mg–Fe хэлхээ",
+          "content": "Эгнээнд зүүн талд байгаа нь (Mg) исэлдэж <b>Анод (−)</b>, баруун талынх нь (Fe) <b>Катод (+)</b> болно."
+        },
+        "remediation": [
+          {
+            "q": "Mg–Fe хэлхээнд Fe нь катод уу, анод уу?",
+            "opts": [
+              "Катод (+)",
+              "Анод (−)"
+            ],
+            "correct": 0,
+            "explain": "Fe нь Mg-аас идэвхгүй."
+          },
+          {
+            "q": "Өмнө нь Fe–Cu хэлхээнд Fe анод байсан бол Mg–Fe хэлхээнд Fe ямар электрод болов?",
+            "opts": [
+              "Анод (−)",
+              "Катод (+)"
+            ],
+            "correct": 1,
+            "explain": "Харьцангуй идэвхээс хамаарна."
+          },
+          {
+            "q": "Mg + Fe²⁺ → Mg²⁺ + Fe урвалд аль нь исэлдүүлэгч вэ?",
+            "opts": [
+              "Mg",
+              "Fe²⁺"
+            ],
+            "correct": 1,
+            "explain": "Fe²⁺ электрон авсан."
+          },
+          {
+            "q": "Энэ хэлхээний вольтметр 0 зааж байвал хамгийн түрүүнд юуг шалгах вэ?",
+            "opts": [
+              "Металлын өнгийг",
+              "Давсан гүүр ба утасны холболтыг"
+            ],
+            "correct": 1,
+            "explain": "Хэлхээ тасарсан байж болно."
+          }
+        ]
+      },
+      {
+        "id": "II_14",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "14. [10.4.1.2 • Сонгох] 2Ag⁺ + Cu → 2Ag + Cu²⁺ урвалд аль бодис ИСЭЛДЭЖ, аль бодис АНГИЖИРЧ байна вэ?",
+        "options": [
+          "Cu нь исэлдэнэ (0 → +2);  Ag⁺ нь ангижирна (+1 → 0)",
+          "Хоёулаа ангижирна",
+          "Хоёулаа исэлдэнэ",
+          "Ag⁺ нь исэлдэнэ;  Cu нь ангижирна"
+        ],
+        "correct": 0,
+        "explain": "Cu нь 2 электрон алдаж Cu²⁺ болсон (исэлдсэн). Ag⁺ нь 1 электрон авч Ag болсон (ангижирсан).",
+        "inlineTheory": {
+          "title": "Исэлдэх ба Ангижрах хос",
+          "content": "Аливаа ОВР-д исэлдэх ба ангижрах процесс ЗААВАЛ хамт явагдана."
+        },
+        "remediation": [
+          {
+            "q": "Энэ урвалд Cu нь исэлдүүлэгч үү, ангижруулагч уу?",
+            "opts": [
+              "Исэлдүүлэгч",
+              "Ангижруулагч (өөрөө исэлдсэн)"
+            ],
+            "correct": 1,
+            "explain": "Электрон өгөгч = Ангижруулагч."
+          },
+          {
+            "q": "Хэрэв Cu–Ag гальваны хэлхээ угсарвал мөнгөний ялтасны масс яах вэ?",
+            "opts": [
+              "Нэмэгдэнэ (дээр нь Ag сууна)",
+              "Багасна"
+            ],
+            "correct": 0,
+            "explain": "Катод зузаарна."
+          },
+          {
+            "q": "Зэсийн ялтасны масс яах вэ?",
+            "opts": [
+              "Нэмэгдэнэ",
+              "Багасна (Cu уусна)"
+            ],
+            "correct": 1,
+            "explain": "Анод элэгдэнэ."
+          },
+          {
+            "q": "Уусмалын өнгө AgNO₃ талд цэнхэр болох уу, Cu(NO₃)₂ талд цэнхэр гүнзгийрэх үү?",
+            "opts": [
+              "AgNO₃ талд",
+              "Cu(NO₃)₂ талд Cu²⁺ нэмэгдэж цэнхэр өнгө гүнзгийрнэ"
+            ],
+            "correct": 1,
+            "explain": "Cu²⁺ ион цэнхэр өнгөтэй."
+          }
+        ]
+      },
+      {
+        "id": "II_15",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "15. [10.4.1.2 • Сонгох] Автомашины хар тугалганы аккумляторыг цэнэглэж байх үед (гаднаас 14 В тог өгөхөд) тэр ямар хэлхээ болж ажилладаг вэ?",
+        "options": [
+          "Электролитийн хэлхээ (цахилгаан энергийг химийн энерги болгож хуримтлуулна)",
+          "Тусгаарлагч",
+          "Давсан гүүр",
+          "Гальваны хэлхээ"
+        ],
+        "correct": 0,
+        "explain": "Цэнэглэж байх үед гаднаас гүйдэл өгч PbSO₄-ыг буцааж Pb ба PbO₂ болгодог тул электролитийн хэлхээ юм. Харин машин асаах үед Гальваны хэлхээ болно.",
+        "inlineTheory": {
+          "title": "Аккумляторын 2 горим",
+          "content": "• <b>Цэнэгээ өгөх (асаах):</b> Гальваны хэлхээ (Хими → Цахилгаан).<br>• <b>Цэнэглэх:</b> Электролитийн хэлхээ (Цахилгаан → Хими)."
+        },
+        "remediation": [
+          {
+            "q": "Машин асаах үед аккумлятор ямар хэлхээний зарчмаар ажиллах вэ?",
+            "opts": [
+              "Электролиз",
+              "Гальваны хэлхээ"
+            ],
+            "correct": 1,
+            "explain": "Цахилгаан гаргаж байна."
+          },
+          {
+            "q": "Гар утасны батарейг цэнэглэгчид залгах нь ямар процесс вэ?",
+            "opts": [
+              "Электролиз",
+              "Гальван"
+            ],
+            "correct": 0,
+            "explain": "Цахилгаанаар химийн урвал буцаана."
+          },
+          {
+            "q": "Нэг удаагийн (хуурай) шүлтийн зайг цэнэглэж болох уу?",
+            "opts": [
+              "Үгүй, аюултай ба доторх урвал нь эргэдэггүй",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн аккумляторыг цэнэглэнэ."
+          },
+          {
+            "q": "Аккумлятор доторх шингэнийг юу гэдэг вэ?",
+            "opts": [
+              "Электролит (H₂SO₄ уусмал)",
+              "Бензин"
+            ],
+            "correct": 0,
+            "explain": "Ион дамжуулагч уусмал."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Угсралт, ИХ-ээр ялгах & Практик хэрэглээ",
+    "title": "III түвшин: Хэлхээ угсрах, ИХ өөрчлөлтөөр анод/катод ялгах ба Катодын зэс, Бүрэлт",
+    "criteria": "Шалгуур (10.4.1.2-III): Багажийг зөв угсрах; электроны чиглэл ба тэмдэг тогтоох; ИХ өөрчлөлтөд үндэслэн анод/катодын урвал ялгах; бодит хэрэглээ (катодын зэс, металл бүрэлт, батарей).",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "1. [10.4.1.2 • Сонгох] Сурагч лабораторид Mg–Cu гальваны хэлхээ угсрах болов. Хэлхээ амжилттай ажиллахын тулд аль угсралт нь БҮРЭН ЗӨВ бэ?",
+        "options": [
+          "Сав 1: Mg + CuSO₄;  Сав 2: Cu + MgSO₄; давсан гүүргүй",
+          "Хоёр савыг хуванцар саваагаар холбож, ялтсуудыг резинээр бооно",
+          "Нэг саванд Mg ба Cu-ийг шүргэлцүүлж хийгээд сахар уусгана",
+          "Сав 1: Mg ялтас + MgSO₄(уус);  Сав 2: Cu ялтас + CuSO₄(уус);  хоёр савыг KNO₃ давсан гүүрээр, ялтсуудыг вольтметртэй утсаар холбоно"
+        ],
+        "correct": 3,
+        "explain": "Гальваны хэлхээ зөв ажиллахад: (1) металл бүр өөрийн ионтой уусмалд (Mg/Mg²⁺, Cu/Cu²⁺), (2) хоёр савыг электролит давсан гүүрээр, (3) электродуудыг дамжуулагч утсаар вольтметрт холбоно.",
+        "inlineTheory": {
+          "title": "Гальваны хэлхээ угсрах стандарт",
+          "content": "<b>Mg | MgSO₄(уус) || CuSO₄(уус) | Cu</b><br>(<code>|</code> = фазын зааг, <code>||</code> = давсан гүүр)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв Сав 1-д Mg ялтыг шууд CuSO₄ уусмалд дүрчихвэл юу болох вэ?",
+            "opts": [
+              "Хүчдэл 2 дахин өснө",
+              "Шууд халах урвал явагдаж электрон утсаар гүйхгүй (дулаан болно)"
+            ],
+            "correct": 1,
+            "explain": "Исэлдэх ба ангижрах хэсгийг 2 саванд тусгаарлах ёстой!"
+          },
+          {
+            "q": "<code>Zn | Zn²⁺ || Cu²⁺ | Cu</code> бичиглэл дэх давхар босоо зураас <code>||</code> юуг илэрхийлдэг вэ?",
+            "opts": [
+              "Вольтметр",
+              "Давсан гүүр"
+            ],
+            "correct": 1,
+            "explain": "Стандарт цахилгаан химийн тэмдэглэгээ."
+          },
+          {
+            "q": "Уг бичиглэлийн зүүн талд ямар электрод бичигддэг вэ?",
+            "opts": [
+              "Анод (−) буюу исэлдэх хагас эс",
+              "Катод (+)"
+            ],
+            "correct": 0,
+            "explain": "Зүүнд Анод, баруунд Катод (ABC: Anode–Bridge–Cathode)."
+          },
+          {
+            "q": "Хуванцар саваагаар 2 савыг холбовол хэлхээ битүүрэх үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй, хуванцар тусгаарлагч тул ион дамжуулахгүй"
+            ],
+            "correct": 1,
+            "explain": "Ион дамжуулдаг давсан гүүр хэрэгтэй."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "2. [10.4.1.2 • Сонгох] 2MnO₄⁻ + 5SO₂ + 2H₂O → 2Mn²⁺ + 5SO₄²⁻ + 4H⁺ урвалыг гальваны хэлхээнд явуулбал ИХ-ийн өөрчлөлтөд үндэслэн Анод ба Катодын урвалыг ялгана уу.",
+        "options": [
+          "Анод: MnO₄⁻ → Mn²⁺;   Катод: SO₂ → SO₄²⁻",
+          "Аль ч элементийн ИХ өөрчлөгдөөгүй",
+          "Анод (исэлдэх, S: +4 → +6): SO₂ + 2H₂O → SO₄²⁻ + 4H⁺ + 2e⁻;   Катод (ангижрах, Mn: +7 → +2): MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+          "Анод: H₂O → H⁺;   Катод: SO₄²⁻ → SO₂"
+        ],
+        "correct": 2,
+        "explain": "SO₂-д S = +4 → SO₄²⁻-д S = +6 болж өссөн (исэлдэх = Анод). MnO₄⁻-д Mn = +7 → Mn²⁺-д Mn = +2 болж буурсан (ангижрах = Катод).",
+        "inlineTheory": {
+          "title": "ИХ-ийн өөрчлөлтөөр Анод/Катод олох",
+          "content": "• ИХ <b>өссөн</b> хагас урвал → <b>Анод</b>.<br>• ИХ <b>буурсан</b> хагас урвал → <b>Катод</b>."
+        },
+        "remediation": [
+          {
+            "q": "SO₂ доторх хүхрийн ИХ хэд вэ?",
+            "opts": [
+              "+6",
+              "+4"
+            ],
+            "correct": 1,
+            "explain": "x + 2(-2) = 0 ⇒ +4."
+          },
+          {
+            "q": "SO₄²⁻ ион дахь хүхрийн ИХ хэд вэ?",
+            "opts": [
+              "+4",
+              "+6"
+            ],
+            "correct": 1,
+            "explain": "x + 4(-2) = -2 ⇒ +6."
+          },
+          {
+            "q": "Хүхрийн ИХ +4-өөс +6 болсон тул SO₂ исэлдсэн үү, ангижирсан уу?",
+            "opts": [
+              "Исэлдсэн (Анод дээр)",
+              "Ангижирсан"
+            ],
+            "correct": 0,
+            "explain": "Өссөн = Исэлдсэн."
+          },
+          {
+            "q": "MnO₄⁻ яагаад катод дээр ангижирдаг вэ?",
+            "opts": [
+              "Электрон алдана",
+              "Mn(+7) нь хамгийн дээд ИХ тул зөвхөн электрон авч буурна"
+            ],
+            "correct": 1,
+            "explain": "Маш хүчтэй исэлдүүлэгч."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "3. [10.4.1.2 • Нөхөх] Pb(хат) + Cu²⁺(уус) → Pb²⁺(уус) + Cu(хат) гальваны хэлхээний үзүүлэлтүүдийг нөхнө үү.",
+        "segments": [
+          "1) Хар тугалга (Pb) 0 → +2 болж исэлдсэн тул ",
+          {
+            "blankId": 0,
+            "options": [
+              "Анод (−)",
+              "Анод (+)",
+              "Катод (+)"
+            ],
+            "correct": "Анод (−)"
+          },
+          " юм.<br>2) Зэс (Cu) нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "Катод (−)",
+              "Анод (−)",
+              "Катод (+)"
+            ],
+            "correct": "Катод (+)"
+          },
+          " юм.<br>3) Электронууд гадаад утсаар ",
+          {
+            "blankId": 2,
+            "options": [
+              "Pb-ээс Cu руу",
+              "давсан гүүрээр",
+              "Cu-ээс Pb рүү"
+            ],
+            "correct": "Pb-ээс Cu руу"
+          },
+          " урсана."
+        ],
+        "explain": "Гальваны хэлхээ тул Анод = (−), Катод = (+), электрон Анод(Pb)-оос Катод(Cu) руу гүйнэ.",
+        "inlineTheory": {
+          "title": "Гальваны тэмдэг ба Чиглэл",
+          "content": "Анод (−) [Pb] ──(e⁻)──▶ Катод (+) [Cu]."
+        },
+        "remediation": [
+          {
+            "q": "Pb нь Cu-аас идэвхтэй юу?",
+            "opts": [
+              "Үгүй",
+              "Тийм (Pb нь H-ийн зүүн талд, Cu баруун талд)"
+            ],
+            "correct": 1,
+            "explain": "Pb > H > Cu."
+          },
+          {
+            "q": "Урвалын явцад Pb электродын масс яах вэ?",
+            "opts": [
+              "Багасна",
+              "Ихсэнэ"
+            ],
+            "correct": 0,
+            "explain": "Pb уусаж Pb²⁺ болно."
+          },
+          {
+            "q": "Энэ хэлхээнд Pb(NO₃)₂ ашигладаг ба яагаад PbSO₄ ашигладаггүй вэ?",
+            "opts": [
+              "PbSO₄ усанд уусдаггүй тул электролит болохгүй",
+              "PbSO₄ үнэтэй тул"
+            ],
+            "correct": 0,
+            "explain": "Уусдаг давс (нитрат, ацетат) авна."
+          },
+          {
+            "q": "Давсан гүүрээр K⁺ ионууд аль сав руу шилжих вэ?",
+            "opts": [
+              "Cu-тай катодын сав руу",
+              "Pb-тэй анодын сав руу"
+            ],
+            "correct": 0,
+            "explain": "Катион → Катод."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "4. [10.4.1.2 • Сонгох] Үйлдвэрт хайлмал хүдрээс гаргаж авсан цэвэр бус зэсийг (98% Cu, хольц: Zn, Fe, Au, Ag) цахилгаан химийн аргаар цэвэршүүлж **99.99% КАТОДЫН ЗЭС** гарган авдаг. Үүний зарчим аль нь вэ?",
+        "options": [
+          "Бохир зэсийг усанд буцалгаад шүүнэ",
+          "Бохир зэсийг АНОД (+) болгож, цэвэр зэс хавтанг КАТОД (−) болгон CuSO₄ уусмалд электролиз хийнэ",
+          "Гальваны хэлхээ ашиглаж сахар нэмнэ",
+          "Бохир зэсийг КАТОД (−) болгож, графитыг АНОД (+) болгоно"
+        ],
+        "correct": 1,
+        "explain": "Анод (+) дээр бохир зэс уусан Cu²⁺ болж (Cu → Cu²⁺ + 2e⁻), илүү идэвхтэй Zn, Fe уусаад уусмалд үлдэнэ, идэвхгүй Au, Ag доор нь тунана. Харин катод (−) дээр ЗӨВХӨН цэвэр зэс сууна!",
+        "inlineTheory": {
+          "title": "Катодын зэс (Электрорафинировк)",
+          "content": "• <b>Анод (+):</b> Цэвэр бус зэс (уусна).<br>• <b>Катод (−):</b> 99.99% цэвэр зэс сууна.<br>• <b>Анодын шлам:</b> Алт (Au), Мөнгө (Ag) уусалгүй тунаж үлдэнэ!"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад энэ цэвэр зэсийг «Катодын зэс» гэж нэрлэдэг вэ?",
+            "opts": [
+              "Электролизын КАТОД (−) дээр сууж ялгардаг тул",
+              "Анод дээр үүсдэг тул"
+            ],
+            "correct": 0,
+            "explain": "Катод дээр 99.99% цэвэр Cu хуримтлагдана."
+          },
+          {
+            "q": "Анод дахь алт, мөнгөний хольц яагаад катод руу очдоггүй вэ?",
+            "opts": [
+              "Ууршдаг тул",
+              "Тэд зэсээс идэвхгүй тул анод дээр исэлдэж уусдаггүй (шлам болон унана)"
+            ],
+            "correct": 1,
+            "explain": "Анодын тунадаснаас үнэт металл ялгадаг."
+          },
+          {
+            "q": "Анод дахь илүү идэвхтэй Zn ба Fe нь уусаад яах вэ?",
+            "opts": [
+              "Катод дээр сууна",
+              "Уусмалд Zn²⁺, Fe²⁺ хэвээр үлдэнэ (Cu²⁺-аас түрүүлж катодод суухгүй)"
+            ],
+            "correct": 1,
+            "explain": "Cu²⁺ хамгийн амархан ангижирна."
+          },
+          {
+            "q": "Зэсийг 99.99% цэвэршүүлэхийн ач холбогдол юу вэ?",
+            "opts": [
+              "Зөөлрүүлэх",
+              "Хольцгүй цэвэр зэсийн цахилгаан дамжуулах чанар хамгийн өндөр байдаг тул"
+            ],
+            "correct": 1,
+            "explain": "0.1% хольц ч цахилгаан эсэргүүцлийг ихэсгэдэг."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "5. [10.4.1.2 • Сонгох] Эдлэлийг идэвхгүй металлаар бүрэх (жишээ нь ган түлхүүрийг мөнгөөр бүрэх) электролизын сав угсрахад Анод, Катод, Электролитыг зөв сонгосон нь аль вэ?",
+        "options": [
+          "Электролитгүйгээр агаарт залгана",
+          "Катод (−): Ган түлхүүр;  Анод (+): Цэвэр мөнгө (Ag);  Электролит: AgNO₃(уус)",
+          "Катод (−): Цэвэр мөнгө;  Анод (+): Ган түлхүүр;  Электролит: NaCl(уус)",
+          "Катод (−): Ган түлхүүр;  Анод (+): Зэс;  Электролит: CuSO₄(уус)"
+        ],
+        "correct": 1,
+        "explain": "Мөнгөөр бүрэх бол: бүрүүлэх эдлэл = Катод (−), бүрэгч металл Ag = Анод (+), уусмал = мөнгөний уусдаг давс (AgNO₃).",
+        "inlineTheory": {
+          "title": "Металл бүрэлтийн томьёо",
+          "content": "• Катод (−) = <b>Эдлэл</b>.<br>• Анод (+) = <b>Бүрэгч металл (Ag/Cu/Ni/Cr)</b>.<br>• Уусмал = <b>Бүрэгч металлын давс</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв түлхүүрийг НИКЕЛЭЭР (Ni) бүрэх бол анод (+) ба уусмалд юу авах вэ?",
+            "opts": [
+              "Анод: Ag, Уусмал: NaCl",
+              "Анод: Ni, Уусмал: NiSO₄"
+            ],
+            "correct": 1,
+            "explain": "Бүрэх металлын давс ба анод."
+          },
+          {
+            "q": "Бүрэх эдлэлийн гадаргууг яагаад электролизийн өмнө сайтар цэвэрлэж тосыг арилгадаг вэ?",
+            "opts": [
+              "Жинг нь багасгах",
+              "Металл бүрхүүл жигд, бат бөх наалдаж тогтохын тулд"
+            ],
+            "correct": 1,
+            "explain": "Бохирдолтой бол бүрхүүл хууларна."
+          },
+          {
+            "q": "Түлхүүр дээр мөнгө суух урвалыг бичнэ үү.",
+            "opts": [
+              "Ag → Ag⁺ + e⁻",
+              "Ag⁺ + e⁻ → Ag"
+            ],
+            "correct": 1,
+            "explain": "Катод дээрх ангижрах урвал."
+          },
+          {
+            "q": "Яагаад AgCl биш AgNO₃ уусмал ашигладаг вэ?",
+            "opts": [
+              "AgCl хортой",
+              "AgCl усанд уусдаггүй тул ион үүсгэхгүй; AgNO₃ сайн уусдаг"
+            ],
+            "correct": 1,
+            "explain": "Уусдаг электролит шаардлагатай."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "6. [10.4.1.2 • Сонгох] 2Cr(хат) + 3Sn²⁺(уус) → 2Cr³⁺(уус) + 3Sn(хат) урвалын тэгшитгэлээс Анод ба Катодыг тодорхойлно уу.",
+        "options": [
+          "Энэ урвалд анод байхгүй",
+          "Анод: Sn;  Катод: Cr",
+          "Анод: Sn²⁺;  Катод: Cr³⁺",
+          "Анод: Cr (0 → +3 исэлдсэн);  Катод: Sn (+2 → 0 ангижирсан)"
+        ],
+        "correct": 3,
+        "explain": "Cr нь 0-ээс +3 болж ИХ өссөн (исэлдсэн = Анод). Sn²⁺ нь +2-оос 0 болж ИХ буурсан (ангижирсан = Катод).",
+        "inlineTheory": {
+          "title": "Тэгшитгэлээс Анод/Катод таних",
+          "content": "1) ИХ өссөн металл = <b>Анод</b>.<br>2) ИХ буурсан ион = <b>Катод</b>."
+        },
+        "remediation": [
+          {
+            "q": "Уг урвалд хром (Cr) исэлдүүлэгч үү, ангижруулагч уу?",
+            "opts": [
+              "Ангижруулагч",
+              "Исэлдүүлэгч"
+            ],
+            "correct": 0,
+            "explain": "Электрон өгөгч."
+          },
+          {
+            "q": "Гадаад утсаар электрон хаанаас хаашаа гүйх вэ?",
+            "opts": [
+              "Cr-аас Sn рүү",
+              "Sn-аас Cr рүү"
+            ],
+            "correct": 0,
+            "explain": "Анодоос катод руу."
+          },
+          {
+            "q": "2 моль Cr уусахад хэдэн моль электрон шилжсэн бэ?",
+            "opts": [
+              "6 моль e⁻",
+              "3 моль e⁻"
+            ],
+            "correct": 0,
+            "explain": "2 × 3 = 6 моль."
+          },
+          {
+            "q": "Хэрэв энэ гальваны хэлхээ бол Sn электродын цэнэг ямар байх вэ?",
+            "opts": [
+              "Эерэг (+)",
+              "Сөрөг (−)"
+            ],
+            "correct": 0,
+            "explain": "Гальванд Катод (+)."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "10.4.1.2",
+        "type": "match",
+        "text": "7. [10.4.1.2 • Харгалзуулах] Гальваны хэлхээ ба Электролизын практик хэрэглээг зориулалттай нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "Лити-ион (Li-ion) батарей",
+            "right": "Утас, зөөврийн компьютерт дахин цэнэглэгддэг эрчим хүч"
+          },
+          {
+            "left": "Катодын зэс гарган авах",
+            "right": "99.99% цэвэр цахилгааны утасны зэс үйлдвэрлэх"
+          },
+          {
+            "left": "Хромжуулах / Мөнгөжүүлэх",
+            "right": "Металлыг зэврэлтээс хамгаалж өнгөлөх (гальваностеги)"
+          },
+          {
+            "left": "Хар тугалганы аккумлятор",
+            "right": "Автомашины хөдөлгүүр асаах өндөр гүйдэл өгөх"
+          }
+        ],
+        "explain": "Цахилгаан химийн хэлхээ нь орчин үеийн эрчим хүч хадгалалт (батарей) болон металлурги, бүрэлтийн үйлдвэрийн үндэс юм.",
+        "inlineTheory": {
+          "title": "Орчин үеийн цахилгаан хими",
+          "content": "Эрдэнэт үйлдвэрийн дэргэдэх «Эрдмин» зэрэг үйлдвэрүүд Монголд өндөр цэвэршилттэй <b>катодын зэс</b> үйлдвэрлэдэг."
+        },
+        "remediation": [
+          {
+            "q": "Цахилгаан автомашин (EV)-д ямар төрлийн батарейг голлон ашигладаг вэ?",
+            "opts": [
+              "Лити-ион (Li-ion) аккумлятор",
+              "Зөвхөн нимбэг"
+            ],
+            "correct": 0,
+            "explain": "Хөнгөн жинтэй, эрчим хүчний нягт өндөр."
+          },
+          {
+            "q": "Катодын зэс үйлдвэрлэл нь гальваны хэлхээ юу, электролитийн хэлхээ юу?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролитийн хэлхээ (гаднаас тог өгч цэвэршүүлнэ)"
+            ],
+            "correct": 1,
+            "explain": "Электролиз."
+          },
+          {
+            "q": "Төмөр эдлэлийг алтаар бүрэхэд алт ямар электрод болох вэ?",
+            "opts": [
+              "Анод (+)",
+              "Катод (−)"
+            ],
+            "correct": 0,
+            "explain": "Эдлэл катод, алт анод."
+          },
+          {
+            "q": "Шүлтийн зай ба Лити-ион зай хоёрын гол давуу тал юу вэ?",
+            "opts": [
+              "Лити-ион зайг олон зуун удаа цэнэглэж ашиглаж болдог",
+              "Шүлтийн зай 1000 В өгдөг"
+            ],
+            "correct": 0,
+            "explain": "Хоёрдогч (цэнэглэгддэг) элемент."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "8. [10.4.1.2 • Сонгох] 2NaCl(ш) → 2Na(ш) + Cl₂(хий) электролизын урвалд натри ба хлорын исэлдэхүйн хэм хэрхэн өөрчлөгдсөн бэ?",
+        "options": [
+          "Na⁺ (+1 → 0) ангижирч Катод (−) дээр;  Cl⁻ (−1 → 0) исэлдэж Анод (+) дээр ялгарна",
+          "Na⁺ исэлдэж Анод дээр;  Cl⁻ ангижирч Катод дээр",
+          "Na: 0 → +1;  Cl: 0 → -1",
+          "ИХ огт өөрчлөгдөөгүй"
+        ],
+        "correct": 0,
+        "explain": "Электролизерт: Na⁺ (+1)-ээс 0 болж буурсан (Катод −), Cl⁻ (-1)-ээс 0 болж өссөн (Анод +).",
+        "inlineTheory": {
+          "title": "Хайлмал электролизын ИХ өөрчлөлт",
+          "content": "Аяндаа явагддаггүй 2NaCl → 2Na + Cl₂ урвалыг цахилгаан гүйдлээр албадан явуулна."
+        },
+        "remediation": [
+          {
+            "q": "Na⁺ + e⁻ → Na хагас урвал нь аль электрод дээр явагдах вэ?",
+            "opts": [
+              "Анод (+)",
+              "Катод (−)"
+            ],
+            "correct": 1,
+            "explain": "Ангижралт = Катод."
+          },
+          {
+            "q": "2Cl⁻ → Cl₂ + 2e⁻ хагас урвал аль электрод дээр явагдах вэ?",
+            "opts": [
+              "Катод (−)",
+              "Анод (+)"
+            ],
+            "correct": 1,
+            "explain": "Исэлдэлт = Анод."
+          },
+          {
+            "q": "Энэ урвалд электроныг хэнээс хэн рүү хүчээр шилжүүлж байна вэ?",
+            "opts": [
+              "Na-аас Cl₂ руу",
+              "Cl⁻-оос Na⁺ руу (батарейн тусламжтай)"
+            ],
+            "correct": 1,
+            "explain": "Урвуу чиглэлд албадаж байна."
+          },
+          {
+            "q": "Яагаад галд Na + Cl₂ → NaCl аяндаа явагддаг мөртлөө буцах урвал тоггүйгээр явагддаггүй вэ?",
+            "opts": [
+              "Хлор нисдэг тул",
+              "Буцах урвал энерги шаарддаг (эндотерм/ΔE<0) тул гаднаас цахилгаан энерги өгөх ёстой"
+            ],
+            "correct": 1,
+            "explain": "Электролиз шаардлагатай."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "9. [10.4.1.2 • Сонгох] Гальваны хэлхээний схем дээр электронууд А-аас Б рүү урсаж байна гэж заажээ. Тэгвэл А ба Б-ийн нэр болон цэнэгийн тэмдэг аль нь вэ?",
+        "svg": "<svg viewBox=\"0 0 260 65\" class=\"w-64 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"20\" y=\"25\" width=\"36\" height=\"30\" rx=\"4\" fill=\"#475569\" stroke=\"#cbd5e1\"/>\n                  <rect x=\"204\" y=\"25\" width=\"36\" height=\"30\" rx=\"4\" fill=\"#b45309\" stroke=\"#fbbf24\"/>\n                  <line x1=\"56\" y1=\"35\" x2=\"204\" y2=\"35\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n                  <polygon points=\"145,29 157,35 145,41\" fill=\"#fde047\"/>\n                  <text x=\"130\" y=\"20\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"10\" font-weight=\"bold\">e⁻ урсгал →</text>\n                  <text x=\"38\" y=\"44\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">А</text>\n                  <text x=\"222\" y=\"44\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">Б</text>\n                </svg>",
+        "options": [
+          "А = Катод (+),  Б = Анод (−)",
+          "А = Анод (+),  Б = Катод (−)",
+          "А = Анод (−),  Б = Катод (+)",
+          "А = Давсан гүүр,  Б = Электролит"
+        ],
+        "correct": 2,
+        "explain": "Электрон үргэлж Анодоос Катод руу урсана (А = Анод, Б = Катод). Гальваны хэлхээ тул Анод нь сөрөг (−), Катод нь эерэг (+).",
+        "inlineTheory": {
+          "title": "Сумны чиглэлээр электрод таних",
+          "content": "<code>e⁻ →</code> сум <b>Анодоос гарч Катод руу орно</b>. Гальванд Анод (−), Катод (+)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв электрод А нь Zn, электрод Б нь Cu бол аль нь илүү идэвхтэй вэ?",
+            "opts": [
+              "Б (Cu)",
+              "А (Zn)"
+            ],
+            "correct": 1,
+            "explain": "Анод илүү идэвхтэй."
+          },
+          {
+            "q": "Хэрэв энэ зураг Электролитийн хэлхээ байсан бол А ба Б-ийн цэнэг ямар байх вэ?",
+            "opts": [
+              "А = (−), Б = (+)",
+              "А = Анод (+), Б = Катод (−)"
+            ],
+            "correct": 1,
+            "explain": "Электролизерт Анод (+), Катод (−) ч e⁻ мөн л Анод → Катод явна."
+          },
+          {
+            "q": "Аль электрод дээр исэлдэх урвал явагдах вэ?",
+            "opts": [
+              "Б электрод",
+              "А электрод (Анод)"
+            ],
+            "correct": 1,
+            "explain": "Электрон өгч буй тул исэлдэнэ."
+          },
+          {
+            "q": "Давсан гүүр дотор анионууд аль тал руу хөдлөх вэ?",
+            "opts": [
+              "А (Анод) тал руу",
+              "Б (Катод) тал руу"
+            ],
+            "correct": 0,
+            "explain": "Анион → Анод."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "10. [10.4.1.2 • Нөхөх] Гальваны хэлхээ ба Электролитийн хэлхээ угсрах ялгааг нөхнө үү.",
+        "segments": [
+          "1) ZnSO₄ ба CuSO₄ уусмалтай 2 сав авч ",
+          {
+            "blankId": 0,
+            "options": [
+              "сахар",
+              "вольтметр ба давсан гүүр",
+              "220В залгуур"
+            ],
+            "correct": "вольтметр ба давсан гүүр"
+          },
+          " холбовол Гальваны хэлхээ болно.<br>2) CuSO₄ уусмалтай 1 саванд 2 графит дүрж ",
+          {
+            "blankId": 1,
+            "options": [
+              "термометр",
+              "тогтмол гүйдлийн батарей",
+              "зөвхөн вольтметр"
+            ],
+            "correct": "тогтмол гүйдлийн батарей"
+          },
+          " холбовол Электролитийн хэлхээ болно."
+        ],
+        "explain": "Гальваны хэлхээнд тэжээл залгахгүй (вольтметр залгана, 2 савтай бол давсан гүүр заавал хэрэгтэй). Электролизерт заавал тогтмол гүйдлийн батарей залгана.",
+        "inlineTheory": {
+          "title": "Хэлхээ угсрах ялгаа",
+          "content": "• <b>Гальван:</b> 2 хагас эс + давсан гүүр + вольтметр/чийдэн.<br>• <b>Электролиз:</b> 1 сав + 2 электрод + тогтмол гүйдлийн үүсгүүр."
+        },
+        "remediation": [
+          {
+            "q": "1 саванд CuSO₄ хийгээд 2 ижилхэн графит электродыг зөвхөн вольтметртэй холбовол хүчдэл гарах уу?",
+            "opts": [
+              "Тийм (2 В)",
+              "Үгүй (0 В) — 2 ижил инерт электрод аяндаа гүйдэл үүсгэхгүй"
+            ],
+            "correct": 1,
+            "explain": "Ижил электрод хүчдэл өгөхгүй."
+          },
+          {
+            "q": "Тэр 2 графитад 6 В-ийн батарей залгавал юу болох вэ?",
+            "opts": [
+              "Юу ч болохгүй",
+              "Электролиз эхэлж, катод дээр Cu сууна, анод дээр O₂ гарна"
+            ],
+            "correct": 1,
+            "explain": "Электролизер болж ажиллана."
+          },
+          {
+            "q": "Гальваны хэлхээнд яагаад 2 өөр сав ба давсан гүүр ашигладаг вэ?",
+            "opts": [
+              "Гоё харагдуулах",
+              "Уусмалууд шууд холилдож халах урвал явагдахаас сэргийлж, электроныг утсаар гүйлгэхийн тулд"
+            ],
+            "correct": 1,
+            "explain": "Урвалыг салгаснаар цахилгаан гүйдэл авна."
+          },
+          {
+            "q": "Тогтмол гүйдлийн үүсгүүрийг өөрөөр юу гэж тэмдэглэдэг вэ?",
+            "opts": [
+              "AC",
+              "DC (Direct Current)"
+            ],
+            "correct": 1,
+            "explain": "DC = тогтмол гүйдэл."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "11. [10.4.1.2 • Сонгох] 3Cu(хат) + 8HNO₃(шинг) → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O урвалд АЛЬ элемент ИСЭЛДЭЖ, АЛЬ элемент АНГИЖИРСАН бэ?",
+        "options": [
+          "N (+5 → +2) исэлдэж,  Cu (0 → +2) ангижирсан",
+          "Cu (0 → +2) исэлдэж,  N (+5 → +2) ангижирсан",
+          "H (+1 → 0) ангижирсан",
+          "O (-2 → 0) исэлдсэн"
+        ],
+        "correct": 1,
+        "explain": "Cu нь 0-ээс +2 болж өссөн (исэлдсэн). HNO₃-д N = +5, харин NO-д N = +2 болж буурсан (ангижирсан).",
+        "inlineTheory": {
+          "title": "Азотын хүчилтэй урвал",
+          "content": "HNO₃ нь устөрөгч бус <b>N(+5)</b>-аараа исэлдүүлэгч болж NO эсвэл NO₂ хий ялгаруулдаг!"
+        },
+        "remediation": [
+          {
+            "q": "HNO₃ доторх азотын (N) исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "+5",
+              "+3"
+            ],
+            "correct": 0,
+            "explain": "+1 + x + 3(-2) = 0 ⇒ +5."
+          },
+          {
+            "q": "NO (азотын монооксид) доторх азотын ИХ хэд вэ?",
+            "opts": [
+              "+2",
+              "+4"
+            ],
+            "correct": 0,
+            "explain": "x - 2 = 0 ⇒ +2."
+          },
+          {
+            "q": "Уг урвалд HNO₃ нь исэлдүүлэгч үү, ангижруулагч уу?",
+            "opts": [
+              "Ангижруулагч",
+              "Исэлдүүлэгч (N нь +5 → +2 ангижирсан)"
+            ],
+            "correct": 1,
+            "explain": "Хүчтэй исэлдүүлэгч."
+          },
+          {
+            "q": "1 моль Cu исэлдэхэд хэдэн моль электрон алдах вэ?",
+            "opts": [
+              "2 моль e⁻",
+              "1 моль e⁻"
+            ],
+            "correct": 0,
+            "explain": "Cu → Cu²⁺ + 2e⁻."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "12. [10.4.1.2 • Сонгох] Хэрэв цахилгаан гүйдлээр цэвэр ус (нэмэлт бага зэрэг H₂SO₄ хийсэн) электролиз хийвэл нийт урвал: 2H₂O → 2H₂↑ + O₂↑. Катод (−) ба Анод (+) дээр ялгарах хийнүүдийг нэрлэнэ үү.",
+        "options": [
+          "Катод дээр хүхэр (S) сууна",
+          "Катод (−): H₂ хий (2 эзэлхүүн);  Анод (+): O₂ хий (1 эзэлхүүн)",
+          "Катод (−): O₂ хий;  Анод (+): H₂ хий",
+          "Хоёулан дээр нь H₂ гарна"
+        ],
+        "correct": 1,
+        "explain": "H₂O-д H = +1 → H₂(0) болж ангижирна (Катод −). O = -2 → O₂(0) болж исэлдэнэ (Анод +). Тэгшитгэл ёсоор H₂ нь O₂-оос 2 дахин их эзэлхүүнтэй ялгарна.",
+        "inlineTheory": {
+          "title": "Усны электролиз (Гофманы аппарат)",
+          "content": "• Катод (−): 4H⁺ + 4e⁻ → <b>2H₂↑</b> (2 эзэлхүүн).<br>• Анод (+): 2H₂O → <b>O₂↑</b> + 4H⁺ + 4e⁻ (1 эзэлхүүн)."
+        },
+        "remediation": [
+          {
+            "q": "Усны электролизоор яагаад бага зэрэг H₂SO₄ эсвэл Na₂SO₄ нэмдэг вэ?",
+            "opts": [
+              "Цэвэр ус цахилгаан маш муу дамжуулдаг тул ион нэмж дамжуулалтыг сайжруулах",
+              "Усыг хөлдөөх"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр усанд ион маш цөөн."
+          },
+          {
+            "q": "Анод дээр 10 мл O₂ хий цугларсан бол катод дээр хэдэн мл H₂ хий цугларах вэ?",
+            "opts": [
+              "20 мл H₂ (2:1 харьцаатай)",
+              "10 мл H₂"
+            ],
+            "correct": 0,
+            "explain": "2H₂O → 2H₂ + O₂."
+          },
+          {
+            "q": "Ус доторх H ба O-ийн ИХ хэд вэ?",
+            "opts": [
+              "H = 0, O = 0",
+              "H = +1, O = -2"
+            ],
+            "correct": 1,
+            "explain": "2(+1) + (-2) = 0."
+          },
+          {
+            "q": "Катод дээр ялгарсан H₂ хийг яаж таньдаг вэ?",
+            "opts": [
+              "Цогийг бадраана",
+              "Асаасан шүдэнз ойртуулахад «пүг» хийж дуугарч шатна"
+            ],
+            "correct": 1,
+            "explain": "O₂ цогийг бадраана, H₂ пүг хийнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_13",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "13. [10.4.1.2 • Сонгох] 2Al(хат) + 3Fe²⁺(уус) → 2Al³⁺(уус) + 3Fe(хат) гальваны хэлхээ ажиллах үед электроны урсгал ба электродын тэмдэг аль нь вэ?",
+        "options": [
+          "Анод (−) нь Fe, Катод (+) нь Al",
+          "Электронууд зөвхөн давсан гүүрээр явна",
+          "Анод (+) нь Al, Катод (−) нь Fe; электронууд Fe-ээс Al рүү урсана",
+          "Анод (−) нь Al, Катод (+) нь Fe; электронууд Al-аас Fe рүү урсана"
+        ],
+        "correct": 3,
+        "explain": "Al исэлдэж Al³⁺ болсон тул Анод (−). Fe²⁺ ангижирч Fe болсон тул Катод (+). Электрон Анодоос Катод руу (Al → Fe) гүйнэ.",
+        "inlineTheory": {
+          "title": "Шалгах 3 алхам",
+          "content": "1) ИХ өссөн = Анод.<br>2) Гальван уу? → Анод (−), Катод (+).<br>3) e⁻ → Анод-оос Катод руу."
+        },
+        "remediation": [
+          {
+            "q": "Al + 3e⁻ → Al³⁺ гэж бичвэл зөв үү?",
+            "opts": [
+              "Зөв",
+              "Буруу! Al → Al³⁺ + 3e⁻ (электрон баруун талд ялгарна)"
+            ],
+            "correct": 1,
+            "explain": "Исэлдэлтэд электрон алдана."
+          },
+          {
+            "q": "Энэ хэлхээнд аль металл электрод жингээ алдах вэ?",
+            "opts": [
+              "Al",
+              "Fe"
+            ],
+            "correct": 0,
+            "explain": "Al уусаж Al³⁺ болно."
+          },
+          {
+            "q": "Уусмалд Fe²⁺ ионы тоо яах вэ?",
+            "opts": [
+              "Багасна (Fe болж сууна)",
+              "Өснө"
+            ],
+            "correct": 0,
+            "explain": "Fe²⁺ + 2e⁻ → Fe."
+          },
+          {
+            "q": "Давсан гүүрээр нитрат анионууд (NO₃⁻) аль сав руу орох вэ?",
+            "opts": [
+              "Fe-тэй сав руу",
+              "Al-тай анодын сав руу"
+            ],
+            "correct": 1,
+            "explain": "Анион → Анод."
+          }
+        ]
+      },
+      {
+        "id": "III_14",
+        "criterion": "10.4.1.2",
+        "type": "match",
+        "text": "14. [10.4.1.2 • Харгалзуулах] Электролизын 4 өөр хэрэглээнд электродуудыг хэрхэн сонгохыг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Хайлмал NaCl → Na + Cl₂",
+            "right": "Инерт графит анод ба ган катод (усгүй)"
+          },
+          {
+            "left": "Цэвэр бус зэс → 99.99% катодын зэс",
+            "right": "Идэвхтэй бохир зэс анод (+) ба цэвэр зэс катод (−)"
+          },
+          {
+            "left": "Ган халбагыг мөнгөөр бүрэх",
+            "right": "Цэвэр мөнгө анод (+) ба ган халбага катод (−)"
+          },
+          {
+            "left": "Уснаас H₂ ба O₂ гаргах",
+            "right": "Инерт Pt/графит электродууд + бага зэрэг H₂SO₄"
+          }
+        ],
+        "explain": "Электролиз бүрд анод инерт байх уу (хий ялгарах) эсвэл идэвхтэй уусах металл байх уу (бүрэлт, цэвэршүүлэлт) гэдгийг ялгах нь чухал.",
+        "inlineTheory": {
+          "title": "Электрод сонгох дүрэм",
+          "content": "• <b>Хий гаргах (Cl₂, O₂):</b> Инерт электрод (C, Pt).<br>• <b>Металл бүрэх / цэвэршүүлэх:</b> Идэвхтэй металл анод (Cu, Ag)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв CuSO₄ уусмалаар зэс бүрэлт хийхэд анодыг зэс биш графитаар хийвэл яах вэ?",
+            "opts": [
+              "Зэс анод шиг яг адил байна",
+              "Анод дээр O₂ хий гарч, уусмалын Cu²⁺ дуусах тул цэнхэр өнгө арилна"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс бүрэлтэд бүрэгч металлыг анод болгодог."
+          },
+          {
+            "q": "NaCl хайлмалаас Na гаргахад анодыг зэсээр хийж болох уу?",
+            "opts": [
+              "Болно",
+              "Үгүй, зэс өндөр температурт хлортой урвалд орж уусна; графит ашиглана"
+            ],
+            "correct": 1,
+            "explain": "Графит хлорт тэсвэртэй."
+          },
+          {
+            "q": "Катодын зэс гарган авахад ямар уусмал ашигладаг вэ?",
+            "opts": [
+              "CuSO₄ (хүчиллэгжүүлсэн)",
+              "NaCl"
+            ],
+            "correct": 0,
+            "explain": "Зэсийн сульфатын уусмал."
+          },
+          {
+            "q": "Бүрэх эдлэлийг яагаад заавал катод (−) болгодог вэ?",
+            "opts": [
+              "Анод дээр суудаг тул",
+              "Эерэг металлын катион катод дээр ангижирч суудаг тул"
+            ],
+            "correct": 1,
+            "explain": "Mⁿ⁺ + ne⁻ → M."
+          }
+        ]
+      },
+      {
+        "id": "III_15",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "15. [10.4.1.2 • Сонгох] 2I⁻(уус) + Br₂(уус) → I₂(уус) + 2Br⁻(уус) урвалд исэлдэхүйн хэм ба исэлдүүлэгч/ангижруулагчийг зөв тогтооно уу.",
+        "options": [
+          "I⁻ (-1 → 0) исэлдсэн тул ангижруулагч;  Br₂ (0 → -1) ангижирсан тул исэлдүүлэгч",
+          "I⁻ ангижирсан тул исэлдүүлэгч",
+          "ОВР биш",
+          "Br₂ исэлдсэн тул ангижруулагч"
+        ],
+        "correct": 0,
+        "explain": "I⁻ нь -1-ээс 0 болж өссөн (исэлдсэн = ангижруулагч). Br₂ нь 0-ээс -1 болж буурсан (ангижирсан = исэлдүүлэгч).",
+        "inlineTheory": {
+          "title": "Металл бишүүдийн ОВР",
+          "content": "Галогенууд (F₂ > Cl₂ > Br₂ > I₂): Илүү идэвхтэй Br₂ нь I⁻-ээс электроныг нь булаан авч исэлдүүлнэ."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв энэ урвалыг гальваны хэлхээнд (инерт Pt электродтой) явуулбал I⁻ нь аль электрод дээр I₂ болох вэ?",
+            "opts": [
+              "Анод (−) дээр (исэлдэх тул)",
+              "Катод (+) дээр"
+            ],
+            "correct": 0,
+            "explain": "2I⁻ → I₂ + 2e⁻ нь исэлдэх урвал."
+          },
+          {
+            "q": "Br₂ аль электрод дээр ангижирч Br⁻ болох вэ?",
+            "opts": [
+              "Катод (+)",
+              "Анод (−)"
+            ],
+            "correct": 0,
+            "explain": "Br₂ + 2e⁻ → 2Br⁻."
+          },
+          {
+            "q": "Хлорын ус (Cl₂) ба KI уусмал холиход аль нь исэлдүүлэгч болох вэ?",
+            "opts": [
+              "I⁻",
+              "Cl₂ (Cl > Br > I тул)"
+            ],
+            "correct": 1,
+            "explain": "Cl₂ нь I⁻-ийг исэлдүүлнэ."
+          },
+          {
+            "q": "I₂ + 2e⁻ → 2I⁻ урвал нь исэлдэх үү, ангижрах уу?",
+            "opts": [
+              "Ангижрах (0 → -1)",
+              "Исэлдэх"
+            ],
+            "correct": 0,
+            "explain": "ИХ буурсан."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Таних, Хүчдэл жиших & Иж бүрэн харьцуулалт",
+    "title": "IV түвшин: Хэлхээ таних, Хүчдэл харьцуулах, Тэгшитгэлээс төрөл тогтоох ба Бүрэн жишилт",
+    "criteria": "Шалгуур (10.4.1.2-IV): Багажийн бүдүүвчээр хэлхээг таних; идэвхийн эгнээгээр хүчдэл чанарын хувьд харьцуулах; урвалаас анод/катод ба хэлхээний төрөл тогтоох; төсөө ба ялгааг иж бүрэн тоочих.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "1. [10.4.1.2 • Сонгох] Доорх хоёр хэлхээний бүдүүвчийг (X ба Y) ажиглаад аль нь Гальваны хэлхээ, аль нь Электролитийн хэлхээ болохыг зөв танина уу.",
+        "svg": "<svg viewBox=\"0 0 290 105\" class=\"w-72 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"70\" y=\"14\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10\" font-weight=\"bold\">Хэлхээ X</text>\n                  <rect x=\"20\" y=\"45\" width=\"40\" height=\"45\" rx=\"4\" fill=\"#0f172a\" stroke=\"#38bdf8\"/>\n                  <rect x=\"80\" y=\"45\" width=\"40\" height=\"45\" rx=\"4\" fill=\"#0f172a\" stroke=\"#38bdf8\"/>\n                  <path d=\"M52 55 Q70 32 88 55\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"4\"/>\n                  <polyline points=\"35,45 35,24 62,24\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <polyline points=\"78,24 105,24 105,45\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <circle cx=\"70\" cy=\"24\" r=\"8\" fill=\"#1e293b\" stroke=\"#22c55e\"/><text x=\"70\" y=\"27\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"8\" font-weight=\"bold\">V</text>\n                  <line x1=\"145\" y1=\"10\" x2=\"145\" y2=\"95\" stroke=\"#475569\" stroke-dasharray=\"3 3\"/>\n                  <text x=\"220\" y=\"14\" text-anchor=\"middle\" fill=\"#fb7185\" font-size=\"10\" font-weight=\"bold\">Хэлхээ Y</text>\n                  <rect x=\"170\" y=\"45\" width=\"100\" height=\"45\" rx=\"4\" fill=\"#0f172a\" stroke=\"#fb7185\"/>\n                  <rect x=\"190\" y=\"38\" width=\"8\" height=\"40\" fill=\"#94a3b8\"/>\n                  <rect x=\"242\" y=\"38\" width=\"8\" height=\"40\" fill=\"#94a3b8\"/>\n                  <polyline points=\"194,38 194,24 212,24\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <polyline points=\"228,24 246,24 246,38\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <line x1=\"212\" y1=\"18\" x2=\"212\" y2=\"30\" stroke=\"#f87171\" stroke-width=\"3\"/><line x1=\"228\" y1=\"21\" x2=\"228\" y2=\"27\" stroke=\"#60a5fa\" stroke-width=\"3\"/>\n                </svg>",
+        "options": [
+          "Хоёулаа Электролитийн хэлхээ",
+          "X = Гальваны хэлхээ (2 сав, давсан гүүр, вольтметр V);  Y = Электролитийн хэлхээ (1 сав, гадаад батарей +/−)",
+          "X = Электролитийн хэлхээ;  Y = Гальваны хэлхээ",
+          "Хоёулаа Гальваны хэлхээ"
+        ],
+        "correct": 1,
+        "explain": "Хэлхээ X нь давсан гүүртэй, гаднаа вольтметртэй тул цахилгаан үүсгэгч Гальваны хэлхээ. Хэлхээ Y нь гаднаас батарей (+|−) залгасан тул Электролитийн хэлхээ.",
+        "inlineTheory": {
+          "title": "Бүдүүвчээр хэлхээг таних",
+          "content": "• <b>V / Чийдэн + Давсан гүүр</b> = Гальваны хэлхээ.<br>• <b>Батарей (+|−)</b> = Электролитийн хэлхээ."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв Хэлхээ X-ийн вольтметрийн оронд жижиг LED чийдэн залгавал аль төрөл болох вэ?",
+            "opts": [
+              "Электролитийн хэлхээ",
+              "Мөн л Гальваны хэлхээ (өөрөө LED асаана)"
+            ],
+            "correct": 1,
+            "explain": "Хэрэглэгч асааж байгаа тул гальваны хэлхээ."
+          },
+          {
+            "q": "Хэлхээ Y-ийн (+) туйлд залгасан зүүн электрод нь анод уу, катод уу?",
+            "opts": [
+              "Катод (−)",
+              "Анод (+)"
+            ],
+            "correct": 1,
+            "explain": "Электролизерын (+) = Анод."
+          },
+          {
+            "q": "Хэлхээ X ба Y хоёуланд нь электрон аль чиглэлд урсах вэ?",
+            "opts": [
+              "Катодоос Анод руу",
+              "Анодоос Катод руу"
+            ],
+            "correct": 1,
+            "explain": "Хоёуланд нь Анод → Катод."
+          },
+          {
+            "q": "Хэлхээ Y-д яагаад давсан гүүр хэрэггүй байна вэ?",
+            "opts": [
+              "Хоёр электрод нэг савны нэг электролит дотор оршиж буй тул",
+              "Ионгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Нэг саванд ионы хэлхээ бэлэн."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "2. [10.4.1.2 • Сонгох] Металлын идэвхийн эгнээ: **Mg > Al > Zn > Fe > Pb > Cu > Ag**. Дараах 4 гальваны хэлхээг үүсэх ХҮЧДЭЛЭЭР (E) нь БУУРАХ дарааллаар эрэмбэлнэ үү: (1) Zn–Cu, (2) Mg–Ag, (3) Fe–Cu, (4) Mg–Cu.",
+        "options": [
+          "(1) Zn–Cu  >  (2) Mg–Ag  >  (3) Fe–Cu  >  (4) Mg–Cu",
+          "Бүгд ижил 1.5 В хүчдэл гаргана",
+          "(3) Fe–Cu  >  (1) Zn–Cu  >  (4) Mg–Cu  >  (2) Mg–Ag",
+          "(2) Mg–Ag  >  (4) Mg–Cu  >  (1) Zn–Cu  >  (3) Fe–Cu"
+        ],
+        "correct": 3,
+        "explain": "Идэвхийн эгнээнд хоёр металл хоорондоо хэдий чинээ ХОЛ ЗАЙТАЙ байна, хүчдэл төдий чинээ ӨНДӨР гарна: Mg–Ag (~3.17 В) > Mg–Cu (~2.71 В) > Zn–Cu (~1.10 В) > Fe–Cu (~0.78 В).",
+        "inlineTheory": {
+          "title": "Хүчдэлийг чанарын хувьд харьцуулах",
+          "content": "<b>Эгнээн дэх зай их = Хүчдэл их!</b><br>Mg ── Zn ── Fe ── Cu ── Ag<br>Захын 2 металл (Mg ба Ag) хамгийн их хүчдэл өгнө."
+        },
+        "remediation": [
+          {
+            "q": "Pb–Cu ба Zn–Cu хоёрын аль нь илүү өндөр хүчдэл гаргах вэ?",
+            "opts": [
+              "Zn–Cu (Zn нь Pb-ээс идэвхтэй тул Cu-аас илүү хол)",
+              "Pb–Cu"
+            ],
+            "correct": 0,
+            "explain": "Zn > Pb > Cu тул Zn–Cu зай хол."
+          },
+          {
+            "q": "Al–Ag ба Fe–Cu хоёрын аль нь их хүчдэл гаргах вэ?",
+            "opts": [
+              "Fe–Cu",
+              "Al–Ag"
+            ],
+            "correct": 1,
+            "explain": "Al нь Fe-ээс илүү идэвхтэй, Ag нь Cu-ээс илүү идэвхгүй тул Al–Ag эрс хол."
+          },
+          {
+            "q": "Mg–Zn ба Mg–Cu хоёрын аль нь их хүчдэл өгөх вэ?",
+            "opts": [
+              "Mg–Cu",
+              "Mg–Zn"
+            ],
+            "correct": 0,
+            "explain": "Cu нь Zn-ээс баруун талд хол байрлана."
+          },
+          {
+            "q": "Яагаад идэвхийн эгнээнд ойр металлууд (жишээ нь Fe ба Sn) бага хүчдэл гаргадаг вэ?",
+            "opts": [
+              "Цэнэггүй тул",
+              "Тэдгээрийн электрон алдах чадварын зөрүү бага тул"
+            ],
+            "correct": 1,
+            "explain": "Потенциалын зөрүү бага."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "3. [10.4.1.2 • Сонгох] Дараах урвалын тэгшитгэлийг шинжлээд Анод, Катодын урвал болон аль төрлийн хэлхээнд явагдахыг тогтооно уу: **2CuSO₄(уус) + 2H₂O → 2Cu↓ + O₂↑ + 2H₂SO₄**",
+        "options": [
+          "Гальваны хэлхээ; Катод (+): Cu²⁺→Cu; Анод (−): O₂→H₂O",
+          "Энэ бол ОВР биш саармагжих урвал",
+          "Электролитийн хэлхээ (учир нь Cu²⁺ нь H₂O-оос O₂ хийг аяндаа ялгаруулахгүй, албадмал урвал); Катод (−): Cu²⁺+2e⁻→Cu; Анод (+): 2H₂O→O₂+4H⁺+4e⁻",
+          "Гальваны хэлхээ; Анод дээр зэс сууна"
+        ],
+        "correct": 2,
+        "explain": "Хэрэв энэ урвал аяндаа явагддаг байсан бол цэвэр зэсийн уусмалаас хүчилтөрөгч хий буцлан гарч байх ёстой байв — тийм зүйл байхгүй! Энэ бол инерт электродоор CuSO₄ уусмалыг электролиз хийх албадмал урвал.",
+        "inlineTheory": {
+          "title": "Тэгшитгэлээс хэлхээний төрөл таних",
+          "content": "• <b>Аяндаа явагддаг ОВР</b> (идэвхтэй металл + идэвхгүй ион: Zn+Cu²⁺→Zn²⁺+Cu) = <b>Гальван</b>.<br>• <b>Аяндаа явагддаггүй задрал</b> (2NaCl→2Na+Cl₂, 2H₂O→2H₂+O₂, CuSO₄+H₂O→Cu+O₂+H₂SO₄) = <b>Электролиз</b>."
+        },
+        "remediation": [
+          {
+            "q": "2KBr(уус) + 2H₂O → H₂↑ + Br₂ + 2KOH урвал ямар хэлхээнд явагдах вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролитийн хэлхээ (давсны уусмалаас H₂ ба Br₂ аяндаа үүсэхгүй)"
+            ],
+            "correct": 1,
+            "explain": "Уусмалын электролиз."
+          },
+          {
+            "q": "Энэ KBr-ийн уусмалын электролизд Катод (−) дээр юу гарах вэ?",
+            "opts": [
+              "K металл",
+              "H₂ хий (K идэвхтэй тул ус ангижирна)"
+            ],
+            "correct": 1,
+            "explain": "K⁺-ийн оронд H₂O ангижирна."
+          },
+          {
+            "q": "Mg + 2Ag⁺ → Mg²⁺ + 2Ag урвал ямар хэлхээнд явагдах вэ?",
+            "opts": [
+              "Зөвхөн электролизерт",
+              "Гальваны хэлхээ (аяндаа явагдах ОВР)"
+            ],
+            "correct": 1,
+            "explain": "Mg > Ag тул аяндаа явагдана."
+          },
+          {
+            "q": "CuSO₄ уусмалын электролизод яагаад уусмалын цэнхэр өнгө аажмаар цайрдаг вэ? (инерт анодтой үед)",
+            "opts": [
+              "Cu²⁺ ионууд катод дээр металл Cu болж суугаад хорогддог тул",
+              "H₂SO₄ улаан өнгөтэй тул"
+            ],
+            "correct": 0,
+            "explain": "Cu²⁺ концентраци буурна."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "4. [10.4.1.2 • Нөхөх] Гальваны ба Электролитийн хэлхээний ТӨСӨӨТЭЙ болон ЯЛГААТАЙ талуудыг иж бүрэн дүгнэнэ үү.",
+        "segments": [
+          "1) <b>Төсөөтэй тал:</b> Хоёуланд нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "аяндаа гүйдэл үүсдэг",
+              "исэлдэн-ангижрах урвал (ОВР) явагдаж, e⁻ нь Анодоос Катод руу урсдаг",
+              "гаднаас заавал батарей залгадаг"
+            ],
+            "correct": "исэлдэн-ангижрах урвал (ОВР) явагдаж, e⁻ нь Анодоос Катод руу урсдаг"
+          },
+          ".<br>2) <b>Ялгаатай тал:</b> Гальванд урвал аяндаа явагдаж ",
+          {
+            "blankId": 1,
+            "options": [
+              "химийн энерги → цахилгаан энерги",
+              "цахилгаан энерги → химийн энерги",
+              "механик → дулаан"
+            ],
+            "correct": "химийн энерги → цахилгаан энерги"
+          },
+          " болдог бөгөөд Анод нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "саармаг",
+              "сөрөг (−)",
+              "эерэг (+)"
+            ],
+            "correct": "сөрөг (−)"
+          },
+          " цэнэгтэй байдаг."
+        ],
+        "explain": "Төсөөтэй ба ялгаатай талыг яг системтэйгээр (энерги, аяндаа эсэх, электродын тэмдэг, багажийн бүрдэл) цэгцтэй мэдэх нь 10.4.1.2-IV-ийн гол шалгуур юм.",
+        "inlineTheory": {
+          "title": "Бүрэн харьцуулалтын хураангуй",
+          "content": "• <b>Төсөө (3):</b> ОВР явагдана; Анод=исэлдэх, Катод=ангижрах; e⁻: Анод→Катод, уусмалд: катион→катод, анион→анод.<br>• <b>Ялгаа (4):</b> Энергийн чиглэл; аяндаа/албадмал; Анод/Катодын тэмдэг (+/−); вольтметр vs тэжээл."
+        },
+        "remediation": [
+          {
+            "q": "Гальван ба Электролизын алинд нь ч КАТОД дээр ямар процесс явагддаг вэ?",
+            "opts": [
+              "Ангижрах (катион эсвэл ус электрон авна)",
+              "Исэлдэх"
+            ],
+            "correct": 0,
+            "explain": "Үргэлж ангижрах."
+          },
+          {
+            "q": "Гальван ба Электролизын алинд нь ч гадаад утсаар электрон аль чиглэлд урсах вэ?",
+            "opts": [
+              "Катод → Анод",
+              "Анод → Катод"
+            ],
+            "correct": 1,
+            "explain": "Үргэлж Анод → Катод."
+          },
+          {
+            "q": "Алинд нь электродын тэмдэг (Анод +, Катод −) байдаг вэ?",
+            "opts": [
+              "Гальваны хэлхээнд",
+              "Электролитийн хэлхээнд"
+            ],
+            "correct": 1,
+            "explain": "Батарейн (+) нь Анодтой холбогдоно."
+          },
+          {
+            "q": "Алинд нь 2 хагас эс тусдаа саванд байж давсан гүүр шаардагддаг вэ?",
+            "opts": [
+              "Электролизерт",
+              "Гальваны хэлхээнд"
+            ],
+            "correct": 1,
+            "explain": "Шууд холилдохоос сэргийлнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "5. [10.4.1.2 • Сонгох] 3 ширхэг гальваны элемент өгөгдөв: `X | X²⁺ || Cu²⁺ | Cu` (E = 2.71 В); `Y | Y²⁺ || Cu²⁺ | Cu` (E = 1.10 В); `Z | Z²⁺ || Cu²⁺ | Cu` (E = 0.78 В). Эдгээрийн аль нь ч сөрөг туйл нь X, Y, Z болсон. X, Y, Z металлуудын идэвхийн эгнээ аль нь вэ?",
+        "options": [
+          "Cu > Z > Y > X",
+          "X > Y > Z > Cu",
+          "Y > X > Z > Cu",
+          "Z > Y > X > Cu"
+        ],
+        "correct": 1,
+        "explain": "Гурвуулаа Cu-ийн эсрэг анод (−) болсон тул гурвуулаа Cu-аас идэвхтэй. Мөн Cu-аас хол байх тусам хүчдэл их тул 2.71 В (X) > 1.10 В (Y) > 0.78 В (Z). (Бодит байдалд X=Mg, Y=Zn, Z=Fe).",
+        "inlineTheory": {
+          "title": "Хүчдэлээр идэвхийн эгнээ сэргээх",
+          "content": "Ижил жишиг электродтой (Cu) харьцуулахад үүссэн <b>хүчдэл их байх тусам</b> тухайн анод металл төдий чинээ идэвхтэй!"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв `W | W²⁺ || Cu²⁺ | Cu` хэлхээнд Cu нь анод (−) болж хүчдэл 0.46 В гарвал W ба Cu-ийн аль нь идэвхтэй вэ?",
+            "opts": [
+              "W > Cu",
+              "Cu нь W-ээс идэвхтэй (жишээ нь W = Ag)"
+            ],
+            "correct": 1,
+            "explain": "Анод болсон нь илүү идэвхтэй."
+          },
+          {
+            "q": "Тэгвэл X–Z хэлхээ хийвэл үүсэх хүчдэл хэд орчим байх вэ? (2.71 − 0.78)",
+            "opts": [
+              "~3.49 В",
+              "~1.93 В"
+            ],
+            "correct": 1,
+            "explain": "E(X–Z) = E(X–Cu) − E(Z–Cu) = 2.71 − 0.78 = 1.93 В."
+          },
+          {
+            "q": "X–Z хэлхээнд аль нь катод (+) болох вэ?",
+            "opts": [
+              "X",
+              "Z (идэвх багатай нь)"
+            ],
+            "correct": 1,
+            "explain": "X > Z тул Z катод."
+          },
+          {
+            "q": "X–Y хэлхээнд X-ийн масс яах вэ?",
+            "opts": [
+              "Ихсэнэ",
+              "Багасна (уусна)"
+            ],
+            "correct": 1,
+            "explain": "X анод тул исэлдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "10.4.1.2",
+        "type": "match",
+        "text": "6. [10.4.1.2 • Харгалзуулах] 4 урвалын тэгшитгэлийг явагдах хэлхээ ба анод/катодын тайлбартай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Zn + 2Ag⁺ → Zn²⁺ + 2Ag",
+            "right": "Гальваны хэлхээ: Анод(−) Zn, Катод(+) Ag"
+          },
+          {
+            "left": "2NaCl(ш) → 2Na + Cl₂↑",
+            "right": "Электролиз: Анод(+) Cl₂, Катод(−) Na"
+          },
+          {
+            "left": "2NaCl(уус)+2H₂O → H₂↑+Cl₂↑+2NaOH",
+            "right": "Электролиз: Анод(+) Cl₂, Катод(−) H₂"
+          },
+          {
+            "left": "Mg + Cu²⁺ → Mg²⁺ + Cu",
+            "right": "Гальваны хэлхээ: Анод(−) Mg, Катод(+) Cu"
+          }
+        ],
+        "explain": "Аяндаа явагдах урвал нь Гальваны хэлхээ, харин задралын албадмал урвал нь Электролиз юм.",
+        "inlineTheory": {
+          "title": "Урвал ба Хэлхээний тохирол",
+          "content": "Аяндаа явагдах ОВР (ΔE>0) → Гальван; Энерги шаарддаг задрал → Электролиз."
+        },
+        "remediation": [
+          {
+            "q": "2H₂O → 2H₂ + O₂ урвал аль хэлхээнд явагдах вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролитийн хэлхээ"
+            ],
+            "correct": 1,
+            "explain": "Усыг задлахад гаднаас тог өгнө."
+          },
+          {
+            "q": "2H₂ + O₂ → 2H₂O урвалыг түлшний элементэд явуулбал аль хэлхээ болох вэ?",
+            "opts": [
+              "Электролиз",
+              "Гальваны хэлхээ (цахилгаан гаргана!)"
+            ],
+            "correct": 1,
+            "explain": "Эсрэг урвал аяндаа явагдаж цахилгаан өгнө."
+          },
+          {
+            "q": "Mg + Cu²⁺ → Mg²⁺ + Cu урвалд Mg нь ямар цэнэгтэй электрод вэ?",
+            "opts": [
+              "Сөрөг (−)",
+              "Эерэг (+)"
+            ],
+            "correct": 0,
+            "explain": "Гальванд Анод (−)."
+          },
+          {
+            "q": "2NaCl(уус) электролизд яагаад уусмалд NaOH үлддэг вэ?",
+            "opts": [
+              "Катод дээр 2H₂O + 2e⁻ → H₂ + 2OH⁻ явагдаж OH⁻ үүсдэг тул",
+              "Na ус руу унадаг тул"
+            ],
+            "correct": 0,
+            "explain": "Na⁺ + OH⁻ = NaOH."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "7. [10.4.1.2 • Сонгох] Сүүлийн үеийн устөрөгчийн түлшний элементтэй (Fuel Cell) автобусанд H₂ + ½O₂ → H₂O урвал явагдаж цахилгаан хөдөлгүүрийг ажиллуулдаг. Энэ төхөөрөмжийг ямар хэлхээ гэж ангилах бөгөөд анод/катод нь юу вэ?",
+        "options": [
+          "Гальваны хэлхээ (тасралтгүй түлш нийлүүлэгддэг);  Анод (−): H₂ исэлдэнэ;  Катод (+): O₂ ангижирна",
+          "Цөмийн реактор",
+          "Электролитийн хэлхээ; Анод (+): O₂ исэлдэнэ",
+          "Дотоод шаталтын хөдөлгүүр"
+        ],
+        "correct": 0,
+        "explain": "Түлшний элемент бол гаднаас H₂ ба O₂ тасралтгүй өгдөг Гальваны хэлхээ: Анод (−) дээр H₂ → 2H⁺ + 2e⁻, Катод (+) дээр O₂ + 4H⁺ + 4e⁻ → 2H₂O.",
+        "inlineTheory": {
+          "title": "Устөрөгчийн түлшний элемент",
+          "content": "• Төрөл: <b>Гальваны хэлхээ</b>.<br>• Анод (−): H₂ исэлдэнэ (0 → +1).<br>• Катод (+): O₂ ангижирна (0 → -2).<br>• Хаягдал: Зөвхөн цэвэр ус (H₂O)!"
+        },
+        "remediation": [
+          {
+            "q": "Түлшний элементэд устөрөгчийн (H₂) исэлдэхүйн хэм хэдээс хэд болж өөрчлөгдсөн бэ?",
+            "opts": [
+              "+1 → 0",
+              "0 → +1 (исэлдсэн)"
+            ],
+            "correct": 1,
+            "explain": "Анод дээр исэлдэнэ."
+          },
+          {
+            "q": "Хүчилтөрөгчийн (O₂) ИХ хэдээс хэд болсон бэ?",
+            "opts": [
+              "-2 → 0",
+              "0 → -2 (ангижирсан)"
+            ],
+            "correct": 1,
+            "explain": "Катод дээр ангижирна."
+          },
+          {
+            "q": "Энгийн хуруу зай ба түлшний элемент хоёрын ялгаа юу вэ?",
+            "opts": [
+              "Түлшний элементэд бодисыг (H₂, O₂) гаднаас тасралтгүй нэмж өгдөг тул дуусахгүй ажиллана",
+              "Түлшний элемент тог өгөхгүй"
+            ],
+            "correct": 0,
+            "explain": "Түлш байгаа цагт ажиллана."
+          },
+          {
+            "q": "Түлшний элемент байгальд ээлтэй юу?",
+            "opts": [
+              "Тийм, ямар ч CO₂ эсвэл хорт утаа гаргахгүй (цэвэр H₂O)",
+              "Үгүй, хар утаа гаргана"
+            ],
+            "correct": 0,
+            "explain": "Ногоон эрчим хүч."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "8. [10.4.1.2 • Сонгох] 2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂↑ + 8H₂O урвалд исэлдүүлэгч, ангижруулагч болон 1 моль KMnO₄-ын авах электроны тоог олно уу.",
+        "options": [
+          "HCl нь исэлдүүлэгч; KMnO₄ нь ангижруулагч",
+          "KMnO₄ нь 2 электрон авна",
+          "KMnO₄ нь исэлдүүлэгч (Mn: +7 → +2, 5e⁻ авна);  HCl нь ангижруулагч (Cl: -1 → 0, 1e⁻ алдана)",
+          "Cl нь +1-ээс -1 болно"
+        ],
+        "correct": 2,
+        "explain": "Mn нь +7-оос +2 болж буурсан (5e⁻ авсан = исэлдүүлэгч). HCl-ийн зарим Cl⁻ нь -1-ээс Cl₂(0) болж өссөн (исэлдсэн = ангижруулагч).",
+        "inlineTheory": {
+          "title": "Хүнд ОВР шинжлэх",
+          "content": "Mn(+7) + 5e⁻ → Mn(+2) [×2 = 10e⁻]<br>2Cl(-1) → Cl₂(0) + 2e⁻ [×5 = 10e⁻]."
+        },
+        "remediation": [
+          {
+            "q": "16 моль HCl-аас яагаад зөвхөн 10 моль Cl⁻ нь Cl₂ болж, үлдсэн 6 нь KCl, MnCl₂-т давс хэлбэрээр үлдсэн бэ?",
+            "opts": [
+              "Алдаатай тэгшитгэл тул",
+              "HCl нэг талаас ангижруулагч, нөгөө талаас хүчиллэг орчин (давс үүсгэгч) болж оролцсон тул"
+            ],
+            "correct": 1,
+            "explain": "Хүчил + ангижруулагчийн давхар үүрэг."
+          },
+          {
+            "q": "KMnO₄ доторх кали (K)-ийн ИХ өөрчлөгдсөн үү?",
+            "opts": [
+              "Үгүй (+1 хэвээр)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "K⁺ ба O²⁻-ийн ИХ өөрчлөгдөөгүй."
+          },
+          {
+            "q": "Лабораторид энэ урвалаар ямар хий гарган авдаг вэ?",
+            "opts": [
+              "Устөрөгч (H₂)",
+              "Хлор (Cl₂)"
+            ],
+            "correct": 1,
+            "explain": "Лабораторийн Cl₂ гарган авах арга."
+          },
+          {
+            "q": "Хэрэв KMnO₄-ийн Mn⁺⁷-г гальваны эсэд оруулбал аль электрод дээр ажиллах вэ?",
+            "opts": [
+              "Катод (+)",
+              "Анод (−)"
+            ],
+            "correct": 0,
+            "explain": "Хүчтэй исэлдүүлэгч катодод ангижирна."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "9. [10.4.1.2 • Сонгох] Хоёр электролизерийг ЦУВАА холбожээ: 1-р саванд AgNO₃(уус), 2-р саванд CuSO₄(уус) байгаа бөгөөд хоёулаа инерт графит электродтой. Хэрэв 1-р савын катод дээр 0.2 моль Ag суусан бол 2-р савын катод дээр хэдэн моль Cu суух вэ?",
+        "options": [
+          "0.4 моль Cu",
+          "0.1 моль Cu (учир нь цуваа хэлхээнд ижил 0.2 моль e⁻ гүйнэ: Cu²⁺ + 2e⁻ → Cu)",
+          "0.05 моль Cu",
+          "0.2 моль Cu"
+        ],
+        "correct": 1,
+        "explain": "Цуваа холбосон хэлхээгээр ижил хэмжээний цэнэг (электроны моль) урсана! Ag⁺ + e⁻ → Ag тул 0.2 моль Ag-д 0.2 моль e⁻ гүйсэн. Cu²⁺ + 2e⁻ → Cu тул 0.2 / 2 = 0.1 моль Cu сууна.",
+        "inlineTheory": {
+          "title": "Цуваа электролизер ба Электроны тэнцвэр",
+          "content": "Цуваа холболтод <b>n(e⁻) бүх саванд тэнцүү</b>.<br>n(Ag) = n(e⁻) = 0.2 моль ⇒ n(Cu) = n(e⁻)/2 = 0.1 моль."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв 3-р саванд Al₂O₃ хайлмал цуваа залгасан бол 0.3 моль e⁻ гүйхэд хэдэн моль Al суух вэ? (Al³⁺ + 3e⁻ → Al)",
+            "opts": [
+              "0.3 моль Al",
+              "0.1 моль Al"
+            ],
+            "correct": 1,
+            "explain": "0.3 / 3 = 0.1 моль."
+          },
+          {
+            "q": "0.1 моль зэс (M=64) хэдэн грамм болох вэ?",
+            "opts": [
+              "64 г",
+              "6.4 г"
+            ],
+            "correct": 1,
+            "explain": "0.1 × 64 = 6.4 г."
+          },
+          {
+            "q": "Энэ хоёр савын аль алинд нь Анод (+) дээр (инерт графит тул) ямар хий ялгарах вэ?",
+            "opts": [
+              "Хлор (Cl₂)",
+              "Хүчилтөрөгч (O₂)"
+            ],
+            "correct": 1,
+            "explain": "NO₃⁻ ба SO₄²⁻ хүчилтөрөгчтэй тул ус исэлдэн O₂ гарна."
+          },
+          {
+            "q": "Цуваа холбосон 2 саванд электроны тоо тэнцүү байдаг нь ямар учиртай вэ?",
+            "opts": [
+              "Уусмалууд холилддог тул",
+              "Утсаар ганц л ижил гүйдэл I·t дамжин өнгөрч буй тул"
+            ],
+            "correct": 1,
+            "explain": "Нэг хэлхээнд гүйдэл ижил."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "10.4.1.2",
+        "type": "fill",
+        "text": "10. [10.4.1.2 • Нөхөх] Цахилгаан химийн 2 хэлхээг зураггүйгээр үгэн өгөгдлөөс таньж нөхнө үү.",
+        "segments": [
+          "1) «Анод нь эерэг (+) цэнэгтэй бөгөөд хлор хий ялгарч байна» → Энэ нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "гальваны хэлхээ",
+              "электролитийн хэлхээ",
+              "түлшний элемент"
+            ],
+            "correct": "электролитийн хэлхээ"
+          },
+          " юм.<br>2) «Анод нь сөрөг (−) цэнэгтэй бөгөөд цайрын ялтас элэгдэж, вольтметр 1.10 В зааж байна» → Энэ нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "гальваны хэлхээ",
+              "электролитийн хэлхээ",
+              "металл бүрэлт"
+            ],
+            "correct": "гальваны хэлхээ"
+          },
+          " юм."
+        ],
+        "explain": "Анод (+) ба хий ялгарах нь электролизер; Анод (−) ба вольтметр 1.10 В заах нь гальваны хэлхээ.",
+        "inlineTheory": {
+          "title": "Шинж тэмдгээр ялгах",
+          "content": "• Анод (+) эсвэл гадаад хүчдэл → Электролиз.<br>• Анод (−) эсвэл ΔE (вольтметр) → Гальван."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв «Катод нь (+) цэнэгтэй» гэж өгөгдвөл ямар хэлхээ вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролитийн хэлхээ"
+            ],
+            "correct": 0,
+            "explain": "Гальванд Катод (+)."
+          },
+          {
+            "q": "Хэрэв «Катод нь (−) цэнэгтэй» гэж өгөгдвөл ямар хэлхээ вэ?",
+            "opts": [
+              "Электролитийн хэлхээ",
+              "Гальваны хэлхээ"
+            ],
+            "correct": 0,
+            "explain": "Электролизерт Катод (−)."
+          },
+          {
+            "q": "«Хэлхээ ажиллахад уусмалын температур биш харин цахилгаан энерги үүснэ» → аль нь вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролиз"
+            ],
+            "correct": 0,
+            "explain": "Хими → Цахилгаан."
+          },
+          {
+            "q": "«Цахилгаан энерги зарцуулж хөнгөнцагаан металл гаргав» → аль нь вэ?",
+            "opts": [
+              "Гальван",
+              "Электролиз"
+            ],
+            "correct": 1,
+            "explain": "Цахилгаан → Хими."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "11. [10.4.1.2 • Сонгох] 3 металл A, B, C өгөгдөв. A ба B-г холбоход A нь анод (1.5 В), B ба C-г холбоход C нь анод (0.8 В) болов. Хэрэв A ба C-г холбовол аль нь АНОД болох бөгөөд үүсэх хүчдэл хэд вэ?",
+        "options": [
+          "A нь Анод (−) болох ба хүчдэл 1.5 − 0.8 = 0.7 В гарна",
+          "C нь Анод болох ба хүчдэл 2.3 В гарна",
+          "A нь Анод болох ба хүчдэл 2.3 В гарна",
+          "Хүчдэл 0 В гарна"
+        ],
+        "correct": 0,
+        "explain": "A нь B-ээс идэвхтэй (1.5 В дээр), C нь B-ээс идэвхтэй (0.8 В дээр). Иймд B хамгийн баруун талд, харин A ба C хоёул B-ээс зүүн талд (A нь B-ээс 1.5 В, C нь B-ээс 0.8 В зайтай). Тиймээс A > C > B бөгөөд E(A–C) = 1.5 − 0.8 = 0.7 В!",
+        "inlineTheory": {
+          "title": "Хүчдэлийн шугаман байрлал",
+          "content": "А ──(0.7В)── С ──(0.8В)── В<br>Нийт А–В = 1.5 В тул А > С > В ба А–С = 0.7 В."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв A ба B-д A анод, харин B ба C-д B анод байсан бол A–C-ийн хүчдэл хэд байх байсан бэ?",
+            "opts": [
+              "1.5 + 0.8 = 2.3 В (учир нь A > B > C болно)",
+              "0.7 В"
+            ],
+            "correct": 0,
+            "explain": "B голд нь байсан бол хүчдэлүүд нэмэгдэнэ!"
+          },
+          {
+            "q": "A > C > B дараалалд аль хос хамгийн их хүчдэл өгөх вэ?",
+            "opts": [
+              "A ба B (1.5 В)",
+              "A ба C (0.7 В)"
+            ],
+            "correct": 0,
+            "explain": "Хамгийн хол хос."
+          },
+          {
+            "q": "A–C хэлхээнд аль металл исэлдэх вэ?",
+            "opts": [
+              "A",
+              "C"
+            ],
+            "correct": 0,
+            "explain": "A > C."
+          },
+          {
+            "q": "C–B хэлхээнд аль металл катод (+) болох вэ?",
+            "opts": [
+              "B",
+              "C"
+            ],
+            "correct": 0,
+            "explain": "C > B тул B катод."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "12. [10.4.1.2 • Сонгох] Электролизын ба Гальваны хэлхээнд «Катионы хөдөлгөөн» хэрхэн явагддагийг зөв харьцуулсан нь аль вэ?",
+        "options": [
+          "Гальванд ионууд хөдөлдөггүй",
+          "Гальванд катион Анод руу, электролизд Катод руу нүүнэ",
+          "Хоёр хэлхээний аль алинд нь электролит дотор катионууд (+) үргэлж КАТОД руу нүүдэг",
+          "Электролизд катион Анод руу нүүнэ"
+        ],
+        "correct": 2,
+        "explain": "Нэршил нь ч «Катион → Катод», «Анион → Анод» гэсэн утгатай! Хоёр хэлхээний аль алинд нь катион нь катодын зүг, анион нь анодын зүг шилжинэ.",
+        "inlineTheory": {
+          "title": "Ионы хөдөлгөөний бүх нийтийн дүрэм",
+          "content": "• <b>Катион (+) → Катод</b> (Гальван ч бай, Электролиз ч бай).<br>• <b>Анион (−) → Анод</b> (Гальван ч бай, Электролиз ч бай)."
+        },
+        "remediation": [
+          {
+            "q": "Гальваны хэлхээнд K⁺ катионууд давсан гүүрээр хаашаа явах вэ?",
+            "opts": [
+              "Катод (+) руу",
+              "Анод (−) руу"
+            ],
+            "correct": 0,
+            "explain": "Катион → Катод."
+          },
+          {
+            "q": "Электролизерт Na⁺ катионууд хаашаа татагдах вэ?",
+            "opts": [
+              "Катод (−) руу",
+              "Анод (+) руу"
+            ],
+            "correct": 0,
+            "explain": "Катион → Катод."
+          },
+          {
+            "q": "Гальваны хэлхээнд NO₃⁻ анионууд давсан гүүрээр хаашаа орох вэ?",
+            "opts": [
+              "Анод (−) руу",
+              "Катод (+) руу"
+            ],
+            "correct": 0,
+            "explain": "Анион → Анод."
+          },
+          {
+            "q": "Яагаад ионы хөдөлгөөн зогсвол хоёр хэлхээ хоёулаа ажиллахаа больдог вэ?",
+            "opts": [
+              "Металл хайлдаг тул",
+              "Дотоод хэлхээ тасарч цэнэгийн тэнцвэр алдагдах тул"
+            ],
+            "correct": 1,
+            "explain": "Дотоод + гадаад хэлхээ хамтдаа битүү цикл үүсгэнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_13",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "13. [10.4.1.2 • Сонгох] Үйлдвэрт хөнгөнцагаан (Al) гаргаж авахдаа яагаад усан уусмал биш заавал Al₂O₃-ийг криолит (Na₃AlF₆)-той хольж ~960 °C-д хайлуулан электролиз хийдэг вэ?",
+        "options": [
+          "Al₂O₃ нь усанд уусдаггүй бөгөөд Al нь идэвхтэй металл тул усан уусмалд Al биш H₂ ялгарна; криолит нь Al₂O₃-ийн 2050 °C хайлах цэгийг 960 °C болгон бууруулдаг",
+          "Уусмалд электролиз явагддаггүй тул",
+          "Криолит нь хөнгөнцагааныг устөрөгч болгодог тул",
+          "Al₂O₃ нь хүйтэн усанд амархан уусдаг тул"
+        ],
+        "correct": 0,
+        "explain": "Al₂O₃ усанд уусдаггүй ба өөрөө 2050 °C-д хайлдаг (маш их эрчим хүч шаардана). Криолитт уусгаснаар ~960 °C-д хайлж электролиз явагдан катод дээр шингэн Al ялгарна.",
+        "inlineTheory": {
+          "title": "Хөнгөнцагааны электролиз (Холл-Эругийн арга)",
+          "content": "• Катод (−): Al³⁺ + 3e⁻ → <b>Al(ш)</b>.<br>• Анод (+, графит): 2O²⁻ → O₂ + 4e⁻ (графит анод шатаж CO₂ үүсгэнэ)."
+        },
+        "remediation": [
+          {
+            "q": "Хөнгөнцагааны электролизод ямар эрдсийг уусгаж хайлуулдаг вэ?",
+            "opts": [
+              "Глинозем (Al₂O₃)",
+              "NaCl"
+            ],
+            "correct": 0,
+            "explain": "Бокситоос гаргасан Al₂O₃."
+          },
+          {
+            "q": "Криолит (Na₃AlF₆) нэмэхийн гол ашиг юу вэ?",
+            "opts": [
+              "Хайлах температурыг 2050 °C-аас ~960 °C хүртэл бууруулж эрчим хүч хэмнэнэ",
+              "Ус нэмнэ"
+            ],
+            "correct": 0,
+            "explain": "Эдийн засгийн асар их хэмнэлт."
+          },
+          {
+            "q": "Энэ үйлдвэрлэл ямар хэлхээ вэ?",
+            "opts": [
+              "Гальваны хэлхээ",
+              "Электролитийн хэлхээ"
+            ],
+            "correct": 1,
+            "explain": "Маш их тогтмол гүйдэл ашигладаг."
+          },
+          {
+            "q": "Шингэн хөнгөнцагаан савны ёроолд буюу катод дээр яагаад хуримтлагддаг вэ?",
+            "opts": [
+              "Хөнгөн тул дээр нь хөвнө",
+              "Нягт нь хайлмал криолитоос их тул ёроолд тунана"
+            ],
+            "correct": 1,
+            "explain": "2.3 г/см³ > 2.1 г/см³."
+          }
+        ]
+      },
+      {
+        "id": "IV_14",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "14. [10.4.1.2 • Сонгох] 2AgNO₃(уус) + H₂O → ... уусмалыг инерт Pt электродоор электролиз хийхэд уусмалын pH хэрхэн өөрчлөгдөх бөгөөд электродууд дээр юу ялгарах вэ?",
+        "options": [
+          "Катод (−): H₂↑;  Анод (+): NO₂↑;  pH өснө",
+          "Катод (−): Ag;  Анод (+): N₂↑;  pH өөрчлөгдөхгүй",
+          "Катод (−): Ag сууна;  Анод (+): O₂↑ ба H⁺ үүсэх тул pH БУУРНА (HNO₃ үүснэ)",
+          "Урвал явагдахгүй"
+        ],
+        "correct": 2,
+        "explain": "Ag идэвхгүй тул катодод Ag⁺ + e⁻ → Ag. NO₃⁻ хүчилтөрөгчтэй тул анодод 2H₂O → O₂↑ + 4H⁺ + 4e⁻. Уусмалд H⁺ (HNO₃) хуримтлагдах тул pH буурна!",
+        "inlineTheory": {
+          "title": "Электролизын дараах уусмалын pH",
+          "content": "• <b>NaCl(уус):</b> OH⁻ үлдэнэ → <b>pH өснө</b> (шүлтлэг).<br>• <b>CuSO₄ / AgNO₃(уус):</b> H⁺ үлдэнэ → <b>pH буурна</b> (хүчиллэг).<br>• <b>K₂SO₄ / KNO₃(уус):</b> Зөвхөн ус задарна → <b>pH ≈ 7</b>."
+        },
+        "remediation": [
+          {
+            "q": "NaCl усан уусмалын электролизын дараа уусмалын pH яах вэ?",
+            "opts": [
+              "Буурна",
+              "Өснө (>7, NaOH үүснэ)"
+            ],
+            "correct": 1,
+            "explain": "Шүлтлэг орчин үүснэ."
+          },
+          {
+            "q": "KNO₃ уусмалыг инерт электродоор электролиз хийвэл pH өөрчлөгдөх үү?",
+            "opts": [
+              "Үгүй (зөвхөн ус задарч H₂ ба O₂ гарна)",
+              "Шүлтлэг болно"
+            ],
+            "correct": 0,
+            "explain": "Саармаг хэвээр үлдэнэ."
+          },
+          {
+            "q": "AgNO₃-ийн электролизод 4 моль e⁻ гүйхэд анод дээр хэдэн моль O₂ ялгарах вэ?",
+            "opts": [
+              "4 моль O₂",
+              "1 моль O₂"
+            ],
+            "correct": 1,
+            "explain": "2H₂O → O₂ + 4H⁺ + 4e⁻."
+          },
+          {
+            "q": "Мөн тэр үед катод дээр хэдэн моль Ag суух вэ?",
+            "opts": [
+              "1 моль Ag",
+              "4 моль Ag (Ag⁺ + e⁻ → Ag)"
+            ],
+            "correct": 1,
+            "explain": "4 моль e⁻ = 4 моль Ag."
+          }
+        ]
+      },
+      {
+        "id": "IV_15",
+        "criterion": "10.4.1.2",
+        "type": "mcq",
+        "text": "15. [10.4.1.2 • Сонгох] Гальваны хэлхээ ба Электролитийн хэлхээний тухай дараах 4 дүгнэлтээс БҮГД ЗӨВ багцыг олно уу.",
+        "options": [
+          "1) Гальванд ОВР явагдахгүй; 2) Электролизд Анод (−) байна",
+          "1) Хоёуланд нь ОВР явагдана; 2) Хоёуланд нь Анодод исэлдэлт, Катодод ангижралт болно; 3) Гальван нь энерги үүсгэнэ, Электролизер нь энерги зарцуулна; 4) Тэмдгүүд (+/−) эсрэг байна",
+          "1) Хоёулаа гаднаас тог авна; 2) Катодод исэлдэнэ",
+          "1) Зөвхөн гальванд ионууд хөдөлнө; 2) Электролизд давсан гүүр заавал байна"
+        ],
+        "correct": 1,
+        "explain": "Цахилгаан химийн нэгж хичээлийн бүх гол санаа энэ 4 заалтад багтаж байна!",
+        "inlineTheory": {
+          "title": "Үнэлгээний нэгж 4-ийн Алтан дүгнэлт",
+          "content": "1. ОВР (ИХ өөрчлөлт) хоёуланд нь бий.<br>2. Анод=Исэлдэх, Катод=Ангижрах (хоёуланд нь).<br>3. e⁻ урсгал: Анод → Катод (хоёуланд нь).<br>4. Гальван (Анод−, Катод+, аяндаа) vs Электролиз (Анод+, Катод−, албадмал)."
+        },
+        "remediation": [
+          {
+            "q": "Хоёр хэлхээний аль нь аяндаа явагддаг урвал дээр тулгуурладаг вэ?",
+            "opts": [
+              "Электролитийн хэлхээ",
+              "Гальваны хэлхээ"
+            ],
+            "correct": 1,
+            "explain": "ΔE > 0."
+          },
+          {
+            "q": "Гальваны хэлхээнд электроныг ямар металл нийлүүлдэг вэ?",
+            "opts": [
+              "Идэвхгүй металл",
+              "Идэвхтэй металл (Анод −)"
+            ],
+            "correct": 1,
+            "explain": "Амархан исэлддэг."
+          },
+          {
+            "q": "Электролизерт сөрөг туйл (−) ямар нэртэй электрод вэ?",
+            "opts": [
+              "Катод",
+              "Анод"
+            ],
+            "correct": 0,
+            "explain": "Катод (−)."
+          },
+          {
+            "q": "Нэр томьёо: Ангижруулагч бодис өөрөө яах вэ?",
+            "opts": [
+              "Ангижирна",
+              "Исэлдэнэ (ИХ өснө)"
+            ],
+            "correct": 1,
+            "explain": "Анод дээр исэлдэнэ."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "10-р анги: Гальван ба Электролиз (Үнэлгээний нэгж 4 • Модуль 2)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 60`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 60`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 60) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 15 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+
+
+
+
+const E102L1 = {
+  kmno4: "<div class='font-extrabold text-sky-300'>KMnO₄ доторх Mn: +7</div><div>K(+1) + x + 4×(−2) = 0 ⇒ 1 + x − 8 = 0 ⇒ <b>x = +7</b></div>",
+  h2so4: "<div class='font-extrabold text-amber-300'>H₂SO₄ доторх S: +6</div><div>2×(+1) + x + 4×(−2) = 0 ⇒ 2 + x − 8 = 0 ⇒ <b>x = +6</b></div>",
+  cr2o7: "<div class='font-extrabold text-rose-300'>Cr₂O₇²⁻ ион дахь Cr: +6</div><div>2x + 7×(−2) = −2 ⇒ 2x − 14 = −2 ⇒ 2x = 12 ⇒ <b>x = +6</b></div>",
+  no3: "<div class='font-extrabold text-emerald-300'>NO₃⁻ ион дахь N: +5</div><div>x + 3×(−2) = −1 ⇒ x − 6 = −1 ⇒ <b>x = +5</b></div>",
+  nh3: "<div class='font-extrabold text-purple-300'>NH₃ доторх N: −3</div><div>x + 3×(+1) = 0 ⇒ <b>x = −3</b></div>"
+};
+function runE102Lab1(k) {
+  document.querySelectorAll('.e102l1-btn').forEach(b => b.className = 'e102l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e102l1-' + k);
+  if (a) a.className = 'e102l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold';
+  document.getElementById('e102l1-out').innerHTML = E102L1[k] || '';
+}
+
+const E_STD = { Mg: -2.37, Al: -1.66, Zn: -0.76, Fe: -0.44, Cu: 0.34, Ag: 0.80 };
+function runE102Lab2() {
+  const m1 = document.getElementById('e102l2-m1').value;
+  const m2 = document.getElementById('e102l2-m2').value;
+  const out = document.getElementById('e102l2-out');
+  if (m1 === m2) {
+    out.innerHTML = "<div class='text-rose-300 font-extrabold'>⚠️ Хоёр ижил металл байна! Хүчдэл = 0.00 В (потенциалын зөрүүгүй).</div>";
+    return;
+  }
+  const e1 = E_STD[m1], e2 = E_STD[m2];
+  const anode = e1 < e2 ? m1 : m2;
+  const cathode = e1 < e2 ? m2 : m1;
+  const voltage = Math.abs(e2 - e1).toFixed(2);
+  out.innerHTML = `
+    <div class="font-extrabold text-amber-300 text-base">⚡ Гальваны хэлхээний хүчдэл: ${voltage} В</div>
+    <div>• <b>Анод (−, илүү идэвхтэй):</b> ${anode} (исэлдэнэ, масс нь багасна)</div>
+    <div>• <b>Катод (+, идэвх багатай):</b> ${cathode} (ион нь ангижирч сууна, масс нь нэмэгдэнэ)</div>
+    <div>• <b>Электроны урсгал:</b> Гадаад утсаар <b>${anode} → ${cathode}</b> чиглэлд урсана.</div>
+  `;
+}
+
+const E102L3 = {
+  galvanic: "<div class='font-extrabold text-emerald-300'>🔋 Гальваны хэлхээ (Аяндаа • Хими → Цахилгаан)</div><div>• <b>Анод (−):</b> Исэлдэх урвал &nbsp;|&nbsp; <b>Катод (+):</b> Ангижрах урвал<br>• <b>Багаж:</b> 2 сав + Давсан гүүр + Вольтметр (V) эсвэл Чийдэн<br>• <b>Урсгал:</b> e⁻ нь Анод(−) → Катод(+); Давсан гүүрээр катион → Катод, анион → Анод.</div>",
+  electrolytic: "<div class='font-extrabold text-sky-300'>⚡ Электролитийн хэлхээ (Албадмал • Цахилгаан → Хими)</div><div>• <b>Анод (+):</b> Исэлдэх урвал &nbsp;|&nbsp; <b>Катод (−):</b> Ангижрах урвал<br>• <b>Багаж:</b> 1 сав + 2 электрод + Тогтмол гүйдлийн батарей (+|−)<br>• <b>Урсгал:</b> Батарей e⁻-ийг Анод(+)-оос сорж Катод(−) руу шахна; Уусмалд катион → Катод(−), анион → Анод(+).</div>"
+};
+function runE102Lab3(k) {
+  document.querySelectorAll('.e102l3-btn').forEach(b => b.className = 'e102l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e102l3-' + k);
+  if (a) a.className = 'e102l3-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold';
+  document.getElementById('e102l3-out').innerHTML = E102L3[k] || '';
+}
+
+const E102L4 = {
+  cathode_cu: "<div class='font-extrabold text-amber-300'>🟠 Катодын зэс гарган авах (Электрорафинировк)</div><div>• <b>Анод (+):</b> Цэвэр бус зэс (98%) → уусна (Cu → Cu²⁺ + 2e⁻); алт/мөнгө доор нь шлам болж тунана.<br>• <b>Катод (−):</b> <b>99.99% цэвэр катодын зэс</b> сууж ялгарна (Cu²⁺ + 2e⁻ → Cu).</div>",
+  plating: "<div class='font-extrabold text-sky-300'>💍 Идэвхгүй металлаар бүрэх (Гальваностеги)</div><div>• <b>Катод (−):</b> Бүрүүлэх эдлэл (халбага, түлхүүр) — дээр нь мөнгө/никель/хром сууна.<br>• <b>Анод (+):</b> Бүрэгч цэвэр металл (Ag, Cu, Ni) — уусаж уусмалын ионыг нөхнө.</div>",
+  battery: "<div class='font-extrabold text-emerald-300'>🔋 Батарей &amp; Түлшний элемент</div><div>• <b>Цэнэгээ өгөх үед:</b> Гальваны хэлхээ (Хими → Цахилгаан).<br>• <b>Цэнэглэх үед (аккумлятор, Li-ion):</b> Электролитийн хэлхээ (Цахилгаан → Хими).<br>• <b>H₂ түлшний элемент:</b> 2H₂ + O₂ → 2H₂O (хорт утаагүй ногоон эрчим хүч).</div>"
+};
+function runE102Lab4(k) {
+  document.querySelectorAll('.e102l4-btn').forEach(b => b.className = 'e102l4-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e102l4-' + k);
+  if (a) a.className = 'e102l4-btn px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold';
+  document.getElementById('e102l4-out').innerHTML = E102L4[k] || '';
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "10-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "10-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "10-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runE102Lab1('kmno4'); runE102Lab2(); runE102Lab3('galvanic'); runE102Lab4('cathode_cu'); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

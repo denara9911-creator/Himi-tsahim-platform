@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-р анги: Ион ба Хий таних чанарын урвал</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div class="bg-gradient-to-r from-sky-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>10-р анги • Хими (х. 34–42)</span>
+          <span>•</span>
+          <span>Катион, Анион ба Хий таних</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Ион ба Хий таних чанарын урвалууд
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Хүснэгт → 2. Даалгавар (4 түвшин × 12 = 48) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold">Сурагч</span></div>
+        <div class="text-sky-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button id="main-tab-theory" onclick="switchMainTab('theory')"
+        class="main-tab-btn active py-3 px-3 rounded-xl border border-transparent text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5">
+        <span>🔬</span> <span>1. Виртуал лаб</span>
+      </button>
+      <button id="main-tab-worksheet" onclick="switchMainTab('worksheet')"
+        class="main-tab-btn py-3 px-3 rounded-xl border border-transparent text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5">
+        <span>✍️</span> <span>2. Даалгавар (48)</span>
+      </button>
+      <button id="main-tab-summary" onclick="switchMainTab('summary')"
+    class="main-tab-btn py-3 px-3 rounded-xl border border-transparent text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5">
+    <span>📊</span> <span>Нэгдсэн дүн</span>
+  </button>
+</div>
+
+<!-- 1-Р ТАБ: ОНОЛ & ВИРТУАЛ ЛАБ (СУРАХ БИЧГИЙН БҮРЭН ХҮСНЭГТТЭЙ) -->
+<section id="section-theory" class="space-y-6">
+
+  <!-- ВИРТУАЛ ЛАБ 1: ДӨЛНИЙ ӨНГӨ БА КАТИОН ТАНИХ ХҮСНЭГТ -->
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+      <div>
+        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase">
+          Виртуал Лаб 1 • 34–37-р хуудас
+        </span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+          1. Дөлний өнгө ба Усан уусмал дахь КАТИОН таних лаб
+        </h2>
+      </div>
+      <div class="flex gap-1.5">
+        <button onclick="setCationSubMode('flame')" id="catmode-flame" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-600 text-white">🔥 Дөлний өнгө (6)</button>
+        <button onclick="setCationSubMode('precip')" id="catmode-precip" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-800">🧪 NaOH &amp; NH₃·H₂O (8)</button>
+      </div>
+    </div>
+
+    <!-- Дөлний өнгө хэсэг -->
+    <div id="cation-flame-panel" class="space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="flame-buttons-grid"></div>
+      <div id="flame-result-box" class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4"></div>
+    </div>
+
+    <!-- Шүлт ба Аммиакаар катион таних хэсэг -->
+    <div id="cation-precip-panel" class="hidden space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2" id="cation-buttons-grid"></div>
+      <div id="cation-lab-output" class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 sm:p-5 space-y-3"></div>
+    </div>
+
+    <!-- Сурах бичгийн Катион таних бүрэн хүснэгт -->
+    <div class="pt-2">
+      <div class="text-xs sm:text-sm font-extrabold text-slate-900 mb-2">
+        📋 Сурах бичгийн хүснэгт 1: Катион таних чанарын урвалын нэгдсэн хүснэгт
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-2.5">Катион</th>
+              <th class="p-2.5">NaOH (бага зэрэг)</th>
+              <th class="p-2.5">Илүүдэл NaOH</th>
+              <th class="p-2.5">NH₃·H₂O (бага зэрэг)</th>
+              <th class="p-2.5">Илүүдэл NH₃·H₂O</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="p-2.5 font-extrabold text-slate-900">Ca²⁺</td>
+              <td class="p-2.5">Цагаан тунадас Ca(OH)₂ (бага уусна)</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй</td>
+              <td class="p-2.5 text-slate-500">Тунадас үүсэхгүй (эсвэл маш бүдэг)</td>
+              <td class="p-2.5 text-slate-500">Өөрчлөлтгүй</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold text-slate-900">Mg²⁺</td>
+              <td class="p-2.5">Цагаан тунадас Mg(OH)₂</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй</td>
+              <td class="p-2.5">Цагаан тунадас Mg(OH)₂</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-extrabold text-sky-900">Al³⁺</td>
+              <td class="p-2.5">Цагаан тунадас Al(OH)₃</td>
+              <td class="p-2.5 text-emerald-700 font-extrabold">Уусаж тунгалагшина [Al(OH)₄]⁻</td>
+              <td class="p-2.5">Цагаан тунадас Al(OH)₃</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold text-sky-900">Zn²⁺</td>
+              <td class="p-2.5">Цагаан тунадас Zn(OH)₂</td>
+              <td class="p-2.5 text-emerald-700 font-extrabold">Уусаж тунгалагшина [Zn(OH)₄]²⁻</td>
+              <td class="p-2.5">Цагаан тунадас Zn(OH)₂</td>
+              <td class="p-2.5 text-emerald-700 font-extrabold">Уусаж тунгалагшина [Zn(NH₃)₄]²⁺</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-extrabold text-emerald-800">Fe²⁺</td>
+              <td class="p-2.5">Ногоон тунадас Fe(OH)₂</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй (агаарт хүрэнтэнэ)</td>
+              <td class="p-2.5">Ногоон тунадас Fe(OH)₂</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold text-rose-800">Fe³⁺</td>
+              <td class="p-2.5">Хүрэн-улаан тунадас Fe(OH)₃</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй</td>
+              <td class="p-2.5">Хүрэн-улаан тунадас Fe(OH)₃</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-extrabold text-blue-700">Cu²⁺</td>
+              <td class="p-2.5">Цэнхэр тунадас Cu(OH)₂</td>
+              <td class="p-2.5 text-rose-700 font-semibold">Уусахгүй</td>
+              <td class="p-2.5">Цэнхэр тунадас Cu(OH)₂</td>
+              <td class="p-2.5 text-blue-700 font-extrabold">Уусаж гүн хөх уусмал [Cu(NH₃)₄]²⁺</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold text-purple-800">NH₄⁺</td>
+              <td class="p-2.5" colspan="4">Тунадас үүсэхгүй. Халаахад хурц үнэртэй <b>NH₃↑</b> хий ялгарч чийгтэй улаан лакмусыг хөх болгоно.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВИРТУАЛ ЛАБ 2: АНИОН ТАНИХ ЛАБ БА ХҮСНЭГТ -->
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+    <div class="border-b border-slate-100 pb-4">
+      <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-900 text-[11px] font-extrabold uppercase">
+        Виртуал Лаб 2 • 38–40-р хуудас
+      </span>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+        2. Усан уусмал дахь АНИОН таних лаб (Дарж туршина уу)
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="anion-buttons-grid"></div>
+    <div id="anion-lab-output" class="rounded-2xl bg-indigo-50 border-2 border-indigo-200 p-4 sm:p-5 space-y-2.5"></div>
+
+    <!-- Сурах бичгийн Анион таних бүрэн хүснэгт -->
+    <div class="pt-2">
+      <div class="text-xs sm:text-sm font-extrabold text-slate-900 mb-2">
+        📋 Сурах бичгийн хүснэгт 2: Анион таних чанарын урвалын нэгдсэн хүснэгт
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-indigo-950 text-white">
+              <th class="p-2.5">Анион</th>
+              <th class="p-2.5">Таних урвалж</th>
+              <th class="p-2.5">Ажиглагдах үр дүн</th>
+              <th class="p-2.5">Хураангуй ионы тэгшитгэл</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="p-2.5 font-extrabold text-slate-900">CO₃²⁻ (карбонат)</td>
+              <td class="p-2.5">Шингэрүүлсэн хүчил (HCl, HNO₃)</td>
+              <td class="p-2.5">Өнгөгүй хий (CO₂) хөөсрөн ялгарч, шохойн усыг булингартуулна</td>
+              <td class="p-2.5 font-mono text-[11px]">CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold text-slate-900">Cl⁻ (хлорид)</td>
+              <td class="p-2.5">HNO₃-аар хүчиллэгжүүлж + AgNO₃</td>
+              <td class="p-2.5">Цагаан ээдэм тунадас (HNO₃-д уусахгүй, NH₃-д уусна)</td>
+              <td class="p-2.5 font-mono text-[11px]">Ag⁺ + Cl⁻ → AgCl↓</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-extrabold text-slate-900">Br⁻ (бромид)</td>
+              <td class="p-2.5">HNO₃-аар хүчиллэгжүүлж + AgNO₃</td>
+              <td class="p-2.5">Цайвар шар (тосон шар) тунадас (конц. NH₃-д уусна)</td>
+              <td class="p-2.5 font-mono text-[11px]">Ag⁺ + Br⁻ → AgBr↓</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold text-slate-900">I⁻ (иодид)</td>
+              <td class="p-2.5">HNO₃-аар хүчиллэгжүүлж + AgNO₃</td>
+              <td class="p-2.5">Шар тунадас (NH₃-ийн уусмалд уусахгүй)</td>
+              <td class="p-2.5 font-mono text-[11px]">Ag⁺ + I⁻ → AgI↓</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-extrabold text-slate-900">SO₄²⁻ (сульфат)</td>
+              <td class="p-2.5">HCl эсвэл HNO₃ + BaCl₂ / Ba(NO₃)₂</td>
+              <td class="p-2.5">Хүчилд уусдаггүй цагаан талст тунадас</td>
+              <td class="p-2.5 font-mono text-[11px]">Ba²⁺ + SO₄²⁻ → BaSO₄↓</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold text-slate-900">NO₃⁻ (нитрат)</td>
+              <td class="p-2.5">NaOH + Хөнгөнцагааны үртэс (Al) + халаах</td>
+              <td class="p-2.5">Аммиакийн хий (NH₃) ялгарч чийгтэй улаан лакмусыг хөх болгоно</td>
+              <td class="p-2.5 font-mono text-[11px]">3NO₃⁻ + 8Al + 5OH⁻ + 18H₂O → 3NH₃↑ + 8[Al(OH)₄]⁻</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВИРТУАЛ ЛАБ 3: ХИЙГ ТАНИХ БҮДҮҮВЧ БА ХҮСНЭГТ -->
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+    <div class="border-b border-slate-100 pb-4">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold uppercase">
+        Виртуал Лаб 3 • 41–42-р хуудас
+      </span>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+        3. Хийг таних бүдүүвч ба Хүснэгт (Хийн блок дээр дарж урвал явуулна уу)
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="gas-buttons-grid"></div>
+    <div id="gas-lab-output" class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4 sm:p-5 space-y-2.5"></div>
+
+    <!-- Сурах бичгийн Хий таних хүснэгт -->
+    <div class="pt-2">
+      <div class="text-xs sm:text-sm font-extrabold text-slate-900 mb-2">
+        📋 Сурах бичгийн хүснэгт 3: Түгээмэл хийг таних аргууд
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-emerald-950 text-white">
+              <th class="p-2.5">Хий</th>
+              <th class="p-2.5">Өнгө, үнэр</th>
+              <th class="p-2.5">Таних сорил</th>
+              <th class="p-2.5">Ажиглагдах үр дүн</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="p-2.5 font-extrabold">Устөрөгч (H₂)</td>
+              <td class="p-2.5">Өнгөгүй, үнэргүй</td>
+              <td class="p-2.5">Асаасан зомгол / чүдэнз ойртуулах</td>
+              <td class="p-2.5">«Поп» чимээ гарган шатна</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold">Хүчилтөрөгч (O₂)</td>
+              <td class="p-2.5">Өнгөгүй, үнэргүй</td>
+              <td class="p-2.5">Цогтой (бөхөж буй) зомгол дүрэх</td>
+              <td class="p-2.5">Зомгол дүрэлзэн асна</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-extrabold">Нүүрсхүчлийн хий (CO₂)</td>
+              <td class="p-2.5">Өнгөгүй, үнэргүй</td>
+              <td class="p-2.5">Шохойн ус Ca(OH)₂-оор нэвтрүүлэх</td>
+              <td class="p-2.5">Шохойн ус цагаан тунадас үүсч булингартана</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold">Аммиак (NH₃)</td>
+              <td class="p-2.5">Өнгөгүй, хурц үнэртэй</td>
+              <td class="p-2.5">Чийгтэй улаан лакмусын цаас барих</td>
+              <td class="p-2.5">Улаан лакмусын цаас хөх өнгөтэй болно</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-extrabold">Хлор (Cl₂)</td>
+              <td class="p-2.5">Шар-ногоон өнгөтэй, хурц үнэртэй</td>
+              <td class="p-2.5">Чийгтэй хөх лакмусын цаас барих</td>
+              <td class="p-2.5">Эхлээд улаан болж, дараа нь цайрч өнгөгүй болно</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-2.5 font-extrabold">Хүхэрлэг хий (SO₂)</td>
+              <td class="p-2.5">Өнгөгүй, цочроогч үнэртэй</td>
+              <td class="p-2.5">Хүчиллэгжүүлсэн KMnO₄ уусмалаар нэвтрүүлэх</td>
+              <td class="p-2.5">Нил ягаан өнгийн KMnO₄ өнгөгүй болно</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pt-3 border-t border-slate-100 flex justify-end">
+      <button onclick="switchMainTab('worksheet')"
+        class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+        ✍️ Онол &amp; Хүснэгт судлав → Даалгавар (48) ажиллах →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 2-Р ТАБ: ДААЛГАВАР (4 ТҮВШИН × 12 ДААЛГАВАР = 48) -->
+<section id="section-worksheet" class="hidden space-y-6">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <button id="tab-I" onclick="switchLevel('I')" class="lvl-tab active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+      <div class="text-[11px] font-extrabold uppercase opacity-80">I түвшин (12 даалгавар)</div>
+      <div class="text-sm font-extrabold mt-0.5">Дөл &amp; Тунадас таних</div>
+      <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-sky-200">0 / 12 оноо (0%)</div>
+    </button>
+    <button id="tab-II" onclick="switchLevel('II')" class="lvl-tab rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+      <div class="text-[11px] font-extrabold uppercase opacity-80">II түвшин (12 даалгавар)</div>
+      <div class="text-sm font-extrabold mt-0.5">Ионы тэгшитгэл</div>
+      <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+    </button>
+    <button id="tab-III" onclick="switchLevel('III')" class="lvl-tab rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+      <div class="text-[11px] font-extrabold uppercase opacity-80">III түвшин (12 даалгавар)</div>
+      <div class="text-sm font-extrabold mt-0.5">Илүүдэл урвалж &amp; Хий</div>
+      <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+    </button>
+    <button id="tab-IV" onclick="switchLevel('IV')" class="lvl-tab rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+      <div class="text-[11px] font-extrabold uppercase opacity-80">IV түвшин (12 даалгавар)</div>
+      <div class="text-sm font-extrabold mt-0.5">ЭЕШ Нийлмэл шинжилгээ</div>
+      <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+    </button>
+  </div>
+
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7">
+    <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+            I ТҮВШИН • 12 ДААЛГАВАР
+          </span>
+          <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+            class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+            🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх
+          </button>
+        </div>
+        <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+        <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+      </div>
+      <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+        <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+        <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+        <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+      </div>
+    </div>
+
+    <div id="questions-container" class="space-y-6"></div>
+
+    <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+      <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+        Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="goNextLevelOrSummary()" id="btn-next-level"
+          class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+          Дараагийн түвшин →
+        </button>
+        <button onclick="switchMainTab('summary')"
+          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+          📊 Нэгдсэн дүн харах
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-Р ТАБ: НЭГДСЭН ДҮН -->
+<section id="section-summary" class="hidden space-y-6">
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+          📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+        </span>
+        <h2 class="text-xl font-extrabold text-slate-900">Суралцагчийн гүйцэтгэлийн нэгдсэн дүн</h2>
+        <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+      </div>
+      <button onclick="manualSyncNow()"
+        class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+        📤 Нэгдсэн дүнг хадгалах / шинэчлэх
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+        <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+        <div id="sum-total-pts" class="text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+      </div>
+      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+        <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+        <div id="sum-total-pct" class="text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+      </div>
+      <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+        <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+        <div id="sum-answered-count" class="text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+      </div>
+      <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+        <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+        <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+        Түвшин тус бүрийн сүүлийн шинэчилсэн оноо (Түвшин бүр 12 оноо)
+      </h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3 rounded-tl-xl">Түвшин</th>
+              <th class="p-3">Агуулга</th>
+              <th class="p-3">Анхны оноо</th>
+              <th class="p-3">Онол + Нөхсөн</th>
+              <th class="p-3">Сүүлийн оноо</th>
+              <th class="p-3">Хувь</th>
+              <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+        48 даалгаврын гүйцэтгэлийн зураглал
+      </h3>
+      <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+      </div>
+      <div id="summary-matrix" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </div>
+  </div>
+</section>
+  </div>
+
+<script>
+  const FLAME_DATA = [
+    { id: "Li", sym: "Li⁺", name: "Лити", colorName: "Хүрэн улаан (кармин улаан)", hex: "#e11d48", eq: "LiCl → улаан дөл (670 нм)" },
+    { id: "Na", sym: "Na⁺", name: "Натри", colorName: "Тод шар", hex: "#facc15", eq: "NaCl → тод шар дөл (589 нм)" },
+    { id: "K", sym: "K⁺", name: "Кали", colorName: "Цайвар ягаан (нил ягаан)", hex: "#c084fc", eq: "KCl → ягаан дөл (кобальт шилээр тод харагдана)" },
+    { id: "Ca", sym: "Ca²⁺", name: "Кальци", colorName: "Улбар шар-улаан (тоосгон улаан)", hex: "#f97316", eq: "CaCl₂ → улбар шар-улаан дөл" },
+    { id: "Ba", sym: "Ba²⁺", name: "Бари", colorName: "Шар-ногоон (алимны ногоон)", hex: "#84cc16", eq: "BaCl₂ → шар-ногоон дөл" },
+    { id: "Cu", sym: "Cu²⁺", name: "Зэс(II)", colorName: "Хөх-ногоон", hex: "#10b981", eq: "CuCl₂ → тод хөх-ногоон дөл" }
+  ];
+
+  const CATION_PRECIP_DATA = [
+    { id: "Ca", sym: "Ca²⁺", naoh: "Цагаан тунадас Ca(OH)₂", naohEx: "Уусахгүй", nh3: "Тунадас үүсэхгүй (бага мэдэгдэнэ)", nh3Ex: "Өөрчлөлтгүй", eq: "Ca²⁺ + 2OH⁻ → Ca(OH)₂↓" },
+    { id: "Mg", sym: "Mg²⁺", naoh: "Цагаан тунадас Mg(OH)₂", naohEx: "Уусахгүй", nh3: "Цагаан тунадас Mg(OH)₂", nh3Ex: "Уусахгүй", eq: "Mg²⁺ + 2OH⁻ → Mg(OH)₂↓" },
+    { id: "Al", sym: "Al³⁺", naoh: "Цагаан тунадас Al(OH)₃", naohEx: "Уусаж тунгалагшина [Al(OH)₄]⁻", nh3: "Цагаан тунадас Al(OH)₃", nh3Ex: "Уусахгүй", eq: "Al³⁺ + 3OH⁻ → Al(OH)₃↓; Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻" },
+    { id: "Zn", sym: "Zn²⁺", naoh: "Цагаан тунадас Zn(OH)₂", naohEx: "Уусаж тунгалагшина [Zn(OH)₄]²⁻", nh3: "Цагаан тунадас Zn(OH)₂", nh3Ex: "Уусаж тунгалагшина [Zn(NH₃)₄]²⁺", eq: "Zn²⁺ + 2OH⁻ → Zn(OH)₂↓; илүү NH₃-д [Zn(NH₃)₄]²⁺" },
+    { id: "Fe2", sym: "Fe²⁺", naoh: "Бохир ногоон тунадас Fe(OH)₂", naohEx: "Уусахгүй (агаарт хүрэнтэнэ)", nh3: "Ногоон тунадас Fe(OH)₂", nh3Ex: "Уусахгүй", eq: "Fe²⁺ + 2OH⁻ → Fe(OH)₂↓" },
+    { id: "Fe3", sym: "Fe³⁺", naoh: "Улаан-хүрэн тунадас Fe(OH)₃", naohEx: "Уусахгүй", nh3: "Улаан-хүрэн тунадас Fe(OH)₃", nh3Ex: "Уусахгүй", eq: "Fe³⁺ + 3OH⁻ → Fe(OH)₃↓" },
+    { id: "Cu", sym: "Cu²⁺", naoh: "Цэнхэр тунадас Cu(OH)₂", naohEx: "Уусахгүй", nh3: "Цэнхэр тунадас Cu(OH)₂", nh3Ex: "Уусаж гүн хөх уусмал [Cu(NH₃)₄]²⁺", eq: "Cu²⁺ + 2OH⁻ → Cu(OH)₂↓; +4NH₃ → [Cu(NH₃)₄]²⁺" },
+    { id: "NH4", sym: "NH₄⁺", naoh: "Тунадасгүй; халаахад хурц үнэртэй NH₃↑ ялгарна", naohEx: "Чийгтэй улаан лакмусыг хөх болгоно", nh3: "Урвалгүй", nh3Ex: "Урвалгүй", eq: "NH₄⁺ + OH⁻ → NH₃↑ + H₂O" }
+  ];
+
+  const ANION_DATA = [
+    { id: "CO3", sym: "CO₃²⁻", name: "Карбонат", reagent: "Шингэрүүлсэн хүчил (HCl / HNO₃)", result: "Өнгөгүй хий CO₂↑ ялгарч, шохойн усыг булингартуулна", eq: "CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O" },
+    { id: "Cl", sym: "Cl⁻", name: "Хлорид", reagent: "HNO₃ + AgNO₃", result: "Цагаан ээдэм тунадас AgCl↓ (шингэлсэн NH₃-д уусна)", eq: "Ag⁺ + Cl⁻ → AgCl↓" },
+    { id: "Br", sym: "Br⁻", name: "Бромид", reagent: "HNO₃ + AgNO₃", result: "Цайвар шар (тосон шар) тунадас AgBr↓ (конц. NH₃-д уусна)", eq: "Ag⁺ + Br⁻ → AgBr↓" },
+    { id: "I", sym: "I⁻", name: "Иодид", reagent: "HNO₃ + AgNO₃", result: "Шар тунадас AgI↓ (NH₃-ийн уусмалд уусахгүй)", eq: "Ag⁺ + I⁻ → AgI↓" },
+    { id: "SO4", sym: "SO₄²⁻", name: "Сульфат", reagent: "HCl/HNO₃ + BaCl₂ эсвэл Ba(NO₃)₂", result: "Хүчилд уусдаггүй цагаан талст тунадас BaSO₄↓", eq: "Ba²⁺ + SO₄²⁻ → BaSO₄↓" },
+    { id: "NO3", sym: "NO₃⁻", name: "Нитрат", reagent: "NaOH + Al нунтаг + халаах", result: "Аммиакийн хий (NH₃↑) ялгарч улаан лакмусыг хөх болгоно", eq: "3NO₃⁻ + 8Al + 5OH⁻ + 18H₂O → 3NH₃↑ + 8[Al(OH)₄]⁻" }
+  ];
+
+  const GAS_DATA = [
+    { id: "H2", sym: "H₂", name: "Устөрөгч", test: "Асаасан зомгол / чүдэнз ойртуулах", result: "«Поп» чимээ гарган цэнхэрдүү дөлөөр шатна", eq: "2H₂ + O₂ → 2H₂O" },
+    { id: "O2", sym: "O₂", name: "Хүчилтөрөгч", test: "Цогтой (бөхөж буй) зомгол дүрэх", result: "Зомгол дүрэлзэн асна", eq: "C + O₂ → CO₂" },
+    { id: "CO2", sym: "CO₂", name: "Нүүрсхүчлийн хий", test: "Тунгалаг шохойн ус Ca(OH)₂-оор нэвтрүүлэх", result: "Цагаан тунадас CaCO₃↓ үүсч булингартана", eq: "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O" },
+    { id: "NH3", sym: "NH₃", name: "Аммиак", test: "Чийгтэй улаан лакмусын цаас барих", result: "Хурц үнэртэй, улаан лакмусыг хөх болгоно (шүлтлэг хий)", eq: "NH₃ + H₂O ⇌ NH₄⁺ + OH⁻" },
+    { id: "Cl2", sym: "Cl₂", name: "Хлор", test: "Чийгтэй хөх лакмусын цаас барих", result: "Шар-ногоон өнгөтэй; хөх лакмусыг эхлээд улаан болгоод дараа нь цайруулна", eq: "Cl₂ + H₂O → HCl + HClO" },
+    { id: "SO2", sym: "SO₂", name: "Хүхэрлэг хий", test: "Хүчиллэгжүүлсэн KMnO₄ уусмалаар нэвтрүүлэх", result: "Нил ягаан өнгийн KMnO₄ уусмалыг өнгөгүй болгоно", eq: "5SO₂ + 2MnO₄⁻ + 2H₂O → 5SO₄²⁻ + 2Mn²⁺ + 4H⁺" }
+  ];
+
+  let selectedFlame = "Li", selectedCation = "Ca", selectedAnion = "CO3", selectedGas = "H2";
+
+  function setCationSubMode(mode) {
+    document.getElementById("cation-flame-panel").classList.toggle("hidden", mode !== "flame");
+    document.getElementById("cation-precip-panel").classList.toggle("hidden", mode !== "precip");
+    document.getElementById("catmode-flame").className = mode === "flame" ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-600 text-white" : "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-800";
+    document.getElementById("catmode-precip").className = mode === "precip" ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-600 text-white" : "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-800";
+  }
+
+  function renderFlameLab() {
+    document.getElementById("flame-buttons-grid").innerHTML = FLAME_DATA.map(f =>
+      `<button type="button" onclick="selectFlame('${f.id}')" class="p-2.5 rounded-xl border-2 text-xs font-extrabold transition ${selectedFlame === f.id ? 'border-amber-500 bg-amber-50 text-amber-950' : 'border-slate-200 bg-white hover:border-amber-300'}">${f.sym} (${f.name})</button>`
+    ).join("");
+    const cur = FLAME_DATA.find(f => f.id === selectedFlame);
+    document.getElementById("flame-result-box").innerHTML = `
+      <div class="w-16 h-20 rounded-2xl flex items-center justify-center shrink-0 border border-white/20" style="background: radial-gradient(circle at 50% 60%, ${cur.hex}, #0f172a 75%);">
+        <span class="text-lg font-black text-white drop-shadow">${cur.sym}</span>
+      </div>
+      <div class="space-y-1 text-xs sm:text-sm">
+        <div class="font-extrabold text-amber-300">${cur.name} (${cur.sym}) — Дөлний өнгө: ${cur.colorName}</div>
+        <div class="text-slate-200">${cur.eq}</div>
+      </div>`;
+  }
+  function selectFlame(id) { selectedFlame = id; renderFlameLab(); }
+
+  function renderCationPrecipLab() {
+    document.getElementById("cation-buttons-grid").innerHTML = CATION_PRECIP_DATA.map(c =>
+      `<button type="button" onclick="selectCation('${c.id}')" class="p-2 rounded-xl border-2 text-xs font-extrabold transition ${selectedCation === c.id ? 'border-sky-600 bg-sky-50 text-sky-950' : 'border-slate-200 bg-white hover:border-sky-300'}">${c.sym}</button>`
+    ).join("");
+    const cur = CATION_PRECIP_DATA.find(c => c.id === selectedCation);
+    document.getElementById("cation-lab-output").innerHTML = `
+      <div class="text-sm font-extrabold text-sky-950">🧪 ${cur.sym} катионы чанарын урвал</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        <div class="bg-white rounded-xl p-3 border border-sky-200"><b>NaOH (бага):</b> ${cur.naoh}<br><b>Илүүдэл NaOH:</b> ${cur.naohEx}</div>
+        <div class="bg-white rounded-xl p-3 border border-sky-200"><b>NH₃·H₂O (бага):</b> ${cur.nh3}<br><b>Илүүдэл NH₃·H₂O:</b> ${cur.nh3Ex}</div>
+      </div>
+      <div class="font-mono text-xs font-bold text-indigo-900 bg-white px-3 py-2 rounded-xl border border-sky-200">${cur.eq}</div>`;
+  }
+  function selectCation(id) { selectedCation = id; renderCationPrecipLab(); }
+
+  function renderAnionLab() {
+    document.getElementById("anion-buttons-grid").innerHTML = ANION_DATA.map(a =>
+      `<button type="button" onclick="selectAnion('${a.id}')" class="p-2.5 rounded-xl border-2 text-xs font-extrabold transition ${selectedAnion === a.id ? 'border-indigo-600 bg-indigo-50 text-indigo-950' : 'border-slate-200 bg-white hover:border-indigo-300'}">${a.sym} (${a.name})</button>`
+    ).join("");
+    const cur = ANION_DATA.find(a => a.id === selectedAnion);
+    document.getElementById("anion-lab-output").innerHTML = `
+      <div class="text-sm font-extrabold text-indigo-950">${cur.sym} (${cur.name}) анион таних</div>
+      <div class="text-xs sm:text-sm text-slate-800"><b>Урвалж:</b> ${cur.reagent}</div>
+      <div class="text-xs sm:text-sm text-slate-800"><b>Үр дүн:</b> ${cur.result}</div>
+      <div class="font-mono text-xs font-bold text-indigo-900 bg-white px-3 py-2 rounded-xl border border-indigo-200">${cur.eq}</div>`;
+  }
+  function selectAnion(id) { selectedAnion = id; renderAnionLab(); }
+
+  function renderGasLab() {
+    document.getElementById("gas-buttons-grid").innerHTML = GAS_DATA.map(g =>
+      `<button type="button" onclick="selectGas('${g.id}')" class="p-2.5 rounded-xl border-2 text-xs font-extrabold transition ${selectedGas === g.id ? 'border-emerald-600 bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white hover:border-emerald-300'}">${g.sym} (${g.name})</button>`
+    ).join("");
+    const cur = GAS_DATA.find(g => g.id === selectedGas);
+    document.getElementById("gas-lab-output").innerHTML = `
+      <div class="text-sm font-extrabold text-emerald-950">💨 ${cur.name} (${cur.sym}) таних сорил</div>
+      <div class="text-xs sm:text-sm text-slate-800"><b>Сорил:</b> ${cur.test}</div>
+      <div class="text-xs sm:text-sm text-slate-800"><b>Үр дүн:</b> ${cur.result}</div>
+      <div class="font-mono text-xs font-bold text-emerald-900 bg-white px-3 py-2 rounded-xl border border-emerald-200">${cur.eq}</div>`;
+  }
+  function selectGas(id) { selectedGas = id; renderGasLab(); }
+
+  // 4 ТҮВШИН × 12 ДААЛГАВАР = 48 ДААЛГАВАР
+  const RAW_BANK = {
+    I: {
+      shortTitle: "Дөл & Тунадас таних",
+      title: "I түвшин: Дөлний өнгө, Катион, Анион ба Хий таних үндсэн сорил",
+      criteria: "Шалгуур: Ионы дөлний өнгө, тунадасны өнгө болон хий таних үндсэн сорилыг зөв тодорхойлох.",
+      items: [
+        ["Натри (Na⁺) ион дөлний өнгийг ямар өнгөтэй болгодог вэ?", ["Тод шар", "Цайвар ягаан", "Шар-ногоон", "Хөх-ногоон"], 0, "Na⁺ ион дөлний өнгийг тод шар (589 нм) болгоно."],
+        ["Кали (K⁺) ион дөлний өнгийг ямар өнгөтэй болгодог вэ?", ["Цайвар ягаан (нил ягаан)", "Хүрэн улаан", "Тод шар", "Шар-ногоон"], 0, "K⁺ ион дөлийг цайвар ягаан өнгөтэй болгоно."],
+        ["Бари (Ba²⁺) ион дөлний өнгийг ямар өнгөтэй болгодог вэ?", ["Шар-ногоон (алимны ногоон)", "Тод шар", "Кармин улаан", "Цэнхэр"], 0, "Ba²⁺ ион дөлөнд шар-ногоон өнгө өгнө."],
+        ["Зэс(II) (Cu²⁺) катионы уусмал дээр NaOH нэмэхэд ямар өнгийн тунадас үүсэх вэ?", ["Цэнхэр тунадас Cu(OH)₂", "Улаан-хүрэн тунадас", "Цагаан тунадас", "Бохир ногоон тунадас"], 0, "Cu²⁺ + 2OH⁻ → Cu(OH)₂↓ (цэнхэр)."],
+        ["Төмөр(III) (Fe³⁺) катионы уусмал дээр NaOH нэмэхэд ямар тунадас үүсэх вэ?", ["Улаан-хүрэн тунадас Fe(OH)₃", "Бохир ногоон тунадас", "Цэнхэр тунадас", "Шар тунадас"], 0, "Fe³⁺ + 3OH⁻ → Fe(OH)₃↓ (улаан-хүрэн)."],
+        ["Төмөр(II) (Fe²⁺) катионы уусмал дээр шүлт нэмэхэд ямар өнгийн тунадас буух вэ?", ["Бохир ногоон тунадас Fe(OH)₂", "Улаан-хүрэн", "Цэнхэр", "Хар"], 0, "Fe²⁺ + 2OH⁻ → Fe(OH)₂↓ (бохир ногоон)."],
+        ["Хлорид (Cl⁻) ионыг танихын тулд HNO₃-аар хүчиллэгжүүлээд ямар урвалж нэмдэг вэ?", ["AgNO₃ (мөнгөний нитрат)", "BaCl₂", "NaOH", "Шохойн ус"], 0, "Ag⁺ + Cl⁻ → AgCl↓ (цагаан ээдэм тунадас)."],
+        ["Сульфат (SO₄²⁻) ионыг таних урвалж аль нь вэ?", ["HCl/HNO₃ + BaCl₂", "AgNO₃", "CuSO₄", "Al + NaOH"], 0, "Ba²⁺ + SO₄²⁻ → BaSO₄↓ (хүчилд уусдаггүй цагаан тунадас)."],
+        ["Иодид (I⁻) ион дээр AgNO₃ нэмэхэд ямар өнгийн тунадас үүсэх вэ?", ["Шар тунадас (AgI)", "Цагаан тунадас", "Цэнхэр тунадас", "Ногоон тунадас"], 0, "AgI нь NH₃-ийн уусмалд уусдаггүй шар тунадас."],
+        ["Устөрөгч (H₂) хийг хэрхэн таньдаг вэ?", ["Асаасан зомгол ойртуулахад «поп» чимээ гарган шатна", "Цогтой зомгол дүрэлзэн асна", "Шохойн ус булингартана", "Улаан лакмус хөх болно"], 0, "H₂ хий асаасан зомголд «поп» хийж шатна."],
+        ["Нүүрсхүчлийн хий (CO₂)-г ямар уусмалаар нэвтрүүлж таних вэ?", ["Тунгалаг шохойн ус Ca(OH)₂", "KMnO₄ уусмал", "Давсны хүчил", "Мөнгөний нитрат"], 0, "CO₂ нь шохойн усыг цагаан CaCO₃ тунадас үүсгэж булингартуулна."],
+        ["Аммиак (NH₃) хий чийгтэй улаан лакмусын цаасыг ямар өнгөтэй болгодог вэ?", ["Хөх өнгөтэй (шүлтлэг хий)", "Цайрч өнгөгүй болгоно", "Улаан хэвээр үлдэнэ", "Шар болгоно"], 0, "NH₃ усанд уусаж шүлтлэг орчин үүсгэх тул улаан лакмусыг хөх болгоно."]
+      ]
+    },
+    II: {
+      shortTitle: "Ионы тэгшитгэл",
+      title: "II түвшин: Чанарын урвалын хураангуй ионы тэгшитгэл ба Өнгө ялгах",
+      criteria: "Шалгуур: Катион, анион, хий таних урвалын хураангуй ионы тэгшитгэл болон төстэй тунадасуудыг ялгах.",
+      items: [
+        ["Хлорид ионыг AgNO₃-аар таних урвалын хураангуй ионы тэгшитгэл аль нь вэ?", ["Ag⁺(уус) + Cl⁻(уус) → AgCl(хат)", "Na⁺ + NO₃⁻ → NaNO₃", "Ag⁺ + NO₃⁻ → AgNO₃", "H⁺ + Cl⁻ → HCl"], 0, "Ag⁺ ба Cl⁻ ион нэгдэж уусдаггүй AgCl↓ үүсгэнэ."],
+        ["Сульфат ионыг BaCl₂-аар таних хураангуй ионы тэгшитгэл аль нь вэ?", ["Ba²⁺(уус) + SO₄²⁻(уус) → BaSO₄(хат)", "Na⁺ + Cl⁻ → NaCl", "Ba²⁺ + 2Cl⁻ → BaCl₂", "H⁺ + SO₄²⁻ → H₂SO₄"], 0, "Ba²⁺ + SO₄²⁻ → BaSO₄↓."],
+        ["Карбонат (CO₃²⁻) ион хүчилтэй урвалд орох хураангуй ионы тэгшитгэл аль нь вэ?", ["CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O", "CO₃²⁻ + OH⁻ → HCO₃⁻", "Ca²⁺ + CO₃²⁻ → CaCO₃", "C + O₂ → CO₂"], 0, "Карбонат ион устөрөгчийн ионтой урвалд орж CO₂↑ ба H₂O үүсгэнэ."],
+        ["Зэс(II)-ийн катион шүлттэй урвалд орох хураангуй ионы тэгшитгэл аль нь вэ?", ["Cu²⁺ + 2OH⁻ → Cu(OH)₂↓", "Cu⁺ + OH⁻ → CuOH", "Cu²⁺ + SO₄²⁻ → CuSO₄", "Cu + 2H⁺ → Cu²⁺ + H₂"], 0, "Cu²⁺ + 2OH⁻ → Cu(OH)₂↓ (цэнхэр тунадас)."],
+        ["Аммонийн ион (NH₄⁺)-ыг шүлтээр таних урвалын хураангуй ионы тэгшитгэл аль нь вэ?", ["NH₄⁺ + OH⁻ → NH₃↑ + H₂O", "NH₄⁺ + Cl⁻ → NH₄Cl", "N₂ + 3H₂ → 2NH₃", "NH₃ + H⁺ → NH₄⁺"], 0, "Халаахад NH₄⁺ + OH⁻ → NH₃↑ + H₂O явагдана."],
+        ["Яагаад Cl⁻ ионыг танихын өмнө уусмалыг шингэрүүлсэн HNO₃-аар хүчиллэгжүүлдэг вэ?", ["Шүүлтэнд саад болох CO₃²⁻ зэрэг ионыг зайлуулахын тулд", "Тунадасыг уусгахын тулд", "Өнгийг нь цэнхэр болгохын тулд", "AgNO₃-ийг задлахын тулд"], 0, "HNO₃ нь карбонат ионыг задалж, хуурамч цагаан тунадас (Ag₂CO₃) үүсэхээс сэргийлнэ."],
+        ["Яагаад SO₄²⁻ танихад H₂SO₄-аар хүчиллэгжүүлж БОЛОХГҮЙ вэ?", ["H₂SO₄ өөрөө SO₄²⁻ ион агуулдаг тул хуурамч эерэг хариу өгнө", "Хэт сул хүчил тул", "BaCl₂-ийг булингартуулахгүй тул", "Өнгө өөрчилдөггүй тул"], 0, "H₂SO₄ нэмбэл уусмалд гаднаас SO₄²⁻ ион оруулчихна; иймд HCl эсвэл HNO₃ ашиглана."],
+        ["AgCl (цагаан), AgBr (цайвар шар), AgI (шар) гурвыг NH₃·H₂O-аар хэрхэн ялгах вэ?", ["AgCl шингэлсэн NH₃-д, AgBr конц. NH₃-д уусна, харин AgI уусахгүй", "Бүгд усанд уусна", "Зөвхөн AgI уусна", "Аль нь ч уусахгүй"], 0, "Аммиакийн уусмалд уусах чанараар нь галогенидуудыг ялгана."],
+        ["Al(OH)₃ ба Mg(OH)₂ хоёр хоёулаа цагаан тунадас боловч тэдгээрийг яаж ялгах вэ?", ["Илүүдэл NaOH нэмэхэд Al(OH)₃ уусч тунгалагшина, Mg(OH)₂ уусахгүй", "Хоёулаа илүүдэл NaOH-д уусна", "Илүүдэл NH₃-д Al(OH)₃ уусна", "Дөлөөр шатааж ялгана"], 0, "Al(OH)₃ амфотер тул илүүдэл NaOH-д [Al(OH)₄]⁻ болж уусна."],
+        ["CO₂ ба SO₂ хоёр өнгөгүй хийг хэрхэн ялгах вэ?", ["Хүчиллэгжүүлсэн KMnO₄-аар нэвтрүүлэхэд SO₂ өнгөгүй болгоно, CO₂ өөрчлөхгүй", "Хоёулаа KMnO₄-ийг өнгөгүй болгоно", "Шохойн усыг зөвхөн CO₂ булингартуулна", "Асаасан шүдэнзээр"], 0, "SO₂ ангижруулагч тул нил ягаан KMnO₄-ийг өнгөгүй болгоно."],
+        ["Хүчилтөрөгч (O₂) хийн таних сорилын үр дүн юу вэ?", ["Цогтой (бөхөж буй) зомгол дүрэлзэн асна", "«Поп» дуу гарна", "Зомгол унтарна", "Шохойн ус булингартана"], 0, "O₂ шаталтыг дэмждэг тул цогтой зомголыг асаана."],
+        ["Нитрат (NO₃⁻) ионыг танихад яагаад NaOH + Al нунтаг хэрэглэдэг вэ?", ["Хөнгөнцагаан шүлтлэг орчинд нитратыг аммиак (NH₃↑) болтол ангижруулдаг тул", "Цагаан тунадас үүсгэх тул", "H₂SO₄ үүсгэх тул", "Дөлний өнгө гаргах тул"], 0, "3NO₃⁻ + 8Al + 5OH⁻ + 18H₂O → 3NH₃↑ + 8[Al(OH)₄]⁻."]
+      ]
+    },
+    III: {
+      shortTitle: "Илүүдэл урвалж & Хий",
+      title: "III түвшин: Илүүдэл NaOH / NH₃·H₂O ялгаа ба Хийн шинжилгээ",
+      criteria: "Шалгуур: Амфотер ба комплекс үүсгэх урвал (Al³⁺, Zn²⁺, Cu²⁺) болон хийнүүдийн шинжийг хэрэглэх.",
+      items: [
+        ["Al³⁺, Zn²⁺, Ca²⁺, Mg²⁺ уусмалуудаас АЛЬ нь илүүдэл NaOH-д уусч, мөн илүүдэл NH₃·H₂O-д УУСДАГ вэ?", ["Zn²⁺ (цайрын катион)", "Al³⁺", "Mg²⁺", "Ca²⁺"], 0, "Zn(OH)₂ нь илүүдэл NaOH-д [Zn(OH)₄]²⁻, илүүдэл NH₃-д [Zn(NH₃)₄]²⁺ болж хоёуланд нь уусдаг."],
+        ["Al³⁺ агуулсан уусмал дээр илүүдэл NH₃·H₂O нэмэхэд ямар өөрчлөлт гарах вэ?", ["Цагаан тунадас Al(OH)₃ үүсч, илүүдэл NH₃-д уусахгүй хэвээр үлдэнэ", "Тунадас бүрэн уусч тунгалагшина", "Гүн хөх уусмал болно", "Ямар ч тунадас үүсэхгүй"], 0, "Al³⁺ нь илүүдэл NaOH-д уусдаг боловч илүүдэл NH₃·H₂O-д уусдаггүй."],
+        ["Cu²⁺ уусмал дээр NH₃·H₂O-ийг эхлээд бага зэрэг, дараа нь илүүдлээр нэмэхэд ямар үзэгдэл ажиглагдах вэ?", ["Эхлээд цэнхэр тунадас Cu(OH)₂ үүсээд, илүүдэлд нь уусч гүн хөх уусмал болно", "Эхлээд ногоон тунадас, дараа нь шар болно", "Улаан-хүрэн тунадас уусахгүй үлдэнэ", "Цагаан тунадас үүснэ"], 0, "Илүүдэл NH₃-д [Cu(NH₃)₄]²⁺ гүн хөх комплекс ион үүсдэг."],
+        ["Ca²⁺ ба Mg²⁺ хоёр ионы уусмалыг бага зэрэг NH₃·H₂O нэмэхэд хэрхэн ялгах вэ?", ["Mg²⁺ цагаан тунадас үүсгэнэ, харин Ca²⁺ тунадас үүсгэхгүй", "Хоёулаа улаан тунадас өгнө", "Хоёулаа илүүдэл NH₃-д уусна", "Ca²⁺ цэнхэр тунадас өгнө"], 0, "NH₃·H₂O сул суурь тул Ca²⁺-тай тунадас өгдөггүй, Mg²⁺-тай цагаан Mg(OH)₂ өгдөг."],
+        ["Шинжилгээнд NaOH нэмээд халаахад тунадас үүсээгүй боловч чийгтэй улаан лакмусыг хөх болгох хий ялгарчээ. Уусмалд ямар ион байгаа вэ?", ["NH₄⁺ (аммонийн ион)", "Fe³⁺", "Cu²⁺", "Al³⁺"], 0, "NH₄⁺ + OH⁻ → NH₃↑ + H₂O."],
+        ["Хлор (Cl₂) хий чийгтэй хөх лакмусын цаасыг яагаад эхлээд УЛААН, дараа нь ЦАЙРУУЛЖ өнгөгүй болгодог вэ?", ["HCl хүчил улаан болгож, HClO исэлдүүлж цайруулдаг тул", "Аммиак үүсгэдэг тул", "Усыг хөлдөөдөг тул", "Зөвхөн улаан болгоод зогсдог"], 0, "Cl₂ + H₂O → HCl (хүчил) + HClO (цайруулагч)."],
+        ["Хэрэв үл мэдэгдэх давсыг дөлөнд барихад ногоон-цэнхэр (хөх-ногоон) дөл гарч, усан уусмал нь AgNO₃-тай цагаан тунадас өгвөл ямар давс вэ?", ["Зэс(II)-ийн хлорид (CuCl₂)", "Натрийн хлорид (NaCl)", "Барийн сульфат (BaSO₄)", "Калийн иодид (KI)"], 0, "Хөх-ногоон дөл = Cu²⁺; цагаан AgCl тунадас = Cl⁻."],
+        ["Шар-ногоон дөл өгдөг бөгөөд уусмал нь HCl + BaCl₂ биш, харин HNO₃ + AgNO₃-тай цайвар шар тунадас өгч конц. NH₃-д уусдаг давс аль нь вэ?", ["BaBr₂ (барийн бромид)", "BaCl₂", "BaI₂", "CaBr₂"], 0, "Шар-ногоон дөл = Ba²⁺; цайвар шар, конц. NH₃-д уусдаг тунадас = Br⁻."],
+        ["Улаан-хүрэн тунадас Fe(OH)₃ үүсгэсэн уусмалын нөгөө хэсэгт HCl + BaCl₂ нэмэхэд цагаан тунадас буужээ. Анхны давсыг нэрлэнэ үү.", ["Төмөр(III)-ийн сульфат Fe₂(SO₄)₃", "FeCl₃", "FeSO₄", "Fe(NO₃)₂"], 0, "Улаан-хүрэн тунадас = Fe³⁺; хүчилд уусдаггүй цагаан тунадас = SO₄²⁻."],
+        ["NO₃⁻ ба NH₄⁺ хоёр ионыг хоёуланг нь танихад аммиак (NH₃↑) хий ялгардаг. Энэ хоёрыг хэрхэн ялгах вэ?", ["NH₄⁺ зөвхөн NaOH + халаахад NH₃ ялгаруулна; NO₃⁻ нэмж Al нунтаг хийхэд ялгаруулна", "Ялгах боломжгүй", "NO₃⁻ цагаан тунадас өгдөг", "NH₄⁺ хөх тунадас өгдөг"], 0, "Эхлээд Al-гүй NaOH-аар NH₄⁺-ыг шалгаж бүрэн хөөнө, дараа нь Al нэмж NO₃⁻-ийг шалгана."],
+        ["Агаарт байлгахад бохир ногоон өнгөнөөс аажмаар улаан-хүрэн өнгөтэй болж исэлддэг тунадас аль нь вэ?", ["Fe(OH)₂ → Fe(OH)₃", "Cu(OH)₂", "Al(OH)₃", "Zn(OH)₂"], 0, "Fe(OH)₂ нь агаарын хүчилтөрөгчөөр исэлдэж Fe(OH)₃ болдог."],
+        ["Шингэрүүлсэн HCl нэмэхэд хий ялгарч шохойн усыг булингартуулсан бөгөөд дөлөнд тод шар өнгө өгсөн бол ямар давс вэ?", ["Натрийн карбонат (Na₂CO₃)", "Калийн карбонат (K₂CO₃)", "Кальцийн карбонат (CaCO₃)", "Натрийн сульфат (Na₂SO₄)"], 0, "Тод шар дөл = Na⁺; HCl-тэй CO₂↑ = CO₃²⁻."]
+      ]
+    },
+    IV: {
+      shortTitle: "ЭЕШ Нийлмэл шинжилгээ",
+      title: "IV түвшин: Үл мэдэгдэх давсны бүтэц тогтоох ба Арга зүйн алдаа илрүүлэх",
+      criteria: "Шалгуур: Олон шатлалт чанарын шинжилгээний өгөгдлөөс ионы бүтэц тогтоох, урвалжийн дарааллын алдааг илрүүлэх.",
+      items: [
+        ["Сурагч үл мэдэгдэх X уусмалд Cl⁻ ба SO₄²⁻ ион байгаа эсэхийг шалгахаар эхлээд BaCl₂ нэмээд цагаан тунадас авч, дараа нь тэр уусмалдаа AgNO₃ нэмж Cl⁻ байна гэж дүгнэжээ. Алдаа юунд байна вэ?", ["BaCl₂ өөрөө уусмалд Cl⁻ ион оруулсан тул дараа нь AgNO₃ нэмэхэд хуурамч AgCl үүссэн", "AgNO₃ сульфатыг тунадасжуулсан", "BaCl₂ хүчиллэгжүүлдэг", "Ямар ч алдаагүй"], 0, "Сульфатыг шалгахад Ba(NO₃)₂ хэрэглэж шүүсний дараа Cl⁻-ийг шалгах ёстой."],
+        ["Нэг уусмалд CO₃²⁻ ба SO₄²⁻ ионууд хоёулаа байж болзошгүй үед BaCl₂ нэмэхийн өмнө яагаад заавал HCl эсвэл HNO₃ илүүдлээр нэмдэг вэ?", ["CO₃²⁻-ийг CO₂↑ болгон задалж BaCO₃ хуурамч цагаан тунадас үүсэхээс сэргийлэх", "BaSO₄-ийг уусгахын тулд", "Тунадасыг шар болгохын тулд", "Температурыг бууруулахын тулд"], 0, "Саармаг орчинд BaCO₃ мөн цагаан тунадас үүсгэдэг тул хүчлээр CO₃²⁻-ийг зайлуулна."],
+        ["Үл мэдэгдэх Y давсны уусмал дээр: 1) NaOH нэмэхэд цагаан тунадас үүсээд илүүдэлд нь уусчээ; 2) NH₃·H₂O нэмэхэд цагаан тунадас үүсээд илүүдэлд нь уусаагүй; 3) HNO₃ + AgNO₃ нэмэхэд цагаан ээдэм тунадас үүсчээ. Y давсыг олно уу.", ["AlCl₃ (хөнгөнцагааны хлорид)", "ZnCl₂", "Al₂(SO₄)₃", "MgCl₂"], 0, "Илүүдэл NaOH-д уусна + илүүдэл NH₃-д уусахгүй = Al³⁺; AgNO₃-тай цагаан тунадас = Cl⁻."],
+        ["Үл мэдэгдэх Z уусмал дээр: 1) Илүүдэл NH₃·H₂O нэмэхэд гүн хөх уусмал болсон; 2) HCl + BaCl₂ нэмэхэд өөрчлөлтгүй; 3) NaOH + Al нунтаг халаахад улаан лакмусыг хөх болгох хий ялгарчээ. Z давс аль нь вэ?", ["Cu(NO₃)₂ (зэс(II)-ийн нитрат)", "CuSO₄", "CuCl₂", "Zn(NO₃)₂"], 0, "Гүн хөх = Cu²⁺; SO₄²⁻ байхгүй; NaOH+Al → NH₃↑ = NO₃⁻."],
+        ["Гурван хуруу шилэнд NaCl, NaBr, NaI уусмалууд хаяггүй байна. Зөвхөн AgNO₃ ба NH₃·H₂O ашиглан хэрхэн ялгах вэ?", ["AgNO₃ нэмж өнгөөр нь ялгаад (цагаан/тосон шар/шар), шингэлсэн ба конц. NH₃-д уусах эсэхээр баталгаажуулна", "Ялгах боломжгүй", "Зөвхөн дөлөнд барьж ялгана", "Шохойн усаар ялгана"], 0, "AgCl шингэлсэн NH₃-д, AgBr конц. NH₃-д уусч, AgI огт уусахгүй."],
+        ["Дөрвөн хуруу шилэнд Al₂(SO₄)₃, ZnSO₄, MgSO₄, CuSO₄ байна. Зөвхөн NH₃·H₂O уусмал (бага ба илүүдлээр) ашиглан хэдийг нь шууд таньж чадах вэ?", ["ZnSO₄ (цагаан→уусна) ба CuSO₄ (цэнхэр→гүн хөх); харин Al³⁺, Mg²⁺ хоёул цагаан тунадас үлдээнэ", "Бүгдийг нь шууд ялгана", "Нэгийг ч ялгахгүй", "Зөвхөн CuSO₄-ийг"], 0, "Al³⁺ ба Mg²⁺ хоёулаа илүүдэл NH₃-д уусдаггүй цагаан тунадас өгөх тул нэмэлт NaOH хэрэгтэй."],
+        ["Аммонийн давсыг (NH₄⁺) шалгасны дараа тэр уусмалд NO₃⁻ байгаа эсэхийг шалгахаас өмнө яагаад уусмалыг NaOH-тай буцалгаж лакмусаар шалгах ёстой вэ?", ["Уусмалд үлдсэн бүх NH₄⁺-ыг NH₃↑ болгон хөөж дуусгахын тулд (эс бөгөөс NO₃⁻-аас гарсан NH₃-тэй андуурна)", "Уусмалыг хөргөхийн тулд", "Al нунтгийг уусгахгүйн тулд", "Хүчил нэмэхийн тулд"], 0, "NH₄⁺ үлдвэл Al хийхээс өмнө ч NH₃ ялгарч буруу дүгнэлтэд хүргэнэ."],
+        ["Хийн холимог дотор CO₂ ба H₂ хамт байна. Хоёр хийг хоёуланг нь нотлох хамгийн зөв дараалал аль нь вэ?", ["Эхлээд шохойн усаар нэвтрүүлж CO₂-ыг таниад (булингартана), үлдсэн хийг асаасан зомголоор шалгаж H₂-ыг («поп») танина", "Эхлээд шууд шатаана", "Зөвхөн KMnO₄-аар шалгана", "Хөх лакмусаар шалгана"], 0, "Шохойн ус CO₂-ыг шингээх ба H₂ уусахгүй гарч ирнэ."],
+        ["Кали ба Натрийн давсны холимгийг дөлний туршилтаар шалгахад шар дөл давамгайлж ягаан дөл харагдахгүй байна. Яаж K⁺ ионыг илрүүлэх вэ?", ["Хөх кобальт шилээр харахад шар гэрэл шүүгдэж K⁺-ийн ягаан дөл тод харагдана", "Ус нэмнэ", "Дөлийг унтраана", "AgNO₃ нэмнэ"], 0, "Кобальт хөх шил натрийн шар гэрлийг (589 нм) шингээдэг."],
+        ["Үл мэдэгдэх давс W: 1) Усанд уусдаггүй; 2) Шингэрүүлсэн HNO₃-д бүрэн уусч CO₂↑ ялгаруулна; 3) Дөлөнд тоосгон улаан (улбар шар-улаан) өнгө өгнө. W давсыг олно уу.", ["Кальцийн карбонат (CaCO₃)", "Барийн карбонат (BaCO₃)", "Натрийн карбонат (Na₂CO₃)", "Кальцийн сульфат (CaSO₄)"], 0, "Улбар шар-улаан дөл = Ca²⁺; HNO₃-д уусч CO₂↑ = CO₃²⁻."],
+        ["Зэс(II)-ийн хлоридын уусмалд Al³⁺ хольц байгаа эсэхийг зөвхөн илүүдэл NaOH-аар шалгаж болох уу?", ["Тийм: Cu(OH)₂ цэнхэр тунадасыг шүүж аваад шүүгдэсийг хүчиллэгжүүлэн саармагжуулахад Al(OH)₃ цагаан тунадас эргэж бууна", "Үгүй, огт боломжгүй", "Хоёулаа уусаад алга болно", "NH₃ нэмвэл амар"], 0, "Cu(OH)₂ уусахгүй шүүлтүүрт үлдэнэ, харин [Al(OH)₄]⁻ шүүгдэст орно."],
+        ["Дараах 4 уусмалыг НЭГ л урвалжаар (H₂SO₄ эсвэл Na₂CO₃ гэх мэт) ялгах шаардлагатай: BaCl₂, Na₂CO₃, AgNO₃, HCl. Аль ганц урвалж нь 4 өөр ажиглалт өгөх вэ?", ["Шингэрүүлсэн H₂SO₄ (BaCl₂→цагаан BaSO₄↓; Na₂CO₃→CO₂↑; AgNO₃→бага уусдаг/цагаан; HCl→өөрчлөлтгүй) эсвэл Na₂CO₃", "Нэрмэл ус", "Фенолфталейн", "KCl"], 0, "H₂SO₄ нэмэхэд хий гарах, цагаан тунадас буух, өөрчлөлтгүй байх зэргээр ялгана."]
+      ]
+    }
+  };
+
+  const LEVELS_DATA = {};
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl] = {
+      shortTitle: RAW_BANK[lvl].shortTitle,
+      title: RAW_BANK[lvl].title,
+      criteria: RAW_BANK[lvl].criteria,
+      questions: RAW_BANK[lvl].items.map((it, idx) => ({
+        id: `${lvl}_${idx + 1}`,
+        type: "mcq",
+        text: `${idx + 1}. [Сонгох] ${it[0]}`,
+        options: it[1],
+        correct: it[2],
+        explain: it[3],
+        inlineTheory: { title: "Онолын сэргээлт", content: it[3] },
+        remediation: [
+          { type: "mcq", text: "Нөхөх 1: Энэ урвалын зөв дүгнэлт аль вэ?", options: [it[1][it[2]], it[1][(it[2] + 1) % it[1].length]], correct: 0, explain: it[3] },
+          { type: "mcq", text: "Нөхөх 2: Чанарын урвал юуг тодорхойлох зорилготой вэ?", options: ["Бодисын найрлага дахь ион, хийг таних", "Зөвхөн савны жинг олох"], correct: 0, explain: "Чанарын урвал нь ион, хийг таньдаг." },
+          { type: "mcq", text: "Нөхөх 3: Шинжилгээний үед өнгө, тунадас эсвэл хийн өөрчлөлт юуг илтгэх вэ?", options: ["Тодорхой ион эсвэл хий байгааг", "Ус хөлдсөнийг"], correct: 0, explain: "Онцлог шинж нь тухайн ион/хийг батална." },
+          { type: "mcq", text: "Нөхөх 4: Давтан шалгалтаар зөв тайлбар аль нь вэ?", options: [it[3], "Ямар ч урвал явагдахгүй"], correct: 0, explain: it[3] }
+        ]
+      }))
+    };
+  });
+
+  let sessionData = {
+    angi: "10-р анги",
+    ner: "Сурагч",
+    email: "",
+    isTeacher: false,
+    daalgavar: "10-р анги: Ион ба Хий таних чанарын урвал",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_10angi_ion_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) {
+    if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (btn) {
+        if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); }
+        else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); }
+      }
+      if (sec) sec.classList.toggle("hidden", t !== tab);
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллах уу?`)) return;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync();
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    document.getElementById("btn-retake-level").classList.toggle("hidden", !hasChecked);
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map(q => renderQuestionCard(q)).join("");
+  }
+
+  function renderQuestionCard(q) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let badge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) badge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1</span>`;
+      else if (st.recoveryScore > 0) badge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1</span>`;
+      else badge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1</span>`;
+    }
+
+    const optsHtml = q.options.map((opt, oIdx) => {
+      const isSel = st.userAns === oIdx;
+      let style = "border-slate-200 bg-white hover:border-sky-400";
+      if (st.checked) {
+        if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+        else if (isSel) style = "border-rose-400 bg-rose-50 text-rose-950";
+        else style = "border-slate-200 bg-slate-50 opacity-70";
+      } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}">
+        <input type="radio" name="mcq_${q.id}" ${isSel ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" />
+        <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+      </label>`;
+    }).join("");
+
+    let postHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв! (+1 оноо)</b><br/>💡 ${q.explain}</div>`;
+      } else {
+        const remHtml = q.remediation.map((rq, rIdx) => {
+          const chosen = st.remAnswers[rIdx];
+          return `<div class="bg-white rounded-xl border border-amber-200 p-3 space-y-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text} <span class="text-amber-700">(0.25 оноо)</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.options.map((opt, oIdx) => {
+              const isS = chosen === oIdx;
+              return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2 rounded-lg border text-xs ${isS ? 'border-amber-500 bg-amber-50 font-bold' : 'border-slate-200 bg-slate-50'}">
+                <input type="radio" name="rem_${q.id}_${rIdx}" ${isS ? "checked" : ""} ${st.remChecked ? "disabled" : ""} /><span>${opt}</span>
+              </label>`;
+            }).join("")}</div>
+          </div>`;
+        }).join("");
+        postHtml = `<div class="mt-4 space-y-3">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-extrabold text-sky-950">📖 ${q.inlineTheory.title}</div>
+            <div class="text-xs sm:text-sm bg-white p-3 rounded-xl border border-sky-200">${q.inlineTheory.content}</div>
+            ${!st.theoryRead ? `<button type="button" onclick="markTheoryStudied('${q.id}')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">📖 Онолыг судалсан → Нөхөх 4 даалгавар</button>` : ""}
+          </div>
+          ${st.theoryRead ? `<div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+            <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх 4 даалгавар (4 × 0.25 = 1 оноо)</div>
+            ${remHtml}
+            ${!st.remChecked ? `<button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">✅ Нөхөх даалгаврыг шалгах</button>` : `<div class="text-xs font-extrabold text-emerald-700">Нөхсөн оноо: +${st.recoveryScore}</div>`}
+          </div>` : ""}
+        </div>`;
+      }
+    }
+
+    return `<div class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300' : 'border-amber-300') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div><div class="shrink-0">${badge}</div></div>
+      <div class="grid grid-cols-1 gap-2.5">${optsHtml}</div>
+      ${!st.checked ? `<div class="mt-4 flex justify-end"><button type="button" onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold">✅ Хариу шалгах</button></div>` : ""}
+      ${postHtml}
+    </div>`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = oIdx; persistState(); renderCurrentLevel(); } }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; persistState(); renderCurrentLevel(); } }
+
+  function findQuestionById(qId) {
+    for (const l of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[l].questions.find(q => q.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); const st = getQState(qId);
+    if (!q || st.checked) return;
+    if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; }
+    st.checked = true;
+    st.initialScore = st.userAns === q.correct ? 1 : 0;
+    st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined) { alert(`${i + 1}-р нөхөх асуултад хариулна уу!`); return; }
+    }
+    let right = 0;
+    q.remediation.forEach((rq, i) => { if (st.remAnswers[i] === rq.correct) right++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(right * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    const allLevels = {};
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      grandTotal = round2(grandTotal + sc.ets);
+      allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      document.getElementById(`badge-${lvl}`).textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}`;
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${ansCount} / 48`;
+    document.getElementById("sum-grade-badge").textContent = ansCount === 0 ? "Эхлээгүй" : (grand.grandPct >= 80 ? "🌟 Сайн / Маш сайн" : "📘 Сэргээн бататгах");
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600"; let pts = "—";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels: grand.allLevels,
+        tuvshin1: grand.allLevels["1-р түвшин"],
+        tuvshin2: grand.allLevels["2-р түвшин"],
+        tuvshin3: grand.allLevels["3-р түвшин"],
+        tuvshin4: grand.allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+
+  function manualSyncNow() {
+    persistState();
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    const grand = getGrandTotalBreakdown();
+    alert(`Мэдээлэл хадгалагдлаа! Нийт оноо: ${grand.totalText}`);
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, dun: grand.totalText, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderFlameLab();
+    renderCationPrecipLab();
+    renderAnionLab();
+    renderGasLab();
+    loadSavedState();
+    updateScoresUI();
+    renderCurrentLevel();
+    renderSummaryTab();
+  });
+</script>
+</body>
+</html>

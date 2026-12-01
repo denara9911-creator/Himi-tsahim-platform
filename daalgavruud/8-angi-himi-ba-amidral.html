@@ -1,0 +1,3675 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-р анги: Хими ба амьдрал (Үнэлгээний нэгж 6 • 48 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>8-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>3.2.6. Үнэлгээний нэгж 6: Хими ба амьдрал</span>
+          <span>•</span>
+          <span>СҮДШ: 8.6.1.1, 8.6.1.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Хими ба амьдрал: Ус, агаарын бохирдол ба Бидний хувь нэмэр
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 48 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🌿</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (48 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ ХҮСНЭГТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🌍 Хүрээлэн буй орчны бохирдлын нэгдсэн зураглал (Хими 8)</h2>
+            <p class="text-xs text-slate-500">Агаар, ус, хөрсний бохирдуулагчид, тэдгээрийн экологи/эрүүл мэндийн нөлөө ба бууруулах шийдэл</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">СҮДШ 8.6.1.1 &amp; 8.6.1.2</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse rounded-2xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-900 text-white font-extrabold">
+                <th class="p-2.5">Орчин</th>
+                <th class="p-2.5">Гол бохирдуулагчид</th>
+                <th class="p-2.5">Экологи ба Эрүүл мэндийн нөлөө</th>
+                <th class="p-2.5">Сэргийлэх ба Бууруулах арга</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-rose-50/40">
+                <td class="p-2.5 font-extrabold text-rose-900">💨 Агаар</td>
+                <td class="p-2.5">PM2.5, PM10, CO, SO₂, NOₓ, CO₂, CH₄</td>
+                <td class="p-2.5">Уушги-зүрхний өвчин, угаартах, хүчиллэг бороо, дэлхийн дулаарал</td>
+                <td class="p-2.5">Дулаалга, сайжруулсан түлш/цахилгаан халаалт, нийтийн тээвэр, мод тарих</td>
+              </tr>
+              <tr class="bg-sky-50/40">
+                <td class="p-2.5 font-extrabold text-sky-900">💧 Ус</td>
+                <td class="p-2.5">Нитрат, фосфат, хүнд металл (Hg, Pb), нян, микропластик</td>
+                <td class="p-2.5">Эвтрофикаци (загас үхэх), биохуримтлал, халдварт өвчин</td>
+                <td class="p-2.5">Төв цэвэрлэх байгууламж, ус хэмнэх, саарал ус, фосфатгүй угаалга</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="p-2.5 font-extrabold text-amber-900">🌱 Хөрс</td>
+                <td class="p-2.5">Хуванцар, батарей (Cd, Pb), пестицид, нүхэн жорлонгийн нян</td>
+                <td class="p-2.5">Гүний ус бохирдох, хүнсний бүтээгдэхүүнд хор хуримтлагдах</td>
+                <td class="p-2.5">3R хог ангилал, компост, аюултай хог тушаах, эко жорлон</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: АГААРЫН ЧАНАР БА УЛИРЛЫН AQI СИМУЛЯТОР -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Агаарын бохирдол ба Улирлын AQI хэмжилт (СҮДШ 8.6.1.1-I, II, III)</h2>
+            <p class="text-xs text-slate-500">Бүс нутаг ба улирлыг сонгож PM2.5, SO₂, CO-ийн түвшин болон гол эх үүсвэрийг илрүүлнэ үү</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button onclick="runUnit6Lab1('winter_ger')" id="u6l1-winter_ger" class="u6l1-btn p-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">❄️ Өвөл • Гэр хороолол</div>
+            <div class="text-[11px] text-rose-700 font-bold">Инверс + галлагаа</div>
+          </button>
+          <button onclick="runUnit6Lab1('rush_road')" id="u6l1-rush_road" class="u6l1-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">🚗 Ажлын өдөр • Төв зам</div>
+            <div class="text-[11px] text-amber-700 font-bold">Түгжрэл ба NOₓ/CO</div>
+          </button>
+          <button onclick="runUnit6Lab1('spring_dust')" id="u6l1-spring_dust" class="u6l1-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">🌪️ Хавар • Хээр тал</div>
+            <div class="text-[11px] text-orange-700 font-bold">Салхи ба PM10 тоос</div>
+          </button>
+          <button onclick="runUnit6Lab1('summer_forest')" id="u6l1-summer_forest" class="u6l1-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">🌲 Зун • Ойн бүс</div>
+            <div class="text-[11px] text-emerald-700 font-bold">Цэвэр агаар</div>
+          </button>
+        </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-center border border-slate-800">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <span id="u6l1-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border"></span>
+              <span id="u6l1-title" class="font-extrabold text-sm sm:text-base"></span>
+            </div>
+            <p id="u6l1-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            <div id="u6l1-advice" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-sky-300 font-semibold"></div>
+          </div>
+          <svg id="u6l1-svg" viewBox="0 0 320 140" class="w-full bg-slate-800/70 rounded-2xl border border-slate-700 p-2"></svg>
+        </div>
+      </div>
+
+      <!-- ЛАБ 2: УСНЫ ЧАНАР БА ЭВТРОФИКАЦИ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Голын усны химийн шинжилгээ (pH, DO, Нитрат) (СҮДШ 8.6.1.1-III, IV)</h2>
+            <p class="text-xs text-slate-500">4 төрлийн усны дээжийг шинжилж, бохирдлын эх үүсвэр болон загасны амьдрах нөхцөлийг тодорхойлно уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button onclick="runUnit6Lab2('clean')" id="u6l2-clean" class="u6l2-btn p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">🏔️ Уулын цэвэр гол</div>
+            <div class="text-[11px] text-emerald-700 font-bold">pH 7.2 • DO 9.8</div>
+          </button>
+          <button onclick="runUnit6Lab2('farm')" id="u6l2-farm" class="u6l2-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">🌾 Тариалангийн урсац</div>
+            <div class="text-[11px] text-amber-700 font-bold">Нитрат/Фосфат их</div>
+          </button>
+          <button onclick="runUnit6Lab2('mine')" id="u6l2-mine" class="u6l2-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">⛏️ Уурхайн хүчиллэг ус</div>
+            <div class="text-[11px] text-rose-700 font-bold">pH 3.6 • Хүнд металл</div>
+          </button>
+          <button onclick="runUnit6Lab2('sewage')" id="u6l2-sewage" class="u6l2-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left">
+            <div class="text-xs font-extrabold text-slate-900">🏘️ Ахуйн бохир урсац</div>
+            <div class="text-[11px] text-purple-700 font-bold">Нян + DO бага</div>
+          </button>
+        </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5 border border-slate-800">
+          <svg id="u6l2-svg" viewBox="0 0 180 130" class="w-44 h-32 shrink-0 bg-slate-800/80 rounded-2xl border border-slate-700 p-2"></svg>
+          <div class="space-y-2 text-xs sm:text-sm flex-1">
+            <div id="u6l2-title" class="font-extrabold text-white text-sm sm:text-base"></div>
+            <div id="u6l2-metrics" class="flex flex-wrap gap-2 text-xs"></div>
+            <p id="u6l2-desc" class="text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 3: ХҮЧИЛЛЭГ БОРОО БА ХҮЛЭМЖИЙН НӨЛӨӨ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Экологийн глобал үзэгдэл — Хүчиллэг бороо ба Хүлэмжийн нөлөө (СҮДШ 8.6.1.1-IV)</h2>
+            <p class="text-xs text-slate-500">Үзэгдлийг сонгож химийн механизм болон байгаль орчны үр дагаврыг харьцуулна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runUnit6Lab3('acid')" id="u6l3-acid" class="u6l3-btn px-4 py-2.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold">🌧️ Хүчиллэг бороо (SO₂, NOₓ)</button>
+          <button onclick="runUnit6Lab3('greenhouse')" id="u6l3-greenhouse" class="u6l3-btn px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">🌡️ Хүлэмжийн нөлөө (CO₂, CH₄)</button>
+          <button onclick="runUnit6Lab3('ozone')" id="u6l3-ozone" class="u6l3-btn px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">🛡️ Озоны давхарга (O₃ vs CFC)</button>
+        </div>
+        <div id="u6l3-box" class="rounded-2xl bg-amber-50 border border-amber-200 p-4 sm:p-5 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 4: БИДНИЙ ХУВЬ НЭМЭР БА МЭТГЭЛЦЭЭНИЙ ШИЙДЭЛ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Бохирдлыг бууруулах шийдэл ба Мэтгэлцээний тооцоолуур (СҮДШ 8.6.1.2-I–IV)</h2>
+            <p class="text-xs text-slate-500">Хувь хүн болон анги хамт олны алхмыг идэвхжүүлж жилд хэмнэх ус, хог ба CO₂-ийг тооцоолно уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="u6l4-checks">
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-emerald-50">
+            <input type="checkbox" class="u6l4-cb w-4 h-4 accent-emerald-600" data-water="3650" data-co2="15" data-waste="0" checked onchange="calcUnit6Lab4()">
+            <span class="text-xs sm:text-sm font-bold text-slate-800">💧 Шүд угаахдаа крант хаах (10 л/өдөр хэмнэлт)</span>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-emerald-50">
+            <input type="checkbox" class="u6l4-cb w-4 h-4 accent-emerald-600" data-water="0" data-co2="25" data-waste="18" checked onchange="calcUnit6Lab4()">
+            <span class="text-xs sm:text-sm font-bold text-slate-800">♻️ 3R: Олон удаагийн усны сав, даавуун тор, хог ангилах</span>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-emerald-50">
+            <input type="checkbox" class="u6l4-cb w-4 h-4 accent-emerald-600" data-water="0" data-co2="180" data-waste="0" onchange="calcUnit6Lab4()">
+            <span class="text-xs sm:text-sm font-bold text-slate-800">🚶 Богино зайд алхах / Нийтийн тээвэр сонгох</span>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-emerald-50">
+            <input type="checkbox" class="u6l4-cb w-4 h-4 accent-emerald-600" data-water="0" data-co2="120" data-waste="10" onchange="calcUnit6Lab4()">
+            <span class="text-xs sm:text-sm font-bold text-slate-800">🌲 Ангиараа мод тарих &amp; эрчим хүч хэмнэх</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">1 сурагчийн жилд хэмнэх ус</div>
+            <div id="u6l4-water" class="text-xl font-black text-sky-700 mt-1">3,650 л</div>
+            <div id="u6l4-water-class" class="text-[11px] text-sky-600 font-semibold">Ангиар (30 сурагч): 109,500 л</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Жилд бууруулах CO₂</div>
+            <div id="u6l4-co2" class="text-xl font-black text-emerald-700 mt-1">40 кг</div>
+            <div id="u6l4-co2-class" class="text-[11px] text-emerald-600 font-semibold">Ангиар (30 сурагч): 1,200 кг</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Жилд багасгах хог хаягдал</div>
+            <div id="u6l4-waste" class="text-xl font-black text-amber-700 mt-1">18 кг</div>
+            <div id="u6l4-waste-class" class="text-[11px] text-amber-600 font-semibold">Ангиар (30 сурагч): 540 кг</div>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (48 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Төрөл ба Бодлого</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Хүчин зүйл ба Сэргийлэлт</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Баримт ба Бууруулах</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Экологи ба Мэтгэлцээн</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Бохирдлын төрөл ба Бодлого",
+    "title": "I түвшин: Хүрээлэн буй орчны бохирдлын төрөл ба Монгол Улсын арга хэмжээ",
+    "criteria": "Шалгуур (8.6.1.1-I, 8.6.1.2-I): Хүрээлэн буй орчны бохирдлын төрлүүдийг нэрлэх; Ус, агаарын бохирдлыг бууруулах, сэргийлэх Монгол Улсын арга хэмжээг танилцуулах.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "1. [8.6.1.1 • Сонгох] Хүрээлэн буй орчны бохирдлыг орчноор нь үндсэн хэдэн төрөлд ангилдаг вэ?",
+        "svg": "<svg viewBox=\"0 0 360 85\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"16\" y=\"16\" width=\"98\" height=\"54\" rx=\"10\" fill=\"rgba(56,189,248,0.22)\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n                  <text x=\"65\" y=\"40\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"11\" font-weight=\"bold\">💨 Агаарын</text>\n                  <text x=\"65\" y=\"56\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"8.5\">Утаа, PM2.5, CO₂</text>\n                  <rect x=\"131\" y=\"16\" width=\"98\" height=\"54\" rx=\"10\" fill=\"rgba(20,184,166,0.22)\" stroke=\"#2dd4bf\" stroke-width=\"1.8\"/>\n                  <text x=\"180\" y=\"40\" text-anchor=\"middle\" fill=\"#99f6e4\" font-size=\"11\" font-weight=\"bold\">💧 Усны</text>\n                  <text x=\"180\" y=\"56\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"8.5\">Бохир ус, нитрат</text>\n                  <rect x=\"246\" y=\"16\" width=\"98\" height=\"54\" rx=\"10\" fill=\"rgba(245,158,11,0.22)\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/>\n                  <text x=\"295\" y=\"40\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"11\" font-weight=\"bold\">🌱 Хөрсний</text>\n                  <text x=\"295\" y=\"56\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"8.5\">Хог, пестицид</text>\n                </svg>",
+        "options": [
+          "Агаарын, усны болон хөрсний бохирдол гэж үндсэн 3 төрөлд ангилдаг",
+          "Зөвхөн үйлдвэрийн ба ахуйн гэж ангилна",
+          "Зөвхөн агаарын бохирдол гэж ганц төрөлтэй",
+          "Усны болон сансрын бохирдол гэж ангилна"
+        ],
+        "correct": 0,
+        "explain": "Хүрээлэн буй орчны бохирдлыг орчноор нь агаарын, усны, хөрсний бохирдол гэж үндсэн 3 төрөлд (мөн дуу чимээ, цацрагийн) ангилдаг.",
+        "inlineTheory": {
+          "title": "Орчны бохирдлын үндсэн төрлүүд",
+          "content": "Байгалийн орчин нь <b>агаар (хийн мандал), ус (усан мандал), хөрс (чулуун мандал)</b> гэсэн харилцан холбоотой гурван орчноос тогтоно."
+        },
+        "remediation": [
+          {
+            "q": "Утаа, тоосонцор (PM2.5) аль орчны бохирдолд хамаарах вэ?",
+            "opts": [
+              "Усны бохирдол",
+              "Агаарын бохирдол"
+            ],
+            "correct": 1,
+            "explain": "Утаа, тоосонцор нь агаарт тархдаг."
+          },
+          {
+            "q": "Хот суурин газрын хог хаягдал, нүхэн жорлон нэн түрүүнд юуг бохирдуулах вэ?",
+            "opts": [
+              "Зөвхөн озоны давхарга",
+              "Хөрс болон гүний усыг"
+            ],
+            "correct": 1,
+            "explain": "Хог хаягдал, бохир нь хөрс болон усыг бохирдуулна."
+          },
+          {
+            "q": "Хүрээлэн буй орчны 3 үндсэн орчинд аль нь БАГТАХГҮЙ вэ?",
+            "opts": [
+              "Агаар, ус, хөрс",
+              "Соронзон туйл"
+            ],
+            "correct": 1,
+            "explain": "Үндсэн 3 орчин нь агаар, ус, хөрс юм."
+          },
+          {
+            "q": "Усны бохирдол ихэсвэл ямар орчин хамт доройтох магадлалтай вэ?",
+            "opts": [
+              "Хөрс ба амьд организм",
+              "Огт нөлөөлөхгүй"
+            ],
+            "correct": 0,
+            "explain": "Ус нь хөрс, амьд биетэй шууд холбоотой."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "8.6.1.1",
+        "type": "match",
+        "text": "2. [8.6.1.1 • Харгалзуулах] Бохирдлын шинж чанараар ангилах 4 төрлийг жишээтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Химийн бохирдол",
+            "right": "Хүнд металл, пестицид, хүхрийн диоксид (SO₂), нитрат"
+          },
+          {
+            "left": "Механик (физик) бохирдол",
+            "right": "Гялгар уут, хуванцар сав, элс шороо, дуу чимээ"
+          },
+          {
+            "left": "Биологийн (бактерийн) бохирдол",
+            "right": "Өвчин үүсгэгч нян, вирус, бохир усны бичил биетэн"
+          },
+          {
+            "left": "Дулааны бохирдол",
+            "right": "Үйлдвэр, ДЦС-аас хөргөлтийн бүлээн ус гол руу цутгах"
+          }
+        ],
+        "explain": "8-р ангийн сурах бичигт бохирдлыг гарал үүслээр нь химийн, механик/физикийн, биологийн (бактерийн), дулааны гэж ангилдаг.",
+        "inlineTheory": {
+          "title": "Бохирдлын шинж чанарын ангилал",
+          "content": "• <b>Химийн:</b> Хорт бодис (SO₂, CO, Pb, пестицид)<br>• <b>Механик:</b> Хатуу хог, хуванцар<br>• <b>Биологийн:</b> Бактери, эмгэг төрүүлэгчид<br>• <b>Дулааны:</b> Температурын өөрчлөлт"
+        },
+        "remediation": [
+          {
+            "q": "Хөдөө аж ахуйд хэрэглэдэг пестицид ямар төрлийн бохирдол үүсгэдэг вэ?",
+            "opts": [
+              "Химийн бохирдол",
+              "Биологийн бохирдол"
+            ],
+            "correct": 0,
+            "explain": "Пестицид бол химийн хорт бодис."
+          },
+          {
+            "q": "Голын усанд хөвж буй хуванцар сав, гялгар уут аль ангилалд орох вэ?",
+            "opts": [
+              "Дулааны бохирдол",
+              "Механик бохирдол"
+            ],
+            "correct": 1,
+            "explain": "Хатуу хог хаягдал нь механик бохирдол."
+          },
+          {
+            "q": "Үйлдвэрээс бүлээн ус гол руу хаяхад ууссан хүчилтөрөгч багасдаг. Энэ юу вэ?",
+            "opts": [
+              "Механик бохирдол",
+              "Дулааны бохирдол"
+            ],
+            "correct": 1,
+            "explain": "Температур өсөх нь дулааны бохирдол."
+          },
+          {
+            "q": "Бохир усаар дамжих гэдэсний савханцар нян аль бохирдолд орох вэ?",
+            "opts": [
+              "Дулааны",
+              "Биологийн (бактерийн)"
+            ],
+            "correct": 1,
+            "explain": "Амьд бичил биетэн нь биологийн бохирдол."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "8.6.1.1",
+        "type": "fill",
+        "text": "3. [8.6.1.1 • Нөхөх] Агаар болон хөдөө аж ахуйн бохирдолтой холбоотой үндсэн нэр томьёог нөхнө үү.",
+        "segments": [
+          "1) Хөдөө аж ахуйд хогийн ургамал, хортон шавьж устгахад хэрэглэдэг химийн бодисыг ",
+          {
+            "blankId": 0,
+            "options": [
+              "пестицид",
+              "индикатор",
+              "катализатор"
+            ],
+            "correct": "пестицид"
+          },
+          " гэнэ.<br>2) Диаметр нь 2.5 микрометрээс бага нарийн тоосонцрыг ",
+          {
+            "blankId": 1,
+            "options": [
+              "DO",
+              "pH",
+              "PM2.5"
+            ],
+            "correct": "PM2.5"
+          },
+          " гэнэ.<br>3) Хүхрийн диоксид (SO₂) агаарт чийгтэй урвалд орж ",
+          {
+            "blankId": 2,
+            "options": [
+              "хүчиллэг бороо",
+              "идэвхийн эгнээ",
+              "саармаг давс"
+            ],
+            "correct": "хүчиллэг бороо"
+          },
+          " үүсгэнэ."
+        ],
+        "explain": "Пестицид нь хортон устгах химийн бодис, PM2.5 нь 2.5 мкм-ээс бага нарийн тоосонцор, SO₂ нь хүчиллэг борооны гол шалтгаан юм.",
+        "inlineTheory": {
+          "title": "Сурах бичгийн гол нэр томьёо",
+          "content": "• <b>Пестицид:</b> Хортон шавьж, хогийн ургамал устгагч.<br>• <b>PM2.5:</b> Уушгинд гүн нэвтэрдэг нарийн ширхэгт тоосонцор.<br>• <b>SO₂, NOₓ:</b> Хүчиллэг бороо үүсгэгч хийнүүд."
+        },
+        "remediation": [
+          {
+            "q": "Пестицидийг хэтрүүлж хэрэглэвэл юу бохирдох вэ?",
+            "opts": [
+              "Зөвхөн нарны гэрэл",
+              "Хөрс, ус ба хүнсний бүтээгдэхүүн"
+            ],
+            "correct": 1,
+            "explain": "Үлдэгдэл нь хөрс, усанд шингэнэ."
+          },
+          {
+            "q": "PM2.5 гэдгийн 2.5 гэсэн тоо юуг илэрхийлдэг вэ?",
+            "opts": [
+              "Температур 2.5 °C",
+              "Ширхэгийн диаметр ≤ 2.5 микрометр"
+            ],
+            "correct": 1,
+            "explain": "Маш жижиг хэмжээг заана."
+          },
+          {
+            "q": "SO₂ хий устай нэгдэхэд ямар бороо үүсэх вэ?",
+            "opts": [
+              "Хүчиллэг бороо",
+              "Шүлтлэг бороо"
+            ],
+            "correct": 0,
+            "explain": "Хүчлийн уусмал үүсдэг."
+          },
+          {
+            "q": "Хүчиллэг борооны pH ямар байх вэ?",
+            "opts": [
+              "5.6-аас бага",
+              "7.0-оос их"
+            ],
+            "correct": 0,
+            "explain": "Хүчиллэг орчинд pH < 5.6."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "4. [8.6.1.1 • Сонгох] Дараах хийнүүдээс аль нь нүүрс, бензин дутуу шатах үед үүсдэг ӨНГӨГҮЙ, ҮНЭРГҮЙ, ХОРТОЙ (угаарын) хий вэ?",
+        "options": [
+          "Хүчилтөрөгч (O₂)",
+          "Нүүрстөрөгчийн монооксид (CO)",
+          "Азот (N₂)",
+          "Усны уур (H₂O)"
+        ],
+        "correct": 1,
+        "explain": "Нүүрс, түлш хүчилтөрөгчийн дутагдалтай үед дутуу шатахад CO (угаарын хий) үүснэ. Цусны гемоглобинтой хүчилтөрөгчөөс 200 дахин хурдан холбогддог тул амь насанд аюултай.",
+        "inlineTheory": {
+          "title": "Бүрэн ба дутуу шаталт",
+          "content": "• Бүрэн шаталт (O₂ хангалттай): C + O₂ → <b>CO₂</b><br>• Дутуу шаталт (O₂ дутуу): 2C + O₂ → <b>2CO (угаарын хий)</b>"
+        },
+        "remediation": [
+          {
+            "q": "Угаарын хийн (CO) хамгийн аюултай шинж юу вэ?",
+            "opts": [
+              "Тод цэнхэр өнгөтэй",
+              "Өнгөгүй, үнэргүй тул мэдэгдэхгүй хордуулдаг"
+            ],
+            "correct": 1,
+            "explain": "Хүн үнэрлэж мэдэх боломжгүй."
+          },
+          {
+            "q": "Зуухны яндангийн таталт муу, агаар орохгүй бол ямар шаталт явагдах вэ?",
+            "opts": [
+              "Дутуу шаталт (CO үүснэ)",
+              "Бүрэн шаталт"
+            ],
+            "correct": 0,
+            "explain": "O₂ дутагдвал CO үүснэ."
+          },
+          {
+            "q": "Нүүрсхүчлийн хийн (CO₂) томьёо аль нь вэ?",
+            "opts": [
+              "CO₂",
+              "SO₂"
+            ],
+            "correct": 0,
+            "explain": "CO₂ нь нүүрстөрөгчийн диоксид."
+          },
+          {
+            "q": "Гэртээ угаарын хийнээс сэргийлэх хамгийн чухал арга юу вэ?",
+            "opts": [
+              "Цонхыг бүрэн битүүмжлэх",
+              "Яндан, агааржуулалтыг хэвийн байлгаж мэдрэгч тавих"
+            ],
+            "correct": 1,
+            "explain": "Хүчилтөрөгчийн солилцоо зайлшгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "5. [8.6.1.1 • Сонгох] Байгалийн гаралтай бохирдлоос ХҮНИЙ ҮЙЛ АЖИЛЛАГААНЫ (антропоген) бохирдол юугаараа ялгаатай вэ?",
+        "options": [
+          "Байгалийн бохирдол илүү хортой, хүнийх огт хоргүй",
+          "Галт уулын дэлбэрэлт, байгалийн түймэр нь зөвхөн хүний үйл ажиллагаа юм",
+          "Хүний үйлдвэрлэл, тээвэр, түлш шаталт, хог хаягдлаас үүсдэг тул хүн өөрөө хянах, бууруулах боломжтой",
+          "Хүний үйл ажиллагааны бохирдол зөвхөн усанд л үүсдэг"
+        ],
+        "correct": 2,
+        "explain": "Галт уул, шороон шуурга зэрэг нь байгалийн гаралтай бол үйлдвэр, авто машин, утаа, бохир ус нь хүний үйл ажиллагаанаас үүсдэг тул сэргийлэх боломжтой.",
+        "inlineTheory": {
+          "title": "Бохирдлын эх үүсвэр",
+          "content": "• <b>Байгалийн:</b> Галт уул, байгалийн тоос, аянга.<br>• <b>Хүний үйл ажиллагаа:</b> Дулааны цахилгаан станц, авто тээвэр, гэр хорооллын зуух, уул уурхай, ахуйн хог."
+        },
+        "remediation": [
+          {
+            "q": "Дараах эх үүсвэрүүдийн аль нь ХҮНИЙ үйл ажиллагаанаас үүссэн бохирдол вэ?",
+            "opts": [
+              "Галт уулын үнс",
+              "Авто машины яндангийн утаа"
+            ],
+            "correct": 1,
+            "explain": "Авто машин бол хүний үйл ажиллагаа."
+          },
+          {
+            "q": "Ой хээрийн гал түймрийн дийлэнх нь юунаас үүдэлтэй байдаг вэ?",
+            "opts": [
+              "Зөвхөн далайн давалгаа",
+              "Хүний болгоомжгүй үйл ажиллагаа (тамхи, түүдэг)"
+            ],
+            "correct": 1,
+            "explain": "Ихэнхдээ хүний хариуцлагагүй байдлаас үүсдэг."
+          },
+          {
+            "q": "Ахуйн бохир ус, хуванцар хог хаягдал хэний үйл ажиллагаанаас гарах вэ?",
+            "opts": [
+              "Ургамлын",
+              "Хүний үйл ажиллагааны"
+            ],
+            "correct": 1,
+            "explain": "Хүний хэрэглээнээс үүснэ."
+          },
+          {
+            "q": "Хүний үүсгэсэн бохирдлыг бууруулах боломжтой юу?",
+            "opts": [
+              "Тийм, технологи, дадал хэвшлээ өөрчилснөөр боломжтой",
+              "Үгүй, огт боломжгүй"
+            ],
+            "correct": 0,
+            "explain": "Хүний үйл ажиллагааг зохицуулж болно."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "6. [8.6.1.1 • Сонгох] Хүрээлэн буй орчны «АНХДАГЧ» ба «ХОЁРДОГЧ» бохирдуулагчийн ялгаа аль нь вэ?",
+        "options": [
+          "Ямар ч ялгаагүй ижил ойлголт",
+          "Яндангаас шууд ялгарсан SO₂ нь анхдагч; агаарт урвалд орж үүссэн хүчиллэг бороо (H₂SO₄) нь хоёрдогч бохирдуулагч",
+          "Хоёрдогч бохирдуулагч нь зөвхөн хоёр дахь өдөр үүсдэг",
+          "Хүчиллэг бороо нь анхдагч, SO₂ нь хоёрдогч бохирдуулагч"
+        ],
+        "correct": 1,
+        "explain": "Эх үүсвэрээс шууд ялгардаг бодис (SO₂, CO, NO, PM2.5) нь анхдагч, харин агаарт нарны гэрэл, чийгтэй урвалдаж шинээр үүссэн нь (H₂SO₄, O₃ утаа) хоёрдогч бохирдуулагч юм.",
+        "inlineTheory": {
+          "title": "Анхдагч ба Хоёрдогч бохирдуулагч",
+          "content": "<b>Анхдагч:</b> Шууд яндангаас гардаг (SO₂, CO, NO).<br><b>Хоёрдогч:</b> Агаарт химийн урвалаар үүсдэг (H₂SO₄, газрын озон O₃)."
+        },
+        "remediation": [
+          {
+            "q": "Яндангаас шууд гарч буй нүүрстөрөгчийн дутуу исэл (CO) аль ангилалд орох вэ?",
+            "opts": [
+              "Анхдагч бохирдуулагч",
+              "Хоёрдогч бохирдуулагч"
+            ],
+            "correct": 0,
+            "explain": "Шууд ялгарч байгаа тул анхдагч."
+          },
+          {
+            "q": "SO₂ агаарт O₂, H₂O-той урвалд орж H₂SO₄ үүсгэвэл H₂SO₄ нь юу вэ?",
+            "opts": [
+              "Хоёрдогч бохирдуулагч",
+              "Анхдагч бохирдуулагч"
+            ],
+            "correct": 0,
+            "explain": "Урвалаар шинээр үүссэн тул хоёрдогч."
+          },
+          {
+            "q": "Авто машины утаанаас шууд гарах NOₓ хий бол...",
+            "opts": [
+              "Зөвхөн усны бохирдол",
+              "Анхдагч бохирдуулагч"
+            ],
+            "correct": 1,
+            "explain": "Шууд ялгардаг анхдагч хий."
+          },
+          {
+            "q": "Хоёрдогч бохирдуулагчийг багасгахын тулд эхлээд юуг бууруулах хэрэгтэй вэ?",
+            "opts": [
+              "Анхдагч бохирдуулагчийн ялгарлыг",
+              "Бороо орохыг хориглох"
+            ],
+            "correct": 0,
+            "explain": "Анхдагч хий багасвал хоёрдогч үүсэхгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "7. [8.6.1.2 • Сонгох] Монгол Улсын Засгийн газраас Улаанбаатар хотын агаарын бохирдлыг бууруулах чиглэлээр авсан томоохон бодлогын арга хэмжээ аль нь вэ?",
+        "options": [
+          "Хотын төвийн бүх ногоон байгууламжийг цөөлсөн",
+          "2019 оноос нийслэлд түүхий нүүрс түлэхийг хориглож, сайжруулсан шахмал түлш, цахилгаан халаалтын шөнийн тарифын хөнгөлөлт нэвтрүүлсэн",
+          "Гэр хорооллын өрх бүр түүхий нүүрс хязгааргүй түлэхийг дэмжсэн",
+          "Хуучин авто машинуудад татаас олгож импортыг нэмэгдүүлсэн"
+        ],
+        "correct": 1,
+        "explain": "Түүхий нүүрсний хэрэглээг хязгаарлаж сайжруулсан шахмал түлш нэвтрүүлэх, шөнийн цахилгааны тарифыг тэглэх/хөнгөлөх, орон сууцжуулах нь Монгол Улсын авсан гол арга хэмжээ юм.",
+        "inlineTheory": {
+          "title": "Монгол Улсын бодлогын арга хэмжээ",
+          "content": "• Түүхий нүүрсийг хязгаарлаж сайжруулсан түлш нэвтрүүлэх<br>• Гэр хорооллын шөнийн цахилгааны тарифын хөнгөлөлт<br>• «Тэрбум мод» үндэсний хөдөлгөөн<br>• Усны тухай хууль, усны нөөцийн төлбөр"
+        },
+        "remediation": [
+          {
+            "q": "Сайжруулсан шахмал түлш нь түүхий нүүрстэй харьцуулахад ямар давуу талтай вэ?",
+            "opts": [
+              "Утааг 2 дахин ихэсгэдэг",
+              "Утаа, тоосонцорын ялгарал харьцангуй бага"
+            ],
+            "correct": 1,
+            "explain": "Дэгдэмхий бодис багассан тул тоосонцор буурна."
+          },
+          {
+            "q": "Шөнийн цахилгааны тарифыг хөнгөлөх нь агаарын бохирдолд хэрхэн нөлөөлөх вэ?",
+            "opts": [
+              "Илүү их нүүрс түлнэ",
+              "Айлууд нүүрс биш цахилгаан халаагуур ашиглах боломж нэмэгдэнэ"
+            ],
+            "correct": 1,
+            "explain": "Цахилгаан халаалт утаа гаргадаггүй."
+          },
+          {
+            "q": "«Тэрбум мод» үндэсний хөдөлгөөн нь ямар орчны бохирдлыг бууруулахад тустай вэ?",
+            "opts": [
+              "Агаар, хөрс, усны тэнцвэрийг хамгаалахад",
+              "Зөвхөн сансрын хог"
+            ],
+            "correct": 0,
+            "explain": "Мод CO₂ шингээж, тоос шүүж, хөрсний чийгийг барина."
+          },
+          {
+            "q": "Бодлогын арга хэмжээг хэрэгжүүлэхэд иргэдийн оролцоо хэрэгтэй юу?",
+            "opts": [
+              "Үгүй, иргэдэд хамаагүй",
+              "Тийм, иргэн бүр хууль журам, зөв хэрэглээг мөрдөх ёстой"
+            ],
+            "correct": 1,
+            "explain": "Төр ба иргэдийн хамтын оролцоо чухал."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "8.6.1.2",
+        "type": "match",
+        "text": "8. [8.6.1.2 • Харгалзуулах] Монгол Улсаас ус, агаар, орчны бохирдлыг бууруулах чиглэлээр хэрэгжүүлдэг арга хэмжээг зорилготой нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Төв цэвэрлэх байгууламжийн шинэчлэл",
+            "right": "Туул гол руу цутгах ахуйн бохир усыг стандартын дагуу цэвэршүүлэх"
+          },
+          {
+            "left": "Авто тээврийн техникийн үзлэг, Евро-5 стандарт",
+            "right": "Авто машины яндангаас ялгарах CO, NOₓ, хөө тортогийг багасгах"
+          },
+          {
+            "left": "«Тэрбум мод» ба Ойн зурвас байгуулах",
+            "right": "Шороон шуурга, тоосонцорыг сааруулж, CO₂ шингээх"
+          },
+          {
+            "left": "Нэг удаагийн нийлэг хальсан уут хориглох журам",
+            "right": "Хөрс, голын эргийн удаан задардаг хуванцар хогийг бууруулах"
+          }
+        ],
+        "explain": "Эдгээр 4 арга хэмжээ нь Монгол Улсын ус, агаар, хөрсний бохирдлоос сэргийлэх төрийн бодлогын бодит жишээ юм.",
+        "inlineTheory": {
+          "title": "Ус ба Агаарын бодлогын уялдаа",
+          "content": "Төв цэвэрлэх байгууламж → <b>Ус хамгаалал</b>; Евро-5 ба шахмал түлш → <b>Агаар хамгаалал</b>; Мод тарих, хуванцар хязгаарлах → <b>Экосистем хамгаалал</b>."
+        },
+        "remediation": [
+          {
+            "q": "Төв цэвэрлэх байгууламж доголдоход аль гол хамгийн их бохирддог вэ?",
+            "opts": [
+              "Туул гол",
+              "Орхон гол"
+            ],
+            "correct": 0,
+            "explain": "Улаанбаатарын бохир ус Туул голын савд хамаарна."
+          },
+          {
+            "q": "Нийлэг гялгар уут байгальд задрахад ойролцоогоор хэдэн жил шаардлагатай вэ?",
+            "opts": [
+              "100–400 жил (маш удаан)",
+              "1–2 хоног"
+            ],
+            "correct": 0,
+            "explain": "Хуванцар байгальд маш удаан задардаг."
+          },
+          {
+            "q": "Авто машины янданд катализатор тавих нь ямар ач холбогдолтой вэ?",
+            "opts": [
+              "Түлшний зарцуулалтыг ихэсгэнэ",
+              "Хорт хий (CO, NOₓ)-г хоргүй хий болгон хувиргана"
+            ],
+            "correct": 1,
+            "explain": "Катализатор хорт хийг саармагжуулдаг."
+          },
+          {
+            "q": "Аймаг, орон нутагт гол мөрний эхийг тусгай хамгаалалтад авах нь юунд тустай вэ?",
+            "opts": [
+              "Усыг ширгээхэд",
+              "Цэвэр усны нөөцийг хадгалахад"
+            ],
+            "correct": 1,
+            "explain": "Голын эх хамгаалагдсанаар усны чанар хадгалагдана."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "8.6.1.2",
+        "type": "fill",
+        "text": "9. [8.6.1.2 • Нөхөх] Монгол Улсын ус, агаарын бохирдлыг бууруулах танилцуулгын өгүүлбэрийг гүйцээнэ үү.",
+        "segments": [
+          "1) Усны тухай хуулийн дагуу гол мөрний эргээс 50–200 метрийн зайд ",
+          {
+            "blankId": 0,
+            "options": [
+              "хогийн цэг",
+              "хамгаалалтын бүс",
+              "машины зогсоол"
+            ],
+            "correct": "хамгаалалтын бүс"
+          },
+          " тогтоодог.<br>2) Хогоо дахин боловсруулах «3R» зарчим нь Багасгах (Reduce), Дахин ашиглах (Reuse), ",
+          {
+            "blankId": 1,
+            "options": [
+              "Дахин боловсруулах (Recycle)",
+              "Булах (Bury)",
+              "Шатаах (Burn)"
+            ],
+            "correct": "Дахин боловсруулах (Recycle)"
+          },
+          " юм.<br>3) Цахилгаан болон эрлийз (hybrid) авто машин нь дотоод шаталтын хөдөлгүүртэй машинаас ",
+          {
+            "blankId": 2,
+            "options": [
+              "агаар бохирдуулагч хий бага",
+              "их утаа",
+              "илүү их SO₂"
+            ],
+            "correct": "агаар бохирдуулагч хий бага"
+          },
+          " ялгаруулдаг."
+        ],
+        "explain": "Усны сан бүхий газрын хамгаалалтын бүс, 3R зарчим болон ногоон тээвэр нь Монгол Улсын байгаль орчны бодлогын тулгуур юм.",
+        "inlineTheory": {
+          "title": "3R зарчим ба Хамгаалалтын бүс",
+          "content": "• <b>Reduce:</b> Хэрэглээгээ багасгах<br>• <b>Reuse:</b> Дахин ашиглах<br>• <b>Recycle:</b> Ангилан дахин боловсруулах"
+        },
+        "remediation": [
+          {
+            "q": "Голын эргийн хамгаалалтын бүсэд юу хийхийг хориглодог вэ?",
+            "opts": [
+              "Машин угаах, бохир хаях, барилга барих",
+              "Явган алхах"
+            ],
+            "correct": 0,
+            "explain": "Гол бохирдуулах үйл ажиллагаа хориотой."
+          },
+          {
+            "q": "Даавуун тор байнга авч явж гялгар уут авахгүй байх нь 3R-ийн аль нь вэ?",
+            "opts": [
+              "Reduce / Reuse",
+              "Recycle"
+            ],
+            "correct": 0,
+            "explain": "Гялгар уутыг багасгаж, даавуун тороо дахин ашиглаж байна."
+          },
+          {
+            "q": "Цахилгаан автобус нэвтрүүлэх нь хотын агаарт хэрхэн нөлөөлөх вэ?",
+            "opts": [
+              "Дуу чимээг ихэсгэнэ",
+              "Утаа, тоосонцрыг бууруулна"
+            ],
+            "correct": 1,
+            "explain": "Яндангийн утаа гарахгүй."
+          },
+          {
+            "q": "Хуванцар савыг шатаах нь зөв арга мөн үү?",
+            "opts": [
+              "Зөв арга",
+              "Буруу — маш хорт диоксин хий агаарт ялгаруулна"
+            ],
+            "correct": 1,
+            "explain": "Хуванцар шатаахад хорт хий ялгарна."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "10. [8.6.1.2 • Сонгох] Монгол Улсад «Агаарын чанарын индекс (АЧИ)»-ийг олон нийтэд өдөр бүр мэдээлдэг (Agartoo.mn / ЦУОШГ). Энэ арга хэмжээ ямар ач холбогдолтой вэ?",
+        "options": [
+          "Зөвхөн цаг агаарын бороо цасыг л заадаг",
+          "Зөвхөн гадаадын жуулчдад зориулагдсан",
+          "Агаарын бохирдлыг өөрөө арилгадаг машин юм",
+          "Иргэд агаарын бохирдлын түвшинг харж маск зүүх, гадаа гарах цагаа тохируулах, хяналт тавих боломж олгодог"
+        ],
+        "correct": 3,
+        "explain": "Агаарын чанарын хяналтын харуулууд PM2.5, PM10, SO₂, NO₂, CO-г тасралтгүй хэмжиж мэдээлснээр иргэд эрүүл мэндээ хамгаалах шийдвэр гаргадаг.",
+        "inlineTheory": {
+          "title": "Агаарын чанарын индекс (АЧИ)",
+          "content": "АЧИ 0–50 бол <b>Цэвэр</b> (ногоон), 101–200 бол <b>Бага зэргийн бохирдол</b>, 301+ бол <b>Маш их бохирдолтой</b> (эрүүл мэндэд аюултай)."
+        },
+        "remediation": [
+          {
+            "q": "АЧИ маш их бохирдолтой (улаан/хүрэн) үед сурагчид яах нь зүйтэй вэ?",
+            "opts": [
+              "Цонхоо бүрэн дэлгэж унтах",
+              "Гадаа гүйж харайхгүй байх, N95/шүүлтүүртэй маск зүүх"
+            ],
+            "correct": 1,
+            "explain": "Гүн амьсгалах үед тоосонцор их орно."
+          },
+          {
+            "q": "Агаарын чанарын харуул ямар хий, тоосонцрыг хэмждэг вэ?",
+            "opts": [
+              "PM2.5, PM10, SO₂, NO₂, CO",
+              "Зөвхөн алт ба мөнгө"
+            ],
+            "correct": 0,
+            "explain": "Гол бохирдуулагчдыг хэмждэг."
+          },
+          {
+            "q": "АЧИ ногоон өнгөтэй (0–50) байх нь юуг илэрхийлэх вэ?",
+            "opts": [
+              "Агаар цэвэр, эрүүл мэндэд эрсдэлгүй",
+              "Маш их утаатай"
+            ],
+            "correct": 0,
+            "explain": "Ногоон нь цэвэр агаар."
+          },
+          {
+            "q": "Бохирдлын мэдээллийг ил тод болгох нь бодлогод яагаад хэрэгтэй вэ?",
+            "opts": [
+              "Бодит тоон дээр тулгуурлан шийдвэр гаргахын тулд",
+              "Ямар ч хэрэггүй"
+            ],
+            "correct": 0,
+            "explain": "Хэмжилтгүйгээр бууралтыг үнэлэх боломжгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "11. [8.6.1.2 • Сонгох] Монгол оронд усны хомсдол, бохирдлоос сэргийлэхийн тулд «Саарал ус» ашиглах технологийг дэмжиж байна. «Саарал ус» гэж юу вэ?",
+        "options": [
+          "Усанд орох, гар угаах, хувцас угаасны дараах харьцангуй цэвэр, дахин шүүж зүлэг услах/суултуур татахад ашиглах боломжтой ус",
+          "Жорлонгийн бохир ус буюу хар ус",
+          "Зөвхөн үйлдвэрийн химийн хортой хаягдал ус",
+          "Татсан булаг шандын рашаан ус"
+        ],
+        "correct": 0,
+        "explain": "Гар, нүүр, шүршүүрийн «саарал ус»-ыг шүүгээд ногоон байгууламж услах, 00-ийн ус татахад дахин ашигласнаар цэвэр ундны усны хэрэглээг 30–40% хэмнэдэг.",
+        "inlineTheory": {
+          "title": "Саарал ус дахин ашиглалт",
+          "content": "Ундны цэвэр усыг машины дугуй угаах, зүлэг услахад үрэхгүйгээр <b>саарал ус</b> эсвэл <b>борооны ус</b> ашиглах нь ус хамгааллын шилдэг арга."
+        },
+        "remediation": [
+          {
+            "q": "Аль усыг дахин шүүж ногоон байгууламж услахад ашиглахад хамгийн тохиромжтой вэ?",
+            "opts": [
+              "Борооны ус ба гар угаасан саарал ус",
+              "Химийн лабораторийн хүчлийн хаягдал"
+            ],
+            "correct": 0,
+            "explain": "Борооны ба саарал ус аюулгүй."
+          },
+          {
+            "q": "Улаанбаатарт машин угаалгын газрууд ямар системтэй байхыг шаарддаг вэ?",
+            "opts": [
+              "Шууд гол руу цутгах",
+              "Усыг дахин цэвэршүүлж эргэлтэд оруулах систем"
+            ],
+            "correct": 1,
+            "explain": "Цэвэр ус хэмнэхийн тулд эргэлтийн систем ашиглана."
+          },
+          {
+            "q": "Ундны усыг хэмнэх нь бохирдолтой ямар холбоотой вэ?",
+            "opts": [
+              "Цэвэр ус бага зарцуулах тусам гарах бохир усны хэмжээ багасна",
+              "Холбоогүй"
+            ],
+            "correct": 0,
+            "explain": "Бага хэрэглээ = бага бохир ус."
+          },
+          {
+            "q": "Голын усанд машин угаах нь ямар хуулийг зөрчих вэ?",
+            "opts": [
+              "Усны тухай хуулийг",
+              "Замын хөдөлгөөний дүрэм"
+            ],
+            "correct": 0,
+            "explain": "Усны тухай хуулиар хориотой."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "12. [8.6.1.2 • Сонгох] Танилцуулга бэлтгэж буй сурагч: «Дорнод аймаг болон Монголын хээр талын хотуудад хаврын хуурайшилтын үед тоосжилт ихэсдэг. Үүнээс сэргийлэх төрийн хэмжээний хамгийн тохиромжтой арга хэмжээ аль нь вэ?» гэж асуув.",
+        "options": [
+          "Бүх модыг тайрч талбай гаргах",
+          "Хөрсийг хагалж сул шороог нэмэгдүүлэх",
+          "Хот орчмын ногоон бүс, ойн зурвас байгуулж, зам талбайг хатуу хучилттай болгон тоос дарах",
+          "Арга хэмжээ авах шаардлагагүй"
+        ],
+        "correct": 2,
+        "explain": "Ойн зурвас нь салхины хурдыг сааруулж, тоосыг барьдаг бол хатуу хучилттай зам нь хөрсний элэгдэл, тоосжилтыг эрс бууруулна.",
+        "inlineTheory": {
+          "title": "Хээр талын тоосжилтоос сэргийлэх",
+          "content": "Ойн зурвас (салхи хаагч ногоон хэрэм) + хөрсийг ургамалжуулах + хатуу хучилттай зам = <b>PM10 тоосжилтыг эрс бууруулна</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хээр талын хотуудад хаврын тоосонцрыг (PM10) юу сайн барьдаг вэ?",
+            "opts": [
+              "Хамгаалалтын ойн зурвас ба зүлэгжүүлэлт",
+              "Шороон зам нэмэх"
+            ],
+            "correct": 0,
+            "explain": "Мод, ургамал салхийг сааруулна."
+          },
+          {
+            "q": "Хөрсний бүрхэвч талхлагдахад агаарын бохирдолд яаж нөлөөлөх вэ?",
+            "opts": [
+              "Сул шороо хийсэж тоосонцор ихэснэ",
+              "Агаар цэвэршинэ"
+            ],
+            "correct": 0,
+            "explain": "Ургамалгүй хөрс тоос босгодог."
+          },
+          {
+            "q": "Дорнод аймгийн Хэрлэн голын усыг хамгаалахын тулд юу хийх ёстой вэ?",
+            "opts": [
+              "Усанд тос асгах",
+              "Эргийн дагуу хог хаяхгүй, бохир урсацыг хянах"
+            ],
+            "correct": 1,
+            "explain": "Голын сав газрыг цэвэр байлгах ёстой."
+          },
+          {
+            "q": "Төрийн бодлогоос гадна сургуулийн орчинд тоос багасгах хамгийн энгийн ажил юу вэ?",
+            "opts": [
+              "Зүлгийг хуулах",
+              "Сургуулийн хашаанд мод, бут, зүлэг тарих"
+            ],
+            "correct": 1,
+            "explain": "Ногоон байгууламж тоос дарна."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Орон нутгийн хүчин зүйл ба Сэргийлэлт",
+    "title": "II түвшин: Оршин суугаа газрын бохирдлын хүчин зүйл ба Урьдчилан сэргийлэх арга",
+    "criteria": "Шалгуур (8.6.1.1-II, 8.6.1.2-II): Оршин суугаа газрын бохирдолд нөлөөлөх хүчин зүйлийг тоочих; Ус, агаарын бохирдлоос урьдчилан сэргийлэх хувь хүн, ангийн арга хэмжээг дэвшүүлэх.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "1. [8.6.1.1 • Сонгох] Өвлийн улиралд Монголын хот, суурин газрын агаарыг бохирдуулагч ХАМГИЙН ТОМ 3 эх үүсвэрийн нэгд аль нь орох ВЭ?",
+        "options": [
+          "Нарны зайн дэлгэц болон цахилгаан дугуй",
+          "Гэр хорооллын зуухны утаа, дулааны станц болон авто тээврийн яндангийн хий",
+          "Зөвхөн усан цахилгаан станц ба салхин сэнс",
+          "Өвлийн цас ба мөсний ууршилт"
+        ],
+        "correct": 1,
+        "explain": "Өвлийн улиралд нам даралтын зуух, гэр хорооллын галлагаа, дулааны цахилгаан станц, мөн хүйтэнд халаах авто машины яндан гол бохирдуулагчид болдог.",
+        "inlineTheory": {
+          "title": "Орон нутгийн агаар бохирдуулагчид",
+          "content": "Өвөл: <b>Гэр хороолол (~60-80%) + ДЦС/уурын зуух + Авто тээвэр</b>.<br>Хавар/Зун: <b>Шороон зам, сул хөрсний тоос + Авто тээвэр</b>."
+        },
+        "remediation": [
+          {
+            "q": "Өвлийн улиралд авто машин яагаад зуныхаас илүү их утаа гаргадаг вэ?",
+            "opts": [
+              "Хүйтэн хөдөлгүүр халаах үед түлш дутуу шатдаг тул",
+              "Нар бага тусдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Хүйтэнд шаталт дутуу явагдаж CO, нүүрсустөрөгч ихэснэ."
+          },
+          {
+            "q": "Сэргээгдэх эрчим хүч (нар, салхи) агаарыг бохирдуулдаг уу?",
+            "opts": [
+              "Тийм, их утаа гаргадаг",
+              "Үгүй, шаталт явагддаггүй тул утаагүй"
+            ],
+            "correct": 1,
+            "explain": "Нар, салхи утаа гаргахгүй."
+          },
+          {
+            "q": "Оршин суугаа газарт хогийн цэг дээр хог шатаах нь ямар аюултай вэ?",
+            "opts": [
+              "Агаарт хорт хий, үнс тархаана",
+              "Бордоо болж агаар цэвэршинэ"
+            ],
+            "correct": 0,
+            "explain": "Ил шатаалт хорт утаа үүсгэнэ."
+          },
+          {
+            "q": "Аймгийн төв болон сумын уурын зууханд ямар шүүлтүүр байх ёстой вэ?",
+            "opts": [
+              "Ямар ч шүүлтүүр хэрэггүй",
+              "Үнс, тоосонцор баригч шүүлтүүр"
+            ],
+            "correct": 1,
+            "explain": "Шүүлтүүр PM10, PM2.5-ийг барьдаг."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "8.6.1.1",
+        "type": "fill",
+        "text": "2. [8.6.1.1 • Нөхөх] Суурин газрын ус болон хөрс, агаарын бохирдолд нөлөөлдөг орон нутгийн хүчин зүйлсийг нөхнө үү.",
+        "segments": [
+          "1) Стандарт бус ",
+          {
+            "blankId": 0,
+            "options": [
+              "нүхэн жорлон",
+              "модон гүүр",
+              "нарны хавтан"
+            ],
+            "correct": "нүхэн жорлон"
+          },
+          " нь гүний усыг нитрат болон гэдэсний савханцар нянгаар бохирдуулдаг.<br>2) Голын эрэгт ",
+          {
+            "blankId": 1,
+            "options": [
+              "мод услах",
+              "машин угаах",
+              "загас ажиглах"
+            ],
+            "correct": "машин угаах"
+          },
+          " нь усанд шатахуун, тос, угаалгын химийн бодис оруулдаг.<br>3) Хотожсон бүсэд ",
+          {
+            "blankId": 2,
+            "options": [
+              "дугуйн зам барих",
+              "ногоон байгууламж багасах",
+              "хог ангилах"
+            ],
+            "correct": "ногоон байгууламж багасах"
+          },
+          " нь тоосжилтыг нэмэгдүүлдэг."
+        ],
+        "explain": "Нүхэн жорлон, голын эргийн машин угаалга, ногоон байгууламжийн хомсдол нь орон нутгийн бохирдлын шууд хүчин зүйлс юм.",
+        "inlineTheory": {
+          "title": "Суурин газрын гол хүчин зүйлс",
+          "content": "• <b>Гүний ус:</b> Нүхэн жорлон, малын сэг зэм, уурхайн хаягдал.<br>• <b>Гадаргын ус:</b> Ахуйн бохир ус, машин угаалга.<br>• <b>Агаар:</b> Зуух, машин, сул шороо."
+        },
+        "remediation": [
+          {
+            "q": "Нүхэн жорлонгоос хөрс, гүний усанд ямар бодис шингэдэг вэ?",
+            "opts": [
+              "Цэвэр хүчилтөрөгч",
+              "Аммиак, нитрат ба эмгэг төрөгч нян"
+            ],
+            "correct": 1,
+            "explain": "Ялгадас дахь азотын нэгдэл усанд уусдаг."
+          },
+          {
+            "q": "Угаалгын нунтагт ихэвчлэн ямар элемент агуулагдаж усыг замагжуулдаг вэ?",
+            "opts": [
+              "Алт",
+              "Фосфат (фосфорын нэгдэл)"
+            ],
+            "correct": 1,
+            "explain": "Фосфат нь замаг ургуулах бордоо болдог."
+          },
+          {
+            "q": "Ашигласан машины тос (масло)-ыг газар асгавал яах вэ?",
+            "opts": [
+              "1 литр тос олон мянган литр гүний усыг бохирдуулна",
+              "Шим тэжээл болно"
+            ],
+            "correct": 0,
+            "explain": "Нефтийн бүтээгдэхүүн усанд маш хортой."
+          },
+          {
+            "q": "Гэр хорооллын гудамжинд бохир ус (угаадсаа) ил асгах нь юунд нөлөөлөх вэ?",
+            "opts": [
+              "Хөрсийг ариутгана",
+              "Хөрс бохирдуулж, зуны халуунд нян үржүүлнэ"
+            ],
+            "correct": 1,
+            "explain": "Ил угаадас халдварт өвчин тараах эх сурвалж болдог."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "3. [8.6.1.1 • Сонгох] Дараах өдөр тутмын ахуйн зүйлсээс ХОГ ХАЯГДАЛ ДУНД ХАЯЖ БОЛОХГҮЙ, тусгайлан цуглуулах ёстой «Аюултай хог хаягдал»-д аль нь орох вэ?",
+        "options": [
+          "Хуучин цаас ба картон хайрцаг",
+          "Жимсний хальс ба цайны шаар",
+          "Ашигласан зай (батарей), мөнгөн устай термометр, өдрийн гэрлийн шил",
+          "Ноосон даавууны өөдөс"
+        ],
+        "correct": 2,
+        "explain": "Батарейд кадми, хар тугалга, лити зэрэг хүнд металл, харин термометр болон өдрийн гэрэлд хортой мөнгөн ус (Hg) агуулагддаг тул энгийн хогт хаяж болохгүй.",
+        "inlineTheory": {
+          "title": "Аюултай ахуйн хог хаягдал",
+          "content": "<b>Батарей, ламп, электрон хог, хугацаа дууссан эм</b> зэрэг нь хүнд металл (Pb, Hg, Cd) агуулдаг тул хөрс, усанд орвол олон арван жил хордуулна."
+        },
+        "remediation": [
+          {
+            "q": "Өдрийн гэрлийн шил (люминесцент ламп) хагарахад ямар хортой металлын уур гарах вэ?",
+            "opts": [
+              "Мөнгөн ус (Hg)",
+              "Кальци (Ca)"
+            ],
+            "correct": 0,
+            "explain": "Ламп дотор мөнгөн усны уур байдаг."
+          },
+          {
+            "q": "Ашигласан хуруу зай (батарей)-г хаана хаях нь зөв бэ?",
+            "opts": [
+              "Аюултай хог хаягдлын тусгай саванд",
+              "Ил зууханд шатаана"
+            ],
+            "correct": 0,
+            "explain": "Тусгай цэгт тушаах ёстой."
+          },
+          {
+            "q": "Хүнсний хаягдал (жимсний хальс) байгальд яадаг вэ?",
+            "opts": [
+              "Хурдан ялзарч бордоо (компост) болно",
+              "1000 жил задрахгүй"
+            ],
+            "correct": 0,
+            "explain": "Органик хаягдал биологийн замаар задарна."
+          },
+          {
+            "q": "Хүнд металлууд (Pb, Hg) усанд орвол ямар аюултай вэ?",
+            "opts": [
+              "Амьд биетийн эд эсэд хуримтлагдаж мэдрэл, бөөрийг гэмтээнэ",
+              "Амархан ууршиж алга болно"
+            ],
+            "correct": 0,
+            "explain": "Хүнд металл биед хуримтлагддаг (биоаккумуляци)."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "8.6.1.1",
+        "type": "match",
+        "text": "4. [8.6.1.1 • Харгалзуулах] Орон нутгийн 4 төрлийн хүчин зүйл орчны алийг нь голчлон бохирдуулж байгааг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Хот хоорондын болон төв замын түгжрэл",
+            "right": "Агаарт CO, NOₓ, хар тугалга, тоосонцор нэмэгдэх"
+          },
+          {
+            "left": "Мал угаах, арьс шир боловсруулах жижиг цех",
+            "right": "Голын усанд химийн будаг, хром, давс цутгах"
+          },
+          {
+            "left": "Барилгын хог, ил задгай хогийн цэг",
+            "right": "Хөрс бохирдож, салхинд гялгар уут хийсэх"
+          },
+          {
+            "left": "Бордоо, пестицид ихтэй тариалангийн талбай",
+            "right": "Борооны усаар нитрат, фосфат гол руу урсах"
+          }
+        ],
+        "explain": "Орон нутгийн үйл ажиллагаа бүр тодорхой химийн бодисоор агаар, ус, хөрсийг бохирдуулдаг.",
+        "inlineTheory": {
+          "title": "Эх үүсвэр → Бохирдуулагч бодис",
+          "content": "Арьс ширний үйлдвэр → <b>Хром, сульфид</b>; Замын түгжрэл → <b>CO, NOₓ</b>; Тариалан → <b>Нитрат, пестицид</b>."
+        },
+        "remediation": [
+          {
+            "q": "Арьс шир боловсруулах үйлдвэрээс ихэвчлэн ямар орчин бохирдох эрсдэлтэй вэ?",
+            "opts": [
+              "Зөвхөн дээд мандал",
+              "Ус болон хөрс"
+            ],
+            "correct": 1,
+            "explain": "Химийн уусмал нь усанд ордог."
+          },
+          {
+            "q": "Замын түгжрэлд машин зогсож байхдаа ямар хий их ялгаруулдаг вэ?",
+            "opts": [
+              "Цэвэр озон",
+              "CO ба NOₓ"
+            ],
+            "correct": 1,
+            "explain": "Сул ажиллах үед дутуу шаталт их."
+          },
+          {
+            "q": "Тариалангийн талбайн илүүдэл бордоо бороогоор урсаж хаана орох вэ?",
+            "opts": [
+              "Ойролцоох гол, нуурт",
+              "Сансарт"
+            ],
+            "correct": 0,
+            "explain": "Урсац голд цутгана."
+          },
+          {
+            "q": "Ил задгай хогийн цэгийг хашаалж, хөрсөөр хучихгүй бол ямар аюултай вэ?",
+            "opts": [
+              "Салхинд хог хийсэж хөрс, усыг бохирдуулна",
+              "Гоё харагдана"
+            ],
+            "correct": 0,
+            "explain": "Орчин тойронд тархана."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "5. [8.6.1.1 • Сонгох] Монгол оронд уул уурхайн олборлолт (алт, нүүрс) явуулсны дараа нөхөн сэргээлт хийгээгүй тохиолдолд ямар бохирдлууд зэрэг үүсдэг вэ?",
+        "options": [
+          "Зөвхөн агаар цэвэршээд ус нэмэгдэнэ",
+          "Зөвхөн дуу чимээ л гарна",
+          "Хөрс эвдрэн тоос босох (агаар), гол горхи булингартаж цианид/хүнд металлаар бохирдох (ус)",
+          "Ямар ч өөрчлөлт гарахгүй"
+        ],
+        "correct": 2,
+        "explain": "Нөхөн сэргээлтгүй уурхай нь хөрсний эвдрэл, тоосжилт болон голын усны булингаршил, хүнд металлын бохирдлыг зэрэг үүсгэдэг.",
+        "inlineTheory": {
+          "title": "Уул уурхай ба Нөхөн сэргээлт",
+          "content": "Алт олборлоход голын голдирлыг өөрчлөх, мөнгөн ус/цианид хэрэглэх нь усыг хордуулдаг тул <b>техникийн ба биологийн нөхөн сэргээлт</b> заавал шаардлагатай."
+        },
+        "remediation": [
+          {
+            "q": "Уул уурхайн дараа эвдэрсэн газрыг тэгшилж ургамал тарихыг юу гэдэг вэ?",
+            "opts": [
+              "Цөлжилт",
+              "Нөхөн сэргээлт"
+            ],
+            "correct": 1,
+            "explain": "Техникийн ба биологийн нөхөн сэргээлт."
+          },
+          {
+            "q": "Шороон ордоос алт угаах үед хаалттай эргэлтийн усан сан ашиглахгүй бол гол яах вэ?",
+            "opts": [
+              "Ус тунгалаг болно",
+              "Шавар шороогоор булингартаж загас амьдрах боломжгүй болно"
+            ],
+            "correct": 1,
+            "explain": "Лаг шавар загасны заламгайг бөглөнө."
+          },
+          {
+            "q": "Нүүрсний ил уурхайгаас тээвэрлэлтийн үед ямар бохирдол их гарах вэ?",
+            "opts": [
+              "Нүүрсний хар тоосонцор",
+              "Цацраг идэвхт бороо"
+            ],
+            "correct": 0,
+            "explain": "Хар тоосонцор бэлчээр, агаарыг бохирдуулна."
+          },
+          {
+            "q": "Ашигт малтмал олборлохдоо мөнгөн ус ашиглах нь Монголд хуулиар...",
+            "opts": [
+              "Чөлөөтэй",
+              "Хориотой"
+            ],
+            "correct": 1,
+            "explain": "Мөнгөн ус ашиглах нь хуулиар хориотой."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "6. [8.6.1.1 • Сонгох] Гэр, байшингийн дулаалга муу байх нь агаарын бохирдолд хэрхэн нөлөөлөх вэ?",
+        "options": [
+          "Зөвхөн усны бохирдлыг багасгана",
+          "Агаарын бохирдлыг бууруулна",
+          "Дулаан алдагдал их тул илүү их түлш түлэх шаардлагатай болж утаа нэмэгдэнэ",
+          "Түлшний зарцуулалтад огт нөлөөлөхгүй"
+        ],
+        "correct": 2,
+        "explain": "Дулаан алдагдал ихсэх тусам ижил дулаан барихын тулд 20–40% илүү түлш шатааж, агаарт тэр хэмжээгээр их утаа, CO₂ ялгаруулдаг.",
+        "inlineTheory": {
+          "title": "Эрчим хүчний хэмнэлт = Бага утаа",
+          "content": "Байшин/гэрээ сайн дулаалах нь <b>түлшний хэрэглээг 30% хүртэл бууруулж</b>, агаарын бохирдлыг шууд багасгана."
+        },
+        "remediation": [
+          {
+            "q": "Гэрийн дулаалгыг сайжруулснаар ямар хоёр ашиг гарах вэ?",
+            "opts": [
+              "Зөвхөн утаа ихэснэ",
+              "Түлшний мөнгө хэмнэнэ, мөн агаарын бохирдол багасна"
+            ],
+            "correct": 1,
+            "explain": "Эдийн засаг болон байгаль орчинд хоёуланд нь ашигтай."
+          },
+          {
+            "q": "Цонх, хаалганы завсраар дулаан алдах нь юунд хүргэх вэ?",
+            "opts": [
+              "Өрөө өөрөө халах",
+              "Илүү их нүүрс эсвэл цахилгаан зарцуулахад"
+            ],
+            "correct": 1,
+            "explain": "Дулаан нөхөхийн тулд их эрчим хүч орно."
+          },
+          {
+            "q": "Өрөөний агааржуулалт хийхдээ яавал дулаан бага алдах вэ?",
+            "opts": [
+              "Бүхэл өдөржин дутуу онгойлгох",
+              "Өдөрт цөөн минутаар цонхоо бүрэн нээж хурдан сэлгэх"
+            ],
+            "correct": 1,
+            "explain": "Хурдан сэлгэлт ханыг хөргөхгүйгээр агаар шинэчилнэ."
+          },
+          {
+            "q": "Түлш бага шатаах тусам агаарт гарах CO₂-ийн хэмжээ яах вэ?",
+            "opts": [
+              "Өснө",
+              "Буурна"
+            ],
+            "correct": 1,
+            "explain": "Шаталт багасвал CO₂ багасна."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "7. [8.6.1.2 • Сонгох] 8-р ангийн сурагч «Ус, агаарын бохирдлоос УРЬДЧИЛАН СЭРГИЙЛЭХ» хувийн арга хэмжээний санал дэвшүүлжээ. Аль санал нь хамгийн оновчтой вэ?",
+        "options": [
+          "Бохирдсон гол дээр очиж усаар тоглох",
+          "Зууханд хуучин гутал, хуванцар сав түлэх",
+          "Дэлгүүр орох бүрд шинэ гялгар уут авч хаях",
+          "Хэрэглээгүй өрөөний гэрлийг унтраах, шүдээ угаахдаа крантаа хаах, хогоо ангилан хаях, богино зайд алхах"
+        ],
+        "correct": 3,
+        "explain": "Цахилгаан ба ус хэмнэх, хог ангилах, явган алхах нь бохирдол үүсэхээс өмнө урьдчилан сэргийлэх хувь хүний бодит дадал юм.",
+        "inlineTheory": {
+          "title": "Урьдчилан сэргийлэх хувь хүний дадал",
+          "content": "Бохирдлыг цэвэрлэхээс илүү <b>үүсгэхгүй байх (сэргийлэх)</b> нь хамгийн хямд бөгөөд үр дүнтэй: ус хэмнэх, цахилгаан хэмнэх, хог үүсгэхгүй байх."
+        },
+        "remediation": [
+          {
+            "q": "Шүдээ угаах 2 минутад крантыг нээлттэй орхивол хэд орчим литр ус үргүй урсах вэ?",
+            "opts": [
+              "10–15 литр цэвэр ус",
+              "0.1 литр"
+            ],
+            "correct": 0,
+            "explain": "Аяганд ус хийж угаавал 90% ус хэмнэнэ."
+          },
+          {
+            "q": "Хэрэглэхгүй цахилгаан хэрэгслийг унтраах нь агаарын бохирдолтой ямар холбоотой вэ?",
+            "opts": [
+              "Цахилгааны ихэнхийг нүүрс шатааж гаргадаг тул станцын утааг багасгана",
+              "Холбоогүй"
+            ],
+            "correct": 0,
+            "explain": "Цахилгаан хэмнэлт = ДЦС-ын нүүрсний шаталт буурах."
+          },
+          {
+            "q": "Зууханд хуванцар, резин түлэхийг яагаад хориглодог вэ?",
+            "opts": [
+              "Хорт хий ялгаруулж эрүүл мэндийг гэмтээдэг тул",
+              "Хэтэрхий сайхан үнэртэй тул"
+            ],
+            "correct": 0,
+            "explain": "Диоксин зэрэг хорт бодис ялгарна."
+          },
+          {
+            "q": "Богино зайд авто машинаар биш алхаж/дугуйгаар явах нь ямар ашигтай вэ?",
+            "opts": [
+              "Агаар илүү бохирдоно",
+              "Утаа гарахгүй бөгөөд эрүүл мэндэд тустай"
+            ],
+            "correct": 1,
+            "explain": "Тээврийн утааг тэглэнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "8.6.1.2",
+        "type": "fill",
+        "text": "8. [8.6.1.2 • Нөхөх] Анги хамт олноороо сургуулийн орчны ус, агаарын бохирдлоос урьдчилан сэргийлэх санаачилгыг гүйцээнэ үү.",
+        "segments": [
+          "1) Ангидаа агаар цэвэршүүлэх үүднээс ",
+          {
+            "blankId": 0,
+            "options": [
+              "хуванцар сав",
+              "тасалгааны ногоон ургамал",
+              "нүүрсэн зуух"
+            ],
+            "correct": "тасалгааны ногоон ургамал"
+          },
+          " тарьж ургуулах.<br>2) Сургуулийн угаалтуур дээр ",
+          {
+            "blankId": 1,
+            "options": [
+              "крантыг бүү хаа гэсэн бичиг",
+              "хогийн сав",
+              "ус хэмнэх санамж"
+            ],
+            "correct": "ус хэмнэх санамж"
+          },
+          " байрлуулж, дусаж буй крантыг засварлуулах.<br>3) Ангиараа амралтын өдөр ",
+          {
+            "blankId": 2,
+            "options": [
+              "мод огтлох",
+              "хуванцар шатаах",
+              "мод тарьж, голын эргийн хогийг түүх"
+            ],
+            "correct": "мод тарьж, голын эргийн хогийг түүх"
+          },
+          " сайн дурын аян өрнүүлэх."
+        ],
+        "explain": "Ангийн ногоон булан, ус хэмнэлтийн санамж, мод тарих болон хог түүх аян нь хамт олны түвшинд хэрэгжих бодит алхмууд юм.",
+        "inlineTheory": {
+          "title": "Анги хамт олны оролцоо",
+          "content": "Анги хамт олноор хийхэд илүү хүчтэй: <b>Эко булан байгуулах, усны хяналт тавих, хог ангилах хайрцаг хийх, мод тарих</b>."
+        },
+        "remediation": [
+          {
+            "q": "Тасалгааны ногоон ургамал ангийн агаарт ямар эерэг нөлөөтэй вэ?",
+            "opts": [
+              "Агаарыг бохирдуулна",
+              "Нүүрсхүчлийн хийг шингээж, хүчилтөрөгч ялгаруулж, тоос барина"
+            ],
+            "correct": 1,
+            "explain": "Фотосинтезээр агаар цэвэрлэнэ."
+          },
+          {
+            "q": "Секундэд 1 дусал дусдаг крантаас жилд хэдэн литр ус асгардаг вэ?",
+            "opts": [
+              "Ойролцоогоор 10,000+ литр",
+              "1 аяга"
+            ],
+            "correct": 0,
+            "explain": "Багахан дусал ч жилд маш их ус алдана."
+          },
+          {
+            "q": "Ангиараа амны цаасыг хоёр талаар нь ашиглах нь ямар ач холбогдолтой вэ?",
+            "opts": [
+              "Мод тайрахыг ихэсгэнэ",
+              "Цаасны хэрэглээ ба мод тайралтыг багасгана"
+            ],
+            "correct": 1,
+            "explain": "Цаас хэмнэлт нь ой хамгаалал юм."
+          },
+          {
+            "q": "Хамт олны санаачилга яагаад ганц хүнээс илүү үр дүнтэй вэ?",
+            "opts": [
+              "Олон хүн нэг дор зөв дадал хэвшүүлж бусдад үлгэрлэдэг тул",
+              "Ялгаагүй"
+            ],
+            "correct": 0,
+            "explain": "Хамтын нөлөө нийгмийн дадлыг өөрчилнө."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "9. [8.6.1.2 • Сонгох] Зуны амралтаар ангиараа хөдөө голын эрэгт аялж явна. Голын усыг бохирдуулахаас УРЬДЧИЛАН СЭРГИЙЛЭХ зөв үйлдэл аль нь вэ?",
+        "options": [
+          "Голын эрэгт нойтон салфетка, хуванцар аягаа орхих",
+          "Аяга тавгаа шууд гол дотор угаалгын шингэнээр угаах",
+          "Хог хаягдлаа уутанд цуглуулж авч явах, угаалга хийх бол голын эргээс 50 м-ээс хол зайд хувин саванд хийх",
+          "Голын усанд автомашинаа оруулж угаах"
+        ],
+        "correct": 2,
+        "explain": "Угаалгын химийн бодис болон хүнсний үлдэгдэл голын усны бичил биетийг устгаж бохирдуулдаг тул эргээс хол, хогоо заавал авч явах ёстой.",
+        "inlineTheory": {
+          "title": "Байгальд ээлтэй аялал",
+          "content": "«Уул усанд ирсэн шигээ цэвэрхэн орхи» — хогоо булахгүй авч явах, голд угаалга хийхгүй байх."
+        },
+        "remediation": [
+          {
+            "q": "Аяга таваг угаагч шингэнийг голд шууд хийвэл яах вэ?",
+            "opts": [
+              "Усыг улам цэвэрлэнэ",
+              "Гадаргуугийн идэвхт бодис нь загас, усны шавьжийг хордуулна"
+            ],
+            "correct": 1,
+            "explain": "Химийн бодис усны амьтдад хортой."
+          },
+          {
+            "q": "Нойтон салфетка нь хөвөн цаастай адил усанд хурдан уусдаг уу?",
+            "opts": [
+              "Үгүй, ихэнх нь хуванцар мяндас агуулдаг тул задардаггүй",
+              "Тийм, 5 минутад уусна"
+            ],
+            "correct": 0,
+            "explain": "Нойтон салфетка полиэстер агуулдаг."
+          },
+          {
+            "q": "Хогийг голын эрэг дээр газар булах нь зөв үү?",
+            "opts": [
+              "Зөв",
+              "Буруу — бороо, үерээр угаагдаж усанд орно"
+            ],
+            "correct": 1,
+            "explain": "Хогоо хогийн цэгт хаях ёстой."
+          },
+          {
+            "q": "Аяллаас буцахдаа юуг шалгах ёстой вэ?",
+            "opts": [
+              "Юу ч шалгах хэрэггүй",
+              "Түүдэг галаа бүрэн унтрааж, бүх хогоо авч явсан эсэхээ"
+            ],
+            "correct": 1,
+            "explain": "Түймэр болон бохирдлоос сэргийлнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "8.6.1.2",
+        "type": "match",
+        "text": "10. [8.6.1.2 • Харгалзуулах] Ус, агаарын бохирдлоос сэргийлэх 4 нөхцөл байдалд тохирох зөв шийдлийг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Өвлийн утаа ихтэй өглөө сургууль руу явах",
+            "right": "PM2.5 шүүлтүүртэй маск зүүх, ам хамраа хамгаалах"
+          },
+          {
+            "left": "Ангийн дахин боловсруулах цаас, хуванцар сав",
+            "right": "Цэвэрлээд тусгай ангиллын хогийн саванд хийх"
+          },
+          {
+            "left": "Ашиглахаа больсон гар утасны цэнэглэгч, батарей",
+            "right": "Аюултай хог хаягдал хүлээн авах цэгт тушаах"
+          },
+          {
+            "left": "Зүлэг, тасалгааны цэцэг услах ус",
+            "right": "Борооны ус эсвэл гар угаасан саарал ус ашиглах"
+          }
+        ],
+        "explain": "Ахуйн жижиг сонголт бүр агаар, ус, хөрсийг бохирдохоос урьдчилан сэргийлнэ.",
+        "inlineTheory": {
+          "title": "Өдөр тутмын зөв сонголт",
+          "content": "Ангилах → <b>Боловсруулалт руу</b>; Саарал ус → <b>Цэцэг услахад</b>; Батарей → <b>Тусгай цэгт</b>."
+        },
+        "remediation": [
+          {
+            "q": "Дахин боловсруулах хуванцар савыг саванд хийхийн өмнө яах нь зүйтэй вэ?",
+            "opts": [
+              "Шингэнийг нь асгаж зайлаад шахаж жижиглэх",
+              "Бохир хэвээр нь хаях"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр, шахсан савыг боловсруулахад хялбар."
+          },
+          {
+            "q": "Даавуун маск нь нарийн тоосонцор (PM2.5)-ийг бүрэн шүүж чадах уу?",
+            "opts": [
+              "Үгүй, N95/KF94 зэрэг шүүлтүүртэй маск илүү сайн шүүнэ",
+              "Тийм, 100% шүүнэ"
+            ],
+            "correct": 0,
+            "explain": "PM2.5 маш жижиг тул тусгай шүүлтүүр хэрэгтэй."
+          },
+          {
+            "q": "Хогоо ангилах нь хогийн цэгийн хэмжээнд яаж нөлөөлөх вэ?",
+            "opts": [
+              "Ихэсгэнэ",
+              "Булагдах хогийн хэмжээг эрс багасгана"
+            ],
+            "correct": 1,
+            "explain": "Дахин боловсруулах зүйлс хаягдахгүй."
+          },
+          {
+            "q": "Зуны аадар борооны усыг торхонд тосож авбал юунд ашиглаж болох вэ?",
+            "opts": [
+              "Ногоон байгууламж, цэцэг услахад",
+              "Юунд ч ашиглахгүй"
+            ],
+            "correct": 0,
+            "explain": "Борооны ус ургамалд маш сайн."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "11. [8.6.1.2 • Сонгох] 8-р ангийн сурагчид «Хуванцаргүй өдөр» аян зохион байгуулжээ. Энэ аян ямар бохирдлоос урьдчилан сэргийлэх вэ?",
+        "options": [
+          "Нэг удаагийн хуванцар хогийг багасгаж, хөрс, усны механик бохирдол болон микропластик үүсэхээс сэргийлнэ",
+          "Ямар ч бохирдлоос сэргийлэхгүй",
+          "Зөвхөн хүчиллэг бороог зогсооно",
+          "Цахилгааны хүчдэлийг нэмэгдүүлнэ"
+        ],
+        "correct": 0,
+        "explain": "Нэг удаагийн аяга, соруул, гялгар уутнаас татгалзаж олон удаагийн усны сав, даавуун тор хэрэглэснээр хуванцар хог болон микропластикийн бохирдлоос сэргийлдэг.",
+        "inlineTheory": {
+          "title": "Микропластик ба Сэргийлэлт",
+          "content": "Хуванцар наранд бутарч <b>микропластик (&lt;5 мм)</b> болж ус, загас, хүнсээр дамжин хүний биед ордог. Олон удаагийн сав хэрэглэх нь хамгийн зөв сэргийлэлт."
+        },
+        "remediation": [
+          {
+            "q": "Нэг удаагийн хуванцар савыг орлуулах хамгийн сайн сонголт юу вэ?",
+            "opts": [
+              "Өдөр бүр 3 савтай ус авах",
+              "Өөрийн олон удаагийн усны сав (ган, шил) авч явах"
+            ],
+            "correct": 1,
+            "explain": "Олон удаагийн сав хог гаргахгүй."
+          },
+          {
+            "q": "Микропластик гэж юу вэ?",
+            "opts": [
+              "Хуванцар бутарч үүссэн 5 мм-ээс жижиг хэсгүүд",
+              "Шинэ төрлийн бордоо"
+            ],
+            "correct": 0,
+            "explain": "Ус, хөрсөнд шингэдэг жижиг хуванцар."
+          },
+          {
+            "q": "Сургуулийн цайны газарт нэг удаагийн халбага, аяганы оронд юу хэрэглэх нь зөв бэ?",
+            "opts": [
+              "Угааж дахин хэрэглэдэг шаазан, ган хэрэгсэл",
+              "Илүү зузаан хуванцар"
+            ],
+            "correct": 0,
+            "explain": "Хог хаягдал үүсэхгүй."
+          },
+          {
+            "q": "Хуванцар савны ёроолд байх 1–7 гэсэн гурвалжин тэмдэг юу заадаг вэ?",
+            "opts": [
+              "Савны үнэ",
+              "Хуванцарын төрөл ба дахин боловсруулах код"
+            ],
+            "correct": 1,
+            "explain": "Дахин боловсруулалтад ангилах код."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "12. [8.6.1.2 • Сонгох] Гэр хороололд амьдардаг айл зуухныхаа утаа, үнсийг багасгаж, угаарын хийн эрсдэлээс сэргийлэхийн тулд ямар дараалал баримтлах ёстой вэ?",
+        "options": [
+          "Гал дүрэлзэж байхад яндангийн хаалтыг бүрэн хаах",
+          "Хамгийн түрүүнд түлшээ ноцоохдоо дээрээс нь галлаж, яндангаа тогтмол хөөлж, агаар орох хаалтыг бүрэн хаахгүй байх",
+          "Түлшийг усаар норгож шатаах",
+          "Доороос нь их утаа гаргаж галлах"
+        ],
+        "correct": 1,
+        "explain": "Дээрээс нь галлах (top-down ignition) арга нь доороос гарсан дэгдэмхий утааг дөл дундуур шатаадаг тул утааг 50% хүртэл бууруулдаг. Мөн яндангийн хаалтыг хаахгүй байх нь CO-оос сэргийлнэ.",
+        "inlineTheory": {
+          "title": "Утаагүй зөв галлагаа",
+          "content": "<b>Дээрээс галлах:</b> Том нүүрс доор → жижиг түлш ба мод дээр нь. Дөл дээрээс асаж доороос хөөрөх утааг давхар шатаана!"
+        },
+        "remediation": [
+          {
+            "q": "Яндангийн сойлт (хаалт)-ыг гал асаж байхад хаавал ямар аюултай вэ?",
+            "opts": [
+              "Дулаан хадгалагдаж аюулгүй болно",
+              "Агаар орохгүй болж гэрт угаарын хий (CO) хуримтлагдана"
+            ],
+            "correct": 1,
+            "explain": "Хэзээ ч бүрэн хааж болохгүй."
+          },
+          {
+            "q": "Чийгтэй, нойтон түлш түлэхэд утаа яагаад ихэсдэг вэ?",
+            "opts": [
+              "Ус ууршихад дулаан алдагдаж дутуу шаталт явагддаг тул",
+              "Илүү сайн шатдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Хуурай түлш цэвэр шатдаг."
+          },
+          {
+            "q": "Яндангаа хөөлөхгүй удвал юу болох вэ?",
+            "opts": [
+              "Илүү сайн татна",
+              "Хөө тортог бөглөрч таталт муудан утаа гэр лүү цохино"
+            ],
+            "correct": 1,
+            "explain": "Янданг тогтмол цэвэрлэх ёстой."
+          },
+          {
+            "q": "Дээрээс нь галлахын гол давуу тал юу вэ?",
+            "opts": [
+              "Утаа, тоосонцорыг багасгаж түлш хэмнэнэ",
+              "Илүү их хөө гаргана"
+            ],
+            "correct": 0,
+            "explain": "Дэгдэмхий бодис бүрэн шатдаг."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Баримтаар илрүүлэх ба Бууруулах",
+    "title": "III түвшин: Хоёрдогч эх сурвалжаар бохирдлыг илрүүлэх ба Бохирдлыг бууруулах",
+    "criteria": "Шалгуур (8.6.1.1-III, 8.6.1.2-III): Бохирдолд нөлөөлж буй хүчин зүйлийг хоёрдогч эх сурвалж, бодит баримтаар илрүүлэх; Бохирдлыг бууруулах хувь хүн, ангийн арга хэмжээг дэвшүүлэх.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "1. [8.6.1.1 • Сонгох] Хоёрдогч эх сурвалжийн (ЦУОШГ-ын хэмжилт) графикаас харахад 1-р сард PM2.5 хамгийн өндөр (185 мкг/м³), харин 7-р сард хамгийн бага (18 мкг/м³) байна. Энэ баримт ямар хүчин зүйл ГОЛ нөлөөтэйг илрүүлж байна вэ?",
+        "svg": "<svg viewBox=\"0 0 360 110\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <line x1=\"40\" y1=\"90\" x2=\"340\" y2=\"90\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n                  <rect x=\"60\" y=\"18\" width=\"38\" height=\"72\" fill=\"#e11d48\" rx=\"3\"/><text x=\"79\" y=\"13\" text-anchor=\"middle\" fill=\"#fda4af\" font-size=\"9\" font-weight=\"bold\">185</text><text x=\"79\" y=\"103\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">1-р сар</text>\n                  <rect x=\"130\" y=\"48\" width=\"38\" height=\"42\" fill=\"#f59e0b\" rx=\"3\"/><text x=\"149\" y=\"43\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"9\" font-weight=\"bold\">95</text><text x=\"149\" y=\"103\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">4-р сар</text>\n                  <rect x=\"200\" y=\"81\" width=\"38\" height=\"9\" fill=\"#10b981\" rx=\"3\"/><text x=\"219\" y=\"76\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"9\" font-weight=\"bold\">18</text><text x=\"219\" y=\"103\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">7-р сар</text>\n                  <rect x=\"270\" y=\"34\" width=\"38\" height=\"56\" fill=\"#f97316\" rx=\"3\"/><text x=\"289\" y=\"29\" text-anchor=\"middle\" fill=\"#fdba74\" font-size=\"9\" font-weight=\"bold\">140</text><text x=\"289\" y=\"103\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">11-р сар</text>\n                  <line x1=\"40\" y1=\"78\" x2=\"340\" y2=\"78\" stroke=\"#38bdf8\" stroke-dasharray=\"3 3\"/><text x=\"338\" y=\"74\" text-anchor=\"end\" fill=\"#38bdf8\" font-size=\"8\">ДЭМБ зөвлөмж</text>\n                </svg>",
+        "options": [
+          "Зуны амралтын авто замын хөдөлгөөн",
+          "Зуны бороо ба ургамлын цэцэгжилт",
+          "Далайн түрлэг ба газар хөдлөлт",
+          "Өвлийн халаалтын зорилгоор түлш (нүүрс) шатаах хүчин зүйл"
+        ],
+        "correct": 3,
+        "explain": "Хэрэв авто машин цорын ганц шалтгаан байсан бол 7-р сард ч өндөр байх байсан. Өвлийн саруудад (11, 1-р сар) огцом өсөж байгаа нь халаалтын галлагаа гол хүчин зүйл болохыг батална.",
+        "inlineTheory": {
+          "title": "Өгөгдлөөр эх үүсвэрийг илрүүлэх",
+          "content": "Өвөл ба зуны хэмжилтийг харьцуулахад <b>зөвхөн хүйтний улиралд огцом өсөж буй</b> үзүүлэлт нь халаалт, түлш шаталттай шууд холбоотой байдаг."
+        },
+        "remediation": [
+          {
+            "q": "Графикаас харахад аль сард агаар ДЭМБ-ын зөвлөмжөөс бага буюу цэвэр байна вэ?",
+            "opts": [
+              "1-р сард (185 мкг/м³)",
+              "7-р сард (18 мкг/м³)"
+            ],
+            "correct": 1,
+            "explain": "Зуны сард галлагаа байхгүй тул цэвэр."
+          },
+          {
+            "q": "4-р сард PM2.5 яагаад 7-р сараас өндөр (95) гарсан бэ?",
+            "opts": [
+              "Халаалт дуусаагүй дээр хаврын салхи, тоосжилт нэмэгддэг тул",
+              "Хүмүүс цанаар гулгадаг тул"
+            ],
+            "correct": 0,
+            "explain": "Халаалт + хаврын тоосжилт."
+          },
+          {
+            "q": "1-р сарын PM2.5 нь 7-р сараас ойролцоогоор хэд дахин их байна вэ?",
+            "opts": [
+              "2 дахин бага",
+              "10 дахин их"
+            ],
+            "correct": 1,
+            "explain": "185 / 18 ≈ 10.3 дахин."
+          },
+          {
+            "q": "Энэ графикийг хараад агаарыг сайжруулахын тулд аль улирлын шийдэлд голчлон анхаарах ёстой вэ?",
+            "opts": [
+              "Зөвхөн 7-р сарын бороонд",
+              "Өвлийн халаалт, дулаалга ба цэвэр түлшинд"
+            ],
+            "correct": 1,
+            "explain": "Хамгийн их бохирдол өвөл үүсэж байна."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "8.6.1.1",
+        "type": "fill",
+        "text": "2. [8.6.1.1 • Нөхөх] Голын 3 цэгээс авсан усны шинжилгээний хүснэгтийг ашиглан бохирдлын эх үүсвэрийг илрүүлнэ үү.",
+        "svg": "<div class=\"overflow-x-auto\"><table class=\"w-full text-xs text-center border border-slate-300 rounded-lg bg-white\">\n                  <tr class=\"bg-slate-800 text-white\"><th class=\"p-1.5\">Цэг</th><th>pH</th><th>Нитрат (мг/л)</th><th>Ууссан O₂ (мг/л)</th></tr>\n                  <tr><td class=\"p-1.5 font-bold\">А (Эх)</td><td>7.2</td><td>1.5</td><td>9.8</td></tr>\n                  <tr class=\"bg-amber-50\"><td class=\"p-1.5 font-bold\">Б (Тариалангийн дэргэд)</td><td>7.4</td><td class=\"font-bold text-rose-700\">48.0</td><td>5.2</td></tr>\n                  <tr class=\"bg-rose-50\"><td class=\"p-1.5 font-bold\">В (Уурхайн хаягдлын доор)</td><td class=\"font-bold text-rose-700\">3.6</td><td>2.0</td><td>6.5</td></tr>\n                </table></div>",
+        "segments": [
+          "1) Б цэгт нитрат 48.0 мг/л болж огцом өссөн нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "цэвэр озон",
+              "азотын бордоо, малын хаягдал",
+              "мөс хайлсан ус"
+            ],
+            "correct": "азотын бордоо, малын хаягдал"
+          },
+          " урсаж орсныг харуулна.<br>2) В цэгт усны pH 3.6 болсон нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "шохойн чулуу",
+              "хүчиллэг уурхайн хаягдал",
+              "савангийн хөөс"
+            ],
+            "correct": "хүчиллэг уурхайн хаягдал"
+          },
+          " цутгасныг илтгэнэ.<br>3) Хамгийн цэвэр, хүчилтөрөгчөөр баялаг цэг нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "А цэг",
+              "В цэг",
+              "Б цэг"
+            ],
+            "correct": "А цэг"
+          },
+          " байна."
+        ],
+        "explain": "Нитрат огцом өсөх нь бордоо/мал аж ахуйн урсацыг, харин pH 3.6 (хүчиллэг) болох нь хүчиллэг уурхайн/үйлдвэрийн хаягдлыг батална.",
+        "inlineTheory": {
+          "title": "Усны химийн үзүүлэлтийг унших",
+          "content": "• <b>Цэвэр гол:</b> pH 6.5–8.0, DO &gt; 8 мг/л, нитрат &lt; 10 мг/л.<br>• <b>Нитрат их:</b> Бордоо/бохир.<br>• <b>pH бага (&lt;5):</b> Хүчиллэг хаягдал."
+        },
+        "remediation": [
+          {
+            "q": "Б цэгт ууссан хүчилтөрөгч (DO) яагаад 9.8-аас 5.2 болж буурсан бэ?",
+            "opts": [
+              "Ус хэт хүйтэн болсон тул",
+              "Нитрат ихэссэнээс замаг, нян үржиж хүчилтөрөгчийг зарцуулсан тул"
+            ],
+            "correct": 1,
+            "explain": "Эвтрофикаци хүчилтөрөгчийг шавхдаг."
+          },
+          {
+            "q": "pH = 3.6 гэдэг нь ямар орчин бэ?",
+            "opts": [
+              "Хүчиллэг орчин",
+              "Хүчтэй шүлтлэг"
+            ],
+            "correct": 0,
+            "explain": "pH < 7 бол хүчиллэг."
+          },
+          {
+            "q": "А цэг дэх pH = 7.2 нь ундны усны стандартад нийцэх үү?",
+            "opts": [
+              "Тийм, саармаг цэвэр ус",
+              "Үгүй, хэт хүчиллэг"
+            ],
+            "correct": 0,
+            "explain": "6.5–8.5 бол хэвийн."
+          },
+          {
+            "q": "В цэгийн хүчиллэг усыг саармагжуулахад ямар бодис ашиглаж болох вэ?",
+            "opts": [
+              "Давсны хүчил",
+              "Шохойн чулуу (кальцийн карбонат)"
+            ],
+            "correct": 1,
+            "explain": "Карбонат/шүлт хүчлийг саармагжуулна."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "3. [8.6.1.1 • Сонгох] Хотын хэмжилтийн тайланд: «Ням гарагт буюу амралтын өдөр PM2.5 хэвээр байсан ч NO₂ ба CO-ийн концентрац ажлын өдрөөс 40% буурсан» гэж бичжээ. Энэ баримт юуг илрүүлж байна вэ?",
+        "options": [
+          "Агаарт ямар ч хий байдаггүй",
+          "Нар амралтын өдөр гардаггүй",
+          "NO₂ болон CO-ийн гол эх үүсвэрийн томоохон хэсэг нь ажлын өдрийн авто тээврийн хөдөлгөөн болохыг",
+          "Өвөл бүх зуух Ням гарагт унтардаг"
+        ],
+        "correct": 2,
+        "explain": "Ажлын өдрүүдэд замын хөдөлгөөн, түгжрэл их байдаг тул NO₂ болон CO өндөр гарч, амралтын өдөр хөдөлгөөн сийрэгжихэд буурч байна.",
+        "inlineTheory": {
+          "title": "Замын хөдөлгөөний ул мөр",
+          "content": "<b>NO₂ ба CO</b> нь авто машины дотоод шаталтын хөдөлгүүрийн гол бүтээгдэхүүн тул ажлын өдрийн оргил ачааллын цагаар огцом ихэсдэг."
+        },
+        "remediation": [
+          {
+            "q": "Өдрийн ямар цагт төв замын дэргэдэх NO₂ ба CO хамгийн их байх вэ?",
+            "opts": [
+              "Өглөө 08–09, орой 17–19 цагийн түгжрэлийн үеэр",
+              "Шөнийн 03 цагт"
+            ],
+            "correct": 0,
+            "explain": "Түгжрэлтэй үед машины яндангаас хамгийн их хий гарна."
+          },
+          {
+            "q": "Яагаад Ням гарагт PM2.5 буураагүй байж болох вэ?",
+            "opts": [
+              "Машин өдөржин явдаг тул",
+              "Учир нь айлууд амралтын өдөр ч гэрээ халааж галладаг тул"
+            ],
+            "correct": 1,
+            "explain": "Халаалт өдөр бүр тасралтгүй явагдана."
+          },
+          {
+            "q": "NO₂ нь улаавтар хүрэн өнгөтэй, хурц үнэртэй хий мөн үү?",
+            "opts": [
+              "Тийм, агаарт шаргал хүрэн утаа (смог) үүсгэдэг",
+              "Үгүй, анхилуун үнэртэй"
+            ],
+            "correct": 0,
+            "explain": "Фотохимийн смогийн гол хий."
+          },
+          {
+            "q": "Хот дотор нийтийн тээврийн тусгай эгнээг хөгжүүлснээр аль хий илүү хурдан буурах вэ?",
+            "opts": [
+              "NO₂ ба CO",
+              "Азот N₂"
+            ],
+            "correct": 0,
+            "explain": "Хувийн машины түгжрэл багасна."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "8.6.1.1",
+        "type": "match",
+        "text": "4. [8.6.1.1 • Харгалзуулах] Бодит хэмжилтийн баримтыг тухайн бохирдлын шалтгаантай нь зөв харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Өвлийн салхигүй, хүйтэн шөнө утаа хөндийд тунаж концентрац 3 дахин өсөх",
+            "right": "Температурын инверс буюу хүйтэн агаар дээрээс дарах үзэгдэл"
+          },
+          {
+            "left": "Хот орчмын хөрсөнд хар тугалга (Pb) стандартаас давсан",
+            "right": "Авто машины хуучин түлш, аккумлятор, будаг, үйлдвэрийн хаягдал"
+          },
+          {
+            "left": "Голын мөс хайлсны дараа гэдэсний савханцар (E.coli) ихсэх",
+            "right": "Нүхэн жорлон, малын өтөг бууц шар усны үерээр урсах"
+          },
+          {
+            "left": "Цахилгаан станцын яндангийн орчимд SO₂ өндөр гарах",
+            "right": "Хүхрийн агууламжтай нүүрсний шаталт"
+          }
+        ],
+        "explain": "Температурын инверс нь утааг сарниулахгүй барьдаг бол шар усны үер нь хөрсний нянг гол руу урсгадаг.",
+        "inlineTheory": {
+          "title": "Температурын инверс ба Улирлын нөлөө",
+          "content": "<b>Инверс:</b> Хот хонхорт орших үед хүйтэн агаар доор, бүлээн агаар дээр тогтож утааг яг бүрхүүл шиг хаадаг (Улаанбаатарын өвлийн үзэгдэл)."
+        },
+        "remediation": [
+          {
+            "q": "Салхитай өдөр агаарын бохирдол яагаад буурдаг вэ?",
+            "opts": [
+              "Салхи утааг хөндийгөөс хөөж сарниулдаг тул",
+              "Утаа мөс болдог тул"
+            ],
+            "correct": 0,
+            "explain": "Агаарын урсгал бохирдуулагчийг шингэлнэ."
+          },
+          {
+            "q": "Хаврын шар усны үер нь ундны усны худагт ямар эрсдэл дагуулдаг вэ?",
+            "opts": [
+              "Гадаргын бохир, жорлонгийн нянг худаг руу оруулах",
+              "Усыг нэрж цэвэрлэх"
+            ],
+            "correct": 0,
+            "explain": "Шар усны үерээр нянгийн бохирдол ихэсдэг."
+          },
+          {
+            "q": "Хар тугалгатай бензинийг дэлхий даяар яагаад хориглосон бэ?",
+            "opts": [
+              "Машиныг хурдлуулдаг тул",
+              "Агаар, хөрсөнд хар тугалга хуримтлуулж хүүхдийн тархийг гэмтээдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Хар тугалга маш хортой хүнд металл."
+          },
+          {
+            "q": "Шингэрүүлэхгүйгээр SO₂-ийг станц дээр барих ямар арга байдаг вэ?",
+            "opts": [
+              "Яндангийн хийг шохойн чулуугаар шүүж хүхрийг барих",
+              "Янданг намсгах"
+            ],
+            "correct": 0,
+            "explain": "CaCO₃ + SO₂ урвалаар гипс болгон барьж болно."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "5. [8.6.1.1 • Сонгох] Эрүүл мэндийн судалгаагаар: «Хүүхдүүдийн цусан дахь хар тугалга (Pb) болон амьсгалын замын өвчлөл төв замаас 100 м дотор амьдардаг бүлэгт 2.2 дахин өндөр» гарчээ. Эндээс ямар хүчин зүйл нотлогдож байна вэ?",
+        "options": [
+          "Зөвхөн сургуулийн ширээний өнгө нөлөөлсөн нь",
+          "Авто замын хөдөлгөөн, яндангийн хий ба тоосонцор оршин суугчдын өвчлөлд шууд нөлөөлж буй нь",
+          "Хүүхдүүд хэт их ус уудаг нь",
+          "Цэцэрлэгт хүрээлэнгийн мод өвчин үүсгэсэн нь"
+        ],
+        "correct": 1,
+        "explain": "Замаас холдох тусам өвчлөл буурч, замын ойролцоо өндөр байгаа нь авто тээврийн бохирдлын нөлөөг харуулна.",
+        "inlineTheory": {
+          "title": "Орон зайн тархалт ба баримт",
+          "content": "Бохирдлын эх үүсвэрт (зам, үйлдвэр, уурхай) ойртох тусам бодис ба өвчлөл ихсэх нь <b>шалтгаан-үр дагаврын баттай нотолгоо</b> юм."
+        },
+        "remediation": [
+          {
+            "q": "Төв замаас хол, ойн захын хороололд яагаад амьсгалын замын өвчлөл бага байдаг вэ?",
+            "opts": [
+              "Хүүхдүүд огт амьсгалдаггүй тул",
+              "Агаарын тоосонцор, хорт хий бага, мод агаарыг шүүдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Цэвэр агаар дархлааг дэмжинэ."
+          },
+          {
+            "q": "Авто машины дугуй элэгдэхэд агаарт ямар тоосонцор гарах вэ?",
+            "opts": [
+              "Зөвхөн хүчилтөрөгч",
+              "Резин болон замын нарийн тоосонцор (PM10, PM2.5)"
+            ],
+            "correct": 1,
+            "explain": "Яндангаас гадна дугуй, тоормосны элэгдэл тоос үүсгэнэ."
+          },
+          {
+            "q": "Замын хажуугаар мод, бутны зурвас тарих нь сургуульд ямар тустай вэ?",
+            "opts": [
+              "Машиныг хурдлуулна",
+              "Тоосонцор болон дуу чимээг 30–50% хаана"
+            ],
+            "correct": 1,
+            "explain": "Ногоон зурвас шүүлтүүр болно."
+          },
+          {
+            "q": "Бодит судалгааны тоон баримтгүйгээр дүгнэлт хийх нь шинжлэх ухааны хувьд зөв үү?",
+            "opts": [
+              "Үгүй, заавал бодит хэмжилт, баримтад тулгуурлах ёстой",
+              "Тийм, таамгаар хэлж болно"
+            ],
+            "correct": 0,
+            "explain": "Шинжлэх ухаан баримтад тулгуурлана."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "6. [8.6.1.1 • Сонгох] Загасны аж ахуйн нууранд зун гэнэт ногоон замаг хэт их үржиж (ус ногоороод), 2 долоо хоногийн дараа олон загас амьсгалж чадахгүй үхжээ. Шинжилгээгээр фосфат ихэссэн байв. Шалтгааныг тогтооно уу.",
+        "options": [
+          "Загаснууд хэт их хүчилтөрөгчтэй усанд хордсон",
+          "Нуур руу цэвэр борооны ус орсон",
+          "Ойролцоох айл, угаалга эсвэл тариалангийн газраас фосфат/бордоо нууранд орж эвтрофикаци болсон",
+          "Өвөл болж нуур хөлдсөн"
+        ],
+        "correct": 2,
+        "explain": "Фосфат (угаалгын нунтаг, бордоо) усанд орсноор замаг хэт үржиж (эвтрофикаци), замаг үхэж ялзрах үед нянгууд ууссан хүчилтөрөгчийг (DO) барснаас загас үхдэг.",
+        "inlineTheory": {
+          "title": "Эвтрофикаци (Усны цэцэглэлт)",
+          "content": "Бордоо/фосфат → Замаг хэт үржих → Нарны гэрэл хаагдах → Замаг ялзрах → <b>Ууссан O₂ дуусаж загас үхэх</b>."
+        },
+        "remediation": [
+          {
+            "q": "Усанд фосфат, нитрат ихсэхэд ямар организм түрүүлж хэт үржих вэ?",
+            "opts": [
+              "Усны ногоон замаг",
+              "Чулуу"
+            ],
+            "correct": 0,
+            "explain": "Азот, фосфор нь ургамал, замгийн тэжээл."
+          },
+          {
+            "q": "Загас үхэх жинхэнэ шалтгаан нь юу вэ?",
+            "opts": [
+              "Усанд ууссан хүчилтөрөгч (DO) эрс багассан нь",
+              "Ус цэнхэр болсон нь"
+            ],
+            "correct": 0,
+            "explain": "Ялзралын нянгууд O₂-ийг хэрэглэж дуусгана."
+          },
+          {
+            "q": "Фосфатгүй угаалгын нунтаг сонгох нь усыг хамгаалах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, нуур цөөрмийн замагжилтаас сэргийлнэ"
+            ],
+            "correct": 1,
+            "explain": "Фосфатгүй бүтээгдэхүүн байгальд ээлтэй."
+          },
+          {
+            "q": "Энэ үзэгдлийг шинжлэх ухаанд юу гэж нэрлэдэг вэ?",
+            "opts": [
+              "Эвтрофикаци",
+              "Нэрэлт"
+            ],
+            "correct": 0,
+            "explain": "Шим тэжээлийн илүүдлээс үүдэх замагжилт."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "7. [8.6.1.2 • Сонгох] Сургууль дээр хог хаягдлын хэмжээг бодитоор БУУРУУЛАХЫН тулд анги хамт олон ямар системтэй арга хэмжээг хэрэгжүүлэх нь хамгийн үр дүнтэй вэ?",
+        "options": [
+          "Анги бүрд цаас, хуванцар, хөнгөн цагаан лааз ангилах 3 сав байрлуулж, дахин боловсруулах үйлдвэрт тогтмол тушаах гэрээ хийх",
+          "Сургуулийн ард хогоо нүх ухаж шатаах",
+          "Бүх сурагчийг өдөрт 2 гялгар уут авчрахыг шаардах",
+          "Зөвхөн самбар дээр зураг зураад бүх хогийг нэг саванд хийх"
+        ],
+        "correct": 0,
+        "explain": "Бодитоор бууруулахын тулд ангилаад зогсохгүй дахин боловсруулах цэгт тогтмол шилжүүлэх цикл үүсгэх хэрэгтэй.",
+        "inlineTheory": {
+          "title": "Бохирдлыг бууруулах ангийн төсөл",
+          "content": "Зөвхөн уриа лоозон бус, <b>хэмжигдэхүйц үр дүнтэй</b> (жилд хэдэн кг цаас/хуванцар цуглуулж тушаасан) арга хэмжээ бохирдлыг бууруулна."
+        },
+        "remediation": [
+          {
+            "q": "1 тонн хаягдал цаасыг дахин боловсруулахад ойролцоогоор хэдэн нас бие гүйцсэн мод аврагддаг вэ?",
+            "opts": [
+              "0 мод",
+              "~17 ширхэг мод"
+            ],
+            "correct": 1,
+            "explain": "Цаас дахин боловсруулах нь ойг хамгаална."
+          },
+          {
+            "q": "Хөнгөн цагаан ундааны лааз (Al)-ыг дахин хайлуулах нь хүдрээс гаргахаас хэдэн хувь бага эрчим хүч шаарддаг вэ?",
+            "opts": [
+              "95% бага эрчим хүч",
+              "2 дахин их"
+            ],
+            "correct": 0,
+            "explain": "Маш их цахилгаан (мөн ДЦС-ын утаа) хэмнэнэ."
+          },
+          {
+            "q": "Хуванцар савыг бусад хогтой хольж тословол дахин боловсруулахад ямар бэрхшээл гарах вэ?",
+            "opts": [
+              "Бохирдсон тул боловсруулах боломжгүй хаягдал болно",
+              "Илүү үнэтэй болно"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр ангилал чухал."
+          },
+          {
+            "q": "Ангиараа сар бүр тушаасан дахивараа жигнэж тэмдэглэх нь ямар ач холбогдолтой вэ?",
+            "opts": [
+              "Ямар ч хэрэггүй",
+              "Бохирдлыг хэрхэн бууруулснаа тоогоор хянаж урамшина"
+            ],
+            "correct": 1,
+            "explain": "Үр дүнгээ хэмжих боломжтой."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "8.6.1.2",
+        "type": "fill",
+        "text": "8. [8.6.1.2 • Нөхөх] Хот, суурин газрын агаарын бохирдлыг БУУРУУЛАХАД хувь хүн ба хамт олны оруулах хувь нэмрийг нөхнө үү.",
+        "segments": [
+          "1) Гэрийн хаалга, цонхонд ",
+          {
+            "blankId": 0,
+            "options": [
+              "резин жийргэвч ба дулаалга",
+              "төмөр хавтан",
+              "хүйтэн ус"
+            ],
+            "correct": "резин жийргэвч ба дулаалга"
+          },
+          " хийснээр түлшний хэрэглээг 20–30% бууруулна.<br>2) Сургуульд ирэхдээ боломжтой бол ",
+          {
+            "blankId": 1,
+            "options": [
+              "дизель генератор",
+              "тус бүр нэг том жийп",
+              "алхах, дугуй эсвэл нийтийн тээвэр"
+            ],
+            "correct": "алхах, дугуй эсвэл нийтийн тээвэр"
+          },
+          " сонгосноор нэг хүнд ногдох CO₂-ийг бууруулна.<br>3) Цахилгаан болон дулааныг хэмнэснээр ",
+          {
+            "blankId": 2,
+            "options": [
+              "борооны хэмжээг",
+              "дулааны станцын нүүрс шаталтыг",
+              "нарны гэрлийг"
+            ],
+            "correct": "дулааны станцын нүүрс шаталтыг"
+          },
+          " шууд бууруулна."
+        ],
+        "explain": "Дулаалга, нийтийн тээвэр, эрчим хүчний хэмнэлт нь иргэн бүрийн хийж чадах агаарын бохирдол бууруулах бодит арга хэмжээ юм.",
+        "inlineTheory": {
+          "title": "Нүүрстөрөгчийн мөрийг бууруулах",
+          "content": "Хувь хүний хэрэглээнээс ялгарах хүлэмжийн хийн хэмжээг <b>нүүрстөрөгчийн мөр (carbon footprint)</b> гэнэ. Үүнийг бууруулах нь бидний гарт бий."
+        },
+        "remediation": [
+          {
+            "q": "1 автобус дунджаар хэдэн суудлын машиныг орлож замын утааг бууруулдаг вэ?",
+            "opts": [
+              "1 машин",
+              "30–40 суудлын машин"
+            ],
+            "correct": 1,
+            "explain": "Нийтийн тээвэр түгжрэл ба утааг эрс багасгана."
+          },
+          {
+            "q": "Халаалтын паарны ард тугалган цаас (дулаан ойлгогч) наавал ямар нөлөөтэй вэ?",
+            "opts": [
+              "Өрөөг хөргөнө",
+              "Дулаан хана руу алдахгүй, өрөө рүү ойж дулаална"
+            ],
+            "correct": 1,
+            "explain": "Энгийн бөгөөд хямд дулаан хэмнэлтийн арга."
+          },
+          {
+            "q": "LED гэрэл нь энгийн улайсдаг чийдэнгээс хэд дахин бага цахилгаан хэрэглэдэг вэ?",
+            "opts": [
+              "5 дахин их",
+              "5–8 дахин бага"
+            ],
+            "correct": 1,
+            "explain": "LED чийдэн цахилгаан хэмнэнэ."
+          },
+          {
+            "q": "Өвлийн улиралд цонхгүй бүтээлгээр шөнө цонхоо хаах нь яагаад тустай вэ?",
+            "opts": [
+              "Шилээр алдах дулааныг багасгаж түлш хэмнэнэ",
+              "Харанхуй болгоно"
+            ],
+            "correct": 0,
+            "explain": "Шөнийн дулааны алдагдлыг бууруулна."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "9. [8.6.1.2 • Сонгох] Хувь хүн болон анги хамт олон гэр, сургуулийн УСНЫ БОХИРДОЛ ба ЗАРЦУУЛАЛТЫГ бууруулахын тулд аль аргыг хэрэгжүүлэх вэ?",
+        "options": [
+          "Тоосго усанд хийж усны хэмжээг нэмэгдүүлэх",
+          "Крантад ус хэмнэгч аэратор (шүршүүрийн толгой) суурилуулж, фосфатгүй эко угаалгын бодис хэрэглэх",
+          "Бохир усанд ашигласан ургамлын тосыг шууд асгах",
+          "Хувцсаа угаахдаа химийн цайруулагч их хэмжээгээр хийх"
+        ],
+        "correct": 1,
+        "explain": "Аэратор усны зарцуулалтыг 40–50% бууруулдаг бол фосфатгүй эко бодис бохир усан дахь химийн ачааллыг багасгадаг.",
+        "inlineTheory": {
+          "title": "Ахуйн бохир усыг хөнгөлөх",
+          "content": "• Аэратор → Усны урсцыг багасгана<br>• Эко угаалгын бодис → Фосфат, хлор бага<br>• Тосыг угаалтуур руу асгахгүй → Шугам бөглөрөхгүй, цэвэрлэх байгууламжид ачаалал бага."
+        },
+        "remediation": [
+          {
+            "q": "Хайруулын тавганд үлдсэн ургамлын тосыг угаалтуурт асгавал яах вэ?",
+            "opts": [
+              "Усыг цэвэрлэнэ",
+              "Шугам бөглөж, ус цэвэрлэх байгууламжид их бохирдол үүсгэнэ"
+            ],
+            "correct": 1,
+            "explain": "Цаасаар арчиж хогт хаях нь зөв."
+          },
+          {
+            "q": "Аэратор (хөөсрүүлэгч хошуу) усанд юу хольж хэмнэдэг вэ?",
+            "opts": [
+              "Агаар хольж даралтыг хадгалан усны зарцуулалтыг багасгана",
+              "Элс холино"
+            ],
+            "correct": 0,
+            "explain": "Ус-агаарын хольцоор бага ус зарцуулна."
+          },
+          {
+            "q": "Хугацаа нь дууссан эмийг 00-д урсгаж хаях нь зөв үү?",
+            "opts": [
+              "Буруу — цэвэрлэх байгууламж эм бэлдмэлийг бүрэн шүүж чаддаггүй тул гол руу орно",
+              "Зөв"
+            ],
+            "correct": 0,
+            "explain": "Тусгай хогийн цэгт өгөх ёстой."
+          },
+          {
+            "q": "Борооны усыг сургуулийн ногоон байгууламжид ашиглах нь ямар ашигтай вэ?",
+            "opts": [
+              "Цэвэр усны шугамын ачааллыг бууруулна",
+              "Цэцгийг хатаана"
+            ],
+            "correct": 0,
+            "explain": "Ундны усыг хэмнэнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "8.6.1.2",
+        "type": "match",
+        "text": "10. [8.6.1.2 • Харгалзуулах] Анги, сургууль болон өрхийн түвшинд бохирдлыг бууруулах 4 арга хэмжээг үр дүнтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Хүнсний ногооны хальсыг компост (ялзмаг) болгох",
+            "right": "Хогийн цэгт очих органик хог болон метан (CH₄) хийг бууруулна"
+          },
+          {
+            "left": "Өрхийн нүүрсний оронд халаалттай дулаан байшин/цахилгаанд шилжих",
+            "right": "Гэрийн болон орчны PM2.5, SO₂ бохирдлыг эрс бууруулна"
+          },
+          {
+            "left": "Ангийн сурагчид «Car-free day» буюу явган алхах өдөр хийх",
+            "right": "Тээврийн CO, NOₓ ялгарлыг бууруулж эрүүл дадал суулгана"
+          },
+          {
+            "left": "Голын эргийн бургас, модыг хамгаалж нэмж тарих",
+            "right": "Эргийн элэгдлийг зогсоож усны урсацыг тогтворжуулна"
+          }
+        ],
+        "explain": "Арга хэмжээ бүр тодорхой химийн бодис болон физик элэгдлийг бууруулах бодит үйлчилгээтэй.",
+        "inlineTheory": {
+          "title": "Компост ба Метан (CH₄)",
+          "content": "Хүнсний хаягдал хогийн цэгт агааргүй ялзрахад хүчтэй хүлэмжийн хий болох <b>метан (CH₄)</b> ялгардаг. Компост хийвэл шимтэй хөрс болно!"
+        },
+        "remediation": [
+          {
+            "q": "Компост гэж юу вэ?",
+            "opts": [
+              "Ургамал, хүнсний хаягдлыг агаартай орчинд ялзруулж гаргасан байгалийн бордоо",
+              "Химийн хорт бодис"
+            ],
+            "correct": 0,
+            "explain": "Хөрсийг тэжээгч органик бордоо."
+          },
+          {
+            "q": "Голын эргийн бургас ямар үүрэгтэй вэ?",
+            "opts": [
+              "Усыг ууршихаас хамгаалж, эргийн хөрсийг үндсээрээ барина",
+              "Усыг соруулж ширгээнэ"
+            ],
+            "correct": 0,
+            "explain": "Бургас голын хамгаалагч."
+          },
+          {
+            "q": "Хогийн цэгт хүнсний хог дарагдаж агааргүй ялзрахад ямар шатамхай хий үүсдэг вэ?",
+            "opts": [
+              "Метан (CH₄)",
+              "Хүчилтөрөгч (O₂)"
+            ],
+            "correct": 0,
+            "explain": "Хогийн цэгээс метан ялгарч түймэр гарах эрсдэлтэй."
+          },
+          {
+            "q": "«Явган алхах өдөр» аяныг зөвхөн нэг анги биш бүх сургуулиар хийвэл яах вэ?",
+            "opts": [
+              "Утаа ихэснэ",
+              "Сургуулийн орчны замын түгжрэл, утаа мэдэгдэхүйц буурна"
+            ],
+            "correct": 1,
+            "explain": "Олон машин зэрэг зогсохгүй болно."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "11. [8.6.1.2 • Сонгох] 8-р ангийнхан сургуулийнхаа утаа ба усны бохирдлыг бууруулах төсөл бичиж байна. Аль төлөвлөгөө нь ХАМГИЙН БОДИТ, ШИНЖЛЭХ УХААНЫ ҮНДЭСТЭЙ вэ?",
+        "options": [
+          "Сургуулийн хашаанд хуванцар хог шатаах зуух барих",
+          "Бүх сурагчийг 1 сар сургуульд ирүүлэхгүй байх",
+          "Зөвхөн усаа хэмнээд бусдыг тоохгүй байх",
+          "1) Эхлээд анги тус бүрийн хог, усны хэрэглээг хэмжих → 2) Ангилах сав, ус хэмнэгч тавих → 3) 1 сарын дараа бууралтыг хувиар тооцох"
+        ],
+        "correct": 3,
+        "explain": "Шинжлэх ухааны аргаар эхлээд суурь хэмжилт авч, арга хэмжээ хэрэгжүүлсний дараа дахин хэмжиж үр дүнг баталгаажуулах нь хамгийн бодит хандлага юм.",
+        "inlineTheory": {
+          "title": "Төслийн 3 алхам",
+          "content": "<b>1. Суурь хэмжилт (Баримт) → 2. Бодит шийдэл хэрэгжүүлэх → 3. Дахин хэмжиж үр дүнг үнэлэх</b>."
+        },
+        "remediation": [
+          {
+            "q": "Төслийн эхэнд суурь хэмжилт (жишээ нь 1 долоо хоногийн хогны жин) авах нь ямар хэрэгтэй вэ?",
+            "opts": [
+              "Дараа нь хэдэн хувь буурсныг харьцуулахын тулд",
+              "Ямар ч хэрэггүй"
+            ],
+            "correct": 0,
+            "explain": "Хэмжээгүй бол үр дүнг нотлох боломжгүй."
+          },
+          {
+            "q": "Хэрэв сарын дараа хог 35% буурсан байвал энэ нь юуг харуулах вэ?",
+            "opts": [
+              "Авсан арга хэмжээ амжилттай хэрэгжсэнийг",
+              "Ажил бүтэлгүйтсэнийг"
+            ],
+            "correct": 0,
+            "explain": "Тоон баримт амжилтыг батална."
+          },
+          {
+            "q": "Сургуулийн гадна талд 10 мод тарьсан ч услахгүй орхивол яах вэ?",
+            "opts": [
+              "Хатаж үхэх тул арчилгааны хуваарь гаргах ёстой",
+              "Өөрөө ойн төгөл болно"
+            ],
+            "correct": 0,
+            "explain": "Тарих нь эхлэл, арчлах нь үр дүн."
+          },
+          {
+            "q": "Төслийн үр дүнг бусад анги, эцэг эхчүүдэд танилцуулах нь зөв үү?",
+            "opts": [
+              "Үгүй, нуух ёстой",
+              "Тийм, сайн туршлагыг түгээн дэлгэрүүлнэ"
+            ],
+            "correct": 1,
+            "explain": "Сайн жишиг нийгэмд хурдан тархдаг."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "12. [8.6.1.2 • Сонгох] Дэлгүүрээс хүнс, бараа худалдаж авахдаа бохирдлыг бууруулах «Ногоон хэрэглэгч»-ийн сонголт аль нь вэ?",
+        "options": [
+          "Өөр хотоос онгоцоор авчирсан жижиг савлагаатай ус авах",
+          "Орон нутагт үйлдвэрлэсэн (тээврийн утаа бага), дахин боловсруулах савлагаатай, илүү бат бөх бараа сонгох",
+          "Нэг удаа хэрэглээд хаях хямд хуванцар хэрэгсэл авах",
+          "Хамгийн олон давхар гялгар уутанд боосон бараа авах"
+        ],
+        "correct": 1,
+        "explain": "Орон нутгийн бүтээгдэхүүн тээврийн CO₂-ийг багасгадаг, дахин боловсруулах савлагаа болон удаан эдэлгээтэй бараа хог хаягдлыг бууруулна.",
+        "inlineTheory": {
+          "title": "Ногоон хэрэглээ",
+          "content": "Худалдан авалт бүр санал өгөлт юм: <b>Бага савлагаа + Орон нутгийн үйлдвэрлэл + Удаан эдэлгээ</b>."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад орон нутгийн сүү, хүнсийг сонгох нь агаарт тустай вэ?",
+            "opts": [
+              "Орон нутгийнх амтгүй тул",
+              "Олон мянган км ачааны машинаар тээвэрлэх утаа (CO₂) гарахгүй тул"
+            ],
+            "correct": 1,
+            "explain": "Тээврийн зай богино тул түлш бага шатна."
+          },
+          {
+            "q": "Жижиг 10 ширхэг савласан уутны оронд 1 том савлагаа авах нь ямар ашигтай вэ?",
+            "opts": [
+              "Илүү их хог гаргана",
+              "Хуванцар савлагааны хог хаягдлыг эрс багасгана"
+            ],
+            "correct": 1,
+            "explain": "Савлагааны хаягдал багасна."
+          },
+          {
+            "q": "Синтетик (полиэстер) хувцас угаах бүрд усанд юу ордог вэ?",
+            "opts": [
+              "Микропластик ширхэгүүд",
+              "Төмрийн хадаас"
+            ],
+            "correct": 0,
+            "explain": "Байгалийн даавуу (хөвөн, ноос) илүү ээлтэй."
+          },
+          {
+            "q": "Хэрэггүй болсон ном, хувцсаа хаяхын оронд юу хийж болох вэ?",
+            "opts": [
+              "Шууд шатаах",
+              "Бусдад хандивлах эсвэл солилцох"
+            ],
+            "correct": 1,
+            "explain": "Reuse буюу дахин ашиглалт."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Экологи/Эрүүл мэнд ба Мэтгэлцээн",
+    "title": "IV түвшин: Экологи, эрүүл мэндийн нөлөөг тодорхойлох ба Мэтгэлцээн",
+    "criteria": "Шалгуур (8.6.1.1-IV, 8.6.1.2-IV): Бохирдлын экологи ба эрүүл мэндэд үзүүлэх нөлөөг баримтаар тодорхойлох; «Ус, агаарын бохирдол ба бидний хувь нэмэр» сэдвээр мэтгэлцэх.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "1. [8.6.1.1 • Сонгох] Хүчиллэг бороо (`SO₂ + H₂O + O₂ → H₂SO₄`) нь экологийн тэнцвэрт байдалд хэрхэн НӨЛӨӨЛДӨГ вэ? (Зургийг шинжилнэ үү)",
+        "svg": "<svg viewBox=\"0 0 360 100\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"18\" y=\"54\" width=\"38\" height=\"34\" fill=\"#475569\"/>\n                  <path d=\"M26,54 L26,28 L34,28 L34,54\" fill=\"#64748b\"/>\n                  <text x=\"54\" y=\"24\" fill=\"#fda4af\" font-size=\"9.5\" font-weight=\"bold\">SO₂, NOₓ ↑</text>\n                  <ellipse cx=\"165\" cy=\"26\" rx=\"48\" ry=\"16\" fill=\"#64748b\"/>\n                  <text x=\"165\" y=\"29\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"9\" font-weight=\"bold\">H₂SO₄ / HNO₃ (pH &lt; 5.6)</text>\n                  <line x1=\"140\" y1=\"45\" x2=\"132\" y2=\"70\" stroke=\"#fb7185\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n                  <line x1=\"168\" y1=\"45\" x2=\"160\" y2=\"70\" stroke=\"#fb7185\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n                  <line x1=\"195\" y1=\"45\" x2=\"187\" y2=\"70\" stroke=\"#fb7185\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n                  <text x=\"242\" y=\"56\" fill=\"#cbd5e1\" font-size=\"9\">🌲 Ой хатах, хөрс исэлдэх</text>\n                  <text x=\"242\" y=\"73\" fill=\"#38bdf8\" font-size=\"9\">🐟 Нуурын pH унаж загас үхэх</text>\n                  <text x=\"242\" y=\"90\" fill=\"#fde68a\" font-size=\"9\">🏛️ Гантиг хөшөө идэгдэх</text>\n                </svg>",
+        "options": [
+          "Зөвхөн шилэн савыг хайлуулна",
+          "Агаарын температурыг -50 °C болгоно",
+          "Зөвхөн ургамлыг илүү хурдан ургуулна",
+          "Хөрсний шимт эрдсийг угааж ой мод хатаах, нуурын усыг хүчиллэгжүүлэн загас устгах, шохойн чулуун барилгыг идэх"
+        ],
+        "correct": 3,
+        "explain": "Хүчиллэг бороо нь усны pH-ийг 4.5-аас доош унагаж загас, усны амьтдыг устгах, хөрснөөс кальци, магнийг угааж ойг хатаах, карбонатын барилга хөшөөг зэврүүлэх сөрөг нөлөөтэй.",
+        "inlineTheory": {
+          "title": "Хүчиллэг борооны экологийн гинжин нөлөө",
+          "content": "<b>Ус:</b> Загасны өндөг, жараахай үхнэ.<br><b>Хөрс:</b> Хөнгөн цагаан уусаж үндэс гэмтээнэ.<br><b>Барилга:</b> CaCO₃ + H₂SO₄ → элэгдэнэ."
+        },
+        "remediation": [
+          {
+            "q": "Шохойн чулуу, гантигаар хийсэн хөшөө хүчиллэг бороонд яагаад элэгддэг вэ?",
+            "opts": [
+              "Нар хайлуулдаг тул",
+              "Карбонат (CaCO₃) хүчилтэй урвалд орж уусдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Карбонат + Хүчил → Давс + Ус + CO₂."
+          },
+          {
+            "q": "Хүчиллэг бороонд өртсөн нуурын усны pH хэд орчим болбол загас амьдарч чадахгүй болох вэ?",
+            "opts": [
+              "pH < 4.5–5.0",
+              "pH = 7.0"
+            ],
+            "correct": 0,
+            "explain": "Хэт хүчиллэг орчинд усны амьтан тэсэхгүй."
+          },
+          {
+            "q": "Хүчиллэг бороо зөвхөн үйлдвэрийн яг дээр унадаг уу?",
+            "opts": [
+              "Тийм, 10 м дотор",
+              "Үгүй, салхиар хэдэн зуун км туугдаж өөр бүс нутагт ордог"
+            ],
+            "correct": 1,
+            "explain": "Бохирдол хил хязгааргүй тархдаг."
+          },
+          {
+            "q": "Хөрсийг хүчиллэгжсэнээс хамгаалахад тариаланчид юу цацдаг вэ?",
+            "opts": [
+              "Хүхрийн хүчил",
+              "Шохойн чулууны нунтаг (саармагжуулагч)"
+            ],
+            "correct": 1,
+            "explain": "CaCO₃ хөрсний хүчлийг саармагжуулна."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "8.6.1.1",
+        "type": "fill",
+        "text": "2. [8.6.1.1 • Нөхөх] Хүний эрүүл мэнд болон дэлхийн уур амьсгалд бохирдуулагч бодисуудын үзүүлэх нөлөөг хоёрдогч эх сурвалжид тулгуурлан нөхнө үү.",
+        "segments": [
+          "1) ",
+          {
+            "blankId": 0,
+            "options": [
+              "PM2.5 нарийн тоосонцор",
+              "Кальцийн ион",
+              "Азот (N₂)"
+            ],
+            "correct": "PM2.5 нарийн тоосонцор"
+          },
+          " нь уушгины цулцангаар дамжин цусанд орж, зүрх судас, амьсгалын замын архаг өвчин үүсгэдэг.<br>2) ",
+          {
+            "blankId": 1,
+            "options": [
+              "Хүчилтөрөгч (O₂)",
+              "CO₂ ба CH₄ (хүлэмжийн хий)",
+              "Гели (He)"
+            ],
+            "correct": "CO₂ ба CH₄ (хүлэмжийн хий)"
+          },
+          " ихэссэнээр дэлхийн дулаарал, цөлжилт, ган зуд эрчимждэг.<br>3) ",
+          {
+            "blankId": 2,
+            "options": [
+              "Озоны давхарга цоорох (CFC хий)",
+              "Хөлдөх үзэгдэл",
+              "Саармагжих урвал"
+            ],
+            "correct": "Озоны давхарга цоорох (CFC хий)"
+          },
+          " нь хэт ягаан туяаг (UV) нэвтрүүлж арьсны өвчлөл нэмэгдүүлдэг."
+        ],
+        "explain": "PM2.5 зүрх-уушгинд, хүлэмжийн хий уур амьсгалд, CFC (фреон) озоны давхаргад ноцтой хохирол учруулдаг.",
+        "inlineTheory": {
+          "title": "Эрүүл мэнд ба Дэлхийн экологи",
+          "content": "• <b>PM2.5:</b> Цусны эргэлтэд орно (зүрх, уушги, ураг).<br>• <b>CO₂, CH₄:</b> Хүлэмжийн хий → дэлхийн дулаарал.<br>• <b>CFC:</b> Озоны (O₃) хамгаалах давхаргыг задална."
+        },
+        "remediation": [
+          {
+            "q": "Хүний хамар, хоолойн үсэрхэг бүрхүүл ямар хэмжээтэй тоосыг саатуулж чадахгүй уушгинд алддаг вэ?",
+            "opts": [
+              "PM2.5 ба түүнээс жижиг хэт нарийн тоосонцор",
+              "Том чулуу"
+            ],
+            "correct": 0,
+            "explain": "PM2.5 маш жижиг тул уушгины гүнд очно."
+          },
+          {
+            "q": "Хүлэмжийн нөлөө огт байхгүй бол дэлхий ямар байх вэ?",
+            "opts": [
+              "Маш халуун болно",
+              "Хэт хүйтэн (-18 °C) мөсөн гараг болно; харин хэт ихэсвэл аюултай хална"
+            ],
+            "correct": 1,
+            "explain": "Байгалийн тэнцвэр алдагдах нь асуудал."
+          },
+          {
+            "q": "Озоны (O₃) давхарга стратосферт ямар үүрэг гүйцэтгэдэг вэ?",
+            "opts": [
+              "Нарны хортой хэт ягаан туяанаас (UV) амьд биетийг хамгаална",
+              "Бороо оруулна"
+            ],
+            "correct": 0,
+            "explain": "UV туяаны шүүлтүүр."
+          },
+          {
+            "q": "Метан (CH₄) хийн дулаан барих чадвар ижил масстай CO₂-оос хэр байдаг вэ?",
+            "opts": [
+              "100 дахин сул",
+              "25–28 дахин хүчтэй"
+            ],
+            "correct": 1,
+            "explain": "Метан маш хүчтэй хүлэмжийн хий."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "3. [8.6.1.1 • Сонгох] Усанд бага концентрацтай байсан мөнгөн ус (Hg) нь: Усны замаг (0.01) → Жижиг шавьж (0.1) → Жижиг загас (1.2) → Том махчин загас (12 мг/кг) болж өссөн баримт өгөгджээ. Энэ экологийн үзэгдлийг юу гэдэг ба ямар аюултай вэ?",
+        "options": [
+          "Нэрэлт — мөнгөн ус арилна",
+          "Биохуримтлал (биомагнификаци) — идэш тэжээлийн хэлхээний оройд буй хүн, шувууд хамгийн их хордоно",
+          "Шүүлтүүр — ус цэвэршинэ",
+          "Уусах чадвар — загасыг эрүүлжүүлнэ"
+        ],
+        "correct": 1,
+        "explain": "Задрахгүй хорт бодис (Hg, Pb, ДДТ пестицид) идэш тэжээлийн шат ахих тусам концентрац нь хэдэн зуу дахин өсдөгийг биохуримтлал буюу биомагнификаци гэдэг.",
+        "inlineTheory": {
+          "title": "Биохуримтлал (Идэш тэжээлийн гинж)",
+          "content": "Задрахгүй хор (Hg, пестицид) биеэс гадагшилдаггүй тул жижиг амьтнаас том махчин амьтан → <b>хүнд дамжин өсдөг</b>."
+        },
+        "remediation": [
+          {
+            "q": "Идэш тэжээлийн хэлхээнд аль амьтны маханд хорт бодисын хэмжээ ХАМГИЙН ИХ байх вэ?",
+            "opts": [
+              "Хамгийн доод шатны замаг",
+              "Хамгийн оройд буй том махчин загас, шувуу, хүн"
+            ],
+            "correct": 1,
+            "explain": "Шат ахих тусам хуримтлагдана."
+          },
+          {
+            "q": "Мөнгөн ус (Hg) хүний биед ихээр орвол аль эрхтэн хамгийн их гэмтдэг вэ?",
+            "opts": [
+              "Төв мэдрэлийн систем (тархи) ба бөөр",
+              "Зөвхөн хумс"
+            ],
+            "correct": 0,
+            "explain": "Мөнгөн ус нейротоксин (мэдрэлийн хор) юм."
+          },
+          {
+            "q": "Бохирдсон голоос барьсан загасыг чанаж идвэл хүнд металл арилах уу?",
+            "opts": [
+              "Үгүй, металл буцалгахад задардаггүй тул хэвээр үлдэнэ",
+              "Тийм, ууршаад алга болно"
+            ],
+            "correct": 0,
+            "explain": "Бактери үхэх ч хүнд металл үлдэнэ."
+          },
+          {
+            "q": "Энэ баримт экологийн тэнцвэрийн талаар юу харуулж байна вэ?",
+            "opts": [
+              "Зөвхөн замагт нөлөөлдөг",
+              "Усны багахан бохирдол ч бүх хүнсний гинжийг хордуулдаг"
+            ],
+            "correct": 1,
+            "explain": "Байгалийн бүх шат холбоотой."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "4. [8.6.1.1 • Сонгох] Монгол оронд сүүлийн 80 жилд агаарын дундаж температур дэлхийн дунджаас 2 дахин хурдан (~2.2 °C) дулаарч, олон зуун гол горхи, нуур ширгэсэн нь ямар экологийн эрсдэлийг дагуулж байна вэ?",
+        "options": [
+          "Зөвхөн өвөл дулаахан болж, усны нөөц хязгааргүй өснө",
+          "Хуурайшилт, цөлжилт эрчимжиж, бэлчээрийн ургамлын төрөл зүйл хомсдох, тоосжилт ба ган зуд ихсэх",
+          "Хөрсний шим тэжээл автоматаар нэмэгдэнэ",
+          "Монголын бүх гол далай болно"
+        ],
+        "correct": 1,
+        "explain": "Дэлхийн дулаарал (CO₂, CH₄) нь Монгол шиг эх газрын эрс тэс уур амьсгалтай оронд усны ууршилтыг ихэсгэж, цөлжилт, бэлчээрийн доройтол, зудын давтамжийг нэмэгдүүлж байна.",
+        "inlineTheory": {
+          "title": "Монголын уур амьсгалын эмзэг байдал",
+          "content": "Уур амьсгал дулаарах → Мөнх цэвдэг хайлах, ууршилт өсөх → <b>Гол нуур ширгэх → Цөлжилт ба тоосжилт нэмэгдэх</b>."
+        },
+        "remediation": [
+          {
+            "q": "Мөнх цэвдэг хайлах нь Монголын голуудын урсацад урт хугацаанд яаж нөлөөлөх вэ?",
+            "opts": [
+              "Тэжээл багасаж жижиг гол горхи ширгэх аюултай",
+              "Мөнхөд ихэснэ"
+            ],
+            "correct": 0,
+            "explain": "Цэвдэг ба мөсөн гол нь усыг хадгалдаг."
+          },
+          {
+            "q": "Ойн түймэр гарах нь уур амьсгалын өөрчлөлттэй яаж холбогдох вэ?",
+            "opts": [
+              "Мод шатахад их CO₂ ялгарч, нөгөө талаас CO₂ шингээгч мод устана",
+              "Холбоогүй"
+            ],
+            "correct": 0,
+            "explain": "Хоёр дахин сөрөг нөлөөтэй."
+          },
+          {
+            "q": "Хур тунадасны горим өөрчлөгдөж богино хугацаанд их аадар орох нь хөрсөнд яах вэ?",
+            "opts": [
+              "Хөрсийг сайн чийглэнэ",
+              "Хөрсөнд шингэхгүй үер болж өнгөн үржил шимийг угааж урсгана"
+            ],
+            "correct": 1,
+            "explain": "Үер хөрсийг элэгдүүлнэ."
+          },
+          {
+            "q": "Уур амьсгалын өөрчлөлтийг сааруулахад мод ямар үүрэгтэй вэ?",
+            "opts": [
+              "CO₂ ялгаруулна",
+              "Фотосинтезээр CO₂-ийг шингээж нүүрстөрөгчийг хадгална"
+            ],
+            "correct": 1,
+            "explain": "Ой бол нүүрстөрөгчийн агуулах."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "8.6.1.1",
+        "type": "match",
+        "text": "5. [8.6.1.1 • Харгалзуулах] 4 гол бохирдуулагчийг хүний эрүүл мэнд болон экологид үзүүлэх өвөрмөц нөлөөтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Угаарын хий (CO)",
+            "right": "Гемоглобинтой холбогдож эд эрхтнийг хүчилтөрөгчийн дутагдалд оруулна"
+          },
+          {
+            "left": "Нитраттай ундны ус (NO₃⁻)",
+            "right": "Нярай хүүхдийн цусан дахь хүчилтөрөгч зөөх чадварыг бууруулна («хөх хүүхдийн хам шинж») + нуурын эвтрофикаци"
+          },
+          {
+            "left": "Хүхрийн диоксид (SO₂)",
+            "right": "Гуурсан хоолой цочроон багтраа сэдрээж, хүчиллэг бороо үүсгэнэ"
+          },
+          {
+            "left": "Ундны усны эмгэг төрөгч нян",
+            "right": "Цочмог гэдэсний халдвар, шар өвчин, суулгалт үүсгэнэ"
+          }
+        ],
+        "explain": "Бохирдуулагч бүр хүний бие болон байгальд тодорхой физиологийн ба химийн механизмаар хор учруулдаг.",
+        "inlineTheory": {
+          "title": "Бохирдуулагч → Эрүүл мэндийн механизм",
+          "content": "• <b>CO:</b> Гемоглобин блоклох.<br>• <b>SO₂:</b> Амьсгалын зам ба хүчиллэг бороо.<br>• <b>Нитрат:</b> Цусны O₂ бууруулах.<br>• <b>Нян:</b> Халдварт өвчин."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад СО-д хордсон хүнийг нэн даруй цэвэр агаарт гаргах ёстой вэ?",
+            "opts": [
+              "Дааруулахын тулд",
+              "Хүчилтөрөгч ихтэй агаар амьсгалуулж гемоглобиныг чөлөөлөхийн тулд"
+            ],
+            "correct": 1,
+            "explain": "Цэвэр O₂ амь аварна."
+          },
+          {
+            "q": "Багтраа (астма) өвчтэй хүнд SO₂ болон PM2.5 яагаад онцгой аюултай вэ?",
+            "opts": [
+              "Амьсгалын замыг агшааж, амьсгал боогдол сэдрээдэг тул",
+              "Сайн унтуулдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Амьсгалын замыг хүчтэй цочроодог."
+          },
+          {
+            "q": "Худаг болон булгийн усанд нян байгаа тохиолдолд хамгийн энгийн ариутгал юу вэ?",
+            "opts": [
+              "Усыг 1–3 минут буцалгаж уух",
+              "Шууд хөлдөөх"
+            ],
+            "correct": 0,
+            "explain": "Өндөр температур нянг устгана."
+          },
+          {
+            "q": "Усыг буцалгахад нитрат ба хүнд металл арилах уу?",
+            "opts": [
+              "Үгүй, харин ч ус ууршиж концентрац нь өсөж болно — шүүлтүүр хэрэгтэй",
+              "Тийм, бүгд арилна"
+            ],
+            "correct": 0,
+            "explain": "Буцалгалт зөвхөн нянг устгана, химийн бодисыг үгүй!"
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "8.6.1.1",
+        "type": "mcq",
+        "text": "6. [8.6.1.1 • Сонгох] «Хөдөө орон нутагт цас зуд болоход малын сэг зэм хавар хайлж голын усанд орох, мөн мал аж ахуйн бэлчээр талхлагдах» нь ямар хоёр үр дагавартай вэ?",
+        "options": [
+          "Голын ус биологийн бохирдолд өртөж мал, хүнд халдвар тараах + хөрсний ургамал устсанаас тоосжилт, цөлжилт нэмэгдэх",
+          "Гол улам цэнгэг болж, ургамал өтгөрнө",
+          "Ямар ч экологийн нөлөөгүй",
+          "Зөвхөн агаарын даралт өснө"
+        ],
+        "correct": 0,
+        "explain": "Малын сэг зэмийг устгаж ариутгахгүй орхих нь ус, хөрсний нянгийн бохирдлыг, харин бэлчээрийн даац хэтрэлт нь хөрсний элэгдэл, тоосжилтыг үүсгэдэг.",
+        "inlineTheory": {
+          "title": "Хөдөө орон нутгийн экологийн тэнцвэр",
+          "content": "Сэг зэмийг голын ай саваас хол устгаж ариутгах + бэлчээрийг сэлгэн ашиглах нь <b>ус ба хөрсний тэнцвэрийг хадгална</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хавар малын сэг зэмийг хаана устгах ёстой вэ?",
+            "opts": [
+              "Голын эрэгт орхих",
+              "Усны эх, голын эргээс хол тусгай цэгт ариутгаж булах/устгах"
+            ],
+            "correct": 1,
+            "explain": "Усыг нянгаар бохирдуулахаас сэргийлнэ."
+          },
+          {
+            "q": "Бэлчээрийн ургамал хэт талхлагдахад хөрсөнд яах вэ?",
+            "opts": [
+              "Үндэсгүй болж салхинд хийсэн цөлжилт эхэлнэ",
+              "Илүү бат бөх болно"
+            ],
+            "correct": 0,
+            "explain": "Ургамал хөрсийг хамгаалдаг."
+          },
+          {
+            "q": "Нүүдэлчин монголчууд яагаад уламжлалаараа булаг шандны дэргэд бохир хийхийг цээрлэдэг байсан бэ?",
+            "opts": [
+              "Шалтгаангүй",
+              "Усны эхийг цэвэр ариун байлгаж байгалиа хамгаалах ухаанаар"
+            ],
+            "correct": 1,
+            "explain": "Уламжлалт экологийн мэдлэг."
+          },
+          {
+            "q": "Малын бэлчээрийн даацыг тохируулах нь тоосжилтыг бууруулах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, ургамлын бүрхэвч хадгалагдаж шороо босохгүй"
+            ],
+            "correct": 1,
+            "explain": "Ургамал тоосыг барьдаг."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "7. [8.6.1.2 • Сонгох] «Ус, агаарын бохирдлыг бууруулахад ХҮНИЙ ОРОЛЦОО ба ХУВЬ НЭМЭР» сэдэвт мэтгэлцээнд «Нэг сурагч ус хэмнэснээр дэлхий өөрчлөгдөхгүй» гэж сөрөг тал маргажээ. Нотлох талын ХАМГИЙН ХҮЧТЭЙ, БАРИМТТАЙ няцаалт аль нь вэ?",
+        "options": [
+          "Ус угаасаа дуусахгүй баялаг учраас хэмнэх шаардлагагүй",
+          "Чи буруу ярьж байна, дуугүй бай!",
+          "Хэрэв 1 сурагч өдөрт 10 л ус хэмнэвэл Монголын ~750,000 сурагч жилд 2.7 тэрбум литр ус буюу бүхэл бүтэн нуурыг хэмнэнэ; түүнчлэн хэрэглэгчийн дадал зах зээлийн үйлдвэрлэлийг өөрчилдөг",
+          "Зөвхөн үйлдвэрүүд л бохирдуулдаг тул бид яах ч аргагүй"
+        ],
+        "correct": 2,
+        "explain": "Мэтгэлцээнд сэтгэл хөдлөлөөр биш, тоон тооцоолол (750,000 × 10 л × 365 хоног ≈ 2.74 тэрбум литр) болон хэрэглээний соёлын нөлөөгөөр няцаах нь шинжлэх ухаанч аргумент юм.",
+        "inlineTheory": {
+          "title": "Мэтгэлцээний алтан дүрэм",
+          "content": "Сайн аргумент = <b>Байр суурь + Шинжлэх ухааны шалтгаан + Тоон баримт/Жишээ</b>. Хувь хүний оролцоог үржүүлбэл үндэсний хэмжээний том өөрчлөлт болдог."
+        },
+        "remediation": [
+          {
+            "q": "Мэтгэлцээнд өрсөлдөгчийнхөө санааг няцаахдаа ямар өнгө аяс баримтлах вэ?",
+            "opts": [
+              "Хувь хүн рүү дайрч доромжлох",
+              "Хүндэтгэлтэйгээр баримт, тоон дээр тулгуурлан тайлбарлах"
+            ],
+            "correct": 1,
+            "explain": "Үзэл бодолтой мэтгэлцэнэ, хүнтэй биш."
+          },
+          {
+            "q": "1 хүн жилд 365 гялгар уутнаас татгалзвал 1000 хүнтэй сургууль жилд хэдэн уут хэмнэх вэ?",
+            "opts": [
+              "365,000 ширхэг гялгар уут",
+              "365 ширхэг"
+            ],
+            "correct": 0,
+            "explain": "Олон хүний бага алхам нийлээд асар их үр дүн гаргана."
+          },
+          {
+            "q": "Хэрэглэгчид хуванцаргүй, эко савлагаатай барааг илүү худалдаж авбал үйлдвэрүүд яах вэ?",
+            "opts": [
+              "Зах зээлийн эрэлтийг дагаж ногоон савлагаанд шилжинэ",
+              "Юу ч өөрчлөхгүй"
+            ],
+            "correct": 0,
+            "explain": "Хэрэглэгчийн сонголт үйлдвэрлэлийг чиглүүлдэг."
+          },
+          {
+            "q": "Дэлхийн цэнгэг усны нөөц хязгааргүй юу?",
+            "opts": [
+              "Тийм, 100% ууж болно",
+              "Үгүй, нийт усны ердөө ~2.5% нь цэнгэг бөгөөд ашиглах боломжтой нь <1%"
+            ],
+            "correct": 1,
+            "explain": "Ундны цэнгэг ус маш ховор нөөц."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "8.6.1.2",
+        "type": "fill",
+        "text": "8. [8.6.1.2 • Нөхөх] «Хот утаанаас салахын тулд бүх автомашиныг маргаашнаас шууд хориглох ёстой» гэсэн мэтгэлцээний сэдвийн тэнцвэртэй дүгнэлтийг нөхнө үү.",
+        "segments": [
+          "1) Нэг өдрийн дотор гэнэт хориглох нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "цахилгааныг үнэгүй болгох",
+              "агаарыг шууд цэцэглүүлэх",
+              "эдийн засаг, иргэдийн амьдралд хүндрэл"
+            ],
+            "correct": "эдийн засаг, иргэдийн амьдралд хүндрэл"
+          },
+          " учруулна.<br>2) Харин ",
+          {
+            "blankId": 1,
+            "options": [
+              "нийтийн тээврийг хөгжүүлж, шат дараатай цахилгаан/ногоон тээвэрт шилжих",
+              "хуучин машиныг нэмэх",
+              "замыг хаах"
+            ],
+            "correct": "нийтийн тээврийг хөгжүүлж, шат дараатай цахилгаан/ногоон тээвэрт шилжих"
+          },
+          " нь тогтвортой шийдэл юм.<br>3) Мэтгэлцээний үед хоёр тал ",
+          {
+            "blankId": 2,
+            "options": [
+              "аль чанга хашхирахыг",
+              "зөвхөн гоё үгийг",
+              "бодит боломж, зардал ба байгаль орчны үр өгөөжийг"
+            ],
+            "correct": "бодит боломж, зардал ба байгаль орчны үр өгөөжийг"
+          },
+          " жишиж үнэлэх ёстой."
+        ],
+        "explain": "Мэтгэлцээнд туйлширсан хоригоос илүү шилжилтийн бодит шийдэл (нийтийн тээвэр, ногоон технологи) ба эдийн засаг-экологийн тэнцвэрийг хэлэлцэх нь чухал.",
+        "inlineTheory": {
+          "title": "Тогтвортой хөгжлийн 3 тулгуур",
+          "content": "Аливаа шийдлийг мэтгэлцэхдээ: <b>1. Байгаль орчин</b> + <b>2. Нийгэм/Эрүүл мэнд</b> + <b>3. Эдийн засаг</b> гэсэн 3 өнцгөөс шинжилнэ."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв нийтийн тээвэр хангалтгүй байхад машиныг хоригловол иргэд яах вэ?",
+            "opts": [
+              "Ажил, сургуульдаа очиж чадахгүй нийгмийн хямрал үүснэ",
+              "Бүгд ниснэ"
+            ],
+            "correct": 0,
+            "explain": "Эхлээд орлуулах нийтийн тээврийг бэлтгэх ёстой."
+          },
+          {
+            "q": "Цахилгаан автобус, троллейбус олноор нэвтрүүлэх нь ямар шийдэл вэ?",
+            "opts": [
+              "Бохирдол нэмэх шийдэл",
+              "Нийгэм ба байгальд ээлтэй бодит шийдэл"
+            ],
+            "correct": 1,
+            "explain": "Хот доторх утааг багасгана."
+          },
+          {
+            "q": "«Тэгш, сондгой дугаараар зорчуулах» нь бохирдлыг бууруулах богино хугацааны арга мөн үү?",
+            "opts": [
+              "Үгүй, бүх машиныг устгадаг",
+              "Тийм, гэхдээ урт хугацаандаа нийтийн тээврийг сайжруулах ёстой"
+            ],
+            "correct": 1,
+            "explain": "Түр арга хэмжээ ба урт хугацааны шийдлийг ялгах хэрэгтэй."
+          },
+          {
+            "q": "Мэтгэлцээнд аль нэг талын шийдлийн сул талыг хэлэх нь зөв үү?",
+            "opts": [
+              "Үгүй, хориотой",
+              "Тийм, сул талыг олж байж илүү сайн шийдэл гаргана"
+            ],
+            "correct": 1,
+            "explain": "Шүүмжлэлт сэтгэлгээ шийдлийг сайжруулдаг."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "9. [8.6.1.2 • Сонгох] Мэтгэлцээний үеэр: «Бохирдлыг бууруулах нь зөвхөн ТӨРИЙН үүрэг үү, эсвэл ИРГЭН бүрийн үүрэг үү?» гэсэн асуулт гарлаа. Хамгийн үндэслэлтэй байр суурь аль нь вэ?",
+        "options": [
+          "Хэний ч үүрэг биш",
+          "Зөвхөн сурагчид хийнэ, үйлдвэрүүдэд хууль хэрэггүй",
+          "Төр хууль, стандарт, дэд бүтцийг (цэвэрлэх байгууламж, нийтийн тээвэр, сэргээгдэх эрчим хүч) бүрдүүлэх үүрэгтэй бол иргэн бүр түүнийг мөрдөж, хэрэглээгээ хэмнэн, хогоо ангилж оролцох хоёр талт хариуцлага юм",
+          "Зөвхөн төр хийнэ, иргэн хогоо хаа сайгүй хаяж болно"
+        ],
+        "correct": 2,
+        "explain": "Дэд бүтэцгүйгээр (хог ачих машин, цэвэрлэх байгууламж) иргэн ганцаараа бүхнийг шийдэж чадахгүй; харин иргэний ухамсар, оролцоогүйгээр төрийн ямар ч сайн хууль хэрэгждэггүй.",
+        "inlineTheory": {
+          "title": "Төр ба Иргэний хамтын хариуцлага",
+          "content": "<b>Төр:</b> Хууль, хяналт, ногоон дэд бүтэц.<br><b>Иргэн:</b> Зөв дадал, хэмнэлт, ангилалт, иргэний хяналт."
+        },
+        "remediation": [
+          {
+            "q": "Хот дахин боловсруулах хогны сав тавьсан ч иргэд дотор нь шингэн хоол асгавал яах вэ?",
+            "opts": [
+              "Дахивар бохирдож төслийн зорилго бүтэлгүйтнэ",
+              "Асуудалгүй"
+            ],
+            "correct": 0,
+            "explain": "Дэд бүтэц + иргэний соёл хамт байж амжилт олно."
+          },
+          {
+            "q": "Үйлдвэрүүд шүүлтүүргүй утаа, бохир ус хаяхад иргэд ямар хувь нэмэр оруулж чадах вэ?",
+            "opts": [
+              "Холбогдох байгууллагад мэдэгдэж, олон нийтийн хяналт тавих",
+              "Дуугүй хараад суух"
+            ],
+            "correct": 0,
+            "explain": "Иргэний хяналт маш чухал."
+          },
+          {
+            "q": "Сургуульд хог ангилах сав байхгүй бол ангийн сурагчид юу хийж болох вэ?",
+            "opts": [
+              "Шал дээр хаях",
+              "Сургуулийн захиргаанд санал тавьж, өөрсдөө картон сав бэлтгэх"
+            ],
+            "correct": 1,
+            "explain": "Санаачилга гаргах нь иргэний оролцоо."
+          },
+          {
+            "q": "Энэ сэдвийн мэтгэлцээн ямар чадварыг хөгжүүлдэг вэ?",
+            "opts": [
+              "Баримттай сэтгэх, бусдыг сонсох, хариуцлагаа ухамсарлах",
+              "Зөвхөн маргах"
+            ],
+            "correct": 0,
+            "explain": "Иргэний болон шинжлэх ухааны чадвар."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "8.6.1.2",
+        "type": "match",
+        "text": "10. [8.6.1.2 • Харгалзуулах] Мэтгэлцээнд дэвшүүлсэн 4 шийдлийн ДАВУУ ТАЛ ба СОРИЛТ (хязгаарлалт)-ыг зөв харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Бүх айлыг цахилгаан халаалтад шилжүүлэх",
+            "right": "Утааг тэглэнэ, гэхдээ цахилгаан шугам ба станцын хүчин чадлыг нэмэх шаардлагатай"
+          },
+          {
+            "left": "Гялгар уутны үнийг нэмж төлбөртэй болгох",
+            "right": "Хэрэглээг 50%+ бууруулна, гэхдээ даавуун тор бэлэн байлгах дадал хэрэгтэй"
+          },
+          {
+            "left": "Нүүрсний оронд нар, салхины станц барих",
+            "right": "CO₂ ба PM2.5 гаргахгүй, гэхдээ шөнө, салхигүй үед эрчим хүч хадгалах батарей хэрэгтэй"
+          },
+          {
+            "left": "Голын эрэгт хог хаясан хүнийг торгох, камержуулах",
+            "right": "Зөрчлийг хурдан багасгана, гэхдээ хогийн сав ба ухуулга сурталчилгаа хамт байх ёстой"
+          }
+        ],
+        "explain": "Аливаа шийдлийн давуу болон сул талыг хоёуланг нь харж чадвал мэтгэлцээнд илүү үнэмшилтэй оролцоно.",
+        "inlineTheory": {
+          "title": "Шийдлийг тэнцвэртэй үнэлэх",
+          "content": "Төгс, 0 зардалтай шийдэл гэж байхгүй. Мэтгэлцээнд <b>үр ашиг vs сорилт</b>-ыг бодитоор жишиж, сорилтыг яаж шийдэхийг санал болгодог."
+        },
+        "remediation": [
+          {
+            "q": "Нарны цахилгаан станцын гол сул тал (сорилт) юу вэ?",
+            "opts": [
+              "Хэт их утаа гаргадаг",
+              "Шөнө болон бүрхэг өдөр цахилгаан үйлдвэрлэхгүй тул хуримтлуур хэрэгтэй"
+            ],
+            "correct": 1,
+            "explain": "Эрчим хүч хадгалах систем шаардлагатай."
+          },
+          {
+            "q": "Олон оронд дэлгүүрийн гялгар уутыг төлбөртэй болгоход хэрэглээ хэрхэн өөрчлөгдсөн бэ?",
+            "opts": [
+              "Хүмүүс гэрээсээ тор авчирдаг болж хэрэглээ огцом буурсан",
+              "10 дахин өссөн"
+            ],
+            "correct": 0,
+            "explain": "Багахан төлбөр ч зан үйлийг өөрчилдөг."
+          },
+          {
+            "q": "Зөвхөн торгууль тавиад зогсохгүй хогийн сав хүрэлцээтэй тавих нь яагаад чухал вэ?",
+            "opts": [
+              "Ямар ч хэрэггүй",
+              "Иргэд зөв үйлдэл хийх нөхцөлийг бүрдүүлэхийн тулд"
+            ],
+            "correct": 1,
+            "explain": "Нөхцөл ба хяналт хамт явна."
+          },
+          {
+            "q": "Цахилгаан халаалтад шилжихийн өмнө байшингаа сайн дулаалах нь яагаад ашигтай вэ?",
+            "opts": [
+              "Халаалтыг унтраана",
+              "Цахилгааны шугамын ачаалал болон төлбөрийг багасгана"
+            ],
+            "correct": 1,
+            "explain": "Дулаалга эхний алхам."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "11. [8.6.1.2 • Сонгох] Мэтгэлцээний төгсгөлд сурагчид «Шинжлэх ухаан-технологи» болон «Хүний зан үйл» хоёрын аль нь бохирдлыг бууруулахад чухал вэ? гэж дүгнэв. Аль дүгнэлт нь хамгийн оновчтой вэ?",
+        "options": [
+          "Аль нь ч бохирдлыг бууруулж чадахгүй",
+          "Технологи огт хэрэггүй, бүгдийг гараар хийнэ",
+          "Зөвхөн технологи байхад хангалттай, хүний дадал хамаагүй",
+          "Аль аль нь салшгүй хосолдог: шинжлэх ухаан цэвэр технологи (шүүлтүүр, сэргээгдэх эрчим хүч, цэвэрлэх байгууламж) бүтээдэг бол хүний ухамсар, зөв хэрэглээ түүнийг бодит үр дүнд хүргэдэг"
+        ],
+        "correct": 3,
+        "explain": "Цэвэр технологи ба хүний тогтвортой хэрэглээ (зан үйл) хоёр бие биенээ нөхөж байж ус, агаарын бохирдлыг урт хугацаанд бууруулна.",
+        "inlineTheory": {
+          "title": "Технологи + Тогтвортой зан үйл",
+          "content": "<b>Хими, технологи:</b> Шүүлтүүр, био-задрах материал, цэвэр түлш.<br><b>Хүний дадал:</b> 3R, эрчим хүч ба ус хэмнэлт."
+        },
+        "remediation": [
+          {
+            "q": "Химийн шинжлэх ухаан бохирдлыг бууруулахад ямар технологиор тусалдаг вэ?",
+            "opts": [
+              "Зөвхөн хорт хий үйлдвэрлэж",
+              "Катализатор, ус шүүгч мембран, био-задрах хуванцар, цэвэр түлш бүтээж"
+            ],
+            "correct": 1,
+            "explain": "Ногоон хими байгальд ээлтэй шийдэл гаргадаг."
+          },
+          {
+            "q": "Хамгийн сайн ус шүүгч байсан ч хүн голд хорт бодис цутгасаар байвал яах вэ?",
+            "opts": [
+              "Асуудалгүй",
+              "Шүүх зардал асар өсөж, усны экосистем сүйрнэ"
+            ],
+            "correct": 1,
+            "explain": "Эх үүсвэр дээр нь сэргийлэх нь илүү чухал."
+          },
+          {
+            "q": "«Ногоон хими» гэж юуг хэлдэг вэ?",
+            "opts": [
+              "Бүх бодисыг ногоон өнгөөр будах",
+              "Хортой хаягдал гаргахгүй, аюулгүй урвал ба материал зохион бүтээх чиглэл"
+            ],
+            "correct": 1,
+            "explain": "Тогтвортой хөгжлийн химийн салбар."
+          },
+          {
+            "q": "8-р ангийн химийн мэдлэгээ амьдралд яаж ашиглах вэ?",
+            "opts": [
+              "Бодисын шинж чанарыг ойлгож, өдөр тутам байгальд ээлтэй сонголт хийхэд",
+              "Зөвхөн шалгалтын дараа мартахад"
+            ],
+            "correct": 0,
+            "explain": "Хими ба амьдрал шууд холбоотой."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "8.6.1.2",
+        "type": "mcq",
+        "text": "12. [8.6.1.2 • Сонгох] Үнэлгээний нэгж 6 (Хими ба амьдрал)-ийн нэгдсэн дүгнэлт: Сурагч өөрийн оруулах бодитой хувь нэмрийг хэрхэн үнэлэх вэ?",
+        "options": [
+          "Дараа том болоод л бодно гэж хойшлуулна",
+          "Зөвхөн цахим орчинд сэтгэгдэл бичээд орхино",
+          "Амьдралынхаа хэв маягт ус-эрчим хүч хэмнэлт, 3R хог ангилал, байгальд ээлтэй сонголтыг тогтмол хэрэгжүүлж, бусдад зөвөөр нөлөөлөн бодит өөрчлөлтөөрөө үнэлнэ",
+          "Бохирдлын талаар огт ярихгүй, анзаарахгүй байх"
+        ],
+        "correct": 2,
+        "explain": "Тогтвортой хөгжлийн боловсролын зорилго нь өнөөдрөөс эхлэн өөрийн боломжоор ус, агаарыг хамгаалах бодит дадалтай, хариуцлагатай иргэн болох юм.",
+        "inlineTheory": {
+          "title": "8.6.1 — Миний бодит хувь нэмэр",
+          "content": "Өнөөдрөөс эхлэх 3 алхам: <b>1. Ус ба цахилгаан хэмнэх 2. Хогоо ангилах / хуванцар багасгах 3. Ногоон байгууламж арчлах</b>."
+        },
+        "remediation": [
+          {
+            "q": "Сурагчийн зүгээс өдөр бүр хийж чадах 3 бодит алхамд аль нь орох вэ?",
+            "opts": [
+              "Машины тос асгах",
+              "Ус хэмнэх, хог ангилах, олон удаагийн сав хэрэглэх"
+            ],
+            "correct": 1,
+            "explain": "Өдөр тутмын энгийн боловч хүчтэй алхмууд."
+          },
+          {
+            "q": "Өөрийнхөө хэмнэлт, ангиллыг гэр бүлдээ хэвшүүлэх нь ямар ач холбогдолтой вэ?",
+            "opts": [
+              "Нөлөөлөл 1 хүнээс бүхэл бүтэн өрх рүү тэлнэ",
+              "Ямар ч ач холбогдолгүй"
+            ],
+            "correct": 0,
+            "explain": "Өрхийн хэрэглээ өөрчлөгдөнө."
+          },
+          {
+            "q": "Ус, агаарыг хамгаалах нь яагаад зөвхөн амьтанд биш хүний өөрийн эрүүл мэндэд тустай вэ?",
+            "opts": [
+              "Хүн цэвэр агаараар амьсгалж, цэвэр ус ууж байж эрүүл амьдардаг тул",
+              "Хүнд ус хэрэггүй"
+            ],
+            "correct": 0,
+            "explain": "Байгалийг хамгаалах = өөрийгөө хамгаалах."
+          },
+          {
+            "q": "Энэ бүлгийг судалснаар та ямар дүгнэлтэд хүрсэн бэ?",
+            "opts": [
+              "Химийн мэдлэг бохирдлын шалтгааныг ойлгох ба шийдлийг олох гол түлхүүр",
+              "Хими амьдралд хэрэггүй"
+            ],
+            "correct": 0,
+            "explain": "Хими бол амьдралыг сайжруулах шинжлэх ухаан."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "8-р анги: Хими ба амьдрал (Үнэлгээний нэгж 6)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 48`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 48) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+const U6L1 = {
+  winter_ger: {
+    title: "Өвөл • Гэр хороолол (АЧИ: 320 — Маш их бохирдол)",
+    badge: "АЮУЛТАЙ ТҮВШИН", badgeCls: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+    desc: "Температурын инверс утааг хөндийд дарж, халаалтын галлагаанаас PM2.5 (185 мкг/м³) ба SO₂, CO огцом өссөн байна.",
+    advice: "Шийдэл: Дулаалга + цахилгаан/цэвэр түлш, гадаа гарахад N95 маск зүүх.",
+    bars: [["PM2.5", 92, "#e11d48"], ["SO₂", 68, "#f97316"], ["CO", 74, "#f59e0b"]]
+  },
+  rush_road: {
+    title: "Ажлын өдөр • Төв зам (АЧИ: 145 — Бохирдолтой)",
+    badge: "ТЭЭВРИЙН НӨЛӨӨ", badgeCls: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+    desc: "Авто машины түгжрэлийн улмаас NO₂ болон дутуу шаталтын CO хий оргил цагаар өссөн (Амралтын өдөр 40% буурдаг).",
+    advice: "Шийдэл: Нийтийн тээвэр, цахилгаан машин, замын хажуугийн ногоон зурвас.",
+    bars: [["PM2.5", 45, "#f59e0b"], ["NO₂", 82, "#fb923c"], ["CO", 78, "#eab308"]]
+  },
+  spring_dust: {
+    title: "Хавар • Хээр тал (АЧИ: 130 — Тоосжилт)",
+    badge: "PM10 ТООСОНЦОР", badgeCls: "bg-orange-500/20 text-orange-300 border-orange-500/40",
+    desc: "Хуурайшилт ба салхины улмаас сул хөрснөөс PM10 бүдүүн тоосонцор боссон байна.",
+    advice: "Шийдэл: Ойн зурвас тарих, хөрсний ургамалжуулалт, хатуу хучилттай зам.",
+    bars: [["PM10", 88, "#f97316"], ["PM2.5", 34, "#fbbf24"], ["CO", 15, "#38bdf8"]]
+  },
+  summer_forest: {
+    title: "Зун • Ойн бүс (АЧИ: 24 — Цэвэр агаар)",
+    badge: "ЦЭВЭР (ЭРҮҮЛ)", badgeCls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+    desc: "Халаалтын утаа байхгүй бөгөөд ой мод тоос шүүж, хүчилтөрөгч ялгаруулж байна.",
+    advice: "ДЭМБ-ын зөвлөмж хэмжээнд бүрэн нийцсэн аюулгүй орчин.",
+    bars: [["PM2.5", 10, "#10b981"], ["SO₂", 5, "#10b981"], ["CO", 8, "#10b981"]]
+  }
+};
+
+function runUnit6Lab1(key) {
+  const d = U6L1[key];
+  if (!d) return;
+  document.querySelectorAll('.u6l1-btn').forEach(b => b.className = 'u6l1-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left');
+  const active = document.getElementById('u6l1-' + key);
+  if (active) active.className = 'u6l1-btn p-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left shadow-sm';
+  const b = document.getElementById('u6l1-badge');
+  b.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold border ' + d.badgeCls;
+  b.textContent = d.badge;
+  document.getElementById('u6l1-title').textContent = d.title;
+  document.getElementById('u6l1-desc').textContent = d.desc;
+  document.getElementById('u6l1-advice').textContent = d.advice;
+  let svg = `<line x1="25" y1="115" x2="300" y2="115" stroke="#64748b" stroke-width="1.5"/>`;
+  d.bars.forEach((item, i) => {
+    const x = 55 + i * 85;
+    const h = item[1];
+    svg += `<rect x="${x}" y="${115 - h}" width="42" height="${h}" rx="5" fill="${item[2]}"/>`;
+    svg += `<text x="${x + 21}" y="${110 - h}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="bold">${h}%</text>`;
+    svg += `<text x="${x + 21}" y="130" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="bold">${item[0]}</text>`;
+  });
+  document.getElementById('u6l1-svg').innerHTML = svg;
+}
+
+const U6L2 = {
+  clean: {
+    title: "Уулын цэвэр гол — Экологийн тэнцвэр хэвийн",
+    metrics: ["pH: 7.2 (Саармаг)", "DO: 9.8 мг/л (Өндөр)", "Нитрат: 1.5 мг/л"],
+    desc: "Тунгалаг, хүчилтөрөгчөөр баялаг тул загас, усны амьтад хэвийн амьдарна.",
+    col: "rgba(56,189,248,0.35)", fish: true, algae: false
+  },
+  farm: {
+    title: "Тариалангийн дэргэдэх гол — Эвтрофикаци",
+    metrics: ["pH: 7.4", "DO: 4.5 мг/л (Бага)", "Нитрат: 48 мг/л (Маш их)"],
+    desc: "Бордоо бороогоор урсаж орсноос замаг хэт үржиж, ууссан хүчилтөрөгчийг (DO) бууруулснаар загас үхэх эрсдэлтэй.",
+    col: "rgba(34,197,94,0.38)", fish: false, algae: true
+  },
+  mine: {
+    title: "Уурхайн хаягдалтай ус — Хүчиллэг бохирдол",
+    metrics: ["pH: 3.6 (Хүчтэй хүчиллэг)", "DO: 6.5 мг/л", "Хүнд металл: Илэрсэн"],
+    desc: "Хүчиллэг орчин нь металлуудыг уусгаж усны амьд биетийг устгана. Шохойн чулуугаар саармагжуулах шаардлагатай.",
+    col: "rgba(244,63,94,0.35)", fish: false, algae: false
+  },
+  sewage: {
+    title: "Ахуйн бохир урсац — Биологийн бохирдол",
+    metrics: ["pH: 7.6", "DO: 2.8 мг/л (Маш бага)", "E.coli нян: Өндөр"],
+    desc: "Ялзралын нянгууд ууссан хүчилтөрөгчийг шавхаж, ундны усаар халдварт өвчин тараах аюултай.",
+    col: "rgba(168,85,247,0.32)", fish: false, algae: false
+  }
+};
+
+function runUnit6Lab2(key) {
+  const d = U6L2[key];
+  if (!d) return;
+  document.querySelectorAll('.u6l2-btn').forEach(b => b.className = 'u6l2-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left');
+  const active = document.getElementById('u6l2-' + key);
+  if (active) active.className = 'u6l2-btn p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left shadow-sm';
+  document.getElementById('u6l2-title').textContent = d.title;
+  document.getElementById('u6l2-metrics').innerHTML = d.metrics.map(m => `<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300 font-bold">${m}</span>`).join('');
+  document.getElementById('u6l2-desc').textContent = d.desc;
+  let svg = `<rect x="20" y="20" width="140" height="90" rx="12" fill="${d.col}" stroke="#94a3b8" stroke-width="2"/>`;
+  if (d.algae) {
+    svg += `<ellipse cx="60" cy="34" rx="22" ry="6" fill="#22c55e"/><ellipse cx="120" cy="36" rx="25" ry="6" fill="#16a34a"/>`;
+  }
+  if (d.fish) {
+    svg += `<ellipse cx="85" cy="70" rx="18" ry="8" fill="#fbbf24"/><polygon points="103,70 115,62 115,78" fill="#f59e0b"/><circle cx="75" cy="68" r="2" fill="#0f172a"/>`;
+  } else {
+    svg += `<text x="90" y="75" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="bold">⚠️ Загас амьдрахгүй</text>`;
+  }
+  document.getElementById('u6l2-svg').innerHTML = svg;
+}
+
+const U6L3 = {
+  acid: `<div class="font-extrabold text-amber-950 text-sm">🌧️ Хүчиллэг бороо (pH &lt; 5.6)</div><p class="text-slate-700">Түлш шатахад ялгарсан <b>SO₂ ба NOₓ</b> нь агаарт усны уур, хүчилтөрөгчтэй урвалд орж <b>H₂SO₄ ба HNO₃</b> үүсгэнэ. Үр дагавар: ой мод хатах, нуурын загас үхэх, шохойн чулуун хөшөө идэгдэх.</p>`,
+  greenhouse: `<div class="font-extrabold text-rose-950 text-sm">🌡️ Хүлэмжийн нөлөө ба Дэлхийн дулаарал</div><p class="text-slate-700"><b>CO₂ ба CH₄</b> нь нарны дулааныг сансарт алдалгүй барьдаг. Хэмжээ нь хэтэрснээр Монголын дундаж температур ~2.2 °C-аар дулаарч, гол горхи ширгэх, цөлжилт, ган зуд нэмэгдэж байна.</p>`,
+  ozone: `<div class="font-extrabold text-sky-950 text-sm">🛡️ Озоны давхарга (Стратосфер O₃)</div><p class="text-slate-700">Хөргөгч, шүршигчэд ашиглаж байсан <b>CFC (фреон)</b> хий нь озоны давхаргыг задалж, нарны хортой хэт ягаан туяаг (UV) нэвтрүүлдэг. Олон улсын Монреалийн протоколоор CFC-г хориглосноор сэргэж байна.</p>`
+};
+
+function runUnit6Lab3(key) {
+  document.querySelectorAll('.u6l3-btn').forEach(b => b.className = 'u6l3-btn px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold');
+  const active = document.getElementById('u6l3-' + key);
+  if (active) active.className = 'u6l3-btn px-4 py-2.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold';
+  document.getElementById('u6l3-box').innerHTML = U6L3[key] || '';
+}
+
+function calcUnit6Lab4() {
+  let w = 0, c = 0, ws = 0;
+  document.querySelectorAll('.u6l4-cb:checked').forEach(cb => {
+    w += Number(cb.dataset.water || 0);
+    c += Number(cb.dataset.co2 || 0);
+    ws += Number(cb.dataset.waste || 0);
+  });
+  document.getElementById('u6l4-water').textContent = w.toLocaleString() + ' л';
+  document.getElementById('u6l4-water-class').textContent = 'Ангиар (30 сурагч): ' + (w * 30).toLocaleString() + ' л';
+  document.getElementById('u6l4-co2').textContent = c.toLocaleString() + ' кг';
+  document.getElementById('u6l4-co2-class').textContent = 'Ангиар (30 сурагч): ' + (c * 30).toLocaleString() + ' кг';
+  document.getElementById('u6l4-waste').textContent = ws.toLocaleString() + ' кг';
+  document.getElementById('u6l4-waste-class').textContent = 'Ангиар (30 сурагч): ' + (ws * 30).toLocaleString() + ' кг';
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "8-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "8-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "8-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runUnit6Lab1('winter_ger'); runUnit6Lab2('clean'); runUnit6Lab3('acid'); calcUnit6Lab4(); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

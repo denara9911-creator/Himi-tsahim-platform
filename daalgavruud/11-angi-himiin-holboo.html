@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Химийн холбоо (Ковалент, Координацийн, Ионы, Металлын)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .lab-preset-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 3 (Модуль 1): Химийн холбоо</span>
+          <span>•</span>
+          <span>СҮД 11.3.1 (11.3.1.1 – 11.3.1.2)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Химийн холбооны төрөл, σ/π орбитал ба Физик шинж чанар
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🔗</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <div class="bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-100">💡 Яагаад атомууд холбогддог вэ?</div>
+          <h2 class="text-base sm:text-lg font-extrabold">Хүн бүрд найз хэрэгтэй шиг атомууд гадаад давхраагаа 8 (октет) болгохын тулд холбогддог!</h2>
+          <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">
+            Зарим нь электроноо өгдөг (ион), зарим нь дундаа хэрэглэдэг (ковалент), зарим нь бэлэн хосоо хуваалцдаг (координацийн). Доорх 4 лабораториос нүдээр хараарай.
+          </p>
+        </div>
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-sky-900 hover:bg-sky-50 text-xs font-extrabold shadow transition">
+          Шууд даалгавар руу орох →
+        </button>
+      </div>
+
+      <!-- LAB 1: ЦЭГ-ХЭРЭЭС БА ХОЛБООНЫ 4 ТӨРӨЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: "Цэг-хэрээс" диаграмм ба Холбооны 4 төрөл
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.3.1а, 11.3.1б • Электронууд хэрхэн шилжих буюу дундаа орж холбоо үүсгэхийг харах</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setLab1Bond('cov')" id="l1b-cov" class="lab-preset-btn active px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition">Ковалент (HCl)</button>
+            <button type="button" onclick="setLab1Bond('coord')" id="l1b-coord" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Координацийн (NH₄⁺)</button>
+            <button type="button" onclick="setLab1Bond('ion')" id="l1b-ion" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Ионы (NaCl)</button>
+            <button type="button" onclick="setLab1Bond('met')" id="l1b-met" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Металлын (Cu)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="420" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm text-slate-700">
+            <div id="l1-bond-desc" class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1.5 leading-relaxed">
+              <div class="font-extrabold text-sky-950">🤝 Ковалент холбоо (H–Cl): Электроны хос дундаа хэрэглэнэ</div>
+              <p>Металл биш хоёр атом тус бүрээсээ 1 электрон гаргаж дундын хос электрон үүсгэнэ. Цэг (•) ба хэрээс (×) нь хоёр өөр атомын электроныг ялгаж харуулдаг.</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1">
+              <div><b>• Ковалент:</b> Металл биш + Металл биш (дундаа хос үүсгэнэ).</div>
+              <div><b>• Координацийн:</b> Нэг атом нь бэлэн хос электрон (донор), нөгөө нь хоосон орбитал (акцептор) өгнө.</div>
+              <div><b>• Ионы:</b> Металл (+) нь электроноо металл биш (-)-д бүрэн шилжүүлнэ.</div>
+              <div><b>• Металлын:</b> Эерэг ионуудын хооронд чөлөөтэй эргэх "электрон далай" оршино.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ОРБИТАЛЫН ДАВХЦАЛ: СИГМА (σ) БА ПИ (π) ХОЛБОО -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Орбиталын давхцал — Сигма (σ) ба Пи (π) холбоо
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.3.1г • Дан, давхар, гурвалсан холбоонд хэдэн σ ба π холбоо байдгийг харах</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setLab2Order(1)" id="l2o-1" class="lab-preset-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold border transition">Дан (C–C) = 1σ</button>
+            <button type="button" onclick="setLab2Order(2)" id="l2o-2" class="lab-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Давхар (C=C) = 1σ + 1π</button>
+            <button type="button" onclick="setLab2Order(3)" id="l2o-3" class="lab-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Гурвалсан (C≡C) = 1σ + 2π</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab2-canvas" width="420" height="190" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm text-slate-700">
+            <div id="l2-sigpi-desc" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-1.5 leading-relaxed">
+              <div class="font-extrabold text-indigo-950">🎯 Дан холбоо (1 σ-холбоо): Тэнхлэгийн дагуу шууд давхцал</div>
+              <p>Хоёр атомын цөмийг холбосон шулуун дээр орбиталууд толгойгоороо шууд давхцахад <b>σ (сигма) холбоо</b> үүснэ. Иймээс дан холбоо маш бат бөх, тэнхлэгээ тойрон чөлөөтэй эргэдэг.</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1 font-semibold">
+              <div>• Аливаа дан холбоонд: <b>1 σ, 0 π</b></div>
+              <div>• Аливаа давхар холбоонд: <b>1 σ, 1 π</b></div>
+              <div>• Аливаа гурвалсан холбоонд: <b>1 σ, 2 π</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: ЦАХИЛГААН СӨРӨГ ЧАНАР БА ТУЙЛШРАЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 3: Цахилгаан сөрөг чанар (Δχ) ба Холбооны туйлшрал
+              </h2>
+              <p class="text-xs text-slate-500">СҮДШ 11.3.1.1 • Электроныг аль атом нь хүчтэй татахыг туршиж үзээрэй</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setLab3Pair('Cl2')" id="l3p-Cl2" class="lab-preset-btn active px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition">Cl–Cl (Δχ=0)</button>
+            <button type="button" onclick="setLab3Pair('HCl')" id="l3p-HCl" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">H–Cl (Δχ=0.9)</button>
+            <button type="button" onclick="setLab3Pair('HF')" id="l3p-HF" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">H–F (Δχ=1.9)</button>
+            <button type="button" onclick="setLab3Pair('NaCl')" id="l3p-NaCl" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Na–Cl (Δχ=2.1)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab3-canvas" width="420" height="165" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <div id="l3-pol-desc" class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1.5 leading-relaxed">
+              <div class="font-extrabold text-rose-950">⚖️ Cl–Cl: Δχ = |3.0 - 3.0| = 0 → Туйлгүй ковалент холбоо</div>
+              <p>Хоёр атом электроныг яг ижил хүчээр татах тул дундын электрон үүл голд нь тэгш оршино.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 4: ФИЗИК ШИНЖ ЧАНАРААС ХОЛБОО ТААМАГЛАХ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 4: Физик шинж чанарын сорил (Хайлах цэг, Цахилгаан дамжуулалт)
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.3.2г • СҮДШ 11.3.1.2 • Бодисыг сонгоод хатуу, уусмал, хайлмал төлөвт шинжийг нь шалгаарай</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setLab4Sample('NaCl')" id="l4s-NaCl" class="lab-preset-btn active px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition">Бодис A (NaCl)</button>
+            <button type="button" onclick="setLab4Sample('I2')" id="l4s-I2" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Бодис B (Сахар/I₂)</button>
+            <button type="button" onclick="setLab4Sample('Cu')" id="l4s-Cu" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Бодис C (Cu)</button>
+            <button type="button" onclick="setLab4Sample('SiO2')" id="l4s-SiO2" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Бодис D (SiO₂)</button>
+          </div>
+        </div>
+
+        <div id="l4-sample-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Холбооны үндсэн 4 төрөл</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Цэг-хэрээс, Координац, σ/π</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Туйлшрал ба σ, π тоолох</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Физик шинжээр таамаглах</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 12 ДААЛГАВАР
+              </span>
+              <button type="button" id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллах
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Буруу хариулсан ч онолыг уншаад нөхөх 4 асуултаар оноогоо бүрэн авах боломжтой!
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button type="button" onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Гүйцэтгэлийн түвшин бүрийн дүн (Түвшин бүр 12 оноо)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            48 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Холбооны үндсэн 4 төрөл",
+      title: "ГТ I түвшин: Валентын электрон ба Химийн холбооны 4 төрөл",
+      criteria: "СЗ 11.3.1а • СҮДШ 11.3.1.1 (ГТ-I): Атомын гадаад давхрааны электроноор химийн холбоо үүсэхийг тодорхойлох; ковалент, ион, металл, координацийн холбоог таних.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Химийн холбоо үүсэхэд атомын аль хэсгийн электронууд голлон оролцдог вэ?",
+          options: [
+            "Зөвхөн 1s дотоод давхрааны электрон",
+            "Атомын цөм дэх нейтрон",
+            "Хамгийн гадаад (валентын) давхрааны электронууд",
+            "Цөм дэх протонууд"
+          ],
+          correct: 2,
+          explain: "Химийн холбоо үүсэхэд атомын хамгийн гадаад (валентын) давхрааны электронууд оролцож, тогтвортой 8 (эсвэл 2) электронт бүтэц рүү тэмүүлнэ."
+        },
+        {
+          id: "I_2", type: "match",
+          text: "2. [Харгалзуулах] Химийн холбооны үндсэн төрлүүдийг тохирох жишээтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Ионы холбоо (металл + металл биш)", right: "Натрийн хлорид (NaCl)" },
+            { left: "Ковалент холбоо (металл биш + металл биш)", right: "Ус (H₂O) ба Хлор (Cl₂)" },
+            { left: "Металлын холбоо (металл атом хооронд)", right: "Зэс (Cu) ба Төмөр (Fe)" }
+          ],
+          explain: "NaCl-д электрон шилжинэ (ион), H₂O-д дундаа орно (ковалент), Cu-д электрон далай үүснэ (металл)."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Ковалент ба ионы холбоо үүсэх механизмыг зөв үгээр нөхнө үү.",
+          segments: [
+            "Металл биш атомууд гадаад давхрааны электроноо ",
+            { blankId: 0, options: ["дундаа хос болгон хэрэглэснээр", "бүрэн устгаснаар", "цөм рүү шингээснээр"], correct: "дундаа хос болгон хэрэглэснээр" },
+            " ковалент холбоо үүснэ. Харин металл нь электроноо алдаж катион, металл биш нь авч анион болсноор ",
+            { blankId: 1, options: ["ионы", "металлын", "устөрөгчийн"], correct: "ионы" },
+            " холбоо үүснэ."
+          ],
+          explain: "Дундаа хослуулах = ковалент; электрон шилжүүлэн таталцах = ионы холбоо."
+        },
+        {
+          id: "I_4", type: "mcq",
+          text: "4. [Сонгох] Металлын талст дотор ямар хэсгүүд хоорондоо таталцаж металлын холбоо үүсгэдэг вэ?",
+          options: [
+            "Сөрөг ионууд ба нейтронууд",
+            "Эерэг металлын ионууд ба тэдгээрийн хооронд чөлөөтэй шилжих электрон далай",
+            "Саармаг молекулууд",
+            "Зөвхөн устөрөгчийн атомууд"
+          ],
+          correct: 1,
+          explain: "Металл атом валентын электроноо нийтийн болгосноор эерэг катионууд ба чөлөөт электрон далайн хооронд таталцал үүснэ."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Устөрөгчийн молекул (H₂) үүсэхэд хоёр устөрөгчийн атом хэдэн электрон дундаа хэрэглэж дан холбоо үүсгэдэг вэ?",
+          options: ["1 ширхэг электрон", "1 хос (2 ширхэг) электрон", "2 хос (4 ширхэг) электрон", "3 хос (6 ширхэг) электрон"],
+          correct: 1,
+          explain: "Дан ковалент холбоо (H–H) нь 1 хос буюу 2 электроноос тогтоно."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Дараах бодисуудын аль нь зөвхөн ковалент холбоотой вэ?",
+          options: ["MgO", "KBr", "CO₂", "Na₂S"],
+          correct: 2,
+          explain: "CO₂ нь хоёр металл биш (C ба O)-ээс тогтсон тул ковалент холбоотой."
+        },
+        {
+          id: "I_7", type: "fill",
+          text: "7. [Нөхөх] Координацийн (донор-акцепторын) холбооны үндсэн шинжийг нөхнө үү.",
+          segments: [
+            "Координацийн холбоо үүсэхэд нэг атом нь дундын хосыг ганцаараа гаргаж өгдөг бөгөөд түүнийг ",
+            { blankId: 0, options: ["донор", "акцептор", "катион"], correct: "донор" },
+            " гэнэ. Хоосон орбиталаараа тэр хосыг хүлээн авч буй атомыг ",
+            { blankId: 1, options: ["акцептор", "донор", "изотоп"], correct: "акцептор" },
+            " гэнэ."
+          ],
+          explain: "Донор (хос электрон өгөгч) → Акцептор (хоосон орбиталтай хүлээн авагч)."
+        },
+        {
+          id: "I_8", type: "mcq",
+          text: "8. [Сонгох] Азотын молекул (N≡N)-д хоёр азотын атомын хооронд хэдэн хос электрон дундаа орсон бэ?",
+          options: ["1 хос (дан)", "2 хос (давхар)", "3 хос (гурвалсан)", "4 хос"],
+          correct: 2,
+          explain: "Азот 5 гадаад электронтой тул 8 болохын тулд 3 электрон тус бүр гаргаж, 3 хос электрон дундаа хэрэглэнэ (N≡N)."
+        },
+        {
+          id: "I_9", type: "match",
+          text: "9. [Харгалзуулах] Холбооны эрэмбэ (дан, давхар, гурвалсан)-ийг молекултай нь харгалзуулна уу.",
+          pairs: [
+            { left: "Дан холбоо (1 хос e⁻)", right: "F₂ (F–F) ба CH₄" },
+            { left: "Давхар холбоо (2 хос e⁻)", right: "O₂ (O=O) ба CO₂ (O=C=O)" },
+            { left: "Гурвалсан холбоо (3 хос e⁻)", right: "N₂ (N≡N) ба C₂H₂" }
+          ],
+          explain: "Дундаа хэрэглэсэн хосын тоогоор дан (1), давхар (2), гурвалсан (3) холбоо үүснэ."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Ионы холбооны хүч ямар хоёр зүйлийн хоорондох таталцал дээр тогтдог вэ?",
+          options: [
+            "Эсрэг цэнэгтэй катион (+) ба анион (-)-ы электростатик таталцал",
+            "Ижил цэнэгтэй хоёр катионы таталцал",
+            "Нейтронуудын соронзон таталцал",
+            "Зөвхөн молекулын жингийн таталцал"
+          ],
+          correct: 0,
+          explain: "Эерэг ба сөрөг ионууд бүх чиглэлд хүчтэй электростатик хүчээр таталцана."
+        },
+        {
+          id: "I_11", type: "fill",
+          text: "11. [Нөхөх] Октетийн дүрмийг нөхнө үү.",
+          segments: [
+            "Ихэнх атомууд химийн холбоо үүсгэхдээ хамгийн гадаад давхраандаа инертийн хий шиг ",
+            { blankId: 0, options: ["8", "4", "12"], correct: "8" },
+            " электронтой (октет) болохыг эрмэлздэг. Харин устөрөгч (H) нь ",
+            { blankId: 1, options: ["2", "8", "6"], correct: "2" },
+            " электронтой (дуплет) болж тогтворжино."
+          ],
+          explain: "Октет = 8 электрон, дуплет (H, He, Li⁺) = 2 электрон."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Металлууд яагаад цахилгаан гүйдлийг маш сайн дамжуулдаг вэ?",
+          options: [
+            "Тэдгээрт чөлөөтэй хөдөлдөг 'электрон далай' байдаг тул",
+            "Тэдгээрт ус агуулагддаг тул",
+            "Молекулууд нь ууршдаг тул",
+            "Ямар ч цэнэгтэй хэсэггүй тул"
+          ],
+          correct: 0,
+          explain: "Цахилгаан орон үйлчлэхэд металл дахь чөлөөт электронууд чиглэлтэй хөдөлж гүйдэл дамжуулна."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Цэг-хэрээс, Координац, σ/π",
+      title: "ГТ II түвшин: Цэг-хэрээс диаграмм, Координацийн холбоо ба σ, π орбиталын давхцал",
+      criteria: "СЗ 11.3.1б, 11.3.1г • СҮДШ 11.3.1.1 (ГТ-II): 'Цэг-хэрээс' диаграммаар ковалент ба NH₄⁺ координацийн холбоог тайлбарлах; орбиталын давхцлаар σ ба π холбоог ялгах.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Аммонийн ион (NH₄⁺) үүсэхэд NH₃ молекул ба H⁺ ионы хооронд яагаад координацийн холбоо үүсдэг вэ?",
+          options: [
+            "NH₃-ийн азотын атом дээр холбоонд ороогүй 1 хос электрон (донор) байх ба H⁺ ион хоосон 1s орбиталтай (акцептор) тул",
+            "H⁺ ион нь 2 электроноо азотод шилжүүлдэг тул",
+            "NH₃ ба H⁺ хоёулаа металл учраас",
+            "Учир нь азот гадаад давхраандаа 2 электронтой тул"
+          ],
+          correct: 0,
+          explain: "NH₃ дахь азотын чөлөөт хос электрон H⁺-ийн хоосон орбитал руу шилжиж N→H координацийн ковалент холбоо үүсгэнэ."
+        },
+        {
+          id: "II_2", type: "fill",
+          text: "2. [Нөхөх] Усны молекул (H₂O)-ын 'цэг-хэрээс' диаграммыг тайлбарлан нөхнө үү.",
+          segments: [
+            "Хүчилтөрөгчийн гадаад давхраанд 6 электрон бий. Түүний 2 нь устөрөгчтэй ",
+            { blankId: 0, options: ["2 ширхэг дундын хос", "4 ширхэг дундын хос", "ионы холбоо"], correct: "2 ширхэг дундын хос" },
+            " үүсгэж, үлдсэн 4 электрон нь хүчилтөрөгч дээр ",
+            { blankId: 1, options: ["2 хос чөлөөт (хослоогүй биш, холбоонд ороогүй) электрон", "хоосон орбитал", "металлын далай"], correct: "2 хос чөлөөт (хослоогүй биш, холбоонд ороогүй) электрон" },
+            " хэвээр үлдэнэ."
+          ],
+          explain: "H₂O-д 2 дундын хос (O–H) ба O дээр 2 чөлөөт хос электрон байдаг."
+        },
+        {
+          id: "II_3", type: "mcq",
+          text: "3. [Сонгох] σ (сигма) ковалент холбоо нь атомын орбиталууд яаж давхцахад үүсдэг вэ?",
+          options: [
+            "Хоёр атомын цөмийг холбосон тэнхлэгийн дагуу толгойгоороо шууд давхцахад",
+            "p орбиталууд хажуу талаараа зэрэгцэн давхцахад",
+            "Орбиталууд огт давхцахгүй үед",
+            "Зөвхөн металлын ион үүсэхэд"
+          ],
+          correct: 0,
+          explain: "σ-холбоо нь s–s, s–p, эсвэл p–p орбитал тэнхлэгийн дагуу шууд давхцахад үүснэ."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] π (пи) ковалент холбоо нь орбиталууд хэрхэн давхцахад үүсдэг вэ?",
+          options: [
+            "Хоёр s орбитал давхцахад",
+            "p орбиталууд тэнхлэгт перпендикуляр байрлаж, хажуу талаараа (дээр ба доор) давхцахад",
+            "s ба p орбитал тэнхлэг дагуу давхцахад",
+            "Зөвхөн ионы талст дотор"
+          ],
+          correct: 1,
+          explain: "π-холбоо нь зэрэгцээ орших p орбиталууд хажуу талаараа давхцахад үүснэ (σ-холбооны дараа 2 дахь ба 3 дахь холбоо болж үүснэ)."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] Ковалент холбооны төрлүүдийг σ ба π холбооны тоотой нь харгалзуулна уу.",
+          pairs: [
+            { left: "Дан холбоо (жишээ нь C–H)", right: "1 σ холбоо, 0 π холбоо" },
+            { left: "Давхар холбоо (жишээ нь C=O)", right: "1 σ холбоо, 1 π холбоо" },
+            { left: "Гурвалсан холбоо (жишээ нь N≡N)", right: "1 σ холбоо, 2 π холбоо" }
+          ],
+          explain: "Эхний холбоо заавал σ байх ба нэмэлт холбоонууд нь π байна."
+        },
+        {
+          id: "II_6", type: "mcq",
+          text: "6. [Сонгох] Гидроксонийн ион (H₃O⁺) нь NH₄⁺-тай адилаар хэрхэн үүсдэг вэ?",
+          options: [
+            "H₂O-ийн хүчилтөрөгчийн чөлөөт хос электрон ба H⁺ ионы хооронд координацийн холбоо үүснэ",
+            "Ус электрон алдаж O⁺ болно",
+            "Ионы холбоогоор үүснэ",
+            "Металлын холбоогоор үүснэ"
+          ],
+          correct: 0,
+          explain: "H₂O (донор) + H⁺ (акцептор) → H₃O⁺ (координацийн холбоо)."
+        },
+        {
+          id: "II_7", type: "fill",
+          text: "7. [Нөхөх] σ ба π холбооны бат бөх чанарыг харьцуулан нөхнө үү.",
+          segments: [
+            "σ-холбоонд орбиталууд тэнхлэг дагуу гүн давхцдаг тул π-холбооноос илүү ",
+            { blankId: 0, options: ["бат бөх", "хэврэг", "сул"], correct: "бат бөх" },
+            " байна. Давхар холбоонд (C=C) урвалын үед эхлээд ",
+            { blankId: 1, options: ["π-холбоо", "σ-холбоо", "цөм"], correct: "π-холбоо" },
+            " тасардаг."
+          ],
+          explain: "Хажуугийн давхцал бага тул π-холбоо нь σ-ээс арай сул бөгөөд түрүүлж тасарна."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Аммиакийн молекул (NH₃)-ын 'цэг-хэрээс' диаграммд хэдэн дундын хос, хэдэн чөлөөт хос электрон харагдах вэ?",
+          options: [
+            "3 дундын хос, 1 чөлөөт хос",
+            "4 дундын хос, 0 чөлөөт хос",
+            "2 дундын хос, 2 чөлөөт хос",
+            "1 дундын хос, 3 чөлөөт хос"
+          ],
+          correct: 0,
+          explain: "Азот 5 валентын электронтой: 3-ыг нь H-тай хувааж 3 N–H холбоо үүсгэнэ, 2 электрон нь 1 чөлөөт хос болон үлдэнэ."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Хүчилтөрөгчийн молекул (O=O)-ын 'цэг-хэрээс' диаграммд хоёр хүчилтөрөгчийн хооронд нийт хэдэн электрон (хэдэн хос) байрлах вэ?",
+          options: ["2 электрон (1 хос)", "4 электрон (2 хос)", "6 электрон (3 хос)", "8 электрон (4 хос)"],
+          correct: 1,
+          explain: "O=O давхар холбоо тул 2 хос буюу 4 электрон дундаа байна."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Доорх хосуудаас аль нь координацийн холбоотой вэ?",
+          options: ["CH₄", "NH₄⁺", "NaCl", "Cl₂"],
+          correct: 1,
+          explain: "NH₄⁺ дотор 3 энгийн ковалент N–H холбоо ба 1 координацийн N→H холбоо оршдог."
+        },
+        {
+          id: "II_11", type: "fill",
+          text: "11. [Нөхөх] 'Цэг-хэрээс' диаграммын тэмдэглэгээг нөхнө үү.",
+          segments: [
+            "Цэг-хэрээс диаграммд зөвхөн атомын ",
+            { blankId: 0, options: ["гадаад (валентын) давхрааны", "дотоод 1s давхрааны", "цөмийн"], correct: "гадаад (валентын) давхрааны" },
+            " электронуудыг зурдаг бөгөөд хоёр өөр атомын электроныг ялгахын тулд нэгийг нь цэг (•), нөгөөг нь ",
+            { blankId: 1, options: ["хэрээс (×)", "сум (→)", "зураас (—)"], correct: "хэрээс (×)" },
+            "-ээр тэмдэглэнэ."
+          ],
+          explain: "Цэг ба хэрээс нь электронууд аль атомоос ирснийг тод харуулдаг."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] NaCl үүсэх 'цэг-хэрээс' диаграммд [Na]⁺ ба [:Cl:]⁻-ийг дөрвөлжин хаалтанд цэнэгтэй бичдэгийн учир юу вэ?",
+          options: [
+            "Ионы холбоонд электрон дундаа ороогүй, Na-аас Cl рүү бүрэн шилжиж ион үүссэнийг харуулахын тулд",
+            "Хүчтэй ковалент холбоог харуулахын тулд",
+            "Зөвхөн хийн төлөвийг харуулахын тулд",
+            "Электронууд устсаныг харуулахын тулд"
+          ],
+          correct: 0,
+          explain: "Ионы нэгдлийг хаалтанд [катоин]⁺ [анион]⁻ гэж цэнэгтэйгээр бичнэ."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Туйлшрал ба σ, π тоолох",
+      title: "ГТ III түвшин: Цахилгаан сөрөг чанар (Туйлтай/Туйлгүй) ба Молекул дахь σ, π тооцоо",
+      criteria: "СЗ 11.3.1б, 11.3.1г • СҮДШ 11.3.1.1 (ГТ-III): Холбооны туйлт чанар ба σ, π холбооны тоог ялгах, тооцоолох.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Этен (CH₂=CH₂) молекулд нийт хэдэн σ (сигма) ба хэдэн π (пи) холбоо байгаа вэ?",
+          options: ["4 σ ба 1 π", "5 σ ба 1 π", "6 σ ба 0 π", "4 σ ба 2 π"],
+          correct: 1,
+          explain: "4 ширхэг C–H дан холбоо (4σ) + 1 ширхэг C=C давхар холбоо (1σ + 1π) = нийт 5σ ба 1π!"
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Этин буюу ацетилен (H–C≡C–H) молекулд нийт хэдэн σ ба хэдэн π холбоо байх вэ?",
+          options: ["3 σ ба 2 π", "2 σ ба 2 π", "4 σ ба 1 π", "2 σ ба 3 π"],
+          correct: 0,
+          explain: "2 ширхэг C–H дан холбоо (2σ) + C≡C гурвалсан холбоо (1σ + 2π) = нийт 3σ ба 2π."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Цахилгаан сөрөг чанарын зөрүүгээр (Δχ) холбооны туйлт чанарыг тодорхойлохыг нөхнө үү.",
+          segments: [
+            "Ижил металл биш атомуудын хооронд (Cl₂, O₂) Δχ = 0 байх тул ",
+            { blankId: 0, options: ["туйлгүй ковалент", "туйлтай ковалент", "ионы"], correct: "туйлгүй ковалент" },
+            " холбоо үүснэ. Ялгаатай металл биш атомууд (HCl, H₂O) холбогдоход электрон үүл илүү их цахилгаан сөрөг чанартай атом руу татагдаж ",
+            { blankId: 1, options: ["туйлтай ковалент", "туйлгүй ковалент", "металлын"], correct: "туйлтай ковалент" },
+            " холбоо үүснэ."
+          ],
+          explain: "Δχ = 0 → туйлгүй; 0 < Δχ < 1.8 → туйлтай ковалент; Δχ ≥ 1.8 → ихэвчлэн ионы холбоо."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] CO₂ (O=C=O) молекулын холбоонууд ба нийт молекулын туйлшрал ямар байх вэ? (χ(C)=2.5, χ(O)=3.5)",
+          options: [
+            "C=O холбоо туйлгүй, молекул туйлтай",
+            "C=O холбоо туйлтай, гэхдээ шугаман (180°) тэгш хэмтэй тул диполууд тэнцвэржиж молекул бүхэлдээ ТУЙЛГҮЙ байна",
+            "Ионы холбоотой тул туйлгүй",
+            "Шугаман тул маш хүчтэй туйлтай"
+          ],
+          correct: 1,
+          explain: "O←C→O хоёр диполь эсрэг чиглэлтэй бөгөөд бие биенээ харилцан устгана!"
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Молекулуудыг σ ба π холбооны тоотой нь харгалзуулна уу.",
+          pairs: [
+            { left: "CO₂ (O=C=O)", right: "2 σ ба 2 π холбоо" },
+            { left: "NH₃ (H–N(H)–H)", right: "3 σ ба 0 π холбоо" },
+            { left: "HCN (H–C≡N)", right: "2 σ ба 2 π холбоо" }
+          ],
+          explain: "O=C=O → (1σ+1π)×2 = 2σ, 2π; H–C≡N → 1σ + (1σ+2π) = 2σ, 2π."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Дараах холбоонуудаас аль нь ХАМГИЙН ИХ туйлтай ковалент холбоо вэ? (χ: H=2.1, C=2.5, N=3.0, O=3.5, F=4.0)",
+          options: ["C–H (Δχ=0.4)", "N–H (Δχ=0.9)", "O–H (Δχ=1.4)", "H–F (Δχ=1.9)"],
+          correct: 3,
+          explain: "Цахилгаан сөрөг чанарын зөрүү Δχ их байх тусам ковалент холбооны туйлшрал их байна (H–F: 4.0 - 2.1 = 1.9)."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Аммонийн хлорид (NH₄Cl) нэгдэлд ямар ямар төрлийн химийн холбоо зэрэг оршдог вэ?",
+          options: [
+            "Зөвхөн ионы холбоо",
+            "Ковалент, координацийн ковалент (NH₄⁺ дотор) болон ионы холбоо (NH₄⁺ ба Cl⁻ хооронд)",
+            "Металлын ба ионы холбоо",
+            "Зөвхөн туйлгүй ковалент холбоо"
+          ],
+          correct: 1,
+          explain: "NH₄⁺ ион дотор 3 ковалент + 1 координацийн холбоо, харин NH₄⁺ ба Cl⁻ хооронд ионы холбоо бий!"
+        },
+        {
+          id: "III_8", type: "fill",
+          text: "8. [Нөхөх] Усны молекул (H₂O) яагаад туйлтай (диполь) байдгийг нөхнө үү.",
+          segments: [
+            "O–H холбоо хүчтэй туйлтай (O нь δ⁻, H нь δ⁺) бөгөөд H₂O молекул нь шугаман биш ",
+            { blankId: 0, options: ["өнцгөн (V хэлбэрийн, 104.5°)", "тэгш шулуун (180°)", "дөрвөлжин"], correct: "өнцгөн (V хэлбэрийн, 104.5°)" },
+            " бүтэцтэй учраас диполын моментууд устгалцахгүй, нийт молекул ",
+            { blankId: 1, options: ["туйлтай", "туйлгүй", "саармаг металл"], correct: "туйлтай" },
+            " байна."
+          ],
+          explain: "CO₂ нь 180° шугаман тул туйлгүй, харин H₂O нь 104.5° өнцгөн бүтэцтэй тул туйлтай!"
+        },
+        {
+          id: "III_9", type: "mcq",
+          text: "9. [Сонгох] Формальдегид (H₂C=O) молекулд нийт хэдэн σ ба π холбоо байгаа вэ?",
+          options: ["3 σ ба 1 π", "2 σ ба 2 π", "4 σ ба 0 π", "3 σ ба 2 π"],
+          correct: 0,
+          explain: "2 ширхэг C–H (2σ) + 1 ширхэг C=O (1σ + 1π) = 3σ ба 1π."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Cl–F холбоонд аль атом дээр хэсэгчилсэн сөрөг цэнэг (δ⁻) үүсэх вэ? (χ(F)=4.0, χ(Cl)=3.0)",
+          options: ["Хлор (Cl) дээр δ⁻", "Фтор (F) дээр δ⁻", "Аль аль нь цэнэггүй", "Хоёулаа δ⁺"],
+          correct: 1,
+          explain: "Фтор нь хамгийн их цахилгаан сөрөг чанартай (4.0) тул электроныг өөр лүүгээ татаж δ⁻ болно."
+        },
+        {
+          id: "III_11", type: "match",
+          text: "11. [Харгалзуулах] Молекулуудыг туйлт чанараар нь харгалзуулна уу.",
+          pairs: [
+            { left: "N₂ ба CH₄ (тэгш хэмт)", right: "Туйлгүй молекул" },
+            { left: "HCl ба NH₃", right: "Туйлтай молекул" },
+            { left: "NaF ба CaO", right: "Ионы нэгдэл (бүрэн цэнэгтэй ионууд)" }
+          ],
+          explain: "CH₄-ийн 4 C–H холбоо тэгш хэмтэй тетраэдр учраас нийт молекул туйлгүй."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Хүхрийн хүчил (H₂SO₄) эсвэл озоны (O₃) бүтцэд ямар онцлог холбоо үүсч болох вэ?",
+          options: [
+            "Металлын холбоо",
+            "Хүчилтөрөгч рүү чиглэсэн координацийн ковалент (донор-акцепторын) холбоо",
+            "Ионы холбоо",
+            "Зөвхөн дан холбоо"
+          ],
+          correct: 1,
+          explain: "Озон ба олон хүчилтөрөгчит хүчлүүдэд (HNO₃, H₂SO₄) координацийн ковалент холбоо үүсч октет бүрдүүлнэ."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Физик шинжээр таамаглах",
+      title: "ГТ IV түвшин: Физик шинж чанараас Химийн холбооны төрлийг таамаглах ба Учирлах",
+      criteria: "СЗ 11.3.2г • СҮД 11.3.1 • СҮДШ 11.3.1.2 (ГТ-IV): Хайлах, буцлах цэг, усанд уусах чанар, хатуу/хайлмал/уусмал төлөвийн цахилгаан дамжуулах чанараас бодисын химийн холбооны төрлийг таамаглаж учирлан тайлбарлах.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Х бодис өндөр хайлах цэгтэй (801°C), усанд сайн уусдаг, хатуу төлөвт цахилгаан дамжуулахгүй боловч хайлмал ба усан уусмал төлөвт гүйдлийг сайн дамжуулдаг. Х бодис ямар холбоотой вэ?",
+          options: [
+            "Молекул бүтэцтэй ковалент холбоо",
+            "Ионы холбоо",
+            "Металлын холбоо",
+            "Атомын ковалент холбоо (алмаз шиг)"
+          ],
+          correct: 1,
+          explain: "Хатуу үед ионууд бэхлэгдсэн тул гүйдэл дамжуулахгүй; харин хайлах эсвэл усанд уусахад ионууд чөлөөлөгдөж гүйдэл дамжуулна → Ионы холбоо (жишээ нь NaCl)!"
+        },
+        {
+          id: "IV_2", type: "mcq",
+          text: "2. [Сонгох] Y бодис маш нам хайлах цэгтэй (-78°C-д сублимацлана), усанд муу уусдаг, хатуу болон шингэн төлөвтөө цахилгаан огт дамжуулдаггүй. Y ямар холбоотой вэ?",
+          options: [
+            "Ионы холбоо",
+            "Металлын холбоо",
+            "Молекулын бүтэцтэй туйлгүй ковалент холбоо (жишээ нь CO₂ эсвэл I₂)",
+            "Координацийн талст тор"
+          ],
+          correct: 2,
+          explain: "Нам хайлах/буцлах цэг ба гүйдэл огт дамжуулахгүй байх нь молекулууд сул хүчээр холбогдсон ковалент молекулт бодисын шинж."
+        },
+        {
+          id: "IV_3", type: "fill",
+          text: "3. [Нөхөх] Алмаз (C) ба Кварц (SiO₂) яагаад хайлах цэг нь асар өндөр (>1700°C) бөгөөд цахилгаан дамжуулдаггүйг нөхнө үү.",
+          segments: [
+            "Алмаз ба SiO₂-д атомууд бүх орон зайд тасралтгүй бат бөх ",
+            { blankId: 0, options: ["ковалент холбоогоор", "сул молекул хүчээр", "ионы холбоогоор"], correct: "ковалент холбоогоор" },
+            " холбогдсон тул хайлуулахад маш их энерги шаардагдана. Чөлөөт электрон эсвэл ион байхгүй тул ",
+            { blankId: 1, options: ["цахилгаан дамжуулахгүй", "гүйдэл маш сайн дамжуулна", "усанд шууд уусна"], correct: "цахилгаан дамжуулахгүй" },
+            "."
+          ],
+          explain: "Атомын (аварга ковалент) бүтэц нь өндөр хайлах цэгтэй ба тусгаарлагч байдаг (бал чулуунаас бусад нь)."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] Z бодис хатуу болон хайлмал аль ч төлөвтөө цахилгаан маш сайн дамжуулдаг, давтагдах чанартай, хайлах цэг өндөр (1085°C), усанд уусдаггүй. Z ямар холбоотой вэ?",
+          options: ["Металлын холбоо", "Ионы холбоо", "Туйлтай ковалент холбоо", "Молекул хоорондын хүч"],
+          correct: 0,
+          explain: "Хатуу ба хайлмал аль алинд нь электрон далай байдаг тул гүйдэл дамжуулна → Металлын холбоо (жишээ нь Cu)."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Физик шинж чанарын үзүүлэлтүүдийг холбооны төрөлтэй нь зөв харгалзуулна уу.",
+          pairs: [
+            { left: "Тайлбар: Хатуу үед тусгаарлагч, хайлмал/уусмалд дамжуулагч", right: "Ионы холбоо (ионууд хөдөлгөөнд орно)" },
+            { left: "Тайлбар: Хатуу ба хайлмал аль алинд нь дамжуулагч", right: "Металлын холбоо (чөлөөт электрон далай)" },
+            { left: "Тайлбар: Ямар ч төлөвт гүйдэл дамжуулахгүй, нам буцлах цэгтэй", right: "Молекулт ковалент холбоо (цэнэгтэй зөөгчгүй)" }
+          ],
+          explain: "Цахилгаан дамжуулалт нь хөдөлгөөнт цэнэгтэй хэсэг (электрон эсвэл ион) байгаа эсэхийг шууд илтгэнэ."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] Яагаад ионы нэгдлүүд (жишээ нь NaCl) ихэвчлэн усанд сайн уусдаг бол бензин шиг туйлгүй уусгагчид уусдаггүй вэ?",
+          options: [
+            "Усны туйлтай молекулууд Na⁺ ба Cl⁻ ионыг татаж хүрээлэн салгаж чаддаг тул",
+            "Бензин ионуудыг ууршуулдаг тул",
+            "NaCl нь ковалент молекул учраас",
+            "Ус металлын холбоотой тул"
+          ],
+          correct: 0,
+          explain: "'Ижил нь ижлээ уусгана': Туйлтай H₂O нь δ⁻ ба δ⁺ туйлаараа ионуудыг гидратжуулан татаж уусгана."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] Хүснэгтэд 4 бодисын өгөгдөл өгөгдөв: A (Тхайлах=114°C, дамжуулалт=үгүй); B (Тхайлах=1410°C, дамжуулалт=үгүй); C (Тхайлах=660°C, хатуу дамжуулна=тийм); D (Тхайлах=993°C, хайлмал дамжуулна=тийм, хатуу=үгүй). Аль нь ИОНЫ, аль нь МЕТАЛЛЫН холбоотой вэ?",
+          options: [
+            "Ионы = D; Металлын = C",
+            "Ионы = A; Металлын = B",
+            "Ионы = B; Металлын = D",
+            "Ионы = C; Металлын = A"
+          ],
+          correct: 0,
+          explain: "D нь зөвхөн хайлмалд дамжуулна (ион), C нь хатууд дамжуулна (металл), B нь өндөр Тхайлах + дамжуулахгүй (Si шиг атомын ковалент), A нь нам Тхайлах (I₂ шиг молекулт)."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Ионы талст яагаад металл шиг давтагддаггүй, цохиход бутарч хагардаг болохыг нөхнө үү.",
+          segments: [
+            "Ионы талстыг цохиж шилжүүлэхэд ижил цэнэгтэй (+ ба + эсвэл - ба -) ионууд өөд өөдөөсөө тулж ",
+            { blankId: 0, options: ["түлхэлцэх", "таталцах", "хайлах"], correct: "түлхэлцэх" },
+            " тул талст хагарна. Харин металлд эерэг ионууд шилжихэд чөлөөт ",
+            { blankId: 1, options: ["электрон далай", "устөрөгчийн гүүр", "молекулын хүч"], correct: "электрон далай" },
+            " даган хөдөлж холбоог хадгална."
+          ],
+          explain: "Ионы талст хэврэг, харин металл уян хатан давтагдах шинжтэй."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Цэвэр HCl хий нь цахилгаан дамжуулдаггүй боловч усанд уусгахад үүсэх давсны хүчил гүйдлийг сайн дамжуулдаг. Шалтгаан юу вэ?",
+          options: [
+            "HCl нь туйлтай ковалент молекул боловч устай урвалд орж H⁺(aq) ба Cl⁻(aq) чөлөөт ионууд үүсгэдэг тул",
+            "HCl хий нь металл учраас",
+            "Ус нь өөрөө металл учраас",
+            "HCl усанд уусахад туйлгүй болдог тул"
+          ],
+          correct: 0,
+          explain: "HCl(g) + H₂O(l) → H₃O⁺(aq) + Cl⁻(aq) иончлогдсоноор гүйдэл дамжуулагч ионууд бий болно."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] 3-р үеийн NaCl ба SiCl₄ хоёрын хайлах цэг яагаад эрс ялгаатай вэ? (NaCl: 801°C; SiCl₄: -70°C)",
+          options: [
+            "NaCl нь хүчтэй ионы холбоотой талст, харин SiCl₄ нь сул молекул хоорондын хүчтэй ковалент молекулууд тул",
+            "SiCl₄ нь металлын холбоотой тул",
+            "NaCl нь сул молекулт бодис тул",
+            "SiCl₄ нь илүү их атом масстай тул"
+          ],
+          correct: 0,
+          explain: "Ионы талстыг хайлуулахад хүчтэй ионы холбоог таслах шаардлагатай бол SiCl₄-д зөвхөн сул молекул хоорондын хүчийг тасална."
+        },
+        {
+          id: "IV_11", type: "match",
+          text: "11. [Харгалзуулах] Бодисуудыг тохирох шинж чанар ба холбоотой нь харгалзуулна уу.",
+          pairs: [
+            { left: "Бал чулуу (Графит)", right: "Атомын ковалент давхаргатай боловч чөлөөт π-электроноор гүйдэл дамжуулна" },
+            { left: "Калийн бромид (KBr)", right: "Өндөр хайлах цэгтэй, уусмал нь гүйдэл дамжуулдаг ионы нэгдэл" },
+            { left: "Хүхэр (S₈)", right: "Нам хайлах цэгтэй, гүйдэл дамжуулдаггүй молекулт ковалент бодис" }
+          ],
+          explain: "Графит нь нүүрстөрөгчийн атом бүрд 1 чөлөөт электрон үлддэг тул гүйдэл дамжуулдгаараа онцлог."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] Үл мэдэгдэх цагаан нунтаг усанд сайн ууссан боловч түүний усан уусмал цахилгаан гүйдлийг ОГТ ДАМЖУУЛАХГҮЙ байна. Энэ бодис ямар байх магадлалтай вэ?",
+          options: [
+            "Хүчтэй ионы нэгдэл (жишээ нь NaCl)",
+            "Металлын нунтаг",
+            "Туйлтай бүлэгтэй молекулт ковалент бодис (жишээ нь элсэн чихэр C₁₂H₂₂O₁₁)",
+            "Хүчтэй хүчил"
+          ],
+          correct: 2,
+          explain: "Сахар усанд уусаж молекул хэлбэрээр тархах боловч ион болж задардаггүй тул цахилгаан дамжуулахгүй!"
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Химийн холбоо үүсэхэд аль электрон оролцдог вэ?", options: ["Хамгийн гадаад давхрааны электрон", "Дотоод 1s электрон", "Нейтрон"], correct: 0, explain: "Гадаад буюу валентын электронууд оролцоно." },
+      { type: "mcq", text: "Нөхөх 2: Металл + металл биш хооронд ямар холбоо үүсэх вэ?", options: ["Ионы холбоо", "Металлын холбоо", "Туйлгүй ковалент"], correct: 0, explain: "Металл электрон алдаж, металл биш авч ионы холбоо үүсгэнэ." },
+      { type: "mcq", text: "Нөхөх 3: Хоёр металл биш атом электроноо дундаа хэрэглэвэл ямар холбоо үүсэх вэ?", options: ["Ковалент холбоо", "Ионы холбоо", "Металлын холбоо"], correct: 0, explain: "Дундын хос электроноор ковалент холбоо үүснэ." },
+      { type: "mcq", text: "Нөхөх 4: Металл гүйдэл дамжуулах шалтгаан юу вэ?", options: ["Чөлөөт электрон далай", "Усанд уусах", "Нейтрон"], correct: 0, explain: "Электрон далай гүйдэл зөөнө." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: NH₄⁺ дотор ямар онцгой холбоо байдаг вэ?", options: ["Координацийн ковалент холбоо", "Металлын холбоо", "Зөвхөн ионы"], correct: 0, explain: "NH₃-ийн чөлөөт хос H⁺-той координацийн холбоо үүсгэнэ." },
+      { type: "mcq", text: "Нөхөх 2: σ (сигма) холбоо хэрхэн үүсдэг вэ?", options: ["Тэнхлэгийн дагуу толгойгоороо давхцахад", "Хажуугаараа давхцахад", "Огт давхцахгүй"], correct: 0, explain: "Тэнхлэг дагуу шууд давхцал = σ холбоо." },
+      { type: "mcq", text: "Нөхөх 3: π (пи) холбоо хэрхэн үүсдэг вэ?", options: ["p орбиталууд хажуугаараа давхцахад", "s ба s давхцахад", "Электрон алдахад"], correct: 0, explain: "p орбиталын хажуугийн давхцал = π холбоо." },
+      { type: "mcq", text: "Нөхөх 4: Давхар холбоо (C=C) юунаас тогтох вэ?", options: ["1 σ ба 1 π", "2 σ", "2 π"], correct: 0, explain: "Эхнийх нь σ, хоёр дахь нь π." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Ижил атомуудын (Cl–Cl) хооронд ямар ковалент холбоо үүсэх вэ?", options: ["Туйлгүй ковалент", "Туйлтай ковалент", "Ионы"], correct: 0, explain: "Δχ = 0 тул туйлгүй." },
+      { type: "mcq", text: "Нөхөх 2: Гурвалсан холбоо (C≡C) хэдэн σ, хэдэн π-ээс тогтох вэ?", options: ["1 σ ба 2 π", "3 σ", "2 σ ба 1 π"], correct: 0, explain: "Гурвалсан холбоо = 1σ + 2π." },
+      { type: "mcq", text: "Нөхөх 3: CO₂-ийн C=O холбоо туйлтай ч яагаад молекул нь туйлгүй вэ?", options: ["180° шугаман тэгш хэмтэй тул диполууд устгалцана", "O нь C-тэй ижил Δχ-тэй", "Ионы холбоотой"], correct: 0, explain: "Эсрэг чиглэсэн 2 диполь бие биенээ устгана." },
+      { type: "mcq", text: "Нөхөх 4: NH₄Cl нэгдэлд ионы холбооноос гадна ямар холбоо бий вэ?", options: ["Ковалент ба координацийн холбоо", "Металлын холбоо", "Байхгүй"], correct: 0, explain: "NH₄⁺ ион дотор ковалент ба координацийн холбоо бий." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Хатуу үед гүйдэл дамжуулдаггүй ч хайлмал/уусмалд дамжуулдаг бол ямар холбоо вэ?", options: ["Ионы холбоо", "Металлын холбоо", "Молекулт ковалент"], correct: 0, explain: "Хайлах ба уусахад ионууд хөдөлгөөнд орно." },
+      { type: "mcq", text: "Нөхөх 2: Нам хайлах цэгтэй, гүйдэл огт дамжуулдаггүй бол ямар бүтэц вэ?", options: ["Молекулт ковалент", "Ионы талст", "Металлын талст"], correct: 0, explain: "Сул молекул хоорондын хүчтэй тул амархан хайлна." },
+      { type: "mcq", text: "Нөхөх 3: Хатуу ба хайлмал аль алинд нь гүйдэл дамжуулдаг бол ямар холбоо вэ?", options: ["Металлын холбоо", "Ионы холбоо", "Атомын ковалент"], correct: 0, explain: "Металлын чөлөөт электронууд үргэлж дамжуулна." },
+      { type: "mcq", text: "Нөхөх 4: Элсэн чихэр усанд ууссан ч яагаад гүйдэл дамжуулдаггүй вэ?", options: ["Ион үүсгэж задардаггүй тул", "Металл учраас", "Хэт хүнд учраас"], correct: 0, explain: "Сахар нь молекул хэвээр уусдаг тул ион үүсгэхгүй." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-р анги: Химийн холбоо",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+
+  function showToast(msg, type = "warn") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim " +
+      (type === "success"
+        ? "bg-emerald-900 text-emerald-50 border-emerald-500"
+        : "bg-amber-950 text-amber-100 border-amber-400");
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_11angi_holboo_v1_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.qStates) {
+        qStates = parsed.qStates;
+        if (parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) { qStates = {}; }
+  }
+
+  function persistState() {
+    try { localStorage.setItem(getLocalStateKey(), JSON.stringify({ qStates, currentLevel, currentMainTab })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    persistState();
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+    showToast(`🔄 ${lvl} түвшний 12 даалгаврыг шинэчиллээ. Дахин ажиллана уу!`, "success");
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    document.getElementById("btn-retake-level").classList.toggle("hidden", !hasChecked);
+    document.getElementById("btn-next-level").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map(q => renderQuestionCard(q)).join("");
+  }
+
+  function renderQuestionCard(q) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+        const isSel = st.userAns === oIdx;
+        let style = "border-slate-200 bg-white hover:border-sky-400";
+        if (st.checked) {
+          if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+          else if (isSel) style = "border-rose-400 bg-rose-50 text-rose-950";
+          else style = "border-slate-200 bg-slate-50 opacity-70";
+        } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+        return `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+          <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-sky-600" : "border-slate-400"}">
+            ${isSel ? `<span class="w-2 h-2 rounded-full bg-sky-600"></span>` : ""}
+          </span>
+          <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+        </div>`;
+      }).join("")}</div>`;
+    } else if (q.type === "fill") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      bodyHtml = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${q.segments.map(seg => {
+        if (typeof seg === "string") return `<span>${seg}</span>`;
+        const val = ansObj[seg.blankId] !== undefined ? ansObj[seg.blankId] : "";
+        const opts = seg.options.map((o, idx) => `<option value="${idx}" ${String(val) === String(idx) ? "selected" : ""}>${o}</option>`).join("");
+        const chosenText = val !== "" ? seg.options[Number(val)] : "";
+        const hint = (st.checked && chosenText !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+        return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 border-sky-400 bg-sky-50 font-extrabold text-xs sm:text-sm"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+      }).join("")}</div>`;
+    } else if (q.type === "match") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const sortedIndices = q.pairs.map((_, i) => i).sort((a, b) => q.pairs[a].right.localeCompare(q.pairs[b].right));
+      bodyHtml = `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+        const val = ansObj[pIdx] !== undefined ? ansObj[pIdx] : "";
+        const hint = (st.checked && Number(val) !== pIdx) ? `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>` : "";
+        return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 border-slate-200 bg-white">
+          <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800">${pIdx + 1}. ${pair.left}</div>
+          <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+          <div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"><option value="">-- Тохирохыг сонгоно уу --</option>${sortedIndices.map(origIdx => `<option value="${origIdx}" ${String(val) === String(origIdx) ? "selected" : ""}>${q.pairs[origIdx].right}</option>`).join("")}</select>${hint}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! 1 оноо авлаа.</b><br/>💡 ${q.explain}</div>`;
+      } else {
+        const remHtml = q.remediation.map((rq, rIdx) => {
+          const chosen = st.remAnswers[rIdx];
+          return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              const style = isSel ? "border-amber-500 bg-amber-50 font-bold" : "border-slate-200 bg-slate-50";
+              return `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-amber-600" : "border-slate-400"}">
+                  ${isSel ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>` : ""}
+                </span>
+                <span>${opt}</span>
+              </div>`;
+            }).join("")}</div>
+            ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? "text-emerald-700" : "text-rose-700"}">${chosen === rq.correct ? "✓ +0.25: " : "✕ 0: "}${rq.explain}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        postCheckHtml = `<div class="mt-4 space-y-4">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-2.5">
+            <div class="text-xs sm:text-sm font-extrabold text-sky-950">📖 ${q.inlineTheory.title}</div>
+            <div class="text-xs sm:text-sm text-slate-800 bg-white rounded-xl p-3.5 border border-sky-200">${q.inlineTheory.content}</div>
+            ${!st.theoryRead ? `<div class="flex justify-end"><button type="button" onclick="markTheoryStudied('${q.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">📖 Онолыг судалсан → Нөхөх 4 асуулт</button></div>` : ""}
+          </div>
+          ${st.theoryRead ? `<div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Оноо нөхөх 4 асуулт (4 × 0.25 = 1 оноо)</span>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">+${st.recoveryScore} / 1 оноо</span>` : ""}</div>
+            <div class="space-y-3">${remHtml}</div>
+            ${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">✅ Нөхөх 4 асуултыг шалгах</button></div>` : ""}
+          </div>` : ""}
+        </div>`;
+      }
+    }
+
+    return `<div id="card_${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? "border-emerald-300" : "border-amber-300") : "border-slate-200 bg-slate-50/50"} p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>
+      <div>${bodyHtml}</div>
+      ${!st.checked ? `<div class="mt-4 flex justify-end"><button type="button" onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">✅ Хариу шалгах</button></div>` : ""}
+      ${postCheckHtml}
+    </div>`;
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; persistState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[bId] = val; persistState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pIdx] = val; persistState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; persistState(); renderCurrentLevel(); } }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    let ok = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) return showToast("⚠️ Хариултын хувилбараас нэгийг сонгоно уу!");
+      ok = Number(st.userAns) === Number(q.correct);
+    } else if (q.type === "fill") {
+      const a = st.userAns || {};
+      const bl = q.segments.filter(s => typeof s === "object");
+      if (bl.some(b => a[b.blankId] === undefined || a[b.blankId] === "")) return showToast("⚠️ Хоосон нүднүүдийг бүгдийг нь сонгож бөглөнө үү!");
+      ok = bl.every(b => b.options[Number(a[b.blankId])] === b.correct);
+    } else if (q.type === "match") {
+      const a = st.userAns || {};
+      if (q.pairs.some((_, i) => a[i] === undefined || a[i] === "")) return showToast("⚠️ Бүх мөрийг харгалзуулан сонгоно уу!");
+      ok = q.pairs.every((_, i) => Number(a[i]) === i);
+    }
+
+    st.checked = true;
+    st.initialScore = ok ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(ok ? "✅ Зөв хариуллаа! +1 оноо" : "📘 Хариу буруу байна. Доорх онолыг уншаад оноогоо нөхөөрэй!", ok ? "success" : "warn");
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined) return showToast(`⚠️ ${i + 1}-р нөхөх асуултын хариуг сонгоно уу!`);
+    }
+    let right = 0;
+    q.remediation.forEach((rq, i) => { if (Number(st.remAnswers[i]) === Number(rq.correct)) right++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(right * 0.25);
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(`✅ Нөхөх шалгалт дууслаа: +${st.recoveryScore} оноо нэмэгдлээ!`, "success");
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { grandTotal = round2(grandTotal + getLevelScoreBreakdown(lvl).ets); });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      document.getElementById(`badge-${lvl}`).textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}`;
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${ansCount} / 48`;
+    document.getElementById("sum-grade-badge").textContent = ansCount === 0 ? "Эхлээгүй" : (grand.grandPct >= 80 ? "🌟 Сайн / Маш сайн" : "📘 Сэргээн бататгах");
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600"; let pts = "—";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // ==========================================
+  // LAB 1: ЦЭГ-ХЭРЭЭС БА 4 ХОЛБОО
+  // ==========================================
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1Bond(type) {
+    ["cov", "coord", "ion", "met"].forEach(k => document.getElementById(`l1b-${k}`).classList.toggle("active", k === type));
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    const descEl = document.getElementById("l1-bond-desc");
+
+    if (type === "cov") {
+      // H• ×Cl
+      l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 2;
+      l1Ctx.beginPath(); l1Ctx.arc(150, 102, 46, 0, Math.PI * 2); l1Ctx.stroke();
+      l1Ctx.strokeStyle = "#fbbf24";
+      l1Ctx.beginPath(); l1Ctx.arc(235, 102, 62, 0, Math.PI * 2); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 18px Inter";
+      l1Ctx.fillText("H", 136, 108); l1Ctx.fillText("Cl", 232, 108);
+      // Дундын хос
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.beginPath(); l1Ctx.arc(185, 94, 4.5, 0, Math.PI * 2); l1Ctx.fill();
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 15px Inter"; l1Ctx.fillText("×", 181, 117);
+      // Cl-ийн чөлөөт 6 электрон
+      l1Ctx.fillText("××", 225, 52); l1Ctx.fillText("××", 225, 158); l1Ctx.fillText("×", 286, 98); l1Ctx.fillText("×", 286, 114);
+      descEl.innerHTML = `<div class="font-extrabold text-sky-950">🤝 Ковалент холбоо (H–Cl): Электроны хос дундаа хэрэглэнэ</div><p>H (•) ба Cl (×) тус бүрээсээ 1 электрон гаргаж дундын хос үүсгэснээр H нь 2, Cl нь 8 электронтой тогтвортой болно.</p>`;
+    } else if (type === "coord") {
+      l1Ctx.strokeStyle = "#34d399"; l1Ctx.lineWidth = 2;
+      l1Ctx.beginPath(); l1Ctx.arc(180, 102, 54, 0, Math.PI * 2); l1Ctx.stroke();
+      l1Ctx.strokeStyle = "#f43f5e";
+      l1Ctx.beginPath(); l1Ctx.arc(280, 102, 40, 0, Math.PI * 2); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 17px Inter";
+      l1Ctx.fillText("NH₃", 150, 108); l1Ctx.fillText("H⁺", 272, 108);
+      l1Ctx.fillStyle = "#34d399"; l1Ctx.beginPath(); l1Ctx.arc(238, 95, 4.5, 0, Math.PI*2); l1Ctx.fill();
+      l1Ctx.beginPath(); l1Ctx.arc(238, 110, 4.5, 0, Math.PI*2); l1Ctx.fill();
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("Донор (хос e⁻) ──→ Акцептор (хоосон орбитал)", 75, 28);
+      descEl.innerHTML = `<div class="font-extrabold text-sky-950">🎁 Координацийн холбоо (NH₄⁺): Нэг тал нь хосоо бүтнээр өгнө</div><p>NH₃-ийн азотын хос электрон (••) хоосон орбиталтай H⁺ руу орж N→H координацийн холбоо үүсгэнэ.</p>`;
+    } else if (type === "ion") {
+      l1Ctx.strokeStyle = "#f43f5e"; l1Ctx.lineWidth = 2;
+      l1Ctx.strokeRect(85, 58, 95, 86);
+      l1Ctx.strokeStyle = "#38bdf8";
+      l1Ctx.strokeRect(225, 58, 110, 86);
+      l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 18px Inter";
+      l1Ctx.fillText("Na⁺", 115, 108); l1Ctx.fillText("Cl⁻", 265, 108);
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 13px Inter";
+      l1Ctx.fillText("1 e⁻ бүрэн шилжинэ ──→", 132, 40);
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("•• ×× •• ×• (Октет 8)", 230, 165);
+      descEl.innerHTML = `<div class="font-extrabold text-sky-950">⚡ Ионы холбоо ([Na]⁺[Cl]⁻): Электрон бүрэн шилжинэ</div><p>Металл Na нь 1 электроноо Cl-д өгч катион (+), Cl нь авч анион (-) болон эсрэг цэнэгээрээ хүчтэй таталцана.</p>`;
+    } else {
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 4; c++) {
+          const x = 90 + c * 80, y = 65 + r * 75;
+          l1Ctx.beginPath(); l1Ctx.arc(x, y, 20, 0, Math.PI * 2);
+          l1Ctx.fillStyle = "#f59e0b"; l1Ctx.fill();
+          l1Ctx.fillStyle = "#0f172a"; l1Ctx.font = "bold 13px Inter"; l1Ctx.fillText("M⁺", x - 9, y + 5);
+        }
+      }
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.font = "bold 12px Inter";
+      [[130,55],[210,100],[290,55],[130,145],[250,150],[170,80],[330,115]].forEach(([ex, ey]) => {
+        l1Ctx.beginPath(); l1Ctx.arc(ex, ey, 4, 0, Math.PI*2); l1Ctx.fill();
+        l1Ctx.fillText("e⁻", ex + 6, ey + 4);
+      });
+      descEl.innerHTML = `<div class="font-extrabold text-sky-950">🌊 Металлын холбоо: Эерэг ион + Чөлөөт электрон далай</div><p>Чөлөөт электронууд тор дундуур чөлөөтэй эргэлддэг тул металлууд цахилгаан ба дулаан сайн дамжуулж, давтагдах чанартай байна.</p>`;
+    }
+  }
+
+  // ==========================================
+  // LAB 2: СИГМА БА ПИ ХОЛБОО
+  // ==========================================
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function setLab2Order(ord) {
+    [1, 2, 3].forEach(k => document.getElementById(`l2o-${k}`).classList.toggle("active", k === ord));
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    const cy = 95, x1 = 145, x2 = 275;
+
+    // σ-холбоо (гол тэнхлэг дагуу давхцал)
+    l2Ctx.fillStyle = "rgba(56, 189, 248, 0.5)";
+    l2Ctx.beginPath(); l2Ctx.ellipse((x1 + x2) / 2, cy, 55, 16, 0, 0, Math.PI * 2); l2Ctx.fill();
+    l2Ctx.strokeStyle = "#38bdf8"; l2Ctx.lineWidth = 2; l2Ctx.stroke();
+
+    if (ord >= 2) {
+      // 1-р π холбоо (дээр ба доор хажуугийн давхцал)
+      [cy - 44, cy + 44].forEach(py => {
+        l2Ctx.fillStyle = "rgba(244, 63, 94, 0.45)";
+        l2Ctx.beginPath(); l2Ctx.ellipse((x1 + x2) / 2, py, 50, 12, 0, 0, Math.PI * 2); l2Ctx.fill();
+        l2Ctx.strokeStyle = "#fb7185"; l2Ctx.lineWidth = 1.6; l2Ctx.stroke();
+      });
+    }
+    if (ord === 3) {
+      // 2-р π холбоо (налуу хажуугийн давхцал)
+      l2Ctx.fillStyle = "rgba(251, 191, 36, 0.45)";
+      l2Ctx.beginPath(); l2Ctx.ellipse((x1 + x2) / 2, cy - 26, 46, 9, 0, 0, Math.PI * 2); l2Ctx.fill();
+      l2Ctx.beginPath(); l2Ctx.ellipse((x1 + x2) / 2, cy + 26, 46, 9, 0, 0, Math.PI * 2); l2Ctx.fill();
+    }
+
+    // Цөмүүд
+    [x1, x2].forEach(cx => {
+      l2Ctx.beginPath(); l2Ctx.arc(cx, cy, 12, 0, Math.PI * 2); l2Ctx.fillStyle = "#f8fafc"; l2Ctx.fill();
+      l2Ctx.fillStyle = "#0f172a"; l2Ctx.font = "bold 12px Inter"; l2Ctx.fillText("C", cx - 4, cy + 4);
+    });
+    l2Ctx.fillStyle = "#38bdf8"; l2Ctx.font = "bold 11px Inter"; l2Ctx.fillText("σ (шууд давхцал)", 158, cy + 3);
+    if (ord >= 2) { l2Ctx.fillStyle = "#fda4af"; l2Ctx.fillText("π (хажуугийн давхцал)", 148, 28); }
+
+    const desc = document.getElementById("l2-sigpi-desc");
+    if (ord === 1) desc.innerHTML = `<div class="font-extrabold text-indigo-950">🎯 Дан холбоо (1 σ-холбоо): Тэнхлэгийн дагуу шууд давхцал</div><p>Зөвхөн 1 σ холбоотой тул бат бөх, тэнхлэгээ тойрон чөлөөтэй эргэдэг.</p>`;
+    else if (ord === 2) desc.innerHTML = `<div class="font-extrabold text-indigo-950">✌️ Давхар холбоо (1 σ + 1 π): Шууд ба хажуугийн давхцал</div><p>Эхнийх нь σ, харин p-орбиталууд хажуугаараа давхцаж 1 ширхэг π-холбоо нэмэгдэнэ.</p>`;
+    else desc.innerHTML = `<div class="font-extrabold text-indigo-950">🤟 Гурвалсан холбоо (1 σ + 2 π): 1 шууд + 2 хажуугийн давхцал</div><p>1 ширхэг σ холбоо ба харилцан перпендикуляр 2 ширхэг π холбоо үүснэ.</p>`;
+  }
+
+  // ==========================================
+  // LAB 3: ЦАХИЛГААН СӨРӨГ ЧАНАР & ТУЙЛШРАЛ
+  // ==========================================
+  const l3Can = document.getElementById("lab3-canvas"), l3Ctx = l3Can.getContext("2d");
+
+  function setLab3Pair(p) {
+    ["Cl2", "HCl", "HF", "NaCl"].forEach(k => document.getElementById(`l3p-${k}`).classList.toggle("active", k === p));
+    l3Ctx.clearRect(0, 0, l3Can.width, l3Can.height);
+    const map = {
+      Cl2:  { a: "Cl", b: "Cl", d: 0.0, skew: 0, title: "⚖️ Cl–Cl: Δχ = 0 → Туйлгүй ковалент холбоо", text: "Хоёр атом ижил хүчээр татах тул электрон үүл голд нь тэгш тархана." },
+      HCl:  { a: "H",  b: "Cl", d: 0.9, skew: 35, title: "🧲 H–Cl: Δχ = 0.9 → Туйлтай ковалент холбоо (δ⁺—δ⁻)", text: "Cl (χ=3.0) нь H (χ=2.1)-аас хүчтэй татах тул Cl талдаа δ⁻, H талдаа δ⁺ туйл үүснэ." },
+      HF:   { a: "H",  b: "F",  d: 1.9, skew: 55, title: "🔥 H–F: Δχ = 1.9 → Хүчтэй туйлтай ковалент холбоо", text: "Фтор (χ=4.0) электрон үүлийг маш хүчтэй өөр рүүгээ татна." },
+      NaCl: { a: "Na", b: "Cl", d: 2.1, skew: 80, title: "⚡ Na⁺Cl⁻: Δχ = 2.1 → Ионы холбоо", text: "Ялгаа маш их тул электрон Na-аас Cl рүү бүрэн шилжиж ионы холбоо үүсгэнэ." }
+    };
+    const info = map[p];
+    // Электрон үүл зурах
+    l3Ctx.fillStyle = info.d >= 2.0 ? "rgba(244, 63, 94, 0.35)" : "rgba(56, 189, 248, 0.38)";
+    l3Ctx.beginPath();
+    l3Ctx.ellipse(210 + info.skew * 0.45, 82, 110 - info.skew * 0.3, 38 + info.skew * 0.25, 0, 0, Math.PI * 2);
+    l3Ctx.fill();
+    l3Ctx.strokeStyle = "#38bdf8"; l3Ctx.lineWidth = 2; l3Ctx.stroke();
+
+    l3Ctx.fillStyle = "#fff"; l3Ctx.font = "bold 20px Inter";
+    l3Ctx.fillText(info.a, 125, 88); l3Ctx.fillText(info.b, 275, 88);
+    if (info.d > 0 && info.d < 2.0) {
+      l3Ctx.fillStyle = "#fbbf24"; l3Ctx.font = "bold 13px Inter";
+      l3Ctx.fillText("δ⁺", 126, 52); l3Ctx.fillText("δ⁻", 278, 52);
+    } else if (info.d >= 2.0) {
+      l3Ctx.fillStyle = "#fbbf24"; l3Ctx.font = "bold 14px Inter";
+      l3Ctx.fillText("+", 150, 78); l3Ctx.fillText("-", 298, 78);
+    }
+    document.getElementById("l3-pol-desc").innerHTML = `<div class="font-extrabold text-rose-950">${info.title}</div><p>${info.text}</p>`;
+  }
+
+  // ==========================================
+  // LAB 4: ФИЗИК ШИНЖ ЧАНАР
+  // ==========================================
+  function setLab4Sample(k) {
+    ["NaCl", "I2", "Cu", "SiO2"].forEach(x => document.getElementById(`l4s-${x}`).classList.toggle("active", x === k));
+    const samples = {
+      NaCl: [
+        { k: "Хайлах цэг", v: "801°C (Өндөр)", c: "bg-sky-50 border-sky-200 text-sky-950" },
+        { k: "Хатуу үеийн гүйдэл", v: "Дамжуулахгүй ✕", c: "bg-rose-50 border-rose-200 text-rose-950" },
+        { k: "Хайлмал / Уусмал", v: "Сайн дамжуулна ✅", c: "bg-emerald-50 border-emerald-200 text-emerald-950" },
+        { k: "Дүгнэлт (Холбоо)", v: "Ионы холбоо", c: "bg-indigo-100 border-indigo-300 text-indigo-950" }
+      ],
+      I2: [
+        { k: "Хайлах цэг", v: "114°C (Нам)", c: "bg-sky-50 border-sky-200 text-sky-950" },
+        { k: "Хатуу үеийн гүйдэл", v: "Дамжуулахгүй ✕", c: "bg-rose-50 border-rose-200 text-rose-950" },
+        { k: "Хайлмал / Уусмал", v: "Дамжуулахгүй ✕", c: "bg-rose-50 border-rose-200 text-rose-950" },
+        { k: "Дүгнэлт (Холбоо)", v: "Молекулт ковалент", c: "bg-indigo-100 border-indigo-300 text-indigo-950" }
+      ],
+      Cu: [
+        { k: "Хайлах цэг", v: "1085°C (Өндөр)", c: "bg-sky-50 border-sky-200 text-sky-950" },
+        { k: "Хатуу үеийн гүйдэл", v: "Сайн дамжуулна ✅", c: "bg-emerald-50 border-emerald-200 text-emerald-950" },
+        { k: "Хайлмал төлөв", v: "Сайн дамжуулна ✅", c: "bg-emerald-50 border-emerald-200 text-emerald-950" },
+        { k: "Дүгнэлт (Холбоо)", v: "Металлын холбоо", c: "bg-indigo-100 border-indigo-300 text-indigo-950" }
+      ],
+      SiO2: [
+        { k: "Хайлах цэг", v: "1710°C (Маш өндөр)", c: "bg-sky-50 border-sky-200 text-sky-950" },
+        { k: "Хатуу үеийн гүйдэл", v: "Дамжуулахгүй ✕", c: "bg-rose-50 border-rose-200 text-rose-950" },
+        { k: "Усанд уусалт", v: "Огт уусахгүй ✕", c: "bg-rose-50 border-rose-200 text-rose-950" },
+        { k: "Дүгнэлт (Холбоо)", v: "Аварга ковалент", c: "bg-indigo-100 border-indigo-300 text-indigo-950" }
+      ]
+    };
+    document.getElementById("l4-sample-grid").innerHTML = samples[k].map(x => `
+      <div class="rounded-2xl border p-3.5 ${x.c}">
+        <div class="text-[11px] font-bold opacity-80">${x.k}</div>
+        <div class="text-sm font-extrabold mt-1">${x.v}</div>
+      </div>
+    `).join("");
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Bond("cov");
+  setLab2Order(1);
+  setLab3Pair("Cl2");
+  setLab4Sample("NaCl");
+</script>
+</body>
+</html>

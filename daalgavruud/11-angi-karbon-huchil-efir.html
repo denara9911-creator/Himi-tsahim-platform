@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Органик хими 4 — Карбон хүчил ба Нийлмэл эфир</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Органик хими (4-р хэсэг)</span>
+          <span>•</span>
+          <span>СҮД 11.8.1 (11.16а–д, 11.8.1.1)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Карбон хүчил, Нийлмэл эфир, Гидролиз ба Хэрэглээ
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🍓</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: ЭФИРЖИЛТ БА ЖИМСНИЙ ҮНЭР БҮТЭЭГЧ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Эфиржих урвал ба Нийлмэл эфирийн үнэр бүтээгч
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.16б, 11.16д • Карбон хүчил ба спиртийг хольж ямар нэртэй, ямар жимсний үнэртэй эфир үүсдэгийг туршаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Карбон хүчил:</span>
+            <button type="button" onclick="setLab1Acid('eth')" id="l1ac-eth" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-700 bg-sky-600 text-white transition">Этаны хүчил (CH₃COOH)</button>
+            <button type="button" onclick="setLab1Acid('prop')" id="l1ac-prop" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100 transition">Пропаны хүчил (C₂H₅COOH)</button>
+            <button type="button" onclick="setLab1Acid('but')" id="l1ac-but" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100 transition">Бутаны хүчил (C₃H₇COOH)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Спирт:</span>
+            <button type="button" onclick="setLab1Alc('met')" id="l1al-met" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">Метанол (CH₃OH)</button>
+            <button type="button" onclick="setLab1Alc('eth')" id="l1al-eth" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-900 bg-slate-900 text-white transition">Этанол (C₂H₅OH)</button>
+            <button type="button" onclick="setLab1Alc('pent')" id="l1al-pent" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">Пентан-1-ол (C₅H₁₁OH)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="440" height="225" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l1-info-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2"></div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-slate-700">
+              <b>🏷️ Эфир нэрлэх алтан дүрэм:</b> Эхлээд <b>спиртийн</b> нэрийг (−ил төгсгөлтэй, жишээ нь <i>этил</i>), дараа нь <b>хүчлийн</b> нэрийг (−оат төгсгөлтэй, жишээ нь <i>этаноат</i>) бичнэ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ХҮЧЛИЙН ШИНЖ, ГИДРОЛИЗ БА БУЦЛАХ ЦЭГ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Карбон хүчлийн урвал, Эфирийн гидролиз ба Буцлах цэгийн харьцуулалт
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.16б, 11.8.1.1 • Карбонат сорил, хүчиллэг ба шүлтлэг гидролиз, мөн димер H-холбоог харьцуулаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setLab2Mode('carb')" id="l2m-carb" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition">🫧 Карбонат сорил (CO₂↑)</button>
+          <button type="button" onclick="setLab2Mode('hydro')" id="l2m-hydro" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">⚖️ Хүчиллэг vs Шүлтлэг гидролиз</button>
+          <button type="button" onclick="setLab2Mode('boil')" id="l2m-boil" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">🌡️ Буцлах цэг (Димер H-холбоо)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab2-canvas" width="440" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l2-info-box" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-2 text-slate-800"></div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-slate-700">
+              <b>🧼 Саванжилт ба Биодизель:</b> Өөх тос (триглицерид) нь глицерин ба тосны хүчлийн нийлмэл эфир тул NaOH-тай халаахад <b>саван (RCOONa) + глицерин</b> үүснэ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Карбон хүчлийн шинж</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Эфиржих урвал ба Нэршил</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Гидролиз ба Физик шинж</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Синтез ба Тооцоолол</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • Органик хими 4: Карбон хүчил, Нийлмэл эфир (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Карбон хүчлийн шинж",
+      title: "ГТ I түвшин: Карбон хүчил гарган авах, Сул хүчлийн шинж ба Давс үүсгэх",
+      criteria: "СЗ 11.16а, 11.16б • СҮД 11.8.1 (ГТ-I): Карбон хүчлийг спирт/альдегидаас гаргах, металл, шүлт, карбонаттай урвалдуулах.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Карбон хүчлийг (R–COOH) гарган авахын тулд ямар төрлийн спирт ба альдегидыг исэлдүүлдэг вэ?",
+          options: [
+            "Зөвхөн анхдагч (1°) спирт эсвэл альдегидыг",
+            "Зөвхөн хоёрдогч (2°) спирт эсвэл кетоныг",
+            "Зөвхөн гуравдагч (3°) спиртийг",
+            "Алкан ба алкеныг усаар үйлчилж"
+          ],
+          correct: 0,
+          explain: "СЗ 11.16а: 1° спирт (reflux) ба альдегид исэлдэж карбон хүчил үүсгэдэг; 2° спирт кетон болно."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] Этаны хүчил (CH₃COOH) ба натрийн карбонат (Na₂CO₃)-ын уусмалыг холиход ямар хий шуугиж ялгарах вэ?",
+          options: [
+            "Устөрөгч (H₂↑)",
+            "Нүүрсхүчлийн хий (CO₂↑) — карбон хүчлийг спиртээс ялгах чанарын сорил",
+            "Хүчилтөрөгч (O₂↑)",
+            "Ямар ч хий ялгарахгүй"
+          ],
+          correct: 1,
+          explain: "СЗ 11.16б: 2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑. Спирт нь Na₂CO₃-тай урвалд ордоггүй!"
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Карбон хүчлийн металл ба шүлттэй урвалдах урвалыг нөхнө үү.",
+          segments: [
+            "2CH₃COOH + Mg → (CH₃COO)₂Mg + ",
+            { blankId: 0, options: ["H₂↑", "CO₂↑", "H₂O"], correct: "H₂↑" },
+            "; харин CH₃COOH + NaOH → CH₃COONa + ",
+            { blankId: 1, options: ["H₂↑", "H₂O", "O₂↑"], correct: "H₂O" },
+            "."
+          ],
+          explain: "Металл + хүчил → давс + H₂↑; Суурь + хүчил → давс + H₂O."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Карбон хүчлийн 3 төрлийн давс үүсгэх урвалыг бүтээгдэхүүнтэй нь холбоно уу.",
+          pairs: [
+            { left: "RCOOH + Mg (металл)", right: "Давс + Устөрөгчийн хий (H₂↑)" },
+            { left: "RCOOH + NaOH (шүлт)", right: "Давс + Ус (дулаан ялгарна)" },
+            { left: "RCOOH + NaHCO₃ (сод)", right: "Давс + Ус + CO₂↑ хий" }
+          ],
+          explain: "Хүчил тул бүх ердийн хүчлийн урвалд орно."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Этаны хүчил (CH₃COOH) нь яагаад сул хүчил (pH ≈ 3) боловч усанд бүрэн уусдаг вэ?",
+          options: [
+            "Усанд уусахдаа бүрэн 100% задардаг хүчтэй хүчил тул",
+            "Усанд уусахдаа H₂ хий ялгаруулдаг тул",
+            "Усны молекултай устөрөгчийн холбоо үүсгэн сайн уусаж, бага хэсэг нь H⁺ өгөн эргэх иончлогддог тул",
+            "Ионт холбоотой хатуу давс учраас"
+          ],
+          correct: 2,
+          explain: "CH₃COOH(уус) ⇌ CH₃COO⁻(уус) + H⁺(уус)."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Хоолны уксус нь ямар карбон хүчлийн 5–9%-ийн усан уусмал вэ?",
+          options: [
+            "Метаны хүчил (HCOOH)",
+            "Бутаны хүчил (C₃H₇COOH)",
+            "Пропаны хүчил (C₂H₅COOH)",
+            "Этаны буюу цууны хүчил (CH₃COOH)"
+          ],
+          correct: 3,
+          explain: "Цууны хүчил = Этаны хүчил."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Шоргоолжны хатгалт ба халгайн өргөсөнд агуулагддаг хамгийн энгийн карбон хүчил аль нь вэ?",
+          options: [
+            "Метаны буюу шоргоолжны хүчил (HCOOH)",
+            "Этаны хүчил (CH₃COOH)",
+            "Бутаны хүчил",
+            "Бензойны хүчил"
+          ],
+          correct: 0,
+          explain: "HCOOH нь 1 нүүрстөрөгчтэй анхны карбон хүчил."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Карбон хүчлийг спиртээс ялгах чанарын урвалыг нөхнө үү.",
+          segments: [
+            "Хүнсний сод буюу ",
+            { blankId: 0, options: ["NaHCO₃", "NaCl", "CuSO₄"], correct: "NaHCO₃" },
+            " нэмэхэд зөвхөн карбон хүчил ",
+            { blankId: 1, options: ["CO₂ хийн хөөс", "улаан тунадас", "мөнгөн толь"], correct: "CO₂ хийн хөөс" },
+            " гаргадаг бол спирт ба альдегид урвалдахгүй."
+          ],
+          explain: "NaHCO₃ сорил нь −COOH бүлгийг таних хамгийн хялбар арга."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Пропаны хүчлийг LiAlH₄ (хүчтэй ангижруулагч)-аар ангижруулбал ямар бодис үүсэх вэ?",
+          options: [
+            "Пропан-2-ол",
+            "Пропан-1-ол (CH₃CH₂CH₂OH)",
+            "Пропанон",
+            "Пропен"
+          ],
+          correct: 1,
+          explain: "Карбон хүчил ангижирч анхдагч (1°) спирт болно (NaBH₄ сул тул хүчлийг ангижруулж чадахгүй, зөвхөн LiAlH₄!)."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Карбон хүчлийн нүүрстөрөгчийн гинж уртсах тусам (C₁ → C₈) усанд уусах чанар нь яах вэ?",
+          options: [
+            "Улам сайн уусдаг болно",
+            "Өөрчлөгдөхгүй",
+            "Гидрофоб алкилийн сүүл томорч усанд уусах чанар буурна",
+            "Бүгд усанд огт уусахгүй"
+          ],
+          correct: 2,
+          explain: "C₁–C₄ хүчил усанд бүрэн уусна; C₅-аас хойш муу уусна."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] Этанол ба Этаны хүчил хоёулаа Na металлтай H₂ хий ялгаруулна. Аль нь илүү ХУРДАН урвалдах вэ?",
+          options: [
+            "Этанол илүү хурдан",
+            "Ижил хурдтай",
+            "Аль нь ч H₂ ялгаруулахгүй",
+            "Этаны хүчил илүү хурдан, учир нь −COOH бүлгийн H⁺ илүү хүчиллэг (протоноо амархан өгнө)"
+          ],
+          correct: 3,
+          explain: "Карбоксилатын ион (CH₃COO⁻) резонансаар тогтворждог тул этаны хүчил этанолоос хамаагүй хүчиллэг."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] CH₃CH₂COOH + KOH → ? урвалын давсны нэр ба томьёо аль нь вэ?",
+          options: [
+            "Калийн пропаноат (CH₃CH₂COOK) + H₂O",
+            "Калийн этаноат (CH₃COOK)",
+            "Калийн бутаноат",
+            "Калийн пропилат"
+          ],
+          correct: 0,
+          explain: "Пропаны хүчлийн давсыг 'пропаноат' гэнэ."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Эфиржих урвал ба Нэршил",
+      title: "ГТ II түвшин: Нийлмэл эфир үүсэх урвал, Нэрлэх дүрэм ба Хэрэглээ",
+      criteria: "СЗ 11.16б, 11.16д • СҮД 11.8.1 (ГТ-II): Эфиржих урвалын нөхцөл, бүтээгдэхүүнийг нэрлэх, эфирийн хэрэглээг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Этаны хүчил + Этанол ⇌ Этил этаноат + Ус урвалын катализатор ба нөхцөл юу вэ?",
+          options: [
+            "Өтгөн NaOH, 0°C",
+            "Өтгөн H₂SO₄ катализатор, халаах (reflux)",
+            "Төмөр (Fe), 450°C",
+            "UV гэрэл, Cl₂"
+          ],
+          correct: 1,
+          explain: "СЗ 11.16б: Өтгөн H₂SO₄ нь H⁺ катализатор болохоос гадна үүссэн усыг шингээж тэнцвэрийг баруун тийш шилжүүлнэ!"
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Пропаны хүчил (CH₃CH₂COOH) + Метанол (CH₃OH) урвалаар үүсэх нийлмэл эфирийн зөв нэр ба томьёо аль нь вэ?",
+          options: [
+            "Пропил метаноат (HCOOC₃H₇)",
+            "Этил этаноат (CH₃COOC₂H₅)",
+            "Метил пропаноат (CH₃CH₂COOCH₃)",
+            "Метил бутаноат"
+          ],
+          correct: 2,
+          explain: "Спирт (метанол → метил) эхэнд нь, хүчил (пропаны хүчил → пропаноат) ард нь бичигдэнэ."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Эфиржих урвалын үед ус (H₂O) хэрхэн үүсдэгийг нөхнө үү.",
+          segments: [
+            "Карбон хүчлээс ",
+            { blankId: 0, options: ["−OH бүлэг", "−H атом", "−CH₃ бүлэг"], correct: "−OH бүлэг" },
+            ", харин спиртээс ",
+            { blankId: 1, options: ["−OH бүлэг", "−H атом", "−O− атом"], correct: "−H атом" },
+            " салж H₂O үүсгэдэг нь эргэх урвал юм."
+          ],
+          explain: "Изотоп O¹⁸-аар тэмдэглэсэн спиртээр шалгахад хүчлийн OH ба спиртийн H нэгдэж ус болсон нь батлагдсан."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Дараах эфирүүдийн аль нь жимсний (жишээ нь гадил, алим, ханборгоцой) анхилуун үнэртэй тул хүнсний амтлагч, үнэртэнд хэрэглэгддэг вэ?",
+          options: [
+            "Зөвхөн этаны хүчил ба H₂SO₄",
+            "Натрийн этаноат ба давс",
+            "Хүчилтөрөгч ба устөрөгч",
+            "Богино ба дунд гинжит нийлмэл эфирүүд (жишээ нь пентил этаноат = гадил)"
+          ],
+          correct: 3,
+          explain: "СЗ 11.16д: Дэгдэмхий нийлмэл эфирүүд жимс, цэцгийн үнэрийг бүрдүүлдэг."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] Нийлмэл эфирийн үндсэн хэрэглээг жишээтэй нь холбоно уу.",
+          pairs: [
+            { left: "Уусгагч (хумсны будаг арилгагч, цавуу)", right: "Этил этаноат (CH₃COOC₂H₅)" },
+            { left: "Хүнсний үнэр, амт оруулагч", right: "Пентил этаноат (гадил), Метил бутаноат (алим)" },
+            { left: "Полиэфир мяндас, хуванцар сав", right: "ПЭТ (Полиэтилентерефталат)" }
+          ],
+          explain: "СЗ 11.16д: Эфир нь уусгагч, үнэртэн, амтлагч, полимер ба биодизельд өргөн хэрэглэгддэг."
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] Бутил этаноат эфирийг гаргах эх бодисуудыг нөхнө үү.",
+          segments: [
+            "Бутил этаноат (CH₃COOC₄H₉) гаргахын тулд ",
+            { blankId: 0, options: ["этаны хүчил", "бутаны хүчил", "метаны хүчил"], correct: "этаны хүчил" },
+            " ба ",
+            { blankId: 1, options: ["этанол", "бутан-1-ол", "пропанол"], correct: "бутан-1-ол" },
+            "-ыг өтгөн H₂SO₄-тэй халаана."
+          ],
+          explain: "'Бутил' → бутан-1-олоос; 'этаноат' → этаны хүчлээс гаралтай."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] HCOOCH₂CH₃ (этил метаноат) томьёог хараад ямар хүчил ба ямар спиртээс үүссэнийг тодорхойлно уу.",
+          options: [
+            "Метаны хүчил (HCOOH) + Этанол (C₂H₅OH)",
+            "Этаны хүчил + Метанол",
+            "Пропаны хүчил + Метанол",
+            "Метаны хүчил + Пропанол"
+          ],
+          correct: 0,
+          explain: "C=O-той тал нь HCOO− (метаноат), харин −O–CH₂CH₃ тал нь этил."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Эфиржих урвалын гарцыг нэмэгдүүлэхийн тулд яагаад урвал явж байхад нь үүссэн эфирийг нэрэх буюу илүүдэл спирт авдаг вэ?",
+          options: [
+            "Эфиржих урвал эргэх урвал тул Ле Шательегийн зарчмаар тэнцвэрийг баруун тийш шилжүүлэхийн тулд",
+            "Урвалыг зогсоохын тулд",
+            "Спиртийг шатааж CO₂ болгохын тулд",
+            "Эфир нь усанд бүрэн уусдаг тул"
+          ],
+          correct: 0,
+          explain: "RCOOH + R'OH ⇌ RCOOR' + H₂O эргэх урвал тул бүтээгдэхүүнийг авах эсвэл эх бодис ихэсгэнэ."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Эфиржих урвалын туршилтын эцэст үүссэн эфирийн давхаргыг үлдэгдэл хүчлээс цэвэрлэхийн тулд ямар уусмал нэмж сэгсэрдэг вэ?",
+          options: [
+            "Давсны хүчил (HCl)",
+            "Натрийн гидрокарбонат (NaHCO₃) — үлдсэн хүчлийг саармагжуулж CO₂ гаргана",
+            "Илүү их этанол",
+            "Хүйтэн бром"
+          ],
+          correct: 1,
+          explain: "NaHCO₃ нь үлдэгдэл H₂SO₄ ба RCOOH-ийг саармагжуулж усан давхаргад оруулдаг, харин эфир дээр хөвнө!"
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Яагаад нийлмэл эфирүүд (жишээ нь этил этаноат) нь ижил масстай карбон хүчлээс хамаагүй ДЭГДЭМХИЙ (үнэр сайтай, буцлах цэг нам) байдаг вэ?",
+          options: [
+            "Эфирийн молекул дотор устөрөгчийн атом байхгүй тул",
+            "Эфир нь хий төлөвтэй металл учраас",
+            "Эфирийн молекулууд өөр хоорондоо устөрөгчийн холбоо үүсгэж чадахгүй (O–H холбоогүй) тул",
+            "Эфир нь ионт холбоотой тул"
+          ],
+          correct: 2,
+          explain: "Эфирт O–H бүлэг байхгүй тул молекул хоорондын H-холбоо үүсэхгүй, амархан ууршиж үнэртэнэ."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Ацилхлорид (CH₃COCl) + спирт (C₂H₅OH) урвал нь карбон хүчил + спиртийн урвалаас юугаараа давуу вэ?",
+          options: [
+            "Урвал огт явагдахгүй удаан байна",
+            "Зөвхөн 500°C-д явагдана",
+            "Ус ялгарч эргэх урвал болно",
+            "Тасалгаанд маш хурдан, ЭРГЭХГҮЙ явагдаж HCl↑ ялгаруулан 100% эфир өгнө"
+          ],
+          correct: 3,
+          explain: "CH₃COCl + C₂H₅OH → CH₃COOC₂H₅ + HCl↑ (эргэхгүй, катализатор шаардлагагүй)."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] C₄H₈O₂ томьёотой хэдэн ширхэг НИЙЛМЭЛ ЭФИРИЙН изомер байдаг вэ?",
+          options: [
+            "4 ширхэг (метил пропаноат, этил этаноат, пропил метаноат, 1-метилэтил метаноат)",
+            "2 ширхэг",
+            "3 ширхэг",
+            "1 ширхэг"
+          ],
+          correct: 0,
+          explain: "H–COO–C₃H₇ (2 изомер) + CH₃–COO–C₂H₅ (1) + C₂H₅–COO–CH₃ (1) = 4 эфир."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Гидролиз ба Физик шинж",
+      title: "ГТ III түвшин: Эфирийн хүчиллэг ба шүлтлэг гидролиз, Димер H-холбоо",
+      criteria: "СЗ 11.8.1.1, 11.16б • СҮД 11.8.1 (ГТ-III): Эфирийн 2 төрлийн гидролиз ба карбон хүчлийн димерийн өндөр буцлах цэгийг тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Этил этаноат (CH₃COOC₂H₅)-ыг шингэрүүлсэн H₂SO₄-тэй халааж ХҮЧИЛЛЭГ ГИДРОЛИЗ явуулахад юу үүсэх вэ?",
+          options: [
+            "Этаны хүчил (CH₃COOH) + Этанол (C₂H₅OH) — эргэх урвал",
+            "Натрийн этаноат + Этанол",
+            "Этаналь + Ус",
+            "Этен + Нүүрсхүчлийн хий"
+          ],
+          correct: 0,
+          explain: "Хүчиллэг гидролиз нь эфиржих урвалын яг урвуу эргэх урвал юм."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Метил бутаноат (C₃H₇COOCH₃)-ыг усан NaOH-тай халааж ШҮЛТЛЭГ ГИДРОЛИЗ (саванжилт) хийхэд ямар бүтээгдэхүүн үүсэх вэ?",
+          options: [
+            "Бутаны хүчил + Метанол (эргэх)",
+            "Натрийн бутаноат (C₃H₇COONa) + Метанол (CH₃OH) — эргэхгүй, бүрэн явагдана",
+            "Метаны хүчил + Бутанол",
+            "Натрийн метилат + Бутанол"
+          ],
+          correct: 1,
+          explain: "Шүлтлэг орчинд үүссэн карбон хүчил шууд шүлттэй урвалдаж давс (RCOONa) болдог тул урвал ЭРГЭХГҮЙ 100% явагдана!"
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Карбон хүчил яагаад спиртээс өндөр буцлах цэгтэй байдгийг нөхнө үү.",
+          segments: [
+            "Этаны хүчил (118°C) нь этанолоос (78°C) өндөр температурт буцалдаг нь хоёр карбон хүчлийн молекул хоорондоо хос устөрөгчийн холбоогоор ",
+            { blankId: 0, options: ["димер (давхар молекул)", "полимер", "ионт талст"], correct: "димер (давхар молекул)" },
+            " үүсгэдэг мөн C=O туйлтай бүлэгтэй учраас ",
+            { blankId: 1, options: ["молекул хоорондын хүч их", "молекул хөнгөн", "туйлгүй"], correct: "молекул хоорондын хүч их" },
+            " байна."
+          ],
+          explain: "СЗ 11.8.1.1: Хоёр RCOOH молекул 2 ширхэг H-холбоогоор 8-гишүүнт цагираг димер үүсгэнэ."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Ижил молийн масстай (M ≈ 60 г/моль) 3 бодисын буцлах цэгийг өсөх дарааллаар нь зөв жагсаасан мөр аль нь вэ?",
+          options: [
+            "Этаны хүчил (60) < Пропан-1-ол (60) < Метил метаноат (60)",
+            "Пропан-1-ол < Метил метаноат < Этаны хүчил",
+            "Метил метаноат (32°C) < Пропан-1-ол (97°C) < Этаны хүчил (118°C)",
+            "Гурвуулаа ижил масстай тул буцлах цэг нь тэнцүү"
+          ],
+          correct: 2,
+          explain: "Эфир (H-холбоогүй) < Спирт (1 H-холбоо) < Карбон хүчил (хос H-холбоот димер)!"
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Эфирийн гидролизийн 2 аргыг онцлогтой нь холбоно уу.",
+          pairs: [
+            { left: "Хүчиллэг гидролиз (H₂O / H⁺)", right: "Эргэх урвал: Карбон хүчил + Спирт үүснэ" },
+            { left: "Шүлтлэг гидролиз (NaOH)", right: "Эргэхгүй урвал: Карбоксилатын давс + Спирт үүснэ" },
+            { left: "Триглицерид + 3NaOH", right: "Саван (3 RCOONa) + Глицерин үүсгэх саванжилт" }
+          ],
+          explain: "Шүлтлэг гидролиз бүрэн явагддаг тул гарц өндөр, дараа нь хүчил нэмбэл чөлөөт карбон хүчлийг ялгаж авна."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Шүлтлэг гидролизоор үүссэн натрийн бензоат (C₆H₅COONa) уусмалаас цэвэр бензойны хүчил (C₆H₅COOH)-ийг тунадас болгон ялгаж авахын тулд юу нэмэх вэ?",
+          options: [
+            "Илүү их NaOH",
+            "Этанол",
+            "Ус",
+            "Шингэрүүлсэн хүчтэй хүчил (HCl эсвэл H₂SO₄)"
+          ],
+          correct: 3,
+          explain: "C₆H₅COO⁻ + H⁺ → C₆H₅COOH↓ (сул хүчлийг хүчтэй хүчлээр давснаас нь түрж гаргана)."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Бромэтан, Этаналь, Этанол, Этаны хүчил дөрвөөс аль нь усанд ХАМГИЙН МУУ уусах вэ?",
+          options: [
+            "Бромэтан (C₂H₅Br — устай устөрөгчийн холбоо үүсгэж чадахгүй)",
+            "Этаны хүчил",
+            "Этанол",
+            "Этаналь"
+          ],
+          correct: 0,
+          explain: "Галогеналкил (C₂H₅Br) нь туйлтай ч устай H-холбоо үүсгэдэггүй тул усанд бараг уусдаггүй."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] Нийлмэл эфирийн усанд уусах чанар карбон хүчил ба спиртээс ямар байдаг вэ?",
+          options: [
+            "Карбон хүчлээс хамаагүй сайн уусна",
+            "Жижиг эфирүүд (жишээ нь метил метаноат) бага зэрэг уусах ч C гинж уртсахад усанд уусахгүй (тусдаа давхарга болно)",
+            "Бүх эфир усанд 100% уусна",
+            "Устай урвалдаж тэр дороо алкен болно"
+          ],
+          correct: 1,
+          explain: "Эфир нь H-холбооны донор (O–H) биш тул зөвхөн C=O/O-ээр сул холбогдож, томрох тусам уусдаггүй."
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Ургамлын тосноос биодизель (метилийн эфир) гарган авах урвалыг нөхнө үү.",
+          segments: [
+            "Ургамлын тос (триглицерид)-ыг катализатортой илүүдэл ",
+            { blankId: 0, options: ["метанол (CH₃OH)", "давсны хүчил", "метан"], correct: "метанол (CH₃OH)" },
+            "-той урвалдуулахад биодизель буюу тосны хүчлийн метилийн эфир ба ",
+            { blankId: 1, options: ["глицерин", "этен", "бензол"], correct: "глицерин" },
+            " үүснэ."
+          ],
+          explain: "Трансэфиржилт: Триглицерид + 3CH₃OH → 3 Метилийн эфир (Биодизель) + Глицерин."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Үл мэдэгдэх анхилуун үнэртэй X эфирийг NaOH-тай халаан гидролиз хийгээд, дараа нь хүчиллэгжүүлэхэд пропаны хүчил ба бутан-1-ол гарав. X ямар эфир байсан бэ?",
+          options: [
+            "Пропил бутаноат",
+            "Бутил пропаноат (C₂H₅COOC₄H₉)",
+            "Бутил этаноат",
+            "Пропил этаноат"
+          ],
+          correct: 1,
+          explain: "Хүчил = пропаны хүчил (пропаноат); Спирт = бутан-1-ол (бутил) → Бутил пропаноат!"
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Хүчиллэг орчинд пропил этаноатыг гидролизод оруулахад ямар 2 бодис үүсэх вэ?",
+          options: [
+            "Пропаны хүчил + Этанол",
+            "Пропанон + Этаны хүчил",
+            "Этаны хүчил + Пропан-1-ол",
+            "Натрийн этаноат + Пропан-1-ол"
+          ],
+          correct: 2,
+          explain: "CH₃COOC₃H₇ + H₂O ⇌ CH₃COOH (этаны хүчил) + C₃H₇OH (пропан-1-ол)."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Полиэфир (Terylene / PET) нь ямар 2 төрлийн мономероос конденсацын полимержилтоор үүсдэг вэ?",
+          options: [
+            "Зөвхөн этенээс",
+            "Амин ба карбон хүчлээс (полиамид)",
+            "Дикарбон хүчил + Диол (жишээ нь терефталын хүчил + этан-1,2-диол, H₂O ялгарна)",
+            "Алкан ба хлороос"
+          ],
+          correct: 2,
+          explain: "2 ширхэг −COOH ба 2 ширхэг −OH бүлэгтэй мономерууд эфирийн холбоогоор нийлж H₂O ялгаруулна."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Синтез ба Тооцоолол",
+      title: "ГТ IV түвшин: Хүчилтөрөгчтэй органик нэгдлийн цогц синтез ба Тооцоо",
+      criteria: "СЗ 11.16, 11.8.1.1 • СҮД 11.8.1 (ГТ-IV): Олон шатны синтез, нитрилийн гидролиз ба эфиржих урвалын тооцоолол.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Бромэтан (C₂H₅Br)-аас 3 нүүрстөрөгчтэй ПРОПАНЫ ХҮЧИЛ (C₂H₅COOH) гаргах 2 шаттай зөв синтез аль нь вэ?",
+          options: [
+            "1) C₂H₅Br + KCN(спирт) → C₂H₅CN (гинж уртсана);  2) C₂H₅CN + 2H₂O + H⁺ → C₂H₅COOH + NH₄⁺",
+            "1) C₂H₅Br + NaOH → C₂H₅OH;  2) + K₂Cr₂O₇ → C₂H₅COOH",
+            "1) C₂H₅Br + H₂ → C₂H₆;  2) + CO₂ → C₂H₅COOH",
+            "Нүүрстөрөгчийн гинжийг уртасгах боломжгүй"
+          ],
+          correct: 0,
+          explain: "KCN-оор нуклеофиль халалцах урвал явуулж нитрил (−CN) үүсгээд хүчиллэг гидролизоор карбон хүчил болгоно!"
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Этенээс (CH₂=CH₂) ЭТИЛ ЭТАНОАТ (CH₃COOC₂H₅) гаргах замыг нөхнө үү.",
+          segments: [
+            "Эхлээд этенийг H₂O (H₃PO₄)-тай нэгдүүлж ",
+            { blankId: 0, options: ["этанол", "этаналь", "этан"], correct: "этанол" },
+            " гаргаад, түүний хагасыг K₂Cr₂O₇/H⁺-аар reflux хийж ",
+            { blankId: 1, options: ["этаны хүчил", "пропаны хүчил", "бутаны хүчил"], correct: "этаны хүчил" },
+            " болгон, үлдсэн этанолтой эфиржүүлнэ."
+          ],
+          explain: "C₂H₄ → C₂H₅OH → (тал нь CH₃COOH) → CH₃COOC₂H₅."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] 12.0 г этаны хүчил (M = 60 г/моль)-ийг илүүдэл этанолтой халаан 75%-ийн гарцтайгаар этил этаноат (M = 88 г/моль) гарган авчээ. Бодит гарсан эфирийн масс хэд вэ?",
+          options: [
+            "17.6 г",
+            "13.2 г (n(хүчил) = 0.20 моль → онолын m = 17.6 г → 17.6 × 0.75 = 13.2 г)",
+            "8.8 г",
+            "15.0 г"
+          ],
+          correct: 1,
+          explain: "n = 12.0/60 = 0.20 моль; m(онолын) = 0.20 × 88 = 17.6 г; m(бодит) = 17.6 × 0.75 = 13.2 г."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] C₃H₆O₂ томьёотой 3 изомерыг (Пропаны хүчил, Этил метаноат, Метил этаноат) ялгахад Na₂CO₃ уусмал нэмэв. Ямар үр дүн гарах вэ?",
+          options: [
+            "Бүгд CO₂ хий ялгаруулна",
+            "Аль нь ч урвалдахгүй",
+            "Зөвхөн пропаны хүчил CO₂ хий ялгаруулна; хоёр эфир урвалдахгүй",
+            "Зөвхөн этил метаноат хий гаргана"
+          ],
+          correct: 2,
+          explain: "Карбонаттай зөвхөн −COOH бүлэгтэй карбон хүчил л CO₂↑ ялгаруулна."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] 4 өөр ангийн органик нэгдлийг таних хамгийн оновчтой сорилтой нь холбоно уу.",
+          pairs: [
+            { left: "Алкен (C=C)", right: "Бромын ус (Br₂)-ны өнгийг тасалгаанд арилгана" },
+            { left: "Альдегид (−CHO)", right: "Толленсын урвалжаар мөнгөн толь (Ag↓) үүсгэнэ" },
+            { left: "Карбон хүчил (−COOH)", right: "NaHCO₃/Na₂CO₃-тай урвалдаж CO₂↑ шуугиулна" }
+          ],
+          explain: "Энэ 3 чанарын сорил нь бүх органик нэгдлийг таних түлхүүр юм."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] Этил метаноат (HCOOC₂H₅) нь онцгой шинжтэй: яагаад бусад эфирээс ялгаатай нь Толленсын урвалжтай эерэг (мөнгөн толь) өгч ЧАДДАГ вэ?",
+          options: [
+            "Учир нь метаноат бүлэг (H–C(=O)–O−) нь дотроо альдегидын H–C=O хэсэг агуулдаг тул",
+            "Учир нь этанол мөнгөн толь үүсгэдэг тул",
+            "Бүх эфир Толленсын урвалжтай мөнгөн толь үүсгэдэг",
+            "Этил метаноат нь хүчтэй хүчил тул"
+          ],
+          correct: 0,
+          explain: "HCOOR болон HCOOH (метаны хүчил) нь H–C=O бүлэгтэй тул амархан CO₂ болтлоо исэлддэг!"
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] 0.15 моль этил этаноатыг бүрэн шүлтлэг гидролизд оруулахад (CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH) 1.5 моль/дм³ NaOH уусмалаас хэдэн см³ хэрэгтэй вэ?",
+          options: [
+            "50 см³",
+            "100 см³ (n = 0.15 моль → V = 0.15 / 1.5 = 0.10 дм³ = 100 см³)",
+            "150 см³",
+            "200 см³"
+          ],
+          correct: 1,
+          explain: "1 : 1 харьцаатай тул n(NaOH) = 0.15 моль → V = 0.15 / 1.5 = 0.10 дм³ = 100 см³."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Аспирин (ацетилсалицилын хүчил) гарган авах эфиржилтийг нөхнө үү.",
+          segments: [
+            "Салицилын хүчлийн фенолын −OH бүлгийг этаны хүчил (эсвэл этаноик ангидрид)-тай урвалдуулж ",
+            { blankId: 0, options: ["аспирин (нийлмэл эфир)", "парацетамол", "полиэтен"], correct: "аспирин (нийлмэл эфир)" },
+            " гаргах ба энэ нь халуун бууруулах, өвчин намдаах ",
+            { blankId: 1, options: ["эмийн", "бордооны", "түлшний"], correct: "эмийн" },
+            " бэлдмэл юм."
+          ],
+          explain: "Эмийн үйлдвэрлэлд эфиржих урвалын хамгийн алдартай жишээ бол аспирин."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Өгсөн 4 бодисыг усанд уусах чанар буурах дарааллаар нь байрлуулбал аль нь хамгийн сүүлд (бараг уусахгүй) байх вэ?",
+          options: [
+            "Этаны хүчил (CH₃COOH)",
+            "Этанол (C₂H₅OH)",
+            "Этаналь (CH₃CHO)",
+            "Гексаны хүчил (C₅H₁₁COOH) эсвэл Бутил этаноат"
+          ],
+          correct: 3,
+          explain: "Урт нүүрсустөрөгчийн гинж (C₅–C₆) эсвэл H-холбоогүй том эфир усанд муу уусна."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Бутаны хүчил (C₃H₇COOH, 164°C) ба Этил этаноат (CH₃COOC₂H₅, 77°C) хоёр яг ижил молекулын томьёо (C₄H₈O₂) ба молийн масс (88)-тай боловч яагаад буцлах цэг нь 87°C-аар зөрдөг вэ?",
+          options: [
+            "Бутаны хүчил нь димер үүсгэх хүчтэй H-холбоотой бол этил этаноат нь зөвхөн диполь-диполийн сул таталцалтай тул",
+            "Этил этаноат нь устөрөгчийн холбоотой тул",
+            "Бутаны хүчил нь ионт талст тортой хатуу бодис тул",
+            "Этил этаноат нь усанд задардаг тул"
+          ],
+          correct: 0,
+          explain: "СЗ 11.8.1.1: Молекулын масс ижил ч функциональ бүлгийн ялгаанаас H-холбоо үүсэх эсэх нь буцлах цэгийг эрс өөрчилнө."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] 4.4 г үл мэдэгдэх карбон хүчил RCOOH-ийг бүрэн саармагжуулахад 50 см³ 1.0 моль/дм³ NaOH зарцуулагдав. Энэ ямар хүчил вэ?",
+          options: [
+            "Этаны хүчил (M = 60)",
+            "Пропаны хүчил (M = 74)",
+            "Бутаны хүчил (M = 88, учир нь n = 0.05 моль → M = 4.4 / 0.05 = 88 г/моль)",
+            "Метаны хүчил (M = 46)"
+          ],
+          correct: 2,
+          explain: "n(NaOH) = 0.050 × 1.0 = 0.050 моль = n(RCOOH). M = 4.4 / 0.050 = 88 г/моль → C₃H₇COOH (бутаны хүчил)."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] 11-р ангийн Хүчилтөрөгчтэй органик нэгдлийн нэгдсэн дүгнэлт аль нь вэ?",
+          options: [
+            "Карбон хүчил, спирт, альдегид, эфир бүгд ижил буцлах цэгтэй",
+            "Зөвхөн 1° спирт ба альдегид исэлдэж карбон хүчил болно; карбон хүчил + спирт ⇌ эфир; хүчлийн димер H-холбоо хамгийн хүчтэй",
+            "Эфирийн шүлтлэг гидролиз нь эргэх урвал тул дутуу явагдана",
+            "Карбон хүчил нь Na₂CO₃-тай урвалд ордоггүй"
+          ],
+          correct: 1,
+          explain: "Энэ нь СҮД 11.8.1-ийн бүрэн нэгдсэн дүгнэлт юм!"
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Карбон хүчлийг ямар спиртээс исэлдүүлж гаргах вэ?", options: ["Анхдагч (1°) спирт", "Гуравдагч (3°) спирт", "Хоёрдогч (2°) спирт"], correct: 0, explain: "1° спирт (reflux) → карбон хүчил." },
+      { type: "mcq", text: "Нөхөх 2: RCOOH + Na₂CO₃ урвалаар ямар хий гарах вэ?", options: ["H₂", "CO₂", "O₂"], correct: 1, explain: "Карбонат + хүчил → CO₂↑." },
+      { type: "mcq", text: "Нөхөх 3: RCOOH + Mg урвалаар ямар хий гарах вэ?", options: ["CO₂", "Cl₂", "H₂"], correct: 2, explain: "Металл + хүчил → давс + H₂↑." },
+      { type: "mcq", text: "Нөхөх 4: Цууны хүчлийн химийн томьёо аль нь вэ?", options: ["HCOOH", "CH₃COOH (этаны хүчил)", "C₂H₅OH"], correct: 1, explain: "Этаны хүчил = цууны хүчил." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Эфиржих урвалын катализатор аль нь вэ?", options: ["Өтгөн H₂SO₄", "NaOH", "Fe"], correct: 0, explain: "Өтгөн H₂SO₄ халаах үед катализатор ба ус шингээгч болно." },
+      { type: "mcq", text: "Нөхөх 2: Этаны хүчил + Метанол → ямар эфир үүсэх вэ?", options: ["Этил метаноат", "Метил этаноат", "Метил пропаноат"], correct: 1, explain: "Спирт (метил) + Хүчил (этаноат)." },
+      { type: "mcq", text: "Нөхөх 3: Нийлмэл эфирийг ямар салбарт өргөн хэрэглэдэг вэ?", options: ["Зөвхөн металл хайлуулахад", "Зөвхөн бордоо хийхэд", "Үнэртэн, жимсний амтлагч, уусгагч"], correct: 2, explain: "Дэгдэмхий эфир жимсний үнэртэй." },
+      { type: "mcq", text: "Нөхөх 4: HCOOC₂H₅ эфирийн нэр аль нь вэ?", options: ["Метил этаноат", "Этил метаноат", "Пропил метаноат"], correct: 1, explain: "HCOO− (метаноат) + −C₂H₅ (этил)." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Эфирийн шүлтлэг гидролиз (NaOH) яагаад эргэхгүй вэ?", options: ["Хүчил нь шууд давс (RCOONa) болдог тул", "Ус ууршдаг тул", "Температур 0°C тул"], correct: 0, explain: "Давс нь спирттэй буцаж эфир болохгүй." },
+      { type: "mcq", text: "Нөхөх 2: Этаны хүчил яагаад этанолоос өндөр буцалдаг вэ?", options: ["Молекул хөнгөн тул", "Хос H-холбоот димер үүсгэдэг тул", "Ионт тортой тул"], correct: 1, explain: "Димер үүсэх тул таслахад их дулаан орно." },
+      { type: "mcq", text: "Нөхөх 3: Аль нь хамгийн нам буцлах цэгтэй вэ?", options: ["Карбон хүчил", "Спирт", "Нийлмэл эфир (H-холбоогүй)"], correct: 2, explain: "Эфирт O–H холбоо байхгүй." },
+      { type: "mcq", text: "Нөхөх 4: Триглицерид + 3NaOH урвалаар юу үүсэх вэ?", options: ["Эфир", "Саван (RCOONa) + Глицерин", "Алкен"], correct: 1, explain: "Саванжилтын урвал." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: C₂H₅Br-аас C₂H₅COOH (3 C-тэй) болгож гинж сунгахад юу хэрэглэх вэ?", options: ["KCN (дараа нь гидролиз)", "H₂O", "Br₂"], correct: 0, explain: "Нитрил (−CN) гинжийг 1 C-ээр уртасгана." },
+      { type: "mcq", text: "Нөхөх 2: Этил метаноат (HCOOC₂H₅) яагаад мөнгөн толь үүсгэдэг вэ?", options: ["Спирт тул", "H–C=O альдегидын хэсэг агуулдаг тул", "Шүлт тул"], correct: 1, explain: "Метаноат бүлэг исэлддэг." },
+      { type: "mcq", text: "Нөхөх 3: Карбон хүчлийг спиртээс ялгах сорил юу вэ?", options: ["Бромын ус", "Лакмус/Иодоформ", "Na₂CO₃ / NaHCO₃ (CO₂↑)"], correct: 2, explain: "Зөвхөн хүчил CO₂ ялгаруулна." },
+      { type: "mcq", text: "Нөхөх 4: 0.1 моль этаны хүчил саармагжуулахад хэдэн моль NaOH хэрэгтэй вэ?", options: ["0.2 моль", "0.1 моль", "0.05 моль"], correct: 1, explain: "1 : 1 харьцаатай." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-karbon-huchil-efir.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_org_part4_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: ЭФИРЖИЛТ БА ЖИМСНИЙ ҮНЭР
+  let lab1Acid = "eth", lab1Alc = "eth";
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  const ESTER_MAP = {
+    "eth_met": { name: "Метил этаноат", formula: "CH₃COOCH₃", aroma: "🧪 Уусгагч, лак арилгагчийн үнэртэй" },
+    "eth_eth": { name: "Этил этаноат", formula: "CH₃COOC₂H₅", aroma: "🍐 Лийр ба чихэрлэг уусгагчийн үнэртэй" },
+    "eth_pent": { name: "Пентил этаноат", formula: "CH₃COOC₅H₁₁", aroma: "🍌 Банана (гадил) жимсний тод үнэртэй!" },
+    "prop_met": { name: "Метил пропаноат", formula: "C₂H₅COOCH₃", aroma: "🍏 Жимс ба ром жимсний үнэртэй" },
+    "prop_eth": { name: "Этил пропаноат", formula: "C₂H₅COOC₂H₅", aroma: "🍍 Ханборгоцой ба гүзээлзгэний үнэртэй" },
+    "prop_pent": { name: "Пентил пропаноат", formula: "C₂H₅COOC₅H₁₁", aroma: "🍑 Чавга, тоор жимсний үнэртэй" },
+    "but_met": { name: "Метил бутаноат", formula: "C₃H₇COOCH₃", aroma: "🍎 Ногоон алим ба ханборгоцойн үнэртэй!" },
+    "but_eth": { name: "Этил бутаноат", formula: "C₃H₇COOC₂H₅", aroma: "🍍 Ханборгоцой жимсний хүчтэй үнэртэй!" },
+    "but_pent": { name: "Пентил бутаноат", formula: "C₃H₇COOC₅H₁₁", aroma: "🍐 Лийр ба чангаанзны үнэртэй" }
+  };
+
+  function setLab1Acid(a) {
+    lab1Acid = a;
+    ["eth", "prop", "but"].forEach(k => {
+      const b = document.getElementById(`l1ac-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === a ? "border-sky-700 bg-sky-600 text-white" : "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"}`;
+    });
+    drawLab1();
+  }
+
+  function setLab1Alc(al) {
+    lab1Alc = al;
+    ["met", "eth", "pent"].forEach(k => {
+      const b = document.getElementById(`l1al-${k}`);
+      if (b) b.className = `px-3 py-1 rounded-lg text-xs font-extrabold border transition ${k === al ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200"}`;
+    });
+    drawLab1();
+  }
+
+  function drawLab1() {
+    const acidStr = { eth: "CH₃CO", prop: "C₂H₅CO", but: "C₃H₇CO" }[lab1Acid];
+    const alcStr = { met: "CH₃", eth: "C₂H₅", pent: "C₅H₁₁" }[lab1Alc];
+    const es = ESTER_MAP[`${lab1Acid}_${lab1Alc}`];
+
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    l1Ctx.fillStyle = "#e2e8f0"; l1Ctx.font = "bold 12px Inter";
+    l1Ctx.fillText("Эфиржих урвал (Өтгөн H₂SO₄, халаах)", 88, 30);
+
+    // Acid + Alcohol box
+    l1Ctx.fillStyle = "#0f172a"; l1Ctx.fillRect(16, 48, 408, 66);
+    l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 1.5; l1Ctx.strokeRect(16, 48, 408, 66);
+    l1Ctx.fillStyle = "#7dd3fc"; l1Ctx.font = "bold 13px monospace";
+    l1Ctx.fillText(`${acidStr}–`, 28, 86);
+    l1Ctx.fillStyle = "#fb7185"; l1Ctx.fillText("OH", 96, 86);
+    l1Ctx.fillStyle = "#e2e8f0"; l1Ctx.fillText(" + ", 120, 86);
+    l1Ctx.fillStyle = "#fb7185"; l1Ctx.fillText("H", 148, 86);
+    l1Ctx.fillStyle = "#34d399"; l1Ctx.fillText(`–O–${alcStr}`, 160, 86);
+    l1Ctx.fillStyle = "#fbbf24"; l1Ctx.fillText(`  ⇌  ${es.formula} + H₂O`, 235, 86);
+
+    // Ester card on canvas
+    l1Ctx.fillStyle = "#1e293b"; l1Ctx.fillRect(36, 134, 368, 72);
+    l1Ctx.fillStyle = "#fde047"; l1Ctx.font = "bold 14px Inter"; l1Ctx.fillText(`Үүссэн эфир: ${es.name}`, 54, 162);
+    l1Ctx.fillStyle = "#34d399"; l1Ctx.font = "bold 12px Inter"; l1Ctx.fillText(es.aroma, 54, 188);
+
+    document.getElementById("l1-info-box").innerHTML = `
+      <div class="font-extrabold text-slate-900 text-sm">${es.name} (${es.formula})</div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-sky-200 font-bold text-slate-900">${acidStr}OH + ${alcStr}OH ⇌ ${es.formula} + H₂O</div>
+      <p class="text-slate-700"><b>Үнэр ба шинж:</b> ${es.aroma}. Хүчлээс <b>−OH</b>, спиртээс <b>−H</b> салж H₂O үүсдэг.</p>
+    `;
+  }
+
+  // LAB 2: ХҮЧЛИЙН СОРИЛ, ГИДРОЛИЗ, БУЦЛАХ ЦЭГ
+  let lab2Mode = "carb";
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function setLab2Mode(m) {
+    lab2Mode = m;
+    ["carb", "hydro", "boil"].forEach(k => {
+      const b = document.getElementById(`l2m-${k}`);
+      if (b) b.className = k === m
+        ? "px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition"
+        : "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition";
+    });
+    drawLab2();
+  }
+
+  function drawLab2() {
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    const info = document.getElementById("l2-info-box");
+
+    if (lab2Mode === "carb") {
+      [[75, "Этанол + Na₂CO₃", "rgba(56,189,248,0.2)", false, "Урвалгүй"], [265, "Этаны хүчил + Na₂CO₃", "rgba(52,211,153,0.28)", true, "CO₂↑ хий шуугина!"]].forEach(([x, lbl, col, bub, res]) => {
+        l2Ctx.strokeStyle = "#94a3b8"; l2Ctx.lineWidth = 2.2;
+        l2Ctx.beginPath(); l2Ctx.moveTo(x, 42); l2Ctx.lineTo(x, 165); l2Ctx.lineTo(x + 100, 165); l2Ctx.lineTo(x + 100, 42); l2Ctx.stroke();
+        l2Ctx.fillStyle = col; l2Ctx.fillRect(x + 2, 85, 96, 78);
+        if (bub) {
+          l2Ctx.fillStyle = "#e2e8f0";
+          [20, 42, 65, 80].forEach((ox, i) => { l2Ctx.beginPath(); l2Ctx.arc(x + ox, 130 - i * 14, 4, 0, Math.PI * 2); l2Ctx.fill(); });
+        }
+        l2Ctx.fillStyle = "#e2e8f0"; l2Ctx.font = "bold 10px Inter"; l2Ctx.fillText(lbl, x - 8, 30);
+        l2Ctx.fillStyle = "#fde047"; l2Ctx.fillText(res, x - 4, 186);
+      });
+      info.innerHTML = `<div class="font-extrabold text-indigo-950 text-sm">🫧 Карбон хүчлийг таних сорил (Na₂CO₃ / NaHCO₃)</div><div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-indigo-200 font-bold text-slate-900">2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑</div><p class="text-slate-700">Спирт, альдегид, эфир карбонаттай урвалдахгүй; зөвхөн −COOH бүлэг CO₂ хий гаргана.</p>`;
+    } else if (lab2Mode === "hydro") {
+      l2Ctx.fillStyle = "#38bdf8"; l2Ctx.font = "bold 12px Inter"; l2Ctx.fillText("1. Хүчиллэг гидролиз (ЭРГЭХ):", 18, 38);
+      l2Ctx.fillStyle = "#e2e8f0"; l2Ctx.font = "bold 11px monospace"; l2Ctx.fillText("CH₃COOC₂H₅ + H₂O ⇌ CH₃COOH + C₂H₅OH", 18, 66);
+      l2Ctx.fillStyle = "#34d399"; l2Ctx.font = "bold 12px Inter"; l2Ctx.fillText("2. Шүлтлэг гидролиз / Саванжилт (ЭРГЭХГҮЙ):", 18, 118);
+      l2Ctx.fillStyle = "#fde047"; l2Ctx.font = "bold 11px monospace"; l2Ctx.fillText("CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH", 18, 146);
+      info.innerHTML = `<div class="font-extrabold text-indigo-950 text-sm">⚖️ Эфирийн 2 төрлийн гидролиз</div><p class="text-slate-700">Шүлтлэг орчинд карбон хүчил шууд давс (CH₃COONa) болдог тул урвал эргэхгүй 100% явагдана.</p>`;
+    } else {
+      const items = [["Метил метаноат", 32, "#94a3b8"], ["Пропаналь", 49, "#38bdf8"], ["Пропан-1-ол", 97, "#818cf8"], ["Этаны хүчил (Димер)", 118, "#f43f5e"]];
+      l2Ctx.fillStyle = "#e2e8f0"; l2Ctx.font = "bold 11px Inter"; l2Ctx.fillText("Ижил M ≈ 60 г/моль бодисуудын буцлах цэг (°C):", 18, 28);
+      items.forEach(([nm, bp, col], idx) => {
+        const y = 52 + idx * 36;
+        l2Ctx.fillStyle = "#cbd5e1"; l2Ctx.font = "bold 11px Inter"; l2Ctx.fillText(nm, 18, y + 14);
+        const w = (bp / 130) * 190;
+        l2Ctx.fillStyle = col; l2Ctx.fillRect(175, y, w, 18);
+        l2Ctx.fillStyle = "#fde047"; l2Ctx.fillText(`${bp}°C`, 182 + w, y + 14);
+      });
+      info.innerHTML = `<div class="font-extrabold text-indigo-950 text-sm">🌡️ Буцлах цэгийн ялгаа (M ≈ 60)</div><p class="text-slate-700"><b>Этаны хүчил (118°C)</b> хоорондоо 2 ширхэг устөрөгчийн холбоогоор <b>димер</b> үүсгэдэг тул спирт (97°C)-ээс ч өндөр буцалдаг!</p>`;
+    }
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Acid("eth");
+  setLab1Alc("eth");
+  setLab2Mode("carb");
+</script>
+</body>
+</html>

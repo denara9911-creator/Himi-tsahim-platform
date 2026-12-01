@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: II бүлгийн элементүүд (Mg, Ca, Sr, Ba)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 5: Органик биш хими (II бүлэг)</span>
+          <span>•</span>
+          <span>СҮД 11.5.1, 11.5.2 (11.9.3а, 11.9.3б, 11.9.3г)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          II бүлгийн элементүүд: Газрын шүлтийн металлууд (Mg → Ba)
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🧪</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: II БҮЛГИЙН МЕТАЛЛУУДЫН ИДЭВХИЙН ЭГНЭЭ БА УРВАЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: II бүлгийн металлуудын (Mg → Ba) урвалын идэвх ба Ус, Хүчил, Хүчилтөрөгч
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.9.3а • Бүлгийн дагуу доошлоход радиус өсч, иончлолын энерги бууран урвалын идэвх хэрхэн өсдөгийг туршаарай</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetLab1()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition shrink-0">
+            🔄 Дахин турших
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Урвалж сонгох:</span>
+            <button type="button" onclick="setLab1Reagent('water')" id="l1r-water" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-700 bg-sky-600 text-white transition">💧 Хүйтэн ус (H₂O)</button>
+            <button type="button" onclick="setLab1Reagent('acid')" id="l1r-acid" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-rose-300 bg-rose-50 text-rose-950 hover:bg-rose-100 transition">🧪 Шингэрүүлсэн HCl</button>
+            <button type="button" onclick="setLab1Reagent('oxygen')" id="l1r-oxygen" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100 transition">🔥 Хүчилтөрөгч (O₂ дөл)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Металл:</span>
+            <button type="button" onclick="selectLab1Metal(0)" id="l1m-0" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-900 bg-slate-900 text-white transition">Mg (Z=12)</button>
+            <button type="button" onclick="selectLab1Metal(1)" id="l1m-1" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">Ca (Z=20)</button>
+            <button type="button" onclick="selectLab1Metal(2)" id="l1m-2" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">Sr (Z=38)</button>
+            <button type="button" onclick="selectLab1Metal(3)" id="l1m-3" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">Ba (Z=56)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-2.5">
+            <canvas id="lab1-canvas" width="480" height="250" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="flex justify-between text-[11px] font-bold text-slate-300 px-1">
+              <span>⬆️ Mg → Ca → Sr → Ba: Атомын радиус ↑, IE₁+IE₂ ↓</span>
+              <span class="text-amber-300">Идэвх тасралтгүй өснө!</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div id="l1-info-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs"></div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-slate-800 space-y-1 leading-relaxed">
+              <div class="font-extrabold text-amber-950">💡 Яагаад доошлох тусам идэвх өсдөг вэ?</div>
+              <p>Бүлгийн дагуу доошлоход электрон давхрааны тоо (3→4→5→6) нэмэгдэж, гадаад <b>ns²</b> хос электрон цөмөөс холдоно. Тиймээс <b>M → M²⁺ + 2e⁻</b> болж исэлдэхэд шаардагдах иончлолын энерги (IE₁ + IE₂) багасч урвал хурдасна.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ОКСИД, ГИДРОКСИД, КАРБОНАТ, СУЛЬФАТЫН УУСАХ ЧАНАР БА ДУЛААНЫ ЗАДРАЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: II бүлгийн нэгдлийн уусах чанар, Дулааны задрал ба Хэрэглээ
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.9.3б, 11.9.3г • Гидроксид ба Сульфатын эсрэг хандлага, карбонатын задрах температур ба шохойн хэрэглээ</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" onclick="setLab2Mode('hydroxide')" id="l2m-hydroxide" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition">🔵 M(OH)₂ уусах чанар</button>
+            <button type="button" onclick="setLab2Mode('sulfate')" id="l2m-sulfate" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">⚪ MSO₄ уусах чанар</button>
+            <button type="button" onclick="setLab2Mode('thermal')" id="l2m-thermal" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">🔥 MCO₃ дулааны задрал</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-2">
+            <canvas id="lab2-canvas" width="420" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div id="l2-legend" class="text-[11px] font-bold text-slate-300 text-center"></div>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l2-explain" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-1.5 text-slate-800"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+                <div class="font-extrabold text-emerald-950">🌾 Хөдөө аж ахуй &amp; Эм</div>
+                <p class="text-slate-700 mt-0.5"><b>CaCO₃ / Ca(OH)₂</b> хүчиллэг хөрсийг саармагжуулна; <b>Mg(OH)₂</b> ходоодны илүү хүчлийг дарна.</p>
+              </div>
+              <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3">
+                <div class="font-extrabold text-sky-950">🏥 Барилга &amp; Рентген</div>
+                <p class="text-slate-700 mt-0.5"><b>CaCO₃ → CaO</b> цемент, шохой үйлдвэрлэлд; уусдаггүй <b>BaSO₄</b> рентген зураг авахад ашиглагдана.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Үндсэн шинж ба Урвал</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Оксид, Гидроксид, Карбонат</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Уусах чанар ба Задрал</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Таамаглал ба Тооцоо</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • II бүлгийн элементүүд (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Үндсэн шинж ба Урвал",
+      title: "ГТ I түвшин: II бүлгийн металлын шинж ба O₂, H₂O, HCl-тэй урвалдах",
+      criteria: "СЗ 11.9.3а • СҮД 11.5.1, 11.5.2 (ГТ-I): II бүлгийн элементүүдийн электрон бүтэц, исэлдэхүйн хэм (+2) ба үндсэн урвалыг тодорхойлох.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] II бүлгийн элементүүдийн (Mg, Ca, Sr, Ba) гадаад давхрааны ерөнхий электронт бүтэц ба тогтвортой ионы цэнэг ямар вэ?",
+          options: [
+            "ns¹ бүтэцтэй тул 1 электрон алдаж +1 цэнэгтэй катион үүсгэнэ",
+            "ns² бүтэцтэй тул 2 электрон алдаж +2 цэнэгтэй M²⁺ катион үүсгэнэ",
+            "ns²np² бүтэцтэй тул 4 ковалент холбоо үүсгэдэг металл биш",
+            "ns²np⁵ бүтэцтэй тул 1 электрон авч −1 цэнэгтэй анион үүсгэнэ"
+          ],
+          correct: 1,
+          explain: "II бүлгийн бүх металл валентын 2 электронтой (ns²) тул нэгдэлдээ үргэлж +2 исэлдэхүйн хэмтэй."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] II бүлгийн дагуу Mg-аас Ba руу доошлоход урвалын идэвх хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "Цөмийн цэнэг өсдөг тул электрон салгахад хэцүү болж идэвх буурна",
+            "Бүх элемент +2 ион үүсгэдэг тул урвалын идэвх бүгд яг ижил байна",
+            "Атомын радиус өсч иончлолын энерги буурах тул идэвх тасралтгүй өснө",
+            "Зөвхөн кальци хамгийн идэвхтэй, бусад нь устай огт урвалдахгүй"
+          ],
+          correct: 2,
+          explain: "Давхраа нэмэгдэхэд гадаад ns² электрон цөмөөс холдож амархан салах тул Ba > Sr > Ca > Mg."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] II бүлгийн металлууд хүчилтөрөгчтэй шатахад ямар нэгдэл үүсгэдгийг нөхнө үү.",
+          segments: [
+            "2Mg + O₂ → ",
+            { blankId: 0, options: ["Mg₂O", "2MgO", "MgO₂"], correct: "2MgO" },
+            " урвалаар цагаан өнгийн ",
+            { blankId: 1, options: ["хүчлийн оксид", "суурийн оксид", "давс"], correct: "суурийн оксид" },
+            " үүснэ."
+          ],
+          explain: "II бүлгийн металлууд хүчилтөрөгчид шатаж MO томьёотой суурийн оксид үүсгэнэ."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] II бүлгийн металлуудын устай урвалдах эрчимийг харгалзуулна уу.",
+          pairs: [
+            { left: "Магни (Mg)", right: "Хүйтэн устай маш удаан, харин усны ууртай хурдан урвалдана" },
+            { left: "Кальци (Ca)", right: "Хүйтэн устай тогтвортой хурдаар урвалдаж Ca(OH)₂ + H₂ өгнө" },
+            { left: "Бари (Ba)", right: "Хүйтэн устай маш эрчимтэй урвалдаж Ba(OH)₂ + H₂ өгнө" }
+          ],
+          explain: "Бүлгийн дагуу доошлоход устай урвалдах хурд Mg < Ca < Sr < Ba дарааллаар эрчимжинэ."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Ca + 2HCl → CaCl₂ + ... урвалын дутуу байгаа бүтээгдэхүүн аль нь вэ?",
+          options: [
+            "O₂ хий",
+            "Cl₂ хий",
+            "H₂O уур",
+            "H₂ хий"
+          ],
+          correct: 3,
+          explain: "Идэвхтэй металл + шингэрүүлсэн хүчил → Давс + Устөрөгчийн хий (H₂↑)."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] II бүлгийн металлууд урвалд орохдоо ямар үүрэг гүйцэтгэдэг вэ?",
+          options: [
+            "Электроноо хандивлаж исэлддэг тул хүчтэй ангижруулагч",
+            "Электрон авч ангижирдаг тул хүчтэй исэлдүүлэгч",
+            "Электрон солилцдоггүй тул зөвхөн катализатор",
+            "Зөвхөн хүчилтөрөгчтэй урвалдах үед л ангижруулагч"
+          ],
+          correct: 0,
+          explain: "M → M²⁺ + 2e⁻ буюу өөрөө исэлдэж бусдыг ангижруулна."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Барилгад 'түүхий шохой' ба 'болсон шохой' гэж ямар бодисуудыг нэрлэдэг вэ?",
+          options: [
+            "Түүхий шохой = NaOH; Болсон шохой = CaCl₂",
+            "Түүхий шохой = CaO; Болсон шохой = Ca(OH)₂",
+            "Түүхий шохой = MgO; Болсон шохой = BaSO₄",
+            "Түүхий шохой = CaSO₄; Болсон шохой = MgCO₃"
+          ],
+          correct: 1,
+          explain: "CaO (түүхий шохой) + H₂O → Ca(OH)₂ (болсон шохой буюу шохойн сүү)."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Магни усны ууртай урвалдах урвалыг нөхнө үү.",
+          segments: [
+            "Mg(хат) + H₂O(хий) → ",
+            { blankId: 0, options: ["Mg(OH)₂", "MgO", "MgH₂"], correct: "MgO" },
+            " + ",
+            { blankId: 1, options: ["O₂", "H₂", "CO₂"], correct: "H₂" },
+            "↑"
+          ],
+          explain: "Өндөр температурт усны ууртай урвалдахад Mg(OH)₂ задардаг тул шууд MgO + H₂ үүснэ."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] II бүлгийн дагуу доошлоход металлуудын 1-р ба 2-р иончлолын энергийн нийлбэр (IE₁ + IE₂) яах вэ?",
+          options: [
+            "Атомын радиус өсч халхлалт нэмэгдэх тул тасралтгүй буурна",
+            "Цөмийн цэнэг өсөх тул тасралтгүй огцом өснө",
+            "Бүлгийн дунд кальци дээр хамгийн их утгадаа хүрнэ",
+            "Үелэх шинжгүй тул бүх элементэд ижил хэвээр үлдэнэ"
+          ],
+          correct: 0,
+          explain: "Давхрааны тоо өсөх тусам электрон цөмөөс холдож салгахад бага энерги орно."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Кальцийг хүйтэн усанд хийхэд уусмал яагаад бага зэрэг булингартдаг вэ?",
+          options: [
+            "Усанд уусдаггүй цэвэр кальцийн карбонат тэр дороо үүсдэг тул",
+            "Ялгарсан устөрөгчийн хий усны молекулыг буцалгаж ууршуулдаг тул",
+            "Үүсэх Ca(OH)₂ нь усанд дунд зэрэг уусдаг тул илүүдэл нь цагаан тунадас болно",
+            "Кальцийн атом усанд уусалгүйгээр жижиг үртэс болон бутардаг тул"
+          ],
+          correct: 2,
+          explain: "Ca + 2H₂O → Ca(OH)₂ + H₂↑; Ca(OH)₂ бага уусдаг тул цагаан булингар (шохойн сүү) үүснэ."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] II бүлгийн аль металлын давс галын дөлийг ТОД НОГООН өнгөөр буддаг вэ?",
+          options: [
+            "Кальци (Ca²⁺ — тоосгон улаан)",
+            "Стронци (Sr²⁺ — хүрэн улаан)",
+            "Магни (Mg²⁺ — өнгөгүй/хурц цагаан)",
+            "Бари (Ba²⁺ — шар-ногоон)"
+          ],
+          correct: 3,
+          explain: "Дөлийн сорил: Ca²⁺ тоосгон улаан, Sr²⁺ час улаан, Ba²⁺ алимны ногоон (шар-ногоон)."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Магнийн туузыг шатаахад ямар үзэгдэл ажиглагдах вэ?",
+          options: [
+            "Нүд гялбам хурц цагаан гэрэл цацруулан шатаж цагаан MgO нунтаг үүснэ",
+            "Ногоон дөлөөр чимээгүй хайлж хар өнгийн шингэн тунадас үүсгэнэ",
+            "Шар утаа гаргаж усанд амархан уусдаг хүчлийн хий болж дэгдэнэ",
+            "Агаарт огт шатахгүй бөгөөд зөвхөн халуун хүчилд л уусдаг"
+          ],
+          correct: 0,
+          explain: "2Mg + O₂ → 2MgO: хурц цагаан дөлөөр шатдаг тул салют, гэрэлтүүлэгт ашигладаг."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Оксид, Гидроксид, Карбонат",
+      title: "ГТ II түвшин: II бүлгийн оксид, гидроксид, карбонатын ус ба хүчилтэй урвалдах",
+      criteria: "СЗ 11.9.3б • СҮД 11.5.2 (ГТ-II): MO, M(OH)₂, MCO₃-ийн ус болон шингэрүүлсэн хүчилтэй урвалдах тэгшитгэлийг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] II бүлгийн оксидууд (MgO, CaO, BaO) усанд уусахад ямар орчин үүсгэдэг вэ?",
+          options: [
+            "Хүчлийн орчин (pH < 7), учир нь металлын оксидууд устай хүчил үүсгэдэг",
+            "Саармаг орчин (pH = 7), учир нь металлын оксидууд устай урвалд ордоггүй",
+            "Шүлтлэг орчин (pH > 7), учир нь MO + H₂O → M(OH)₂ гидроксид үүсгэдэг",
+            "Амфотер орчин, учир нь зөвхөн халуун шүлтэд л уусч давс өгдөг"
+          ],
+          correct: 2,
+          explain: "II бүлгийн оксидууд нь суурийн оксид тул устай M(OH)₂ үүсгэж pH 9–13 болгоно."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] CaCO₃ + 2HCl → ? тэгшитгэлийн бүтээгдэхүүн аль нь вэ?",
+          options: [
+            "CaCl₂ + H₂↑",
+            "CaCl₂ + H₂O + CO₂↑",
+            "Ca(OH)₂ + Cl₂↑",
+            "CaO + H₂O + Cl₂↑"
+          ],
+          correct: 1,
+          explain: "СЗ 11.9.3б: Металлын карбонат + хүчил → Давс + Ус + Нүүрсхүчлийн хий (CO₂↑)."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Ca(OH)₂ буюу 'шохойн ус'-аар CO₂ хийг таних урвалыг нөхнө үү.",
+          segments: [
+            "Тунгалаг Ca(OH)₂ уусмал дундуур CO₂ хий нэвтрүүлэхэд уусдаггүй ",
+            { blankId: 0, options: ["CaO", "CaCO₃", "CaCl₂"], correct: "CaCO₃" },
+            "-ийн ",
+            { blankId: 1, options: ["цагаан тунадас", "цэнхэр уусмал", "шар хий"], correct: "цагаан тунадас" },
+            " үүсч булингартана."
+          ],
+          explain: "Ca(OH)₂(уус) + CO₂(х) → CaCO₃(хат)↓ + H₂O(ш) нь CO₂ хийг таних сонгодог урвал."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Магнийн гидроксид (Mg(OH)₂) болон Кальцийн карбонат (CaCO₃)-ыг ямар зорилгоор хөдөө аж ахуй ба анагаах ухаанд ашигладаг вэ?",
+          options: [
+            "Mg(OH)₂-ийг ходоодны илүү хүчил саармагжуулахад, CaCO₃-ыг хүчиллэг хөрс засахад",
+            "Mg(OH)₂-ийг хүнс исгэхэд, харин CaCO₃-ыг хүчтэй хүчил үйлдвэрлэхэд",
+            "Хоёуланг нь усан санд бактери устгах хүчтэй исэлдүүлэгч болгон",
+            "Хоёуланг нь зөвхөн рентген зураг авахад тодосгогч бодис болгон"
+          ],
+          correct: 0,
+          explain: "Суурь ба карбонат нь хүчлийг аюулгүй саармагжуулдаг (Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O)."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] II бүлгийн нэгдлүүдийг шингэрүүлсэн хүчил (HCl)-тэй урвалдах үр дүнтэй нь холбоно уу.",
+          pairs: [
+            { left: "MO (оксид)", right: "Давс + Ус (хийн ялгаралтгүй саармагжих)" },
+            { left: "M(OH)₂ (гидроксид)", right: "Давс + Ус (хүчил-суурийн саармагжих урвал)" },
+            { left: "MCO₃ (карбонат)", right: "Давс + Ус + CO₂↑ (хий шуугиж ялгарна)" }
+          ],
+          explain: "Карбонат хүчилтэй урвалдахад л CO₂ хий бөмбөлөг болж ялгардагаараа ялгарна."
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] Түүхий шохой (CaO) гарган авах урвалыг нөхнө үү.",
+          segments: [
+            "Шохойн чулууг (CaCO₃) 900°C-д халааж задлахад CaO ба ",
+            { blankId: 0, options: ["O₂", "CO₂", "H₂"], correct: "CO₂" },
+            " үүснэ. Энэ нь ",
+            { blankId: 1, options: ["экзотерм", "эндотерм", "саармаг"], correct: "эндотерм" },
+            " дулааны задралын урвал юм."
+          ],
+          explain: "CaCO₃(х) → CaO(х) + CO₂(х) (ΔH > 0, тасралтгүй халаах шаардлагатай)."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] II бүлгийн металлын карбонатуудын (MgCO₃, CaCO₃, SrCO₃, BaCO₃) усанд уусах чанар ямар вэ?",
+          options: [
+            "Бүгд усанд маш сайн уусч хүчтэй шүлтлэг уусмал үүсгэдэг",
+            "Зөвхөн MgCO₃ усанд сайн уусна, бусад нь огт уусдаггүй",
+            "Шингэрүүлсэн хүчилд ч, усанд ч аль алинд нь уусах чадваргүй",
+            "Бүгд усанд бараг уусдаггүй (тунадас), харин хүчилд CO₂ ялгаруулан уусна"
+          ],
+          correct: 3,
+          explain: "MCO₃ нь M²⁺ ба CO₃²⁻ ионууд хоорондоо хүчтэй таталцдаг тул усанд муу уусдаг."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] CaO + H₂O → Ca(OH)₂ урвалыг явуулахад ямар дулааны үзэгдэл ажиглагдах вэ?",
+          options: [
+            "Маш их дулаан ялгарч (экзотерм) ус буцалж ууршина",
+            "Ус хүйтэрч савны гадна талд мөс тогтоно (эндотерм)",
+            "Ямар ч дулаан өөрчлөлт гарахгүй, температур хэвээр үлдэнэ",
+            "CaO усанд уусалгүй шууд шатаж гал авалцана"
+          ],
+          correct: 0,
+          explain: "Түүхий шохойг усаар унтраах урвал нь хүчтэй экзотерм урвал юм."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Яагаад кальци ба шингэрүүлсэн хүхрийн хүчлийн (H₂SO₄) урвал эхэндээ хурдан явагдаад удалгүй ЗОГСДОГ вэ?",
+          options: [
+            "Кальци нь хүхрийн хүчилтэй урвалдах идэвхгүй металл учраас",
+            "Урвалаар усанд муу уусдаг CaSO₄ давс үүсч кальцийн гадаргууг бүрдэг тул",
+            "Урвалын явцад үүссэн H₂ хий хүчлийг саармагжуулж устгадаг тул",
+            "H₂SO₄ нь зөвхөн халуун үед л кальцитай урвалд ордог учраас"
+          ],
+          correct: 1,
+          explain: "CaSO₄ усанд муу уусдаг тул металлын гадаргуу дээр бүрхүүл үүсгэж урвалыг зогсооно (HCl дээр ийм зүйл болохгүй!)."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] II бүлгийн элементүүд ямар нэгдэлдээ үргэлж +2 исэлдэхүйн хэмтэй байдаг вэ?",
+          options: [
+            "Зөвхөн хүчилтөрөгчтэй үүсгэсэн оксидод, хлоридод +1 байна",
+            "Зөвхөн карбонатын давсанд, гидроксидод +3 байна",
+            "Бүх ионт нэгдэлдээ (оксид, гидроксид, карбонат, хлорид) +2 байна",
+            "Өндөр температурт исэлдэхүйн хэм нь +4 болж өснө"
+          ],
+          correct: 2,
+          explain: "II бүлгийн металлууд зөвхөн 2 валентын электронтой (ns²) тул исэлдэхүйн хэм нь +2 тогтмол."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Ca(OH)₂-ийн усан уусмал (шохойн ус) дундуур ИЛҮҮДЭЛ CO₂ хий үлээлгэвэл цагаан тунадас яагаад эргэж УУСДАГ вэ?",
+          options: [
+            "Усанд сайн уусдаг кальцийн гидрокарбонат Ca(HCO₃)₂ үүсдэг тул",
+            "CaCO₃ тунадас CO₂-той шатаж хий болж агаарт дэгддэг тул",
+            "Илүүдэл CO₂ уусмалыг хүчтэй шүлт болгож тунадасыг хайлуулдаг тул",
+            "Тунадас нь уусахгүй, зөвхөн өнгө нь тунгалаг болж хувирдаг"
+          ],
+          correct: 0,
+          explain: "CaCO₃(х) + H₂O(ш) + CO₂(х) → Ca(HCO₃)₂(уус). Энэ нь байгальд карстын агуй үүсэх шалтгаан!"
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] Ba(OH)₂ + 2HNO₃ → ? урвалын тэгшитгэлийг зөв гүйцээсэн мөр аль нь вэ?",
+          options: [
+            "BaNO₃ + H₂O",
+            "Ba(NO₃)₂ + H₂↑",
+            "BaO + 2NO₂ + H₂O",
+            "Ba(NO₃)₂ + 2H₂O"
+          ],
+          correct: 3,
+          explain: "Суурь + Хүчил → Давс (Ba(NO₃)₂) + 2H₂O."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Уусах чанар ба Задрал",
+      title: "ГТ III түвшин: Гидроксид, Сульфатын уусах чанар ба Карбонатын дулааны задрал",
+      criteria: "СЗ 11.9.3г • СҮД 11.5.2 (ГТ-III): Бүлгийн дагуух уусах чанарын эсрэг хандлага ба карбонатын дулааны тогтворжилтыг тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] II бүлгийн дагуу Mg-аас Ba руу доошлоход ГИДРОКСИДУУДЫН (M(OH)₂) усанд уусах чанар хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "Mg(OH)₂ (бараг уусахгүй) → Ca(OH)₂ (бага) → Ba(OH)₂ (сайн уусна) буюу ӨСНӨ",
+            "Ba(OH)₂-оос Mg(OH)₂ руу уусах чанар буурч Ba(OH)₂ огт уусахгүй болно",
+            "Бүх гидроксид усанд яг ижилхэн муу уусч цагаан тунадас үүсгэнэ",
+            "Зөвхөн Mg(OH)₂ усанд бүрэн уусаж pH 14 хүчтэй шүлт үүсгэнэ"
+          ],
+          correct: 0,
+          explain: "Гидроксидын уусах чанар бүлгийн дагуу ДООШЛОХ ТУСАМ ӨСДӨГ (pH мөн 9 → 13 өснө)."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] II бүлгийн СУЛЬФАТУУДЫН (MSO₄) усанд уусах чанар бүлгийн дагуу хэрхэн өөрчлөгддөг вэ?",
+          options: [
+            "Гидроксидтой адилаар доошлох тусам улам сайн уусдаг болно",
+            "Доошлох тусам БУУРНА: MgSO₄ (сайн) > CaSO₄ (бага) > SrSO₄ > BaSO₄ (огт уусахгүй)",
+            "Бүх сульфат давс усанд маш сайн уусч тунгалаг уусмал өгдөг",
+            "Зөвхөн CaSO₄ уусдаггүй, харин BaSO₄ усанд хурдан уусна"
+          ],
+          correct: 1,
+          explain: "Анхаар! Гидроксид (OH⁻ жижиг) доошоо өсдөг бол Сульфат (SO₄²⁻ том) доошоо БУУРДАГ!"
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Уусмал дахь сульфатын ион (SO₄²⁻)-ыг таних урвалыг нөхнө үү.",
+          segments: [
+            "Сульфатын ионтой уусмалд хүчиллэгжүүлсэн ",
+            { blankId: 0, options: ["MgCl₂", "BaCl₂", "NaCl"], correct: "BaCl₂" },
+            " нэмэхэд усанд ба хүчилд уусдаггүй ",
+            { blankId: 1, options: ["BaSO₄ цагаан тунадас", "BaCO₃ ногоон тунадас", "H₂ хий"], correct: "BaSO₄ цагаан тунадас" },
+            " бууна."
+          ],
+          explain: "Ba²⁺(уус) + SO₄²⁻(уус) → BaSO₄(хат)↓ нь SO₄²⁻ ионыг таних чанарын урвал."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] II бүлгийн карбонатуудын (MCO₃ → MO + CO₂) дулааны задрах температур бүлгийн дагуу хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "MgCO₃-аас BaCO₃ хүртэл задрах температур буурч BaCO₃ амархан задарна",
+            "Бүх карбонат яг ижил 900°C температурт зэрэг задардаг",
+            "MgCO₃-аас BaCO₃ хүртэл задрах температур ӨСНӨ (BaCO₃ хамгийн тогтвортой)",
+            "Зөвхөн BaCO₃ задардаг, MgCO₃ ба CaCO₃ хэзээ ч задрахгүй"
+          ],
+          correct: 2,
+          explain: "Mg²⁺ жижиг тул CO₃²⁻ ионыг хүчтэй туйлшруулж амархан (~540°C) задална; Ba²⁺ том тул BaCO₃ маш тогтвортой (~1360°C)."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] II бүлгийн хандлагуудыг зөв чиглэлтэй нь холбоно уу (Mg → Ba).",
+          pairs: [
+            { left: "M(OH)₂ уусах чанар", right: "Доошлох тусам ӨСНӨ (Ba(OH)₂ сайн уусна)" },
+            { left: "MSO₄ уусах чанар", right: "Доошлох тусам БУУРНА (BaSO₄ уусахгүй)" },
+            { left: "MCO₃ дулааны тогтворжилт", right: "Доошлох тусам ӨСНӨ (BaCO₃ хатуу задарна)" }
+          ],
+          explain: "Энэ 3 хандлагыг хамтад нь харьцуулж цээжлэх нь шалгалтад маш хэрэгтэй!"
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Яагаад Mg²⁺ ион нь Ba²⁺ ионоос илүү карбонатын (CO₃²⁻) ионыг амархан задалдаг вэ?",
+          options: [
+            "Mg²⁺ ионы цэнэгийн нягт (жижиг радиустай +2 цэнэг) их тул CO₃²⁻ электрон үүлийг хүчтэй туйлшруулна",
+            "Mg²⁺ ионы радиус Ba²⁺-аас том тул CO₃²⁻-ийг түлхэж холдуулдаг",
+            "MgCO₃ нь цэвэр ковалент хий учраас халаах шаардлагагүй өөрөө ууршдаг",
+            "Ba²⁺ ион нь +4 цэнэгтэй тул карбонаттай холбоо үүсгэдэггүй"
+          ],
+          correct: 0,
+          explain: "Жижиг катион (Mg²⁺) том анионы (CO₃²⁻) C–O холбоог гажуудуулж таслахад дөхөм болгоно."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Ижил концентрацитай Mg(OH)₂ ба Ba(OH)₂ суспензийн pH-ийг хэмжвэл аль нь илүү шүлтлэг (өндөр pH) байх вэ?",
+          options: [
+            "Mg(OH)₂, учир нь магнийн ион усанд бүрэн уусч олон OH⁻ өгнө",
+            "Ba(OH)₂, учир нь усанд хамаагүй сайн уусч илүү олон OH⁻ ион үүсгэнэ",
+            "Хоёулаа яг ижил pH = 7 саармаг уусмал үүсгэнэ",
+            "Mg(OH)₂ нь pH = 1, харин Ba(OH)₂ нь pH = 5 хүчиллэг байна"
+          ],
+          correct: 1,
+          explain: "Ba(OH)₂ усанд сайн уусдаг тул [OH⁻] их → pH ≈ 13; Mg(OH)₂ муу уусдаг → pH ≈ 9–10."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] Хүнд металл Ba²⁺ ион хортой боловч яагаад BaSO₄-ийг эмнэлэгт рентген зураг авахад 'барийн каш' болгон уулгадаг вэ?",
+          options: [
+            "BaSO₄ нь ходоодонд амархан уусаж биеийн энергийг нэмэгдүүлдэг",
+            "BaSO₄ нь усанд уусаад CO₂ хий ялгаруулж гэдэс цэвэрлэдэг",
+            "BaSO₄ нь усанд ч, ходоодны хүчилд ч уусдаггүй тул хортой Ba²⁺ цусанд шингэхгүй",
+            "BaSO₄ нь MgSO₄-оос илүү сайн уусдаг аюулгүй витамин давс юм"
+          ],
+          correct: 2,
+          explain: "BaSO₄ уусах чанар маш бага (тунадас) тул биед шингэхгүй, мөн рентген цацрагийг сайн шингээдэг."
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Сульфат ба Карбонат тунадасыг хүчлээр хэрхэн ялгахыг нөхнө үү.",
+          segments: [
+            "BaCO₃ ба BaSO₄ хоёулаа цагаан тунадас боловч шингэрүүлсэн HCl нэмэхэд зөвхөн ",
+            { blankId: 0, options: ["BaSO₄", "BaCO₃", "аль нь ч биш"], correct: "BaCO₃" },
+            " нь ",
+            { blankId: 1, options: ["CO₂ хий ялгаруулан уусна", "хар өнгөтэй болно", "огт өөрчлөгдөхгүй"], correct: "CO₂ хий ялгаруулан уусна" },
+            "."
+          ],
+          explain: "BaSO₄ нь шингэрүүлсэн хүчилд уусахгүй; харин BaCO₃ + 2HCl → BaCl₂ + H₂O + CO₂↑."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Нитратын дулааны задрал: 2Ca(NO₃)₂ → 2CaO + 4NO₂ + O₂. Хэрэв Mg(NO₃)₂ ба Ba(NO₃)₂-ийг халаавал аль нь илүү НАМ температурт задрах вэ?",
+          options: [
+            "Ba(NO₃)₂, учир нь барийн ионы радиус хамгийн том",
+            "Хоёулаа задрахгүй, зөвхөн хайлж тунгалаг шингэн болно",
+            "Хоёулаа яг ижил 500°C-д тэсэрч задарна",
+            "Mg(NO₃)₂, учир нь Mg²⁺ ионы туйлшруулах чадвар их"
+          ],
+          correct: 3,
+          explain: "Карбонаттай адилаар Mg²⁺ жижиг, цэнэгийн нягт их тул NO₃⁻ ионыг амархан задална."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Яагаад уулын чулуулаг дахь CaCO₃-ыг хүчиллэг бороо аажмаар идэж эвддэг вэ?",
+          options: [
+            "Карбонат нь хүчиллэг бороон дахь H₂SO₄/HNO₃-тэй урвалдаж уусдаг давс ба CO₂ үүсгэдэг тул",
+            "Хүчиллэг бороо CaCO₃-ыг улам хатуу бат бөх гранит болгож хувиргадаг тул",
+            "CaCO₃ нь зөвхөн цэвэр нэрмэл усанд агшин зуур уусдаг давс тул",
+            "Борооны ус кальцийг ангижруулж цэвэр металл болгодог тул"
+          ],
+          correct: 0,
+          explain: "CaCO₃(х) + 2H⁺(уус) → Ca²⁺(уус) + H₂O(ш) + CO₂(х)."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Дараах 4 давсны аль нь усанд ХАМГИЙН МУУ уусах вэ?",
+          options: [
+            "MgSO₄",
+            "SrSO₄",
+            "CaSO₄",
+            "MgCl₂"
+          ],
+          correct: 1,
+          explain: "Сульфатуудын уусах чанар доошлох тусам буурдаг: MgSO₄ > CaSO₄ > SrSO₄ > BaSO₄."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Таамаглал ба Тооцоо",
+      title: "ГТ IV түвшин: Элемент таамаглах, Шинжилгээ ба Стехиометрийн тооцоолол",
+      criteria: "СЗ 11.9.3г • СҮД 11.5.2 (ГТ-IV): Радий (Ra) болон үл мэдэгдэх II бүлгийн элементийн шинжийг таамаглах, тоон бодлого бодох.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Радий (Ra, Z=88) нь II бүлгийн Ba-ийн доор байрладаг. Ra-ийн шинж чанарыг зөв таамагласан мөр аль нь вэ?",
+          options: [
+            "Хүйтэн устай огт урвалдахгүй, RaSO₄ нь усанд маш сайн уусна",
+            "Ba-аас ч илүү эрчимтэй устай урвалдана, Ra(OH)₂ сайн уусна, RaSO₄ огт уусахгүй",
+            "RaCO₃ нь MgCO₃-аас хамаагүй нам температурт амархан задарна",
+            "Ra нь металл биш элемент тул нэгдэлдээ −2 исэлдэхүйн хэмтэй байна"
+          ],
+          correct: 1,
+          explain: "СЗ 11.9.3г: Доошлох тусам металлын идэвх ↑, M(OH)₂ уусах чанар ↑, MSO₄ уусах чанар ↓, MCO₃ тогтворжилт ↑."
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Бериллий (Be, Z=4) нь II бүлгийн эхний элемент боловч зарим шинжээрээ онцгой. Түүнийг нөхнө үү.",
+          segments: [
+            "Be²⁺ ион маш жижиг тул BeCl₂ нь ",
+            { blankId: 0, options: ["цэвэр ионт", "ковалент", "металл"], correct: "ковалент" },
+            " шинжтэй ба BeO, Be(OH)₂ нь Al₂O₃-тай адилаар ",
+            { blankId: 1, options: ["суурийн", "хүчлийн", "амфотер"], correct: "амфотер" },
+            " шинж үзүүлнэ."
+          ],
+          explain: "Be ба Al нь үелэх хүснэгтэд диагональ төстэй тул хоёулаа амфотер оксид үүсгэдэг."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] 2.00 г II бүлгийн цэвэр металл M нь илүүдэл HCl-тэй бүрэн урвалдахад 1.20 дм³ H₂ (тасалгааны нөхцөл, Vm = 24 дм³/моль) ялгарав. M аль металл вэ?",
+          options: [
+            "Кальци (Ca, Ar = 40), учир нь n(M) = n(H₂) = 0.05 моль → M = 2.00 / 0.05 = 40 г/моль",
+            "Магни (Mg, Ar = 24), учир нь n(H₂) = 0.05 моль ба M = 24 г/моль гарна",
+            "Стронци (Sr, Ar = 88), учир нь 1 моль металл 2 моль H₂ хий ялгаруулдаг",
+            "Бари (Ba, Ar = 137), учир нь Ba нь хамгийн их масстай тул их хий гаргана"
+          ],
+          correct: 0,
+          explain: "M + 2HCl → MCl₂ + H₂. n(H₂) = 1.20 / 24 = 0.05 моль = n(M). Ar(M) = 2.00 / 0.05 = 40 (Ca)."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] Үл мэдэгдэх II бүлгийн давс X нь усанд уусаад тунгалаг уусмал өгдөг; NaOH нэмэхэд цагаан тунадас үүсэхгүй (эсвэл маш бага), харин H₂SO₄ нэмэхэд ОГТ уусахгүй цагаан тунадас бууна. X дотор ямар катион байгаа вэ?",
+          options: [
+            "Mg²⁺, учир нь Mg(OH)₂ уусдаггүй бол MgSO₄ сайн уусдаг",
+            "Be²⁺, учир нь BeSO₄ нь усанд огт уусдаггүй",
+            "Na⁺, учир нь натрийн сульфат усанд уусдаггүй",
+            "Ba²⁺, учир нь Ba(OH)₂ сайн уусна харин BaSO₄ огт уусахгүй"
+          ],
+          correct: 3,
+          explain: "Ba(OH)₂ уусдаг (тунадас буухгүй), харин BaSO₄ огт уусдаггүй тул цагаан тунадас бууна!"
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Магнийн (Mg) ба Барийн (Ba) ионыг урвалаар ялган таних аргыг холбоно уу.",
+          pairs: [
+            { left: "Mg²⁺ + илүүдэл NaOH(уус)", right: "Уусдаггүй Mg(OH)₂ цагаан тунадас бууна" },
+            { left: "Ba²⁺ + Na₂SO₄(уус)", right: "Хүчилд ч уусахгүй BaSO₄ цагаан тунадас бууна" },
+            { left: "Ca²⁺ дөлийн сорил", right: "Галын дөлийг тоосгон улаан өнгөөр будна" }
+          ],
+          explain: "Шинжилгээний химид уусах чанарын эсрэг хандлага ба дөлийн өнгөөр ионыг танина."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] 5.0 г шохойн чулууг (CaCO₃, M = 100 г/моль) бүрэн шатаахад (CaCO₃ → CaO + CO₂) хэдэн грамм түүхий шохой (CaO, M = 56 г/моль) үүсэх вэ?",
+          options: [
+            "5.0 г CaO, учир нь масс хадгалагдах хуулиар жин нь өөрчлөгдөхгүй",
+            "2.8 г CaO, учир нь n = 5.0/100 = 0.05 моль → m(CaO) = 0.05 × 56",
+            "2.2 г CaO, учир нь нүүрсхүчлийн хийн массыг тооцоолно",
+            "10.0 г CaO, учир нь хүчилтөрөгчтэй нэгдээд масс нь 2 дахин өснө"
+          ],
+          correct: 1,
+          explain: "n(CaCO₃) = 5.0 / 100 = 0.05 моль = n(CaO). m(CaO) = 0.05 × 56 = 2.8 г."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] Яагаад ургамлын хлорофилл молекулын төвд Mg²⁺ ион чухал үүрэгтэй, харин хүний ясанд Ca²⁺ ион ордог вэ?",
+          options: [
+            "Mg²⁺ нь хүнсний будагч бодис, харин Ca²⁺ нь зөвхөн усанд уусдаг шингэн ион",
+            "Аль нь ч амьд организмд байхгүй, зөвхөн уулын чулуулагт оршино",
+            "Mg²⁺ фотосинтезэд гэрлийн энерги шингээхэд, Ca²⁺ яс шүдний фосфат (Ca₃(PO₄)₂) бүтцэд оролцоно",
+            "Ca²⁺ нь ургамлын навчийг ногоон болгодог бол Mg²⁺ ясыг зөөлрүүлдэг"
+          ],
+          correct: 2,
+          explain: "Биологийн ач холбогдол: Mg²⁺ (хлорофилл), Ca²⁺ (яс, шүд, мэдрэлийн дамжуулалт)."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Усны хатуулгийг зөөлрүүлэх ба II бүлгийн ионуудын үүргийг нөхнө үү.",
+          segments: [
+            "Усны хатуулгийг голчлон ууссан ",
+            { blankId: 0, options: ["Na⁺ ба K⁺", "Ca²⁺ ба Mg²⁺", "Cl⁻ ба Br⁻"], correct: "Ca²⁺ ба Mg²⁺" },
+            " ионууд үүсгэдэг ба түр хатуулгийг ",
+            { blankId: 1, options: ["усаа буцалгах", "хөргөгчинд хөлдөөх", "давс нэмэх"], correct: "усаа буцалгах" },
+            " замаар CaCO₃ тунадас болгон арилгаж болно."
+          ],
+          explain: "Ca(HCO₃)₂ → CaCO₃↓ + H₂O + CO₂↑ (данхны өнгөр үүсгэнэ)."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Ижил масстай 1.0 г MgCO₃ (M=84) ба 1.0 г CaCO₃ (M=100)-ыг тус тусад нь илүүдэл HCl-ээр үйлчилбэл аль нь илүү их CO₂ хий ялгаруулах вэ?",
+          options: [
+            "Хоёулаа яг ижил 1.0 г тул ижил эзлэхүүнтэй CO₂ хий ялгаруулна",
+            "CaCO₃ илүү их CO₂ ялгаруулна, учир нь кальци нь магниас илүү идэвхтэй",
+            "Аль нь ч HCl-тэй урвалдахгүй тул CO₂ хий огт ялгарахгүй",
+            "MgCO₃ илүү их CO₂ ялгаруулна, учир нь молийн масс бага тул n = m/M их"
+          ],
+          correct: 3,
+          explain: "n(MgCO₃) = 1.0/84 = 0.0119 моль > n(CaCO₃) = 1.0/100 = 0.010 моль."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Хүхэр агуулсан нүүрс шатаадаг цахилгаан станцын яндангаас ялгарах SO₂ хийг барихын тулд яагаад CaO буюу CaCO₃ ашигладаг вэ?",
+          options: [
+            "Суурийн оксид CaO нь хүчлийн оксид SO₂-той урвалдаж хатуу CaSO₃/CaSO₄ (гөлтгөнө) болгон барьдаг тул",
+            "CaO нь SO₂ хийг илүү хүчтэй хүчил болгон хувиргаж агаарт цацдаг тул",
+            "CaCO₃ нь SO₂-ийн катализатор болж хүхрийн хүчлийн бороог хурдасгадаг тул",
+            "CaO нь зөвхөн CO₂-ийг барих чадвартай бөгөөд SO₂-той урвалд ордоггүй"
+          ],
+          correct: 0,
+          explain: "Flue gas desulfurization: CaO + SO₂ → CaSO₃ (цааш исэлдүүлж барилгын гөлтгөнө CaSO₄·2H₂O гаргадаг)."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Магнийн агаарыг шатаахад MgO-оос гадна бага зэрэг Mg₃N₂ үүсдэг. Уг Mg₃N₂-т азотын исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+3, учир нь азот 3 ширхэг магнийн атомтай холбогдсон",
+            "−3, учир нь 3(+2) + 2·x = 0 тул x = −3",
+            "+5, учир нь азот 15-р бүлгийн элемент тул дээд хэмтэй",
+            "−2, учир нь магнийн нитридэд азот −2 цэнэгтэй байдаг"
+          ],
+          correct: 1,
+          explain: "Mg нь +2 тул 3(+2) + 2x = 0 → 2x = −6 → x = −3 (нитрид ион N³⁻)."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] II бүлгийн элементүүдийн (Mg → Ba) нэгдсэн дүгнэлт аль нь вэ?",
+          options: [
+            "Доошлох тусам идэвх буурч, M(OH)₂ уусах чанар буурч, MSO₄ уусах чанар өснө",
+            "Бүх нэгдэл нь ковалент холбоотой тул усанд огт уусахгүй ба задрахгүй",
+            "Доошлох тусам идэвх өснө, M(OH)₂ уусах чанар ↑, харин MSO₄ уусах чанар ↓ ба MCO₃ тогтворжилт ↑",
+            "Зөвхөн Mg л +2 ион үүсгэдэг, харин Ca, Sr, Ba нь +1 ион үүсгэнэ"
+          ],
+          correct: 2,
+          explain: "Энэ нь СҮД 11.5.1, 11.5.2-ийн II бүлгийн бүрэн зүй тогтол юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: II бүлгийн металлын ионы цэнэг ямар байдаг вэ?", options: ["M²⁺ (+2)", "M⁺ (+1)", "M⁻ (−1)"], correct: 0, explain: "Гадаад ns² 2 электроноо алдана." },
+      { type: "mcq", text: "Нөхөх 2: Mg, Ca, Sr, Ba-аас аль нь хүйтэн устай хамгийн эрчимтэй урвалдах вэ?", options: ["Магни (Mg)", "Бари (Ba)", "Бүгд адил"], correct: 1, explain: "Бүлгийн дагуу доошлоход идэвх өснө." },
+      { type: "mcq", text: "Нөхөх 3: Металл + Хүчил урвалаар ямар хий ялгардаг вэ?", options: ["Хүчилтөрөгч (O₂)", "Хлор (Cl₂)", "Устөрөгч (H₂)"], correct: 2, explain: "Ca + 2HCl → CaCl₂ + H₂↑." },
+      { type: "mcq", text: "Нөхөх 4: 2Mg + O₂ урвалаар ямар бодис үүсэх вэ?", options: ["Mg₂O", "2MgO", "MgO₂"], correct: 1, explain: "Mg²⁺ ба O²⁻ → MgO." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: CaCO₃ + 2HCl урвалаар ямар хий ялгардаг вэ?", options: ["CO₂ хий", "H₂ хий", "O₂ хий"], correct: 0, explain: "Карбонат + Хүчил → Давс + Ус + CO₂↑." },
+      { type: "mcq", text: "Нөхөх 2: Түүхий шохой (CaO) + H₂O урвалаар юу үүсэх вэ?", options: ["CaCO₃", "Ca(OH)₂", "CaCl₂"], correct: 1, explain: "Шохойн ус буюу Ca(OH)₂ үүснэ." },
+      { type: "mcq", text: "Нөхөх 3: CO₂ хийг ямар уусмалаар таньдаг вэ?", options: ["Давсны уусмал", "Хүхрийн хүчил", "Шохойн ус Ca(OH)₂"], correct: 2, explain: "CaCO₃ цагаан тунадас үүсч булингартана." },
+      { type: "mcq", text: "Нөхөх 4: II бүлгийн оксидууд ямар төрхтэй вэ?", options: ["Хүчлийн оксид", "Суурийн оксид", "Саармаг оксид"], correct: 1, explain: "Усанд уусаж шүлтлэг уусмал (pH > 7) үүсгэнэ." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: M(OH)₂-ийн уусах чанар бүлгийн дагуу доошлоход яах вэ?", options: ["Өснө (Ba(OH)₂ сайн уусна)", "Буурна", "Өөрчлөгдөхгүй"], correct: 0, explain: "Mg(OH)₂ < Ca(OH)₂ < Sr(OH)₂ < Ba(OH)₂." },
+      { type: "mcq", text: "Нөхөх 2: MSO₄-ийн уусах чанар бүлгийн дагуу доошлоход яах вэ?", options: ["Өснө", "Буурна (BaSO₄ уусахгүй)", "Бүгд сайн уусна"], correct: 1, explain: "MgSO₄ > CaSO₄ > SrSO₄ > BaSO₄." },
+      { type: "mcq", text: "Нөхөх 3: MCO₃-ийн дулааны задрах температур доошлоход яах вэ?", options: ["Буурна", "Ижил байна", "Өснө (BaCO₃ хамгийн тогтвортой)"], correct: 2, explain: "Жижиг Mg²⁺ амархан туйлшруулж задална." },
+      { type: "mcq", text: "Нөхөх 4: SO₄²⁻ ионыг ямар урвалжаар таньдаг вэ?", options: ["BaCl₂ (цагаан BaSO₄ тунадас)", "NaCl", "H₂O"], correct: 0, explain: "BaSO₄ хүчилд ч уусахгүй цагаан тунадас." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Радий (Ra) нь Ba-аас устай яаж урвалдах вэ?", options: ["Урвалдахгүй", "Илүү эрчимтэй урвалдана", "Удаан урвалдана"], correct: 1, explain: "Бүлгийн хамгийн доор тул хамгийн идэвхтэй." },
+      { type: "mcq", text: "Нөхөх 2: Усны хатуулгийг голчлон ямар ионууд үүсгэдэг вэ?", options: ["Na⁺ ба K⁺", "Cl⁻ ба NO₃⁻", "Ca²⁺ ба Mg²⁺"], correct: 2, explain: "Ca²⁺ ба Mg²⁺ ионууд савантай хөөсрөхгүй." },
+      { type: "mcq", text: "Нөхөх 3: BeO ямар оксид вэ?", options: ["Суурийн", "Амфотер", "Хүчлийн"], correct: 1, explain: "Be ба Al диагональ төстэй тул амфотер." },
+      { type: "mcq", text: "Нөхөх 4: Цахилгаан станцын SO₂ хийг ямар бодисоор барьдаг вэ?", options: ["CaO / CaCO₃", "HCl", "NaCl"], correct: 0, explain: "CaO + SO₂ → CaSO₃." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-2-bulgiin-metall.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_group2_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: II БҮЛГИЙН МЕТАЛЛУУДЫН УРВАЛЫН ИДЭВХ
+  const GRP2_METALS = [
+    { sym: "Mg", name: "Магни", Z: 12, rad: 0.160, ieSum: 2189, rateWater: 0.25, rateAcid: 2.2, flame: "#f8fafc", flameName: "Хурц цагаан дөл", eqW: "Mg(х) + H₂O(хий) → MgO(х) + H₂↑ (хүйтэнд маш удаан)", eqA: "Mg + 2HCl → MgCl₂ + H₂↑", eqO: "2Mg + O₂ → 2MgO" },
+    { sym: "Ca", name: "Кальци", Z: 20, rad: 0.197, ieSum: 1735, rateWater: 1.4, rateAcid: 3.6, flame: "#fb923c", flameName: "Тоосгон улаан дөл", eqW: "Ca(х) + 2H₂O(ш) → Ca(OH)₂(уус) + H₂↑ (булингар)", eqA: "Ca + 2HCl → CaCl₂ + H₂↑", eqO: "2Ca + O₂ → 2CaO" },
+    { sym: "Sr", name: "Стронци", Z: 38, rad: 0.215, ieSum: 1614, rateWater: 2.6, rateAcid: 4.8, flame: "#f43f5e", flameName: "Час улаан дөл", eqW: "Sr(х) + 2H₂O(ш) → Sr(OH)₂(уус) + H₂↑ (түргэн)", eqA: "Sr + 2HCl → SrCl₂ + H₂↑", eqO: "2Sr + O₂ → 2SrO" },
+    { sym: "Ba", name: "Бари", Z: 56, rad: 0.222, ieSum: 1468, rateWater: 4.2, rateAcid: 6.0, flame: "#84cc16", flameName: "Шар-ногоон дөл", eqW: "Ba(х) + 2H₂O(ш) → Ba(OH)₂(уус) + H₂↑ (маш эрчимтэй)", eqA: "Ba + 2HCl → BaCl₂ + H₂↑", eqO: "2Ba + O₂ → 2BaO" }
+  ];
+
+  let lab1Reagent = "water";
+  let lab1MetalIdx = 0;
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+  const l1Bubbles = Array.from({ length: 36 }, (_, i) => ({
+    xOff: ((i * 37) % 66) - 33,
+    y: 195 - ((i * 29) % 100),
+    r: 2 + (i % 3)
+  }));
+
+  function setLab1Reagent(r) {
+    lab1Reagent = r;
+    const st = {
+      water: ["border-sky-700 bg-sky-600 text-white", "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"],
+      acid: ["border-rose-700 bg-rose-600 text-white", "border-rose-300 bg-rose-50 text-rose-950 hover:bg-rose-100"],
+      oxygen: ["border-amber-700 bg-amber-600 text-white", "border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100"]
+    };
+    ["water", "acid", "oxygen"].forEach(k => {
+      const b = document.getElementById(`l1r-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === r ? st[k][0] : st[k][1]}`;
+    });
+    updateLab1Info();
+  }
+
+  function selectLab1Metal(idx) {
+    lab1MetalIdx = idx;
+    [0, 1, 2, 3].forEach(i => {
+      const b = document.getElementById(`l1m-${i}`);
+      if (b) b.className = `px-3 py-1 rounded-lg text-xs font-extrabold border transition ${i === idx ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200"}`;
+    });
+    updateLab1Info();
+  }
+
+  function resetLab1() { selectLab1Metal(0); setLab1Reagent("water"); }
+
+  function updateLab1Info() {
+    const m = GRP2_METALS[lab1MetalIdx];
+    const eq = lab1Reagent === "water" ? m.eqW : (lab1Reagent === "acid" ? m.eqA : m.eqO);
+    document.getElementById("l1-info-box").innerHTML = `
+      <div class="flex items-center justify-between">
+        <span class="text-base font-extrabold text-slate-900">${m.name} (${m.sym}, Z=${m.Z})</span>
+        <span class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-900 font-bold">r = ${m.rad} нм</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="rounded-xl bg-white border border-slate-200 p-2"><div class="text-[10px] text-slate-500 font-bold">IE₁ + IE₂ нийлбэр</div><div class="font-extrabold text-slate-900">${m.ieSum} кЖ/моль</div></div>
+        <div class="rounded-xl bg-white border border-slate-200 p-2"><div class="text-[10px] text-slate-500 font-bold">Дөлийн өнгө</div><div class="font-extrabold text-slate-900">${m.flameName}</div></div>
+      </div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-sky-200 font-bold text-slate-900">${eq}</div>
+    `;
+  }
+
+  function animateLab1() {
+    const m = GRP2_METALS[lab1MetalIdx];
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+
+    // Left: Beaker or Flame
+    if (lab1Reagent === "oxygen") {
+      // Burner + flame
+      l1Ctx.fillStyle = "#475569"; l1Ctx.fillRect(105, 195, 36, 36);
+      const t = Date.now() * 0.006;
+      l1Ctx.fillStyle = m.flame;
+      l1Ctx.beginPath();
+      l1Ctx.moveTo(106, 195);
+      l1Ctx.quadraticCurveTo(95, 130, 123 + Math.sin(t) * 5, 72);
+      l1Ctx.quadraticCurveTo(151, 130, 140, 195);
+      l1Ctx.closePath(); l1Ctx.fill();
+      l1Ctx.fillStyle = "#e2e8f0"; l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText(m.flameName, 74, 54);
+    } else {
+      // Beaker
+      l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2.5;
+      l1Ctx.beginPath(); l1Ctx.moveTo(65, 50); l1Ctx.lineTo(65, 220); l1Ctx.lineTo(185, 220); l1Ctx.lineTo(185, 50); l1Ctx.stroke();
+      l1Ctx.fillStyle = lab1Reagent === "water" ? "rgba(56, 189, 248, 0.25)" : "rgba(244, 63, 94, 0.22)";
+      l1Ctx.fillRect(67, 95, 116, 123);
+
+      // Metal piece
+      l1Ctx.fillStyle = "#cbd5e1";
+      l1Ctx.fillRect(108, 204, 34, 12);
+      l1Ctx.fillStyle = "#0f172a"; l1Ctx.font = "bold 10px Inter"; l1Ctx.fillText(m.sym, 118, 213);
+
+      // H2 bubbles
+      const speed = lab1Reagent === "water" ? m.rateWater : m.rateAcid;
+      const count = Math.min(36, Math.round(speed * 6));
+      for (let i = 0; i < count; i++) {
+        const b = l1Bubbles[i];
+        b.y -= speed * 0.85;
+        if (b.y < 96) b.y = 202;
+        l1Ctx.beginPath(); l1Ctx.arc(125 + b.xOff, b.y, b.r, 0, Math.PI * 2);
+        l1Ctx.fillStyle = "rgba(226, 232, 240, 0.85)"; l1Ctx.fill();
+      }
+      l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText(`H₂ хийн ялгаралт (${lab1Reagent === "water" ? "H₂O" : "HCl"})`, 52, 36);
+    }
+
+    // Right: Bar comparison of reactivity & IE1+IE2
+    l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.font = "bold 11px Inter";
+    l1Ctx.fillText("Бүлгийн дагуух идэвх ба IE₁+IE₂", 242, 36);
+    GRP2_METALS.forEach((gm, idx) => {
+      const y = 60 + idx * 42;
+      const isSel = idx === lab1MetalIdx;
+      l1Ctx.fillStyle = isSel ? "#fbbf24" : "#94a3b8";
+      l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText(gm.sym, 242, y + 14);
+
+      const barW = (gm.rateWater / 4.2) * 145;
+      l1Ctx.fillStyle = isSel ? "#38bdf8" : "#334155";
+      l1Ctx.fillRect(272, y + 2, barW, 16);
+      l1Ctx.fillStyle = "#e2e8f0"; l1Ctx.font = "10px Inter";
+      l1Ctx.fillText(`${gm.ieSum} кЖ`, 276 + barW, y + 14);
+    });
+
+    requestAnimationFrame(animateLab1);
+  }
+
+  // LAB 2: УУСАХ ЧАНАР БА ДУЛААНЫ ЗАДРАЛ
+  let lab2Mode = "hydroxide";
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function setLab2Mode(m) {
+    lab2Mode = m;
+    ["hydroxide", "sulfate", "thermal"].forEach(k => {
+      const b = document.getElementById(`l2m-${k}`);
+      if (b) b.className = k === m
+        ? "px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition"
+        : "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition";
+    });
+    drawLab2();
+  }
+
+  function drawLab2() {
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    const cfg = {
+      hydroxide: {
+        title: "M(OH)₂ усанд уусах чанар (моль / 100г H₂O)",
+        vals: [0.02, 0.17, 0.85, 3.8],
+        labels: ["Mg(OH)₂", "Ca(OH)₂", "Sr(OH)₂", "Ba(OH)₂"],
+        color: "#38bdf8",
+        leg: "⬆️ Mg(OH)₂ → Ba(OH)₂ руу уусах чанар ба pH (9 → 13) ӨСНӨ",
+        exp: "<div class='font-extrabold text-indigo-950 text-sm'>🔵 Гидроксидууд (M(OH)₂): Доошлох тусам уусах чанар ӨСНӨ!</div><p>Mg(OH)₂ нь бараг уусдаггүй цагаан тунадас (ходоодны хүчил дарах эм); харин <b>Ba(OH)₂</b> усанд сайн уусаж хүчтэй шүлт (pH ≈ 13) үүсгэнэ.</p>"
+      },
+      sulfate: {
+        title: "MSO₄ усанд уусах чанар (харьцангуй хэмжээ)",
+        vals: [3.6, 0.21, 0.015, 0.0002],
+        labels: ["MgSO₄", "CaSO₄", "SrSO₄", "BaSO₄"],
+        color: "#e2e8f0",
+        leg: "⬇️ MgSO₄ → BaSO₄ руу уусах чанар огцом БУУРНА",
+        exp: "<div class='font-extrabold text-indigo-950 text-sm'>⚪ Сульфатууд (MSO₄): Доошлох тусам уусах чанар БУУРНА!</div><p><b>MgSO₄</b> усанд сайн уусна; харин <b>BaSO₄</b> усанд ч, хүчилд ч огт уусдаггүй тул сульфатын ионыг (SO₄²⁻) таних чанарын урвал ба рентгенд ашиглана.</p>"
+      },
+      thermal: {
+        title: "MCO₃ дулааны задрах температур (°C)",
+        vals: [540, 900, 1280, 1360],
+        labels: ["MgCO₃", "CaCO₃", "SrCO₃", "BaCO₃"],
+        color: "#fb923c",
+        leg: "🔥 MgCO₃ (540°C) → BaCO₃ (1360°C): Тогтворжилт ӨСНӨ",
+        exp: "<div class='font-extrabold text-indigo-950 text-sm'>🔥 Карбонатын дулааны задрал (MCO₃ → MO + CO₂):</div><p>Жижиг <b>Mg²⁺</b> ион нь CO₃²⁻ ионыг хүчтэй туйлшруулдаг тул амархан (~540°C) задарна. Харин том <b>Ba²⁺</b> туйлшруулах чадвар сул тул BaCO₃ ~1360°C-д задарна.</p>"
+      }
+    }[lab2Mode];
+
+    l2Ctx.fillStyle = "#e2e8f0"; l2Ctx.font = "bold 11px Inter";
+    l2Ctx.fillText(cfg.title, 20, 22);
+
+    const maxV = Math.max(...cfg.vals);
+    const y0 = 172, maxH = 122;
+    cfg.vals.forEach((v, i) => {
+      const x = 44 + i * 92;
+      const h = Math.max(6, (v / maxV) * maxH);
+      l2Ctx.fillStyle = cfg.color;
+      l2Ctx.fillRect(x, y0 - h, 46, h);
+      l2Ctx.fillStyle = "#cbd5e1"; l2Ctx.font = "bold 10px Inter";
+      l2Ctx.fillText(cfg.labels[i], x - 2, y0 + 16);
+      l2Ctx.fillStyle = "#fbbf24";
+      l2Ctx.fillText(lab2Mode === "thermal" ? `${v}°C` : (v < 0.01 ? "~0" : String(v)), x + 6, y0 - h - 6);
+    });
+
+    document.getElementById("l2-legend").textContent = cfg.leg;
+    document.getElementById("l2-explain").innerHTML = cfg.exp;
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  selectLab1Metal(0);
+  setLab1Reagent("water");
+  animateLab1();
+  setLab2Mode("hydroxide");
+</script>
+</body>
+</html>

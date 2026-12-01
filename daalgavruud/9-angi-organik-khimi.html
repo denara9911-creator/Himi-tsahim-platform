@@ -1,0 +1,4276 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9-р анги: Органик хими — Нэршил, Гомологи, Изомер (Үнэлгээний нэгж 5 • 60 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>9-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>4.2.5. Үнэлгээний нэгж 5: Органик хими</span>
+          <span>•</span>
+          <span>СҮДШ: 9.5.1.1, 9.5.1.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Алкан, Алкен, Спирт, Карбон хүчил: Нэршил, Томьёо, Загвар, Изомер ба Гомологи
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 60 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 60 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🧬</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (60 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ ХҮСНЭГТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🧬 Органик химийн 4 үндсэн ангийн нэгдсэн хүснэгт (C₁–C₄)</h2>
+            <p class="text-xs text-slate-500">Язгуур: C₁=мет, C₂=эт, C₃=проп, C₄=бут • Нүүрстөрөгч үргэлж IV валенттай (4 холбоо)</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold">СҮДШ 9.5.1.1 &amp; 9.5.1.2</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse rounded-2xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-900 text-white font-extrabold">
+                <th class="p-2.5">Анги (Төгсгөл)</th>
+                <th class="p-2.5">Функциональ бүлэг</th>
+                <th class="p-2.5">Ерөнхий томьёо</th>
+                <th class="p-2.5">Жишээ (C₂ ба C₃)</th>
+                <th class="p-2.5">Онцлог шинж</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-sky-50/40">
+                <td class="p-2.5 font-extrabold text-sky-900">Алкан (-ан)</td>
+                <td class="p-2.5 font-mono">Дан C–C</td>
+                <td class="p-2.5 font-mono">CₙH₂ₙ₊₂</td>
+                <td class="p-2.5">Этан (C₂H₆), Пропан (C₃H₈)</td>
+                <td class="p-2.5">Ханасан, C₁–C₄ хий, усанд уусахгүй</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="p-2.5 font-extrabold text-amber-900">Алкен (-ен)</td>
+                <td class="p-2.5 font-mono">Давхар C=C</td>
+                <td class="p-2.5 font-mono">CₙH₂ₙ</td>
+                <td class="p-2.5">Этен (C₂H₄), Пропен (C₃H₆)</td>
+                <td class="p-2.5">Ханаагүй, бромын усыг өнгөгүйжүүлнэ</td>
+              </tr>
+              <tr class="bg-emerald-50/40">
+                <td class="p-2.5 font-extrabold text-emerald-900">Спирт (-ол)</td>
+                <td class="p-2.5 font-mono">Гидроксил –OH</td>
+                <td class="p-2.5 font-mono">CₙH₂ₙ₊₁OH</td>
+                <td class="p-2.5">Этанол (C₂H₅OH), Пропанол</td>
+                <td class="p-2.5">Устөрөгчийн холбоо (өндөр T_б), шингэн</td>
+              </tr>
+              <tr class="bg-rose-50/40">
+                <td class="p-2.5 font-extrabold text-rose-900">Карбон хүчил (-ы хүчил)</td>
+                <td class="p-2.5 font-mono">Карбоксил –COOH</td>
+                <td class="p-2.5 font-mono">CₙH₂ₙ₊₁COOH</td>
+                <td class="p-2.5">Этаны (CH₃COOH), Пропаны хүчил</td>
+                <td class="p-2.5">Хүчиллэг (лакмус улаан), содатай CO₂↑</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: НЭРШИЛ, ТОМЬЁО БА МОЛЕКУЛ ЗАГВАР (C1-C4) -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Органик молекул бүтээгч — Нэршил, Томьёо &amp; Загвар (СҮДШ 9.5.1.1)</h2>
+            <p class="text-xs text-slate-500">Анги ба Нүүрстөрөгчийн тоог (C₁–C₄) сонгож нэр, хураангуй томьёо, бөмбөлөг-иштэй загварыг харна уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="font-extrabold">Анги сонгох:</label>
+            <select id="g96l1-cls" onchange="runG96Lab1()" class="w-full p-2 rounded-xl border border-slate-300 bg-white font-bold">
+              <option value="alkane">Алкан (-ан)</option>
+              <option value="alkene">Алкен (-ен)</option>
+              <option value="alcohol">Спирт (-ол)</option>
+              <option value="acid">Карбон хүчил (-ы хүчил)</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="font-extrabold">Нүүрстөрөгчийн тоо (C₁–C₄):</label>
+            <select id="g96l1-c" onchange="runG96Lab1()" class="w-full p-2 rounded-xl border border-slate-300 bg-white font-bold">
+              <option value="1">C = 1 (Мет-)</option>
+              <option value="2" selected>C = 2 (Эт-)</option>
+              <option value="3">C = 3 (Проп-)</option>
+              <option value="4">C = 4 (Бут-)</option>
+            </select>
+          </div>
+        </div>
+        <div id="g96l1-out" class="rounded-2xl bg-slate-900 text-white p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center border border-slate-800"></div>
+      </div>
+
+      <!-- ЛАБ 2: ИЗОМЕРИЙН ЛАБОРАТОРИ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Байгууллын ба Функциональ бүлгийн изомер (СҮДШ 9.5.1.1)</h2>
+            <p class="text-xs text-slate-500">Томьёог сонгож ижил найрлагатай ч өөр бүтэц, өөр буцлах цэгтэй изомеруудыг харьцуулна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runG96Lab2('c4h10')" id="g96l2-c4h10" class="g96l2-btn px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">C₄H₁₀ (Гинжний изомер)</button>
+          <button onclick="runG96Lab2('c3h7oh')" id="g96l2-c3h7oh" class="g96l2-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">C₃H₈O (Байрлал ба Эфир)</button>
+          <button onclick="runG96Lab2('c2h6o')" id="g96l2-c2h6o" class="g96l2-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">C₂H₆O (Этанол vs Эфир)</button>
+          <button onclick="runG96Lab2('c3h6o2')" id="g96l2-c3h6o2" class="g96l2-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">C₃H₆O₂ (Хүчил vs Нийлмэл эфир)</button>
+        </div>
+        <div id="g96l2-out" class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs sm:text-sm space-y-2 text-slate-800"></div>
+      </div>
+
+      <!-- ЛАБ 3: ГОМОЛОГИ ЭГНЭЭНИЙ ФИЗИК ШИНЖ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Гомологи эгнээний буцлах цэг ба төлөвийн график (СҮДШ 9.5.1.2)</h2>
+            <p class="text-xs text-slate-500">Гомологи эгнээг сонгож C тоо ба молекул массаас хамаарах буцлах цэгийн өсөлтийг ажиглана уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runG96Lab3('alkane')" id="g96l3-alkane" class="g96l3-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">⛽ Алкан (C₁–C₅)</button>
+          <button onclick="runG96Lab3('alcohol')" id="g96l3-alcohol" class="g96l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🍷 Спирт (C₁–C₄)</button>
+          <button onclick="runG96Lab3('acid')" id="g96l3-acid" class="g96l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🍋 Карбон хүчил (C₁–C₄)</button>
+        </div>
+        <div id="g96l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 4: БРОМЫН УС БА СОДЫН ТАНИХ ТЕСТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Органик 4 ангийг туршилтаар ялган таних</h2>
+            <p class="text-xs text-slate-500">Бромын ус, Натри металл, Сода (Na₂CO₃)-аар ямар ангийг яаж таньдгийг шалгана уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-950">🟠 Бромын ус (Br₂)</div>
+            <p class="text-slate-700">Зөвхөн <b>Алкен (C=C)</b> улаан хүрэн өнгийг арилгаж өнгөгүй болгоно (Алкан урвалд орохгүй).</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
+            <div class="font-extrabold text-sky-950">⚡ Натри (Na) металл</div>
+            <p class="text-slate-700"><b>Спирт (–OH)</b> ба Карбон хүчилтэй урвалдаж устөрөгч (H₂↑) ялгаруулна (Эфиртэй урвалгүй).</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="font-extrabold text-rose-950">🫧 Сода (Na₂CO₃) &amp; Лакмус</div>
+            <p class="text-slate-700">Зөвхөн <b>Карбон хүчил (–COOH)</b> CO₂↑ хөөсрүүлж, лакмусыг улаан болгоно.</p>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (60 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Нэршил & Гомологи</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Хураангуй↔Дэлгэрэнгүй & Өгөгдөл</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Загвар, Изомер & Учирлал</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Бүх изомер & C тоо таамаглах</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Нэршил (-ан,-ен,-ол,-хүчил) & Гомологи",
+    "title": "I түвшин: C₁–C₄ нэгдлийн нэршил ба Гомологи эгнээ байгуулах",
+    "criteria": "Шалгуур (9.5.1.1-I, 9.5.1.2-I): 4 хүртэл C-тэй салбарлаагүй алкан, алкен, спирт, хүчлийг нэрлэх; изомерийн ойлголт; ижил функциональ бүлгээр гомологи эгнээ үүсгэх.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "1. [9.5.1.1 • Сонгох] Молекулдаа 1, 2, 3, 4 нүүрстөрөгчийн атом агуулсан салбарлаагүй АЛКАНУУДЫН (CₙH₂ₙ₊₂) олон улсын нэршил дарааллаараа аль нь вэ?",
+        "options": [
+          "Метанол, Этанол, Пропанол, Бутанол",
+          "Метен, Этен, Пропен, Бутен",
+          "Метан (C₁), Этан (C₂), Пропан (C₃), Бутан (C₄)",
+          "Этан, Метан, Бутан, Пропан"
+        ],
+        "correct": 2,
+        "explain": "Органик химид C₁=мет-, C₂=эт-, C₃=проп-, C₄=бут- гэсэн язгуур дээр алканы «-ан» төгсгөл залгаж нэрлэнэ: метан, этан, пропан, бутан.",
+        "inlineTheory": {
+          "title": "C₁–C₄ язгуур ба Төгсгөл",
+          "content": "• <b>Язгуур:</b> C₁ = мет, C₂ = эт, C₃ = проп, C₄ = бут.<br>• <b>Төгсгөл:</b> Алкан (-ан), Алкен (-ен), Спирт (-ол), Карбон хүчил (-ы хүчил)."
+        },
+        "remediation": [
+          {
+            "q": "Молекулдаа 3 нүүрстөрөгчтэй салбарлаагүй алканы нэр юу вэ?",
+            "opts": [
+              "Этан (C₂H₆)",
+              "Пропан (C₃H₈)"
+            ],
+            "correct": 1,
+            "explain": "C₃ = проп + ан = пропан."
+          },
+          {
+            "q": "Бутан (C₄H₁₀) молекулдаа хэдэн нүүрстөрөгчийн атомтай вэ?",
+            "opts": [
+              "2",
+              "4"
+            ],
+            "correct": 1,
+            "explain": "Бут- = 4."
+          },
+          {
+            "q": "Байгалийн хийн гол бүрэлдэхүүн CH₄ ямар нэртэй вэ?",
+            "opts": [
+              "Метанол",
+              "Метан"
+            ],
+            "correct": 1,
+            "explain": "C₁ алкан = метан."
+          },
+          {
+            "q": "Алкануудад нүүрстөрөгчийн атомууд хоорондоо ямар холбоогоор холбогддог вэ?",
+            "opts": [
+              "Давхар холбоогоор",
+              "Зөвхөн дан ковалент холбоогоор (C–C)"
+            ],
+            "correct": 1,
+            "explain": "Алкан бол ханасан нүүрсустөрөгч."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "9.5.1.1",
+        "type": "fill",
+        "text": "2. [9.5.1.1 • Нөхөх] Молекулдаа 2–4 нүүрстөрөгчтэй салбарлаагүй АЛКЕН (-ен), СПИРТ (-ол), КАРБОН ХҮЧИЛ (-ы хүчил)-ийг нэрлэнэ үү.",
+        "segments": [
+          "1) C₂H₄ (C=C давхар холбоотой алкен): ",
+          {
+            "blankId": 0,
+            "options": [
+              "этан",
+              "этен",
+              "этанол"
+            ],
+            "correct": "этен"
+          },
+          "<br>2) C₂H₅OH (–OH бүлэгтэй спирт): ",
+          {
+            "blankId": 1,
+            "options": [
+              "этен",
+              "этанол",
+              "этаны хүчил"
+            ],
+            "correct": "этанол"
+          },
+          "<br>3) CH₃COOH (нийт 2 нүүрстөрөгчтэй –COOH хүчил): ",
+          {
+            "blankId": 2,
+            "options": [
+              "этаны хүчил (цууны хүчил)",
+              "метаны хүчил",
+              "пропаны хүчил"
+            ],
+            "correct": "этаны хүчил (цууны хүчил)"
+          }
+        ],
+        "explain": "C₂H₄ = этен; C₂H₅OH = этанол; CH₃COOH нь нийт 2 C атомтай тул этаны хүчил (ахуйд цууны хүчил) гэнэ.",
+        "inlineTheory": {
+          "title": "Карбон хүчлийн C тоолох анхаарамж!",
+          "content": "CH₃–<b>C</b>OOH дотор –COOH бүлгийн C-г ЗААВАЛ тоонд оруулна! Нийт 2 C → <b>Этаны хүчил</b> (HCOOH нь 1 C → Метаны хүчил)."
+        },
+        "remediation": [
+          {
+            "q": "HCOOH (шоргоолжны хүчил) молекулдаа нийт хэдэн C атомтай тул ямар нэртэй вэ?",
+            "opts": [
+              "2 C → Этаны хүчил",
+              "1 C → Метаны хүчил"
+            ],
+            "correct": 1,
+            "explain": "1 нүүрстөрөгч = метаны хүчил."
+          },
+          {
+            "q": "C₃H₆ (1 давхар холбоотой алкен) ямар нэртэй вэ?",
+            "opts": [
+              "Пропен",
+              "Пропан"
+            ],
+            "correct": 0,
+            "explain": "Проп + ен = пропен."
+          },
+          {
+            "q": "Яагаад C₁ буюу «метен» гэж алкен байдаггүй вэ?",
+            "opts": [
+              "Хортой тул",
+              "Давхар C=C холбоо үүсгэхэд дор хаяж 2 нүүрстөрөгчийн атом хэрэгтэй тул"
+            ],
+            "correct": 1,
+            "explain": "Алкен C₂-оос (этен) эхэлдэг."
+          },
+          {
+            "q": "CH₃OH спиртийн олон улсын нэр аль нь вэ?",
+            "opts": [
+              "Метанол",
+              "Этанол"
+            ],
+            "correct": 0,
+            "explain": "1 C спирт = метанол."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "9.5.1.1",
+        "type": "match",
+        "text": "3. [9.5.1.1 • Харгалзуулах] 4 органик нэгдлийн молекул/бүтцийн томьёог олон улсын (IUPAC) нэртэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "CH₃–CH₂–CH₂–CH₃",
+            "right": "Бутан (C₄ алкан)"
+          },
+          {
+            "left": "CH₂=CH–CH₂–CH₃",
+            "right": "Бут-1-ен (C₄ алкен)"
+          },
+          {
+            "left": "CH₃–CH₂–CH₂–OH",
+            "right": "Пропан-1-ол (C₃ спирт)"
+          },
+          {
+            "left": "CH₃–CH₂–COOH",
+            "right": "Пропаны хүчил (C₃ карбон хүчил)"
+          }
+        ],
+        "explain": "Нүүрстөрөгчийн гинжний уртыг зөв тоолоод, функциональ бүлгийн төгсгөлийг (-ан, -ен, -ол, -ы хүчил) залгана.",
+        "inlineTheory": {
+          "title": "Функциональ бүлгийг таних",
+          "content": "• <b>C=C</b> → -ен • <b>–OH</b> → -ол • <b>–COOH</b> → -ы хүчил"
+        },
+        "remediation": [
+          {
+            "q": "CH₃–CH₂–COOH дотор нийт хэдэн нүүрстөрөгчийн атом байна вэ?",
+            "opts": [
+              "2",
+              "3 (1 + 1 + 1 = 3 → пропаны хүчил)"
+            ],
+            "correct": 1,
+            "explain": "–COOH-ийн C-г орхигдуулж болохгүй!"
+          },
+          {
+            "q": "CH₃–CH₂–CH₂–CH₂–OH ямар нэртэй вэ?",
+            "opts": [
+              "Бутан-1-ол (бутанол)",
+              "Пропанол"
+            ],
+            "correct": 0,
+            "explain": "4 C спирт = бутан-1-ол."
+          },
+          {
+            "q": "CH₂=CH–CH₃ ямар нэртэй вэ?",
+            "opts": [
+              "Бутен",
+              "Пропен"
+            ],
+            "correct": 1,
+            "explain": "3 C алкен = пропен."
+          },
+          {
+            "q": "C₃H₈ ямар нэртэй вэ?",
+            "opts": [
+              "Пропан",
+              "Бутан"
+            ],
+            "correct": 0,
+            "explain": "3 C алкан."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "4. [9.5.1.1 • Сонгох] Зураг дээрх бөмбөлөг-иштэй загварт Хар бөмбөлөг = C (4 холбоо), Цагаан = H (1 холбоо), Улаан = O (2 холбоо). Энэ загвар ямар молекулыг дүрсэлсэн бэ?",
+        "svg": "<svg viewBox=\"0 0 260 95\" class=\"w-64 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <line x1=\"65\" y1=\"48\" x2=\"120\" y2=\"48\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <line x1=\"120\" y1=\"48\" x2=\"170\" y2=\"48\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <line x1=\"170\" y1=\"48\" x2=\"210\" y2=\"48\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <line x1=\"65\" y1=\"22\" x2=\"65\" y2=\"74\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"35\" y1=\"48\" x2=\"65\" y2=\"48\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <line x1=\"120\" y1=\"22\" x2=\"120\" y2=\"74\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <circle cx=\"65\" cy=\"48\" r=\"11\" fill=\"#334155\" stroke=\"#cbd5e1\"/><circle cx=\"120\" cy=\"48\" r=\"11\" fill=\"#334155\" stroke=\"#cbd5e1\"/>\n                  <circle cx=\"170\" cy=\"48\" r=\"10\" fill=\"#ef4444\"/><circle cx=\"210\" cy=\"48\" r=\"7\" fill=\"#f8fafc\"/>\n                  <circle cx=\"65\" cy=\"20\" r=\"7\" fill=\"#f8fafc\"/><circle cx=\"65\" cy=\"76\" r=\"7\" fill=\"#f8fafc\"/><circle cx=\"33\" cy=\"48\" r=\"7\" fill=\"#f8fafc\"/>\n                  <circle cx=\"120\" cy=\"20\" r=\"7\" fill=\"#f8fafc\"/><circle cx=\"120\" cy=\"76\" r=\"7\" fill=\"#f8fafc\"/>\n                </svg>",
+        "options": [
+          "Этан (C₂H₆)",
+          "Метанол (CH₃OH)",
+          "Этанол (C₂H₅OH буюу C₂H₆O) — 2 хар C, 6 цагаан H, 1 улаан O",
+          "Этаны хүчил (CH₃COOH)"
+        ],
+        "correct": 2,
+        "explain": "Загварт 2 хар C, 1 улаан O ба 6 цагаан H (CH₃–CH₂–OH) байна → Этанол.",
+        "inlineTheory": {
+          "title": "Загварын стандарт өнгө",
+          "content": "• <b>Хар:</b> C (4 холбоо) • <b>Цагаан:</b> H (1 холбоо) • <b>Улаан:</b> O (2 холбоо)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв загварт 1 хар C, 4 цагаан H байвал ямар молекул вэ?",
+            "opts": [
+              "Метан (CH₄)",
+              "Этан"
+            ],
+            "correct": 0,
+            "explain": "CH₄."
+          },
+          {
+            "q": "Улаан бөмбөлөг (Хүчилтөрөгч) хэдэн иштэй (холбоотой) байдаг вэ?",
+            "opts": [
+              "2 (жишээ нь –O–H)",
+              "4"
+            ],
+            "correct": 0,
+            "explain": "O = II валент."
+          },
+          {
+            "q": "Хар бөмбөлөг (Нүүрстөрөгч) үргэлж хэдэн холбоотой байх ёстой вэ?",
+            "opts": [
+              "2 холбоо",
+              "Яг 4 холбоо"
+            ],
+            "correct": 1,
+            "explain": "C = IV валент."
+          },
+          {
+            "q": "Этанолд нийт хэдэн ширхэг атом (бөмбөлөг) байна вэ?",
+            "opts": [
+              "9 (2 C + 6 H + 1 O)",
+              "6"
+            ],
+            "correct": 0,
+            "explain": "2+6+1 = 9."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "5. [9.5.1.1 • Сонгох] «ИЗОМЕР» гэж юу вэ? (Найрлага ба шинж чанараар нь тодорхойлох)",
+        "options": [
+          "Томьёо нь өөр, шинж чанар нь ижил нэгдлүүд",
+          "Ганц ижил молекулын өөр нэр",
+          "Протоны тоо ижил, нейтрон өөр атомууд (тэр бол изотоп!)",
+          "Молекулын томьёо (элементийн найрлага) нь ЯГ ИЖИЛ боловч бүтэц байгуулалт (атомуудын холбогдох дараалал) ба шинж чанар нь ЯЛГААТАЙ нэгдлүүд"
+        ],
+        "correct": 3,
+        "explain": "Ижил молекул томьёотой (жишээ нь хоёулаа C₄H₁₀) боловч өөр бүтэцтэй (бутан vs 2-метилпропан), өөр физик-химийн шинжтэй бодисуудыг ИЗОМЕР гэдэг.",
+        "inlineTheory": {
+          "title": "Изотоп vs Изомер андуурахгүй!",
+          "content": "• <b>Изотоп:</b> Атомын цөмийн нейтрон өөр (¹²C ба ¹⁴C).<br>• <b>Изомер:</b> Молекулын томьёо ижил ч <b>бүтэц өөр</b> (C₄H₁₀: Бутан ба 2-метилпропан)."
+        },
+        "remediation": [
+          {
+            "q": "Дараах хосуудаас аль нь хоорондоо изомер вэ?",
+            "opts": [
+              "CH₄ (CH₄) ба C₂H₆",
+              "CH₃CH₂CH₂CH₃ (C₄H₁₀) ба CH₃CH(CH₃)CH₃ (C₄H₁₀)"
+            ],
+            "correct": 1,
+            "explain": "Молекулын томьёо ижил C₄H₁₀ байх ёстой."
+          },
+          {
+            "q": "Этанол (C₂H₅OH, T_буц=+78 °C) ба Диметилийн эфир (CH₃OCH₃, T_буц=-24 °C) хоёулаа C₂H₆O томьёотой. Тэд изомер мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, функциональ бүлгийн изомер"
+            ],
+            "correct": 1,
+            "explain": "Томьёо ижил C₂H₆O, бүтэц ба шинж чанар эрс өөр!"
+          },
+          {
+            "q": "C₃H₈ (пропан)-д салбарласан изомер байдаг уу?",
+            "opts": [
+              "Үгүй, 3 C-ийг зөвхөн нэг шулуун гинжээр холбож болно",
+              "Тийм, 3 изомер бий"
+            ],
+            "correct": 0,
+            "explain": "Алканд C₄ (бутан)-аас эхэлж изомер үүснэ!"
+          },
+          {
+            "q": "Изомеруудын буцлах цэг яг ижил байдаг уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, бүтэц өөр тул буцлах цэг ялгаатай"
+            ],
+            "correct": 1,
+            "explain": "Салбарласан нь бага температурт буцална."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "6. [9.5.1.1 • Сонгох] `-ан`, `-ен`, `-ол`, `-ы хүчил` төгсгөлтэй нэршилээс органик нэгдлийн ангийг тань: Пропен, Бутанол, Метаны хүчил, Этан нь харгалзан ямар ангиуд вэ?",
+        "options": [
+          "Алкан, Алкен, Спирт, Хүчил",
+          "Спирт, Алкан, Алкен, Хүчил",
+          "Алкен, Спирт, Карбон хүчил, Алкан",
+          "Карбон хүчил, Спирт, Алкан, Алкен"
+        ],
+        "correct": 2,
+        "explain": "ПропЕН (алкен), БутанОЛ (спирт), МетанЫ ХҮЧИЛ (карбон хүчил), ЭтАН (алкан).",
+        "inlineTheory": {
+          "title": "Төгсгөл → Анги",
+          "content": "• <b>-ан:</b> Алкан • <b>-ен:</b> Алкен • <b>-ол:</b> Спирт • <b>-ы хүчил:</b> Карбон хүчил"
+        },
+        "remediation": [
+          {
+            "q": "«Пентанол» гэдэг нэршил аль ангид хамаарах вэ?",
+            "opts": [
+              "Алкен",
+              "Спирт (-ол)"
+            ],
+            "correct": 1,
+            "explain": "-ол төгсгөл = спирт."
+          },
+          {
+            "q": "«Октен» гэдэг нэршил аль ангид хамаарах вэ?",
+            "opts": [
+              "Алкан",
+              "Алкен (-ен, C=C давхар холбоотой)"
+            ],
+            "correct": 1,
+            "explain": "-ен төгсгөл = алкен."
+          },
+          {
+            "q": "«Пропаны хүчил»-д ямар функциональ бүлэг байдаг вэ?",
+            "opts": [
+              "Гидроксил (–OH)",
+              "Карбоксил бүлэг (–COOH)"
+            ],
+            "correct": 1,
+            "explain": "Карбон хүчил –COOH бүлэгтэй."
+          },
+          {
+            "q": "«Бутан»-д давхар холбоо эсвэл хүчилтөрөгч байдаг уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, зөвхөн C ба H, дан холбоотой"
+            ],
+            "correct": 1,
+            "explain": "Алкан = ханасан нүүрсустөрөгч."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "7. [9.5.1.1 • Сонгох] `CH₃–CH₂–CH₂–CH₃` хураангуй томьёоны ДЭЛГЭРЭНГҮЙ (бүх C–C болон C–H холбоог зураасаар үзүүлсэн) томьёонд нийт хэдэн ширхэг C–H холбоо ба хэдэн ширхэг C–C холбоо зурагдах вэ?",
+        "options": [
+          "8 ширхэг C–H холбоо, 4 ширхэг C–C холбоо",
+          "10 ширхэг C–H холбоо, 4 ширхэг C–C холбоо",
+          "10 ширхэг C–H холбоо, 3 ширхэг C–C холбоо",
+          "4 ширхэг C–H холбоо, 3 ширхэг C–C холбоо"
+        ],
+        "correct": 2,
+        "explain": "Бутан (C₄H₁₀)-д 4 нүүрстөрөгч хоорондоо 3 ширхэг C–C холбоогоор, харин 10 устөрөгч тус бүр 1 C–H холбоогоор (нийт 10) холбогдоно.",
+        "inlineTheory": {
+          "title": "Дэлгэрэнгүй томьёо зурах",
+          "content": "Нүүрстөрөгчийн атом бүрийн эргэн тойронд <b>яг 4 зураас</b> (холбоо) байгаа эсэхийг тоолж шалгана!"
+        },
+        "remediation": [
+          {
+            "q": "Этан (CH₃–CH₃)-д хэдэн C–C ба хэдэн C–H холбоо байдаг вэ?",
+            "opts": [
+              "1 C–C, 6 C–H",
+              "2 C–C, 6 C–H"
+            ],
+            "correct": 0,
+            "explain": "2 C хооронд 1 зураас, 6 H-тай 6 зураас."
+          },
+          {
+            "q": "Этен (CH₂=CH₂)-ийн дэлгэрэнгүй томьёонд C=C холбооны дэргэд хэдэн H зурагдах вэ?",
+            "opts": [
+              "Нүүрстөрөгч бүрд 2 ширхэг H (нийт 4 H)",
+              "3 H"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоо 2 зураас эзлэх тул C бүрд 2 H үлдэнэ (2+2=4)."
+          },
+          {
+            "q": "Хэрэв сурагч C–CH₃ бичихдээ C дээр 5 зураас зурсан бол зөв үү?",
+            "opts": [
+              "Буруу! Нүүрстөрөгч зөвхөн 4 валенттай (4 холбоо)",
+              "Зөв"
+            ],
+            "correct": 0,
+            "explain": "Техас карбон буюу 5 холбоо байхгүй."
+          },
+          {
+            "q": "C₄H₁₀ томьёоноос хураангуй томьёог хэрхэн бичих вэ?",
+            "opts": [
+              "CH₄–CH₃",
+              "CH₃–CH₂–CH₂–CH₃"
+            ],
+            "correct": 1,
+            "explain": "Захын C нь CH₃, дундын C нь CH₂."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "8. [9.5.1.1 • Сонгох] Метаны хүчил (HCOOH) ба Метанол (CH₃OH) хоёр юугаараа ижил, юугаараа өөр вэ?",
+        "options": [
+          "Хоёулаа ижил анги (спирт)",
+          "Метаны хүчилд хүчилтөрөгч байхгүй",
+          "Хоёулаа 2 нүүрстөрөгчтэй",
+          "Ижил: Хоёулаа 1 нүүрстөрөгчийн атомтай; Өөр: Метанол нь –OH (спирт), Метаны хүчил нь –COOH (карбон хүчил) функциональ бүлэгтэй"
+        ],
+        "correct": 3,
+        "explain": "Хоёулаа 1 C атомтой («мет-») ч, функциональ бүлэг нь өөр тул огт өөр анги ба шинж чанартай (метанол саармаг хортой шингэн, метаны хүчил хүчиллэг).",
+        "inlineTheory": {
+          "title": "Функциональ бүлэг шинжийг тодорхойлно",
+          "content": "<b>–OH (Спирт)</b> vs <b>–COOH (Карбон хүчил)</b> — Өөр бүлэг = Өөр химийн шинж!"
+        },
+        "remediation": [
+          {
+            "q": "Функциональ бүлэг гэж юу вэ?",
+            "opts": [
+              "Органик молекулын химийн шинж чанарыг тодорхойлдог өвөрмөц атом буюу бүлэг атом",
+              "Зөвхөн C–C холбоо"
+            ],
+            "correct": 0,
+            "explain": "Шинж чанар хариуцсан хэсэг."
+          },
+          {
+            "q": "Аль нь сода (Na₂CO₃)-тай урвалд орж CO₂ хөөсрүүлдэг вэ?",
+            "opts": [
+              "Алкан (CH₄)",
+              "Карбон хүчил (жишээ нь CH₃COOH)"
+            ],
+            "correct": 1,
+            "explain": "Хүчил + карбонат → CO₂."
+          },
+          {
+            "q": "Хүнсний уксус (цуу)-ны гол бүрэлдэхүүн нь аль хүчил вэ?",
+            "opts": [
+              "Этаны хүчил (CH₃COOH, 5–9% уусмал)",
+              "Метанол"
+            ],
+            "correct": 0,
+            "explain": "Цууны хүчил."
+          },
+          {
+            "q": "Спиртийн функциональ бүлгийн нэрийг юу гэдэг вэ?",
+            "opts": [
+              "Карбоксил бүлэг",
+              "Гидроксил бүлэг (–OH)"
+            ],
+            "correct": 1,
+            "explain": "–OH = гидроксил."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "9. [9.5.1.2 • Сонгох] «ГОМОЛОГИ ЭГНЭЭ» гэж ямар нэгдлүүдийн эгнээг хэлдэг вэ?",
+        "options": [
+          "Зөвхөн органик биш давсууд",
+          "Ижил функциональ бүлэг ба ижил ерөнхий томьёотой, химийн шинж төстэй бөгөөд хөрш гишүүд нь бие биеэсээ яг нэг `–CH₂–` бүлгээр (M = 14) ялгагддаг эгнээ",
+          "Ямар ч холбоогүй санамсаргүй бодисууд",
+          "Нүүрстөрөгчийн тоо нь тэнцүү боловч өөр бүлэгтэй нэгдлүүд"
+        ],
+        "correct": 1,
+        "explain": "Жишээ нь: CH₄ → C₂H₆ → C₃H₈ → C₄H₁₀ (Алкан). Гишүүн бүр өмнөхөөсөө CH₂ бүлгээр нэмэгдэх ба –CH₂– нь гомологийн ялгавар юм.",
+        "inlineTheory": {
+          "title": "Гомологийн алхам = –CH₂–",
+          "content": "Гомолог бүр <b>1 C ба 2 H (+CH₂, ΔM = 14)</b>-аар өсдөг бөгөөд ерөнхий томьёо ба функциональ бүлэг нь ИЖИЛ!"
+        },
+        "remediation": [
+          {
+            "q": "CH₄ ба C₂H₆-ийн хоорондох атомын ялгаа юу вэ?",
+            "opts": [
+              "1 O",
+              "1 C ба 2 H (–CH₂–)"
+            ],
+            "correct": 1,
+            "explain": "C₂H₆ - CH₄ = CH₂."
+          },
+          {
+            "q": "–CH₂– бүлгийн харьцангуй молекул масс хэд вэ? (C=12, H=1)",
+            "opts": [
+              "12",
+              "14 (12 + 2×1)"
+            ],
+            "correct": 1,
+            "explain": "12 + 2 = 14."
+          },
+          {
+            "q": "Этанол (C₂H₅OH) ба Этаны хүчил (CH₃COOH) хоёр нэг гомологи эгнээнд орох уу?",
+            "opts": [
+              "Үгүй, функциональ бүлэг нь өөр (–OH vs –COOH)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Өөр ангийн нэгдлүүд."
+          },
+          {
+            "q": "C₃H₇OH ба C₄H₉OH хоёр гомолог мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хоёулаа спирт бөгөөд CH₂-оор ялгаатай"
+            ],
+            "correct": 1,
+            "explain": "Нэг спиртийн гомологи."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "9.5.1.2",
+        "type": "fill",
+        "text": "10. [9.5.1.2 • Нөхөх] Өгөгдсөн холимог жагсаалтаас СПИРТ ба АЛКЕНЫ гомологи эгнээг C атомын өсөх дарааллаар бүтээнэ үү.\nЖагсаалт: `C₄H₈, CH₃OH, C₃H₇OH, C₂H₄, C₂H₅OH, C₃H₆`",
+        "segments": [
+          "1) Спиртийн гомологи эгнээ: ",
+          {
+            "blankId": 0,
+            "options": [
+              "C₂H₄ → C₃H₆ → C₄H₈",
+              "CH₃OH → C₂H₅OH → C₃H₇OH",
+              "CH₃OH → C₂H₄ → C₃H₇OH"
+            ],
+            "correct": "CH₃OH → C₂H₅OH → C₃H₇OH"
+          },
+          "<br>2) Алкены гомологи эгнээ: ",
+          {
+            "blankId": 1,
+            "options": [
+              "C₂H₄ → C₃H₆ → C₄H₈",
+              "C₄H₈ → C₃H₆ → C₂H₄",
+              "C₂H₄ → C₂H₅OH → C₄H₈"
+            ],
+            "correct": "C₂H₄ → C₃H₆ → C₄H₈"
+          },
+          "<br>3) Алкены ерөнхий томьёо нь: ",
+          {
+            "blankId": 2,
+            "options": [
+              "CₙH₂ₙ₊₂",
+              "CₙH₂ₙ",
+              "CₙH₂ₙ₋₂"
+            ],
+            "correct": "CₙH₂ₙ"
+          }
+        ],
+        "explain": "Ижил функциональ бүлгээр ялгаад, C=1,2,3 (спирт) болон C=2,3,4 (алкен) гэж өсөх дарааллаар жагсаахад гомологи эгнээ үүснэ.",
+        "inlineTheory": {
+          "title": "4 эгнээний ерөнхий томьёо",
+          "content": "• Алкан: <b>CₙH₂ₙ₊₂</b> • Алкен: <b>CₙH₂ₙ</b><br>• Спирт: <b>CₙH₂ₙ₊₁OH</b> • Карбон хүчил: <b>CₙH₂ₙ₊₁COOH</b>"
+        },
+        "remediation": [
+          {
+            "q": "Спиртийн гомологийн C₄ гишүүний томьёо юу вэ? (C₃H₇OH + CH₂)",
+            "opts": [
+              "C₄H₈",
+              "C₄H₉OH"
+            ],
+            "correct": 1,
+            "explain": "C₄H₂ₓ₄₊₁OH = C₄H₉OH."
+          },
+          {
+            "q": "Алканы ерөнхий томьёо аль нь вэ?",
+            "opts": [
+              "CₙH₂ₙ₊₂",
+              "CₙH₂ₙ"
+            ],
+            "correct": 0,
+            "explain": "n=4 үед C₄H₁₀."
+          },
+          {
+            "q": "C₅H₁₀ нь алкан уу, алкен уу?",
+            "opts": [
+              "Алкан",
+              "Алкен (H нь C-ээс яг 2 дахин их: 10 = 2×5)"
+            ],
+            "correct": 1,
+            "explain": "CₙH₂ₙ томьёонд таарна."
+          },
+          {
+            "q": "C₅H₁₂ нь алкан уу, алкен уу?",
+            "opts": [
+              "Алкен",
+              "Алкан (2×5 + 2 = 12)"
+            ],
+            "correct": 1,
+            "explain": "CₙH₂ₙ₊₂."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "11. [9.5.1.2 • Сонгох] Дараах 4 нэгдлийн аль нь БУСАД ГУРВААСАА өөр гомологи эгнээнд (өөр функциональ бүлэгтэй) хамаарах вэ?\n`CH₄`, `C₂H₆`, `C₃H₆`, `C₄H₁₀`",
+        "options": [
+          "C₂H₆",
+          "C₃H₆ (Пропен — алкен; бусад нь алкан)",
+          "CH₄",
+          "C₄H₁₀"
+        ],
+        "correct": 1,
+        "explain": "CH₄, C₂H₆, C₄H₁₀ нь CₙH₂ₙ₊₂ томьёотой алканууд бол C₃H₆ (2×3=6) нь C=C давхар холбоотой алкен юм.",
+        "inlineTheory": {
+          "title": "Илүүц гишүүнийг олох",
+          "content": "C ба H-ийн харьцааг шалга: C₃H₈ байх ёстой байтал C₃H₆ байна → <b>Алкен</b>!"
+        },
+        "remediation": [
+          {
+            "q": "Пропаны (C₃ алкан) томьёо уг нь ямар байх ёстой вэ?",
+            "opts": [
+              "C₃H₈",
+              "C₃H₆"
+            ],
+            "correct": 0,
+            "explain": "2×3 + 2 = 8."
+          },
+          {
+            "q": "C₃H₆ ямар шинж чанараараа C₃H₈-аас ялгарах вэ?",
+            "opts": [
+              "Давхар холбоотой тул бромын усыг өнгөгүйжүүлнэ",
+              "Огт урвалд орохгүй"
+            ],
+            "correct": 0,
+            "explain": "Ханаагүй нэгдлийн таних урвал."
+          },
+          {
+            "q": "Алканы гомологи эгнээнд C₅ гишүүний томьёо юу вэ?",
+            "opts": [
+              "C₅H₁₀",
+              "C₅H₁₂ (пентан)"
+            ],
+            "correct": 1,
+            "explain": "2×5 + 2 = 12."
+          },
+          {
+            "q": "C₄H₈ нь аль гомологи эгнээний гишүүн бэ?",
+            "opts": [
+              "Спирт",
+              "Алкен"
+            ],
+            "correct": 1,
+            "explain": "CₙH₂ₙ."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "9.5.1.2",
+        "type": "match",
+        "text": "12. [9.5.1.2 • Харгалзуулах] 4 гомологи эгнээний эхний гишүүдийг өсөх дарааллаар нь ангитай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "CH₄ → C₂H₆ → C₃H₈ → C₄H₁₀",
+            "right": "Алканы гомологи эгнээ"
+          },
+          {
+            "left": "C₂H₄ → C₃H₆ → C₄H₈ → C₅H₁₀",
+            "right": "Алкены гомологи эгнээ"
+          },
+          {
+            "left": "CH₃OH → C₂H₅OH → C₃H₇OH → C₄H₉OH",
+            "right": "Нэг атомт ханасан спиртийн эгнээ"
+          },
+          {
+            "left": "HCOOH → CH₃COOH → C₂H₅COOH → C₃H₇COOH",
+            "right": "Карбон хүчлийн гомологи эгнээ"
+          }
+        ],
+        "explain": "Эгнээ бүрд нүүрстөрөгчийн тоо 1-ээр, масс нь 14-өөр өсөж байна.",
+        "inlineTheory": {
+          "title": "Карбон хүчлийн гомологи",
+          "content": "HCOOH (C₁) → CH₃COOH (C₂) → C₂H₅COOH (C₃) → C₃H₇COOH (C₄)."
+        },
+        "remediation": [
+          {
+            "q": "C₃H₇COOH нь нийт хэдэн нүүрстөрөгчийн атомтай вэ?",
+            "opts": [
+              "3",
+              "4 (бутаны хүчил)"
+            ],
+            "correct": 1,
+            "explain": "3 + 1 = 4."
+          },
+          {
+            "q": "Энэ 4 эгнээний алинд нь C₁ (1 нүүрстөрөгчтэй) гишүүн байдаггүй вэ?",
+            "opts": [
+              "Спиртийн эгнээнд",
+              "Алкены эгнээнд"
+            ],
+            "correct": 1,
+            "explain": "Алкен C₂-оос эхэлнэ."
+          },
+          {
+            "q": "C₂H₅COOH ба CH₃COOH-ийн молекул массын зөрүү хэд вэ?",
+            "opts": [
+              "14 (CH₂)",
+              "28"
+            ],
+            "correct": 0,
+            "explain": "Хөрш гомологууд 14-өөр ялгаатай."
+          },
+          {
+            "q": "Спиртийн эгнээний бүх гишүүн усанд уусаж чадах уу (C₁–C₃)?",
+            "opts": [
+              "Үгүй",
+              "Тийм, –OH бүлгийн ачаар сайн уусна"
+            ],
+            "correct": 1,
+            "explain": "Жижиг спиртүүд усанд сайн уусна."
+          }
+        ]
+      },
+      {
+        "id": "I_13",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "13. [9.5.1.2 • Сонгох] Хэрэв гомологи эгнээний дараалсан гишүүдийг нүүрстөрөгчийн тоо ӨСӨХ дарааллаар байрлуулбал: `HCOOH (M=46)`, `CH₃COOH (M=60)`, `C₂H₅COOH (M=74)`, `X`. Дараагийн `X` гишүүний томьёо ба молекул масс хэд вэ?",
+        "options": [
+          "C₃H₇COOH, M = 88 (74 + 14)",
+          "C₃H₇OH, M = 60",
+          "C₄H₉COOH, M = 102",
+          "C₃H₈, M = 44"
+        ],
+        "correct": 0,
+        "explain": "C₂H₅COOH дээр 1 CH₂ бүлэг (+14) нэмэхэд бутаны хүчил C₃H₇COOH (M = 74 + 14 = 88) гарна.",
+        "inlineTheory": {
+          "title": "Дараагийн гишүүнийг олох",
+          "content": "Өмнөх гишүүн дээр <b>+CH₂ (M + 14)</b> нэмнэ!"
+        },
+        "remediation": [
+          {
+            "q": "C₃H₇COOH (бутаны хүчил)-ийн молекулд нийт хэдэн атом байгааг тоолно уу (C₄H₈O₂).",
+            "opts": [
+              "4 C, 8 H, 2 O",
+              "3 C, 7 H, 2 O"
+            ],
+            "correct": 0,
+            "explain": "3+1=4 C, 7+1=8 H, 2 O."
+          },
+          {
+            "q": "4×12 + 8×1 + 2×16 хэд гарах вэ?",
+            "opts": [
+              "48 + 8 + 32 = 88",
+              "74"
+            ],
+            "correct": 0,
+            "explain": "88."
+          },
+          {
+            "q": "Бутаны хүчил (тосны хүчил) ямар үнэртэй байдаг вэ?",
+            "opts": [
+              "Үнэргүй",
+              "Хуршсан цөцгийн тосны эвгүй үнэртэй"
+            ],
+            "correct": 1,
+            "explain": "Байгальд тосонд байдаг."
+          },
+          {
+            "q": "Түүний дараагийн C₅ гишүүний (пентаны хүчил) молекул масс хэд байх вэ?",
+            "opts": [
+              "90",
+              "102 (88 + 14)"
+            ],
+            "correct": 1,
+            "explain": "88 + 14 = 102."
+          }
+        ]
+      },
+      {
+        "id": "I_14",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "14. [9.5.1.2 • Сонгох] Дараах 4 молекулын томьёоны АЛЬ нь 4 нүүрстөрөгчийн атомтай АЛКЕН (бутен)-ий томьёо вэ?",
+        "options": [
+          "C₄H₈",
+          "C₄H₆",
+          "C₄H₁₀",
+          "C₄H₉OH"
+        ],
+        "correct": 0,
+        "explain": "Алкены ерөнхий томьёо CₙH₂ₙ тул n=4 үед C₄H₈ (бутен) болно.",
+        "inlineTheory": {
+          "title": "Томьёоны ялгаа",
+          "content": "• C₄H₁₀ = Бутан (алкан)<br>• <b>C₄H₈ = Бутен (алкен)</b><br>• C₄H₉OH = Бутанол (спирт)"
+        },
+        "remediation": [
+          {
+            "q": "C₄H₁₀ аль анги вэ?",
+            "opts": [
+              "Бутан (алкан)",
+              "Бутен"
+            ],
+            "correct": 0,
+            "explain": "2×4 + 2 = 10."
+          },
+          {
+            "q": "Бутен яагаад бутанаас 2 устөрөгчөөр цөөн бэ?",
+            "opts": [
+              "1 давхар C=C холбоо үүссэн тул",
+              "Хүчилтөрөгчтэй тул"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоо 2 H-ийг хална."
+          },
+          {
+            "q": "Бутеныг бромын усанд хийвэл бромын ус яах вэ?",
+            "opts": [
+              "Улаан хүрэн өнгө нь арилж өнгөгүй болно",
+              "Өөрчлөгдөхгүй"
+            ],
+            "correct": 0,
+            "explain": "Нэгдэх урвал явагдана."
+          },
+          {
+            "q": "Бутаныг бромын усанд хийвэл өнгө нь арилах уу?",
+            "opts": [
+              "Үгүй, ханасан алкан тул бромын усыг өнгөгүйжүүлэхгүй",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Алкан давхар холбоогүй."
+          }
+        ]
+      },
+      {
+        "id": "I_15",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "15. [9.5.1.2 • Сонгох] Алканы гомологи эгнээгээр (C₁ → C₂ → C₃ → C₄ → C₅) явахад нэгдлүүдийн ТӨЛӨВ (20 °C) хэрхэн өөрчлөгддөг вэ?",
+        "options": [
+          "C₁–C₄ нь ХИЙ (метан, этан, пропан, бутан); C₅ (пентан)-аас эхлэн ШИНГЭН төлөвт шилжинэ",
+          "Бүгд хатуу төлөвтэй",
+          "Бүгд хий төлөвтэй",
+          "Метан нь шингэн, бутан нь хий"
+        ],
+        "correct": 0,
+        "explain": "Алканууд: C₁–C₄ = Хий (жишээ нь баллоны газ нь пропан-бутан); C₅–C₁₆ = Шингэн (бензин, керосин); C₁₇+ = Хатуу (парафин).",
+        "inlineTheory": {
+          "title": "Алканы төлөвийн шилжилт",
+          "content": "• <b>C₁–C₄:</b> Хий • <b>C₅–C₁₆:</b> Шингэн • <b>C₁₇+:</b> Хатуу (лаа)."
+        },
+        "remediation": [
+          {
+            "q": "Асаагуур ба аяны газ баллонд ямар хийг шингэрүүлж шахаж хийдэг вэ?",
+            "opts": [
+              "Пентан",
+              "Пропан (C₃H₈) ба Бутан (C₄H₁₀)"
+            ],
+            "correct": 1,
+            "explain": "Тасалгаанд хий боловч даралтаар шингэрдэг."
+          },
+          {
+            "q": "Авто машины бензинд ихэвчлэн хэдэн нүүрстөрөгчтэй алканууд (жишээ нь октан C₈H₁₈) байдаг вэ?",
+            "opts": [
+              "C₅–C₁₂ шингэн алканууд",
+              "C₁–C₂ хий"
+            ],
+            "correct": 0,
+            "explain": "Шингэн түлш."
+          },
+          {
+            "q": "Лааны тос (парафин) нь хэдэн нүүрстөрөгчтэй хатуу алкан бэ?",
+            "opts": [
+              "C₂₀–C₃₀+ (хатуу)",
+              "C₂"
+            ],
+            "correct": 0,
+            "explain": "Том молекул = хатуу."
+          },
+          {
+            "q": "Энэ төлөвийн өөрчлөлт юунаас шалтгаалсан бэ?",
+            "opts": [
+              "Молекул масс ба хэмжээ өсөхөд молекул хоорондын таталцал өссөнөөс",
+              "Функциональ бүлэг өөрчлөгдсөнөөс"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн масс ба таталцал өснө."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Хураангуй↔Дэлгэрэнгүй & Өгөгдөл",
+    "title": "II түвшин: Хураангуй ↔ Дэлгэрэнгүй томьёо, Изомерийн төрөл ба Физик өгөгдөл",
+    "criteria": "Шалгуур (9.5.1.1-II, 9.5.1.2-II): Хураангуй ба дэлгэрэнгүй томьёог харилцан хувиргах; Байгууллын ба функциональ бүлгийн изомерийг тодорхойлох; Физик шинжийн өгөгдлийг илэрхийлэх.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "1. [9.5.1.1 • Сонгох] `CH₃–CH=CH–CH₃` гэсэн ХУРААНГУЙ томьёоны ДЭЛГЭРЭНГҮЙ томьёог бичихэд 2-р ба 3-р нүүрстөрөгч тус бүр хэдэн устөрөгчтэй, хэдэн давхар холбоотой байх вэ?",
+        "options": [
+          "Зөвхөн дан C–C холбоотой",
+          "3-р нүүрстөрөгч 3 устөрөгчтэй",
+          "Тус бүр 2 C–H холбоотой",
+          "2-р ба 3-р нүүрстөрөгч хоорондоо C=C (давхар) холбоогоор холбогдож, тус бүр 1 C–H холбоотой байна (бут-2-ен)"
+        ],
+        "correct": 3,
+        "explain": "2-р C нь зүүн талдаа 1 (C–C), баруун талдаа 2 (C=C), дээр нь 1 (C–H) нийт 1+2+1 = 4 холбоотой байх ёстой!",
+        "inlineTheory": {
+          "title": "Бут-1-ен vs Бут-2-ен",
+          "content": "• <b>Бут-1-ен:</b> CH₂=CH–CH₂–CH₃<br>• <b>Бут-2-ен:</b> CH₃–CH=CH–CH₃ (давхар холбооны байрлалаар ялгаатай изомер!)"
+        },
+        "remediation": [
+          {
+            "q": "CH₃–CH=CH–CH₃-ийн 1-р ба 4-р (захын) нүүрстөрөгчид тус бүр хэдэн H байгаа вэ?",
+            "opts": [
+              "2 ширхэг H",
+              "3 ширхэг H"
+            ],
+            "correct": 1,
+            "explain": "CH₃ бүлэг."
+          },
+          {
+            "q": "Бут-2-ений молекул томьёо ямар вэ?",
+            "opts": [
+              "C₄H₈",
+              "C₄H₁₀"
+            ],
+            "correct": 0,
+            "explain": "3+1+1+3 = 8 H."
+          },
+          {
+            "q": "Бут-1-ен ба Бут-2-ен хоёр хоорондоо ямар изомер вэ?",
+            "opts": [
+              "Изомер биш",
+              "Давхар холбооны байрлалын (байгууллын) изомер"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбооны дугаар (1 vs 2) өөр."
+          },
+          {
+            "q": "2-р C дээр 1+2+1 = 4 холбоо бүрдэж байна уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, яг 4 холбоо"
+            ],
+            "correct": 1,
+            "explain": "C үргэлж 4 холбоотой."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "9.5.1.1",
+        "type": "fill",
+        "text": "2. [9.5.1.1 • Нөхөх] Дэлгэрэнгүй тайлбараас ХУРААНГУЙ томьёог гарган бичнэ үү.",
+        "segments": [
+          "1) Эхний C нь 3 H-тай, 2 дахь C нь 2 H-тай ба –OH бүлэгтэй холбогдсон (Этанол): ",
+          {
+            "blankId": 0,
+            "options": [
+              "CH₃–CH₂–CH₂–OH",
+              "CH₃–CH₂–OH",
+              "CH₃–OH"
+            ],
+            "correct": "CH₃–CH₂–OH"
+          },
+          "<br>2) Эхний C нь 3 H-тай, 2 дахь C нь давхар =O ба дан –OH-тай холбогдсон (Этаны хүчил): ",
+          {
+            "blankId": 1,
+            "options": [
+              "CH₃–CH₂–COOH",
+              "CH₃–COOH",
+              "HCOOH"
+            ],
+            "correct": "CH₃–COOH"
+          },
+          "<br>3) 3 нүүрстөрөгчийн атом дан холбоогоор холбогдсон алкан (Пропан): ",
+          {
+            "blankId": 2,
+            "options": [
+              "CH₃–CH₂–CH₃",
+              "CH₃–CH₃",
+              "CH₂=CH–CH₃"
+            ],
+            "correct": "CH₃–CH₂–CH₃"
+          }
+        ],
+        "explain": "Атом бүрт холбогдсон устөрөгчийн тоог нэгтгэн CH₃, CH₂, CH, эсвэл –COOH, –OH гэж хураангуйлж бичдэг.",
+        "inlineTheory": {
+          "title": "Дэлгэрэнгүй → Хураангуй",
+          "content": "C дээрх 3 H → <b>CH₃</b>; 2 H → <b>CH₂</b>; C(=O)OH → <b>COOH</b>."
+        },
+        "remediation": [
+          {
+            "q": "CH₃–CH₂–CH₂–CH₃-ийг бүр товчоор бичвэл яаж бичиж болох вэ?",
+            "opts": [
+              "CH₃CH₃",
+              "CH₃(CH₂)₂CH₃ эсвэл C₄H₁₀"
+            ],
+            "correct": 1,
+            "explain": "Дунд нь 2 ширхэг CH₂ бий."
+          },
+          {
+            "q": "–COOH бүлгийн дэлгэрэнгүй бүтэц ямар байдаг вэ?",
+            "opts": [
+              "C–O–O–H гинж",
+              "Нэг C атом нэг O-той давхар (=O), нөгөө O-той дан (–O–H) холбоотой"
+            ],
+            "correct": 1,
+            "explain": "O=C–O–H бүтэцтэй (4 холбоотой C)."
+          },
+          {
+            "q": "Бутанол-1-ийн хураангуй томьёо аль нь вэ?",
+            "opts": [
+              "CH₃–CH₂–CH₂–CH₂–OH",
+              "CH₃–CH₂–OH"
+            ],
+            "correct": 0,
+            "explain": "4 C + OH."
+          },
+          {
+            "q": "CH₂=CH–CH₃-ийн дунд байгаа C яагаад ганцхан H-тай (CH) байна вэ?",
+            "opts": [
+              "Зүүн талд 2, баруун талд 1, нийт 3 холбоог C-тэй хийсэн тул 1 H үлдсэн",
+              "Алдаа тул"
+            ],
+            "correct": 0,
+            "explain": "2+1+1 = 4."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "3. [9.5.1.1 • Сонгох] `C₄H₁₀` молекул томьёотой хоёр бодис болох `CH₃–CH₂–CH₂–CH₃` (Бутан) ба `CH₃–CH(CH₃)–CH₃` (2-метилпропан) нь ЯМАР ТӨРЛИЙН ИЗОМЕР вэ?",
+        "options": [
+          "Изомер биш",
+          "Изотопууд",
+          "Функциональ бүлгийн изомер",
+          "Байгууллын (нүүрстөрөгчийн хэлхээний) изомер"
+        ],
+        "correct": 3,
+        "explain": "Хоёулаа алкан боловч нэг нь шулуун 4 C гинжтэй, нөгөө нь 3 C үндсэн гинж дээр 1 метил (–CH₃) салбарласан тул байгууллын (гинжний) изомер юм.",
+        "inlineTheory": {
+          "title": "Байгууллын изомер vs Функциональ бүлгийн изомер",
+          "content": "• <b>Байгууллын (гинж/байрлал):</b> Нэг анги доторх салаалалт эсвэл байрлал өөр (Бутан vs 2-метилпропан).<br>• <b>Функциональ бүлгийн:</b> Анги нь өөр (Этанол vs Диметилийн эфир)."
+        },
+        "remediation": [
+          {
+            "q": "2-метилпропан дахь үндсэн (хамгийн урт) гинж хэдэн C атомтай вэ?",
+            "opts": [
+              "4 C",
+              "3 C (пропан), 2-р C дээр 1 метил салаатай"
+            ],
+            "correct": 1,
+            "explain": "3+1 = 4 C."
+          },
+          {
+            "q": "Шулуун бутан (-0.5 °C) ба салбарласан 2-метилпропан (-11.7 °C) хоёрын аль нь бага температурт буцалдаг вэ?",
+            "opts": [
+              "Бутан",
+              "2-метилпропан (салбарласан тул гадаргуу жижиг, таталцал сул)"
+            ],
+            "correct": 1,
+            "explain": "Салбарлалт буцлах цэгийг бууруулна."
+          },
+          {
+            "q": "Хоёр изомерийн молекул масс ямар вэ?",
+            "opts": [
+              "Ялгаатай",
+              "Яг ижил (C₄H₁₀ → M = 58)"
+            ],
+            "correct": 1,
+            "explain": "Томьёо ижил тул масс ижил."
+          },
+          {
+            "q": "C₄H₁₀-д гурав дахь изомер байж болох уу?",
+            "opts": [
+              "Тийм, 5 бий",
+              "Үгүй, зөвхөн 2 изомер л бий"
+            ],
+            "correct": 1,
+            "explain": "C₄H₁₀ = 2 изомер."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "4. [9.5.1.1 • Сонгох] `CH₃–CH₂–OH` (Этанол) ба `CH₃–O–CH₃` (Диметилийн эфир) хоёулаа `C₂H₆O` томьёотой. Эдгээр нь ямар төрлийн изомер ба шинж чанар нь ямар вэ?",
+        "options": [
+          "Функциональ бүлгийн изомер — нэг нь спирт (–OH, шингэн +78 °C), нөгөө нь эфир (–O–, хий -24 °C) тул физик-химийн шинж эрс өөр",
+          "Изомер биш",
+          "Алканы изомер",
+          "Байгууллын гинжний изомер — шинж чанар ижил"
+        ],
+        "correct": 0,
+        "explain": "Атом холбогдох дарааллаас болж огт өөр функциональ бүлэг (–OH vs –O–) үүссэн тул функциональ бүлгийн изомер гэнэ.",
+        "inlineTheory": {
+          "title": "Функциональ бүлгийн изомер",
+          "content": "<b>C₂H₆O:</b> CH₃CH₂<b>OH</b> (Спирт, шингэн) vs CH₃<b>O</b>CH₃ (Эфир, хий)."
+        },
+        "remediation": [
+          {
+            "q": "Этанол (+78 °C) яагаад диметилийн эфирээс (-24 °C) 102 градусаар өндөр буцалдаг вэ?",
+            "opts": [
+              "Этанолын –OH бүлэг молекул хооронд хүчтэй устөрөгчийн холбоо үүсгэдэг тул",
+              "Масс их тул"
+            ],
+            "correct": 0,
+            "explain": "Хоёулаа M=46 боловч устөрөгчийн холбоо шийднэ."
+          },
+          {
+            "q": "Аль нь натритай (Na) урвалд орж H₂ хий ялгаруулах вэ?",
+            "opts": [
+              "Диметилийн эфир",
+              "Этанол (–OH бүлэгтэй спирт)"
+            ],
+            "correct": 1,
+            "explain": "Химийн шинж нь ч өөр!"
+          },
+          {
+            "q": "Пропанол (C₃H₇OH) нь ямар ангитай функциональ бүлгийн изомер болох вэ?",
+            "opts": [
+              "Алкан",
+              "Эфир (CH₃–O–C₂H₅)"
+            ],
+            "correct": 1,
+            "explain": "C₃H₈O томьёотой спирт ба эфир."
+          },
+          {
+            "q": "Этанол ба эфирийн аль нь усанд сайн уусдаг вэ?",
+            "opts": [
+              "Эфир",
+              "Этанол (–OH бүлэг устай устөрөгчийн холбоо үүсгэдэг)"
+            ],
+            "correct": 1,
+            "explain": "Спирт усанд хязгааргүй уусна."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "9.5.1.1",
+        "type": "match",
+        "text": "5. [9.5.1.1 • Харгалзуулах] 4 молекул томьёо ба тэдгээрийн хураангуй томьёог зөв харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "C₃H₈ (Пропан)",
+            "right": "CH₃–CH₂–CH₃"
+          },
+          {
+            "left": "C₃H₆ (Пропен)",
+            "right": "CH₂=CH–CH₃"
+          },
+          {
+            "left": "C₃H₇OH (Пропан-1-ол)",
+            "right": "CH₃–CH₂–CH₂–OH"
+          },
+          {
+            "left": "C₂H₅COOH (Пропаны хүчил)",
+            "right": "CH₃–CH₂–COOH"
+          }
+        ],
+        "explain": "Дөрвүүлээ 3 нүүрстөрөгчийн атомтай боловч өөр өөр ангид хамаарах жишээ юм.",
+        "inlineTheory": {
+          "title": "C₃ ангиудын харьцуулалт",
+          "content": "Пропан (C₃H₈), Пропен (C₃H₆), Пропанол (C₃H₇OH), Пропаны хүчил (C₂H₅COOH)."
+        },
+        "remediation": [
+          {
+            "q": "Пропенд хэдэн давхар холбоо байна вэ?",
+            "opts": [
+              "2",
+              "1 давхар C=C холбоо"
+            ],
+            "correct": 1,
+            "explain": "Алкенд 1 давхар холбоо."
+          },
+          {
+            "q": "Пропаны хүчлийн молекул томьёо C₃H₆O₂ мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм (3 C, 6 H, 2 O)"
+            ],
+            "correct": 1,
+            "explain": "3+2+1=6 H."
+          },
+          {
+            "q": "Пропан-2-олын хураангуй томьёо аль нь вэ?",
+            "opts": [
+              "CH₃–CH(OH)–CH₃",
+              "CH₃–CH₂–CH₂–OH"
+            ],
+            "correct": 0,
+            "explain": "–OH бүлэг 2-р C дээр."
+          },
+          {
+            "q": "Эдгээр 4 бодисын алинд нь хүчилтөрөгч 2 атом байгаа вэ?",
+            "opts": [
+              "Пропанол",
+              "Пропаны хүчил (–COOH)"
+            ],
+            "correct": 1,
+            "explain": "Карбон хүчил 2 O-той."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "6. [9.5.1.1 • Сонгох] Дараах бүтцийн загваруудаас АЛЬ нь ЭТАНЫ ХҮЧИЛ (CH₃COOH)-ийн зөв дүрслэл вэ?",
+        "options": [
+          "Нэг C нь 3 H-тай ба нөгөө C-тэй холбогдож, 2 дахь C нь нэг O-той давхар (=O), нөгөө O-той дан (–O–H) холбогдоно",
+          "C–O–C гинж үүсгэнэ",
+          "Хоёр C нь давхар холбоогоор холбогдож тус бүр –OH авна",
+          "Нэг C нь хоёр O-той зөвхөн дан холбоогоор холбогдоно"
+        ],
+        "correct": 0,
+        "explain": "Карбоксил бүлэг (–COOH)-т нүүрстөрөгч нь нэг O-той C=O давхар, нөгөө OH бүлэгтэй C–O дан холбоо (нийт 1+2+1 = 4 холбоо) үүсгэдэг.",
+        "inlineTheory": {
+          "title": "Карбоксил бүлгийн бүтэц",
+          "content": "<b>–C(=O)–O–H</b>: Нүүрстөрөгч 4 холбоотой, O бүр 2 холбоотой, H 1 холбоотой."
+        },
+        "remediation": [
+          {
+            "q": "CH₃COOH-ийн карбоксил бүлгийн C атом хэдэн холбоотой вэ?",
+            "opts": [
+              "4 (1 нь CH₃-тэй, 2 нь =O-той, 1 нь –OH-тай)",
+              "3"
+            ],
+            "correct": 0,
+            "explain": "1+2+1 = 4."
+          },
+          {
+            "q": "CH₃COOH усанд уусахад аль H⁺ ион салж хүчиллэг шинж үзүүлдэг вэ?",
+            "opts": [
+              "–OH хэсгийн устөрөгч (CH₃COO⁻ + H⁺)",
+              "CH₃-ийн устөрөгч"
+            ],
+            "correct": 0,
+            "explain": "Карбоксилын H⁺ задарна."
+          },
+          {
+            "q": "CH₃COOH + NaOH → ямар давс үүсэх вэ?",
+            "opts": [
+              "CH₃COONa (натрийн этаноат/ацетат) + H₂O",
+              "CH₄ + Na₂O"
+            ],
+            "correct": 0,
+            "explain": "Саармагжих урвал."
+          },
+          {
+            "q": "Этаны хүчлийн молекулд нийт хэдэн атом байгаа вэ?",
+            "opts": [
+              "6",
+              "8 (2 C + 4 H + 2 O)"
+            ],
+            "correct": 1,
+            "explain": "C₂H₄O₂ → 2+4+2 = 8."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "7. [9.5.1.1 • Сонгох] `C₃H₆` томьёо нь хоёр өөр бүтэцтэй байж чадна: `CH₂=CH–CH₃` (Пропен) ба гурвалжин цагирагтай `Циклопропан`. Эдгээр нь ямар төрлийн изомер вэ?",
+        "options": [
+          "Изомер биш",
+          "Хоёулаа ижил бодис",
+          "Метаны изомер",
+          "Функциональ бүлгийн (анги хоорондын) изомер — нэг нь давхар холбоотой алкен, нөгөө нь дан холбоотой цагираг (циклоалкан)"
+        ],
+        "correct": 3,
+        "explain": "Нэг томьёо C₃H₆-тай ч нэг нь ханаагүй давхар холбоотой (пропен), нөгөө нь ханасан цагираг (циклопропан) тул функциональ/бүлгийн ялгаатай изомер болно.",
+        "inlineTheory": {
+          "title": "Алкен ба Циклоалкан",
+          "content": "Хоёулаа <b>CₙH₂ₙ</b> ерөнхий томьёотой ч Алкен C=C-тэй (бромын усыг өнгөгүйжүүлнэ), Циклоалкан цагирагтай!"
+        },
+        "remediation": [
+          {
+            "q": "Пропен ба циклопропаныг химийн туршилтаар яаж ялгах вэ?",
+            "opts": [
+              "Өнгөөр нь",
+              "Пропен (C=C) бромын усыг өнгөгүйжүүлнэ; циклопропан (C₄, C₅, C₆ цагираг) өнгөгүйжүүлэхгүй"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбооны тест."
+          },
+          {
+            "q": "Циклобутаны молекул томьёо ямар байх вэ?",
+            "opts": [
+              "C₄H₁₀",
+              "C₄H₈"
+            ],
+            "correct": 1,
+            "explain": "4 ширхэг CH₂ цагираг = C₄H₈."
+          },
+          {
+            "q": "Циклопропан ба пропений молекул масс тэнцүү юу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хоёулаа M = 42"
+            ],
+            "correct": 1,
+            "explain": "3×12 + 6×1 = 42."
+          },
+          {
+            "q": "Яагаад C₂H₄-т циклоалкан изомер байх боломжгүй вэ?",
+            "opts": [
+              "Цагираг үүсгэхэд дор хаяж 3 нүүрстөрөгч хэрэгтэй тул",
+              "H дутуу тул"
+            ],
+            "correct": 0,
+            "explain": "2 цэгээр гурвалжин/цагираг болохгүй."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "8. [9.5.1.1 • Сонгох] `CH₃–CH(OH)–CH₂–CH₃` хураангуй томьёог зөв нэрлээд, түүний байрлалын изомерийг олно уу.",
+        "options": [
+          "Бутан-2-ол; түүний байрлалын изомер нь Бутан-1-ол (CH₃–CH₂–CH₂–CH₂–OH)",
+          "Пропан-2-ол; Пропан-1-ол",
+          "Бутаны хүчил; Метаны хүчил",
+          "Бутан-3-ол; Бутан-4-ол"
+        ],
+        "correct": 0,
+        "explain": "–OH бүлэгтэй ойр талаас дугаарлахад 2-р C дээр байгаа тул Бутан-2-ол (бутан-3-ол биш!). 1-р C дээр бол Бутан-1-ол.",
+        "inlineTheory": {
+          "title": "Дугаарлах дүрэм",
+          "content": "Спирт ба алкены гинжийг <b>функциональ бүлэг / давхар холбооноос ХАМГИЙН ОЙР</b> захаас эхэлж дугаарлана!"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад CH₃–CH(OH)–CH₂–CH₃-ийг «бутан-3-ол» гэж нэрлэдэггүй вэ?",
+            "opts": [
+              "3 байдаггүй тул",
+              "–OH бүлэг баруун талаас биш зүүн талаас ойр (2 < 3) тул бага дугаар өгнө"
+            ],
+            "correct": 1,
+            "explain": "Бага дугаарын дүрэм."
+          },
+          {
+            "q": "Бутан-1-ол ба Бутан-2-ол ямар томьёотой вэ?",
+            "opts": [
+              "C₄H₈O",
+              "Хоёулаа C₄H₉OH (C₄H₁₀O)"
+            ],
+            "correct": 1,
+            "explain": "Байрлалын изомерууд."
+          },
+          {
+            "q": "Пропанолд хэдэн байрлалын изомер байдаг вэ?",
+            "opts": [
+              "2 (Пропан-1-ол ба Пропан-2-ол)",
+              "4"
+            ],
+            "correct": 0,
+            "explain": "1-р эсвэл 2-р C дээр."
+          },
+          {
+            "q": "Этанолд байрлалын изомер байдаг уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, 2 C-ийн аль ч талд нь –OH байсан яг адилхан этанол"
+            ],
+            "correct": 1,
+            "explain": "Тэгш хэмтэй 2 C."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "9. [9.5.1.2 • Сонгох] Хүснэгтэд алканы гомологи эгнээний буцлах цэгийн өгөгдлийг өгчээ: CH₄ (-161 °C), C₂H₆ (-89 °C), C₃H₈ (-42 °C), C₄H₁₀ (-0.5 °C), C₅H₁₂ (+36 °C). Энэ өгөгдлийг ГРАФИКААР илэрхийлэхэд ямар муруй гарах вэ?",
+        "svg": "<svg viewBox=\"0 0 360 105\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <line x1=\"40\" y1=\"82\" x2=\"340\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n                  <line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n                  <polyline points=\"75,76 135,56 195,41 255,28 315,17\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n                  <circle cx=\"75\" cy=\"76\" r=\"4\" fill=\"#fbbf24\"/><text x=\"75\" y=\"96\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">C₁ (-161°)</text>\n                  <circle cx=\"135\" cy=\"56\" r=\"4\" fill=\"#fbbf24\"/><text x=\"135\" y=\"96\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">C₂ (-89°)</text>\n                  <circle cx=\"195\" cy=\"41\" r=\"4\" fill=\"#fbbf24\"/><text x=\"195\" y=\"96\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">C₃ (-42°)</text>\n                  <circle cx=\"255\" cy=\"28\" r=\"4\" fill=\"#fbbf24\"/><text x=\"255\" y=\"96\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">C₄ (-0.5°)</text>\n                  <circle cx=\"315\" cy=\"17\" r=\"4\" fill=\"#10b981\"/><text x=\"315\" y=\"96\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"9\">C₅ (+36°)</text>\n                </svg>",
+        "options": [
+          "Нүүрстөрөгчийн тоо (M_r) өсөх тусам буцлах цэг жигд ДЭЭШ ӨСДӨГ муруй (өсөх алхам аажмаар багасна)",
+          "Доошоо урууддаг шулуун",
+          "Хэвтээ тогтмол шулуун",
+          "Огцом хэлбэлздэг зигзаг"
+        ],
+        "correct": 0,
+        "explain": "Графикаас харахад C₁-ээс C₅ рүү явахад буцлах цэг тасралтгүй өсөж байна (хий → шингэн).",
+        "inlineTheory": {
+          "title": "Буцлах цэгийн график",
+          "content": "<b>C тоо ↑ → M_r ↑ → Буцлах цэг ↑</b>. Өвөл -30 °C-т C₃H₈ (-42 °C) хий хэвээр бол C₄H₁₀ (-0.5 °C) шингэрч гацах нь энэ графикаас харагдана!"
+        },
+        "remediation": [
+          {
+            "q": "Монголын өвлийн -25 °C хүйтэнд аяны баллонд бутан (-0.5 °C) хийвэл шатах хий гарч ирэх үү?",
+            "opts": [
+              "Маш муу/үгүй (шингэн хэвээр үлдэнэ — пропан -42 °C хэрэгтэй!)",
+              "Сайн гарна"
+            ],
+            "correct": 0,
+            "explain": "Өвлийн газ пропан ихтэй байх ёстой!"
+          },
+          {
+            "q": "Хамгийн их буцлах цэгийн үсрэлт аль хоёрын хооронд байна вэ?",
+            "opts": [
+              "Метан (-161 °C) ба Этан (-89 °C): +72 °C",
+              "C₄ ба C₅: +36.5 °C"
+            ],
+            "correct": 0,
+            "explain": "Эхний гишүүдэд массын хувь өсөлт хамгийн их."
+          },
+          {
+            "q": "C₅H₁₂ (пентан, +36 °C) тасалгааны 20 °C-т ямар төлөвт орших вэ?",
+            "opts": [
+              "Хий",
+              "Шингэн (20 < 36 тул)"
+            ],
+            "correct": 1,
+            "explain": "Буцлах цэгээс доош шингэн."
+          },
+          {
+            "q": "Хэрэв графикийг үргэлжлүүлбэл C₆H₁₄ (гексан)-ийн буцлах цэг хэд орчим байх вэ?",
+            "opts": [
+              "~69 °C (36-аас их)",
+              "10 °C"
+            ],
+            "correct": 0,
+            "explain": "Тогтвортой өснө (~+30°)."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "9.5.1.2",
+        "type": "fill",
+        "text": "10. [9.5.1.2 • Нөхөх] Спиртүүдийн (CH₃OH → C₄H₉OH) физик шинжийн хүснэгтийг нөхнө үү.\n(Буцлах цэг: Метанол 65 °C, Этанол 78 °C, Пропан-1-ол 97 °C, Бутан-1-ол 118 °C)",
+        "segments": [
+          "1) Спиртүүдэд C тоо 1-ээс 4 болж өсөхөд бүгд тасалгааны температурт ",
+          {
+            "blankId": 0,
+            "options": [
+              "хий",
+              "хатуу",
+              "шингэн"
+            ],
+            "correct": "шингэн"
+          },
+          " төлөвт оршдог.<br>2) Ижил C=2-той Этан (-89 °C)-аас Этанол (+78 °C) хамаагүй өндөр буцалдаг нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "–OH бүлэг устөрөгчийн холбоо үүсгэдэг",
+              "этанол металл тул",
+              "этан илүү хүнд тул"
+            ],
+            "correct": "–OH бүлэг устөрөгчийн холбоо үүсгэдэг"
+          },
+          " учраас юм.<br>3) Нягт нь C тоо өсөх тусам 0.79 → 0.81 г/см³ болж ",
+          {
+            "blankId": 2,
+            "options": [
+              "буурна",
+              "10 дахин өснө",
+              "аажмаар өснө"
+            ],
+            "correct": "аажмаар өснө"
+          },
+          " (усаас хөнгөн хэвээр)."
+        ],
+        "explain": "Спиртүүд –OH бүлгийн устөрөгчийн холбооноос болж бүгд өндөр буцлах цэгтэй шингэн байх ба C өсөхөд буцлах цэг, нягт нь нэмэгдэнэ.",
+        "inlineTheory": {
+          "title": "Спиртийн физик өгөгдөл",
+          "content": "<b>65° → 78° → 97° → 118 °C</b>. Бүгд <b>шингэн</b> бөгөөд C₁–C₃ усанд бүрэн уусна (C₄ муу уусна)."
+        },
+        "remediation": [
+          {
+            "q": "Бутан-1-ол яагаад метанолоос усанд МУУ уусдаг вэ?",
+            "opts": [
+              "Хөнгөн тул",
+              "Усанд дургүй (гидрофоб) нүүрсустөрөгчийн сүүл (C₄H₉–) уртассан тул"
+            ],
+            "correct": 1,
+            "explain": "Сүүл уртсах тусам уусах чанар буурна."
+          },
+          {
+            "q": "Пентан-1-ол (C₅H₁₁OH)-ийн буцлах цэг ойролцоогоор хэд байх вэ?",
+            "opts": [
+              "50 °C",
+              "~138 °C (118 + ~20)"
+            ],
+            "correct": 1,
+            "explain": "CH₂ бүрээр ~20 °C өснө."
+          },
+          {
+            "q": "Бүх C₁–C₄ спирт усанд (1.0 г/см³) нягтаараа ямар байдаг вэ?",
+            "opts": [
+              "Уснаас хөнгөн (~0.80 г/см³)",
+              "Уснаас хүнд"
+            ],
+            "correct": 0,
+            "explain": "0.79–0.81 < 1.0."
+          },
+          {
+            "q": "Этен (C₂H₄, -104 °C) ба Этаны хүчил (CH₃COOH, +118 °C) хоёрын аль нь өрөөнд шингэн бэ?",
+            "opts": [
+              "Этен",
+              "Этаны хүчил (+118 °C)"
+            ],
+            "correct": 1,
+            "explain": "Карбон хүчил шингэн."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "9.5.1.2",
+        "type": "match",
+        "text": "11. [9.5.1.2 • Харгалзуулах] C₂ эгнээний 4 өөр ангийн нэгдлийг тасалгааны төлөв ба буцлах цэгтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Этен (C₂H₄, M=28)",
+            "right": "Хий (-104 °C) — сул молекул хоорондын хүч"
+          },
+          {
+            "left": "Этан (C₂H₆, M=30)",
+            "right": "Хий (-89 °C) — сул молекул хоорондын хүч"
+          },
+          {
+            "left": "Этанол (C₂H₅OH, M=46)",
+            "right": "Шингэн (+78 °C) — –OH устөрөгчийн холбоо"
+          },
+          {
+            "left": "Этаны хүчил (CH₃COOH, M=60)",
+            "right": "Шингэн (+118 °C) — давхар устөрөгчийн холбоо"
+          }
+        ],
+        "explain": "Ижил 2 нүүрстөрөгчтэй ч функциональ бүлэг нэмэгдэхэд молекул хоорондын таталцал эрс хүчтэй болж буцлах цэг огцом өсдөг.",
+        "inlineTheory": {
+          "title": "C₂-ийн 4 ангийн буцлах цэг",
+          "content": "Этен (-104°) &lt; Этан (-89°) &lt;&lt; <b>Этанол (+78°)</b> &lt; <b>Этаны хүчил (+118°)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад этаны хүчил (+118 °C) этанолоос (+78 °C) өндөр буцалдаг вэ?",
+            "opts": [
+              "Этен тул",
+              "M нь их (60 > 46) бөгөөд хоёр молекул хоорондоо хос устөрөгчийн холбоо үүсгэдэг"
+            ],
+            "correct": 1,
+            "explain": "Димер хэлбэрээр таталцана."
+          },
+          {
+            "q": "Хэрэв этанол ба усыг хольвол ямар аргаар ялгаж авах вэ? (T_б: 78 °C vs 100 °C)",
+            "opts": [
+              "Шүүлтүүрээр",
+              "Хэсэгчилсэн нэрлэгээр (этанол 78 °C-т түрүүлж нэрэгдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "Буцлах цэгийн ялгаагаар."
+          },
+          {
+            "q": "Хүйтэн өвөл -20 °C-т этаны хүчил (хайлах цэг +16.6 °C) ямар төлөвт орох вэ?",
+            "opts": [
+              "Хатуу талст («мөсөн цууны хүчил»)",
+              "Хий"
+            ],
+            "correct": 0,
+            "explain": "16.6 °C-аас доош хөлддөг!"
+          },
+          {
+            "q": "Этен ба этан хоёрын аль нь илүү өндөр температурт буцалдаг вэ?",
+            "opts": [
+              "Этан (-89 °C > -104 °C, 2 H илүү тул)",
+              "Этен"
+            ],
+            "correct": 0,
+            "explain": "M=30 > M=28."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "12. [9.5.1.2 • Сонгох] Зуурамтгай чанар (viscosity) ба шатамхай шинжийн хувьд алканы гомологи эгнээний дагуу C₁ → C₂₀ руу явахад ямар зүй тогтол ажиглагддаг вэ?",
+        "options": [
+          "Гинж уртсах тусам молекулууд орооцолдож зуурамтгай чанар ӨСНӨ, харин уурших ба авалцах чадвар БУУРНА (тортог ихсэнэ)",
+          "Бүгд адилхан ууршимтгай",
+          "C₂₀ нь метанаас хурдан ууршина",
+          "Зуурамтгай чанар буурна"
+        ],
+        "correct": 0,
+        "explain": "Жижиг алканууд (метан, бензин) амархан ууршиж цэвэр хөх дөлөөр шатдаг бол урт гинжит тос, мазут (C₁₅+) өтгөн зуурамтгай, хэцүү асдаг.",
+        "inlineTheory": {
+          "title": "Гинжний урт ба Физик шинж",
+          "content": "<b>Урт гинж (C↑):</b> Буцлах цэг ↑ • Зуурамтгай ↑ • Дэгдэмхий чанар ↓."
+        },
+        "remediation": [
+          {
+            "q": "Бензин (C₈) ба хөдөлгүүрийн тос (C₂₀)-ын аль нь илүү өтгөн (зуурамтгай) вэ?",
+            "opts": [
+              "Хөдөлгүүрийн тос (урт гинж)",
+              "Бензин"
+            ],
+            "correct": 0,
+            "explain": "Урт гинж бие биеэ орооцолдуулна."
+          },
+          {
+            "q": "Аль нь илүү хурдан ууршдаг вэ: Пентан (+36 °C) уу, Октан (+126 °C) уу?",
+            "opts": [
+              "Пентан (буцлах цэг бага тул)",
+              "Октан"
+            ],
+            "correct": 0,
+            "explain": "Бага буцлах цэг = өндөр дэгдэмхий чанар."
+          },
+          {
+            "q": "Нефть боловсруулах үйлдвэрт түүхий нефтийг яаж бензин, дизель, мазут болгон ялгадаг вэ?",
+            "opts": [
+              "Хэсэгчилсэн нэрлэгээр (буцлах цэгээр нь)",
+              "Соронзоор"
+            ],
+            "correct": 0,
+            "explain": "Сүүлд нүүрстөрөгчийн тоогоор давхарлан ялгана."
+          },
+          {
+            "q": "Алкануудын нягт C тоо өсөхөд өсдөг ч ерөнхийдөө 1.0 г/см³-аас бага хэвээр (усанд хөвдөг) үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, нефть ба бензин уснаас хөнгөн тул усан дээр хөвнө"
+            ],
+            "correct": 1,
+            "explain": "Нягт ~0.65–0.85 г/см³."
+          }
+        ]
+      },
+      {
+        "id": "II_13",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "13. [9.5.1.2 • Сонгох] Хэрэв 4 алканы буцлах цэгийг багаас их рүү жагсаавал: `-42 °C`, `+36 °C`, `+98 °C`, `+174 °C`. Эдгээрт харгалзах нүүрстөрөгчийн атомтой алканууд аль нь байх вэ?",
+        "options": [
+          "Бүгд C₄",
+          "C₁₀, C₇, C₅, C₃",
+          "C₃H₈ (-42°), C₅H₁₂ (+36°), C₇H₁₆ (+98°), C₁₀H₂₂ (+174°)",
+          "C₁, C₂, C₃, C₄"
+        ],
+        "correct": 2,
+        "explain": "Буцлах цэг өсөх дарааллаар C-ийн тоо өсөх ёстой тул C₃ < C₅ < C₇ < C₁₀.",
+        "inlineTheory": {
+          "title": "Өгөгдөл цэгцлэх",
+          "content": "<b>T_буц: -42° &lt; +36° &lt; +98° &lt; +174°</b> ⟺ <b>C₃ &lt; C₅ &lt; C₇ &lt; C₁₀</b>."
+        },
+        "remediation": [
+          {
+            "q": "Эдгээр 4-өөс аль нь тасалгааны 20 °C-т ХИЙ байх вэ?",
+            "opts": [
+              "C₅H₁₂ (+36 °C)",
+              "C₃H₈ (-42 °C)"
+            ],
+            "correct": 1,
+            "explain": "20 > -42."
+          },
+          {
+            "q": "C₇H₁₆ (гептан, +98 °C) ба C₁₀H₂₂ (декан, +174 °C) аль нь их молекул масстай вэ?",
+            "opts": [
+              "C₁₀H₂₂ (M = 142)",
+              "C₇H₁₆ (M = 100)"
+            ],
+            "correct": 0,
+            "explain": "142 > 100."
+          },
+          {
+            "q": "C₅H₁₂ ба C₇H₁₆ хоёрын хооронд ямар алкан оршиж байгаа вэ?",
+            "opts": [
+              "C₆H₁₄ (гексан, ~69 °C)",
+              "C₂H₆"
+            ],
+            "correct": 0,
+            "explain": "5 ба 7-ийн дунд 6."
+          },
+          {
+            "q": "Молекул масс өсөх тусам алканы нягт яах вэ?",
+            "opts": [
+              "Буурна",
+              "Өснө"
+            ],
+            "correct": 1,
+            "explain": "Таталцал ихсэж нягтарна."
+          }
+        ]
+      },
+      {
+        "id": "II_14",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "14. [9.5.1.2 • Сонгох] Нэгэн гомологи эгнээний гишүүдийн молекул масс 32, 46, 60, 74 гэж өсөж байна. Энэ аль гомологи эгнээ вэ?",
+        "options": [
+          "Нэг атомт спиртийн гомологи эгнээ (CH₃OH=32, C₂H₅OH=46, C₃H₇OH=60, C₄H₉OH=74)",
+          "Алканы эгнээ (16, 30, 44, 58)",
+          "Карбон хүчлийн эгнээ (46, 60, 74, 88)",
+          "Алкены эгнээ (28, 42, 56, 70)"
+        ],
+        "correct": 0,
+        "explain": "CH₃OH: 12+3+16+1 = 32; дараагийнх нь +14 тул 46, 60, 74 гэж явна!",
+        "inlineTheory": {
+          "title": "Эхний гишүүний массаар таних",
+          "content": "• Метан (16) • Этен (28) • <b>Метанол (32)</b> • Метаны хүчил (46)."
+        },
+        "remediation": [
+          {
+            "q": "Алканы гомологийн эхний 3 гишүүний (CH₄, C₂H₆, C₃H₈) молекул масс хэд хэд вэ?",
+            "opts": [
+              "32, 46, 60",
+              "16, 30, 44"
+            ],
+            "correct": 1,
+            "explain": "CH₄ = 12+4 = 16."
+          },
+          {
+            "q": "Алкены эгнээний эхний гишүүн C₂H₄ (этен)-ийн масс хэд вэ?",
+            "opts": [
+              "28 (2×12 + 4)",
+              "14"
+            ],
+            "correct": 0,
+            "explain": "28, 42, 56, 70."
+          },
+          {
+            "q": "46, 60, 74 нь аль спирт ба аль хүчилтэй давхцаж байна вэ?",
+            "opts": [
+              "Этанол (46) = Метаны хүчил (46) — изомер биш ч масс ижил!",
+              "Тэнцүү биш"
+            ],
+            "correct": 0,
+            "explain": "C₂H₆O = 46, CH₂O₂ = 46!"
+          },
+          {
+            "q": "Энэ эгнээний 5 дахь гишүүн (C₅H₁₁OH)-ийн масс хэд вэ?",
+            "opts": [
+              "88 (74 + 14)",
+              "100"
+            ],
+            "correct": 0,
+            "explain": "74 + 14 = 88."
+          }
+        ]
+      },
+      {
+        "id": "II_15",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "15. [9.5.1.2 • Сонгох] Метаны хүчил (101 °C), Этаны хүчил (118 °C), Пропаны хүчил (141 °C), Бутаны хүчил (164 °C)-ийн буцлах цэгийн өсөлт нэгэн жигд (~+20 °C) байгааг хүснэгтээр харжээ. Үүний гол шалтгаан юу вэ?",
+        "options": [
+          "Карбоксил бүлгийн тоо нэмэгддэг",
+          "Хүчилтөрөгчийн тоо өсдөг",
+          "Устөрөгчийн холбоо алга болдог",
+          "Гишүүн бүрд молекул яг ижил –CH₂– бүлгээр томорч, молекул хоорондын таталцлын хүч жигд нэмэгддэг"
+        ],
+        "correct": 3,
+        "explain": "Бүх карбон хүчил яг 1 ширхэг –COOH бүлэгтэй ба зөвхөн –CH₂– сүүл нь 1 алхмаар уртсаж буй тул буцлах цэг жигд (~20 °C-аар) өсдөг.",
+        "inlineTheory": {
+          "title": "Гомологийн жигд өсөлт",
+          "content": "Функциональ бүлэг тогтмол, зөвхөн <b>+CH₂</b> нэмэгддэг тул физик шинж зүй тогтолтой өөрчлөгдөнө."
+        },
+        "remediation": [
+          {
+            "q": "Пентаны хүчил (C₄H₉COOH)-ийн буцлах цэг ойролцоогоор хэд байх вэ?",
+            "opts": [
+              "120 °C",
+              "~186 °C (164 + ~22)"
+            ],
+            "correct": 1,
+            "explain": "164-өөс ~20-оор өснө."
+          },
+          {
+            "q": "Эдгээр 4 хүчил дээр ус нэмбэл аль нь хамгийн сайн уусах вэ?",
+            "opts": [
+              "Деканы хүчил (C₁₀)",
+              "Метаны ба этаны хүчил (богино сүүлтэй тул хязгааргүй уусна)"
+            ],
+            "correct": 1,
+            "explain": "Урт сүүл уусах чадварыг бууруулна."
+          },
+          {
+            "q": "Эдгээр 4 хүчил бүгд содатай урвалд орж CO₂ ялгаруулах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, бүгд –COOH бүлэгтэй тул химийн шинж төстэй"
+            ],
+            "correct": 1,
+            "explain": "Нэг гомологи эгнээ."
+          },
+          {
+            "q": "Бутаны хүчил тасалгааны 20 °C-т ямар төлөвтэй вэ?",
+            "opts": [
+              "Хий",
+              "Шингэн"
+            ],
+            "correct": 1,
+            "explain": "Буцлах цэг 164 °C."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Загвар, Изомер бичих & Учирлал",
+    "title": "III түвшин: Молекулын загвар ↔ Томьёо, Изомер бичиж нэрлэх ба Физик хандлагын учирлал",
+    "criteria": "Шалгуур (9.5.1.1-III, 9.5.1.2-III): Бөмбөлөг-иштэй загвар ба молекулын томьёо хувиргах; Байгууллын изомер бичиж нэрлэх; Гомологийн физик шинжийг учирлан тайлбарлах.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "1. [9.5.1.1 • Сонгох] Зураг дээрх бөмбөлөг-иштэй загварт 3 хар C, 1 улаан O (давхар ба дан холбоотой), 1 улаан O (–H-тай) ба 6 цагаан H байна. Энэ загвар ямар молекулыг дүрсэлсэн бэ?",
+        "svg": "<svg viewBox=\"0 0 270 95\" class=\"w-64 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <line x1=\"45\" y1=\"52\" x2=\"100\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <line x1=\"100\" y1=\"52\" x2=\"155\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <line x1=\"152\" y1=\"52\" x2=\"152\" y2=\"20\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n                  <line x1=\"158\" y1=\"52\" x2=\"158\" y2=\"20\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n                  <line x1=\"155\" y1=\"52\" x2=\"195\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <line x1=\"195\" y1=\"52\" x2=\"225\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <circle cx=\"45\" cy=\"52\" r=\"10\" fill=\"#334155\" stroke=\"#cbd5e1\"/>\n                  <circle cx=\"100\" cy=\"52\" r=\"10\" fill=\"#334155\" stroke=\"#cbd5e1\"/>\n                  <circle cx=\"155\" cy=\"52\" r=\"10\" fill=\"#334155\" stroke=\"#cbd5e1\"/>\n                  <circle cx=\"155\" cy=\"18\" r=\"9\" fill=\"#ef4444\"/>\n                  <circle cx=\"195\" cy=\"52\" r=\"9\" fill=\"#ef4444\"/>\n                  <circle cx=\"228\" cy=\"52\" r=\"6\" fill=\"#f8fafc\"/>\n                  <text x=\"45\" y=\"82\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"8.5\">CH₃</text>\n                  <text x=\"100\" y=\"82\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"8.5\">CH₂</text>\n                  <text x=\"165\" y=\"82\" text-anchor=\"middle\" fill=\"#fda4af\" font-size=\"8.5\">COOH</text>\n                </svg>",
+        "options": [
+          "Пропаны хүчил (C₂H₅COOH буюу C₃H₆O₂)",
+          "Пропан-1-ол (C₃H₇OH)",
+          "Бутаны хүчил (C₃H₇COOH)",
+          "Этаны хүчил (CH₃COOH)"
+        ],
+        "correct": 0,
+        "explain": "3 C атом + карбоксил (–COOH) бүлэг → CH₃–CH₂–COOH буюу Пропаны хүчил (молекул томьёо C₃H₆O₂).",
+        "inlineTheory": {
+          "title": "Загвараас томьёо унших",
+          "content": "1. C-ийн тоог тоол (3)<br>2. Функциональ бүлгийг хар (=O ба –OH → –COOH)<br>3. Нэрлэ → <b>Пропаны хүчил</b>."
+        },
+        "remediation": [
+          {
+            "q": "Загварт яагаад дээд талын улаан O атом 2 иштэй (давхар шугам) байна вэ?",
+            "opts": [
+              "Алдаа тул",
+              "C=O давхар ковалент холбоотой тул"
+            ],
+            "correct": 1,
+            "explain": "Карбонил бүлэг C=O."
+          },
+          {
+            "q": "Хэрэв 4 дэх C атомыг зүүн талд нэмбэл ямар хүчил болох вэ?",
+            "opts": [
+              "Этаны хүчил",
+              "Бутаны хүчил (C₃H₇COOH)"
+            ],
+            "correct": 1,
+            "explain": "4 C хүчил."
+          },
+          {
+            "q": "Пропаны хүчлийн молекул масс хэд вэ? (C₃H₆O₂)",
+            "opts": [
+              "74 (36 + 6 + 32)",
+              "60"
+            ],
+            "correct": 0,
+            "explain": "74."
+          },
+          {
+            "q": "Энэ загварын хар бөмбөлгүүд тус бүр 4 холбоотой юу?",
+            "opts": [
+              "Үгүй",
+              "Тийм"
+            ],
+            "correct": 1,
+            "explain": "C үргэлж 4 холбоо."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "9.5.1.1",
+        "type": "fill",
+        "text": "2. [9.5.1.1 • Нөхөх] `C₄H₈` (Бутен)-ийн байгууллын изомеруудыг бичиж нэрлэнэ үү (задгай гинжит 3 изомер).",
+        "segments": [
+          "1) Давхар холбоо 1-р C дээр: `CH₂=CH–CH₂–CH₃` → ",
+          {
+            "blankId": 0,
+            "options": [
+              "бут-1-ен",
+              "бутан",
+              "бут-2-ен"
+            ],
+            "correct": "бут-1-ен"
+          },
+          "<br>2) Давхар холбоо 2-р C дээр: `CH₃–CH=CH–CH₃` → ",
+          {
+            "blankId": 1,
+            "options": [
+              "бут-3-ен",
+              "бут-1-ен",
+              "бут-2-ен"
+            ],
+            "correct": "бут-2-ен"
+          },
+          "<br>3) Салбарласан 3 C үндсэн гинжтэй: `CH₂=C(CH₃)–CH₃` → ",
+          {
+            "blankId": 2,
+            "options": [
+              "2-метилпропен",
+              "2-метилпропан",
+              "пропен"
+            ],
+            "correct": "2-метилпропен"
+          }
+        ],
+        "explain": "C₄H₈-ийн задгай гинжит 3 байгууллын изомер: бут-1-ен, бут-2-ен (байрлалын), 2-метилпропен (салбарласан гинжний).",
+        "inlineTheory": {
+          "title": "C₄H₈-ийн 3 алкен изомер",
+          "content": "• <b>Бут-1-ен</b> (C₁=C₂)<br>• <b>Бут-2-ен</b> (C₂=C₃)<br>• <b>2-метилпропен</b> (CH₂=C(CH₃)₂)"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад «бут-3-ен» гэж нэрлэх нь БУРУУ вэ?",
+            "opts": [
+              "3 байдаггүй тул",
+              "Нөгөө захаас нь дугаарлахад 1-р болдог тул тэр нь бут-1-ен"
+            ],
+            "correct": 1,
+            "explain": "Үргэлж давхар холбоонд ойр талаас дугаарлана."
+          },
+          {
+            "q": "2-метилпропений үндсэн гинжинд хэдэн C атом байна вэ?",
+            "opts": [
+              "4",
+              "3 (пропен)"
+            ],
+            "correct": 1,
+            "explain": "3 C гинж + 1 метил салаа."
+          },
+          {
+            "q": "Эдгээр 3 изомер бүгд C₄H₈ томьёотой юу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, бүгд 4 C, 8 H"
+            ],
+            "correct": 1,
+            "explain": "Бүгд C₄H₈."
+          },
+          {
+            "q": "Эдгээрт C₄H₈ томьёотой цагираг изомер бас бий юу?",
+            "opts": [
+              "Тийм, циклобутан ба метилциклопропан",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Цагираг изомер бий."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "3. [9.5.1.1 • Сонгох] `C₅H₁₂` (Пентан)-ы БҮХ 3 байгууллын изомерийг зөв бичиж нэрлэсэн хувилбар аль нь вэ?",
+        "options": [
+          "1) Пентан; 2) Бутан; 3) Пропан",
+          "Зөвхөн 1 ширхэг шулуун пентан байдаг",
+          "1) Пентан; 2) 3-метилбутан; 3) 1-метилбутан",
+          "1) Пентан (шулуун 5 C); 2) 2-метилбутан (4 C + 1 салаа); 3) 2,2-диметилпропан (3 C + 2 салаа)"
+        ],
+        "correct": 3,
+        "explain": "1-метилбутан гэдэг нь шулуун пентан өөрөө юм! 3-метилбутан нь зүүн талаасаа 2-метилбутан болно. Иймд яг 3 өвөрмөц изомер бий.",
+        "inlineTheory": {
+          "title": "1-метил... гэж байхгүй!",
+          "content": "Захын C дээр метил залгавал гинж уртсана (жишээ нь 1-метилбутан = <b>Пентан</b>!). Салаа зөвхөн дунд C дээр гарна."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад «3-метилбутан» нь шинэ изомер биш вэ?",
+            "opts": [
+              "Баруун талаас нь дугаарлахад 2-метилбутан болдог тул яг ижил молекул",
+              "5 C болдог"
+            ],
+            "correct": 0,
+            "explain": "Тус бүр бага дугаарыг сонгоно."
+          },
+          {
+            "q": "2,2-диметилпропан дахь төв C атом өөр хэдэн C атомтай холбогдсон бэ?",
+            "opts": [
+              "2 C",
+              "4 C атомтай (загалмай хэлбэртэй)"
+            ],
+            "correct": 1,
+            "explain": "Нэмэх тэмдэг шиг тэгш хэмтэй."
+          },
+          {
+            "q": "Эдгээр 3 изомероос аль нь хамгийн бага температурт буцлах вэ?",
+            "opts": [
+              "2,2-диметилпропан (+9.5 °C — бөмбөрцөг шиг тул таталцал сул)",
+              "Пентан (+36 °C)"
+            ],
+            "correct": 0,
+            "explain": "Илүү бөөрөнхий, салбарласан = бага T_б."
+          },
+          {
+            "q": "Пентаны 3 изомерийн молекул томьёо бүгд ямар вэ?",
+            "opts": [
+              "C₅H₁₀",
+              "C₅H₁₂"
+            ],
+            "correct": 1,
+            "explain": "Бүгд C₅H₁₂."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "4. [9.5.1.1 • Сонгох] Хэрэв та бөмбөлөг-иштэй загвараар `C₃H₈O` томьёотой молекулыг угсрах бол нийт хэдэн ЯЛГААТАЙ молекул (изомер) угсарч чадах вэ?",
+        "options": [
+          "3 ширхэг: Пропан-1-ол, Пропан-2-ол (спиртүүд) болон Метоксиэтан (CH₃–O–C₂H₅ эфир)",
+          "1 ширхэг (зөвхөн пропан-1-ол)",
+          "6 ширхэг",
+          "2 ширхэг"
+        ],
+        "correct": 0,
+        "explain": "C₃H₈O томьёогоор: 1) CH₃CH₂CH₂OH, 2) CH₃CH(OH)CH₃ (байрлалын изомер), 3) CH₃–O–CH₂CH₃ (функциональ бүлгийн изомер) гэсэн 3 изомер угсарна.",
+        "inlineTheory": {
+          "title": "C₃H₈O-ийн 3 изомер",
+          "content": "2 спирт (Пропан-1-ол, Пропан-2-ол) + 1 эфир (Метоксиэтан)."
+        },
+        "remediation": [
+          {
+            "q": "Пропан-1-ол ба Пропан-2-ол хоёр ямар изомер вэ?",
+            "opts": [
+              "Байрлалын (байгууллын) изомер",
+              "Функциональ бүлгийн"
+            ],
+            "correct": 0,
+            "explain": "Хоёулаа –OH бүлэгтэй."
+          },
+          {
+            "q": "Метоксиэтан (CH₃–O–CH₂–CH₃) нь спирт мөн үү?",
+            "opts": [
+              "Үгүй, –O– гүүртэй эфир (функциональ бүлгийн изомер)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "–OH бүлэггүй."
+          },
+          {
+            "q": "Эдгээр 3 бодис бүгд 3 C, 8 H, 1 O-той юу?",
+            "opts": [
+              "Тийм, бүгд C₃H₈O",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Ижил молекул томьёо."
+          },
+          {
+            "q": "Аль хоёр нь усанд сайн уусаж натритай H₂ ялгаруулах вэ?",
+            "opts": [
+              "Пропан-1-ол ба Пропан-2-ол",
+              "Метоксиэтан"
+            ],
+            "correct": 0,
+            "explain": "Спиртүүд."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "9.5.1.1",
+        "type": "match",
+        "text": "5. [9.5.1.1 • Харгалзуулах] 4 молекулын томьёоноос зөв бөмбөлөг-иштэй загварын тайлбарыг олно уу.",
+        "pairs": [
+          {
+            "left": "CH₂=CH₂ (Этен)",
+            "right": "2 хар бөмбөлөг давхар ишээр холбогдож, тус бүрд 2 цагаан H бэхлэгдэнэ"
+          },
+          {
+            "left": "CH₃–OH (Метанол)",
+            "right": "1 хар C (3 цагаан H-тай) нь 1 улаан O (1 цагаан H-тай)-той холбогдоно"
+          },
+          {
+            "left": "HCOOH (Метаны хүчил)",
+            "right": "1 хар C нь 1 H, 1 давхар =O, 1 –O–H-тай холбогдоно"
+          },
+          {
+            "left": "C₂H₆ (Этан)",
+            "right": "2 хар C дан ишээр холбогдож, тус бүрд 3 цагаан H бэхлэгдэнэ"
+          }
+        ],
+        "explain": "Молекулын томьёоноос загвар бүтээхэд C=4, O=2, H=1 холбооны тоог яг баримтална.",
+        "inlineTheory": {
+          "title": "Томьёо → Загвар бүтээх дүрэм",
+          "content": "C бүрд 4 нүх, O бүрд 2 нүх, H бүрд 1 нүх ашиглана."
+        },
+        "remediation": [
+          {
+            "q": "C₂H₄ загварт 2 хар бөмбөлгийн хооронд хэдэн иш байх вэ?",
+            "opts": [
+              "1 иш",
+              "2 уян иш (давхар холбоо)"
+            ],
+            "correct": 1,
+            "explain": "C=C давхар холбоо."
+          },
+          {
+            "q": "Метанолын загварт нийт хэдэн улаан O бөмбөлөг байх вэ?",
+            "opts": [
+              "2",
+              "1"
+            ],
+            "correct": 1,
+            "explain": "CH₃OH."
+          },
+          {
+            "q": "HCOOH загварт нийт хэдэн улаан O бөмбөлөг байх вэ?",
+            "opts": [
+              "1",
+              "2 (нэг нь =O, нөгөө нь –OH)"
+            ],
+            "correct": 1,
+            "explain": "Карбоксил бүлэг 2 O-той."
+          },
+          {
+            "q": "C₂H₆ загварт нийт хэдэн холбооны иш (зураас) орох вэ?",
+            "opts": [
+              "7 иш (1 C–C + 6 C–H)",
+              "6 иш"
+            ],
+            "correct": 0,
+            "explain": "1 + 6 = 7."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "6. [9.5.1.1 • Сонгох] `C₄H₈O₂` томьёотой карбон хүчил буюу `CH₃–CH₂–CH₂–COOH` (Бутаны хүчил)-ийн БАЙГУУЛЛЫН ИЗОМЕР (мөн карбон хүчил байх) нь аль вэ?",
+        "options": [
+          "2-метилпропаны хүчил: CH₃–CH(CH₃)–COOH",
+          "Пентаны хүчил: C₄H₉COOH",
+          "Бутан-1-ол: C₄H₉OH",
+          "Пропаны хүчил: CH₃–CH₂–COOH (C₃ тул изомер биш!)"
+        ],
+        "correct": 0,
+        "explain": "Хоёулаа C₄H₈O₂ томьёотой, –COOH бүлэгтэй боловч нэг нь 4 C шулуун (бутаны хүчил), нөгөө нь 3 C дээр метил салаатай (2-метилпропаны хүчил) юм.",
+        "inlineTheory": {
+          "title": "Карбон хүчлийн байгууллын изомер",
+          "content": "<b>C₄H₈O₂:</b> CH₃CH₂CH₂COOH (Бутаны хүчил) vs <b>CH₃CH(CH₃)COOH</b> (2-метилпропаны хүчил)."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад пропаны хүчил (C₂H₅COOH) бутаны хүчлийн изомер биш вэ?",
+            "opts": [
+              "Нүүрстөрөгчийн тоо нь 3 (бутан нь 4) тул томьёо өөр",
+              "Хүчил биш тул"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн 1 CH₂-оор бага гомолог."
+          },
+          {
+            "q": "2-метилпропаны хүчилд нийт хэдэн C атом байна вэ?",
+            "opts": [
+              "4",
+              "3"
+            ],
+            "correct": 0,
+            "explain": "3 (пропан) + 1 (метил) = 4."
+          },
+          {
+            "q": "Этилэтаноат (CH₃COOCH₂CH₃, нийлмэл эфир) мөн C₄H₈O₂ томьёотой бол бутаны хүчилтэй юу болох вэ?",
+            "opts": [
+              "Изомер биш",
+              "Функциональ бүлгийн изомер!"
+            ],
+            "correct": 1,
+            "explain": "Карбон хүчил ба Нийлмэл эфир функциональ бүлгийн изомер болдог!"
+          },
+          {
+            "q": "Этаны хүчил (CH₃COOH)-д байгууллын изомер хүчил бий юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, 2 C-ийг өөрөөр салаалах боломжгүй"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн 1 хэлбэр."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "7. [9.5.1.1 • Сонгох] `CH₃–CH(CH₃)–CH₂–OH` нэгдлийн олон улсын (IUPAC) зөв нэр аль нь вэ?",
+        "options": [
+          "2-метилбутанол",
+          "2-метилпропан-1-ол (3 C үндсэн гинж, 1-р дээр –OH, 2-р дээр –CH₃)",
+          "Бутан-1-ол",
+          "3-метилпропан-3-ол"
+        ],
+        "correct": 1,
+        "explain": "–OH-тай ойр баруун талаас дугаарлана: C₁(CH₂OH)–C₂(CH(CH₃))–C₃(CH₃) → 2-метилпропан-1-ол (C₄H₉OH-ийн салбарласан изомер!).",
+        "inlineTheory": {
+          "title": "Салбарласан спиртийг нэрлэх",
+          "content": "–OH бүлгээс эхэлж урт гинжийг дугаарла → <b>2-метилпропан-1-ол</b>."
+        },
+        "remediation": [
+          {
+            "q": "Энэ нэгдлийн молекул томьёо аль нь вэ?",
+            "opts": [
+              "C₃H₇OH",
+              "C₄H₉OH (C₄H₁₀O)"
+            ],
+            "correct": 1,
+            "explain": "Нийт 4 C, 10 H, 1 O."
+          },
+          {
+            "q": "Тэгвэл Бутан-1-ол, Бутан-2-ол ба 2-метилпропан-1-ол бүгд хоорондоо юу вэ?",
+            "opts": [
+              "Гомологууд",
+              "Байгууллын изомерууд (бүгд C₄H₉OH)"
+            ],
+            "correct": 1,
+            "explain": "Ижил C₄H₁₀O томьёотой."
+          },
+          {
+            "q": "Яагаад баруун талаас дугаарласан бэ?",
+            "opts": [
+              "–OH функциональ бүлэг баруун үзүүрт байрлаж байгаа тул",
+              "Зүгээр л"
+            ],
+            "correct": 0,
+            "explain": "Функциональ бүлэг давуу эрхтэй."
+          },
+          {
+            "q": "Энэ молекул дахь –OH бүлэг устөрөгчийн холбоо үүсгэх үү?",
+            "opts": [
+              "Тийм, спирт тул",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "–OH бүлэгтэй."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "8. [9.5.1.1 • Сонгох] Үнэлгээний шалгалтад: «C₄H₁₀, C₄H₈, C₄H₉OH, C₃H₇COOH дөрөв хоорондоо изомер мөн үү?» гэж асуужээ. Зөв хариулт аль нь вэ?",
+        "options": [
+          "Зөвхөн C₄H₁₀ ба C₄H₈ хоёр изомер",
+          "ҮГҮЙ — хэдийгээр дөрвүүлээ 4 нүүрстөрөгчтэй ч H ба O атомын тоо өөр (молекул томьёо ялгаатай) тул изомер биш!",
+          "Тэдгээрийн молекул масс ижил",
+          "ТИЙМ — бүгд 4 нүүрстөрөгчтэй тул изомер"
+        ],
+        "correct": 1,
+        "explain": "Изомер байхын тулд МОЛЕКУЛ ТОМЬЁО (C, H, O бүх атомын тоо) 100% ИЖИЛ байх ёстой! C₄H₁₀ ≠ C₄H₈ ≠ C₄H₁₀O ≠ C₄H₈O₂.",
+        "inlineTheory": {
+          "title": "Изомерийн алтан шалгуур",
+          "content": "Нүүрстөрөгчийн тоо ижил байх нь ХАНГАЛТГҮЙ — <b>Бүх атомын тоо (молекул томьёо) яг ижил</b> байх ёстой!"
+        },
+        "remediation": [
+          {
+            "q": "C₄H₁₀ ба C₄H₈ хоёрын алинд нь устөрөгч 2-оор илүү вэ?",
+            "opts": [
+              "C₄H₈",
+              "C₄H₁₀"
+            ],
+            "correct": 1,
+            "explain": "10 vs 8."
+          },
+          {
+            "q": "Тэгвэл C₄H₁₀-тай ямар бодис изомер болж чадах вэ?",
+            "opts": [
+              "C₄H₈",
+              "Зөвхөн C₄H₁₀ томьёотой 2-метилпропан"
+            ],
+            "correct": 1,
+            "explain": "Томьёо ижил байх ёстой."
+          },
+          {
+            "q": "CH₃–CH₂–OH (C₂H₆O) ба CH₃–COOH (C₂H₄O₂) хоёр изомер мөн үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй, томьёо нь өөр"
+            ],
+            "correct": 1,
+            "explain": "C₂H₆O ≠ C₂H₄O₂."
+          },
+          {
+            "q": "Хэрэв CH₃COOCH₃ (C₃H₆O₂) ба C₂H₅COOH (C₃H₆O₂) байвал изомер мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм! Хоёулаа C₃H₆O₂ (функциональ бүлгийн изомер)"
+            ],
+            "correct": 1,
+            "explain": "Бүх атом ижил: 3 C, 6 H, 2 O."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "9. [9.5.1.2 • Сонгох] Гомологи эгнээний дагуу нүүрстөрөгчийн тоо өсөхөд (жишээ нь метан → этан → пропан → бутан → пентан) буцлах цэг яагаад тогтмол ӨСДӨГ вэ? (Молекул масс ба бүтэцтэй холбон тайлбарла)",
+        "options": [
+          "Атомуудын хоорондох ковалент C–C холбоо хүчтэй болж тасардаг тул",
+          "Шинэ функциональ бүлэг нэмэгддэг тул",
+          "Хөнгөн молекул их дулаан шаарддаг тул",
+          "–CH₂– бүлэг нэмэгдэхэд молекулын хэмжээ, гадаргуугийн талбай ба электроны тоо (молекул масс) өсөж, молекул хоорондын таталцлын хүч хүчтэй болдог тул салгахын тулд их дулаан шаардлагатай"
+        ],
+        "correct": 3,
+        "explain": "Бодис буцлах үед молекул доторх C–C эсвэл C–H ковалент холбоо ТАСРАХГҮЙ! Харин молекулууд хоорондын таталцлын хүчийг давахад масс/хэмжээ ихсэх тусам их энерги шаардагддаг.",
+        "inlineTheory": {
+          "title": "Буцлах цэг өсөх МКО учирлал",
+          "content": "<b>+CH₂ → Молекул том & M↑ → Молекул хоорондын таталцал ↑ → T_буцлах ↑</b> (C–C холбоо тасрахгүй!)."
+        },
+        "remediation": [
+          {
+            "q": "Бутан буцалж уур болоход C–C ковалент холбоо тасрах уу?",
+            "opts": [
+              "Тийм, нүүрстөрөгч задарна",
+              "Үгүй, зөвхөн бутаны молекулууд бие биеэсээ салж холдоно"
+            ],
+            "correct": 1,
+            "explain": "Төлөв солигдоход молекул бүрэн хэвээр үлдэнэ."
+          },
+          {
+            "q": "Метан (M=16) ба Октан (M=114)-ийн алинд нь молекул хоорондын таталцал их вэ?",
+            "opts": [
+              "Октан (M=114 — том гадаргуутай, олон электронтой)",
+              "Метан"
+            ],
+            "correct": 0,
+            "explain": "Том молекул илүү хүчтэй таталцана."
+          },
+          {
+            "q": "Ижил масстай шулуун Бутан (-0.5 °C) яагаад салбарласан 2-метилпропанаас (-11.7 °C) өндөр буцалдаг вэ?",
+            "opts": [
+              "Шулуун гинж гадаргуу ихтэй тул хөрш молекултайгаа илүү нягт шүргэлцэж таталцана",
+              "Масс их тул"
+            ],
+            "correct": 0,
+            "explain": "Бүтцийн нөлөө: шулуун > салбарласан."
+          },
+          {
+            "q": "Энэ логикоор 2,2-диметилпропан ба пентаны аль нь өндөр буцлах цэгтэй вэ?",
+            "opts": [
+              "Шулуун пентан (+36 °C > +9.5 °C)",
+              "2,2-диметилпропан"
+            ],
+            "correct": 0,
+            "explain": "Шулуун гинж их таталцалтай."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "9.5.1.2",
+        "type": "fill",
+        "text": "10. [9.5.1.2 • Нөхөх] Спиртийн гомологи эгнээний усанд уусах чанар ба буцлах цэгийн зүй тогтлыг нөхнө үү.",
+        "segments": [
+          "1) Метанол, этанол, пропанол нь усанд сайн уусдаг нь туйлт ",
+          {
+            "blankId": 0,
+            "options": [
+              "ионы холбоотой",
+              "–OH бүлэг устай устөрөгчийн холбоо үүсгэдэгтэй",
+              "нүүрсустөрөгчийн сүүлтэй"
+            ],
+            "correct": "–OH бүлэг устай устөрөгчийн холбоо үүсгэдэгтэй"
+          },
+          " холбоотой.<br>2) Харин гинж уртассаар бутанол, пентанол, гексанол болоход усанд уусах чанар ",
+          {
+            "blankId": 1,
+            "options": [
+              "хэвээр байна",
+              "огцом буурна",
+              "улам өснө"
+            ],
+            "correct": "огцом буурна"
+          },
+          ".<br>3) Учир нь усанд уусдаггүй (туйлгүй) ",
+          {
+            "blankId": 2,
+            "options": [
+              "нүүрсустөрөгчийн сүүл (–CₙH₂ₙ₊₁) уртсаж",
+              "хүчилтөрөгч нэмэгдэж",
+              "–OH бүлэг алга болж"
+            ],
+            "correct": "нүүрсустөрөгчийн сүүл (–CₙH₂ₙ₊₁) уртсаж"
+          },
+          " молекулд давамгайлдаг."
+        ],
+        "explain": "Богино спиртэд –OH бүлэг (туйлт, усанд дуртай) давамгайлдаг бол гинж уртсахад туйлгүй нүүрсустөрөгчийн сүүл давамгайлж уусах чанар буурна.",
+        "inlineTheory": {
+          "title": "Спиртийн 2 хэсэг",
+          "content": "<b>R (туйлгүй сүүл) — OH (туйлт толгой)</b>: R уртсах тусам усанд уусах чанар буурч, тослог болно!"
+        },
+        "remediation": [
+          {
+            "q": "Этанол (C₂H₅OH) ба Декан-1-ол (C₁₀H₂₁OH) хоёрын аль нь усанд уусахгүй тос шиг хөвөх вэ?",
+            "opts": [
+              "Этанол",
+              "Декан-1-ол (10 C урт сүүлтэй)"
+            ],
+            "correct": 1,
+            "explain": "Урт туйлгүй сүүл."
+          },
+          {
+            "q": "Яагаад алканууд (метан, бензин) усанд огт уусдаггүй вэ?",
+            "opts": [
+              "–OH эсвэл –COOH гэх мэт туйлт бүлэггүй, цэвэр туйлгүй молекул тул",
+              "Хөнгөн тул"
+            ],
+            "correct": 0,
+            "explain": "Ус туйлт, алкан туйлгүй."
+          },
+          {
+            "q": "Карбон хүчлүүд (HCOOH, CH₃COOH → C₁₀H₂₁COOH) мөн уртсах тусам уусах чанар нь буурах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, ижил шалтгаанаар буурна"
+            ],
+            "correct": 1,
+            "explain": "Бүх гомологи эгнээнд нийтлэг."
+          },
+          {
+            "q": "Эфир (CH₃–O–CH₃) усанд этанол шиг сайн уусах уу?",
+            "opts": [
+              "Үгүй, учир нь –O–H бүлэггүй тул уусах чанар бага",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Спирт илүү туйлт."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "11. [9.5.1.2 • Сонгох] Этен (C₂H₄, M=28) -104 °C-т буцалдаг бол Этан (C₂H₆, M=30) -89 °C-т буцалдаг. Яагаад ижил 2 нүүрстөрөгчтэй ч этан нь этенээс өндөр температурт буцалдаг вэ?",
+        "options": [
+          "Этанд 2 ширхэг H илүү тул молекул масс ба электроны тоо (18 e⁻ vs 16 e⁻) арай их, мөн молекул хоорондын таталцал илүү",
+          "Этен нь хатуу бодис",
+          "Этан нь ионы нэгдэл",
+          "Этен нь устөрөгчийн холбоо үүсгэдэг"
+        ],
+        "correct": 0,
+        "explain": "Аль аль нь туйлгүй нүүрсустөрөгч тул молекул масс ба электроны тоо бага зэрэг их байгаа Этан (-89 °C) илүү өндөр буцлах цэгтэй.",
+        "inlineTheory": {
+          "title": "Алкан vs Алкен буцлах цэг",
+          "content": "Ижил C-тэй үед алкан нь алкенаас 2 H-оор хүнд тул буцлах цэг нь арай өндөр (C₂H₆ -89° > C₂H₄ -104°)."
+        },
+        "remediation": [
+          {
+            "q": "Пропан (C₃H₈, -42 °C) ба Пропен (C₃H₆, -47 °C) хоёрын аль нь арай өндөр буцалдаг вэ?",
+            "opts": [
+              "Пропен",
+              "Пропан (-42 °C)"
+            ],
+            "correct": 1,
+            "explain": "M=44 > M=42."
+          },
+          {
+            "q": "C₂H₄ ба C₂H₆ хоёрын аль нь 20 °C-т хий байх вэ?",
+            "opts": [
+              "Зөвхөн этан",
+              "Хоёулаа хий (-104° ба -89° нь 20°-аас бага)"
+            ],
+            "correct": 1,
+            "explain": "Хоёулаа хий."
+          },
+          {
+            "q": "Алкены эгнээнд C₂H₄ → C₃H₆ → C₄H₈ → C₅H₁₀ явахад буцлах цэг яах вэ?",
+            "opts": [
+              "Буурна",
+              "Өснө (-104° → -47° → -6° → +30 °C)"
+            ],
+            "correct": 1,
+            "explain": "C₅ алкен пентен нь шингэн!"
+          },
+          {
+            "q": "Алкены ямар урвал алканд явагддаггүй вэ?",
+            "opts": [
+              "Давхар холбоон дээрх нэгдэх урвал (жишээ нь бромын усыг өнгөгүйжүүлэх)",
+              "Шатах урвал"
+            ],
+            "correct": 0,
+            "explain": "Хоёулаа шатдаг ч зөвхөн алкен нэгдүүлнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "9.5.1.2",
+        "type": "match",
+        "text": "12. [9.5.1.2 • Харгалзуулах] Гомологи эгнээний 4 физик шинжийн өөрчлөлтийг зөв шалтгаантай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Гомологи эгнээнд C↑ болоход нягт өсөх",
+            "right": "Их масстай, урт молекулууд таталцлаар илүү нягт савлагдах"
+          },
+          {
+            "left": "Салбарласан изомер шулуунаасаа бага T_б-тэй байх",
+            "right": "Молекул бөөрөнхий болж хөрштэйгээ шүргэлцэх талбай багасах"
+          },
+          {
+            "left": "Спирт алканаас хамаагүй өндөр буцлах",
+            "right": "–OH бүлэг хооронд хүчтэй устөрөгчийн холбоо үүсэх"
+          },
+          {
+            "left": "Урт гинжит карбон хүчил усанд муу уусах",
+            "right": "Туйлгүй нүүрсустөрөгчийн сүүл (R) уртсаж –COOH-ийн нөлөө буурах"
+          }
+        ],
+        "explain": "Физик шинжийн бүх зүй тогтол нь молекул масс, гадаргуугийн хэлбэр ба молекул хоорондын холбоо гэсэн 3 хүчин зүйлээр тайлбарлагдана.",
+        "inlineTheory": {
+          "title": "Физик шинжийн 3 түлхүүр",
+          "content": "1. <b>Молекул масс</b> • 2. <b>Хэлбэр (шулуун vs салбар)</b> • 3. <b>Устөрөгчийн холбоо (–OH, –COOH)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хөдөлгүүрийн тосноос бензиний нягт ямар байх вэ?",
+            "opts": [
+              "Арай бага (~0.74 vs ~0.88 г/см³)",
+              "Их"
+            ],
+            "correct": 0,
+            "explain": "Богино гинж нягт багатай."
+          },
+          {
+            "q": "Устөрөгчийн холбоо нь ковалент холбооноос хүчтэй юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, сул боловч жирийн молекул хоорондын хүчнээс ~10 дахин хүчтэй"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс буцлах цэгийг огцом өсгөдөг."
+          },
+          {
+            "q": "Этанол ба усыг холиход яагаад нэгэн төрлийн уусмал болдог вэ?",
+            "opts": [
+              "Урвалд ордог тул",
+              "Хоёулаа –OH бүлэгтэй тул хоорондоо устөрөгчийн холбоо үүсгэдэг"
+            ],
+            "correct": 1,
+            "explain": "Ижил туйлт бүлэг."
+          },
+          {
+            "q": "Бутаныг шатаахад ямар 2 бүтээгдэхүүн үүсдэг вэ (бүрэн шаталт)?",
+            "opts": [
+              "CO₂ ба H₂O",
+              "CO ба H₂"
+            ],
+            "correct": 0,
+            "explain": "2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O."
+          }
+        ]
+      },
+      {
+        "id": "III_13",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "13. [9.5.1.2 • Сонгох] Хэрэв алканы молекул масс (M) өгөгдсөн бол түүний нүүрстөрөгчийн атомын тоо n-ийг `M = 14n + 2` томьёогоор олдог. Молекул масс нь `M = 72` байх алкан хэдэн C атомтай ба тасалгаанд ямар төлөвтэй вэ?",
+        "options": [
+          "n = 4 (Бутан, C₄H₁₀) — хий",
+          "n = 3 (Пропан, C₃H₈) — хий",
+          "n = 5 (Пентан, C₅H₁₂) — тасалгаанд шингэн",
+          "n = 6 (Гексан, C₆H₁₄) — шингэн"
+        ],
+        "correct": 2,
+        "explain": "14n + 2 = 72 → 14n = 70 → n = 5 → Пентан (C₅H₁₂), тасалгаанд шингэн (+36 °C).",
+        "inlineTheory": {
+          "title": "Алканы массын томьёо",
+          "content": "CₙH₂ₙ₊₂ → M = 12n + (2n + 2) = <b>14n + 2</b>! Алкен: <b>M = 14n</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв алкены (CₙH₂ₙ) молекул масс M = 56 бол хэдэн C атомтай вэ?",
+            "opts": [
+              "n = 4 (Бутен: 56 / 14 = 4)",
+              "n = 5"
+            ],
+            "correct": 0,
+            "explain": "14n = 56 → n = 4."
+          },
+          {
+            "q": "Спиртийн (CₙH₂ₙ₊₁OH) молекул масс ямар томьёогоор бодогдох вэ?",
+            "opts": [
+              "M = 14n + 18",
+              "M = 14n + 2"
+            ],
+            "correct": 0,
+            "explain": "14n + 1 + 16 + 1 = 14n + 18 (n=2 үед 28+18=46!)."
+          },
+          {
+            "q": "M = 44 байх алкан аль нь вэ?",
+            "opts": [
+              "Пропан (C₃H₈: 14×3 + 2 = 44)",
+              "Бутан"
+            ],
+            "correct": 0,
+            "explain": "CO₂-той ижил M=44!"
+          },
+          {
+            "q": "M = 86 байх алкан ямар төлөвт орших вэ? (n=6, Гексан)",
+            "opts": [
+              "Шингэн",
+              "Хий"
+            ],
+            "correct": 0,
+            "explain": "C₆H₁₄ шингэн."
+          }
+        ]
+      },
+      {
+        "id": "III_14",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "14. [9.5.1.2 • Сонгох] Газрын тосыг хэсэгчилсэн нэрлэгийн баганад нэрэхэд цамхагийн хамгийн ДЭЭД ТАЛААС (хүйтэн, <40 °C) ямар бүлгийн нүүрсустөрөгчид гарах вэ?",
+        "options": [
+          "Зөвхөн хатуу парафин",
+          "Богино гинжит, бага буцлах цэгтэй C₁–C₄ хийнүүд (пропан, бутан) ба хөнгөн бензиний фракц",
+          "Урт гинжит C₂₅+ битум, мазут",
+          "Зөвхөн карбон хүчил"
+        ],
+        "correct": 1,
+        "explain": "Нэрлэгийн баганад дээр нь сэрүүхэн тул бага буцлах цэгтэй богино гинжит нүүрсустөрөгчид (C₁–C₄ хий, C₅–C₈ бензин) хамгийн дээд тавцангаас гарна.",
+        "inlineTheory": {
+          "title": "Нефтийн нэрлэгийн дараалал (Дээр → Доор)",
+          "content": "<b>Хий (C₁–C₄) → Бензин (C₅–C₁₀) → Керосин → Дизель → Мазут/Битум (C₂₀+)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Замын асфальт (битум) хийдэг C₃₀+ хүнд үлдэгдэл цамхагийн хаанаас гарах вэ?",
+            "opts": [
+              "Хамгийн дээрээс",
+              "Хамгийн доороос (350+ °C)"
+            ],
+            "correct": 1,
+            "explain": "Хамгийн өндөр буцлах цэгтэй."
+          },
+          {
+            "q": "Онгоцны түлш (керосин) нь бензинээс урт уу, богино гинжтэй юу?",
+            "opts": [
+              "Арай урт (C₁₀–C₁₆, буцлах цэг өндөр)",
+              "Богино"
+            ],
+            "correct": 0,
+            "explain": "Бензиний доод давхраас гарна."
+          },
+          {
+            "q": "Нефтийн нэрлэг нь агаарын нэрлэгтэй адил ямар физик шинжид тулгуурладаг вэ?",
+            "opts": [
+              "Соронзон шинж",
+              "Буцлах цэгийн ялгаа"
+            ],
+            "correct": 1,
+            "explain": "Фракцын нэрлэг."
+          },
+          {
+            "q": "Түүхий нефть нь дан бодис уу, холимог уу?",
+            "opts": [
+              "Олон зуун нүүрсустөрөгчийн холимог",
+              "Дан бодис"
+            ],
+            "correct": 0,
+            "explain": "Байгалийн холимог."
+          }
+        ]
+      },
+      {
+        "id": "III_15",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "15. [9.5.1.2 • Сонгох] Үнэлгээний бодлого: Хоёр ширхэг тэмдэггүй шилэнд нэгэнд нь Пропан-1-ол (+97 °C), нөгөөд нь Бутан-1-ол (+118 °C) байна. Зөвхөн ус ба термометр (эсвэл нэрэх арга) ашиглаж яаж ялгах вэ?",
+        "options": [
+          "Буцлах цэгийг хэмжихэд 97 °C-т буцлах нь Пропан-1-ол, 118 °C нь Бутан-1-ол (мөн усанд Пропан-1-ол бүрэн уусна, Бутан-1-ол дээгүүр нь ялгарч хөвнө)",
+          "Шохойн усаар",
+          "Зөвхөн өнгөөр нь ялгана (нэг нь цэнхэр)",
+          "Ялгах боломжгүй, хоёулаа ижил"
+        ],
+        "correct": 0,
+        "explain": "Гомологи эгнээнд C₃ → C₄ болоход буцлах цэг (97° vs 118°) болон усанд уусах чанар (уусна vs 2 давхраа болно) тод ялгаатай болдог.",
+        "inlineTheory": {
+          "title": "Гомологийг туршилтаар ялгах",
+          "content": "C₃H₇OH (бүрэн уусна, 97°C) vs C₄H₉OH (давхраа үүсгэнэ, 118°C)."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад пропан-1-ол усанд бүрэн уусаад бутан-1-ол дутуу уусдаг вэ?",
+            "opts": [
+              "Хөнгөн тул",
+              "Бутан-1-олд туйлгүй C₄ сүүл урт болсон тул"
+            ],
+            "correct": 1,
+            "explain": "Гидрофоб сүүлний нөлөө."
+          },
+          {
+            "q": "Буцлах цэг нь аль спиртэд бага байна вэ?",
+            "opts": [
+              "Бутан-1-ол",
+              "Пропан-1-ол (97 °C < 118 °C)"
+            ],
+            "correct": 1,
+            "explain": "Бага масс = бага буцлах цэг."
+          },
+          {
+            "q": "Аль хоёрын молекул массын зөрүү 14 вэ?",
+            "opts": [
+              "Пропан-1-ол (60) ба Бутан-1-ол (74)",
+              "Метанол ба Бутан-1-ол"
+            ],
+            "correct": 0,
+            "explain": "74 - 60 = 14."
+          },
+          {
+            "q": "Хоёулаа натритай урвалд орж устөрөгч ялгаруулах уу?",
+            "opts": [
+              "Тийм, хоёулаа спирт тул",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Ижил функциональ бүлэг = төстэй химийн шинж."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Бүх изомер & C тоо таамаглах",
+    "title": "IV түвшин: Байгууллын ба Функциональ изомер бичих, Физик шинжээр C тоо таамаглах",
+    "criteria": "Шалгуур (9.5.1.1-IV, 9.5.1.2-IV): Байгууллын болон функциональ бүлгийн изомерийг бичиж нэрлэх; Загвар ↔ томьёо; Гомологийн физик шинж чанарт үндэслэн C атомын тоог таамаглах.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "1. [9.5.1.1 • Сонгох] `C₄H₁₀O` молекул томьёотой БҮХ спирт (байгууллын) болон эфирийн (функциональ бүлгийн) изомерүүдийн зөв бүлэг аль нь вэ?",
+        "options": [
+          "Бутаны хүчил ба Пропаны хүчил",
+          "Спирт (4): Бутан-1-ол, Бутан-2-ол, 2-метилпропан-1-ол, 2-метилпропан-2-ол; Эфир (3): Диэтилийн эфир (C₂H₅OC₂H₅), Метилпропилийн эфир, Метилизопропилийн эфир",
+          "Зөвхөн Бутан-1-ол ба Бутан-2-ол",
+          "Зөвхөн 1 спирт, 1 эфир"
+        ],
+        "correct": 1,
+        "explain": "C₄H₁₀O томьёо нь 4 ширхэг спиртийн байгууллын изомер (шулуун ба салбарласан) болон 3 ширхэг эфирийн функциональ бүлгийн изомерийг үүсгэдэг (нийт 7 изомер!).",
+        "inlineTheory": {
+          "title": "C₄H₁₀O-ийн изомерийн зураглал",
+          "content": "• <b>Спирт (–OH):</b> Бутан-1-ол, Бутан-2-ол, 2-метилпропан-1-ол, 2-метилпропан-2-ол.<br>• <b>Эфир (–O–):</b> C₂H₅–O–C₂H₅ ба CH₃–O–C₃H₇ (2 хэлбэр)."
+        },
+        "remediation": [
+          {
+            "q": "2-метилпропан-2-ол `(CH₃)₃C–OH` нь ямар спиртийн изомер вэ?",
+            "opts": [
+              "Пропанол",
+              "Бутан-1-олын байгууллын (салбарласан) изомер"
+            ],
+            "correct": 1,
+            "explain": "Нийт 4 C, 10 H, 1 O."
+          },
+          {
+            "q": "Диэтилийн эфир (CH₃CH₂–O–CH₂CH₃) ба Бутан-1-ол хоёр ямар төрлийн изомер вэ?",
+            "opts": [
+              "Функциональ бүлгийн изомер",
+              "Изомер биш"
+            ],
+            "correct": 0,
+            "explain": "–O– vs –OH."
+          },
+          {
+            "q": "Эдгээрээс аль нь хамгийн бага температурт (+34.6 °C) буцлах вэ?",
+            "opts": [
+              "Бутан-1-ол (+118 °C)",
+              "Диэтилийн эфир (устөрөгчийн холбоогүй тул)"
+            ],
+            "correct": 1,
+            "explain": "Эфир устөрөгчийн холбоо үүсгэхгүй."
+          },
+          {
+            "q": "Яагаад бутаны хүчил C₄H₁₀O-ийн изомер биш вэ?",
+            "opts": [
+              "Бутаны хүчил 2 хүчилтөрөгчтэй (C₄H₈O₂) тул томьёо өөр",
+              "Хүчил тул"
+            ],
+            "correct": 0,
+            "explain": "О-ийн тоо өөр."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "9.5.1.1",
+        "type": "fill",
+        "text": "2. [9.5.1.1 • Нөхөх] `C₃H₆O₂` томьёотой карбон хүчил ба түүний функциональ бүлгийн изомер (нийлмэл эфир)-ийг бичиж нэрлэнэ үү.",
+        "segments": [
+          "1) `C₃H₆O₂` томьёотой карбон хүчил: `CH₃–CH₂–COOH` буюу ",
+          {
+            "blankId": 0,
+            "options": [
+              "бутаны хүчил",
+              "этаны хүчил",
+              "пропаны хүчил"
+            ],
+            "correct": "пропаны хүчил"
+          },
+          ".<br>2) Функциональ бүлгийн изомер (нийлмэл эфир –COO–): `CH₃–COO–CH₃` буюу ",
+          {
+            "blankId": 1,
+            "options": [
+              "метилэтаноат",
+              "пропанол",
+              "этилметаноат"
+            ],
+            "correct": "метилэтаноат"
+          },
+          ".<br>3) Мөн нөгөө эфирийн изомер болох `H–COO–CH₂–CH₃` нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "этилметаноат",
+              "бутан",
+              "пропан"
+            ],
+            "correct": "этилметаноат"
+          },
+          " юм."
+        ],
+        "explain": "Карбон хүчил (R–COOH) ба Нийлмэл эфир (R–COO–R') хоёр ижил CₙH₂ₙO₂ томьёотой функциональ бүлгийн изомер болдог!",
+        "inlineTheory": {
+          "title": "Хүчил vs Нийлмэл эфир (C₃H₆O₂)",
+          "content": "• <b>CH₃CH₂COOH</b> (Пропаны хүчил — исгэлэн, 141 °C)<br>• <b>CH₃COOCH₃</b> (Метилэтаноат — жимсний үнэртэй, 57 °C)<br>• <b>HCOOC₂H₅</b> (Этилметаноат — 54 °C)"
+        },
+        "remediation": [
+          {
+            "q": "Хүчил ба Нийлмэл эфир хоёрыг химийн урвалаар яаж ялгах вэ?",
+            "opts": [
+              "Хүчил нь лакмусыг улайлгаж содатай CO₂ гаргана; эфир нь саармаг бөгөөд анхилуун үнэртэй",
+              "Өнгөөр нь"
+            ],
+            "correct": 0,
+            "explain": "Функциональ бүлэг нь химийн шинжийг ялгана."
+          },
+          {
+            "q": "C₂H₄O₂ томьёоны карбон хүчил ба нийлмэл эфир изомеруудыг олно уу.",
+            "opts": [
+              "CH₃COOH (этаны хүчил) ба HCOOCH₃ (метилметаноат)",
+              "C₂H₅OH ба CH₃OCH₃"
+            ],
+            "correct": 0,
+            "explain": "Хоёулаа C₂H₄O₂."
+          },
+          {
+            "q": "Яагаад метилэтаноат (57 °C) пропаны хүчлээс (141 °C) хамаагүй бага температурт буцалдаг вэ?",
+            "opts": [
+              "Масс бага тул",
+              "Эфирт –OH бүлэг байхгүй тул молекул хоорондын устөрөгчийн холбоо үүсэхгүй"
+            ],
+            "correct": 1,
+            "explain": "Масс ижил (74), устөрөгчийн холбоо л ялгаатай!"
+          },
+          {
+            "q": "CH₃–COO–CH₃-ийн нийт атом хэд вэ?",
+            "opts": [
+              "11 (3 C + 6 H + 2 O)",
+              "8"
+            ],
+            "correct": 0,
+            "explain": "3+6+2 = 11."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "3. [9.5.1.1 • Сонгох] `C₄H₈` томьёотой БҮХ (байгууллын + цагираг) изомерүүдийн тоо (геометрийн цис/транс тооцохгүйгээр) хэд байдаг вэ?",
+        "options": [
+          "2 изомер (зөвхөн бут-1-ен ба бут-2-ен)",
+          "3 изомер",
+          "1 изомер",
+          "5 изомер: Бут-1-ен, Бут-2-ен, 2-метилпропен (3 алкен) + Циклобутан, Метилциклопропан (2 циклоалкан)"
+        ],
+        "correct": 3,
+        "explain": "C₄H₈ нь 3 задгай алкен (байгууллын) болон 2 цагираг циклоалкан (функциональ/бүлгийн) нийт 5 бүтцийн изомертэй.",
+        "inlineTheory": {
+          "title": "C₄H₈ бүрэн изомер",
+          "content": "3 Алкен + 2 Циклоалкан = <b>5 бүтцийн изомер</b>."
+        },
+        "remediation": [
+          {
+            "q": "Метилциклопропан гэдэг нь хэдэн нүүрстөрөгчийн гурвалжин цагираг дээр 1 метил салаатай бүтэц вэ?",
+            "opts": [
+              "3 C цагираг + 1 CH₃ = C₄H₈",
+              "4 C цагираг"
+            ],
+            "correct": 0,
+            "explain": "3+1 = 4 C."
+          },
+          {
+            "q": "Бут-2-ен бромын усыг өнгөгүйжүүлэх үү?",
+            "opts": [
+              "Тийм (давхар холбоотой)",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Алкен бромыг нэгдүүлнэ."
+          },
+          {
+            "q": "Циклобутан бромын устай хурдан урвалд орж өнгөгүйжүүлэх үү?",
+            "opts": [
+              "Үгүй (зөвхөн дан C–C холбоотой)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Ханасан цагираг."
+          },
+          {
+            "q": "2-метилпропан (C₄H₁₀) нь C₄H₈-ийн изомер мөн үү?",
+            "opts": [
+              "Үгүй, H-ийн тоо өөр (10 vs 8)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Томьёо өөр."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "9.5.1.1",
+        "type": "match",
+        "text": "4. [9.5.1.1 • Харгалзуулах] 4 хос изомерийг ямар төрлийн изомер болохтой нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "CH₃CH₂CH₂CH₃ ба CH₃CH(CH₃)CH₃",
+            "right": "Байгууллын (нүүрстөрөгчийн гинжний) изомер"
+          },
+          {
+            "left": "CH₂=CHCH₂CH₃ ба CH₃CH=CHCH₃",
+            "right": "Байгууллын (давхар холбооны байрлалын) изомер"
+          },
+          {
+            "left": "CH₃CH₂OH ба CH₃OCH₃",
+            "right": "Функциональ бүлгийн изомер (Спирт vs Эфир)"
+          },
+          {
+            "left": "CH₃COOH ба HCOOCH₃",
+            "right": "Функциональ бүлгийн изомер (Хүчил vs Нийлмэл эфир)"
+          }
+        ],
+        "explain": "Ижил анги доторх салаалалт/байрлал = Байгууллын изомер; Өөр функциональ бүлэг = Функциональ бүлгийн изомер.",
+        "inlineTheory": {
+          "title": "Изомер ялгах схем",
+          "content": "1. Томьёо ижил үү? (Тийм)<br>2. Функциональ бүлэг ижил үү? (Тийм → <b>Байгууллын</b>; Үгүй → <b>Функциональ бүлгийн</b>)."
+        },
+        "remediation": [
+          {
+            "q": "Пропан-1-ол ба Пропан-2-ол ямар изомер вэ?",
+            "opts": [
+              "Байгууллын (байрлалын) изомер",
+              "Функциональ бүлгийн"
+            ],
+            "correct": 0,
+            "explain": "Хоёулаа –OH бүлэгтэй спирт."
+          },
+          {
+            "q": "Бутан-1-ол ба Диэтилийн эфир ямар изомер вэ?",
+            "opts": [
+              "Функциональ бүлгийн изомер",
+              "Байрлалын"
+            ],
+            "correct": 0,
+            "explain": "–OH vs –O–."
+          },
+          {
+            "q": "2-метилбутан ба Пентан ямар изомер вэ?",
+            "opts": [
+              "Функциональ бүлгийн",
+              "Байгууллын (гинжний) изомер"
+            ],
+            "correct": 1,
+            "explain": "Хоёулаа алкан."
+          },
+          {
+            "q": "Бутаны хүчил ба Этилэтаноат (хоёулаа C₄H₈O₂) ямар изомер вэ?",
+            "opts": [
+              "Функциональ бүлгийн изомер",
+              "Гинжний"
+            ],
+            "correct": 0,
+            "explain": "–COOH vs –COO–."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "5. [9.5.1.1 • Сонгох] Үл мэдэгдэх органик нэгдлийн бөмбөлөг-иштэй загварыг задлахад: 4 хар C, 8 цагаан H, 2 улаан O гарсан бөгөөд бүх C–C холбоо дан, нэг C нь (=O) ба (–OH) бүлэгтэй, нөгөө нэг C нь салбарлаж 2-р C дээр залгагдсан байв. Энэ ямар нэгдэл вэ?",
+        "options": [
+          "2-метилпропан-1-ол",
+          "2-метилпропаны хүчил: CH₃–CH(CH₃)–COOH",
+          "Бутаны хүчил: CH₃–CH₂–CH₂–COOH (салбарлаагүй!)",
+          "Бут-1-ен"
+        ],
+        "correct": 1,
+        "explain": "4 C, 8 H, 2 O + –COOH бүлэг + салбарласан бүтэц → 2-метилпропаны хүчил!",
+        "inlineTheory": {
+          "title": "Өгөгдлөөс бүтэц угсрах",
+          "content": "C₄H₈O₂ + –COOH + салбарласан = <b>2-метилпропаны хүчил</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв салбарлаагүй шулуун байсан бол ямар хүчил байх байсан бэ?",
+            "opts": [
+              "Пропаны хүчил",
+              "Бутаны хүчил"
+            ],
+            "correct": 1,
+            "explain": "CH₃CH₂CH₂COOH."
+          },
+          {
+            "q": "Энэ нэгдлийн функциональ бүлгийн изомер нь юу байж болох вэ?",
+            "opts": [
+              "Бутан",
+              "Этилэтаноат (CH₃COOC₂H₅) эсвэл Метилпропаноат"
+            ],
+            "correct": 1,
+            "explain": "Нийлмэл эфир."
+          },
+          {
+            "q": "2-метилпропаны хүчилд устөрөгчийн холбоо үүсэх үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, –COOH бүлэгтэй тул"
+            ],
+            "correct": 1,
+            "explain": "Карбон хүчил."
+          },
+          {
+            "q": "Энэ нэгдлийн уусмал индикатор (лакмус)-ыг ямар өнгөтэй болгох вэ?",
+            "opts": [
+              "Улаан (хүчиллэг орчин)",
+              "Хөх"
+            ],
+            "correct": 0,
+            "explain": "Карбон хүчил."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "6. [9.5.1.1 • Сонгох] Зарим сурагч `CH₃–CH₂–CH(CH₃)–CH₃` нэгдлийг «3-метилбутан» гэж нэрлэжээ. Олон улсын IUPAC нэршлийн дүрмээр ЗӨВ нэр ба шалтгаан аль нь вэ?",
+        "options": [
+          "3-метилбутан зөв",
+          "2-этилпропан",
+          "Пентан (учир нь 5 C)",
+          "2-метилбутан — салаанд хамгийн ОЙР баруун талаас нь дугаарлах ёстой (2 < 3)"
+        ],
+        "correct": 3,
+        "explain": "Баруун үзүүрээс эхлэн дугаарлахад CH₃ салаа 2-р C дээр оршино (2 < 3). Мөн «2-этилпропан» гэж нэрлэхгүй учир нь хамгийн урт гинж 4 C (бутан) байна!",
+        "inlineTheory": {
+          "title": "IUPAC нэршлийн 2 алтан дүрэм",
+          "content": "1. Хамгийн урт тасралтгүй C гинжийг ол.<br>2. Салаанд хамгийн <b>ойр талаас (бага дугаар)</b> дугаарла!"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад «2-этилпропан» гэдэг нэр буруу вэ?",
+            "opts": [
+              "Этил (2 C) салааг тоолвол хамгийн урт гинж нь 3 биш 4 C (бутан) болдог тул",
+              "Этил байдаггүй тул"
+            ],
+            "correct": 0,
+            "explain": "Урт гинжний дүрэм."
+          },
+          {
+            "q": "2-метилбутаны молекул томьёо юу вэ?",
+            "opts": [
+              "C₅H₁₂",
+              "C₄H₁₀"
+            ],
+            "correct": 0,
+            "explain": "4 + 1 = 5 C."
+          },
+          {
+            "q": "Хэрэв 2-р C дээр ХОЁР ширхэг метил салаа байвал (3 C гинжин дээр) яаж нэрлэх вэ?",
+            "opts": [
+              "2,2-диметилпропан",
+              "2-метилпропан"
+            ],
+            "correct": 0,
+            "explain": "Хоёр салааны байрлалыг давхар заана: 2,2-ди..."
+          },
+          {
+            "q": "CH₂=CH–CH₂–CH₃-ийг яагаад бут-3-ен гэж нэрлэдэггүй вэ?",
+            "opts": [
+              "Давхар холбоонд ойр зүүн талаас дугаарлахад бут-1-ен болдог тул",
+              "Буруу биш"
+            ],
+            "correct": 0,
+            "explain": "1 < 3."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "7. [9.5.1.1 • Сонгох] Гурван өөр саванд `C₄H₁₀O` томьёотой 3 изомер байна: А (буцлах цэг +118 °C, Na-тай H₂ гаргана), Б (буцлах цэг +82 °C, Na-тай H₂ гаргана), В (буцлах цэг +34.6 °C, Na-тай урвалд орохгүй). Эдгээр нь ямар бодисууд вэ?",
+        "options": [
+          "А: Диэтилийн эфир; В: Бутан-1-ол",
+          "А: Бутан-1-ол (шулуун спирт); Б: 2-метилпропан-2-ол (салбарласан спирт); В: Диэтилийн эфир (эфир)",
+          "Гурвуулаа алкан",
+          "А: Бутаны хүчил; Б: Бутен; В: Бутан"
+        ],
+        "correct": 1,
+        "explain": "Na-тай H₂ гаргадаг нь спирт (–OH), гаргадаггүй нь эфир (В: +34.6 °C). Хоёр спиртийн шулуун нь салбарласанаас өндөр буцална (+118° > +82°).",
+        "inlineTheory": {
+          "title": "Изомерыг туршилт + T_б-ээр таних",
+          "content": "• Na + H₂↑ → <b>Спирт</b> (Шулуун +118° > Салбар +82°)<br>• Na урвалгүй → <b>Эфир</b> (+34.6°)"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад В бодис (диэтилийн эфир) натритай урвалд ороогүй вэ?",
+            "opts": [
+              "–OH бүлэг байхгүй (–O– гүүртэй) тул",
+              "Металл тул"
+            ],
+            "correct": 0,
+            "explain": "Спирт л –OH-ийн устөрөгчөөр Na-тай урвалдана."
+          },
+          {
+            "q": "А (+118 °C) ба Б (+82 °C) хоёр яагаад өөр температурт буцалсан бэ?",
+            "opts": [
+              "А илүү хүнд тул",
+              "А шулуун гинжтэй тул молекулууд илүү сайн таталцдаг, Б бөөрөнхий салбарласан"
+            ],
+            "correct": 1,
+            "explain": "Молекул масс ижил (74), бүтэц өөр!"
+          },
+          {
+            "q": "Эдгээр 3 бодис бүгд ижил C₄H₁₀O томьёотой юу?",
+            "opts": [
+              "Үгүй",
+              "Тийм"
+            ],
+            "correct": 1,
+            "explain": "Бүгд C₄H₁₀O."
+          },
+          {
+            "q": "Өрөөний 20 °C-т эдгээр 3 бодис бүгд шингэн байх уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм (20 °C нь 34.6°, 82°, 118°-аас бага)"
+            ],
+            "correct": 1,
+            "explain": "Диэтилийн эфир гарт амархан уурших шингэн."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "9.5.1.1",
+        "type": "mcq",
+        "text": "8. [9.5.1.1 • Сонгох] Сурагч `C₂H₄Cl₂` (дихлорэтан) томьёоны изомеруудыг бичээд 2 изомер олжээ. Тэдгээрийн зөв хураангуй томьёо ба нэр аль нь вэ?",
+        "options": [
+          "1,1-дихлорэтан ба 2,2-дихлорэтан (ижил!)",
+          "Зөвхөн 1 изомер бий",
+          "Дихлорэтен ба Дихлорэтан",
+          "1,1-дихлорэтан (CHCl₂–CH₃) ба 1,2-дихлорэтан (CH₂Cl–CH₂Cl)"
+        ],
+        "correct": 3,
+        "explain": "Хоёр Cl атомыг нэг C дээр (1,1-) эсвэл хоёр өөр C дээр (1,2-) байрлуулах гэсэн 2 байрлалын изомер бий. 2,2-дихлорэтан нь нөгөө талаас нь тоолоход 1,1-тэй яг ижил.",
+        "inlineTheory": {
+          "title": "Халсан алканы байрлалын изомер",
+          "content": "• 2 Cl нэг C дээр: <b>1,1-дихлорэтан</b><br>• 2 Cl хоёр C дээр: <b>1,2-дихлорэтан</b>"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад 2,2-дихлорэтан нь шинэ изомер биш вэ?",
+            "opts": [
+              "Зөвхөн эргүүлж харсан 1,1-дихлорэтан учраас",
+              "Томьёо өөр тул"
+            ],
+            "correct": 0,
+            "explain": "Бага дугаар сонгоно."
+          },
+          {
+            "q": "1,2-дихлорэтан молекулд нийт хэдэн атом байна вэ?",
+            "opts": [
+              "6",
+              "8 (2 C + 4 H + 2 Cl)"
+            ],
+            "correct": 1,
+            "explain": "2+4+2 = 8."
+          },
+          {
+            "q": "Этен дээр хлор (CH₂=CH₂ + Cl₂) нэгдэхэд аль изомер үүсэх вэ?",
+            "opts": [
+              "1,1-дихлорэтан",
+              "1,2-дихлорэтан (давхар холбооны 2 C дээр тус бүр 1 Cl орно)"
+            ],
+            "correct": 1,
+            "explain": "Алкены нэгдэх урвал."
+          },
+          {
+            "q": "Энэ хоёр изомер ямар төрөлд хамаарах вэ?",
+            "opts": [
+              "Байрлалын (байгууллын) изомер",
+              "Функциональ бүлгийн"
+            ],
+            "correct": 0,
+            "explain": "Хлорын байрлал өөр."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "9. [9.5.1.2 • Сонгох] Хүснэгтэд шулуун алкануудын буцлах цэгийг өгчээ: C₃ (-42 °C), C₄ (-0.5 °C), C₅ (+36 °C), C₆ (+69 °C), C₇ (+98 °C), C₈ (+126 °C). Танд өгөгдсөн X алкан нь **+151 °C** температурт буцалдаг бол X хэдэн нүүрстөрөгчийн атомтай вэ?",
+        "options": [
+          "C₉H₂₀ (Нонан — 9 нүүрстөрөгчийн атом, 126 + ~25 = 151 °C)",
+          "C₁₂H₂₆ (Додекан)",
+          "C₆H₁₄ (Гексан)",
+          "C₈H₁₈ (Октан)"
+        ],
+        "correct": 0,
+        "explain": "График/хүснэгтийн өсөлтийн алхмаас харахад C₇ (+98) → C₈ (+126, +28 °C) → C₉ (~+151 °C, +25 °C) буюу 9 нүүрстөрөгчтэй нонан (C₉H₂₀) байна.",
+        "inlineTheory": {
+          "title": "Физик шинжээс C тоо таамаглах",
+          "content": "Гомологи эгнээний зөрүүг (<b>ΔT ≈ +25..30 °C</b>) ашиглан буцлах цэгээр C-ийн тоог яг таамаглаж болно!"
+        },
+        "remediation": [
+          {
+            "q": "9 нүүрстөрөгчтэй шулуун алканы (нонан) молекул томьёо юу вэ?",
+            "opts": [
+              "C₉H₂₀ (2×9 + 2 = 20)",
+              "C₉H₁₈"
+            ],
+            "correct": 0,
+            "explain": "CₙH₂ₙ₊₂."
+          },
+          {
+            "q": "Хэрэв Y алкан нь 20 °C-т хий биш, 36 °C-аас 69 °C-ийн хооронд биш харин +68.7 °C буцалдаг бол хэдэн C-тэй вэ?",
+            "opts": [
+              "6 C (Гексан, C₆H₁₄)",
+              "4 C"
+            ],
+            "correct": 0,
+            "explain": "C₆ = +69 °C."
+          },
+          {
+            "q": "C₉H₂₀ (нонан)-ийн молекул масс хэд вэ?",
+            "opts": [
+              "114",
+              "128 (9×12 + 20)"
+            ],
+            "correct": 1,
+            "explain": "14×9 + 2 = 128."
+          },
+          {
+            "q": "Нонан нь тасалгааны 20 °C-т ямар төлөвтэй байх вэ?",
+            "opts": [
+              "Хий",
+              "Шингэн"
+            ],
+            "correct": 1,
+            "explain": "20 < 151."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "9.5.1.2",
+        "type": "fill",
+        "text": "10. [9.5.1.2 • Нөхөх] Хүснэгтийн физик шинж чанарт үндэслэн үл мэдэгдэх спирт ба алканы нүүрстөрөгчийн тоог таамаглана уу.\n(Шингэн спирт: C₁ 65°C, C₂ 78°C, C₃ 97°C, C₄ 118°C; Алкан: C₃ -42°C, C₄ -0.5°C, C₅ +36°C)",
+        "segments": [
+          "1) Үл мэдэгдэх шулуун спирт X нь **138 °C**-т буцалдаг бөгөөд усанд маш муу уусдаг → X нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "2 C атомтай (Этанол)",
+              "3 C атомтай",
+              "5 C атомтай (Пентан-1-ол)"
+            ],
+            "correct": "5 C атомтай (Пентан-1-ол)"
+          },
+          ".<br>2) Үл мэдэгдэх шулуун алкан Y нь **-18 °C**-т хий төлөвт, харин **-45 °C**-т шингэн төлөвт байдаг (T_б = -42 °C) → Y нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "3 C атомтай (Пропан)",
+              "5 C атомтай (Пентан)",
+              "1 C атомтай (Метан)"
+            ],
+            "correct": "3 C атомтай (Пропан)"
+          },
+          ".<br>3) Үл мэдэгдэх карбон хүчил Z нь **164 °C**-т буцалдаг (C₂ 118°, C₃ 141°) → Z нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "2 C атомтай",
+              "4 C атомтай (Бутаны хүчил)",
+              "1 C атомтай"
+            ],
+            "correct": "4 C атомтай (Бутаны хүчил)"
+          },
+          "."
+        ],
+        "explain": "Өгөгдсөн гомологийн буцлах цэгийн алхамд үндэслэн: 118 + 20 = 138° (C₅ спирт); -42° (C₃ алкан); 141 + 23 = 164° (C₄ хүчил).",
+        "inlineTheory": {
+          "title": "Экстраполяци буюу Хандлагаар олох",
+          "content": "Дараалсан 2–3 гишүүний алхмыг (ΔT) хараад дараагийн C тоог алдаагүй тооцоолно."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв спиртийн буцлах цэг ~157 °C байвал хэдэн C атомтай спирт байх вэ?",
+            "opts": [
+              "3 C",
+              "6 C (Гексан-1-ол: 138 + 19)"
+            ],
+            "correct": 1,
+            "explain": "C₅-ийн дараагийнх C₆."
+          },
+          {
+            "q": "Пропан (-42 °C) ба Бутан (-0.5 °C)-ийн дунд -20 °C-т аль нь шингэн, аль нь хий байх вэ?",
+            "opts": [
+              "Бутан (-0.5 °C) шингэрсэн, Пропан (-42 °C) хий хэвээр!",
+              "Хоёулаа хий"
+            ],
+            "correct": 0,
+            "explain": "-20 < -0.5 (шингэн), -20 > -42 (хий)."
+          },
+          {
+            "q": "Метаны хүчил (101 °C) ба Этаны хүчил (118 °C)-ийн алинд нь хайлах цэг +16.6 °C байдаг вэ?",
+            "opts": [
+              "Метаны хүчил (8.4 °C)",
+              "Этаны хүчил (мөсөн цууны хүчил)"
+            ],
+            "correct": 1,
+            "explain": "CH₃COOH +16.6 °C-т хөлдөнө."
+          },
+          {
+            "q": "Карбон хүчилд C тоо өсөхөд буцлах цэг яагаад спиртээсээ ч өндөр явдаг вэ?",
+            "opts": [
+              "Хос устөрөгчийн холбоо ба их молекул масстай тул",
+              "Жижиг тул"
+            ],
+            "correct": 0,
+            "explain": "–COOH бүлэг маш хүчтэй таталцалтай."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "11. [9.5.1.2 • Сонгох] Үл мэдэгдэх алкен G нь 20 °C-т ШИНГЭН төлөвт оршдог бөгөөд буцлах цэг нь **+30 °C**, молекул масс нь **M = 70** байна. G-ийн нүүрстөрөгчийн тоо ба томьёог тогтооно уу.",
+        "options": [
+          "n = 6 (Гексен, C₆H₁₂, M=84)",
+          "n = 5 (Пентен, C₅H₁₀)",
+          "n = 4 (Бутен, C₄H₈, M=56, хий)",
+          "n = 3 (Пропен, C₃H₆, M=42, хий)"
+        ],
+        "correct": 1,
+        "explain": "Алкены томьёо CₙH₂ₙ → M = 14n = 70 → n = 5 (C₅H₁₀, Пентен). 30 °C > 20 °C тул шингэн төлөвтэй байх нөхцөлтэй бүрэн тохирно.",
+        "inlineTheory": {
+          "title": "Масс + Төлөвөөр таамаглах",
+          "content": "Алкен: <b>M = 14n</b> → 70/14 = <b>5 (Пентен)</b>, T_б = +30 °C (шингэн)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв G-ийн масс M = 84 байсан бол хэдэн C атомтай алкен байх байсан бэ?",
+            "opts": [
+              "5",
+              "6 (Гексен, C₆H₁₂: 84/14=6)"
+            ],
+            "correct": 1,
+            "explain": "14 × 6 = 84."
+          },
+          {
+            "q": "Пентен (C₅H₁₀) нь Пентан (C₅H₁₂, +36 °C)-аас арай бага (+30 °C) буцалдаг нь яагаад вэ?",
+            "opts": [
+              "Масс нь 2-оор бага (70 vs 72) тул",
+              "Металл тул"
+            ],
+            "correct": 0,
+            "explain": "Бага масс = бага T_б."
+          },
+          {
+            "q": "Пентен-1 ба Пентен-2-оос гадна C₅H₁₀ томьёотой циклоалкан нэрлэнэ үү.",
+            "opts": [
+              "Циклопентан",
+              "Циклопропан"
+            ],
+            "correct": 0,
+            "explain": "5 C цагираг."
+          },
+          {
+            "q": "Пентенд бромын ус дусаавал ямар урвал явагдах вэ?",
+            "opts": [
+              "Урвалгүй",
+              "C₅H₁₀ + Br₂ → C₅H₁₀Br₂ (өнгөгүйжинэ)"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбоо бром нэгдүүлнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "12. [9.5.1.2 • Сонгох] Үл мэдэгдэх спиртийн гомологийг шатаахад 1 молекул спиртээс 4 молекул CO₂ ба 5 молекул H₂O үүсэв. Мөн уг спирт усанд муу уусаж +118 °C-т буцалдаг. Уг спирт хэдэн нүүрстөрөгчтэй вэ?",
+        "options": [
+          "4 нүүрстөрөгчтэй (Бутан-1-ол, C₄H₉OH)",
+          "2 нүүрстөрөгчтэй (Этанол)",
+          "3 нүүрстөрөгчтэй (Пропанол)",
+          "5 нүүрстөрөгчтэй (Пентанол)"
+        ],
+        "correct": 0,
+        "explain": "1 молекул спирт бүрэн шатахад 4 CO₂ гаргасан тул яг 4 C атомтай; 5 H₂O = 10 H атомтой (C₄H₉OH = C₄H₁₀O, T_б = 118 °C).",
+        "inlineTheory": {
+          "title": "Шаталтын бүтээгдэхүүнээр C тоо олох",
+          "content": "1 моль бодис шатаад <b>x моль CO₂</b> өгвөл уг бодис <b>x ширхэг C</b> атомтай!"
+        },
+        "remediation": [
+          {
+            "q": "C₄H₉OH + 6O₂ → 4CO₂ + 5H₂O тэгшитгэлд зүүн талд хэдэн H атом байна вэ?",
+            "opts": [
+              "8",
+              "10 (5 × 2 = 10)"
+            ],
+            "correct": 1,
+            "explain": "9 + 1 = 10."
+          },
+          {
+            "q": "Хэрэв 1 моль алкан шатаад 3 моль CO₂, 4 моль H₂O өгсөн бол ямар алкан бэ?",
+            "opts": [
+              "Бутан",
+              "Пропан (C₃H₈)"
+            ],
+            "correct": 1,
+            "explain": "3 C, 8 H."
+          },
+          {
+            "q": "118 °C буцлах цэг нь Бутан-1-олтой таарч байна уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, яг Бутан-1-олын буцлах цэг"
+            ],
+            "correct": 1,
+            "explain": "Бүрэн нийцнэ."
+          },
+          {
+            "q": "Бутан-1-ол усанд яагаад этанол шиг хязгааргүй уусдаггүй вэ?",
+            "opts": [
+              "О-гүй тул",
+              "4 C урт туйлгүй сүүлтэй тул"
+            ],
+            "correct": 1,
+            "explain": "Сүүлний урт нөлөөлнө."
+          }
+        ]
+      },
+      {
+        "id": "IV_13",
+        "criterion": "9.5.1.2",
+        "type": "match",
+        "text": "13. [9.5.1.2 • Харгалзуулах] Физик шинжийн 4 өгөгдлөөс тухайн нэгдлийн нүүрстөрөгчийн тоо ба нэрийг таамаглан харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Алкан: Хий, хамгийн хөнгөн (M=16), T_б = -161 °C",
+            "right": "C₁ — Метан (CH₄)"
+          },
+          {
+            "left": "Алкен: Хий, M=28, жимс боловсруулдаг, T_б = -104 °C",
+            "right": "C₂ — Этен (C₂H₄)"
+          },
+          {
+            "left": "Спирт: Шингэн, M=46, усанд бүрэн уусна, T_б = +78 °C",
+            "right": "C₂ — Этанол (C₂H₅OH)"
+          },
+          {
+            "left": "Алкан: Шингэн, M=72, T_б = +36 °C (хамгийн жижиг шингэн алкан)",
+            "right": "C₅ — Пентан (C₅H₁₂)"
+          }
+        ],
+        "explain": "Нүүрстөрөгчийн тоо ба функциональ бүлгийг физик тогтмолоос (M, T_б, төлөв) шууд сэргээн тодорхойлно.",
+        "inlineTheory": {
+          "title": "Физик паспортоор таних",
+          "content": "Бодис бүр өөрийн M ба T_б гэсэн «паспорт»-той."
+        },
+        "remediation": [
+          {
+            "q": "Улаан лооль, гадил жимсийг түүхийгээр нь тээвэрлээд дэлгүүрт боловсруулахад ямар хий ашигладаг вэ?",
+            "opts": [
+              "Этен (C₂H₄ — ургамлын боловсрох даавар)",
+              "Метан"
+            ],
+            "correct": 0,
+            "explain": "Этен жимсийг болгодог."
+          },
+          {
+            "q": "Хамгийн жижиг тасалгаанд шингэн алкан хэдэн C-тэй вэ?",
+            "opts": [
+              "4 C",
+              "5 C (Пентан, +36 °C)"
+            ],
+            "correct": 1,
+            "explain": "Бутан (-0.5 °C) бол хий."
+          },
+          {
+            "q": "Этанол ба уснаас ялгаатай нь этен усанд уусах уу?",
+            "opts": [
+              "Бараг уусахгүй (туйлгүй хий)",
+              "Сайн уусна"
+            ],
+            "correct": 0,
+            "explain": "Туйлгүй молекул."
+          },
+          {
+            "q": "Метан (M=16) агаараас (M_дундаж ≈ 29) хөнгөн үү, хүнд үү?",
+            "opts": [
+              "Хөнгөн (дээш дэгдэнэ)",
+              "Хүнд"
+            ],
+            "correct": 0,
+            "explain": "16 < 29."
+          }
+        ]
+      },
+      {
+        "id": "IV_14",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "14. [9.5.1.2 • Сонгох] Үл мэдэгдэх шулуун алкан `Z` нь 20 °C-т **хатуу (лаа шиг)** төлөвт оршдог, нягт нь 0.80 г/см³, буцлах цэг нь **> 340 °C** байна. `Z`-ийн нүүрстөрөгчийн атомын тоо ямар байх боломжтой вэ?",
+        "options": [
+          "1–4 нүүрстөрөгчтэй (хий)",
+          "20-оос олон нүүрстөрөгчийн атомтай (жишээ нь C₂₀H₄₂ – C₃₀H₆₂ парафин)",
+          "2 нүүрстөрөгчтэй (этан)",
+          "5–8 нүүрстөрөгчтэй (хөнгөн шингэн)"
+        ],
+        "correct": 1,
+        "explain": "Алканууд C₁–C₄ хий, C₅–C₁₆ шингэн, харин C₁₇–C₂₀-оос дээш урт гинж нь 20 °C-т хатуу лаа (парафин) болдог.",
+        "inlineTheory": {
+          "title": "Хатуу алканы босго",
+          "content": "<b>n ≥ 17–20</b> үед алкан тасалгааны температурт хатуу лаа төлөвт оршино."
+        },
+        "remediation": [
+          {
+            "q": "Лааг асаахад эхлээд юу болдог вэ?",
+            "opts": [
+              "Шууд хөлдөнө",
+              "Хатуу парафин хайлж шингэн болоод, ууршиж шатна"
+            ],
+            "correct": 1,
+            "explain": "Хайлах цэг ~50–60 °C."
+          },
+          {
+            "q": "Яагаад парафин (C₂₅H₅₂) уснаас хөнгөн (0.8–0.9 г/см³) байдаг вэ?",
+            "opts": [
+              "C ба H нь хөнгөн атомууд бөгөөд гинжнүүдийн хооронд сул зай их",
+              "Хий тул"
+            ],
+            "correct": 0,
+            "explain": "Бүх алкан уснаас хөнгөн."
+          },
+          {
+            "q": "Хэрэв Z нь дутуу шатвал ямар бодис үүсэх вэ?",
+            "opts": [
+              "Хар хөө (C) болон угаарын хий (CO)",
+              "Зөвхөн хүчилтөрөгч"
+            ],
+            "correct": 0,
+            "explain": "Урт гинжит нүүрсустөрөгч дутуу шатахад хөө их гарна."
+          },
+          {
+            "q": "C₂₀H₄₂ молекулд хэдэн устөрөгчийн атом байгаа вэ?",
+            "opts": [
+              "42 (2×20 + 2)",
+              "40"
+            ],
+            "correct": 0,
+            "explain": "CₙH₂ₙ₊₂."
+          }
+        ]
+      },
+      {
+        "id": "IV_15",
+        "criterion": "9.5.1.2",
+        "type": "mcq",
+        "text": "15. [9.5.1.2 • Сонгох] Үнэлгээний нэгж 5 (Органик хими)-ийн нэгдсэн дүгнэлт: Органик нэгдлийн НЭРШИЛ, БҮТЭЦ (Изомер), ГОМОЛОГИ ба ФИЗИК ШИНЖИЙГ холбосон зөв дүгнэлт аль нь вэ?",
+        "options": [
+          "Гомологи эгнээнд гишүүд C₂H₄ бүлгээр ялгагддаг",
+          "Изомерууд өөр өөр молекул томьёотой байдаг",
+          "Функциональ бүлэг нь гомологи эгнээ ба химийн шинжийг тодорхойлдог; C-ийн тоо ба салбарлалт (изомер) нь молекул масс, таталцал ба физик шинжийг (буцлах цэг, төлөв, уусах чанар) тодорхойлдог",
+          "Бүх органик нэгдэл ижил буцлах цэгтэй"
+        ],
+        "correct": 2,
+        "explain": "Органик химийн суурь: Функциональ бүлэг = анги & химийн шинж; –CH₂– гомологийн өсөлт & изомерийн бүтэц = физик шинж.",
+        "inlineTheory": {
+          "title": "9.5.1 — Органик химийн луужин",
+          "content": "• <b>Язгуур (C₁–C₄):</b> мет, эт, проп, бут<br>• <b>Анги:</b> -ан, -ен, -ол, -ы хүчил<br>• <b>Гомологи:</b> +CH₂ (M+14)<br>• <b>Изомер:</b> Ижил томьёо, өөр бүтэц!"
+        },
+        "remediation": [
+          {
+            "q": "9-р ангид үзсэн 4 органик ангийн нэрийг хэлнэ үү.",
+            "opts": [
+              "Алкан, Алкен, Спирт, Карбон хүчил",
+              "Давс, Оксид, Металл, Инерт"
+            ],
+            "correct": 0,
+            "explain": "4 үндсэн анги."
+          },
+          {
+            "q": "Гомологи эгнээний хөрш гишүүд юугаараа ялгаатай вэ?",
+            "opts": [
+              "Нэг –CH₂– бүлгээр (M = 14)",
+              "Нэг O атомаар"
+            ],
+            "correct": 0,
+            "explain": "Гомологийн ялгавар CH₂."
+          },
+          {
+            "q": "Нүүрстөрөгчийн атом органик нэгдэлд үргэлж хэдэн валенттай байдаг вэ?",
+            "opts": [
+              "II валент",
+              "IV валент (4 холбоо)"
+            ],
+            "correct": 1,
+            "explain": "4 ковалент холбоо."
+          },
+          {
+            "q": "9-р ангийн химийн бүх 5 үнэлгээний нэгжийг (9.1–9.5) амжилттай судалж дууслаа!",
+            "opts": [
+              "Органик химийг бүрэн эзэмшлээ",
+              "Дахин харна"
+            ],
+            "correct": 0,
+            "explain": "Баяр хүргэе!"
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "9-р анги: Органик хими (Үнэлгээний нэгж 5)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 60`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 60`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 60) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 15 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+
+
+const ORG_DB = {
+  alkane: {
+    1: {n:"Метан", f:"CH₄", c:"CH₄", m:16, tb:"-161 °C (Хий)"},
+    2: {n:"Этан", f:"C₂H₆", c:"CH₃–CH₃", m:30, tb:"-89 °C (Хий)"},
+    3: {n:"Пропан", f:"C₃H₈", c:"CH₃–CH₂–CH₃", m:44, tb:"-42 °C (Хий)"},
+    4: {n:"Бутан", f:"C₄H₁₀", c:"CH₃–CH₂–CH₂–CH₃", m:58, tb:"-0.5 °C (Хий)"}
+  },
+  alkene: {
+    1: {n:"Байхгүй!", f:"—", c:"Давхар холбоонд дор хаяж 2 C хэрэгтэй!", m:0, tb:"—"},
+    2: {n:"Этен", f:"C₂H₄", c:"CH₂=CH₂", m:28, tb:"-104 °C (Хий)"},
+    3: {n:"Пропен", f:"C₃H₆", c:"CH₂=CH–CH₃", m:42, tb:"-47 °C (Хий)"},
+    4: {n:"Бут-1-ен", f:"C₄H₈", c:"CH₂=CH–CH₂–CH₃", m:56, tb:"-6 °C (Хий)"}
+  },
+  alcohol: {
+    1: {n:"Метанол", f:"CH₃OH", c:"CH₃–OH", m:32, tb:"+65 °C (Шингэн)"},
+    2: {n:"Этанол", f:"C₂H₅OH", c:"CH₃–CH₂–OH", m:46, tb:"+78 °C (Шингэн)"},
+    3: {n:"Пропан-1-ол", f:"C₃H₇OH", c:"CH₃–CH₂–CH₂–OH", m:60, tb:"+97 °C (Шингэн)"},
+    4: {n:"Бутан-1-ол", f:"C₄H₉OH", c:"CH₃–CH₂–CH₂–CH₂–OH", m:74, tb:"+118 °C (Шингэн)"}
+  },
+  acid: {
+    1: {n:"Метаны хүчил", f:"HCOOH", c:"H–COOH", m:46, tb:"+101 °C (Шингэн)"},
+    2: {n:"Этаны хүчил", f:"CH₃COOH", c:"CH₃–COOH", m:60, tb:"+118 °C (Шингэн)"},
+    3: {n:"Пропаны хүчил", f:"C₂H₅COOH", c:"CH₃–CH₂–COOH", m:74, tb:"+141 °C (Шингэн)"},
+    4: {n:"Бутаны хүчил", f:"C₃H₇COOH", c:"CH₃–CH₂–CH₂–COOH", m:88, tb:"+164 °C (Шингэн)"}
+  }
+};
+
+function runG96Lab1() {
+  const cls = document.getElementById('g96l1-cls').value;
+  const c = Number(document.getElementById('g96l1-c').value);
+  const d = ORG_DB[cls][c];
+  let svg = `<svg viewBox="0 0 260 90" class="w-full bg-slate-800 rounded-xl p-1">`;
+  if (d.m === 0) {
+    svg += `<text x="130" y="50" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="bold">C₁ Алкен байхгүй (C ≥ 2)</text>`;
+  } else {
+    for (let i = 0; i < c; i++) {
+      const x = 45 + i * 48;
+      if (i > 0) {
+        if (cls === 'alkene' && i === 1) {
+          svg += `<line x1="${x-48}" y1="42" x2="${x}" y2="42" stroke="#fbbf24" stroke-width="2.5"/><line x1="${x-48}" y1="48" x2="${x}" y2="48" stroke="#fbbf24" stroke-width="2.5"/>`;
+        } else {
+          svg += `<line x1="${x-48}" y1="45" x2="${x}" y2="45" stroke="#94a3b8" stroke-width="3"/>`;
+        }
+      }
+      svg += `<circle cx="${x}" cy="45" r="12" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/><text x="${x}" y="49" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">C</text>`;
+    }
+    if (cls === 'alcohol') {
+      const ox = 45 + c * 48 - 6;
+      svg += `<line x1="${ox-42}" y1="45" x2="${ox}" y2="45" stroke="#94a3b8" stroke-width="3"/><circle cx="${ox}" cy="45" r="11" fill="#ef4444"/><text x="${ox}" y="49" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">OH</text>`;
+    } else if (cls === 'acid') {
+      const cx = 45 + (c-1)*48;
+      svg += `<line x1="${cx}" y1="33" x2="${cx}" y2="16" stroke="#ef4444" stroke-width="3"/><circle cx="${cx}" cy="13" r="8" fill="#ef4444"/><text x="${cx}" y="16" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">O</text>`;
+      svg += `<line x1="${cx+12}" y1="45" x2="${cx+34}" y2="45" stroke="#94a3b8" stroke-width="3"/><circle cx="${cx+40}" cy="45" r="10" fill="#ef4444"/><text x="${cx+40}" y="48" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">OH</text>`;
+    }
+  }
+  svg += `</svg>`;
+  document.getElementById('g96l1-out').innerHTML = `
+    <div class="space-y-1.5 text-xs sm:text-sm">
+      <div class="font-extrabold text-sky-300 text-base">${d.n} (${d.f})</div>
+      <div>• <b>Хураангуй томьёо:</b> <span class="font-mono text-amber-300">${d.c}</span></div>
+      <div>• <b>Молекул масс:</b> ${d.m || '—'} &nbsp;|&nbsp; <b>Буцлах цэг:</b> ${d.tb}</div>
+    </div>
+    ${svg}
+  `;
+}
+
+const G96L2 = {
+  c4h10: "<b>C₄H₁₀ — Байгууллын (гинжний) изомер:</b><br>1) <b>Бутан:</b> CH₃–CH₂–CH₂–CH₃ (шулуун, T_б = -0.5 °C)<br>2) <b>2-метилпропан:</b> CH₃–CH(CH₃)–CH₃ (салбарласан, T_б = -11.7 °C)",
+  c3h7oh: "<b>C₃H₈O — Байрлалын &amp; Функциональ изомер (3 ширхэг):</b><br>1) <b>Пропан-1-ол:</b> CH₃–CH₂–CH₂–OH (+97 °C)<br>2) <b>Пропан-2-ол:</b> CH₃–CH(OH)–CH₃ (+82 °C)<br>3) <b>Метоксиэтан:</b> CH₃–O–CH₂–CH₃ (+7.4 °C, эфир)",
+  c2h6o: "<b>C₂H₆O — Функциональ бүлгийн изомер:</b><br>1) <b>Этанол:</b> CH₃–CH₂–OH (+78 °C шингэн, усанд уусна, Na-тай H₂↑)<br>2) <b>Диметилийн эфир:</b> CH₃–O–CH₃ (-24 °C хий, устөрөгчийн холбоогүй)",
+  c3h6o2: "<b>C₃H₆O₂ — Хүчил ба Нийлмэл эфир изомер:</b><br>1) <b>Пропаны хүчил:</b> CH₃–CH₂–COOH (+141 °C, хүчиллэг)<br>2) <b>Метилэтаноат:</b> CH₃–COO–CH₃ (+57 °C, саармаг, анхилуун үнэртэй)<br>3) <b>Этилметаноат:</b> H–COO–CH₂–CH₃ (+54 °C)"
+};
+function runG96Lab2(k) {
+  document.querySelectorAll('.g96l2-btn').forEach(b => b.className = 'g96l2-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('g96l2-' + k);
+  if (a) a.className = 'g96l2-btn px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold';
+  document.getElementById('g96l2-out').innerHTML = G96L2[k] || '';
+}
+
+const G96L3 = {
+  alkane: "<div class='font-extrabold text-emerald-300'>⛽ Алканы эгнээ: ΔM = +14 (CH₂) бүрээр буцлах цэг өснө</div><div>CH₄ (-161 °C, хий) → C₂H₆ (-89 °C, хий) → C₃H₈ (-42 °C, хий) → C₄H₁₀ (-0.5 °C, хий) → <b>C₅H₁₂ (+36 °C, шингэн)</b></div>",
+  alcohol: "<div class='font-extrabold text-sky-300'>🍷 Спиртийн эгнээ: Устөрөгчийн холбооны ачаар бүгд шингэн</div><div>CH₃OH (+65 °C) → C₂H₅OH (+78 °C) → C₃H₇OH (+97 °C) → C₄H₉OH (+118 °C)</div>",
+  acid: "<div class='font-extrabold text-rose-300'>🍋 Карбон хүчлийн эгнээ: Хос устөрөгчийн холбоотой</div><div>HCOOH (+101 °C) → CH₃COOH (+118 °C) → C₂H₅COOH (+141 °C) → C₃H₇COOH (+164 °C)</div>"
+};
+function runG96Lab3(k) {
+  document.querySelectorAll('.g96l3-btn').forEach(b => b.className = 'g96l3-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('g96l3-' + k);
+  if (a) a.className = 'g96l3-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold';
+  document.getElementById('g96l3-out').innerHTML = G96L3[k] || '';
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "9-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "9-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "9-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runG96Lab1(); runG96Lab2('c4h10'); runG96Lab3('alkane'); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

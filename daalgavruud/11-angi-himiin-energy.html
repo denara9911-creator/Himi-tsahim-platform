@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Химийн энерги ба Энтальпийн өөрчлөлт</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .lab-preset-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 5: Физик хими (Химийн энерги)</span>
+          <span>•</span>
+          <span>СҮД 11.4.1 (11.5а, 11.5б, 11.5в)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Экзотерм/Эндотерм, Калориметр (ΔH = mcΔT) ба Холбооны энерги
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🔥</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: ЭНЕРГИЙН ДИАГРАММ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Экзотерм ба Эндотермийн энергийн диаграмм
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.5а • ΔH-ийн тэмдэг (+ эсвэл -) яагаад эсрэг байдгийг диаграммаас хараарай</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setLab1Thermo('exo')" id="l1t-exo" class="lab-preset-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold border transition">🔥 Экзотерм (ΔH &lt; 0)</button>
+            <button type="button" onclick="setLab1Thermo('endo')" id="l1t-endo" class="lab-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">❄️ Эндотерм (ΔH &gt; 0)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="420" height="190" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm text-slate-700">
+            <div id="l1-thermo-desc" class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1.5 leading-relaxed"></div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs font-semibold">
+              🔑 <b>Санах арга:</b> Холбоо ТАСЛАХАД энерги шингээнэ (+), шинэ холбоо ҮҮСГЭХЭД энерги ялгарна (-).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: КАЛОРИМЕТР (Q = mcΔT) -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Калориметрийн туршилт (Q = m·c·ΔT ба ΔH = -Q/n)
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.5в • СҮД 11.4.1 • Усны масс ба шатсан этанолын массыг өөрчлөн ΔH°c-ийг бодоорой</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold shrink-0">c(ус) = 4.18 Ж/(г·°C)</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <canvas id="lab2-canvas" width="420" height="170" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between font-extrabold text-sky-300 mb-0.5">
+                  <span>💧 Усны масс (m):</span>
+                  <span id="l2-m-lbl">100 г</span>
+                </div>
+                <input type="range" id="l2-m-slider" min="50" max="250" step="50" value="100" oninput="updateLab2Cal()" class="w-full accent-sky-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-extrabold text-amber-300 mb-0.5">
+                  <span>🔥 Шатсан этанол (C₂H₅OH, M=46):</span>
+                  <span id="l2-eth-lbl">0.46 г (0.01 моль)</span>
+                </div>
+                <input type="range" id="l2-eth-slider" min="0.23" max="1.15" step="0.23" value="0.46" oninput="updateLab2Cal()" class="w-full accent-amber-400 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5">
+                <div class="text-xs font-bold text-amber-800">Температурын өсөлт (ΔT)</div>
+                <div id="l2-dt-val" class="text-xl font-extrabold text-amber-950 mt-1">+32.7 °C</div>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+                <div class="text-xs font-bold text-emerald-800">Ялгарсан дулаан (Q)</div>
+                <div id="l2-q-val" class="text-xl font-extrabold text-emerald-950 mt-1">13.67 кЖ</div>
+              </div>
+            </div>
+            <div id="l2-calc-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm font-mono text-slate-800 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: СТАНДАРТ ЭНТАЛЬПИЙН ТӨРЛҮҮД -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Стандарт энтальпийн 3 гол тодорхойлолт (298 K, 100 кПа)</h2>
+            <p class="text-xs text-slate-500">СЗ 11.5б • Аль тохиолдолд заавал "1 моль" байхыг сайн анхаараарай!</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-indigo-950">🏗️ Үүсэхийн стандарт энтальпи (ΔH°f)</div>
+            <p class="text-slate-700">Стандарт нөхцөлд <b>энгийн бодисуудаас 1 моль нэгдэл</b> үүсэх үеийн энтальпийн өөрчлөлт.<br/>Жишээ: C(хат) + O₂(хий) → <b>1</b> CO₂(хий)</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-rose-950">🔥 Шатахын стандарт энтальпи (ΔH°c)</div>
+            <p class="text-slate-700">Стандарт нөхцөлд <b>1 моль бодис</b> илүүдэл хүчилтөрөгчид бүрэн шатах үеийн энтальпи.<br/>Жишээ: <b>1</b> CH₄(хий) + 2O₂ → CO₂ + 2H₂O</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-emerald-950">⚖️ Саармагжихын энтальпи (ΔH°neut)</div>
+            <p class="text-slate-700">Хүчил ба суурь урвалд орж <b>1 моль ус (H₂O)</b> үүсэх үеийн энтальпи (хүчтэй хүчил/суурьт ≈ -57.3 кЖ/моль).<br/>Жишээ: H⁺ + OH⁻ → <b>1</b> H₂O(шин)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 4: ХОЛБООНЫ ЭНЕРГИ ТООЦООЛУУР -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Холбооны энергиэр ΔH тооцоолох машин</h2>
+              <p class="text-xs text-slate-500">ΔH = ΣE(тасарсан эх бодис) − ΣE(үүссэн бүтээгдэхүүн)</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setLab4BondE('hcl')" id="l4b-hcl" class="lab-preset-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold border transition">H₂ + Cl₂ → 2HCl</button>
+            <button type="button" onclick="setLab4BondE('ch4')" id="l4b-ch4" class="lab-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">CH₄ + 2O₂ → CO₂ + 2H₂O</button>
+          </div>
+        </div>
+        <div id="l4-bonde-box" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Экзотерм ба Эндотерм</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Стандарт энтальпийн төрөл</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Калориметр (ΔH = mcΔT)</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Холбооны энерги ба Гесс</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 12 ДААЛГАВАР
+              </span>
+              <button type="button" id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллах
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Буруу хариулсан ч онолыг уншаад нөхөх 4 асуултаар оноогоо бүрэн авах боломжтой!
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button type="button" onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Гүйцэтгэлийн түвшин бүрийн дүн (Түвшин бүр 12 оноо)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            48 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Экзотерм ба Эндотерм",
+      title: "ГТ I түвшин: Экзотерм ба Эндотерм урвал, Энергийн диаграмм",
+      criteria: "СЗ 11.5а • СҮД 11.4.1 (ГТ-I): Экзотерм ба эндотерм урвалыг энергийн өөрчлөлт (ΔH), температур ба диаграммаар ялгах.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Экзотерм урвалын үед дулаан хаашаа чиглэх ба ΔH-ийн тэмдэг ямар байдаг вэ?",
+          options: [
+            "Хүрээлэн буй орчинд дулаан ялгарна (орчин хална), ΔH < 0 (сөрөг)",
+            "Орчноос дулаан шингээнэ (орчин хөрнө), ΔH > 0 (эерэг)",
+            "Дулаан ялгарахгүй, ΔH = 0",
+            "Эх бодисын энерги бүтээгдэхүүнээс бага"
+          ],
+          correct: 0,
+          explain: "Экзотерм урвалд системийн энерги буурч орчинд дулаан ялгаруулдаг тул ΔH < 0 байна."
+        },
+        {
+          id: "I_2", type: "match",
+          text: "2. [Харгалзуулах] Дараах процессуудыг экзотерм эсвэл эндотермтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Түлш шатах ба Хүчил-суурийн саармагжих урвал", right: "Экзотерм урвал (ΔH < 0, дулаан ялгаруулна)" },
+            { left: "Кальцийн карбонатын задрал (CaCO₃ → CaO + CO₂)", right: "Эндотерм урвал (ΔH > 0, халаалт шаардана)" },
+            { left: "Фотосинтез ба Мөс хайлах үзэгдэл", right: "Эндотерм (нарны/орчны энерги шингээнэ)" }
+          ],
+          explain: "Шатах ба саармагжих нь дулаан ялгаруулдаг (экзотерм), харин задрал ба хайлалт нь дулаан шингээнэ (эндотерм)."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Энергийн диаграмм дээрх эх бодис ба бүтээгдэхүүний түвшинг нөхнө үү.",
+          segments: [
+            "Экзотерм урвалын энергийн диаграммд бүтээгдэхүүний энергийн түвшин эх бодисынхоос ",
+            { blankId: 0, options: ["доор (бага)", "дээр (их)", "тэнцүү"], correct: "доор (бага)" },
+            " байрлана. Харин эндотерм урвалд бүтээгдэхүүний түвшин эх бодисынхоос ",
+            { blankId: 1, options: ["дээр (их)", "доор (бага)", "тэг"], correct: "дээр (их)" },
+            " байрлана."
+          ],
+          explain: "ΔH = H(бүтээгдэхүүн) - H(эх бодис)."
+        },
+        {
+          id: "I_4", type: "mcq",
+          text: "4. [Сонгох] Химийн холбоог ТАСЛАХ болон шинэ холбоо ҮҮСГЭХ үед энерги хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "Холбоо таслахад энерги ШИНГЭЭНЭ (эндотерм); шинэ холбоо үүсэхэд энерги ЯЛГАРНА (экзотерм)",
+            "Холбоо таслахад энерги ялгарна, үүсэхэд шингээнэ",
+            "Хоёр тохиолдолд хоёуланд нь шингээнэ",
+            "Энерги өөрчлөгдөхгүй"
+          ],
+          correct: 0,
+          explain: "Холбоог таслахад хүч зарцуулна (+), харин атомууд холбогдож тогтворжиход энерги чөлөөлөгдөнө (-)."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Энергийн диаграмм дээр эх бодисын түвшингээс оройн хамгийн дээд цэг хүртэлх зай юуг илэрхийлдэг вэ?",
+          options: [
+            "Урвалын энтальпийн өөрчлөлт (ΔH)",
+            "Идэвхжлийн энерги (Eₐ)",
+            "Саармагжихын дулаан",
+            "Молийн масс"
+          ],
+          correct: 1,
+          explain: "Эх бодис → шилжилтийн төлөв (орой) хүртэлх өндөр бол урвал эхлэхэд шаардагдах хамгийн бага энерги буюу Eₐ юм."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Шилэн аяганд хоёр уусмал холиход термометрийн заалт 20°C-аас 12°C болж буурсан бол энэ ямар урвал вэ?",
+          options: [
+            "Экзотерм (ΔH < 0)",
+            "Эндотерм (ΔH > 0, орчны дулааныг шингээж хөргөсөн)",
+            "Шатах урвал",
+            "Цөмийн урвал"
+          ],
+          correct: 1,
+          explain: "Уусмалын температур буурсан гэдэг нь урвал орчноос дулаан шингээсний шинж → Эндотерм."
+        },
+        {
+          id: "I_7", type: "fill",
+          text: "7. [Нөхөх] Дулааны хэмжээ ба энтальпийн өөрчлөлтийн нэгжийг нөхнө үү.",
+          segments: [
+            "Урвалын энтальпийн өөрчлөлтийг (ΔH) ихэвчлэн 1 моль бодист хамааруулан ",
+            { blankId: 0, options: ["кЖ/моль", "г/см³", "моль/л"], correct: "кЖ/моль" },
+            " нэгжээр илэрхийлдэг ба 1 кЖ = ",
+            { blankId: 1, options: ["1000 Ж", "100 Ж", "0.001 Ж"], correct: "1000 Ж" },
+            " байна."
+          ],
+          explain: "1 кЖ = 1000 Ж."
+        },
+        {
+          id: "I_8", type: "mcq",
+          text: "8. [Сонгох] 2H₂(х) + O₂(х) → 2H₂O(ш) урвалын ΔH = -572 кЖ бол энэ урвал ямар төрөлд хамаарах вэ?",
+          options: ["Эндотерм", "Экзотерм", "Каталитик задрал", "Энергийн өөрчлөлтгүй"],
+          correct: 1,
+          explain: "ΔH нь хасах (-) тэмдэгтэй тул экзотерм."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Хэрэв урвалын үед холбоо таслахад 500 кЖ шингээж, шинэ холбоо үүсэхэд 700 кЖ ялгарсан бол ΔH хэд вэ?",
+          options: ["+200 кЖ (эндотерм)", "-200 кЖ (экзотерм)", "+1200 кЖ", "-1200 кЖ"],
+          correct: 1,
+          explain: "ΔH = +500 - 700 = -200 кЖ (экзотерм)."
+        },
+        {
+          id: "I_10", type: "match",
+          text: "10. [Харгалзуулах] Энергийн диаграммын хэсгүүдийг утгатай нь харгалзуулна уу.",
+          pairs: [
+            { left: "ΔH < 0 сум (доош чиглэсэн)", right: "Экзотерм урвал (бүтээгдэхүүн илүү тогтвортой)" },
+            { left: "ΔH > 0 сум (дээш чиглэсэн)", right: "Эндотерм урвал (дулаан шингээсэн)" },
+            { left: "Катализатор нэмсэн муруй", right: "Eₐ-г намсгана, харин ΔH өөрчлөгдөхгүй" }
+          ],
+          explain: "Катализатор нь зөвхөн идэвхжлийн энергийн оройг намсгадаг."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] Аль нь эндотерм процесс БИШ вэ?",
+          options: ["Ус уурших", "Аммонийн нитрат усанд уусаж хөрөх", "Натрийн гидроксид хүчилтэй саармагжиж халах", "Шохойн чулуу задрах"],
+          correct: 2,
+          explain: "Саармагжих урвал нь үргэлж дулаан ялгаруулдаг экзотерм урвал юм."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Стандарт нөхцөл (ΔH°) гэж ямар температур ба даралтыг хэлдэг вэ?",
+          options: ["298 K (25°C) ба 100 кПа (1 бар)", "0°C ба 1000 кПа", "100°C ба 10 кПа", "500 K ба 1 Па"],
+          correct: 0,
+          explain: "Термохимийн стандарт нөхцөл = 298 K (25°C), 100 кПа."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Стандарт энтальпийн төрөл",
+      title: "ГТ II түвшин: Үүсэхийн, Шатахын, Саармагжихын стандарт энтальпи",
+      criteria: "СЗ 11.5б • СҮД 11.4.1 (ГТ-II): ΔH°f, ΔH°c, ΔH°neut нэр томьёог хэрэглэх, тэдгээрт харгалзах 1 молийн термохимийн тэгшитгэлийг ялгах.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Дараах тэгшитгэлүүдийн аль нь CO₂-ийн ҮҮСЭХИЙН стандарт энтальпи (ΔH°f)-ийг илэрхийлэх вэ?",
+          options: [
+            "2C(хат) + 2O₂(х) → 2CO₂(х)",
+            "CO(х) + ½O₂(х) → CO₂(х)",
+            "C(графит) + O₂(х) → CO₂(х)",
+            "CaCO₃(хат) → CaO(хат) + CO₂(х)"
+          ],
+          correct: 2,
+          explain: "ΔH°f нь стандарт төлөвт орших ЭНГИЙН бодисуудаас 1 МОЛЬ нэгдэл үүсэх урвал байх ёстой (C + O₂ → 1 CO₂)."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Этаны ШАТАХЫН стандарт энтальпи (ΔH°c)-ийн зөв тэгшитгэл аль нь вэ?",
+          options: [
+            "2C₂H₆(х) + 7O₂(х) → 4CO₂(х) + 6H₂O(ш)",
+            "C₂H₆(х) + 3.5 O₂(х) → 2CO₂(х) + 3H₂O(ш)",
+            "C₂H₆(х) + 2.5 O₂(х) → 2CO(х) + 3H₂O(ш)",
+            "C₂H₆(х) → 2C(х) + 3H₂(х)"
+          ],
+          correct: 1,
+          explain: "ΔH°c гэдэг нь яг 1 моль бодис бүрэн шатаж CO₂ ба H₂O(ш) үүсэх тэгшитгэл юм (бутархай коэффициент 3.5 зөвшөөрөгдөнө!)."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Энгийн бодисын үүсэхийн стандарт энтальпийг нөхнө үү.",
+          segments: [
+            "Стандарт нөхцөлд тогтвортой орших энгийн бодисуудын (жишээ нь O₂(х), N₂(х), C(графит)) үүсэхийн стандарт энтальпи ΔH°f нь ",
+            { blankId: 0, options: ["0 кЖ/моль", "-100 кЖ/моль", "+298 кЖ/моль"], correct: "0 кЖ/моль" },
+            " гэж тогтоогддог."
+          ],
+          explain: "Энгийн бодис өөрөөсөө өөрөө үүсэхэд энерги өөрчлөгдөхгүй → 0."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Саармагжихын стандарт энтальпи (ΔH°neut) гэж юуг хэлдэг вэ?",
+          options: [
+            "1 моль хүчил ба 1 моль суурь урвалдахад (усны тоо хамаагүй)",
+            "Хүчил ба суурь урвалд орж яг 1 моль ус (H₂O) үүсгэхэд ялгарах энтальпи",
+            "1 моль давс усанд уусах дулаан",
+            "1 моль бодис шатах дулаан"
+          ],
+          correct: 1,
+          explain: "Жишээ нь ½H₂SO₄ + NaOH → ½Na₂SO₄ + 1H₂O (ΔH°neut ≈ -57.3 кЖ/моль)."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] Термохимийн тэгшитгэлүүдийг энтальпийн төрөлтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "H₂(х) + ½O₂(х) → H₂O(ш)   ΔH = -286 кЖ", right: "H₂O(ш)-ийн ΔH°f ба мөн H₂(х)-ийн ΔH°c" },
+            { left: "HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(ш)   ΔH = -57.3 кЖ", right: "Саармагжихын стандарт энтальпи (ΔH°neut)" },
+            { left: "CH₄(х) + 2O₂(х) → CO₂(х) + 2H₂O(ш)   ΔH = -890 кЖ", right: "Метаны шатахын стандарт энтальпи (ΔH°c)" }
+          ],
+          explain: "H₂ + ½O₂ → H₂O нь нэг талаас H₂O үүсэх, нөгөө талаас 1 моль H₂ шатах урвал тул хоёуланд нь хамаарна!"
+        },
+        {
+          id: "II_6", type: "mcq",
+          text: "6. [Сонгох] H₂SO₄(aq) + 2NaOH(aq) → Na₂SO₄(aq) + 2H₂O(ш) урвалын энтальпийн өөрчлөлт ΔH ойролцоогоор хэд байх вэ?",
+          options: ["-57.3 кЖ", "-114.6 кЖ (2 моль H₂O үүсдэг тул 2 × -57.3)", "+57.3 кЖ", "-28.6 кЖ"],
+          correct: 1,
+          explain: "1 моль H₂O үүсэхэд -57.3 кЖ ялгардаг тул 2 моль H₂O үүсэхэд 2 × (-57.3) = -114.6 кЖ ялгарна."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] Яагаад сул хүчлийг (жишээ нь CH₃COOH) NaOH-оор саармагжуулахад ялгарах дулаан 57.3 кЖ/моль-оос бага (жишээ нь -55.2 кЖ/моль) байдаг вэ?",
+          options: [
+            "Сул хүчлийн молекулыг ион болгон задлахад (диссоциацлахад) зарим хэсэг дулаан шингээгддэг тул",
+            "Эндотерм урвал учраас",
+            "Ус үүсдэггүй тул",
+            "NaOH сул суурь тул"
+          ],
+          correct: 0,
+          explain: "Хүчтэй хүчил бүрэн иончлогдсон байдаг бол сул хүчлийн холбоог таслахад энерги зарцуулагдана."
+        },
+        {
+          id: "II_8", type: "fill",
+          text: "8. [Нөхөх] Урвалыг эсрэг чиглэлд бичихэд ΔH хэрхэн өөрчлөгддөгийг нөхнө үү.",
+          segments: [
+            "Хэрэв A → B урвалын ΔH = -100 кЖ бол эсрэг урвал B → A-ийн ΔH = ",
+            { blankId: 0, options: ["+100 кЖ", "-100 кЖ", "+50 кЖ"], correct: "+100 кЖ" },
+            " байна; харин тэгшитгэлийг 2-оор үржүүлбэл ΔH мөн ",
+            { blankId: 1, options: ["2 дахин өснө", "өөрчлөгдөхгүй", "2 дахин багасна"], correct: "2 дахин өснө" },
+            "."
+          ],
+          explain: "Эсрэг урвалд ΔH-ийн тэмдэг эсрэгээр солигдоно."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Химийн холбооны энерги (E) гэдэг нь юу вэ?",
+          options: [
+            "Хий байдалтай 1 моль молекулын тодорхой ковалент холбоог таслахад шаардагдах дундаж энерги (үргэлж эерэг +)",
+            "Холбоо үүсэхэд шингээх сөрөг энерги",
+            "Молекулын кинетик энерги",
+            "Зөвхөн ионы холбооны энерги"
+          ],
+          correct: 0,
+          explain: "Холбоо таслахад үргэлж энерги шингээдэг тул холбооны энерги үргэлж эерэг (+) утгатай байна."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] 2H₂O(ш) → 2H₂(х) + O₂(х) урвалын ΔH = +572 кЖ бол 1 моль ус үүсэх стандарт энтальпи ΔH°f(H₂O, ш) хэд вэ?",
+          options: ["-572 кЖ/моль", "+286 кЖ/моль", "-286 кЖ/моль", "-1144 кЖ/моль"],
+          correct: 2,
+          explain: "Эсрэг урвал тул -572 кЖ; 1 моль H₂O-д хуваахад -572 / 2 = -286 кЖ/моль."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Нүүрстөрөгчийн шатах урвал C(х) + O₂(х) → CO₂(х) ΔH = -394 кЖ/моль бол 24 г нүүрстөрөгч (M=12) шатахад хэдэн кЖ дулаан ялгарах вэ?",
+          options: ["394 кЖ", "788 кЖ", "197 кЖ", "1182 кЖ"],
+          correct: 1,
+          explain: "n(C) = 24/12 = 2 моль → Q = 2 × 394 = 788 кЖ."
+        },
+        {
+          id: "II_12", type: "match",
+          text: "12. [Харгалзуулах] Стандарт энтальпийн тэмдэглэгээ ба тэмдэгийг харгалзуулна уу.",
+          pairs: [
+            { left: "ΔH°c (шатах)", right: "Үргэлж сөрөг (< 0, дулаан ялгаруулна)" },
+            { left: "ΔH°neut (саармагжих)", right: "Үргэлж сөрөг (< 0, ≈ -57.3 кЖ/моль)" },
+            { left: "Холбооны энерги E(X–Y)", right: "Үргэлж эерэг (> 0, холбоо таслахад энерги орно)" }
+          ],
+          explain: "Шатах ба саармагжих нь экзотерм (-), холбоо таслах нь эндотерм (+)."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Калориметр (ΔH = mcΔT)",
+      title: "ГТ III түвшин: Калориметрийн туршилтаар Дулаан ба Энтальпи тооцоолох",
+      criteria: "СЗ 11.5в • СҮД 11.4.1 (ГТ-III): Q = mcΔT ба ΔH = -Q/n хамаарлаар шатах болон саармагжих урвалын энтальпийн өөрчлөлтийг тооцоолох.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Спиртэн дэнгээр 100 г усыг 20°C-аас 40°C хүртэл халаахад усны шингээсэн дулааны хэмжээ (Q) хэдэн кЖ болох вэ? (c = 4.18 Ж/(г·°C))",
+          options: ["8.36 кЖ", "8360 кЖ", "4.18 кЖ", "16.72 кЖ"],
+          correct: 0,
+          explain: "ΔT = 40 - 20 = 20°C. Q = m·c·ΔT = 100 × 4.18 × 20 = 8360 Ж = 8.36 кЖ."
+        },
+        {
+          id: "III_2", type: "fill",
+          text: "2. [Нөхөх] Туршилтаар 0.92 г этанол (C₂H₅OH, M = 46 г/моль) шатаахад 200 г усны температур 25°C-аас 50°C болж өсөв (c = 4.18). ΔH°c-ийг олно уу.",
+          segments: [
+            "Усны шингээсэн дулаан Q = 200 × 4.18 × 25 = ",
+            { blankId: 0, options: ["20,900 Ж (20.9 кЖ)", "10,450 Ж (10.45 кЖ)", "41,800 Ж"], correct: "20,900 Ж (20.9 кЖ)" },
+            ". Шатсан этанолын моль n = 0.92 / 46 = 0.02 моль. Иймд ΔH°c = -20.9 / 0.02 = ",
+            { blankId: 1, options: ["-1045 кЖ/моль", "+1045 кЖ/моль", "-522.5 кЖ/моль"], correct: "-1045 кЖ/моль" },
+            "."
+          ],
+          explain: "Q = 20.9 кЖ; n = 0.02 моль; ΔH = -20.9 / 0.02 = -1045 кЖ/моль."
+        },
+        {
+          id: "III_3", type: "mcq",
+          text: "3. [Сонгох] 50 мл 1.0 М HCl ба 50 мл 1.0 М NaOH уусмалыг хуванцар аяганд холиход температур 22.0°C-аас 28.8°C хүртэл өсөв (уусмалын нягт 1 г/мл, c = 4.18). Саармагжихын ΔH°neut-ийг олно уу.",
+          options: ["-56.8 кЖ/моль", "-28.4 кЖ/моль", "+56.8 кЖ/моль", "-113.7 кЖ/моль"],
+          correct: 0,
+          explain: "m(нийт) = 50 + 50 = 100 г; ΔT = 6.8°C. Q = 100 × 4.18 × 6.8 = 2842.4 Ж = 2.8424 кЖ. n(H₂O) = 1.0 × 0.050 = 0.050 моль. ΔH = -2.8424 / 0.050 = -56.8 кЖ/моль!"
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Этанолын шатахын туршилтын утга (-1045 кЖ/моль) яагаад онолын лавлах утга (-1367 кЖ/моль)-аас БАГА гардаг вэ?",
+          options: [
+            "Дулааны зарим хэсэг агаар болон шилэн саванд алдагддаг, мөн дутуу шаталт явагдаж болдог",
+            "Ус дулаан шингээдэггүй тул",
+            "Этанол нь эндотермээр шатдаг тул",
+            "c = 4.18 буруу тул"
+          ],
+          correct: 0,
+          explain: "Хүрээлэн буй орчинд дулаан алдах нь калориметрийн туршилтын хамгийн том алдааны эх үүсвэр юм."
+        },
+        {
+          id: "III_5", type: "mcq",
+          text: "5. [Сонгох] 25 мл 2.0 М HCl ба 25 мл 2.0 М NaOH-ийг холиход ΔT = 13.6°C болов. Хэрэв бид 50 мл 2.0 М HCl ба 50 мл 2.0 М NaOH хольсон бол ΔT хэд болох вэ?",
+          options: [
+            "13.6°C хэвээр байна (моль 2 дахин өссөн ч уусмалын масс мөн 2 дахин өссөн тул)",
+            "27.2°C (2 дахин өснө)",
+            "6.8°C (2 дахин буурна)",
+            "0°C"
+          ],
+          correct: 0,
+          explain: "ΔT = Q / (m·c). Q ба m хоёулаа 2 дахин өсөх тул ΔT өөрчлөгдөхгүй!"
+        },
+        {
+          id: "III_6", type: "fill",
+          text: "6. [Нөхөх] Уусах урвалын энтальпийг тооцоолохыг нөхнө үү: 4.0 г NH₄NO₃ (M=80)-ийг 100 г усанд уусгахад температур 25°C-аас 22°C болж буурчээ (m=100 г, c=4.18).",
+          segments: [
+            "Температур 3°C буурсан тул шингээгдсэн дулаан Q = 100 × 4.18 × 3 = ",
+            { blankId: 0, options: ["1254 Ж (1.254 кЖ)", "418 Ж", "2508 Ж"], correct: "1254 Ж (1.254 кЖ)" },
+            ". n = 4.0 / 80 = 0.05 моль тул ΔH = ",
+            { blankId: 1, options: ["+25.08 кЖ/моль (эндотерм)", "-25.08 кЖ/моль", "+2.51 кЖ/моль"], correct: "+25.08 кЖ/моль (эндотерм)" },
+            "."
+          ],
+          explain: "Ус хөрсөн тул урвал эндотерм (+); +1.254 / 0.05 = +25.08 кЖ/моль."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] 0.50 г метанол (CH₃OH, M=32) шатаахад 150 г ус 18°C-аар халсан бол Q ба n хэд вэ? (c = 4.18)",
+          options: [
+            "Q = 11.29 кЖ, n = 0.0156 моль",
+            "Q = 1.13 кЖ, n = 0.156 моль",
+            "Q = 22.5 кЖ, n = 0.031 моль",
+            "Q = 112.9 кЖ, n = 1.56 моль"
+          ],
+          correct: 0,
+          explain: "Q = 150 × 4.18 × 18 = 11,286 Ж = 11.29 кЖ; n = 0.50 / 32 = 0.0156 моль."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] Саармагжих урвалын туршилтыг яагаад шилэн аяга биш, хөөсөнцөр (полистирол) аяганд хийдэг вэ?",
+          options: [
+            "Хөөсөнцөр нь дулаан тусгаарлах чадвар сайтай тул дулаан алдагдлыг багасгана",
+            "Хөөсөнцөр нь хүчилтэй урвалд ордог тул",
+            "Шил дулаан үйлдвэрлэдэг тул",
+            "Зөвхөн хямд учраас"
+          ],
+          correct: 0,
+          explain: "Дулаан тусгаарлалт сайн байх тусам туршилтын алдаа багасна."
+        },
+        {
+          id: "III_9", type: "mcq",
+          text: "9. [Сонгох] 50 мл 1.0 М HCl ба 50 мл 2.0 М NaOH холиход хэдэн моль ус (H₂O) үүсэх ба аль нь хязгаарлагч вэ?",
+          options: [
+            "0.05 моль H₂O (HCl хязгаарлагч)",
+            "0.10 моль H₂O (NaOH хязгаарлагч)",
+            "0.15 моль H₂O",
+            "0.025 моль H₂O"
+          ],
+          correct: 0,
+          explain: "n(HCl) = 0.05 моль, n(NaOH) = 0.10 моль. Бага нь 0.05 моль тул 0.05 моль H₂O үүснэ!"
+        },
+        {
+          id: "III_10", type: "match",
+          text: "10. [Харгалзуулах] Калориметрийн томьёоны үсгүүдийг утгатай нь харгалзуулна уу.",
+          pairs: [
+            { left: "m (Q = m·c·ΔT дээр)", right: "Усны буюу нийт уусмалын масс (г)" },
+            { left: "c = 4.18 Ж/(г·°C)", right: "Усны хувийн дулаан багтаамж" },
+            { left: "n (ΔH = -Q / n дээр)", right: "Урвалд орсон хязгаарлагч бодисын моль" }
+          ],
+          explain: "m нь шатсан спиртийн биш, халаагдаж буй УСНЫ масс гэдгийг анхаар!"
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] 50 г усыг 10°C-аар халаахад шаардагдах дулаан (c=4.18) хэд вэ?",
+          options: ["2090 Ж (2.09 кЖ)", "209 Ж", "4180 Ж", "418 Ж"],
+          correct: 0,
+          explain: "50 × 4.18 × 10 = 2090 Ж."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Шатахын туршилтын нарийвчлалыг сайжруулах хамгийн зөв арга аль нь вэ?",
+          options: [
+            "Салхинаас хамгаалах халхавч ба зэс сав (тагтай) хэрэглэж, дулаан алдагдлыг багасгах",
+            "Усыг огт хутгахгүй байх",
+            "Спиртэн дэнг хол тавих",
+            "Термометргүй таах"
+          ],
+          correct: 0,
+          explain: "Халхавч ба таг нь орчинд алдах дулааныг эрс бууруулна."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Холбооны энерги ба Гесс",
+      title: "ГТ IV түвшин: Холбооны энерги ба Гессийн хуулиар ΔH тооцоолох",
+      criteria: "СЗ 11.5б • СҮД 11.4.1 (ГТ-IV): Химийн холбооны дундаж энерги болон стандарт энтальпийн утгуудаас урвалын ΔH-ийг тооцоолох.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] H₂(х) + Cl₂(х) → 2HCl(х) урвалын ΔH-ийг олно уу. (E(H–H)=436, E(Cl–Cl)=242, E(H–Cl)=431 кЖ/моль)",
+          options: ["-184 кЖ", "+184 кЖ", "-247 кЖ", "-92 кЖ"],
+          correct: 0,
+          explain: "Тасарсан: 436 + 242 = 678 кЖ. Үүссэн: 2 × 431 = 862 кЖ. ΔH = 678 - 862 = -184 кЖ."
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] CH₄ + 2O₂ → CO₂ + 2H₂O урвалын ΔH-ийг холбооны энергиэр бодно уу. (C–H=413, O=O=498, C=O=805, O–H=464 кЖ/моль)",
+          segments: [
+            "Тасарсан (4×C–H + 2×O=O) = 4×413 + 2×498 = ",
+            { blankId: 0, options: ["2648 кЖ", "1652 кЖ", "911 кЖ"], correct: "2648 кЖ" },
+            ". Үүссэн (2×C=O + 4×O–H) = 2×805 + 4×464 = 3466 кЖ. Иймд ΔH = 2648 - 3466 = ",
+            { blankId: 1, options: ["-818 кЖ", "+818 кЖ", "-1636 кЖ"], correct: "-818 кЖ" },
+            "."
+          ],
+          explain: "2648 - 3466 = -818 кЖ."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] Гессийн хууль юу гэж өгүүлдэг вэ?",
+          options: [
+            "Урвалын нийт энтальпийн өөрчлөлт нь урвал ямар завсрын замаар явагдсанаас ХАМААРАХГҮЙ, зөвхөн эх ба эцсийн төлөвөөс хамаарна",
+            "Зөвхөн 1 алхмаар явбал ΔH = 0",
+            "Энтальпи температураас хамаардаггүй",
+            "Зам уртсах тусам ΔH 2 дахин өснө"
+          ],
+          correct: 0,
+          explain: "Энтальпи бол төлөвийн функц тул ямар ч замаар очсон нийт ΔH ижил байна."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] N₂(х) + 3H₂(х) → 2NH₃(х) урвалын ΔH-ийг олно уу. (N≡N=945, H–H=436, N–H=391 кЖ/моль)",
+          options: ["-93 кЖ", "+93 кЖ", "-186 кЖ", "-46.5 кЖ"],
+          correct: 0,
+          explain: "Тасарсан: 945 + 3×436 = 945 + 1308 = 2253. Үүссэн: 6×391 = 2346. ΔH = 2253 - 2346 = -93 кЖ."
+        },
+        {
+          id: "IV_5", type: "mcq",
+          text: "5. [Сонгох] Үүсэхийн стандарт энтальпи (ΔH°f) ашиглан урвалын ΔH°r-ийг олох зөв томьёо аль нь вэ?",
+          options: [
+            "ΔH°r = ΣΔH°f(бүтээгдэхүүн) − ΣΔH°f(эх бодис)",
+            "ΔH°r = ΣΔH°f(эх бодис) − ΣΔH°f(бүтээгдэхүүн)",
+            "ΔH°r = ΣΔH°f(бүтээгдэхүүн) + ΣΔH°f(эх бодис)",
+            "ΔH°r = ΔH°f / 2"
+          ],
+          correct: 0,
+          explain: "Анхаар! Холбооны энергид (Эх − Бүтээгдэхүүн), харин ΔH°f-т (Бүтээгдэхүүн − Эх бодис) гэж боддог!"
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] CH₄(х) + 2O₂(х) → CO₂(х) + 2H₂O(ш) урвалын ΔH°-г ΔH°f-ээр бодоорой: ΔH°f(CH₄)=-75, ΔH°f(CO₂)=-394, ΔH°f(H₂O, ш)=-286 кЖ/моль.",
+          options: ["-891 кЖ/моль", "+891 кЖ/моль", "-605 кЖ/моль", "-755 кЖ/моль"],
+          correct: 0,
+          explain: "Бүтээгдэхүүн = -394 + 2×(-286) = -966. Эх бодис = -75 + 0 = -75. ΔH = -966 - (-75) = -891 кЖ/моль."
+        },
+        {
+          id: "IV_7", type: "fill",
+          text: "7. [Нөхөх] 2C(хат) + 3H₂(х) → C₂H₆(х)-ийн ΔH°f-ийг шатахын энтальпиар олохыг нөхнө үү: ΔH°c(C)=-394, ΔH°c(H₂)=-286, ΔH°c(C₂H₆)=-1560 кЖ/моль.",
+          segments: [
+            "Томьёо: ΔH°r = ΣΔH°c(эх бодис) − ΣΔH°c(бүтээгдэхүүн). Эх = 2×(-394) + 3×(-286) = ",
+            { blankId: 0, options: ["-1646 кЖ", "-680 кЖ", "-1360 кЖ"], correct: "-1646 кЖ" },
+            ". ΔH°f(C₂H₆) = -1646 - (-1560) = ",
+            { blankId: 1, options: ["-86 кЖ/моль", "+86 кЖ/моль", "-3206 кЖ/моль"], correct: "-86 кЖ/моль" },
+            "."
+          ],
+          explain: "-1646 + 1560 = -86 кЖ/моль."
+        },
+        {
+          id: "IV_8", type: "mcq",
+          text: "8. [Сонгох] C₂H₄ + H₂ → C₂H₆ урвалын ΔH-ийг холбооны энергиэр бодоход ямар холбоонууд тасарч, ямар холбоо үүсэх вэ? (C=C=612, H–H=436, C–C=348, C–H=413)",
+          options: [
+            "Тасрах: C=C + H–H (1048); Үүсэх: C–C + 2×C–H (1174); ΔH = -126 кЖ",
+            "ΔH = +126 кЖ",
+            "ΔH = -252 кЖ",
+            "ΔH = 0 кЖ"
+          ],
+          correct: 0,
+          explain: "4 ширхэг C–H хоёр талд ижил тул хурааж болно! Зөвхөн C=C (612) + H–H (436) = 1048 тасарч, C–C (348) + 2×C–H (826) = 1174 үүснэ → 1048 - 1174 = -126 кЖ."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Холбооны энергиэр тооцоолсон ΔH нь туршилтын бодит утгаас яагаад бага зэрэг зөрүүтэй гардаг вэ?",
+          options: [
+            "Учир нь холбооны дундаж энергийг олон янзын молекулаас дундажлан авдаг ба бүх бодисыг хийн төлөвт тооцдог",
+            "Учир нь Гессийн хууль худлаа",
+            "Учир нь электрон устдаг",
+            "Ямар ч зөрүү гардаггүй"
+          ],
+          correct: 0,
+          explain: "Жишээ нь CH₄ дэх C–H ба CH₃OH дэх C–H яг ижил биш бөгөөд шингэн ус үүсэх конденсацийн дулаан ордоггүй."
+        },
+        {
+          id: "IV_10", type: "match",
+          text: "10. [Харгалзуулах] Термохимийн 3 томьёог зөв ялгаж харгалзуулна уу.",
+          pairs: [
+            { left: "Холбооны энерги (E) өгөгдсөн үед", right: "ΔH = ΣE(эх бодис) − ΣE(бүтээгдэхүүн)" },
+            { left: "Үүсэхийн энтальпи (ΔH°f) өгөгдсөн үед", right: "ΔH = ΣΔH°f(бүтээгдэхүүн) − ΣΔH°f(эх бодис)" },
+            { left: "Шатахын энтальпи (ΔH°c) өгөгдсөн үед", right: "ΔH = ΣΔH°c(эх бодис) − ΣΔH°c(бүтээгдэхүүн)" }
+          ],
+          explain: "Тэмдгийн дарааллыг зөв баримталбал Гессийн бодлого маш амархан бодогдоно."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] C(хат) + ½O₂(х) → CO(х)-ийн ΔH°f-ийг олно уу. (Өгөгдөл: C + O₂ → CO₂ ΔH=-394; CO + ½O₂ → CO₂ ΔH=-283)",
+          options: ["-111 кЖ/моль", "+111 кЖ/моль", "-677 кЖ/моль", "+677 кЖ/моль"],
+          correct: 0,
+          explain: "ΔH = -394 - (-283) = -111 кЖ/моль."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] 2H₂O₂(ш) → 2H₂O(ш) + O₂(х) урвалын ΔH°-г олно уу. (ΔH°f(H₂O₂)=-188, ΔH°f(H₂O)=-286 кЖ/моль)",
+          options: ["-196 кЖ", "+196 кЖ", "-98 кЖ", "-376 кЖ"],
+          correct: 0,
+          explain: "Бүтээгдэхүүн = 2×(-286) + 0 = -572. Эх бодис = 2×(-188) = -376. ΔH = -572 - (-376) = -196 кЖ."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Экзотерм урвалын ΔH ямар тэмдэгтэй вэ?", options: ["Сөрөг (ΔH < 0)", "Эерэг (ΔH > 0)", "Тэг"], correct: 0, explain: "Дулаан ялгарахад энерги багасах тул ΔH < 0." },
+      { type: "mcq", text: "Нөхөх 2: Орчны температур буурч хөрсөн бол ямар урвал вэ?", options: ["Эндотерм", "Экзотерм", "Шатах"], correct: 0, explain: "Орчноос дулаан шингээсэн тул хөрнө." },
+      { type: "mcq", text: "Нөхөх 3: Химийн холбоог таслахад энерги яах вэ?", options: ["Шингээнэ (+)", "Ялгарна (-)", "Өөрчлөгдөхгүй"], correct: 0, explain: "Таслахад энерги зарцуулагдана." },
+      { type: "mcq", text: "Нөхөх 4: Катализатор нэмэхэд ΔH өөрчлөгдөх үү?", options: ["Өөрчлөгдөхгүй, зөвхөн Eₐ буурна", "2 дахин өснө", "Тэг болно"], correct: 0, explain: "Эх ба эцсийн түвшин хэвээр байна." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Үүсэхийн стандарт энтальпи (ΔH°f) нь хэдэн моль нэгдэл үүсэхэд хамаарах вэ?", options: ["1 моль", "2 моль", "10 моль"], correct: 0, explain: "Үргэлж 1 моль бодист тооцно." },
+      { type: "mcq", text: "Нөхөх 2: O₂(х), C(графит) зэрэг энгийн бодисын ΔH°f хэд вэ?", options: ["0 кЖ/моль", "-100", "+100"], correct: 0, explain: "Энгийн бодисынх тэг байна." },
+      { type: "mcq", text: "Нөхөх 3: Саармагжихын стандарт энтальпи юу үүсэхэд хамаарах вэ?", options: ["1 моль ус (H₂O)", "1 моль хий", "1 моль O₂"], correct: 0, explain: "H⁺ + OH⁻ → 1 H₂O." },
+      { type: "mcq", text: "Нөхөх 4: Урвалыг эсрэг зүгт эргүүлэхэд ΔH яах вэ?", options: ["Тэмдэг нь эсрэгээр солигдоно", "Хэвээр үлдэнэ", "Тэг болно"], correct: 0, explain: "+ байсан бол - болно." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Усны шингээсэн дулааныг ямар томьёогоор олох вэ?", options: ["Q = m · c · ΔT", "Q = m / T", "Q = n · R · T"], correct: 0, explain: "Q = m·c·ΔT." },
+      { type: "mcq", text: "Нөхөх 2: Q = m·c·ΔT томьёон дахь m нь юуны масс вэ?", options: ["Халаагдаж буй усны (уусмалын) масс", "Шатсан спиртийн масс", "Савны масс"], correct: 0, explain: "Усны масс (г)-ыг авна." },
+      { type: "mcq", text: "Нөхөх 3: Туршилтын ΔH-ийг олоход Q-г юунд хуваах вэ?", options: ["Бодисын моль (n)-д", "1000-д", "Усны массад"], correct: 0, explain: "ΔH = -Q / n." },
+      { type: "mcq", text: "Нөхөх 4: Туршилтын утга онолын утгаас бага гарах гол шалтгаан юу вэ?", options: ["Орчинд дулаан алдагдсан", "Ус хөлдсөн", "R буруу"], correct: 0, explain: "Дулаан алдагдал ΔT-г багасгадаг." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Холбооны энергиэр ΔH олоход аль томьёог хэрэглэх вэ?", options: ["ΣE(эх) − ΣE(бүтээгдэхүүн)", "ΣE(бүт) − ΣE(эх)", "ΣE(эх) + ΣE(бүт)"], correct: 0, explain: "Тасарсан (+) − Үүссэн (-)." },
+      { type: "mcq", text: "Нөхөх 2: Үүсэхийн энтальпи (ΔH°f)-ээр ΔH олох томьёо аль нь вэ?", options: ["ΣΔH°f(бүт) − ΣΔH°f(эх)", "ΣΔH°f(эх) − ΣΔH°f(бүт)", "Үржүүлнэ"], correct: 0, explain: "Бүтээгдэхүүн − Эх бодис." },
+      { type: "mcq", text: "Нөхөх 3: Гессийн хуулиар ΔH нь урвалын замаас хамаарах уу?", options: ["Хамаарахгүй, зөвхөн эх ба эцсийн төлөвөөс хамаарна", "Тийм, маш их хамаарна", "Үргэлж тэг"], correct: 0, explain: "Төлөвийн функц тул замаас хамаарахгүй." },
+      { type: "mcq", text: "Нөхөх 4: 2 моль ус үүсэхэд ΔH°f(H₂O)-г хэдээр үржүүлэх вэ?", options: ["2-оор", "0.5-аар", "Үржүүлэхгүй"], correct: 0, explain: "Тэгшитгэлийн коэффициентоор үржүүлнэ." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-р анги: Химийн энерги",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+
+  function showToast(msg, type = "warn") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim " +
+      (type === "success"
+        ? "bg-emerald-900 text-emerald-50 border-emerald-500"
+        : "bg-amber-950 text-amber-100 border-amber-400");
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_11angi_energy_v1_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.qStates) {
+        qStates = parsed.qStates;
+        if (parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) { qStates = {}; }
+  }
+
+  function persistState() {
+    try { localStorage.setItem(getLocalStateKey(), JSON.stringify({ qStates, currentLevel, currentMainTab })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    persistState();
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+    showToast(`🔄 ${lvl} түвшний 12 даалгаврыг шинэчиллээ. Дахин ажиллана уу!`, "success");
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    document.getElementById("btn-retake-level").classList.toggle("hidden", !hasChecked);
+    document.getElementById("btn-next-level").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map(q => renderQuestionCard(q)).join("");
+  }
+
+  function renderQuestionCard(q) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+        const isSel = st.userAns === oIdx;
+        let style = "border-slate-200 bg-white hover:border-sky-400";
+        if (st.checked) {
+          if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+          else if (isSel) style = "border-rose-400 bg-rose-50 text-rose-950";
+          else style = "border-slate-200 bg-slate-50 opacity-70";
+        } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+        return `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+          <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-sky-600" : "border-slate-400"}">
+            ${isSel ? `<span class="w-2 h-2 rounded-full bg-sky-600"></span>` : ""}
+          </span>
+          <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+        </div>`;
+      }).join("")}</div>`;
+    } else if (q.type === "fill") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      bodyHtml = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${q.segments.map(seg => {
+        if (typeof seg === "string") return `<span>${seg}</span>`;
+        const val = ansObj[seg.blankId] !== undefined ? ansObj[seg.blankId] : "";
+        const opts = seg.options.map((o, idx) => `<option value="${idx}" ${String(val) === String(idx) ? "selected" : ""}>${o}</option>`).join("");
+        const chosenText = val !== "" ? seg.options[Number(val)] : "";
+        const hint = (st.checked && chosenText !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+        return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 border-sky-400 bg-sky-50 font-extrabold text-xs sm:text-sm"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+      }).join("")}</div>`;
+    } else if (q.type === "match") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const sortedIndices = q.pairs.map((_, i) => i).sort((a, b) => q.pairs[a].right.localeCompare(q.pairs[b].right));
+      bodyHtml = `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+        const val = ansObj[pIdx] !== undefined ? ansObj[pIdx] : "";
+        const hint = (st.checked && Number(val) !== pIdx) ? `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>` : "";
+        return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 border-slate-200 bg-white">
+          <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800">${pIdx + 1}. ${pair.left}</div>
+          <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+          <div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"><option value="">-- Тохирохыг сонгоно уу --</option>${sortedIndices.map(origIdx => `<option value="${origIdx}" ${String(val) === String(origIdx) ? "selected" : ""}>${q.pairs[origIdx].right}</option>`).join("")}</select>${hint}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! 1 оноо авлаа.</b><br/>💡 ${q.explain}</div>`;
+      } else {
+        const remHtml = q.remediation.map((rq, rIdx) => {
+          const chosen = st.remAnswers[rIdx];
+          return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              const style = isSel ? "border-amber-500 bg-amber-50 font-bold" : "border-slate-200 bg-slate-50";
+              return `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-amber-600" : "border-slate-400"}">
+                  ${isSel ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>` : ""}
+                </span>
+                <span>${opt}</span>
+              </div>`;
+            }).join("")}</div>
+            ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? "text-emerald-700" : "text-rose-700"}">${chosen === rq.correct ? "✓ +0.25: " : "✕ 0: "}${rq.explain}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        postCheckHtml = `<div class="mt-4 space-y-4">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-2.5">
+            <div class="text-xs sm:text-sm font-extrabold text-sky-950">📖 ${q.inlineTheory.title}</div>
+            <div class="text-xs sm:text-sm text-slate-800 bg-white rounded-xl p-3.5 border border-sky-200">${q.inlineTheory.content}</div>
+            ${!st.theoryRead ? `<div class="flex justify-end"><button type="button" onclick="markTheoryStudied('${q.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">📖 Онолыг судалсан → Нөхөх 4 асуулт</button></div>` : ""}
+          </div>
+          ${st.theoryRead ? `<div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Оноо нөхөх 4 асуулт (4 × 0.25 = 1 оноо)</span>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">+${st.recoveryScore} / 1 оноо</span>` : ""}</div>
+            <div class="space-y-3">${remHtml}</div>
+            ${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">✅ Нөхөх 4 асуултыг шалгах</button></div>` : ""}
+          </div>` : ""}
+        </div>`;
+      }
+    }
+
+    return `<div id="card_${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? "border-emerald-300" : "border-amber-300") : "border-slate-200 bg-slate-50/50"} p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>
+      <div>${bodyHtml}</div>
+      ${!st.checked ? `<div class="mt-4 flex justify-end"><button type="button" onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">✅ Хариу шалгах</button></div>` : ""}
+      ${postCheckHtml}
+    </div>`;
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; persistState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[bId] = val; persistState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pIdx] = val; persistState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; persistState(); renderCurrentLevel(); } }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    let ok = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) return showToast("⚠️ Хариултын хувилбараас нэгийг сонгоно уу!");
+      ok = Number(st.userAns) === Number(q.correct);
+    } else if (q.type === "fill") {
+      const a = st.userAns || {};
+      const bl = q.segments.filter(s => typeof s === "object");
+      if (bl.some(b => a[b.blankId] === undefined || a[b.blankId] === "")) return showToast("⚠️ Хоосон нүднүүдийг бүгдийг нь сонгож бөглөнө үү!");
+      ok = bl.every(b => b.options[Number(a[b.blankId])] === b.correct);
+    } else if (q.type === "match") {
+      const a = st.userAns || {};
+      if (q.pairs.some((_, i) => a[i] === undefined || a[i] === "")) return showToast("⚠️ Бүх мөрийг харгалзуулан сонгоно уу!");
+      ok = q.pairs.every((_, i) => Number(a[i]) === i);
+    }
+
+    st.checked = true;
+    st.initialScore = ok ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(ok ? "✅ Зөв хариуллаа! +1 оноо" : "📘 Хариу буруу байна. Доорх онолыг уншаад оноогоо нөхөөрэй!", ok ? "success" : "warn");
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined) return showToast(`⚠️ ${i + 1}-р нөхөх асуултын хариуг сонгоно уу!`);
+    }
+    let right = 0;
+    q.remediation.forEach((rq, i) => { if (Number(st.remAnswers[i]) === Number(rq.correct)) right++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(right * 0.25);
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(`✅ Нөхөх шалгалт дууслаа: +${st.recoveryScore} оноо нэмэгдлээ!`, "success");
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { grandTotal = round2(grandTotal + getLevelScoreBreakdown(lvl).ets); });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      document.getElementById(`badge-${lvl}`).textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}`;
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${ansCount} / 48`;
+    document.getElementById("sum-grade-badge").textContent = ansCount === 0 ? "Эхлээгүй" : (grand.grandPct >= 80 ? "🌟 Сайн / Маш сайн" : "📘 Сэргээн бататгах");
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600"; let pts = "—";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: ЭНЕРГИЙН ДИАГРАММ
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1Thermo(type) {
+    document.getElementById("l1t-exo").classList.toggle("active", type === "exo");
+    document.getElementById("l1t-endo").classList.toggle("active", type === "endo");
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    l1Ctx.strokeStyle = "#475569"; l1Ctx.lineWidth = 1.5;
+    l1Ctx.beginPath(); l1Ctx.moveTo(45, 20); l1Ctx.lineTo(45, 165); l1Ctx.lineTo(395, 165); l1Ctx.stroke();
+    l1Ctx.fillStyle = "#94a3b8"; l1Ctx.font = "bold 10px Inter";
+    l1Ctx.fillText("Энерги (H)", 10, 18); l1Ctx.fillText("Урвалын явц", 325, 180);
+
+    if (type === "exo") {
+      l1Ctx.strokeStyle = "#f43f5e"; l1Ctx.lineWidth = 3;
+      l1Ctx.beginPath(); l1Ctx.moveTo(65, 78); l1Ctx.lineTo(135, 78);
+      l1Ctx.quadraticCurveTo(210, 12, 285, 136); l1Ctx.lineTo(365, 136); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fff"; l1Ctx.fillText("Эх бодис", 75, 70); l1Ctx.fillText("Бүтээгдэхүүн", 295, 152);
+      l1Ctx.fillStyle = "#34d399"; l1Ctx.fillText("↓ ΔH < 0 (Ялгарна)", 215, 108);
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.fillText("↑ Eₐ", 195, 42);
+      document.getElementById("l1-thermo-desc").innerHTML = `<div class="font-extrabold text-rose-950">🔥 Экзотерм урвал (ΔH &lt; 0): Орчин хална</div><p>Шинэ холбоо үүсэхэд ялгарсан энерги нь хуучин холбоо таслахад орсноос их тул илүү гарсан дулаан орчинд ялгарна.</p>`;
+    } else {
+      l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 3;
+      l1Ctx.beginPath(); l1Ctx.moveTo(65, 136); l1Ctx.lineTo(135, 136);
+      l1Ctx.quadraticCurveTo(210, 16, 285, 76); l1Ctx.lineTo(365, 76); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fff"; l1Ctx.fillText("Эх бодис", 75, 152); l1Ctx.fillText("Бүтээгдэхүүн", 295, 68);
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.fillText("↑ ΔH > 0 (Шингээнэ)", 215, 112);
+      l1Ctx.fillStyle = "#f43f5e"; l1Ctx.fillText("↑ Eₐ (том)", 188, 42);
+      document.getElementById("l1-thermo-desc").innerHTML = `<div class="font-extrabold text-rose-950">❄️ Эндотерм урвал (ΔH &gt; 0): Орчин хөрнө</div><p>Холбоо таслахад орсон энерги нь шинэ холбооноос ялгарснаас их тул орчноос дулаан татаж шингээнэ.</p>`;
+    }
+  }
+
+  // LAB 2: КАЛОРИМЕТР
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function updateLab2Cal() {
+    const mWater = Number(document.getElementById("l2-m-slider").value);
+    const mEth = Number(document.getElementById("l2-eth-slider").value);
+    const nEth = mEth / 46;
+    const qKj = nEth * 1367; // 1367 кЖ/моль
+    const dT = (qKj * 1000) / (mWater * 4.18);
+
+    document.getElementById("l2-m-lbl").textContent = `${mWater} г`;
+    document.getElementById("l2-eth-lbl").textContent = `${mEth.toFixed(2)} г (${nEth.toFixed(3)} моль)`;
+    document.getElementById("l2-dt-val").textContent = `+${dT.toFixed(1)} °C`;
+    document.getElementById("l2-q-val").textContent = `${qKj.toFixed(2)} кЖ`;
+    document.getElementById("l2-calc-box").innerHTML = `
+      <div>1) Q = ${mWater} × 4.18 × ${dT.toFixed(1)} = ${(qKj * 1000).toFixed(0)} Ж = <b>${qKj.toFixed(2)} кЖ</b></div>
+      <div>2) n(этанол) = ${mEth.toFixed(2)} / 46 = <b>${nEth.toFixed(3)} моль</b></div>
+      <div class="text-rose-700 font-extrabold">3) ΔH°c = -${qKj.toFixed(2)} / ${nEth.toFixed(3)} = -1367 кЖ/моль</div>
+    `;
+
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    l2Ctx.strokeStyle = "#cbd5e1"; l2Ctx.lineWidth = 2; l2Ctx.strokeRect(145, 22, 130, 82);
+    l2Ctx.fillStyle = "rgba(56, 189, 248, 0.35)"; l2Ctx.fillRect(147, 46, 126, 56);
+    // Спиртэн дэн ба дөл
+    l2Ctx.fillStyle = "#64748b"; l2Ctx.fillRect(185, 132, 50, 24);
+    l2Ctx.beginPath(); l2Ctx.ellipse(210, 118, 9, 14, 0, 0, Math.PI * 2);
+    l2Ctx.fillStyle = "#f97316"; l2Ctx.fill();
+    l2Ctx.fillStyle = "#fbbf24"; l2Ctx.font = "bold 11px Inter";
+    l2Ctx.fillText(`ΔT = +${dT.toFixed(1)}°C`, 288, 72);
+    l2Ctx.fillStyle = "#fff"; l2Ctx.fillText(`m(ус) = ${mWater} г`, 25, 72);
+  }
+
+  // LAB 4: ХОЛБООНЫ ЭНЕРГИ
+  function setLab4BondE(k) {
+    document.getElementById("l4b-hcl").classList.toggle("active", k === "hcl");
+    document.getElementById("l4b-ch4").classList.toggle("active", k === "ch4");
+    const box = document.getElementById("l4-bonde-box");
+    if (k === "hcl") {
+      box.innerHTML = `
+        <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3.5"><b>1. Тасарсан (эх бодис):</b><br/>1×(H–H) + 1×(Cl–Cl) = 436 + 242 = <b>+678 кЖ</b></div>
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5"><b>2. Үүссэн (бүтээгдэхүүн):</b><br/>2×(H–Cl) = 2 × 431 = <b>862 кЖ</b></div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5"><b>3. ΔH = 678 − 862:</b><br/><b class="text-emerald-800 text-sm">-184 кЖ (Экзотерм)</b></div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3.5"><b>1. Тасарсан (эх бодис):</b><br/>4×(C–H) + 2×(O=O) = 1652 + 996 = <b>+2648 кЖ</b></div>
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5"><b>2. Үүссэн (бүтээгдэхүүн):</b><br/>2×(C=O) + 4×(O–H) = 1610 + 1856 = <b>3466 кЖ</b></div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5"><b>3. ΔH = 2648 − 3466:</b><br/><b class="text-emerald-800 text-sm">-818 кЖ (Экзотерм)</b></div>
+      `;
+    }
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Thermo("exo");
+  updateLab2Cal();
+  setLab4BondE("hcl");
+</script>
+</body>
+</html>

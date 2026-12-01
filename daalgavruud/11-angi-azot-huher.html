@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Азот, Хүхэр ба Хүрээлэн буй орчин</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 5: Органик биш хими</span>
+          <span>•</span>
+          <span>СҮД 11.5.4 (11.10.1а–г, 11.10.2)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Азот, Аммиак, Хүхэр ба Хүрээлэн буй орчин
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🌿</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: АЗОТ, АММИАК, АММОНИЙН ИОН -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: N₂-ийн идэвхгүй чанар, NH₃ суурь ба NH₄⁺ координацийн холбоо
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.10.1а, 11.10.1б • Гурвалсан холбоо, аммонийн ион үүсэл ба аммонийн давснаас NH₃ ялгах сорил</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" onclick="setLab1Mode('n2')" id="l1m-n2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-700 bg-sky-600 text-white transition">🔒 N≡N холбоо</button>
+            <button type="button" onclick="setLab1Mode('nh4')" id="l1m-nh4" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">🧪 NH₃ → NH₄⁺</button>
+            <button type="button" onclick="setLab1Mode('test')" id="l1m-test" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-400 bg-emerald-50 text-emerald-950 hover:bg-emerald-100 transition">🔥 NH₄⁺ таних сорил</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="440" height="230" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l1-info-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2"></div>
+            <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5 text-slate-700">
+              <b>🏭 Азотын бордоо (11.10.1в):</b> Аммиак нь <b>NH₄NO₃</b> (аммонийн нитрат), <b>(NH₄)₂SO₄</b> (аммонийн сульфат), <b>CO(NH₂)₂</b> (мочевин) зэрэг ургамалд уураг нийлэгжүүлэх гол азотын бордоо үйлдвэрлэх түүхий эд юм.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ЭВТРОФИКАЦИ БА ХҮЧЛИЙН БОРОО / КАТАЛИТИК ХУВИРГАГЧ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Нитратын эвтрофикаци ба Хүчлийн бороо (SO₂, NOₓ)
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.10.1г, 11.10.2 • Илүүдэл бордоо нуурыг хэрхэн мөхөөдөг болон каталитик хувиргагч агаарыг хэрхэн цэвэрлэдгийг туршаарай</p>
+            </div>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" onclick="setLab2Mode('eutro')" id="l2m-eutro" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition">🌊 Эвтрофикаци</button>
+            <button type="button" onclick="setLab2Mode('acidrain')" id="l2m-acidrain" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">🌧️ Хүчлийн бороо</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <canvas id="lab2-canvas" width="440" height="225" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div id="l2-ctrl-eutro">
+              <div class="flex justify-between text-xs font-extrabold text-emerald-300 mb-1">
+                <span>🌾 Нитрат бордооны урсац (Хөрснөөс усанд):</span>
+                <span id="l2-fert-lbl">Дунд (40%)</span>
+              </div>
+              <input type="range" id="l2-fert-slider" min="0" max="100" step="10" value="40" oninput="drawLab2()" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+            <div id="l2-ctrl-acid" class="hidden flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-300">Автомашины Pt/Pd каталитик хувиргагч:</span>
+              <button type="button" onclick="toggleLab2Cat()" id="l2-cat-btn" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition">🔴 Хувиргагч (OFF)</button>
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l2-explain-box" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2 text-slate-800"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+                <div class="font-extrabold text-amber-950">🌧️ Хүчлийн бороо (pH &lt; 5.6)</div>
+                <p class="text-slate-700 mt-0.5"><b>SO₂ + H₂O → H₂SO₃</b> ба <b>4NO₂ + O₂ + 2H₂O → 4HNO₃</b> нь ой мод, гол нуур, гантиг/шохойн чулуун хөшөөг гэмтээнэ.</p>
+              </div>
+              <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3">
+                <div class="font-extrabold text-sky-950">🚗 Каталитик хувиргагч</div>
+                <p class="text-slate-700 mt-0.5"><b>2CO + 2NO → 2CO₂ + N₂</b> урвалаар хорт CO ба NOₓ хийг хоргүй N₂, CO₂ болгодог.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Азот (N₂) ба Аммиак</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Аммонийн ион ба Бордоо</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Эвтрофикаци ба Хүхэр</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Хүчлийн бороо ба Тооцоо</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • Азот, Хүхэр ба Экологи (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Азот (N₂) ба Аммиак",
+      title: "ГТ I түвшин: Азотын идэвхгүй чанар ба Аммиакийн үндсэн шинж",
+      criteria: "СЗ 11.10.1а, 11.10.1б • СҮД 11.5.4 (ГТ-I): N₂ молекулын гурвалсан холбоо ба NH₃-ийн суурь чанарыг тодорхойлох.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Агаарын 78%-ийг азот (N₂) эзэлдэг ч өрөөний температурт яагаад урвалд маш идэвхгүй байдаг вэ?",
+          options: [
+            "Азотын атом нь 18-р бүлгийн инертийн хийтэй адил бүрэн октет ганцаараа үүсгэдэг тул",
+            "Атомын хооронд маш бат бөх N≡N гурвалсан ковалент холбоо (945 кЖ/моль) байдаг ба молекул туйлгүй тул",
+            "Азотын молекул нь шингэн төлөвт оршдог тул хүчилтөрөгчтэй холилддоггүй",
+            "Азотын исэлдэхүйн хэм нь агаарт үргэлж +5 байдаг учраас цааш исэлдэхгүй"
+          ],
+          correct: 1,
+          explain: "СЗ 11.10.1а: N≡N гурвалсан холбоог таслахад асар их энерги (945 кЖ/моль) шаардлагатай тул Eₐ маш өндөр."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] Аммиакийн молекул (NH₃) яагаад Бренстед–Лоурийн СУУРЬ болж чаддаг вэ?",
+          options: [
+            "Усанд уусахад H⁺ ион ялгаруулж хүчиллэг орчин үүсгэдэг тул",
+            "Азотын атом дээрх чөлөөт электрон хос нь H⁺ протон авч NH₄⁺ үүсгэх чадвартай тул",
+            "NH₃ молекул нь гурван ионт холбоотой тул устай амархан задардаг",
+            "Молекул дотор OH⁻ гидроксид ион шууд агуулдаг учраас"
+          ],
+          correct: 1,
+          explain: "СЗ 11.10.1б: :NH₃ + H⁺ → NH₄⁺ (чөлөөт электрон хос нь протоны акцептор болдог)."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Аммиак ба Аммонийн ионы бүтэц, холбооны ялгааг нөхнө үү.",
+          segments: [
+            "NH₃ молекул нь ",
+            { blankId: 0, options: ["шугаман (180°)", "гурвалжин пирамид (107°)", "хавтгай (120°)"], correct: "гурвалжин пирамид (107°)" },
+            " хэлбэртэй бол NH₄⁺ ион нь донор-акцепторын холбоо үүссэнээр ",
+            { blankId: 1, options: ["тетраэдр (109.5°)", "квадрат (90°)", "булан хэлбэр (104.5°)"], correct: "тетраэдр (109.5°)" },
+            " хэлбэртэй болно."
+          ],
+          explain: "NH₃-д 3 холбооны + 1 чөлөөт хос (107°); NH₄⁺-т 4 ижил N–H холбоо (109.5°)."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Азотын нэгдлүүдийг тэдгээрийн үндсэн шинж чанартай нь холбоно уу.",
+          pairs: [
+            { left: "N₂ (Азот)", right: "Гурвалсан холбоотой (N≡N), тасалгаанд идэвхгүй хий" },
+            { left: "NH₃ (Аммиак)", right: "Хурц үнэртэй, усанд сайн уусдаг сул суурь хий" },
+            { left: "NH₄⁺ (Аммонийн ион)", right: "4 ковалент (1 нь координацийн) холбоотой тетраэдр ион" }
+          ],
+          explain: "Азотын 3 гол төлөвлөгдсөн ойлголт нь N₂, NH₃, NH₄⁺ юм."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Байгальд ямар үзэгдлийн үед агаарын идэвхгүй N₂ нь O₂-той урвалдаж азотын оксид (NO) үүсгэдэг вэ?",
+          options: [
+            "Өвлийн хүйтэнд ус хөлдөх үед",
+            "Аянга цахилгаан буух (эсвэл хөдөлгүүрийн 2000°C+) өндөр температурт",
+            "Ургамлын навчинд фотосинтез явагдах үед",
+            "Далайн ус ууршиж үүл үүсэх үед"
+          ],
+          correct: 1,
+          explain: "N₂ + O₂ ⇌ 2NO: N≡N холбоог таслах өндөр температур зөвхөн аянга ба хөдөлгүүрт бий."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Аммиакийн усан уусмал (NH₃·H₂O) нь лакмусын цаасыг ямар өнгөтэй болгох вэ?",
+          options: [
+            "Хөх лакмусыг улаан болгоно (хүчтэй хүчил)",
+            "Лакмусын өнгийг огт өөрчлөхгүй (саармаг)",
+            "Улаан лакмусыг хөх болгоно (сул шүлтлэг орчин, OH⁻)",
+            "Бүрэн цайруулж өнгөгүй болгоно"
+          ],
+          correct: 2,
+          explain: "NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ тул суурилаг (шүлтлэг) орчин үүсгэнэ."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Аммонийн ион (NH₄⁺) доторх 4 ширхэг N–H холбооны нэг нь ямар механизмаар үүссэн бэ?",
+          options: [
+            "Металлын холбоогоор (чөлөөт электроны үүл)",
+            "Ван-дер-Ваальсын сул таталцлаар",
+            "Донор-акцепторын буюу координацийн ковалент холбоогоор",
+            "Ионт холбоогоор (N⁵⁺ ба H⁻)"
+          ],
+          correct: 2,
+          explain: "N атомууд 2 электроноо (донор), харин H⁺ ион хоосон орбиталиа (акцептор) гаргадаг."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Аммиакийн хүчилтэй урвалдах хүчил-суурийн урвалыг нөхнө үү.",
+          segments: [
+            "NH₃(хий) + HCl(хий) → ",
+            { blankId: 0, options: ["NH₄Cl (цагаан утаа)", "N₂ + H₂", "NH₃Cl"], correct: "NH₄Cl (цагаан утаа)" },
+            " ба 2NH₃ + H₂SO₄ → ",
+            { blankId: 1, options: ["NH₄SO₄", "(NH₄)₂SO₄", "NH₄H"], correct: "(NH₄)₂SO₄" },
+            " аммонийн давсууд үүсгэнэ."
+          ],
+          explain: "NH₃ нь хий төлөвт ч HCl-тэй урвалдаж цагаан хатуу NH₄Cl манан үүсгэдэг."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Хуурай NH₄Cl (аммонийн хлорид) дээр NaOH нэмж зөөлөн халаахад ямар хий ялгарах вэ?",
+          options: [
+            "Хурц үнэртэй, чийгтэй улаан лакмусыг хөх болгох NH₃ хий",
+            "Шар-ногоон өнгөтэй хортой Cl₂ хий",
+            "Тэсрэмтгий өнгөгүй H₂ хий",
+            "Шохойн усыг булингартуулах CO₂ хий"
+          ],
+          correct: 0,
+          explain: "СЗ 11.10.1б: NH₄Cl + NaOH → NaCl + NH₃↑ + H₂O (лабораторид NH₃ гаргах ба NH₄⁺ таних сорил)."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Үйлдвэрт аммиакийг ямар процессоор гарган авдаг вэ?",
+          options: [
+            "Контакт процесс (SO₂ + O₂)",
+            "Диафрагмын электролиз (NaCl + H₂O)",
+            "Шохой шатаах процесс (CaCO₃)",
+            "Габерын процесс (N₂ + 3H₂ ⇌ 2NH₃, Fe катализатор)"
+          ],
+          correct: 3,
+          explain: "Габер-Бошийн процесс: N₂ + 3H₂ ⇌ 2NH₃ (450°C, 200 атм, Fe)."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] NH₃ ба CH₄ хоёулаа төв атомдаа 4 орчим бүтэцтэй боловч яагаад NH₃-ийн холбооны өнцөг (107°) нь CH₄-ийнхээс (109.5°) бага байдаг вэ?",
+          options: [
+            "NH₃ дэх чөлөөт электрон хосын түлхэлцэл нь холбооны хосын түлхэлцлээс их тул",
+            "Устөрөгчийн атом азоттой сул холбогддог учраас",
+            "Метан (CH₄) нь ионт холбоотой хатуу бодис учраас",
+            "Аммиак нь хавтгай гурвалжин бүтэцтэй учраас"
+          ],
+          correct: 0,
+          explain: "VSEPR онолоор: Чөлөөт хос – Холбооны хос түлхэлцэл > Холбооны хос – Холбооны хос түлхэлцэл."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Аммиакийн 1000 ширхэг молекул усанд уусахад яагаад багахан хэсэг нь л NH₄⁺ + OH⁻ болж иончлогддог вэ?",
+          options: [
+            "Аммиак нь усанд огт уусдаггүй хий учраас",
+            "Аммиак нь сул суурь тул усанд уусахдаа эргэх (дутуу) иончлогддог",
+            "Усны молекул нь аммиактай урвалд орж N₂ хий болгодог учраас",
+            "NH₄⁺ ион нь 100°C-д л тогтвортой оршдог тул"
+          ],
+          correct: 1,
+          explain: "NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ тэнцвэр зүүн тал руу шилжсэн байдаг тул сул суурь юм."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Аммонийн ион ба Бордоо",
+      title: "ГТ II түвшин: Аммонийн давсны урвал ба Азотын бордооны ач холбогдол",
+      criteria: "СЗ 11.10.1б, 11.10.1в • СҮД 11.5.4 (ГТ-II): Аммонийн ионыг таних, аммиак гаргах ба азотын бордооны үйлдвэрлэлийг тайлбарлах.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Уусмалд NH₄⁺ (аммонийн ион) байгаа эсэхийг баттай шалгах хамгийн зөв арга аль нь вэ?",
+          options: [
+            "BaCl₂ нэмж цагаан тунадас буулгах",
+            "NaOH нэмж халаахад ялгарах хийд чийгтэй УЛААН лакмусын цаас барьж хөх болохыг харах",
+            "AgNO₃ нэмж шар тунадас буулгах",
+            "Шохойн усаар үлээлгэж цагаан тунадас гаргах"
+          ],
+          correct: 1,
+          explain: "NH₄⁺ + OH⁻ → NH₃↑ + H₂O. Шүлтлэг NH₃ хий нь чийгтэй улаан лакмусыг хөх болгоно."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Тариаланчид яагаад шохойтой (Ca(OH)₂ эсвэл CaO) зэрэг аммонийн бордоог (NH₄NO₃) хольж хөрсөнд цацаж БОЛДОГГҮЙ вэ?",
+          options: [
+            "Шохой нь аммонийн бордоог хөлдөөж чулуу болгодог тул",
+            "Шохой ба нитрат нэгдэж тэсрэмтгий NO₂ хий ялгаруулдаг тул",
+            "Суурь Ca(OH)₂ нь NH₄⁺ ионтой урвалдаж азотыг NH₃ хий болгон агаарт алдагдуулах тул",
+            "Ургамлын үндсийг цэнхэр өнгөөр будаж ургалтыг зогсоодог тул"
+          ],
+          correct: 2,
+          explain: "2NH₄NO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2NH₃↑ + 2H₂O — үнэт азот хий болж дэгдэнэ!"
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Лабораторид аммиак хийг гарган авч хатаах аргыг нөхнө үү.",
+          segments: [
+            "2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃↑ + ",
+            { blankId: 0, options: ["H₂O", "2H₂O", "H₂"], correct: "2H₂O" },
+            ". Гарсан суурь шинжтэй NH₃ хийг хатаахдаа H₂SO₄ биш, харин суурь бодис болох ",
+            { blankId: 1, options: ["CaO (түүхий шохой)", "P₄O₁₀", "өвөрмөц HCl"], correct: "CaO (түүхий шохой)" },
+            " ашиглана."
+          ],
+          explain: "NH₃ нь суурь хий тул хүчиллэг хатаагч (H₂SO₄, P₄O₁₀)-тай урвалд орчихно; харин CaO-тай урвалдахгүй."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Аммиакаас азотын хүчил (HNO₃) үйлдвэрлэх Оствальдын процессын эхний алхамд NH₃ ямар катализатор дээр исэлддэг вэ?",
+          options: [
+            "Платин-родий (Pt/Rh) тор, 850–900°C",
+            "Төмрийн (Fe) нунтаг, 450°C",
+            "Ванадийн (V) оксид V₂O₅",
+            "Никель (Ni), 150°C"
+          ],
+          correct: 0,
+          explain: "4NH₃ + 5O₂ → 4NO + 6H₂O (Pt/Rh катализатор)."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] Азотын чухал нэгдлүүдийг үйлдвэрлэл, хөдөө аж ахуйн хэрэглээтэй нь холбоно уу.",
+          pairs: [
+            { left: "NH₄NO₃ (Аммонийн нитрат)", right: "Өндөр азотын агууламжтай эрдэс бордоо (~35% N)" },
+            { left: "HNO₃ (Азотын хүчил)", right: "Бордоо, будаг, эм ба тэсрэх бодис үйлдвэрлэх" },
+            { left: "N₂ (Шингэн/хий азот)", right: "Хүнсний савлагаанд исэлдэлтээс хамгаалах идэвхгүй орчин" }
+          ],
+          explain: "СЗ 11.10.1в: Аммиак ба азотын нэгдлүүд нь хүнс, хөдөө аж ахуйн тулгуур юм."
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] Ургамал хөрснөөс азотыг ямар хэлбэрээр шингээдгийг нөхнө үү.",
+          segments: [
+            "Ургамал агаарын N₂ хийг шууд шингээж чадахгүй; зөвхөн усанд сайн уусдаг ",
+            { blankId: 0, options: ["NO₃⁻ ба NH₄⁺", "N₂ ба NO", "AgCl ба BaSO₄"], correct: "NO₃⁻ ба NH₄⁺" },
+            " ионы хэлбэрээр үндсээрээ авч ",
+            { blankId: 1, options: ["уураг ба амин хүчил", "цэвэр нүүрс", "давс"], correct: "уураг ба амин хүчил" },
+            " нийлэгжүүлнэ."
+          ],
+          explain: "Азотын бордоо нь усанд уусдаг нитрат ба аммонийн ион хэлбэртэй байх ёстой."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] Буурцагт ургамлын (вандуй, шош) үндэсний булцууны бактериуд ямар гайхалтай чадвартай байдаг вэ?",
+          options: [
+            "Агаарын CO₂-ийг азот болгон хувиргадаг",
+            "Усны молекулыг задалж аммиак үүсгэдэг",
+            "Ургамлын навчийг улаан өнгөтэй болгодог",
+            "Агаарын N₂-ийг тасалгааны температурт ферментээр (нитрогеназа) NH₃/NH₄⁺ болгон бэхжүүлдэг"
+          ],
+          correct: 3,
+          explain: "Биологийн азот бэхжүүлэлт: нийт энерги зарцуулалтгүйгээр N≡N холбоог тасалдаг байгалийн гайхамшиг."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] NH₃ хийг хуруу шилэнд цуглуулахдаа яагаад хуруу шилийг АМЫГ НЬ ДООШ ХАРУУЛАН барьдаг вэ?",
+          options: [
+            "NH₃ (M = 17 г/моль) нь агаараас (M ≈ 29) хөнгөн тул дээш дэгддэг",
+            "NH₃ нь агаараас хүнд тул доош тунаж цуглардаг",
+            "NH₃ нь усанд уусдаггүй тул усан доогуур цуглуулах ёстой",
+            "Хуруу шилний ёроолд мөс үүсгэхгүйн тулд"
+          ],
+          correct: 0,
+          explain: "M(NH₃) = 17 < 29 тул агаараас хөнгөн; мөн усанд маш сайн уусдаг тул усан доогуур цуглуулж болохгүй."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] NH₄NO₃ (M = 80 г/моль) бордоо дахь азотын (2 × 14 = 28 г) массын хувь хэд вэ?",
+          options: [
+            "17.5%",
+            "35.0%",
+            "50.0%",
+            "28.0%"
+          ],
+          correct: 1,
+          explain: "(28 / 80) × 100% = 35.0%."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Аммонийн хлоридыг (NH₄Cl) хуурайгаар нь халаахад NH₄Cl(х) ⇌ NH₃(х) + HCl(х) явагдана. Хуруу шилний хүйтэн амсар дээр юу харагдах вэ?",
+          options: [
+            "Цэнхэр шингэн тунадас тогтоно",
+            "Ямар ч өөрчлөлт харагдахгүй",
+            "Урвуу урвалаар дахин цагаан NH₄Cl талст сууна",
+            "Зөвхөн шар өнгийн хлорын хий хуримтлагдана"
+          ],
+          correct: 2,
+          explain: "Эргэх дулааны задрал: хүйтэн хэсэгт NH₃ + HCl эргэж нэгдэн цагаан NH₄Cl болно."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] N₂O, NO, NO₂, HNO₃ нэгдлүүдийн аль нь саармаг (хүчил ч биш, суурь ч биш, усанд уусдаггүй) оксид вэ?",
+          options: [
+            "NO₂",
+            "HNO₃",
+            "N₂O₅",
+            "NO ба N₂O"
+          ],
+          correct: 3,
+          explain: "NO ба N₂O нь давс үүсгэдэггүй саармаг оксид; харин NO₂ нь хүчлийн оксид."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] 2NO(өнгөгүй) + O₂ → 2NO₂(хүрэн улаан) урвал ямар нөхцөлд явагддаг вэ?",
+          options: [
+            "Тасалгааны температурт агаарт гармагц шууд явагдана",
+            "Зөвхөн 1500°C-д платин катализатор дээр явагдана",
+            "Зөвхөн харанхуйд шингэн азот дотор явагдана",
+            "Энэ урвал хэзээ ч явагдах боломжгүй"
+          ],
+          correct: 0,
+          explain: "Өнгөгүй NO хий агаарын хүчилтөрөгчтэй уулзмагц шууд хүрэн улаан NO₂ болдог."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Эвтрофикаци ба Хүхэр",
+      title: "ГТ III түвшин: Нитратын бордооны эвтрофикаци ба Хүхрийн нэгдлүүд",
+      criteria: "СЗ 11.10.1г, 11.10.2 • СҮД 11.5.4 (ГТ-III): Эвтрофикацийн гинжин шалтгаан ба SO₂/H₂SO₄-ийн шинж чанарыг тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Хөдөө аж ахуйд нитратын (NO₃⁻) бордоог хэтрүүлэн хэрэглэхэд яагаад усан санд 'ЭВТРОФИКАЦИ' үүсдэг вэ?",
+          options: [
+            "Нитратын ион усыг хөлдөөж бүх амьтдыг осгоодог тул",
+            "Усанд сайн уусдаг NO₃⁻ урсаж нуурт орсноор замаг хэт урган, дараа нь задрахад бактери O₂-ийг шавхаж загас үхнэ",
+            "Нитратын ион нь усыг хүчтэй шүлт (pH 14) болгож хувиргадаг тул",
+            "Бордоо нь нуурын ёроолд уусахгүй чулуу болон хуримтлагддаг тул"
+          ],
+          correct: 1,
+          explain: "СЗ 11.10.1г: Урсац → Замаг цэцэглэлт → Гэрэл хаагдаж ёроолын ургамал үхэх → Бактери задрал O₂ шавхах → Загас мөхөх."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Эвтрофикацийн үед нуурын усан дахь ууссан хүчилтөрөгчийг (O₂) яг юу хамгийн ихээр шавхаж дуусгадаг вэ?",
+          options: [
+            "Усны гадаргуу дээрх амьд замагнууд",
+            "Үхсэн замаг ба ургамлыг задалж буй аэроб бактериуд",
+            "Нарны хэт ягаан туяа ба салхи",
+            "Нитрат ионы шууд химийн задрал"
+          ],
+          correct: 1,
+          explain: "Үхсэн органик бодисыг задлагч бактериуд амьсгалахдаа ууссан O₂-ийг бүгдийг нь хэрэглэнэ."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Ундны ус дахь илүүдэл нитратын (NO₃⁻) хүний эрүүл мэндэд үзүүлэх нөлөөг нөхнө үү.",
+          segments: [
+            "Хөрснөөс гүний усанд шингэсэн илүүдэл ",
+            { blankId: 0, options: ["NO₃⁻ (нитрат)", "SO₄²⁻", "Cl⁻"], correct: "NO₃⁻ (нитрат)" },
+            " ион нь нярай хүүхдийн биед NO₂⁻ болж хувиран цусан дахь ",
+            { blankId: 1, options: ["хүчилтөрөгч зөөх чадварыг", "ясыг", "шүдийг"], correct: "хүчилтөрөгч зөөх чадварыг" },
+            " бууруулдаг (хөх нярайн хам шинж)."
+          ],
+          explain: "Иймд ундны усны нитратын хэмжээг стандартаар хатуу хязгаарладаг."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Хүхрийн хүчлийг үйлдвэрт гарган авах Контакт процессын гол исэлдэх шат (2SO₂ + O₂ ⇌ 2SO₃) ямар катализатор дээр явагддаг вэ?",
+          options: [
+            "Цэвэр төмөр (Fe)",
+            "Хөнгөнцагааны оксид (Al₂O₃)",
+            "Ванадийн (V) оксид (V₂O₅), 450°C",
+            "Зэсийн сульфат (CuSO₄)"
+          ],
+          correct: 2,
+          explain: "V₂O₅ нь SO₂-ийг SO₃ болгох урвалын идэвхжлийн энергийг бууруулдаг."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Агаарын бохирдуулагч хий ба тэдгээрийн эх үүсвэр, нөлөөг холбоно уу.",
+          pairs: [
+            { left: "SO₂ (Хүхрийн диоксид)", right: "Хүхэртэй нүүрс/түлш шатаахад үүсч хүчлийн бороо болно" },
+            { left: "NO ба NO₂ (NOₓ)", right: "Машины хөдөлгүүрийн өндөр температурт үүсч смок ба хүчлийн бороо үүсгэнэ" },
+            { left: "CO (Нүүрстөрөгчийн моноксид)", right: "Дутуу шаталтаас үүсдэг өнгөгүй, үнэргүй хорт хий" }
+          ],
+          explain: "СЗ 11.10.2: Хүхэр ба азотын оксидууд нь агаарын бохирдлын гол эх үүсвэр."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Хүнсний үйлдвэрлэлд (хатаасан жимс, дарс) яагаад бага хэмжээний SO₂ буюу сульфит нэмдэг вэ?",
+          options: [
+            "Хүнсийг гашуун болгохын тулд",
+            "Жимсний чихрийг бүгдийг нь устгахын тулд",
+            "Хүнсний жинг 2 дахин нэмэгдүүлэхийн тулд",
+            "Бактери ба мөөгөнцөр үржих, жимс исэлдэж харлахаас сэргийлэх (нөөшлөгч) тулд"
+          ],
+          correct: 3,
+          explain: "SO₂ нь ангижруулагч (антиоксидант) ба нянгийн эсрэг шинжтэй тул E220 нөөшлөгч болгон хэрэглэдэг."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Контакт процесст SO₃ хийг шууд усанд уусгаж H₂SO₄ гаргахын оронд яагаад эхлээд 98%-ийн өтгөн H₂SO₄-д шингээж олеум (H₂S₂O₇) гаргадаг вэ?",
+          options: [
+            "SO₃ + H₂O урвал хэт экзотерм тул аюултай хүхрийн хүчлийн манан үүсгэдэг учраас",
+            "SO₃ нь усанд огт уусдаггүй тул хүчилтэй хольдог",
+            "Ус нь ванадийн катализаторыг хордуулдаг тул",
+            "Олеум нь уснаас хямд түүхий эд учраас"
+          ],
+          correct: 0,
+          explain: "SO₃ + H₂SO₄ → H₂S₂O₇, дараа нь H₂S₂O₇ + H₂O → 2H₂SO₄ (манан үүсэхгүй аюулгүй)."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] Хүхрийн хүчил ба азотын хүчлээр бохирдсон 'хүчлийн бороо'-ны pH ямар утгатай байдаг вэ? (Ердийн бороо ≈ 5.6)",
+          options: [
+            "pH = 7.0 – 8.5",
+            "pH = 3.0 – 4.5 (хүчиллэг)",
+            "pH = 11.0 – 13.0",
+            "pH = 5.6 яг хэвээр"
+          ],
+          correct: 1,
+          explain: "Ердийн бороонд CO₂ ууссан тул ~5.6 байдаг бол SO₂/NOₓ ууссан үед pH 3–4 болтлоо хүчиллэг болно."
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Автомашины яндан дахь каталитик хувиргагчийн ажиллагааг нөхнө үү.",
+          segments: [
+            "Платин/родий катализатор дээр хорт хийнүүд урвалдаж: 2CO + 2NO → ",
+            { blankId: 0, options: ["2CO₂ + N₂", "2C + 2NO₂", "2CH₄ + O₂"], correct: "2CO₂ + N₂" },
+            " болж ",
+            { blankId: 1, options: ["хоргүй хий", "хүчтэй хүчил", "тунадас"], correct: "хоргүй хий" },
+            " болон гадагшилна."
+          ],
+          explain: "CO нь исэлдэж CO₂, NO нь ангижирч N₂ болно."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Хүхэртэй нүүрсийг шатаахад үүсэх SO₂-ийг барихын тулд янданд шохойн чулуу (CaCO₃) буюу CaO шүршдэг. Энэ арга юуг бууруулах вэ?",
+          options: [
+            "Агаар мандлын хүчилтөрөгчийг",
+            "Зөвхөн азотын хийн хэмжээг",
+            "Хүчлийн бороо үүсэхийг",
+            "Нарны гэрлийн тусгалыг"
+          ],
+          correct: 2,
+          explain: "CaCO₃ + SO₂ → CaSO₃ + CO₂ (хүхэргүйжүүлэлт)."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Өтгөн H₂SO₄ нь элсэн чихэр (C₁₂H₂₂O₁₁)-ээс усыг нь сорон авч хар нүүрс болгодог. Энэ нь өтгөн H₂SO₄-ийн ямар шинж вэ?",
+          options: [
+            "Сул хүчлийн шинж",
+            "Суурь саармагжуулах шинж",
+            "Катализаторын шинж",
+            "Хүчтэй ус татагч (дегидратаци) шинж"
+          ],
+          correct: 3,
+          explain: "C₁₂H₂₂O₁₁ → 12C + 11H₂O (өтгөн H₂SO₄ ус татагч)."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Газрын хөрс ба нуурын ус хүчлийн борооны улмаас хэт хүчиллэг болоход ямар бодис цацаж сэргээдэг вэ?",
+          options: [
+            "Шохойн чулуу / Түүхий шохой (CaCO₃ эсвэл CaO)",
+            "Давсны хүчил (HCl)",
+            "Хүхрийн триоксид (SO₃)",
+            "Хоолны давс (NaCl)"
+          ],
+          correct: 0,
+          explain: "Суурийн оксид/карбонат (CaO, CaCO₃) нь илүү хүчлийг саармагжуулна."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Хүчлийн бороо ба Тооцоо",
+      title: "ГТ IV түвшин: Байгаль орчны шийдэл, Холбооны харьцуулалт ба Тооцоо",
+      criteria: "СЗ 11.10.1а–г, 11.10.2 • СҮД 11.5.4 (ГТ-IV): Аммиак, азот, хүхрийн урвалын цогц шинжилгээ ба стехиометрийн тооцоолол.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Автомашины хөдөлгүүрийн дотор агаарын N₂ ба O₂ урвалд орж NO үүсгээд, дараа нь агаарт NO₂ болж, борооны усаар HNO₃ үүсгэдэг. Төгсгөлийн 4NO₂ + O₂ + 2H₂O → 4HNO₃ урвалд N-ийн исэлдэхүйн хэм яах вэ?",
+          options: [
+            "+2-оос +5 болж исэлдэнэ",
+            "+4-өөс +5 болж исэлдэнэ (O₂ исэлдүүлэгч)",
+            "+5-аас +4 болж ангижирна",
+            "0-ээс +4 болж исэлдэнэ"
+          ],
+          correct: 1,
+          explain: "NO₂-д N(+4); HNO₃-д N(+5) → O₂(0 → −2)-оор исэлдсэн."
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Орчныг хамгаалах: каталитик хувиргагч ба PAN (пероксиацетилнитрат) үүслийг нөхнө үү.",
+          segments: [
+            "Агаарын бохирдуулагч NO₂ нь нарны гэрэлд шатаагүй ",
+            { blankId: 0, options: ["нүүрсустөрөгчтэй", "аргон хийтэй", "устай"], correct: "нүүрсустөрөгчтэй" },
+            " урвалдаж фотохимийн смок буюу ",
+            { blankId: 1, options: ["PAN (пероксиацетилнитрат)", "аммиак", "шохой"], correct: "PAN (пероксиацетилнитрат)" },
+            " үүсгэнэ."
+          ],
+          explain: "NOₓ + VOCs + UV → Фотохимийн смок (PAN, озон — нүд хорсгож амьсгал боогдуулна)."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] 2.675 г NH₄Cl (M = 53.5 г/моль)-ийг илүүдэл NaOH-тай халаахад тасалгааны нөхцөлд (Vm = 24 дм³/моль) хэдэн дм³ NH₃ хий ялгарах вэ?",
+          options: [
+            "1.20 дм³ NH₃, учир нь n(NH₄Cl) = 2.675 / 53.5 = 0.05 моль → V = 0.05 × 24",
+            "2.40 дм³ NH₃, учир нь 1 моль NH₄Cl-аас 2 моль NH₃ үүснэ",
+            "0.60 дм³ NH₃, учир нь аммиакийн тал нь усанд уусна",
+            "12.0 дм³ NH₃, учир нь n = 0.50 моль гарна"
+          ],
+          correct: 0,
+          explain: "NH₄Cl + NaOH → NaCl + NH₃ + H₂O (1 : 1). n = 2.675 / 53.5 = 0.05 моль → V = 0.05 × 24 = 1.20 дм³."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] NO₂ нь 2NO₂ + H₂O → HNO₂ + HNO₃ урвалд ороход яагаад ДИСПРОПОРЦИ урвал болдог вэ?",
+          options: [
+            "Устөрөгч +1-ээс 0 болж ангижирдаг тул",
+            "Хүчилтөрөгч −2-оос 0 болж исэлддэг тул",
+            "NO₂ дахь N(+4) нь +3 (HNO₂) болж ангижран, +5 (HNO₃) болж зэрэг исэлддэг тул",
+            "Энэ урвал нь зөвхөн хүчил-суурийн саармагжих урвал тул"
+          ],
+          correct: 2,
+          explain: "N(+4) нэгэн зэрэг +3 ба +5 болдог."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Бордооны зохисгүй хэрэглээ ба Агаарын бохирдлыг бууруулах шийдлийг холбоно уу.",
+          pairs: [
+            { left: "Нитратын урсац (Эвтрофикаци)", right: "Бордоог яг хэрэгцээт тунгаар, борооноос өмнө цацахгүй байх" },
+            { left: "Автомашины NOₓ ба CO", right: "Янданд Pt/Pd каталитик хувиргагч суурилуулах" },
+            { left: "Цахилгаан станцын SO₂", right: "Яндангийн хийг CaO/CaCO₃-аар шүүж гөлтгөнө болгох" }
+          ],
+          explain: "Байгаль орчны асуудал бүрт химийн бодитой шийдэл бий."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] 13.2 г аммонийн сульфат ((NH₄)₂SO₄, M = 132 г/моль)-ыг илүүдэл NaOH-тай халаахад хэдэн моль NH₃ хий ялгарах вэ?",
+          options: [
+            "0.10 моль NH₃",
+            "0.20 моль NH₃, учир нь 1 моль (NH₄)₂SO₄ нь 2 моль NH₄⁺ агуулдаг",
+            "0.40 моль NH₃",
+            "0.05 моль NH₃"
+          ],
+          correct: 1,
+          explain: "(NH₄)₂SO₄ + 2NaOH → Na₂SO₄ + 2NH₃↑ + 2H₂O. n(давс) = 13.2/132 = 0.10 моль → n(NH₃) = 0.20 моль."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] Яагаад N₂ ба O₂-ийн урвал (N₂ + O₂ → 2NO) нь 1500°C-аас дээш температурт л ач холбогдолтой явагддаг мөртлөө каталитик хувиргагч дээр 2NO + 2CO → N₂ + 2CO₂ нь 400°C-д явагддаг вэ?",
+          options: [
+            "Эхнийх нь өндөр Eₐ-тай эндотерм урвал бол хоёр дахь нь экзотерм бөгөөд Pt/Pd катализатор Eₐ-г бууруулдаг тул",
+            "NO нь агаарт уусдаггүй хий учраас амархан задардаг",
+            "CO хий нь N₂-аас илүү бат бөх гурвалсан холбоотой учраас",
+            "400°C-д азотын атом нь металл болж хувирдаг учраас"
+          ],
+          correct: 0,
+          explain: "Кинетик ба термодинамикийн холбоо: катализатор Eₐ-г бууруулж урвуу задралыг хурдасгана."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Азот ба Фосфорын бордооны зүй зохистой хэрэглээг нөхнө үү.",
+          segments: [
+            "Удаан задардаг органик эсвэл бүрхүүлтэй бордоо ашиглах нь усанд уусаж ",
+            { blankId: 0, options: ["урсахыг (leaching)", "ууршихыг", "шатахыг"], correct: "урсахыг (leaching)" },
+            " багасгаж, усан сан дахь ",
+            { blankId: 1, options: ["эвтрофикаци", "хөлдөлт", "давсжилт"], correct: "эвтрофикаци" },
+            "-аас сэргийлнэ."
+          ],
+          explain: "Нитратууд усанд сайн уусдаг тул борооны усаар амархан урсдаг (leaching)."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Хүхэр агуулсан SO₂ хий ба азотын NO₂ хийн аль аль нь агаар мандалд чийгтэй нэгдэж хүчил үүсгэдэг. SO₂ + H₂O → H₂SO₃ урвалд хүхрийн исэлдэхүйн хэм өөрчлөгдсөн үү?",
+          options: [
+            "+4-өөс +6 болж өссөн",
+            "+4-өөс +2 болж буурсан",
+            "0-ээс +4 болсон",
+            "Үгүй, +4 хэвээр үлдсэн (И/А урвал биш)"
+          ],
+          correct: 3,
+          explain: "SO₂(+4) + H₂O → H₂SO₃(+4); цааш агаарт исэлдэхэд л H₂SO₄(+6) болно."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Үл мэдэгдэх давс Y нь: (1) NaOH нэмж халаахад лакмус хөхрүүлэх хий гаргана; (2) BaCl₂ нэмэхэд HCl-д уусахгүй цагаан тунадас өгнө. Y аль давс вэ?",
+          options: [
+            "NH₄Cl",
+            "NH₄NO₃",
+            "(NH₄)₂SO₄",
+            "Na₂SO₄"
+          ],
+          correct: 2,
+          explain: "(1) NH₃↑ → NH₄⁺ ион байна; (2) BaSO₄↓ → SO₄²⁻ ион байна → (NH₄)₂SO₄!"
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Аммонийн нитрат (NH₄NO₃) доторх хоёр азотын атомын исэлдэхүйн хэм тус бүр хэд вэ?",
+          options: [
+            "NH₄⁺-д −3 ба NO₃⁻-д +5",
+            "Хоёулаа +1 исэлдэхүйн хэмтэй",
+            "NH₄⁺-д +3 ба NO₃⁻-д −5",
+            "Хоёулаа −3 исэлдэхүйн хэмтэй"
+          ],
+          correct: 0,
+          explain: "NH₄⁺ (x + 4 = +1 → −3); NO₃⁻ (x − 6 = −1 → +5)."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] 11-р ангийн Азот, Хүхэр ба Экологийн сэдвийн нэгдсэн дүгнэлт аль нь вэ?",
+          options: [
+            "Азотын хий амархан урвалд ордог тул ямар ч катализатор шаардлагагүй",
+            "Эвтрофикаци нь зөвхөн хүчилтөрөгч ихэссэнээс үүсдэг ашигтай үзэгдэл",
+            "N≡N бат бөх тул NH₃-аар бордоо хийдэг; гэхдээ нитрат урсац (эвтрофикаци) ба SO₂/NOₓ (хүчлийн бороо)-ыг хянах ёстой",
+            "Автомашины катализатор нь хүчлийн бороог нэмэгдүүлэх зорилготой"
+          ],
+          correct: 2,
+          explain: "Энэ нь СҮД 11.5.4-ийн бүрэн нэгдсэн дүгнэлт юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: N₂ молекул яагаад урвалын идэвх муутай байдаг вэ?", options: ["N≡N гурвалсан холбоо маш бат бөх (945 кЖ/моль) тул", "Туйлтай молекул тул", "Металл тул"], correct: 0, explain: "Гурвалсан холбоо таслахад маш их энерги орно." },
+      { type: "mcq", text: "Нөхөх 2: NH₃ яагаад суурь шинжтэй вэ?", options: ["H⁺ өгдөг тул", "N дээрх чөлөөт электрон хосоор H⁺ авдаг тул", "Саармаг тул"], correct: 1, explain: "NH₃ + H⁺ → NH₄⁺." },
+      { type: "mcq", text: "Нөхөх 3: NH₄⁺ ионы орон зайн хэлбэр юу вэ?", options: ["Шугаман", "Хавтгай", "Тетраэдр (109.5°)"], correct: 2, explain: "4 ижил N–H холбоотой тетраэдр." },
+      { type: "mcq", text: "Нөхөх 4: NH₄Cl + NaOH халаахад ямар хий гарах вэ?", options: ["HCl", "NH₃ (лакмус хөхрүүлнэ)", "Cl₂"], correct: 1, explain: "Аммонийн давс + шүлт → NH₃↑." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: NH₃ хий ямар чийгтэй лакмусыг хөх болгодог вэ?", options: ["Улаан лакмусыг хөх болгоно", "Хөх лакмусыг улаан болгоно", "Өөрчлөхгүй"], correct: 0, explain: "NH₃ суурь хий тул улаан лакмусыг хөх болгоно." },
+      { type: "mcq", text: "Нөхөх 2: Яагаад аммонийн бордоог шохойтой хольж болохгүй вэ?", options: ["Хөлдөнө", "NH₃ хий ялгарч азот алдагдана", "Тэсэрнэ"], correct: 1, explain: "NH₄⁺ + OH⁻ → NH₃↑ + H₂O." },
+      { type: "mcq", text: "Нөхөх 3: Ургамал азотыг ямар ион хэлбэрээр шингээдэг вэ?", options: ["N₂ хий", "NO₂ хий", "NO₃⁻ ба NH₄⁺ ион"], correct: 2, explain: "Усанд уусдаг нитрат ба аммонийн ион." },
+      { type: "mcq", text: "Нөхөх 4: NH₃ яагаад хуруу шилийг доош харуулж цуглуулдаг вэ?", options: ["Агаараас хүнд тул", "Агаараас хөнгөн (M=17 < 29) тул", "Устай адил тул"], correct: 1, explain: "Хөнгөн хий дээш хөөрдөг." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Илүүдэл нитрат усан санд орсноор үүсэх гамшиг юу вэ?", options: ["Эвтрофикаци (замагжиж O₂ дуусах)", "Ус хөлдөх", "Давсжих"], correct: 0, explain: "Замаг үхэж бактери O₂-ийг шавхана." },
+      { type: "mcq", text: "Нөхөх 2: Эвтрофикацийн үед O₂-ийг юу шавхдаг вэ?", options: ["Загас", "Үхсэн замаг задлагч бактериуд", "Салхи"], correct: 1, explain: "Бактерийн амьсгал O₂-ийг дуусгана." },
+      { type: "mcq", text: "Нөхөх 3: Контакт процесст SO₂ → SO₃ урвалын катализатор аль нь вэ?", options: ["Fe", "Pt", "V₂O₅"], correct: 2, explain: "Ванадийн (V) оксид." },
+      { type: "mcq", text: "Нөхөх 4: Каталитик хувиргагч 2CO + 2NO → ? юу үүсгэх вэ?", options: ["2CO₂ + N₂", "SO₂ + O₂", "NH₃"], correct: 0, explain: "Хорт хийг хоргүй CO₂ ба N₂ болгоно." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Хүчлийн бороо үүсгэдэг 2 гол хий аль нь вэ?", options: ["N₂ ба O₂", "SO₂ ба NOₓ", "Ar ба He"], correct: 1, explain: "H₂SO₄ ба HNO₃ үүсгэнэ." },
+      { type: "mcq", text: "Нөхөх 2: 1 моль (NH₄)₂SO₄-аас хэдэн моль NH₃ гарах вэ?", options: ["1 моль", "3 моль", "2 моль"], correct: 2, explain: "2 ширхэг NH₄⁺ ион агуулна." },
+      { type: "mcq", text: "Нөхөх 3: NH₄⁺ ба SO₄²⁻ ионтой давс аль нь вэ?", options: ["(NH₄)₂SO₄", "NH₄Cl", "Na₂SO₄"], correct: 0, explain: "NH₃↑ болон BaSO₄↓ өгнө." },
+      { type: "mcq", text: "Нөхөх 4: NH₄NO₃ дахь хоёр азотын исэлдэхүйн хэм хэд вэ?", options: ["+3 ба +5", "−3 ба +5", "0 ба +5"], correct: 1, explain: "NH₄⁺ (−3) ба NO₃⁻ (+5)." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-azot-huher.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_nitrogen_sulfur_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: N2, NH3 -> NH4+, NH4+ ТАНЬДАГ СОРИЛ
+  let lab1Mode = "n2";
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1Mode(m) {
+    lab1Mode = m;
+    const st = {
+      n2: ["border-sky-700 bg-sky-600 text-white", "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"],
+      nh4: ["border-indigo-700 bg-indigo-600 text-white", "border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100"],
+      test: ["border-emerald-700 bg-emerald-600 text-white", "border-emerald-400 bg-emerald-50 text-emerald-950 hover:bg-emerald-100"]
+    };
+    ["n2", "nh4", "test"].forEach(k => {
+      const b = document.getElementById(`l1m-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === m ? st[k][0] : st[k][1]}`;
+    });
+    drawLab1();
+  }
+
+  function drawLab1() {
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    const info = document.getElementById("l1-info-box");
+
+    if (lab1Mode === "n2") {
+      // Two N atoms with triple bond
+      [[150, 115], [290, 115]].forEach(([x, y]) => {
+        l1Ctx.beginPath(); l1Ctx.arc(x, y, 28, 0, Math.PI * 2); l1Ctx.fillStyle = "#3b82f6"; l1Ctx.fill();
+        l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 16px Inter"; l1Ctx.fillText("N", x - 6, y + 6);
+      });
+      [104, 115, 126].forEach(y => {
+        l1Ctx.strokeStyle = "#fbbf24"; l1Ctx.lineWidth = 3.5;
+        l1Ctx.beginPath(); l1Ctx.moveTo(182, y); l1Ctx.lineTo(258, y); l1Ctx.stroke();
+      });
+      l1Ctx.fillStyle = "#fde047"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("N ≡ N гурвалсан холбоо (945 кЖ/моль)", 105, 55);
+      l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.font = "11px Inter";
+      l1Ctx.fillText("Маш өндөр бондын энерги + Туйлгүй молекул = Идэвхгүй", 65, 185);
+      info.innerHTML = `<div class="font-extrabold text-slate-900 text-sm">🔒 Азот (N₂) яагаад урвалд муу ордог вэ?</div>
+        <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-sky-200 font-bold text-slate-900">N₂(х) + O₂(х) ⇌ 2NO(х) (зөвхөн аянга / 2000°C+)</div>
+        <p class="text-slate-700">Азотын хоёр атом <b>гурван ковалент холбоогоор (945 кЖ/моль)</b> маш чанга холбогдсон тул өрөөний температурт идэвхжлийн энергийг давж чадахгүй.</p>`;
+    } else if (lab1Mode === "nh4") {
+      // NH3 + H+ -> NH4+
+      l1Ctx.beginPath(); l1Ctx.arc(105, 115, 22, 0, Math.PI * 2); l1Ctx.fillStyle = "#6366f1"; l1Ctx.fill();
+      l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 14px Inter"; l1Ctx.fillText("N", 100, 120);
+      // Lone pair
+      l1Ctx.fillStyle = "#fbbf24";
+      l1Ctx.beginPath(); l1Ctx.arc(100, 84, 3.5, 0, Math.PI * 2); l1Ctx.arc(110, 84, 3.5, 0, Math.PI * 2); l1Ctx.fill();
+      // H+
+      l1Ctx.beginPath(); l1Ctx.arc(168, 72, 14, 0, Math.PI * 2); l1Ctx.fillStyle = "#f43f5e"; l1Ctx.fill();
+      l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 11px Inter"; l1Ctx.fillText("H⁺", 160, 76);
+
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.font = "bold 14px Inter"; l1Ctx.fillText("→", 215, 118);
+
+      // NH4+ tetrahedral
+      l1Ctx.beginPath(); l1Ctx.arc(325, 115, 22, 0, Math.PI * 2); l1Ctx.fillStyle = "#6366f1"; l1Ctx.fill();
+      l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 14px Inter"; l1Ctx.fillText("N⁺", 316, 120);
+      [[325, 62, true], [275, 145, false], [375, 145, false], [325, 168, false]].forEach(([hx, hy, isCoord]) => {
+        l1Ctx.strokeStyle = isCoord ? "#fbbf24" : "#cbd5e1"; l1Ctx.lineWidth = 2.5;
+        l1Ctx.beginPath(); l1Ctx.moveTo(325, 115); l1Ctx.lineTo(hx, hy); l1Ctx.stroke();
+        l1Ctx.beginPath(); l1Ctx.arc(hx, hy, 12, 0, Math.PI * 2); l1Ctx.fillStyle = isCoord ? "#f43f5e" : "#94a3b8"; l1Ctx.fill();
+        l1Ctx.fillStyle = "#0f172a"; l1Ctx.font = "bold 10px Inter"; l1Ctx.fillText("H", hx - 4, hy + 4);
+      });
+      l1Ctx.fillStyle = "#fde047"; l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText("Пирамид (107°)", 65, 195); l1Ctx.fillText("Тетраэдр NH₄⁺ (109.5°)", 265, 198);
+      info.innerHTML = `<div class="font-extrabold text-slate-900 text-sm">🧪 Донор-акцепторын (координацийн) холбоо</div>
+        <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-indigo-200 font-bold text-slate-900">:NH₃ + H⁺ → NH₄⁺ (Бүх 4 N–H холбоо тэнцүү)</div>
+        <p class="text-slate-700">Азот чөлөөт электрон хосоо (донор), харин H⁺ хоосон орбиталиа (акцептор) өгч <b>тетраэдр (109.5°)</b> аммонийн ион үүсгэнэ.</p>`;
+    } else {
+      // NH4Cl + NaOH -> NH3 gas turning red litmus blue
+      l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2.5;
+      l1Ctx.beginPath(); l1Ctx.moveTo(115, 72); l1Ctx.lineTo(115, 182); l1Ctx.arc(145, 182, 30, Math.PI, 0, true); l1Ctx.lineTo(175, 72); l1Ctx.stroke();
+      l1Ctx.fillStyle = "rgba(56,189,248,0.25)"; l1Ctx.fillRect(117, 130, 56, 65);
+      // Flame
+      l1Ctx.fillStyle = "#fb923c"; l1Ctx.beginPath(); l1Ctx.arc(145, 215, 10, 0, Math.PI * 2); l1Ctx.fill();
+      // Gas rising
+      l1Ctx.fillStyle = "#34d399"; l1Ctx.font = "bold 11px Inter"; l1Ctx.fillText("↑ NH₃ хий", 120, 62);
+      // Red -> Blue litmus paper
+      l1Ctx.fillStyle = "#ef4444"; l1Ctx.fillRect(215, 32, 38, 18);
+      l1Ctx.fillStyle = "#3b82f6"; l1Ctx.fillRect(215, 50, 38, 22);
+      l1Ctx.fillStyle = "#f8fafc"; l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText("Чийгтэй улаан лакмус", 265, 46);
+      l1Ctx.fillStyle = "#60a5fa"; l1Ctx.fillText("→ ХӨХ болов! (Шүлтлэг NH₃)", 265, 66);
+      info.innerHTML = `<div class="font-extrabold text-slate-900 text-sm">🔥 Аммонийн ион (NH₄⁺) таних сорил</div>
+        <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-emerald-200 font-bold text-slate-900">NH₄Cl + NaOH → NaCl + NH₃↑ + H₂O</div>
+        <p class="text-slate-700">Халаахад хурц үнэртэй <b>NH₃ хий</b> ялгарч, амсар дээрх чийгтэй <b>улаан лакмусын цаасыг хөх</b> болгоно.</p>`;
+    }
+  }
+
+  // LAB 2: ЭВТРОФИКАЦИ БА ХҮЧЛИЙН БОРОО
+  let lab2Mode = "eutro", lab2Cat = false;
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function setLab2Mode(m) {
+    lab2Mode = m;
+    document.getElementById("l2m-eutro").className = m === "eutro"
+      ? "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition"
+      : "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition";
+    document.getElementById("l2m-acidrain").className = m === "acidrain"
+      ? "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition"
+      : "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition";
+    document.getElementById("l2-ctrl-eutro").classList.toggle("hidden", m !== "eutro");
+    document.getElementById("l2-ctrl-acid").classList.toggle("hidden", m !== "acidrain");
+    drawLab2();
+  }
+
+  function toggleLab2Cat() {
+    lab2Cat = !lab2Cat;
+    const btn = document.getElementById("l2-cat-btn");
+    btn.textContent = lab2Cat ? "🟢 Хувиргагч (ON)" : "🔴 Хувиргагч (OFF)";
+    btn.className = lab2Cat
+      ? "px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition"
+      : "px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition";
+    drawLab2();
+  }
+
+  function drawLab2() {
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    const exBox = document.getElementById("l2-explain-box");
+
+    if (lab2Mode === "eutro") {
+      const fert = Number(document.getElementById("l2-fert-slider").value);
+      document.getElementById("l2-fert-lbl").textContent = fert >= 70 ? `Хэт их (${fert}%)` : (fert >= 30 ? `Дунд (${fert}%)` : `Хэвийн (${fert}%)`);
+
+      // Farm on left, Lake on right
+      l2Ctx.fillStyle = "#166534"; l2Ctx.fillRect(10, 85, 115, 115);
+      l2Ctx.fillStyle = "#0284c7"; l2Ctx.fillRect(125, 95, 305, 105);
+
+      // Algae layer on top of lake
+      const algaeThick = (fert / 100) * 26;
+      if (algaeThick > 2) {
+        l2Ctx.fillStyle = "#22c55e";
+        l2Ctx.fillRect(125, 95, 305, algaeThick);
+      }
+      // O2 level bar
+      const o2Pct = Math.max(5, 100 - fert);
+      l2Ctx.fillStyle = "#e2e8f0"; l2Ctx.font = "bold 11px Inter";
+      l2Ctx.fillText(`Хөрс (Бордоо ${fert}%) →`, 14, 72);
+      l2Ctx.fillText(`Ууссан O₂: ${o2Pct}%`, 290, 72);
+
+      // Fish
+      const fishCount = fert >= 70 ? 0 : (fert >= 40 ? 2 : 4);
+      l2Ctx.font = "16px Inter";
+      for (let i = 0; i < fishCount; i++) l2Ctx.fillText("🐟", 160 + i * 62, 165);
+      if (fert >= 70) {
+        l2Ctx.fillStyle = "#fda4af"; l2Ctx.font = "bold 12px Inter";
+        l2Ctx.fillText("☠️ Замаг нарны гэрлийг хааж, бактери O₂-ийг шавхав!", 132, 162);
+      }
+
+      exBox.className = fert >= 70
+        ? "rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-2 text-slate-800"
+        : "rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2 text-slate-800";
+      exBox.innerHTML = `<div class="font-extrabold text-sm ${fert >= 70 ? "text-rose-950" : "text-emerald-950"}">🌊 Эвтрофикаци (Бордооны урсац: ${fert}%)</div>
+        <p>${fert >= 70
+          ? "<b>Аюултай түвшин:</b> Илүүдэл NO₃⁻ урсаж замаг хэт үржин, гэрэл хаагдсанаар ёроолын ургамал үхнэ. Задлагч бактериуд нийт O₂-ийг дуусгаж загас мөхлөө!"
+          : "<b>Хэвийн/Хяналттай:</b> Бордооны урсац бага тул нарны гэрэл ёроолд хүрч, усанд хангалттай хүчилтөрөгч (O₂) хадгалагдаж байна."}</p>`;
+    } else {
+      // Acid rain + catalytic converter
+      l2Ctx.fillStyle = "#334155"; l2Ctx.fillRect(30, 145, 90, 50); // car/factory
+      l2Ctx.fillStyle = lab2Cat ? "#34d399" : "#f43f5e";
+      l2Ctx.font = "bold 11px Inter";
+      l2Ctx.fillText(lab2Cat ? "✅ CO₂ + N₂ (Хоргүй)" : "☠️ CO + NOₓ + SO₂", 25, 128);
+
+      // Cloud & rain
+      l2Ctx.fillStyle = lab2Cat ? "#94a3b8" : "#64748b";
+      l2Ctx.beginPath(); l2Ctx.arc(270, 55, 28, 0, Math.PI * 2); l2Ctx.arc(305, 50, 32, 0, Math.PI * 2); l2Ctx.arc(340, 58, 25, 0, Math.PI * 2); l2Ctx.fill();
+
+      l2Ctx.strokeStyle = lab2Cat ? "#38bdf8" : "#fb7185"; l2Ctx.lineWidth = 2;
+      for (let x = 250; x <= 355; x += 22) {
+        l2Ctx.beginPath(); l2Ctx.moveTo(x, 86); l2Ctx.lineTo(x - 8, 128); l2Ctx.stroke();
+      }
+      l2Ctx.fillStyle = lab2Cat ? "#7dd3fc" : "#fda4af"; l2Ctx.font = "bold 12px Inter";
+      l2Ctx.fillText(lab2Cat ? "Ердийн бороо (pH ≈ 5.6)" : "Хүчлийн бороо (pH ≈ 3.5)", 230, 156);
+      l2Ctx.fillText(lab2Cat ? "🌲 Эрүүл ой мод" : "🪵 Гэмтсэн ой ба хөшөө", 230, 182);
+
+      exBox.className = lab2Cat
+        ? "rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2 text-slate-800"
+        : "rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-2 text-slate-800";
+      exBox.innerHTML = `<div class="font-extrabold text-sm">${lab2Cat ? "✅ Каталитик хувиргагч АСААЛТТАЙ" : "🌧️ Хүчлийн бороо ба Хорт утаа"}</div>
+        <p>${lab2Cat
+          ? "Pt/Pd катализатор дээр <b>2CO + 2NO → 2CO₂ + N₂</b> урвал явагдаж, хүчлийн бороо үүсгэдэг NOₓ хий эрс буурлаа!"
+          : "Яндангаас гарсан <b>SO₂, NO₂</b> агаарын чийгтэй нэгдэн <b>H₂SO₄, HNO₃</b> хүчлийн бороо болж ой мод, гол нуур, барилгыг гэмтээж байна."}</p>`;
+    }
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Mode("n2");
+  setLab2Mode("eutro");
+</script>
+</body>
+</html>
