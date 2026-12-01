@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6-р анги Хими — 6.4. Хими ба амьдрал (Хүчиллэг бороо ба Усны бохирдол)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background-color: #f8fafc; }
+    .main-tab-btn.active {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+    }
+    .lab-sol-btn.active {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+    }
+    .lab-ind-btn.active {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+    }
+    .opt-btn { transition: all 0.15s ease; }
+    .opt-btn.selected {
+      border-color: #0284c7 !important;
+      background-color: #f0f9ff !important;
+      color: #0c4a6e !important;
+      font-weight: 600;
+    }
+    .opt-btn.correct-ans {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #14532d !important;
+      font-weight: 700;
+    }
+    .opt-btn.wrong-ans {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- Нэвтрэх / Сурагч сонгох цонх -->
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">6-Р АНГИ • ЦАХИМ ХИМИ</span>
+        <button onclick="closeStudentModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold">✕</button>
+      </div>
+      <h2 class="text-lg font-extrabold text-slate-900">Сурагчийн мэдээлэл оруулах</h2>
+      <p class="text-xs text-slate-600">Таны хариултын байрлал болон оноо таны нэр, хаягаар автоматаар хадгалагдана.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Анги, бүлэг</label>
+          <input id="direct-angi" type="text" placeholder="Жишээ: 6а" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Овог, нэр</label>
+          <input id="direct-ner" type="text" placeholder="Жишээ: Б. Болд" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Сургуулийн имэйл (@moes.edu.mn)</label>
+          <input id="direct-email" type="email" placeholder="ner@moes.edu.mn" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-500" />
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 pt-2">
+        <button onclick="submitDirectLogin()" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">Нэвтэрч эхлэх</button>
+        <button onclick="continueAsGuest()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-4 rounded-xl text-sm transition">Зочноор үзэх</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Дээд толгой хэсэг -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">6-Р АНГИ • БҮЛЭГ 6.4</span>
+            <span class="text-emerald-600">• Автомат хадгалалт</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">6.4. Хими ба амьдрал: Хүчиллэг бороо ба Усны бохирдол</h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openStudentModal()" class="text-right px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+            <div class="text-[10px] font-bold text-slate-500">СУРАГЧ (СОЛИХ)</div>
+            <div id="student-label" class="text-xs font-extrabold text-slate-800">Зочин сурагч</div>
+          </button>
+          <div class="text-right px-3.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="text-[10px] font-bold text-sky-700">НИЙТ ОНОО</div>
+            <div id="total-score-badge" class="text-sm font-extrabold text-sky-900">0.00 / 24</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Үндсэн 3 таб -->
+      <nav class="flex flex-wrap gap-2 no-print">
+        <button id="main-tab-theory" onclick="switchMainTab('theory')" class="main-tab-btn active px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 transition">
+          1. Онол ба Виртуал Лаборатори
+        </button>
+        <button id="main-tab-worksheet" onclick="switchMainTab('worksheet')" class="main-tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 transition">
+          2. Ажлын хуудас (24 даалгавар)
+        </button>
+        <button id="main-tab-summary" onclick="switchMainTab('summary')" class="main-tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 transition">
+          3. Нэгдсэн дүн ба Тайлан
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- ================= 1. ОНОЛ БА ВИРТУАЛ ЛАБОРАТОРИ ================= -->
+    <section id="section-theory" class="space-y-5">
+
+      <!-- 1. Хүчиллэг бороо үүсэх эх үүсвэр -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">1. Хүчиллэг бороо ба түүний үүсэх эх үүсвэр (СҮДШ 6.4.1.1)</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">pH &lt; 5.6</span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Ердийн борооны ус агаар дахь нүүрсхүчлийн хийг бага зэрэг уусгадаг тул <b>pH ≈ 5.6</b> орчим байдаг. Харин үйлдвэрийн яндан, автомашин, дулааны цахилгаан станцаас нүүрс, бензин шатаахад ялгарсан <b>хүхэр болон азотын ислүүд (хорт хий)</b> агаар мандалд дэгдэж, үүлний усны ууртай урвалд орсноор хүчил үүсгэж газарт буухыг <b>хүчиллэг бороо</b> гэнэ.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-extrabold text-amber-800">🏭 ҮЙЛДВЭР БА ДЦС</div>
+            <div class="text-xs text-slate-700 mt-1">Түүхий нүүрс, мазут шатаахад их хэмжээний хүхрийн хий агаарт ялгарна.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="text-xs font-extrabold text-rose-800">🚗 АВТОМАШИНЫ УТАА</div>
+            <div class="text-xs text-slate-700 mt-1">Бензин, дизель түлш шатахад азотын ислүүд ялгарч агаарыг бохирдуулна.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-300">
+            <div class="text-xs font-extrabold text-slate-800">🌋 БАЙГАЛИЙН ЭХ ҮҮСВЭР</div>
+            <div class="text-xs text-slate-700 mt-1">Галт уулын дэлбэрэлт, ой хээрийн түймрээс мөн хүчил үүсгэгч хий ялгардаг.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Хүчиллэг борооны сөрөг нөлөө ба Хамгаалах арга -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">2. Хүчиллэг борооны сөрөг нөлөө ба Хамгаалах арга зам</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
+            <div class="text-xs font-extrabold text-rose-800 uppercase">⚠️ БАЙГАЛЬ ОРЧИН, ЭД ЗҮЙЛД ҮЗҮҮЛЭХ СӨРӨГ НӨЛӨӨ</div>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+              <li><b>Хөшөө дурсгал, барилга:</b> Шохойн чулуу, гантиг чулуугаар хийсэн хөшөө дурсгал, барилгын гадаргуу хүчилтэй урвалд орж идэгдэн элэгдэнэ.</li>
+              <li><b>Төмөр хийц, гүүр:</b> Төмөр дээвэр, гүүр, хашаа зэвэрч хэврэгшинэ.</li>
+              <li><b>Ой мод ба хөрс:</b> Хөрс хүчиллэгжиж ургамалд хэрэгтэй шим тэжээл угаагдан модны навч шарлаж хатана.</li>
+              <li><b>Нуур, гол мөрөн:</b> Усны рН буурч хүчиллэг болсноор загас, жараахай үхэж устана.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <div class="text-xs font-extrabold text-emerald-800 uppercase">🛡️ ХАМГААЛАХ БА БУУРУУЛАХ АРГА ЗАМ</div>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+              <li><b>Утаа шүүгч суурилуулах:</b> Үйлдвэр, цахилгаан станцын янданд хүхэр, азотын хийг барих шүүлтүүр тавих.</li>
+              <li><b>Сэргээгдэх эрчим хүч:</b> Нүүрсний оронд нар, салхи, усны эрчим хүч, цахилгаан машин ашиглах.</li>
+              <li><b>Хөрс, нуурыг саармагжуулах:</b> Хүчиллэгжсэн хөрс, усанд суурилаг шинжтэй <b>шохой</b> цацаж саармагжуулах.</li>
+              <li><b>Хөшөө дурсгалыг хамгаалах:</b> Чулуун хөшөөг ус, хүчил нэвтрүүлдэггүй тусгай хамгаалалтын бүрхүүлээр бүрэх, төмөр хийцийг будах.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Виртуал Лаборатори -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">3. ИНТЕРАКТИВ ТУРШИЛТ</span>
+            <h2 class="text-base sm:text-lg font-extrabold">Виртуал Лаборатори: Хүчиллэг бороо ба Усны бохирдлыг турших</h2>
+          </div>
+          <span class="text-xs text-slate-400">Нөхцөл ба шалгах аргыг сонгон үр дүнг ажиглаарай</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <!-- Алхам 1 -->
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-slate-300 uppercase">АЛХАМ 1: ОРЧНЫ НӨХЦӨЛ СОНГОХ</div>
+            <button id="lab-sol-acid_rain" onclick="selectLabSolution('acid_rain')" class="lab-sol-btn active w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800 text-xs sm:text-sm font-bold transition">
+              🌧️ Хүчиллэг борооны ус (pH ≈ 4.0)
+            </button>
+            <button id="lab-sol-clean_river" onclick="selectLabSolution('clean_river')" class="lab-sol-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800 text-xs sm:text-sm font-bold transition">
+              🏞️ Цэвэр уулын гол (pH = 7.0)
+            </button>
+            <button id="lab-sol-soap_waste" onclick="selectLabSolution('soap_waste')" class="lab-sol-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800 text-xs sm:text-sm font-bold transition">
+              🧴 Угаалгын нунтагтай бохир ус (pH ≈ 9.5)
+            </button>
+            <button id="lab-sol-trash_water" onclick="selectLabSolution('trash_water')" class="lab-sol-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800 text-xs sm:text-sm font-bold transition">
+              🗑️ Ахуйн хог хаягдалтай ус (Бохирдсон)
+            </button>
+          </div>
+
+          <!-- Хуруу шилний дүрслэл -->
+          <div class="flex flex-col items-center justify-center py-4 bg-slate-800/60 rounded-2xl border border-slate-700">
+            <div class="relative w-28 h-44 border-4 border-slate-300 border-t-0 rounded-b-3xl flex items-end justify-center overflow-hidden bg-slate-900/40">
+              <!-- Индикатор тууз -->
+              <div class="absolute top-0 w-4 h-36 flex flex-col z-10 shadow">
+                <div id="lab-strip-top" class="h-20 w-full bg-amber-300 transition-colors duration-300"></div>
+                <div id="lab-strip-tip" class="h-16 w-full bg-orange-500 transition-colors duration-300"></div>
+              </div>
+              <!-- Шингэн -->
+              <div id="lab-liquid" class="w-full h-24 bg-amber-500/70 transition-colors duration-300 flex items-center justify-center text-lg">
+                🫧
+              </div>
+            </div>
+            <div id="lab-ph-badge" class="mt-3 px-3 py-1 rounded-full bg-slate-700 text-amber-300 text-xs font-extrabold">
+              pH = 4.0 (Хүчиллэг бороо)
+            </div>
+          </div>
+
+          <!-- Алхам 2 -->
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-slate-300 uppercase">АЛХАМ 2: ТУРШИЖ ШАЛГАХ</div>
+            <button id="lab-ind-universal" onclick="dipLabIndicator('universal')" class="lab-ind-btn active w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800 text-xs sm:text-sm font-bold transition">
+              🌈 Универсал цаасаар рН хэмжих
+            </button>
+            <button id="lab-ind-marble" onclick="dipLabIndicator('marble')" class="lab-ind-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800 text-xs sm:text-sm font-bold transition">
+              🗿 Шохойн чулуу (хөшөө) хийж үзэх
+            </button>
+            <button id="lab-ind-fish" onclick="dipLabIndicator('fish')" class="lab-ind-btn w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800 text-xs sm:text-sm font-bold transition">
+              🐟 Усны амьтан, ургамалд нөлөөлөх байдал
+            </button>
+            <div id="lab-observation" class="p-3 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-200 leading-relaxed mt-2">
+              <b>Ажиглалт:</b> Хүчиллэг борооны усанд универсал цаас <b>улбар шар</b> өнгөтэй болж pH ≈ 4.0 байгааг харууллаа.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Бохирдол ба Усны бохирдол -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">4. Бохирдол ба Усны бохирдол, түүнээс сэргийлэх (СҮДШ 6.4.1.2)</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          <b>Бохирдол</b> гэж хүний үйл ажиллагаа болон байгалийн хүчин зүйлсийн нөлөөгөөр агаар, ус, хөрсөнд хортой бодис, хог хаягдал хуримтлагдан байгалийн тэнцвэрт байдал алдагдахыг хэлнэ.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <b>🗑️ Ахуйн хог хаягдал:</b> Голын эрэгт хаясан хуванцар сав, гялгар уут, хоолны үлдэгдэл усыг бохирдуулна.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <b>🧼 Химийн угаалгын бодис:</b> Гол усанд машин, хивс угаахад угаалгын нунтаг усны хүчилтөрөгчийг багасгана.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <b>🏭 Үйлдвэр, уул уурхай:</b> Цэвэршүүлээгүй хаягдал ус, хүнд металл гол мөрнийг хордуулна.
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs leading-relaxed">
+            <b>💧 Сурагчийн хувь нэмэр:</b> Хогийг ангилж хогийн саванд хаях, усаа хэмнэх, голын эрэг цэвэрлэх аянд оролцох.
+          </div>
+        </div>
+        <div class="pt-2 text-right">
+          <button onclick="switchMainTab('worksheet')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+            Ажлын хуудас руу шилжих (24 даалгавар) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. АЖЛЫН ХУУДАС ================= -->
+    <section id="section-worksheet" class="hidden space-y-5">
+      <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs sm:text-sm text-sky-900 flex flex-wrap items-center justify-between gap-2">
+        <div><b>Үнэлгээний дүрэм:</b> Үндсэн даалгаврыг шууд зөв хийвэл <b>1.00 оноо</b>. Алдвал онолын сэргээлт ба <b>4 нөхөх даалгавар (4 × 0.25 = 1.00 оноо)</b> нээгдэнэ.</div>
+      </div>
+
+      <!-- Түвшин сонгох -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="lvl-tab-I" onclick="switchLevel('I')" class="lvl-tab-btn active p-3 rounded-xl border border-slate-300 bg-white text-left transition">
+          <div class="text-[11px] font-bold opacity-75">I ТҮВШИН (ГТ-I)</div>
+          <div class="text-xs sm:text-sm font-extrabold">Эх үүсвэрийг нэрлэх</div>
+          <div id="lvl-score-I" class="text-xs font-bold mt-1 text-sky-400">0.00 / 6 оноо</div>
+        </button>
+        <button id="lvl-tab-II" onclick="switchLevel('II')" class="lvl-tab-btn p-3 rounded-xl border border-slate-300 bg-white text-left transition">
+          <div class="text-[11px] font-bold opacity-75">II ТҮВШИН (ГТ-II)</div>
+          <div class="text-xs sm:text-sm font-extrabold">Жишээ ба Нөлөө</div>
+          <div id="lvl-score-II" class="text-xs font-bold mt-1 text-sky-600">0.00 / 6 оноо</div>
+        </button>
+        <button id="lvl-tab-III" onclick="switchLevel('III')" class="lvl-tab-btn p-3 rounded-xl border border-slate-300 bg-white text-left transition">
+          <div class="text-[11px] font-bold opacity-75">III ТҮВШИН (ГТ-III)</div>
+          <div class="text-xs sm:text-sm font-extrabold">Тайлбарлах ба Сэргийлэх</div>
+          <div id="lvl-score-III" class="text-xs font-bold mt-1 text-sky-600">0.00 / 6 оноо</div>
+        </button>
+        <button id="lvl-tab-IV" onclick="switchLevel('IV')" class="lvl-tab-btn p-3 rounded-xl border border-slate-300 bg-white text-left transition">
+          <div class="text-[11px] font-bold opacity-75">IV ТҮВШИН (ГТ-IV)</div>
+          <div class="text-xs sm:text-sm font-extrabold">Хамгаалах ба Хувь нэмэр</div>
+          <div id="lvl-score-IV" class="text-xs font-bold mt-1 text-sky-600">0.00 / 6 оноо</div>
+        </button>
+      </div>
+
+      <div id="level-header-box" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"></div>
+      <div id="questions-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================= 3. НЭГДСЭН ДҮН БА ТАЙЛАН ================= -->
+    <section id="section-summary" class="hidden space-y-5">
+      <div id="summary-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+<script>const DB = {
+  I: {
+    title: "I түвшин (ГТ-I): Хүчиллэг бороо ба Усыг бохирдуулагч эх үүсвэрийг нэрлэх",
+    desc: "СҮДШ 6.4.1.1 ба 6.4.1.2: Хүчиллэг бороо үүсгэх болон усыг бохирдуулагч эх үүсвэрүүдийг зөв нэрлэх 6 даалгавар.",
+    questions: [
+      {
+        id: "q1_1",
+        type: "mcq",
+        prompt: "Хүчиллэг бороо үүсгэх хүний үйл ажиллагаанаас үүдэлтэй гол бохирдлын эх үүсвэр аль нь вэ?",
+        options: [
+          "А) Үйлдвэрийн яндан, дулааны цахилгаан станц болон автомашины утаа",
+          "Б) Нарны зайн хураагуур болон салхин сэнсний ажиллагаа",
+          "В) Уулын цэвэр булгийн ус уурших үзэгдэл",
+          "Г) Тариалангийн талбайг цэвэр усаар услах үйл ажиллагаа"
+        ],
+        correct: 0,
+        theoryReview: "Үйлдвэрийн яндан, дулааны цахилгаан станц (ДЦС) болон автомашинд түүхий нүүрс, бензин шатаахад ялгарах хорт хий нь <b>хүчиллэг бороо үүсгэх гол эх үүсвэр</b> болдог.",
+        remediation: [
+          {
+            prompt: "1. Аль түлшийг олноор шатаахад агаар бохирдож хүчиллэг бороо үүсдэг вэ?",
+            options: ["А) Түүхий нүүрс ба бензин", "Б) Цэвэр ус", "В) Ургамлын тос", "Г) Давсны уусмал"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хот суурин газарт хүчиллэг бороо үүсгэх хийг хамгийн их ялгаруулдаг эх үүсвэрийг нэрлэнэ үү.",
+            options: ["А) Дулааны цахилгаан станц ба автомашин", "Б) Цэцэрлэгт хүрээлэнгийн мод", "В) Усан сан ба усан оргилуур", "Г) Нарны цахилгаан үүсгүүр"],
+            correct: 0
+          },
+          {
+            prompt: "3. Ердийн борооны усны рН утга хэд орчим байдаг вэ?",
+            options: ["А) pH ≈ 5.6", "Б) pH = 14", "В) pH = 1", "Г) pH = 10"],
+            correct: 0
+          },
+          {
+            prompt: "4. Борооны усны рН хэдээс бага болбол хүчиллэг бороо гэж үздэг вэ?",
+            options: ["А) 5.6-аас бага", "Б) 7-оос их", "В) 10-аас их", "Г) Яг 7"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_2",
+        type: "mcq",
+        prompt: "Нүүрс, бензин шатаахад агаар мандалд ялгарч үүлний усанд уусан <b>хүчиллэг бороо</b> үүсгэдэг гол хийнүүдийг нэрлэнэ үү.",
+        options: [
+          "А) Хүхэр болон азотын ислүүд (хорт хий)",
+          "Б) Хүчилтөрөгч ба усны уур",
+          "В) Цэвэр азот ба гелийн хий",
+          "Г) Устөрөгч ба усны дусал"
+        ],
+        correct: 0,
+        theoryReview: "Түлш шатаахад ялгардаг <b>хүхрийн исэл</b> ба <b>азотын ислүүд</b> нь агаарын чийгтэй урвалд орж хүхрийн ба азотын хүчил үүсгэн хүчиллэг бороо болж ордог.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бороо үүсгэхэд ямар химийн элементүүдийн исэл гол үүрэгтэй вэ?",
+            options: ["А) Хүхэр ба азот", "Б) Алт ба мөнгө", "В) Төмөр ба зэс", "Г) Натри ба кали"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хүхрийн исэл агаар дахь усны ууртай нэгдэхэд ямар шинжтэй бодис үүсэх вэ?",
+            options: ["А) Хүчиллэг шинжтэй бодис", "Б) Суурилаг саван", "В) Хоолны давс", "Г) Цэвэр нэрмэл ус"],
+            correct: 0
+          },
+          {
+            prompt: "3. Доорх хийнүүдээс аль нь хүчиллэг бороо үүсгэдэггүй вэ?",
+            options: ["А) Хүчилтөрөгч", "Б) Хүхрийн давхар исэл", "В) Азотын исэл", "Г) Автомашины утааны хорт хий"],
+            correct: 0
+          },
+          {
+            prompt: "4. Автомашины хөдөлгүүрээс ямар хүчил үүсгэгч хий ихээр ялгардаг вэ?",
+            options: ["А) Азотын ислүүд", "Б) Хүчилтөрөгч", "В) Усны уур", "Г) Озон"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_3",
+        type: "mcq",
+        prompt: "Хүний үйл ажиллагаанаас гадна <b>байгалийн</b> ямар үзэгдэл хүчиллэг бороо үүсгэх хийг агаарт ялгаруулдаг вэ?",
+        options: [
+          "А) Галт уулын дэлбэрэлт ба ой хээрийн түймэр",
+          "Б) Далайн давалгаа ба салхи сэвэлзэх",
+          "В) Өглөөний шүүдэр буух ба хяруу унах",
+          "Г) Голын ус хөлдөж мөс тогтох"
+        ],
+        correct: 0,
+        theoryReview: "Байгаль дээр <b>галт уулын дэлбэрэлт</b> болон <b>ой хээрийн түймрийн</b> үед их хэмжээний хүхэр, азотын хий ялгарч хүчиллэг борооны байгалийн эх үүсвэр болдог.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг борооны байгалийн эх үүсвэрийг нэрлэнэ үү.",
+            options: ["А) Галт уулын дэлбэрэлт", "Б) Усан бороо орох", "В) Цас хайлах", "Г) Салхи үлээх"],
+            correct: 0
+          },
+          {
+            prompt: "2. Ой хээрийн түймэр гарахад агаарт юу ялгардаг вэ?",
+            options: ["А) Утаа, үнс болон хүчил үүсгэгч хорт хийнүүд", "Б) Зөвхөн цэвэр хүчилтөрөгч", "В) Усны уур", "Г) Суурилаг уусмал"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүчиллэг бороо үүсэх эх үүсвэрийг хэд ангилж болох вэ?",
+            options: ["А) Байгалийн болон хүний үйл ажиллагааны гэж 2 ангилна", "Б) Зөвхөн байгалийн эх үүсвэртэй", "В) Зөвхөн уснаас үүснэ", "Г) Ямар ч эх үүсвэргүй"],
+            correct: 0
+          },
+          {
+            prompt: "4. Аль нь хүний үйл ажиллагаанаас үүдэлтэй эх үүсвэр вэ?",
+            options: ["А) Үйлдвэрийн утаа", "Б) Галт уулын дэлбэрэлт", "В) Аянга цахих", "Г) Хөрсний элэгдэл"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_4",
+        type: "mcq",
+        prompt: "Доорх зүйлсээс <b>усыг бохирдуулагч эх үүсвэрт</b> хамаарахыг нэрлэнэ үү.",
+        options: [
+          "А) Ахуйн хог хаягдал, химийн угаалгын бодис, үйлдвэрийн хаягдал ус",
+          "Б) Голын ёроолын цэвэр хайрга, элс чулуу",
+          "В) Усанд амьдардаг загас, жараахай",
+          "Г) Уулын цас мөс хайлж голд цутгах"
+        ],
+        correct: 0,
+        theoryReview: "Усыг бохирдуулагч үндсэн эх үүсвэрт <b>ахуйн хог хаягдал</b> (хуванцар, гялгар уут), <b>угаалгын нунтаг</b>, <b>үйлдвэр ба уул уурхайн хаягдал ус</b> ордог.",
+        remediation: [
+          {
+            prompt: "1. Голын эрэгт хаясан хуванцар сав, гялгар уут нь ямар бохирдуулагч вэ?",
+            options: ["А) Ахуйн хог хаягдал", "Б) Байгалийн эрдэс", "В) Усны ургамал", "Г) Агаарын бохирдуулагч"],
+            correct: 0
+          },
+          {
+            prompt: "2. Айл өрхөөс гардаг усыг бохирдуулагч бодисыг нэрлэнэ үү.",
+            options: ["А) Угаалгын нунтаг ба аяга таваг угаагч шингэн", "Б) Цэвэр нэрмэл ус", "В) Буцалсан ус", "Г) Голын хайрга"],
+            correct: 0
+          },
+          {
+            prompt: "3. Үйлдвэр, уурхайгаас гарах бохир усыг юу гэж нэрлэдэг вэ?",
+            options: ["А) Үйлдвэрийн хаягдал ус", "Б) Рашаан ус", "В) Гүний цэнгэг ус", "Г) Борооны цэвэр ус"],
+            correct: 0
+          },
+          {
+            prompt: "4. Доорх зүйлсээс аль нь усыг бохирдуулахгүй вэ?",
+            options: ["А) Голын ёроолын цэвэр чулуу", "Б) Машины тос, шатахуун", "В) Гялгар уут, хуванцар сав", "Г) Химийн бордоо"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_5",
+        type: "fill",
+        prompt: "Хүчиллэг бороо үүсэх эх үүсвэрийн тухай өгүүлбэрийг нөхөж гүйцээнэ үү.",
+        segments: [
+          "Үйлдвэрийн яндан болон ",
+          { options: ["автомашины утаанаас", "нарны гэрлээс", "цэвэр уснаас"], answer: "автомашины утаанаас" },
+          " ялгарсан ",
+          { options: ["хүхэр, азотын ислүүд", "хүчилтөрөгчийн хий", "хоолны давс"], answer: "хүхэр, азотын ислүүд" },
+          " агаарын чийгтэй нэгдэн хүчиллэг бороо үүсгэнэ."
+        ],
+        theoryReview: "Үйлдвэр болон <b>автомашины утаанаас</b> ялгарсан <b>хүхэр, азотын ислүүд</b> үүлний усны ууртай урвалд орсноор хүчиллэг бороо үүсдэг.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бороо үүсгэгч хий хаанаас ялгардаг вэ?",
+            options: ["А) Үйлдвэр ба автомашины утаанаас", "Б) Цэвэр голоос", "В) Модны навчнаас", "Г) Элсэн манхнаас"],
+            correct: 0
+          },
+          {
+            prompt: "2. Агаарт ялгарсан ямар ислүүд хүчиллэг бороо үүсгэдэг вэ?",
+            options: ["А) Хүхэр ба азотын ислүүд", "Б) Усны уур", "В) Хүчилтөрөгч", "Г) Гелий"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүхэр, азотын ислүүд юутай нэгдэж хүчил үүсгэдэг вэ?",
+            options: ["А) Агаар мандлын усны ууртай (чийгтэй)", "Б) Элстэй", "В) Алттай", "Г) Давстай"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хүчиллэг бороо ямар орчинтой байдаг вэ?",
+            options: ["А) Хүчиллэг (pH < 5.6)", "Б) Суурилаг (pH > 9)", "В) Саармаг (pH = 7)", "Г) Хэт шүлтлэг"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q1_6",
+        type: "fill",
+        prompt: "Бохирдол ухагдахуун ба усны бохирдлын эх үүсвэрийг зөв нөхнө үү.",
+        segments: [
+          "Байгаль орчинд хортой бодис хуримтлагдан тэнцвэр алдагдахыг ",
+          { options: ["бохирдол", "саармагжилт", "ууршилт"], answer: "бохирдол" },
+          " гэх бөгөөд голын эрэгт хаясан хуванцар, гялгар уут нь ",
+          { options: ["ахуйн хог хаягдлын", "байгалийн рашааны", "агаарын даралтын"], answer: "ахуйн хог хаягдлын" },
+          " эх үүсвэрт орно."
+        ],
+        theoryReview: "Хүний буруутай үйл ажиллагаа болон байгалийн хүчин зүйлээр байгальд хортой бодис хуримтлагдахыг <b>бохирдол</b> гэнэ. Хуванцар сав, гялгар уут зэрэг нь <b>ахуйн хог хаягдлын</b> эх үүсвэр юм.",
+        remediation: [
+          {
+            prompt: "1. Агаар, ус, хөрсөнд хортой бодис хуримтлагдан тэнцвэр алдагдахыг юу гэдэг вэ?",
+            options: ["А) Бохирдол", "Б) Цэвэршилт", "В) Хөлдөлт", "Г) Нэрэлт"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хуванцар сав, гялгар уут, лааз зэрэг нь ямар хог хаягдал вэ?",
+            options: ["А) Ахуйн хог хаягдал", "Б) Цацраг идэвхт хаягдал", "В) Эмнэлгийн шингэн", "Г) Байгалийн бордоо"],
+            correct: 0
+          },
+          {
+            prompt: "3. Ахуйн хог хаягдлыг голын эрэгт хаявал юу бохирдох вэ?",
+            options: ["А) Голын ус болон хөрс", "Б) Зөвхөн од эрхэс", "В) Гүний чулуулаг", "Г) Юу ч бохирдохгүй"],
+            correct: 0
+          },
+          {
+            prompt: "4. Усыг бохирдуулагч эх үүсвэрт аль нь орох вэ?",
+            options: ["А) Ахуйн хог хаягдал ба угаалгын бодис", "Б) Борооны цэвэр дусал", "В) Голын загас", "Г) Эргийн бургас"],
+            correct: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  II: {
+    title: "II түвшин (ГТ-II): Хүчиллэг борооны сөрөг нөлөөний жишээ ба Хүний нөлөө",
+    desc: "СҮДШ 6.4.1.1 ба 6.4.1.2: Хүчиллэг борооны сөрөг нөлөөний жишээ гаргах, усны бохирдолд хүний нөлөөг тайлбарлах 6 даалгавар.",
+    questions: [
+      {
+        id: "q2_1",
+        type: "mcq",
+        prompt: "Хүчиллэг борооны <b>барилга байгууламж, хөшөө дурсгалд</b> үзүүлэх сөрөг нөлөөг харуулсан зөв жишээ аль нь вэ?",
+        options: [
+          "А) Шохойн болон гантиг чулуун хөшөөний гадаргуу идэгдэж, сийлбэр нь бүдгэрч элэгдэх",
+          "Б) Чулуун хөшөө улам бэхжиж гялалзсан өнгөтэй болох",
+          "В) Барилгын тоосго ургаж өндөр болох",
+          "Г) Шилэн цонх хайлж уурших"
+        ],
+        correct: 0,
+        theoryReview: "Хүчиллэг бороо нь шохойн чулуу, гантиг, цемент зэрэг барилгын материалтай урвалд орж тэдгээрийг <b>идэн элэгдүүлж</b>, хөшөө дурсгалын хэлбэр хийцийг гэмтээдэг.",
+        remediation: [
+          {
+            prompt: "1. Ямар чулуугаар хийсэн хөшөө дурсгал хүчиллэг бороонд амархан элэгддэг вэ?",
+            options: ["А) Шохойн чулуу ба гантиг", "Б) Хуванцар", "В) Шил", "Г) Алт"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хүчиллэг бороо олон жил орсон хотын эртний чулуун хөшөө ямар болдог вэ?",
+            options: ["А) Гадаргуу нь идэгдэж, нүүр царайны сийлбэр нь бүдгэрдэг", "Б) Шинэ юм шиг өнгө ордог", "В) Хэмжээ нь томордог", "Г) Ямар ч өөрчлөлт ордоггүй"],
+            correct: 0
+          },
+          {
+            prompt: "3. Барилгын гаднах цемент, шохойн шавардлагад хүчиллэг бороо хэрхэн нөлөөлөх вэ?",
+            options: ["А) Элэгдүүлж үйрүүлнэ", "Б) Бат бөх болгоно", "В) Ус нэвтрүүлдэггүй болгоно", "Г) Будаж өнгөлнө"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ үзэгдэл ямар шинжтэй бодисын нөлөөгөөр явагддаг вэ?",
+            options: ["А) Хүчиллэг шинжтэй борооны ус", "Б) Цэвэр нэрмэл ус", "В) Саармаг рашаан", "Г) Суурилаг саван"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_2",
+        type: "mcq",
+        prompt: "Хүчиллэг борооны <b>байгаль орчинд (ой мод, нуур цөөрөмд)</b> үзүүлэх сөрөг нөлөөний жишээг сонгоно уу.",
+        options: [
+          "А) Ой модны навч шарлаж хатах, нуурын ус хүчиллэгжиж загас үхэх",
+          "Б) Ой мод хурдан ургаж өтгөрөх",
+          "В) Нуурын загас олноор үржиж олшрох",
+          "Г) Хөрсний үржил шим нэмэгдэж цэцэг ургах"
+        ],
+        correct: 0,
+        theoryReview: "Хүчиллэг бороо хөрсний шим тэжээлийг угааж <b>модны навчийг шарлуулж хатаадаг</b> бөгөөд нуур, голын усыг хүчиллэг болгосноор <b>загас, усны амьтдыг үхүүлдэг</b>.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бороо их ордог бүсийн ой модонд ямар шинж тэмдэг илэрдэг вэ?",
+            options: ["А) Навч, шилмүүс нь шарлаж унан мод хатдаг", "Б) Навч нь хөх өнгөтэй болдог", "В) Мод маш хурдан өндөр болдог", "Г) Өвөл навч нь унадаггүй"],
+            correct: 0
+          },
+          {
+            prompt: "2. Нуурын ус хүчиллэг болоход доторх загаснууд яадаг вэ?",
+            options: ["А) Амьдарч чадахгүй үхэж устана", "Б) Илүү хурдан сэлдэг болно", "В) Хэмжээ нь хоёр дахин томорно", "Г) Ямар ч өөрчлөлтгүй"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хөрсөнд хүчиллэг бороо шингэхэд ямар сөрөг нөлөө гарах вэ?",
+            options: ["А) Хөрс хүчиллэгжиж үржил шим нь муудна", "Б) Хөрс саармагжина", "В) Хөрсөнд алт үүснэ", "Г) Хөрс чийгтэй сайхан болно"],
+            correct: 0
+          },
+          {
+            prompt: "4. Ердийн цэнгэг нуурын рН 7 орчим байдаг бол хүчиллэг борооны дараа рН хэд рүү буурах вэ?",
+            options: ["А) 4–5 руу буурна", "Б) 12 руу өснө", "В) 14 болно", "Г) 7 хэвээр байна"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_3",
+        type: "mcq",
+        prompt: "Хүчиллэг борооны <b>металл хийцэд</b> үзүүлэх сөрөг нөлөөний жишээ аль нь вэ?",
+        options: [
+          "А) Төмөр гүүр, дээвэр, хашаа хурдан зэвэрч хэврэгшин эвдрэх",
+          "Б) Төмөр хийц зэврэхээ больж гялалзах",
+          "В) Төмөр гүүр сунаж урт болох",
+          "Г) Металл хийц модон болж хувирах"
+        ],
+        correct: 0,
+        theoryReview: "Хүчиллэг борооны ус төмөр болон бусад металлтай химийн урвалд орж <b>зэврэлтийг хурдасгадаг</b> тул төмөр гүүр, дээвэр, автомашины гадаргууг гэмтээдэг.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бороо төмөр дээвэр, гүүрэнд ямар нөлөө үзүүлдэг вэ?",
+            options: ["А) Хурдан зэврүүлж элэгдүүлдэг", "Б) Өнгөлж цэвэрлэдэг", "В) Зэврэлтээс хамгаалдаг", "Г) Ямар ч нөлөөгүй"],
+            correct: 0
+          },
+          {
+            prompt: "2. Зэвэрсэн төмөр хийц ямар болдог вэ?",
+            options: ["А) Хэврэгшиж бат бөх чанараа алдана", "Б) Улам хатуу бат бөх болно", "В) Хөнгөн болж ниснэ", "Г) Уян хатан резин шиг болно"],
+            correct: 0
+          },
+          {
+            prompt: "3. Энгийн бороо ба хүчиллэг борооны аль нь төмрийг илүү хурдан зэврүүлэх вэ?",
+            options: ["А) Хүчиллэг бороо", "Б) Энгийн бороо", "В) Хоёулаа огт зэврүүлэхгүй", "Г) Цэвэр нэрмэл ус"],
+            correct: 0
+          },
+          {
+            prompt: "4. Автомашины гаднах металл будаг хүчиллэг бороонд олон удаа норвол яах вэ?",
+            options: ["А) Будаг нь гэмтэж, төмөр нь зэвэрнэ", "Б) Шинэ будагтай мэт гялалзана", "В) Өнгө нь өөрөө солигдоно", "Г) Зузаарна"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_4",
+        type: "mcq",
+        prompt: "Усны бохирдолд <b>хүний үйл ажиллагааны үзүүлэх нөлөөг</b> зөв тайлбарласан хувилбар аль нь вэ?",
+        options: [
+          "А) Гол усанд машин угаах, ахуйн хог хаягдал хаях нь усанд химийн хортой бодис оруулж, усны амьтдыг мөхөлд хүргэнэ",
+          "Б) Голын усанд угаалгын нунтаг асгах нь загасыг угааж цэвэрлэх тустай",
+          "В) Голын эрэгт хуванцар сав хаях нь усыг шүүж тунгалаг болгодог",
+          "Г) Хүний үйл ажиллагаа гол мөрний усанд ямар ч нөлөө үзүүлдэггүй"
+        ],
+        correct: 0,
+        theoryReview: "Хүмүүс голын эрэгт ахуйн хог хаях, гол дотор машин угаах, угаалгын бодис асгах зэрэг нь <b>усыг химийн болон механик хог хаягдлаар бохирдуулж</b>, усны амьтан ургамлыг устгадаг.",
+        remediation: [
+          {
+            prompt: "1. Голын усанд автомашин угаахад ямар хортой бодис ус руу ордог вэ?",
+            options: ["А) Шатахуун, тос масло болон угаалгын химийн бодис", "Б) Цэвэр хүчилтөрөгч", "В) Загасны тэжээл", "Г) Эрдэст рашаан"],
+            correct: 0
+          },
+          {
+            prompt: "2. Ахуйн хог хаягдал голын усанд орсноор ямар үр дагавар гарах вэ?",
+            options: ["А) Ус бохирдож, хүн ба амьтан уух боломжгүй болно", "Б) Ус илүү цэнгэг болно", "В) Усны урсгал хурдасна", "Г) Загас олширно"],
+            correct: 0
+          },
+          {
+            prompt: "3. Угаалгын нунтагтай ус голд цутгахад усан дахь хүчилтөрөгчийн хэмжээ яах вэ?",
+            options: ["А) Багасаж загас амьсгалах агааргүй болно", "Б) Ихэснэ", "В) Өөрчлөгдөхгүй", "Г) Ус хөлдөнө"],
+            correct: 0
+          },
+          {
+            prompt: "4. Усны бохирдлын гол шалтгаан юу вэ?",
+            options: ["А) Хүний хариуцлагагүй үйл ажиллагаа", "Б) Загас сэлэх", "В) Нар тусах", "Г) Шувууд ус уух"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_5",
+        type: "fill",
+        prompt: "Хүчиллэг борооны барилга, хөшөө дурсгалд үзүүлэх нөлөөний жишээг гүйцээнэ үү.",
+        segments: [
+          "Хүчиллэг бороо нь ",
+          { options: ["шохойн ба гантиг", "хуванцар ба резин", "шил ба шаазан"], answer: "шохойн ба гантиг" },
+          " чулуугаар хийсэн хөшөө дурсгалтай урвалд орж гадаргууг нь ",
+          { options: ["идэгдүүлж элэгдүүлдэг", "гялалзуулж өнгөлдөг", "хатууруулж бэхжүүлдэг"], answer: "идэгдүүлж элэгдүүлдэг" },
+          "."
+        ],
+        theoryReview: "Хүчиллэг бороо <b>шохойн ба гантиг</b> чулуутай химийн урвалд ордог учраас хөшөө дурсгалын гадаргууг <b>идэгдүүлж элэгдүүлдэг</b>.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бороо ямар чулуутай урвалд орж элэгдүүлдэг вэ?",
+            options: ["А) Шохойн ба гантиг чулуу", "Б) Шил", "В) Хуванцар", "Г) Резин"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хөшөө дурсгалын гадаргуу хүчиллэг бороонд яадаг вэ?",
+            options: ["А) Идэгдэж элэгддэг", "Б) Өсөж томордог", "В) Гялалздаг", "Г) Өөрчлөгддөггүй"],
+            correct: 0
+          },
+          {
+            prompt: "3. Энэ нь хүчиллэг борооны ямар нөлөөний жишээ вэ?",
+            options: ["А) Барилга байгууламж, хөшөө дурсгалд үзүүлэх сөрөг нөлөө", "Б) Ашиг тустай нөлөө", "В) Ус цэвэршүүлэх нөлөө", "Г) Ой мод ургуулах нөлөө"],
+            correct: 0
+          },
+          {
+            prompt: "4. Төмөр гүүр хүчиллэг бороонд норвол ямар өөрчлөлт гарах вэ?",
+            options: ["А) Зэвэрч элэгдэнэ", "Б) Гялалзана", "В) Хайлж урсана", "Г) Мод болно"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q2_6",
+        type: "fill",
+        prompt: "Хүний үйл ажиллагаа усны бохирдолд хэрхэн нөлөөлөхийг тайлбарлаж нөхнө үү.",
+        segments: [
+          "Гол усанд угаалгын нунтаг, ахуйн хог хаягдал оруулах нь усан дахь ",
+          { options: ["хүчилтөрөгчийн хэмжээг багасгаж", "цэвэр усны нөөцийг нэмэгдүүлж", "загасны тоог олшруулж"], answer: "хүчилтөрөгчийн хэмжээг багасгаж" },
+          " улмаар ",
+          { options: ["загас, усны амьтдыг мөхөлд хүргэдэг", "голын усыг рашаан болгодог", "эргийн ургамлыг усалдаг"], answer: "загас, усны амьтдыг мөхөлд хүргэдэг" },
+          "."
+        ],
+        theoryReview: "Хүний буруутай үйл ажиллагаагаар угаалгын бодис, хог хаягдал усанд орсноор усан дахь <b>хүчилтөрөгчийн хэмжээ багасаж</b>, ус хордон <b>загас, усны амьтад мөхөхөд хүрдэг</b>.",
+        remediation: [
+          {
+            prompt: "1. Угаалгын бодис усанд ороход усан дахь хүчилтөрөгч яадаг вэ?",
+            options: ["А) Багасдаг", "Б) Ихэсдэг", "В) Өөрчлөгддөггүй", "Г) Хатуурдаг"],
+            correct: 0
+          },
+          {
+            prompt: "2. Усны хүчилтөрөгч багасаж ус хордоход загаснууд яах вэ?",
+            options: ["А) Амьсгалж чадахгүй үхэж мөхнө", "Б) Илүү хурдан үржинэ", "В) Нисдэг болно", "Г) Ямар ч нөлөөгүй"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хуванцар хог хаягдал усанд хэдэн жил задрахгүй хэвтэж бохирдуулдаг вэ?",
+            options: ["А) Олон зуун жил", "Б) 1 өдөр", "В) 1 долоо хоног", "Г) 1 цаг"],
+            correct: 0
+          },
+          {
+            prompt: "4. Бохирдсон голын усыг хүн ууж хэрэглэвэл ямар аюултай вэ?",
+            options: ["А) Халдварт өвчин тусах, хордох аюултай", "Б) Эрүүл мэндэд тустай", "В) Ямар ч аюулгүй", "Г) Дархлаа сайжирна"],
+            correct: 0
+          }
+        ]
+      }
+    ]
+  },III: {
+    title: "III түвшин (ГТ-III): Сөрөг нөлөөг тайлбарлах ба Усыг хамгаалах арга хэмжээ",
+    desc: "СҮДШ 6.4.1.1 ба 6.4.1.2: Хүчиллэг борооны сөрөг нөлөөний шалтгааныг тайлбарлах, усны бохирдлоос сэргийлэх арга хэмжээг тоочих 6 даалгавар.",
+    questions: [
+      {
+        id: "q3_1",
+        type: "mcq",
+        prompt: "Хүчиллэг бороо яагаад шохойн чулуу болон гантиг чулуун хөшөө дурсгал, цементэн барилгыг гэмтээдэг шалтгааныг зөв тайлбарласан нь аль вэ?",
+        options: [
+          "А) Борооны усан дахь хүчил нь шохойн чулуутай химийн урвалд орж түүнийг уусган идэж элэгдүүлдэг",
+          "Б) Борооны ус чулууг хэт хөргөж хагарахад хүргэдэг",
+          "В) Хүчиллэг бороо чулууны өнгийг будгаар буддаг учраас",
+          "Г) Шохойн чулуу усанд өөрөө уусдаг элсэн чихэртэй адил бодис учраас"
+        ],
+        correct: 0,
+        theoryReview: "Шохойн чулуу, гантиг, цемент нь карбонатын нэгдэл агуулдаг тул хүчиллэг борооны <b>хүчилтэй химийн урвалд орж</b> аажмаар уусан идэгдэж элэгддэг.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бороо ба шохойн чулууны хооронд ямар үзэгдэл явагддаг вэ?",
+            options: ["А) Химийн урвал явагдаж чулуу идэгдэнэ", "Б) Чулуу хөлдөж томорно", "В) Ямар ч урвал явагдахгүй", "Г) Чулуу соронзлогдоно"],
+            correct: 0
+          },
+          {
+            prompt: "2. Виртуал лабораторид хүчиллэг борооны усанд шохойн чулуу хийхэд яагаад хийн бөмбөлөг гардаг вэ?",
+            options: ["А) Хүчил ба шохойн чулуу урвалд орж хий ялгарч байгаа учраас", "Б) Ус буцалж байгаа учраас", "В) Чулуун дотор агаар нуугдсан учраас", "Г) Саван хөөсөрч байгаа учраас"],
+            correct: 0
+          },
+          {
+            prompt: "3. Олон жил хүчиллэг бороонд өртсөн барилгын гадна хана ямар болдог вэ?",
+            options: ["А) Шавардлага нь үйрч элэгдэнэ", "Б) Илүү гөлгөр бат бөх болно", "В) Өөрөө будагдана", "Г) Ус нэвтрэхгүй болно"],
+            correct: 0
+          },
+          {
+            prompt: "4. Ердийн цэвэр ус шохойн чулууг хүчиллэг бороо шиг хурдан идэж элэгдүүлэх үү?",
+            options: ["А) Үгүй, учир нь цэвэр ус хүчил агуулдаггүй", "Б) Тийм, бүр илүү хурдан иднэ", "В) Тийм, ялгаагүй", "Г) Цэвэр ус чулууг шатаадаг"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_2",
+        type: "mcq",
+        prompt: "Хүчиллэг бороо орсны дараа ой модны ургалт зогсож, навч нь шарлаж хатдаг шалтгааныг зөв тайлбарлана уу.",
+        options: [
+          "А) Хүчиллэг ус хөрсний шим тэжээл, эрдэс бодисыг угааж зайлуулан үндэс тэжээл авах боломжгүй болгодог",
+          "Б) Хүчиллэг бороо модны үндсийг хэт их усалж живүүлдэг",
+          "В) Борооны ус модонд хэт их бордоо өгдөг учраас",
+          "Г) Навчнууд нарны гэрэлд хэт халдаг учраас"
+        ],
+        correct: 0,
+        theoryReview: "Хүчиллэг бороо хөрсөнд шингэхдээ ургамалд хэрэгтэй <b>эрдэс, шим тэжээлийг угааж</b> зайлуулдаг тул модны үндэс тэжээл авч чадахгүй сульдаж, навч нь шарлан хатдаг.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бороо хөрсөнд шингэхэд ургамалд хэрэгтэй шим тэжээл яадаг вэ?",
+            options: ["А) Угаагдаж алга болдог", "Б) Олноор нэмэгддэг", "В) Өөрчлөгдөхгүй", "Г) Чулуу болж хатуурдаг"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хөрс хэт хүчиллэг болоход модны үндэс ямар байдалд орох вэ?",
+            options: ["А) Гэмтэж ус, эрдэс бодис сорох чадваргүй болно", "Б) Илүү хурдан ургана", "В) Цэцэглэнэ", "Г) Ямар ч нөлөөгүй"],
+            correct: 0
+          },
+          {
+            prompt: "3. Шим тэжээлгүй болсон модны навчинд ямар өөрчлөлт харагдах вэ?",
+            options: ["А) Шарлаж хатан хугацаанаасаа өмнө унана", "Б) Илүү гүн ногоон болно", "В) Хоёр дахин томорно", "Г) Өвөл ч ногооноороо байна"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ нь хүчиллэг борооны юунд үзүүлэх сөрөг нөлөөний тайлбар вэ?",
+            options: ["А) Хөрс ба ой модонд үзүүлэх сөрөг нөлөө", "Б) Төмөр гүүрэнд үзүүлэх нөлөө", "В) Чулуун хөшөөнд үзүүлэх нөлөө", "Г) Автомашины дугуйд үзүүлэх нөлөө"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_3",
+        type: "mcq",
+        prompt: "Хүчиллэг бороо олон удаа орсон нуур, цөөрөмд загас, жараахай үхэж устах болсон шалтгааныг тайлбарлана уу.",
+        options: [
+          "А) Нуурын усны рН буурч хүчиллэг орчин (pH < 5) үүссэнээр загасны түрс болон амьд бие махбод амьдрах чадваргүй болдог",
+          "Б) Нуурын ус хэт халуун болж буцалдаг учраас",
+          "В) Загаснууд борооны дуслаас айж эрэг рүү гардаг учраас",
+          "Г) Усны рН 14 болж хэт давслаг болдог учраас"
+        ],
+        correct: 0,
+        theoryReview: "Ихэнх загас, усны амьтад саармаг орчинд (<b>pH ≈ 6.5–8</b>) амьдардаг. Хүчиллэг борооны улмаас усны рН 5-аас доош унахад загасны түрс үхэж, загас амьсгалж чадахгүй устдаг.",
+        remediation: [
+          {
+            prompt: "1. Загас, усны амьтад амьдрахад хамгийн тохиромжтой усны орчин аль нь вэ?",
+            options: ["А) Саармаг орчин (pH ≈ 6.5–8)", "Б) Хүчтэй хүчиллэг (pH = 2)", "В) Хүчтэй суурилаг (pH = 13)", "Г) pH = 1"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хүчиллэг бороо нуурт цутгахад нуурын усны рН хэрхэн өөрчлөгдөх вэ?",
+            options: ["А) 7-оос буурч 4–5 болно", "Б) 7-оос өсөж 12 болно", "В) Огт өөрчлөгдөхгүй", "Г) 14 болно"],
+            correct: 0
+          },
+          {
+            prompt: "3. Ус хүчиллэг болоход хамгийн түрүүнд юу гэмтэж үхдэг вэ?",
+            options: ["А) Загасны түрс, жараахай болон жижиг усны амьтад", "Б) Голын ёроолын чулуу", "В) Усны уур", "Г) Эргийн элс"],
+            correct: 0
+          },
+          {
+            prompt: "4. Загасгүй болсон нуурын экосистемд ямар өөрчлөлт гарах вэ?",
+            options: ["А) Загасаар хооллодог усны шувуу, амьтад ч хоол тэжээлгүй болж дайжна", "Б) Шувууд улам олширно", "В) Нуур өөрөө цэвэршинэ", "Г) Ямар ч өөрчлөлт гарахгүй"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_4",
+        type: "mcq",
+        prompt: "Усны бохирдлоос сэргийлэх, усыг хамгаалахад <b>улс орон, байгууллагын зүгээс авч болох арга хэмжээнүүдийг</b> зөв тоочсон хувилбарыг сонгоно уу.",
+        options: [
+          "А) Цэвэрлэх байгууламж барих, гол мөрний хамгаалалтын бүс тогтоох, усанд машин угаахыг хориглох, хогийн сав байрлуулах",
+          "Б) Голын эрэг дагуу хогийн цэг байгуулах, үйлдвэрийн бохир усыг шууд голд цутгах",
+          "В) Гол дотор машин угаах тусгай зогсоол барих, хуванцар савыг усанд хаях",
+          "Г) Бүх гол мөрний усыг шавхаж дуусгах, модыг нь тайрах"
+        ],
+        correct: 0,
+        theoryReview: "Усны бохирдлоос сэргийлэхийн тулд: 1) <b>Бохир ус цэвэрлэх байгууламж</b> ажиллуулах, 2) Голын дагуу <b>хамгаалалтын бүс</b> тогтоох, 3) Голд <b>машин, хивс угаахыг хориглох</b>, 4) Амралтын бүсэд <b>хогийн сав</b> байрлуулах арга хэмжээ авдаг.",
+        remediation: [
+          {
+            prompt: "1. Үйлдвэр болон хотын бохир усыг голд нийлүүлэхийн өмнө хаана шүүж цэвэрлэх ёстой вэ?",
+            options: ["А) Бохир ус цэвэрлэх байгууламжид", "Б) Шууд ундны худагт", "В) Хүүхдийн тоглоомын талбайд", "Г) Цэвэрлэх шаардлагагүй"],
+            correct: 0
+          },
+          {
+            prompt: "2. Гол мөрний эрэг дагуу машин барих, хог хаяхыг хязгаарласан бүсийг юу гэж нэрлэдэг вэ?",
+            options: ["А) Усны хамгаалалтын бүс", "Б) Авто зогсоол", "В) Үйлдвэрийн бүс", "Г) Хогийн цэг"],
+            correct: 0
+          },
+          {
+            prompt: "3. Амрагчид голын эрэгт хог хаяхаас сэргийлэхийн тулд ямар арга хэмжээ авах вэ?",
+            options: ["А) Хогийн сав байрлуулж, анхааруулах самбар тавих", "Б) Хогийн савыг авч хаях", "В) Хогийг гол руу шидэхийг зөвшөөрөх", "Г) Эргийн модыг тайрах"],
+            correct: 0
+          },
+          {
+            prompt: "4. Голын усанд автомашин угаахыг яагаад хуулиар хориглодог вэ?",
+            options: ["А) Тос масло, шатахуун, химийн бодис голын усыг бохирдуулдаг тул", "Б) Машины дугуй нордог тул", "В) Загаснууд машин мөргөдөг тул", "Г) Ус хэт хүйтэн байдаг тул"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_5",
+        type: "fill",
+        prompt: "Хүчиллэг борооны сөрөг нөлөөний механизмыг тайлбарласан өгүүлбэрийг гүйцээнэ үү.",
+        segments: [
+          "Хүчиллэг бороо нь ",
+          { options: ["шохойн чулуу болон төмөртэй", "хуванцар болон шилтэй", "алт болон мөнгөтэй"], answer: "шохойн чулуу болон төмөртэй" },
+          " урвалд ордог учраас барилга, хөшөө дурсгалыг ",
+          { options: ["идэн элэгдүүлж, зэврүүлдэг", "өнгөлж гялалзуулдаг", "бат бөх болгодог"], answer: "идэн элэгдүүлж, зэврүүлдэг" },
+          "."
+        ],
+        theoryReview: "Хүчиллэг борооны найрлага дахь хүчил нь <b>шохойн чулуу болон төмөртэй</b> химийн урвалд орсноор хөшөө дурсгал, барилгыг <b>идэн элэгдүүлж, зэврүүлдэг</b>.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэг бороо ямар материалуудтай химийн урвалд ордог вэ?",
+            options: ["А) Шохойн чулуу болон төмөр", "Б) Хуванцар сав", "В) Шил", "Г) Резин"],
+            correct: 0
+          },
+          {
+            prompt: "2. Химийн урвалын үр дүнд төмөр хийц яадаг вэ?",
+            options: ["А) Зэвэрч элэгдэнэ", "Б) Гялалзана", "В) Хайлж алга болно", "Г) Өсөж томорно"],
+            correct: 0
+          },
+          {
+            prompt: "3. Химийн урвалын үр дүнд шохойн чулуун хөшөө яадаг вэ?",
+            options: ["А) Идэгдэж сийлбэр нь бүдгэрнэ", "Б) Шинэ болж сэргэнэ", "В) Хатуу болно", "Г) Өөрчлөгдөхгүй"],
+            correct: 0
+          },
+          {
+            prompt: "4. Энэ үзэгдэл ямар шинжтэй борооны улмаас үүсдэг вэ?",
+            options: ["А) Хүчиллэг бороо (pH < 5.6)", "Б) Саармаг бороо", "В) Суурилаг бороо", "Г) Цэвэр нэрмэл ус"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q3_6",
+        type: "fill",
+        prompt: "Усны бохирдлоос сэргийлэх арга хэмжээг тоочсон өгүүлбэрийг нөхнө үү.",
+        segments: [
+          "Усны бохирдлоос сэргийлэхийн тулд үйлдвэрийн хаягдал усыг ",
+          { options: ["цэвэрлэх байгууламжаар шүүх", "шууд гол руу цутгах", "хөрсөнд асгах"], answer: "цэвэрлэх байгууламжаар шүүх" },
+          ", мөн гол мөрний эрэг дагуу ",
+          { options: ["хамгаалалтын бүс тогтоох", "машин угаалгын газар барих", "хогийн цэг байгуулах"], answer: "хамгаалалтын бүс тогтоох" },
+          " шаардлагатай."
+        ],
+        theoryReview: "Усны нөөцийг хамгаалах үндсэн арга хэмжээнд үйлдвэр, ахуйн бохир усыг <b>цэвэрлэх байгууламжаар шүүх</b> болон гол мөрний эрэг дагуу <b>хамгаалалтын бүс тогтоох</b> ажлууд багтана.",
+        remediation: [
+          {
+            prompt: "1. Бохир усыг байгальд нийлүүлэхийн өмнө ямар байгууламжаар дамжуулах ёстой вэ?",
+            options: ["А) Цэвэрлэх байгууламжаар", "Б) Дулааны шугамаар", "В) Ундны усны хоолойгоор", "Г) Шууд голын голдрил руу"],
+            correct: 0
+          },
+          {
+            prompt: "2. Гол мөрний эргээс тодорхой зайд барилга барих, машин угаахыг хориглохыг юу гэж нэрлэдэг вэ?",
+            options: ["А) Хамгаалалтын бүс тогтоох", "Б) Аялал жуулчлалын бүс", "В) Барилгын талбай", "Г) Худалдааны төв"],
+            correct: 0
+          },
+          {
+            prompt: "3. Цэвэрлэх байгууламж ямар үүрэгтэй вэ?",
+            options: ["А) Бохир уснаас хог хаягдал, химийн хорт бодисыг шүүж цэвэрлэнэ", "Б) Цэвэр усыг бохирдуулна", "В) Усыг ууршуулна", "Г) Усыг хөлдөөнө"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хамгаалалтын бүс тогтоосноор ямар ач холбогдолтой вэ?",
+            options: ["А) Голын ус ахуйн болон химийн бохирдлоос хамгаалагдана", "Б) Голын ус ширгэнэ", "В) Загас үхнэ", "Г) Эргийн мод хатана"],
+            correct: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  IV: {
+    title: "IV түвшин (ГТ-IV): Эд зүйлийг хамгаалах санал ба Өөрийн хувь нэмэр",
+    desc: "СҮДШ 6.4.1.1 ба 6.4.1.2: Хүчиллэг борооноос эд зүйлийг хамгаалах үндэслэлтэй санал дэвшүүлэх, усыг хамгаалахад өөрийн хувь нэмрийг сонгох 6 даалгавар.",
+    questions: [
+      {
+        id: "q4_1",
+        type: "mcq",
+        prompt: "Хотын төв талбайд байрлах түүхэн <b>гантиг чулуун хөшөөг</b> хүчиллэг борооноос хамгаалах хамгийн үндэслэлтэй санал аль нь вэ?",
+        options: [
+          "А) Хөшөөний гадаргууг ус, хүчил нэвтрүүлдэггүй тусгай хамгаалалтын лак/бүрхүүлээр бүрэх эсвэл дээр нь сүүдрэвч хийх (хүчил чулуутай хүрэлцэхээс сэргийлнэ)",
+          "Б) Хөшөөг өдөр бүр уксустай усаар угааж цэвэрлэх",
+          "В) Хөшөөний хажууд нүүрс түлдэг зуух олноор байрлуулах",
+          "Г) Хөшөөг зүлгүүрээр байнга үрж гадаргууг нь нимгэлэх"
+        ],
+        correct: 0,
+        theoryReview: "Хүчиллэг борооны ус чулуутай шууд хүрэлцвэл химийн урвал явагддаг тул <b>ус, хүчил нэвтрүүлдэггүй тусгай хамгаалалтын бүрхүүлээр бүрэх</b> эсвэл <b>сүүдрэвч барих</b> нь хамгийн үндэслэлтэй хамгаалалт болно.",
+        remediation: [
+          {
+            prompt: "1. Хөшөөг хамгаалахын тулд яагаад тусгай хамгаалалтын бүрхүүл түрхэх нь зөв бэ?",
+            options: ["А) Борооны хүчил чулуутай шууд хүрэлцэж урвалд орохоос сэргийлдэг тул", "Б) Чулууг зөөлрүүлдэг тул", "В) Бороо орохыг зогсоодог тул", "Г) Хөшөөг хүнд болгодог тул"],
+            correct: 0
+          },
+          {
+            prompt: "2. Хөшөөний дээр тунгалаг сүүдрэвч, дээвэр барих нь ямар ач холбогдолтой вэ?",
+            options: ["А) Хүчиллэг борооны дусал хөшөөн дээр шууд тусахыг хаана", "Б) Салхи үлээхийг зогсооно", "В) Чулууг услах үүрэгтэй", "Г) Ямар ч ач холбогдолгүй"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хөшөөг уксусаар угааж болох уу? Яагаад?",
+            options: ["А) Болохгүй, уксус өөрөө хүчил тул чулууг улам идэж гэмтээнэ", "Б) Болно, уксус чулууг бэхжүүлнэ", "В) Болно, уксус саармаг бодис", "Г) Уксус чулууг өнгөлдөг"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хотын агаарын бохирдлыг бууруулах нь хөшөө дурсгалыг хамгаалахад нөлөөлөх үү?",
+            options: ["А) Тийм, утаа багасвал хүчиллэг бороо орох нь багасна", "Б) Үгүй, ямар ч холбоогүй", "В) Үгүй, утаа хөшөөг хамгаалдаг", "Г) Зөвхөн зун нөлөөлнө"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_2",
+        type: "mcq",
+        prompt: "Гадаа ил байдаг <b>төмөр гүүр, хашаа, дээврийг</b> хүчиллэг борооны зэврэлтээс хамгаалах үндэслэлтэй аргыг сонгоно уу.",
+        options: [
+          "А) Зэврэлтээс хамгаалах тусгай будгаар будах эсвэл цайрдах (төмрийг хүчил ба агаартай шууд урвалд орохоос тусгаарлана)",
+          "Б) Төмөр дээвэр дээр давстай ус байнга асгах",
+          "В) Төмрийн будгийг хусаж аваад нүцгэн чигээр нь орхих",
+          "Г) Төмөр гүүрийг нимбэгний шүүсээр арчих"
+        ],
+        correct: 0,
+        theoryReview: "Төмөр хийцийг <b>тусгай будгаар будах</b> эсвэл <b>цайрдах</b> нь төмрийн гадаргууг хүчиллэг бороо болон хүчилтөрөгчтэй хүрэлцэхээс тусгаарлаж зэврэлтээс найдвартай хамгаална.",
+        remediation: [
+          {
+            prompt: "1. Төмөр хашааг будгаар будах нь яагаад зэврэлтээс хамгаалдаг вэ?",
+            options: ["А) Будаг нь төмөр ба хүчиллэг борооны хооронд хамгаалах давхарга үүсгэдэг", "Б) Будаг төмрийг хайлуулдаг", "В) Будаг бороог ууршуулдаг", "Г) Төмөр будагтай үед хүнд болдог"],
+            correct: 0
+          },
+          {
+            prompt: "2. Будаг нь ховхорч унасан төмөр дээвэр хүчиллэг бороонд яах вэ?",
+            options: ["А) Хурдан зэвэрч цоорох аюултай", "Б) Зэврэхгүй", "В) Өөрөө будагдана", "Г) Илүү гялалзана"],
+            correct: 0
+          },
+          {
+            prompt: "3. Давстай ус төмрийн зэврэлтийг яадаг вэ?",
+            options: ["А) Улам хурдасгадаг тул асгаж болохгүй", "Б) Зогсоодог", "В) Арилгадаг", "Г) Ямар ч нөлөөгүй"],
+            correct: 0
+          },
+          {
+            prompt: "4. Автомашиныг хүчиллэг борооноос хамгаалах энгийн арга аль нь вэ?",
+            options: ["А) Гарааш, саравчинд тавих эсвэл борооны дараа цэвэр усаар угаах", "Б) Бороонд байнга ил орхих", "В) Уксусаар арчих", "Г) Будгийг нь хусах"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_3",
+        type: "mcq",
+        prompt: "Хүчиллэг борооны улмаас <b>хөрс болон нуурын ус хүчиллэгжиж (pH = 4.5)</b> загас, ургамал устах аюул нүүрлэжээ. Үүнийг сэргээх химийн үндэслэлтэй санал аль нь вэ?",
+        options: [
+          "А) Суурилаг шинжтэй шохой цацаж, хүчлийг саармагжуулан рН утгыг 7 орчимд буцааж авчрах",
+          "Б) Нэмж хүчил асгаж рН утгыг 1 болгох",
+          "В) Нуурын усанд угаалгын нунтаг асгаж хөөсрүүлэх",
+          "Г) Хөрсөнд хуванцар сав булж орхих"
+        ],
+        correct: 0,
+        theoryReview: "Хүчил ба суурь харилцан үйлчилж <b>саармагжих урвал</b> явагддаг тул хүчиллэгжсэн хөрс, нуурт суурилаг шинжтэй <b>шохой (кальцийн карбонат/гидроксид)</b> цацаж рН-ийг 7 орчимд сэргээх нь шинжлэх ухааны үндэслэлтэй арга юм.",
+        remediation: [
+          {
+            prompt: "1. Хүчиллэгжсэн нуурын усанд яагаад шохой цацах санал дэвшүүлсэн бэ?",
+            options: ["А) Шохой суурилаг тул усан дахь илүүдэл хүчлийг саармагжуулдаг", "Б) Шохой хүчиллэг тул усыг улам исгэлэн болгодог", "В) Шохой усыг буддаг", "Г) Шохой загасны хоол болдог"],
+            correct: 0
+          },
+          {
+            prompt: "2. Саармагжуулсны дараа нуурын усны рН 4.5-аас хэд рүү дөхөх вэ?",
+            options: ["А) pH ≈ 7 (Саармаг)", "Б) pH = 1", "В) pH = 14", "Г) pH = 0"],
+            correct: 0
+          },
+          {
+            prompt: "3. Хүчиллэг бороо орохоос урьдчилан сэргийлэх урт хугацааны зөв шийдэл аль нь вэ?",
+            options: ["А) Үйлдвэрийн янданд утаа шүүгч тавих, сэргээгдэх эрчим хүч ашиглах", "Б) Түүхий нүүрс илүү их түлэх", "В) Бүх модыг тайрах", "Г) Ой хээрийн түймэр тавих"],
+            correct: 0
+          },
+          {
+            prompt: "4. Цахилгаан автомашин хэрэглэх нь хүчиллэг бороог бууруулахад туслах уу?",
+            options: ["А) Тийм, утаа ялгаруулахгүй тул агаарт азот, хүхрийн исэл цацагдахгүй", "Б) Үгүй, улам их утаа гаргана", "В) Ямар ч нөлөөгүй", "Г) Зөвхөн өвөл тусална"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_4",
+        type: "mcq",
+        prompt: "6-р ангийн сурагч та усны бохирдлоос сэргийлэх, усыг хамгаалахад <b>өөрийн зүгээс оруулж чадах бодит хувь нэмрийг</b> сонгоно уу.",
+        options: [
+          "А) Аялал зугаалгаар явахдаа хогоо ууталж хогийн саванд хаях, голд машин угаахгүй байхыг сануулах, шүдээ угаахдаа крантаа хааж усаа хэмнэх",
+          "Б) Томоохон үйлдвэрүүдэд цэвэрлэх байгууламж барьж өгөх",
+          "В) Голын эрэгт ундааны хуванцар саваа орхиод явах",
+          "Г) Улсын хэмжээний усны хууль батлах"
+        ],
+        correct: 0,
+        theoryReview: "Сурагч бүр өдөр тутмын амьдралдаа <b>хогоо ангилан хогийн саванд хаях</b>, <b>голын усанд машин, хувцас угаахгүй байх</b>, <b>крантны усаа хэмнэх</b>, <b>эргийн цэвэрлэгээнд оролцох</b> зэргээр бодит хувь нэмэр оруулж чадна.",
+        remediation: [
+          {
+            prompt: "1. Гэр бүлээрээ голын эрэгт амарсны дараа сурагч та юу хийх ёстой вэ?",
+            options: ["А) Бүх хогоо түүж уутлан зориулалтын хогийн саванд хаях", "Б) Хогоо чулуун доор нуух", "В) Хогоо гол руу шидэх", "Г) Хогоо тэнд нь орхих"],
+            correct: 0
+          },
+          {
+            prompt: "2. Шүдээ угаах, гараа савандах үед крантны усыг хаах нь ямар ач холбогдолтой вэ?",
+            options: ["А) Цэвэр усны нөөцийг хэмнэж, бохир ус бага гаргана", "Б) Усыг бохирдуулна", "В) Ямар ч ач холбогдолгүй", "Г) Крант эвдэрнэ"],
+            correct: 0
+          },
+          {
+            prompt: "3. Найз тань голын ус руу гялгар уут шидэх гэж байвал та яах вэ?",
+            options: ["А) Ус бохирдож загас үхнэ гэдгийг тайлбарлаж хогийн саванд хийхийг зөвлөнө", "Б) Хамтдаа шиднэ", "В) Юу ч хэлэхгүй харна", "Г) Инээгээд өнгөрнө"],
+            correct: 0
+          },
+          {
+            prompt: "4. Аль нь сурагчийн хийж чадах хувь нэмэр БИШ вэ?",
+            options: ["А) Олон тэрбум төгрөгөөр цэвэрлэх байгууламж барих", "Б) Хогийн саванд хогоо хаях", "В) Усаа хэмнэх", "Г) Ангиараа голын эрэг цэвэрлэх"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_5",
+        type: "fill",
+        prompt: "Хүчиллэг борооноос эд зүйлийг хамгаалах үндэслэлтэй саналыг гүйцээнэ үү.",
+        segments: [
+          "Чулуун хөшөөг хүчиллэг борооноос хамгаалахын тулд ",
+          { options: ["ус, хүчил нэвтрүүлдэггүй бүрхүүлээр бүрэх", "уксустай усаар тогтмол угаах", "зүлгүүрээр үрж цэвэрлэх"], answer: "ус, хүчил нэвтрүүлдэггүй бүрхүүлээр бүрэх" },
+          " нь чулууг ",
+          { options: ["хүчилтэй шууд урвалд орохоос сэргийлнэ", "илүү хурдан элэгдэхэд хүргэнэ", "усанд уусгана"], answer: "хүчилтэй шууд урвалд орохоос сэргийлнэ" },
+          "."
+        ],
+        theoryReview: "Хөшөө дурсгалыг <b>ус, хүчил нэвтрүүлдэггүй бүрхүүлээр бүрэх</b> нь борооны хүчил чулууны гадаргуутай хүрэлцэж <b>хүчилтэй шууд урвалд орохоос сэргийлдэг</b> шинжлэх ухааны үндэслэлтэй шийдэл юм.",
+        remediation: [
+          {
+            prompt: "1. Хөшөөний гадаргууд ямар бүрхүүл түрхэх нь зөв бэ?",
+            options: ["А) Ус, хүчил нэвтрүүлдэггүй хамгаалалтын бүрхүүл", "Б) Давстай ус", "В) Нимбэгний шүүс", "Г) Савангийн хөөс"],
+            correct: 0
+          },
+          {
+            prompt: "2. Уг хамгаалалтын бүрхүүл ямар үүрэг гүйцэтгэх вэ?",
+            options: ["А) Хүчил чулуутай шууд урвалд орохоос сэргийлнэ", "Б) Чулууг хагалах үүрэгтэй", "В) Бороо дуудах үүрэгтэй", "Г) Чулууг зэврүүлнэ"],
+            correct: 0
+          },
+          {
+            prompt: "3. Төмөр гүүрийг хамгаалахын тулд ямар бүрхүүл түрхдэг вэ?",
+            options: ["А) Зэврэлтээс хамгаалах тусгай будаг", "Б) Давсны уусмал", "В) Уксус", "Г) Элсэн чихрийн уусмал"],
+            correct: 0
+          },
+          {
+            prompt: "4. Хүчиллэг болсон хөрсийг хамгаалж сэргээхэд юу цацдаг вэ?",
+            options: ["А) Суурилаг шохой", "Б) Хүчил", "В) Бензин", "Г) Хуванцар"],
+            correct: 0
+          }
+        ]
+      },
+      {
+        id: "q4_6",
+        type: "fill",
+        prompt: "Усыг хамгаалахад өөрийн оруулж чадах хувь нэмрийг зөв нөхнө үү.",
+        segments: [
+          "Би усны бохирдлоос сэргийлэхийн тулд аялал зугаалгаар явахдаа ",
+          { options: ["хог хаягдлаа уутлан хогийн саванд хаях", "хуванцар саваа голын эрэгт орхих", "угаалгын нунтаг ус руу асгах"], answer: "хог хаягдлаа уутлан хогийн саванд хаях" },
+          " бөгөөд гэр бүлийнхэндээ ",
+          { options: ["голын усанд машин, хивс угаахгүй байхыг", "голын усанд хог хаяхыг", "крантны усаа байнга гоожуулахыг"], answer: "голын усанд машин, хивс угаахгүй байхыг" },
+          " уриална."
+        ],
+        theoryReview: "Сурагчийн зүгээс оруулж чадах хамгийн чухал хувь нэмэр бол <b>хог хаягдлаа уутлан хогийн саванд хаях</b> болон гэр бүл, ойр дотныхондоо <b>голын усанд машин, хивс угаахгүй байхыг</b> уриалж, усаа хэмнэх явдал юм.",
+        remediation: [
+          {
+            prompt: "1. Аялал зугаалгаар явахдаа хог хаягдлаа яах ёстой вэ?",
+            options: ["А) Уутлан авч явж зориулалтын хогийн саванд хаяна", "Б) Голын усанд урсгана", "В) Модны доор хаяна", "Г) Шатааж орхино"],
+            correct: 0
+          },
+          {
+            prompt: "2. Голын усанд машин, хивс угаахгүй байх нь ямар ач тустай вэ?",
+            options: ["А) Усанд химийн угаалгын бодис, тос масло орохоос сэргийлнэ", "Б) Машин бохир хэвээр үлдэнэ", "В) Ямар ч ач тусгүй", "Г) Гол ширгэнэ"],
+            correct: 0
+          },
+          {
+            prompt: "3. Гэртээ усаа хэмнэх энгийн дадал аль нь вэ?",
+            options: ["А) Шүдээ угаахдаа аяганд ус хийж хэрэглэх, крантаа хаах", "Б) Крантаа онгорхой орхих", "В) Цэвэр усаар тоглох", "Г) Эвдэрсэн крантыг засахгүй байх"],
+            correct: 0
+          },
+          {
+            prompt: "4. Ус хамгаалах ажилд хэн оролцох ёстой вэ?",
+            options: ["А) Хүүхэд, томчууд гэлтгүй хүн бүр өөрийн чадах зүйлээр оролцоно", "Б) Зөвхөн загасчид", "В) Зөвхөн гадаадын иргэд", "Г) Хэн ч оролцох шаардлагагүй"],
+            correct: 0
+          }
+        ]
+      }
+    ]
+  }
+};// ================= ТӨЛӨВ БА ХАДГАЛАЛТ =================
+const STORAGE_PREFIX = "chem6_4_acid_water_v1_";
+let currentStudent = {
+  angi: "",
+  ner: "Зочин сурагч",
+  email: "guest@moes.edu.mn",
+  isGuest: true
+};
+
+let currentMainTab = "theory";
+let currentLevel = "I";
+
+let state = {
+  answers: {}
+};
+
+let labState = {
+  solution: "acid_rain",
+  indicator: "universal"
+};
+
+// ================= ТУСЛАХ ФУНКЦҮҮД =================
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function seededShuffle(arr, seedStr) {
+  const copy = arr.map((item, idx) => ({ item, idx }));
+  let seed = hashString(seedStr);
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function getStudentSeed() {
+  return (currentStudent.email || currentStudent.ner || "guest").toLowerCase().trim();
+}
+
+function getStorageKey() {
+  return STORAGE_PREFIX + hashString(getStudentSeed());
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(getStorageKey(), JSON.stringify(state));
+  } catch (e) {
+    console.warn("Хадгалахад алдаа гарлаа:", e);
+  }
+  updateAllScoreBadges();
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(getStorageKey());
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.answers) {
+        state = parsed;
+        return;
+      }
+    }
+  } catch (e) {
+    console.warn("Уншихад алдаа гарлаа:", e);
+  }
+  state = { answers: {} };
+}
+
+function saveStudentProfile() {
+  try {
+    localStorage.setItem(STORAGE_PREFIX + "profile", JSON.stringify(currentStudent));
+  } catch (e) {}
+}
+
+function loadStudentProfile() {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFIX + "profile");
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && p.ner) {
+        currentStudent = p;
+        updateStudentHeader();
+        return true;
+      }
+    }
+  } catch (e) {}
+  return false;
+}
+
+function updateStudentHeader() {
+  const lbl = document.getElementById("student-label");
+  if (!lbl) return;
+  if (currentStudent.isGuest) {
+    lbl.textContent = "Зочин сурагч";
+  } else {
+    lbl.textContent = (currentStudent.angi ? currentStudent.angi + " • " : "") + currentStudent.ner;
+  }
+}
+
+// ================= СУРАГЧ НЭВТРЭХ ЦОНХ =================
+function openStudentModal() {
+  const modal = document.getElementById("auth-guard-screen");
+  if (!modal) return;
+  document.getElementById("direct-angi").value = currentStudent.angi || "";
+  document.getElementById("direct-ner").value = currentStudent.isGuest ? "" : (currentStudent.ner || "");
+  document.getElementById("direct-email").value = currentStudent.isGuest ? "" : (currentStudent.email || "");
+  modal.classList.remove("hidden");
+}
+
+function closeStudentModal() {
+  const modal = document.getElementById("auth-guard-screen");
+  if (modal) modal.classList.add("hidden");
+}
+
+function submitDirectLogin() {
+  const angi = document.getElementById("direct-angi").value.trim();
+  const ner = document.getElementById("direct-ner").value.trim();
+  const email = document.getElementById("direct-email").value.trim();
+
+  if (!ner) {
+    alert("Овог, нэрээ оруулна уу.");
+    return;
+  }
+  currentStudent = {
+    angi: angi || "6-р анги",
+    ner: ner,
+    email: email || (ner.replace(/\s+/g, "").toLowerCase() + "@moes.edu.mn"),
+    isGuest: false
+  };
+  saveStudentProfile();
+  updateStudentHeader();
+  loadState();
+  closeStudentModal();
+  renderCurrentView();
+}
+
+function continueAsGuest() {
+  currentStudent = {
+    angi: "",
+    ner: "Зочин сурагч",
+    email: "guest@moes.edu.mn",
+    isGuest: true
+  };
+  saveStudentProfile();
+  updateStudentHeader();
+  loadState();
+  closeStudentModal();
+  renderCurrentView();
+}
+
+// ================= ҮНДСЭН ТАБ БА ТҮВШИН СОЛИХ =================
+function switchMainTab(tab) {
+  currentMainTab = tab;
+  ["theory", "worksheet", "summary"].forEach(t => {
+    const btn = document.getElementById("main-tab-" + t);
+    const sec = document.getElementById("section-" + t);
+    if (btn) btn.classList.toggle("active", t === tab);
+    if (sec) sec.classList.toggle("hidden", t !== tab);
+  });
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function switchLevel(lvl) {
+  currentLevel = lvl;
+  ["I", "II", "III", "IV"].forEach(l => {
+    const btn = document.getElementById("lvl-tab-" + l);
+    if (btn) btn.classList.toggle("active", l === lvl);
+  });
+  renderWorksheet();
+}
+
+function renderCurrentView() {
+  updateAllScoreBadges();
+  if (currentMainTab === "worksheet") {
+    renderWorksheet();
+  } else if (currentMainTab === "summary") {
+    renderSummary();
+  }
+}
+
+// ================= ВИРТУАЛ ЛАБОРАТОРИ =================
+const LAB_DATA = {
+  acid_rain: {
+    badge: "pH = 4.0 (Хүчиллэг бороо)",
+    badgeColor: "text-amber-300",
+    liquidClass: "w-full h-24 bg-amber-500/70 transition-colors duration-300 flex items-center justify-center text-lg",
+    liquidIcon: "🫧",
+    stripTip: "h-16 w-full bg-orange-500 transition-colors duration-300",
+    obs: {
+      universal: "<b>Ажиглалт (Универсал цаас):</b> Хүчиллэг борооны усанд универсал цаас <b>улбар шар-улаан</b> өнгөтэй болж <b>pH ≈ 4.0</b> буюу хүчиллэг орчинтой байгааг харууллаа.",
+      marble: "<b>Ажиглалт (Шохойн чулуу):</b> Хүчиллэг борооны усанд шохойн чулуу хиймэгц гадаргуугаас нь <b>хий ялгарч хөөсрөн</b>, чулуу аажмаар идэгдэж элэгдэж эхэллээ!",
+      fish: "<b>Ажиглалт (Усны амьтан, ургамал):</b> Усны рН 5-аас доош буурахад загасны түрс үхэж, загас жараахай амьдрах чадваргүй болж усны экосистем сүйрнэ."
+    }
+  },
+  clean_river: {
+    badge: "pH = 7.0 (Саармаг цэвэр ус)",
+    badgeColor: "text-emerald-300",
+    liquidClass: "w-full h-24 bg-sky-400/60 transition-colors duration-300 flex items-center justify-center text-lg",
+    liquidIcon: "💧",
+    stripTip: "h-16 w-full bg-emerald-500 transition-colors duration-300",
+    obs: {
+      universal: "<b>Ажиглалт (Универсал цаас):</b> Цэвэр уулын голын усанд универсал цаас <b>ногоон</b> өнгөтэй болж <b>pH = 7.0</b> буюу саармаг, цэвэр орчинтойг баталлаа.",
+      marble: "<b>Ажиглалт (Шохойн чулуу):</b> Саармаг цэвэр усанд шохойн чулуу ямар ч химийн урвалд орохгүй, бөмбөлөг гарахгүй бөгөөд хөшөө дурсгал гэмтэхгүй.",
+      fish: "<b>Ажиглалт (Усны амьтан, ургамал):</b> Саармаг, хүчилтөрөгчөөр баялаг цэвэр усанд загас, жараахай болон усны ургамал хэвийн өсөж үржинэ."
+    }
+  },
+  soap_waste: {
+    badge: "pH = 9.5 (Суурилаг бохир ус)",
+    badgeColor: "text-indigo-300",
+    liquidClass: "w-full h-24 bg-indigo-400/70 transition-colors duration-300 flex items-center justify-center text-lg",
+    liquidIcon: "🧼",
+    stripTip: "h-16 w-full bg-blue-600 transition-colors duration-300",
+    obs: {
+      universal: "<b>Ажиглалт (Универсал цаас):</b> Угаалгын нунтагтай усанд универсал цаас <b>хөх</b> өнгөтэй болж <b>pH ≈ 9.5</b> буюу суурилаг (шүлтлэг) химийн бохирдолтойг харууллаа.",
+      marble: "<b>Ажиглалт (Шохойн чулуу):</b> Суурилаг угаалгын уусмал чулууг хүчил шиг хурдан идэхгүй ч гадаргууд нь химийн өнгөр тогтооно.",
+      fish: "<b>Ажиглалт (Усны амьтан, ургамал):</b> Угаалгын нунтаг нь усан дахь хүчилтөрөгчийг эрс багасгаж, усны мандалд хөөс үүсгэн загас, ургамлыг амьсгал боогдуулж устгана."
+    }
+  },
+  trash_water: {
+    badge: "pH ≈ 6.2 (Хог хаягдалтай бохир ус)",
+    badgeColor: "text-rose-300",
+    liquidClass: "w-full h-24 bg-stone-500/80 transition-colors duration-300 flex items-center justify-center text-lg",
+    liquidIcon: "🗑️",
+    stripTip: "h-16 w-full bg-yellow-500 transition-colors duration-300",
+    obs: {
+      universal: "<b>Ажиглалт (Универсал цаас):</b> Ахуйн хог хаягдал, хүнсний үлдэгдэл ялзарсан ус булингартай болж <b>шар-ногоон</b> туяатай (<b>pH ≈ 6.2</b>) болжээ.",
+      marble: "<b>Ажиглалт (Шохойн чулуу):</b> Бохир усан дахь лаг шавар, тос, хог хаягдал чулууны гадаргууг бохирдуулж харлуулна.",
+      fish: "<b>Ажиглалт (Усны амьтан, ургамал):</b> Хуванцар хог, гялгар уут, ялзарсан хаягдал нь усны урсгалыг боож, нян үржүүлэн хүн ба амьтан уух боломжгүй хортой болгоно."
+    }
+  }
+};
+
+function selectLabSolution(sol) {
+  labState.solution = sol;
+  ["acid_rain", "clean_river", "soap_waste", "trash_water"].forEach(s => {
+    const btn = document.getElementById("lab-sol-" + s);
+    if (btn) btn.classList.toggle("active", s === sol);
+  });
+  updateLabDisplay();
+}
+
+function dipLabIndicator(ind) {
+  labState.indicator = ind;
+  ["universal", "marble", "fish"].forEach(i => {
+    const btn = document.getElementById("lab-ind-" + i);
+    if (btn) btn.classList.toggle("active", i === ind);
+  });
+  updateLabDisplay();
+}
+
+function updateLabDisplay() {
+  const d = LAB_DATA[labState.solution];
+  if (!d) return;
+  const liq = document.getElementById("lab-liquid");
+  const tip = document.getElementById("lab-strip-tip");
+  const badge = document.getElementById("lab-ph-badge");
+  const obs = document.getElementById("lab-observation");
+
+  if (liq) {
+    liq.className = d.liquidClass;
+    liq.textContent = d.liquidIcon;
+  }
+  if (tip) {
+    tip.className = d.stripTip;
+  }
+  if (badge) {
+    badge.className = "mt-3 px-3 py-1 rounded-full bg-slate-700 text-xs font-extrabold " + d.badgeColor;
+    badge.textContent = d.badge;
+  }
+  if (obs) {
+    obs.innerHTML = d.obs[labState.indicator] || "";
+  }
+}
+
+// ================= ОНОО ТООЦООЛОХ =================
+function getQuestionScore(q) {
+  const ans = state.answers[q.id];
+  if (!ans || !ans.submitted) return 0;
+  if (ans.isCorrect) return 1.0;
+
+  if (ans.remSubmitted && Array.isArray(ans.remSelected)) {
+    let remScore = 0;
+    q.remediation.forEach((remQ, rIdx) => {
+      if (ans.remSelected[rIdx] === remQ.correct) {
+        remScore += 0.25;
+      }
+    });
+    return remScore;
+  }
+  return 0;
+}
+
+function getLevelScore(lvl) {
+  const lvlData = DB[lvl];
+  if (!lvlData) return 0;
+  let sum = 0;
+  lvlData.questions.forEach(q => {
+    sum += getQuestionScore(q);
+  });
+  return sum;
+}
+
+function getTotalScore() {
+  return getLevelScore("I") + getLevelScore("II") + getLevelScore("III") + getLevelScore("IV");
+}
+
+function updateAllScoreBadges() {
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    const el = document.getElementById("lvl-score-" + lvl);
+    if (el) {
+      el.textContent = getLevelScore(lvl).toFixed(2) + " / 6 оноо";
+    }
+  });
+  const totalEl = document.getElementById("total-score-badge");
+  if (totalEl) {
+    totalEl.textContent = getTotalScore().toFixed(2) + " / 24";
+  }
+}
+
+// ================= АЖЛЫН ХУУДАС ДҮРСЛЭХ =================
+function stripLetterPrefix(optText) {
+  return optText.replace(/^[А-ЯӨҮA-Z]\)\s*/, "");
+}
+
+function renderWorksheet() {
+  const lvlData = DB[currentLevel];
+  if (!lvlData) return;
+
+  const headerBox = document.getElementById("level-header-box");
+  if (headerBox) {
+    const lvlScore = getLevelScore(currentLevel);
+    headerBox.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${lvlData.title}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">${lvlData.desc}</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-right">
+          <div class="text-[10px] font-bold text-slate-500 uppercase">ТҮВШНИЙ ОНОО</div>
+          <div class="text-sm font-extrabold text-slate-900">${lvlScore.toFixed(2)} / 6.00</div>
+        </div>
+      </div>
+    `;
+  }
+
+  const container = document.getElementById("questions-container");
+  if (!container) return;
+
+  const letters = ["А)", "Б)", "В)", "Г)"];
+  const seedBase = getStudentSeed();
+
+  container.innerHTML = lvlData.questions.map((q, qIdx) => {
+    const ans = state.answers[q.id] || {
+      selected: q.type === "fill" ? [] : null,
+      submitted: false,
+      isCorrect: false,
+      remSelected: [null, null, null, null],
+      remSubmitted: false
+    };
+    const score = getQuestionScore(q);
+
+    let statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Хариулаагүй (0 / 1 оноо)</span>`;
+    if (ans.submitted) {
+      if (ans.isCorrect) {
+        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Шууд зөв (+1.00 оноо)</span>`;
+      } else if (ans.remSubmitted) {
+        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Нөхөх даалгавар (${score.toFixed(2)} / 1.00 оноо)</span>`;
+      } else {
+        statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">✗ Алдсан — Доорх 4 нөхөх даалгаврыг хийнэ үү</span>`;
+      }
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      const shuffled = seededShuffle(q.options, seedBase + "_" + q.id);
+      bodyHtml = `<div class="grid grid-cols-1 gap-2 mt-3">` + shuffled.map((entry, dispIdx) => {
+        const origIdx = entry.idx;
+        const cleanText = stripLetterPrefix(entry.item);
+        let btnClass = "opt-btn w-full text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm text-slate-700";
+
+        if (!ans.submitted) {
+          if (ans.selected === origIdx) btnClass += " selected";
+        } else {
+          if (origIdx === q.correct) {
+            btnClass += " correct-ans";
+          } else if (ans.selected === origIdx && origIdx !== q.correct) {
+            btnClass += " wrong-ans";
+          }
+        }
+
+        const disabledAttr = ans.submitted ? "disabled" : "";
+        return `
+          <button type="button" ${disabledAttr} onclick="selectMcqOption('${q.id}', ${origIdx})" class="${btnClass}">
+            <span class="font-extrabold mr-1.5">${letters[dispIdx]}</span> ${cleanText}
+          </button>
+        `;
+      }).join("") + `</div>`;
+    } else if (q.type === "fill") {
+      let blankCounter = 0;
+      const segHtml = q.segments.map(seg => {
+        if (typeof seg === "string") {
+          return `<span>${seg}</span>`;
+        }
+        const bIdx = blankCounter++;
+        const shuffledOpts = seededShuffle(seg.options, seedBase + "_" + q.id + "_b" + bIdx);
+        const curVal = (ans.selected && ans.selected[bIdx]) || "";
+        let selectClass = "inline-block mx-1 my-1 px-2.5 py-1 rounded-lg border text-xs sm:text-sm font-bold focus:outline-none ";
+
+        if (!ans.submitted) {
+          selectClass += "border-sky-400 bg-sky-50 text-sky-900";
+        } else if (curVal === seg.answer) {
+          selectClass += "border-emerald-500 bg-emerald-50 text-emerald-900";
+        } else {
+          selectClass += "border-rose-500 bg-rose-50 text-rose-900";
+        }
+
+        const disabledAttr = ans.submitted ? "disabled" : "";
+        const optsHtml = `<option value="">-- сонгох --</option>` + shuffledOpts.map(o => {
+          const sel = curVal === o.item ? "selected" : "";
+          const escapedVal = escapeHtml(o.item);
+          return `<option value="${escapedVal}" ${sel}>${o.item}</option>`;
+        }).join("");
+
+        let correctionHint = "";
+        if (ans.submitted && curVal !== seg.answer) {
+          correctionHint = `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.answer})</span>`;
+        }
+
+        return `<select ${disabledAttr} onchange="selectFillBlank('${q.id}', ${bIdx}, this.value)" class="${selectClass}">${optsHtml}</select>${correctionHint}`;
+      }).join("");
+
+      bodyHtml = `<div class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">${segHtml}</div>`;
+    }
+
+    let actionHtml = "";
+    if (!ans.submitted) {
+      actionHtml = `
+        <div class="mt-3 flex justify-end">
+          <button type="button" onclick="submitMainQuestion('${q.id}')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+            Хариулт шалгах
+          </button>
+        </div>
+      `;
+    }
+
+    let remediationHtml = "";
+    if (ans.submitted && !ans.isCorrect) {
+      const remListHtml = q.remediation.map((remQ, rIdx) => {
+        const remShuffled = seededShuffle(remQ.options, seedBase + "_" + q.id + "_rem" + rIdx);
+        const rSelected = ans.remSelected ? ans.remSelected[rIdx] : null;
+
+        const rOptsHtml = remShuffled.map((entry, dIdx) => {
+          const origIdx = entry.idx;
+          const cleanText = stripLetterPrefix(entry.item);
+          let rBtnClass = "opt-btn w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs text-slate-700";
+
+          if (!ans.remSubmitted) {
+            if (rSelected === origIdx) rBtnClass += " selected";
+          } else {
+            if (origIdx === remQ.correct) {
+              rBtnClass += " correct-ans";
+            } else if (rSelected === origIdx && origIdx !== remQ.correct) {
+              rBtnClass += " wrong-ans";
+            }
+          }
+
+          const dis = ans.remSubmitted ? "disabled" : "";
+          return `
+            <button type="button" ${dis} onclick="selectRemOption('${q.id}', ${rIdx}, ${origIdx})" class="${rBtnClass}">
+              <span class="font-bold mr-1">${letters[dIdx]}</span> ${cleanText}
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-3.5 rounded-xl bg-white border border-amber-200 space-y-2">
+            <div class="text-xs font-bold text-slate-800">${remQ.prompt}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${rOptsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      const remSubmitBtn = !ans.remSubmitted
+        ? `<div class="pt-2 text-right">
+             <button type="button" onclick="submitRemediation('${q.id}')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
+               4 нөхөх даалгаврыг шалгах (4 × 0.25 оноо)
+             </button>
+           </div>`
+        : `<div class="pt-2 text-right text-xs font-extrabold text-amber-900">
+             Нөхөх даалгавраас авсан оноо: ${score.toFixed(2)} / 1.00
+           </div>`;
+
+      remediationHtml = `
+        <div class="mt-4 p-4 rounded-2xl bg-amber-50/90 border border-amber-300 space-y-3">
+          <div class="flex items-start gap-2">
+            <span class="text-base">💡</span>
+            <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+              <b>Онолын сэргээлт:</b> ${q.theoryReview}
+            </div>
+          </div>
+          <div class="text-xs font-extrabold text-amber-900 uppercase pt-1">
+            Нөхөх даалгавар (Алдсан 1 оноогоо 4 жижиг асуултаар нөхөж аваарай):
+          </div>
+          <div class="space-y-2.5">${remListHtml}</div>
+          ${remSubmitBtn}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+          <span class="text-xs font-extrabold text-sky-700 uppercase">Даалгавар ${qIdx + 1} / 6</span>
+          ${statusBadge}
+        </div>
+        <div class="text-sm sm:text-base font-bold text-slate-900 mt-2.5 leading-snug">${q.prompt}</div>
+        ${bodyHtml}
+        ${actionHtml}
+        ${remediationHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+// ================= ХАРИУЛТ СОНГОХ БА ШАЛГАХ =================
+function findQuestionById(qid) {
+  for (const lvl of ["I", "II", "III", "IV"]) {
+    const found = DB[lvl].questions.find(q => q.id === qid);
+    if (found) return found;
+  }
+  return null;
+}
+
+function selectMcqOption(qid, origIdx) {
+  if (!state.answers[qid]) {
+    state.answers[qid] = { selected: null, submitted: false, isCorrect: false, remSelected: [null, null, null, null], remSubmitted: false };
+  }
+  if (state.answers[qid].submitted) return;
+  state.answers[qid].selected = origIdx;
+  saveState();
+  renderWorksheet();
+}
+
+function selectFillBlank(qid, blankIdx, value) {
+  if (!state.answers[qid]) {
+    state.answers[qid] = { selected: [], submitted: false, isCorrect: false, remSelected: [null, null, null, null], remSubmitted: false };
+  }
+  if (state.answers[qid].submitted) return;
+  if (!Array.isArray(state.answers[qid].selected)) state.answers[qid].selected = [];
+  state.answers[qid].selected[blankIdx] = value;
+  saveState();
+}
+
+function submitMainQuestion(qid) {
+  const q = findQuestionById(qid);
+  if (!q) return;
+  const ans = state.answers[qid];
+
+  if (q.type === "mcq") {
+    if (!ans || ans.selected === null || ans.selected === undefined) {
+      alert("Эхлээд хариултын аль нэгийг сонгоно уу.");
+      return;
+    }
+    ans.submitted = true;
+    ans.isCorrect = (ans.selected === q.correct);
+  } else if (q.type === "fill") {
+    const blanks = q.segments.filter(s => typeof s !== "string");
+    if (!ans || !Array.isArray(ans.selected) || blanks.some((_, idx) => !ans.selected[idx])) {
+      alert("Бүх хоосон нүдийг сонгож гүйцээнэ үү.");
+      return;
+    }
+    ans.submitted = true;
+    ans.isCorrect = blanks.every((b, idx) => ans.selected[idx] === b.answer);
+  }
+
+  saveState();
+  renderWorksheet();
+  schedulePlatformSync();
+}
+
+function selectRemOption(qid, remIdx, origIdx) {
+  const ans = state.answers[qid];
+  if (!ans || ans.remSubmitted) return;
+  if (!Array.isArray(ans.remSelected)) ans.remSelected = [null, null, null, null];
+  ans.remSelected[remIdx] = origIdx;
+  saveState();
+  renderWorksheet();
+}
+
+function submitRemediation(qid) {
+  const ans = state.answers[qid];
+  if (!ans || ans.remSubmitted) return;
+  if (!Array.isArray(ans.remSelected) || ans.remSelected.some(v => v === null || v === undefined)) {
+    alert("4 нөхөх даалгаврын хариултыг бүгдийг нь сонгоно уу.");
+    return;
+  }
+  ans.remSubmitted = true;
+  saveState();
+  renderWorksheet();
+  schedulePlatformSync();
+}
+
+// ================= НЭГДСЭН ДҮН БА ТАЙЛАН =================
+function renderSummary() {
+  const container = document.getElementById("summary-container");
+  if (!container) return;
+
+  const sI = getLevelScore("I");
+  const sII = getLevelScore("II");
+  const sIII = getLevelScore("III");
+  const sIV = getLevelScore("IV");
+  const total = sI + sII + sIII + sIV;
+  const pct = Math.round((total / 24) * 100);
+
+  let gradeLabel = "Эхэлж байна";
+  let gradeColor = "text-slate-700 bg-slate-100";
+  if (pct >= 90) {
+    gradeLabel = "VIII–VII түвшин (Маш сайн / Гүнзгий эзэмшсэн)";
+    gradeColor = "text-emerald-800 bg-emerald-100";
+  } else if (pct >= 70) {
+    gradeLabel = "VI–V түвшин (Сайн / Хангалттай эзэмшсэн)";
+    gradeColor = "text-sky-800 bg-sky-100";
+  } else if (pct >= 50) {
+    gradeLabel = "IV–III түвшин (Дундаж / Нэмж бататгах шаардлагатай)";
+    gradeColor = "text-amber-800 bg-amber-100";
+  } else if (total > 0) {
+    gradeLabel = "II–I түвшин (Онолын хэсгээ дахин уншиж сэргээнэ үү)";
+    gradeColor = "text-rose-800 bg-rose-100";
+  }
+
+  let completedCount = 0;
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    DB[lvl].questions.forEach(q => {
+      if (state.answers[q.id] && state.answers[q.id].submitted) completedCount++;
+    });
+  });
+
+  const levelRows = [
+    { lvl: "I", name: "ГТ-I: Бохирдлын эх үүсвэрийг нэрлэх", sc: sI },
+    { lvl: "II", name: "ГТ-II: Сөрөг нөлөөний жишээ ба Хүний нөлөө", sc: sII },
+    { lvl: "III", name: "ГТ-III: Сөрөг нөлөөг тайлбарлах ба Сэргийлэх", sc: sIII },
+    { lvl: "IV", name: "ГТ-IV: Хамгаалах санал ба Өөрийн хувь нэмэр", sc: sIV }
+  ];
+
+  const rowsHtml = levelRows.map(row => {
+    const p = Math.round((row.sc / 6) * 100);
+    return `
+      <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-extrabold text-slate-800">
+          <span>${row.name}</span>
+          <span class="text-sky-700">${row.sc.toFixed(2)} / 6.00 (${p}%)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+          <div class="bg-sky-600 h-full" style="width: ${p}%"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = `
+    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold text-sky-700 uppercase">6.4. ХИМИ БА АМЬДРАЛ — ГҮЙЦЭТГЭЛИЙН ТАЙЛАН</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+            Сурагч: ${escapeHtml(currentStudent.angi ? currentStudent.angi + " анги — " : "")}${escapeHtml(currentStudent.ner)}
+          </h2>
+          <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(currentStudent.email)}</div>
+        </div>
+        <div class="flex gap-2 no-print">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+            🖨️ Тайлан хэвлэх / PDF
+          </button>
+          <button onclick="resetAllProgress()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+            🔄 Дахин эхлэх
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="text-xs font-bold text-sky-700">НИЙТ ОНОО</div>
+          <div class="text-2xl font-extrabold text-sky-950 mt-1">${total.toFixed(2)} / 24.00</div>
+          <div class="text-xs text-sky-800 mt-1">Гүйцэтгэсэн даалгавар: ${completedCount} / 24</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs font-bold text-emerald-700">ГҮЙЦЭТГЭЛИЙН ХУВЬ</div>
+          <div class="text-2xl font-extrabold text-emerald-950 mt-1">${pct}%</div>
+          <div class="w-full bg-emerald-200 h-2 rounded-full mt-2 overflow-hidden">
+            <div class="bg-emerald-600 h-full" style="width: ${pct}%"></div>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
+          <div class="text-xs font-bold text-slate-500">ҮНЭЛГЭЭНИЙ ТҮВШИН</div>
+          <div class="mt-1.5 inline-block px-3 py-1.5 rounded-xl text-xs font-extrabold ${gradeColor}">
+            ${gradeLabel}
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-extrabold text-slate-800">Гүйцэтгэлийн түвшин (ГТ I–IV) тус бүрийн үр дүн:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${rowsHtml}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function resetAllProgress() {
+  if (!confirm("Та өөрийн бүх хариулт болон оноог тэглэж дахин эхлэхдээ итгэлтэй байна уу?")) return;
+  state = { answers: {} };
+  saveState();
+  renderCurrentView();
+}
+
+// ================= ПЛАТФОРМ РУУ ДҮН ДАМЖУУЛАХ =================
+let _syncTimerH1 = null;
+function notifyParentPlatform(lvlOverride) {
+  const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+  const lvl = lvlOverride || currentLevel || "I";
+  const allLevels = {};
+  let grandTotal = 0;
+  ["I", "II", "III", "IV"].forEach(k => {
+    const sc = Number(getLevelScore(k).toFixed(2));
+    const pct = Number(((sc / 6) * 100).toFixed(1));
+    allLevels[lvlMap[k]] = `${sc}/6 (${pct}%)`;
+    grandTotal += sc;
+  });
+  grandTotal = Number(grandTotal.toFixed(2));
+  const grandPct = Number(((grandTotal / 24) * 100).toFixed(1));
+  const curSc = Number(getLevelScore(lvl).toFixed(2));
+  const curPct = Number(((curSc / 6) * 100).toFixed(1));
+  const totalText = `${grandTotal}/24 (${grandPct}%)`;
+  const parts = ["I", "II", "III", "IV"].map(k => {
+    const sc = Number(getLevelScore(k).toFixed(2));
+    const pct = Number(((sc / 6) * 100).toFixed(1));
+    return `${k}:${sc}/6(${pct}%)`;
+  });
+
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        level: lvlMap[lvl],
+        tuvshin: lvlMap[lvl],
+        score: `${curSc}/6 (${curPct}%)`,
+        onoo: `${curSc}/6 (${curPct}%)`,
+        percent: `${curPct}%`,
+        allLevels: allLevels,
+        totalText: totalText,
+        totalScore: grandTotal,
+        totalPercent: grandPct,
+        result: `Нийт: ${totalText} | ${parts.join(", ")}`,
+        dun: totalText
+      }, "*");
+    }
+  } catch (e) {}
+}
+
+function schedulePlatformSync() {
+  clearTimeout(_syncTimerH1);
+  _syncTimerH1 = setTimeout(() => notifyParentPlatform(), 200);
+}
+
+window.addEventListener("message", (event) => {
+  const d = event.data;
+  if (d && d.type === "INIT_SESSION") {
+    const p = d.payload || d;
+    if (p.ner) {
+      currentStudent = {
+        angi: p.angi || currentStudent.angi || "6-р анги",
+        ner: p.ner,
+        email: p.email || "",
+        isGuest: false
+      };
+      updateStudentHeader();
+      loadState();
+      closeStudentModal();
+      renderCurrentView();
+    }
+  }
+});
+
+// ================= ЭХЛҮҮЛЭХ =================
+window.addEventListener("DOMContentLoaded", () => {
+  const hasProfile = loadStudentProfile();
+  loadState();
+  updateAllScoreBadges();
+  updateLabDisplay();
+  const inIframe = (window.parent && window.parent !== window);
+  if (!hasProfile && !inIframe) {
+    openStudentModal();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-р анги: Химийн энерги (Үнэлгээний нэгж 3 • 48 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .lab-btn.active {
+      background-color: #ea580c;
+      color: #ffffff;
+      border-color: #ea580c;
+      box-shadow: 0 4px 10px -2px rgba(234, 88, 12, 0.35);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- НЭВТРЭЭГҮЙ ҮЕД ХАРАГДАХ НҮҮР ХУУДАС -->
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mx-auto font-extrabold">🔥</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.
+      </p>
+      <a href="../Index.html" target="_top"
+        class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">
+        🏠 Нүүр хуудас руу очих →
+      </a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-orange-900 via-rose-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-amber-100 text-xs font-bold mb-1.5">
+          <span>8-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>3.2.3. Үнэлгээний нэгж 3: Химийн энерги</span>
+          <span>•</span>
+          <span>СҮДШ: 8.3.1.1, 8.3.1.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Экзотермик ба Эндотермик урвал, Түлшний илч ба Калориметр
+        </h1>
+        <p class="text-xs sm:text-sm text-amber-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 48 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-amber-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-amber-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🔥</span>
+        <span>1. Онол & Виртуал лаб (4 туршилт)</span>
+      </button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span>
+        <span>2. Ажлын хуудас (48 даалгавар)</span>
+      </button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span>
+        <span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- ВИРТУАЛ ЛАБ 1: ЭКЗОТЕРМИК БА ЭНДОТЕРМИК УРВАЛЫН ТЕРМОМЕТР СИМУЛЯТОР -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-orange-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Экзотермийн ба Эндотермийн урвалын температур хэмжигч (СҮДШ 8.3.1.1)
+              </h2>
+              <p class="text-xs text-slate-500">Урвалаа сонгоод термометрийн заалт ба сав халах/хөрөхийг бодитоор ажиглаарай</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setLab1Rx('neutral')" id="lab1-btn-neutral" class="lab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold transition">🔥 Хүчил + Шүлт</button>
+            <button onclick="setLab1Rx('metal')" id="lab1-btn-metal" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">⚡ Магни + HCl</button>
+            <button onclick="setLab1Rx('citric')" id="lab1-btn-citric" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">❄️ Нимбэг + Сод</button>
+            <button onclick="setLab1Rx('nh4no3')" id="lab1-btn-nh4no3" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">🧊 NH₄NO₃ + Ус</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-700">
+          <div class="lg:col-span-5 flex flex-col items-center space-y-2">
+            <canvas id="lab1-canvas" width="290" height="185" class="rounded-xl bg-slate-950 border border-slate-700 w-full max-w-[290px]"></canvas>
+            <button onclick="restartLab1()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-amber-300 border border-slate-600 transition">🔄 Туршилтыг давтах</button>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="lab1-title" class="text-base sm:text-lg font-extrabold text-amber-300">🔥 Экзотермик: Давсны хүчил + Натрийн гидроксид</h3>
+              <span id="lab1-badge" class="px-3 py-1 rounded-lg bg-rose-500/25 border border-rose-400 text-rose-200 text-xs font-extrabold">ΔT = +14.0 °C</span>
+            </div>
+            <p id="lab1-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Саармагжих урвал явагдахад орчин руу дулаан ялгарч температур 20.0 °C-аас 34.0 °C хүртэл өснө. Иймд экзотермийн урвал юм.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-slate-800 rounded-xl p-3 border border-slate-700">
+                <div class="font-extrabold text-rose-300">🔥 Экзотермийн (ΔT &gt; 0)</div>
+                <div class="text-slate-300 mt-1">Дулаан гадагш ялгаруулна. Жишээ: Шатах, саармагжих, CaCl₂ уусах, халуун жин.</div>
+              </div>
+              <div class="bg-slate-800 rounded-xl p-3 border border-slate-700">
+                <div class="font-extrabold text-sky-300">❄️ Эндотермийн (ΔT &lt; 0)</div>
+                <div class="text-slate-300 mt-1">Орчноос дулаан шингээнэ. Жишээ: Нимбэгийн хүчил + Сод, NH₄NO₃ уусах (хүйтэн жин).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 2: ТҮЛШНИЙ ИЛЧ ТОДОРХОЙЛОХ КАЛОРИМЕТР -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Түлшний илч тодорхойлох калориметрийн туршилт (СҮДШ 8.3.1.2)
+              </h2>
+              <p class="text-xs text-slate-500">Түлшээ сонгож 100 г усыг халаан Q = m·c·ΔT илчийг тооцоолж, салхины хаалт ба тагны нөлөөг туршаарай</p>
+            </div>
+          </div>
+          <button onclick="runLab2Calorimeter()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition shrink-0">
+            🔥 1.0 г түлш шатаах
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 border border-slate-700 flex flex-col items-center space-y-3">
+            <canvas id="lab2-canvas" width="290" height="185" class="rounded-xl bg-slate-950 border border-slate-700 w-full max-w-[290px]"></canvas>
+            <div class="w-full max-w-[290px] space-y-2 text-xs">
+              <select id="lab2-fuel" onchange="runLab2Calorimeter()" class="w-full rounded-xl bg-slate-800 border border-slate-600 text-white px-3 py-2 font-bold">
+                <option value="methanol">Метанол (Онолын илч: 22.7 кЖ/г)</option>
+                <option value="ethanol">Этанол / Спирт (Онолын илч: 29.7 кЖ/г)</option>
+                <option value="paraffin">Парафин / Лаа (Онолын илч: 42.0 кЖ/г)</option>
+                <option value="hexane">Гексан (Онолын илч: 44.8 кЖ/г)</option>
+              </select>
+              <label class="flex items-center gap-2 text-amber-200 font-bold cursor-pointer bg-slate-800 px-3 py-2 rounded-xl">
+                <input type="checkbox" id="lab2-shield" onchange="runLab2Calorimeter()" class="rounded text-orange-500" />
+                <span>🛡️ Салхины хаалт + Таг ашиглах (алдааг багасгах)</span>
+              </label>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div id="lab2-result-box" class="bg-slate-900 text-amber-300 font-extrabold text-xs sm:text-sm rounded-2xl px-4 py-3 border border-slate-700">
+              100 г ус: 20.0°C → 34.0°C (ΔT = +14.0°C) | Хэмжсэн дулаан Q = 5.88 кЖ/г
+            </div>
+            <div id="lab2-explain-box" class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4 text-xs sm:text-sm text-amber-950 font-semibold leading-relaxed">
+              ⚠️ Задгай стаканд дулааны ~50% нь агаарт алдагддаг! <b>Салхины хаалт + Таг</b> чеклээд хэрхэн өсөхийг хараарай.
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-xs space-y-1">
+              <div class="font-extrabold text-slate-900">📐 Дулаан тооцоолох томьёо: Q = m · c · ΔT</div>
+              <div class="text-slate-700">• <b>m</b> = 100 г (усны масс), <b>c</b> = 4.2 Ж/(г·°C) (усны хувийн дулаан багтаамж), <b>ΔT = T₂ - T₁</b>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 3: ТӨЛӨВИЙН ШИЛЖИЛТ БА ЖИЖИГ ХЭСГИЙН ОНОЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 3: Төлөвийн шилжилтийг жижиг хэсгийн онолоор ангилах (СҮДШ 8.3.1.1-IV)
+              </h2>
+              <p class="text-xs text-slate-500">Төлөвийн шилжилт дээр дарж жижиг хэсэг холдох/ойртоход энерги шингэх эсвэл ялгарахыг харна уу</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setLab3Phase('melt')" id="lab3-btn-melt" class="lab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold transition">🧊 Хайлах</button>
+            <button onclick="setLab3Phase('boil')" id="lab3-btn-boil" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">💨 Уурших</button>
+            <button onclick="setLab3Phase('cond')" id="lab3-btn-cond" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">💧 Конденсаци</button>
+            <button onclick="setLab3Phase('freeze')" id="lab3-btn-freeze" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">❄️ Хөлдөх</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-50 rounded-2xl p-4 border border-slate-200">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <canvas id="lab3-canvas" width="290" height="170" class="rounded-xl bg-slate-950 border border-slate-700 w-full max-w-[290px]"></canvas>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <h3 id="lab3-title" class="text-base font-extrabold text-slate-900">🧊 Хайлах (Хатуу → Шингэн) — Эндотермик процесс</h3>
+            <p id="lab3-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Хатуу төлөвт нягт бэхлэгдсэн жижиг хэсгүүдийн хоорондох таталцлын хүчийг сулруулж хөдөлгөөнд оруулахын тулд орчноос <b>дулаан шингээх</b> шаардлагатай.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+                <div class="font-extrabold text-sky-900">📥 Эндотермик шилжилт</div>
+                <div class="text-slate-700 mt-1">Хайлах, Уурших, Сублимаци (холбоо таслахад энерги орно).</div>
+              </div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                <div class="font-extrabold text-rose-900">📤 Экзотермик шилжилт</div>
+                <div class="text-slate-700 mt-1">Хөлдөх, Конденсацилах (ойртож бэхлэгдэхэд энерги гарна).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 4: 8-Р АНГИЙН СУРАХ БИЧГИЙН АХУЙ БА ХЭРЭГЛЭЭНИЙ ЛАВЛАХ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-4">
+          <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+              8-р ангийн сурах бичиг (econtent.edu.mn/book/8rangi) — Ахуйн хэрэглээ ба Түлшний хүснэгт
+            </h2>
+            <p class="text-xs text-slate-500">Хүйтэн/халуун жин болон түлшний төрөл бүрийн илчлэгийн лавлах</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-sky-950">❄️ Хүйтэн жин (Эндотермик)</div>
+            <p class="text-slate-700 leading-relaxed">Спортын гэмтэлд хэрэглэдэг уутанд ус ба <b>аммонийн нитрат</b> тусдаа байна. Хагалахад давс уусч арьснаас дулаан шингээж хөргөнө.</p>
+          </div>
+          <div class="rounded-2xl bg-orange-50 border border-orange-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-orange-950">🔥 Өөрөө халдаг сав (Экзотермик)</div>
+            <p class="text-slate-700 leading-relaxed">Аялалын хүнсэнд <b>кальцийн оксид + ус</b> урвалд орж дулаан ялгаруулна. Мөн гар дулаацуулагчид төмрийн нунтаг исэлдэнэ.</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-emerald-950">⚡ Түлшний илч (кЖ/г)</div>
+            <p class="text-slate-700 leading-relaxed">Мод (~16) &lt; Нүүрс (~30) &lt; Спирт (~30) &lt; Бензин (~46) &lt; Метан (~55) &lt; <b>Устөрөгч (142)</b>.</p>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')"
+            class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (48 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2-Р ХЭСЭГ: АЖЛЫН ХУУДАС (4 ТҮВШИН × 12 = 48 ДААЛГАВАР) -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Экзо, Эндо ба Түлш</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Температур хэмжих</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Хэрэглээ ба Илчлэг</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Төлөв ба Алдаа засах</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {"I": {"shortTitle": "Экзотермик, Эндотермик ба Түлш", "title": "I түвшин: Экзотермийн ба эндотермийн урвал, Түлшний төрөл ба хэрэглээ", "criteria": "Шалгуур (8.3.1.1-I, 8.3.1.2-I): Температурын өөрчлөлтөөр экзотермийн ба эндотермийн урвал гэж ангилах; түлшний жишээ гаргаж хэрэглээ, зориулалтыг үндэслэлтэйгээр тоочих.", "questions": [{"id": "I_1", "criterion": "8.3.1.1", "type": "mcq", "text": "1. [8.3.1.1 • Сонгох] Зураг дээрх хоёр туршилтын термометрийн заалтыг ажиглаад А ба Б урвалуудыг зөв ангилна уу.", "svg": "<svg viewBox=\"0 0 340 95\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"25\" y=\"18\" width=\"125\" height=\"60\" rx=\"8\" fill=\"#1e293b\" stroke=\"#fb923c\" stroke-width=\"2\"/>\n                  <text x=\"87\" y=\"38\" text-anchor=\"middle\" fill=\"#fdba74\" font-size=\"10.5\" font-weight=\"bold\">А туршилт</text>\n                  <text x=\"87\" y=\"58\" text-anchor=\"middle\" fill=\"#f87171\" font-size=\"11\" font-weight=\"bold\">20°C → 48°C (Халсан)</text>\n                  <rect x=\"190\" y=\"18\" width=\"125\" height=\"60\" rx=\"8\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"252\" y=\"38\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"10.5\" font-weight=\"bold\">Б туршилт</text>\n                  <text x=\"252\" y=\"58\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"11\" font-weight=\"bold\">20°C → 9°C (Хөрсөн)</text>\n                </svg>", "options": ["А — эндотермик, Б — экзотермик", "А — экзотермик (дулаан ялгаруулна), Б — эндотермик (дулаан шингээнэ)", "Хоёулаа экзотермик урвал", "Хоёулаа эндотермик урвал"], "correct": 1, "explain": "Орчны температурыг өсгөж дулаан ялгаруулдаг урвалыг экзотермик (А), орчноос дулаан шингээж температурыг бууруулдаг урвалыг эндотермик (Б) гэнэ.", "inlineTheory": {"title": "Экзотермик vs Эндотермик урвал", "content": "• <b>Экзотермик (exo = гадагш):</b> Орчин руу дулаан ялгаруулж, температур <b>өснө</b>.<br>• <b>Эндотермик (endo = дотогш):</b> Орчноос дулаан шингээж, температур <b>буурна</b>."}, "remediation": [{"q": "Хүрээлэн буй орчин руу дулаан ялгаруулж савыг халаадаг урвалыг юу гэдэг вэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 1, "explain": "Гадагш дулаан ялгаруулах нь экзотермик."}, {"q": "Орчноос дулаан шингээж уусмалыг хөргөдөг урвал аль нь вэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Дотогш дулаан шингээх нь эндотермик."}, {"q": "Температур 20°C-аас 9°C болж буурвал ямар урвал явагдсан бэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Хөрсөн тул эндотермик."}, {"q": "Бүх шатах урвал ямар урвалд хамаарах вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Шаталт их хэмжээний дулаан ялгаруулдаг."}]}, {"id": "I_2", "criterion": "8.3.1.1", "type": "match", "text": "2. [8.3.1.1 • Харгалзуулах] Дараах 4 үзэгдлийг дулааны өөрчлөлтийн ангилалтай нь харгалзуулна уу.", "pairs": [{"left": "Мод, нүүрс агаарт шатах", "right": "Экзотермик (их дулаан, гэрэл ялгаруулна)"}, {"left": "Нимбэгийн хүчил + Хүнсний сод (хүйтэн болох)", "right": "Эндотермик (орчноос дулаан шингээнэ)"}, {"left": "Металл (Mg) + Давсны хүчил (колбо халах)", "right": "Экзотермик (температур нэмэгдэнэ)"}, {"left": "Кальцийн карбонатыг халааж задлах", "right": "Эндотермик (тасралтгүй дулаан өгөх шаардлагатай)"}], "explain": "Шатах ба металл+хүчлийн урвал дулаан ялгаруулдаг (экзотермик) бол сод+нимбэгийн хүчил ба задралын урвал дулаан шингээдэг (эндотермик).", "inlineTheory": {"title": "Түгээмэл экзо ба эндотермик жишээнүүд", "content": "• <b>Экзотермик:</b> Шатах, саармагжих, металл + хүчил.<br>• <b>Эндотермик:</b> Задрах урвал, фотосинтез, сод + хүчил (нимбэгийн/цууны)."}, "remediation": [{"q": "Саванд магни + давсны хүчил хийхэд сав халдаг. Энэ ямар урвал вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Дулаан ялгарч халсан тул экзотермик."}, {"q": "Ургамлын фотосинтез нарны гэрлийн энерги шингээж явагддаг нь ямар урвал вэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Энерги шингээж явагдана."}, {"q": "Кальцийн карбонатыг задлахын тулд яагаад байнга халаадаг вэ?", "opts": ["Дулаан шингээдэг эндотермик урвал учраас", "Дулаан ялгаруулдаг тул"], "correct": 0, "explain": "Эндотермик урвал тасралтгүй энерги шаарддаг."}, {"q": "Гал асаж байх үед ямар энерги гадагш ялгардаг вэ?", "opts": ["Дулаан ба гэрлийн энерги", "Хүйтэн энерги"], "correct": 0, "explain": "Экзотермик шатах урвал."}]}, {"id": "I_3", "criterion": "8.3.1.1", "type": "fill", "text": "3. [8.3.1.1 • Нөхөх] Экзотермийн ба эндотермийн урвалын тодорхойлолтыг гүйцээж нөхнө үү.", "segments": ["Химийн урвалын явцад хүрээлэн буй орчин руу дулаан ", {"blankId": 0, "options": ["шингээдэг", "ялгаруулдаг", "устгадаг"], "correct": "ялгаруулдаг"}, " урвалыг экзотермийн урвал гэх ба энэ үед термометрийн заалт ", {"blankId": 1, "options": ["өсдөг", "буурдаг", "тэг болдог"], "correct": "өсдөг"}, ". Харин орчноос дулаан шингээдэг урвалыг ", {"blankId": 2, "options": ["эндотермийн", "шатах", "саармагжих"], "correct": "эндотермийн"}, " урвал гэнэ."], "explain": "Экзотермийн урвал дулаан ялгаруулж температурыг өсгөдөг бол эндотермийн урвал дулаан шингээж температурыг бууруулдаг.", "inlineTheory": {"title": "Экзо/Эндо тодорхойлолт", "content": "• Дулаан <b>ялгаруулах</b> → Экзотермийн (T өснө).<br>• Дулаан <b>шингээх</b> → Эндотермийн (T буурна)."}, "remediation": [{"q": "'Экзо' гэдэг угтвар ямар утгатай вэ?", "opts": ["Дотогш", "Гадагш"], "correct": 1, "explain": "Exo = гадагш дулаан гаргах."}, {"q": "'Эндо' гэдэг угтвар ямар утгатай вэ?", "opts": ["Дотогш (шингээх)", "Гадагш"], "correct": 0, "explain": "Endo = дотогш шингээх."}, {"q": "Экзотермийн урвалын үед орчны температур яах вэ?", "opts": ["Ихсэнэ", "Багасна"], "correct": 0, "explain": "Дулаан ялгарсан тул ихсэнэ."}, {"q": "Эндотермийн урвалын үед сав гартаа ямар мэдрэгдэх вэ?", "opts": ["Хүйтэн", "Халуун"], "correct": 0, "explain": "Гараас дулаан шингээх тул хүйтэн санагдана."}]}, {"id": "I_4", "criterion": "8.3.1.1", "type": "mcq", "text": "4. [8.3.1.1 • Сонгох] 8-р ангийн сурах бичигт: «Аммонийн нитрат давсыг усанд уусгахад усны температур огцом буурч, савны гадна талд цан цохино.» Энэ ямар үзэгдэл вэ?", "options": ["Экзотермийн үзэгдэл", "Шатах урвал", "Эндотермийн үзэгдэл", "Дулаан ялгаруулах урвал"], "correct": 2, "explain": "Аммонийн нитрат усанд уусахдаа уснаас их хэмжээний дулаан шингээдэг тул температур огцом буурч хөлдөх шахам хүйтэрдэг — энэ нь эндотермийн үзэгдэл юм.", "inlineTheory": {"title": "Аммонийн нитрат усанд уусах", "content": "Аммонийн нитрат + Ус нь хүчтэй <b>эндотермик</b> процесс тул спортын <b>хүйтэн жин</b> хийхэд ашигладаг."}, "remediation": [{"q": "Усны температур огцом буурсан нь дулаан ялгарсан гэсэн үг үү, шингэсэн гэсэн үг үү?", "opts": ["Дулаан шингээгдсэн", "Дулаан ялгарсан"], "correct": 0, "explain": "Орчноос дулаан шингээхэд температур буурна."}, {"q": "Тиймээс аммонийн нитрат уусах нь ямар процесс вэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Эндотермик."}, {"q": "Энэ шинж чанарыг анагаах ухаан, спортод юунд ашигладаг вэ?", "opts": ["Хүйтэн жин тавихад", "Хоол халаахад"], "correct": 0, "explain": "Хүйтэн жин болгон хэрэглэнэ."}, {"q": "Савны гадна талд яагаад цан цохисон бэ?", "opts": ["Агаарын чийг хүйтэн саванд хүрч хөлдсөн тул", "Давс гарсан тул"], "correct": 0, "explain": "Температур 0°C орчим руу унасан учраас."}]}, {"id": "I_5", "criterion": "8.3.1.1", "type": "mcq", "text": "5. [8.3.1.1 • Сонгох] Хүний бие дотор явагддаг эсийн амьсгал (глюкоз + хүчилтөрөгч → CO₂ + ус + энерги) нь биеийн дулааныг 36.6°C-т барьж байдаг. Энэ ямар урвал вэ?", "options": ["Эндотермийн урвал", "Төлөвийн шилжилт", "Физикийн уусах үзэгдэл", "Экзотермийн урвал (удаан исэлдэж дулаан ялгаруулна)"], "correct": 3, "explain": "Амьсгалах үед хоол тэжээл хүчилтөрөгчөөр исэлдэн энерги ба дулаан ялгаруулдаг тул экзотермийн урвал юм.", "inlineTheory": {"title": "Амьд бие дэх экзотермик урвал", "content": "Эсийн амьсгал нь биед энерги, дулаан өгдөг <b>экзотермик</b> урвал юм."}, "remediation": [{"q": "Бидний биеийг дулаан байлгадаг эсийн амьсгал энерги ялгаруулдаг уу, шингээдэг үү?", "opts": ["Ялгаруулдаг", "Шингээдэг"], "correct": 0, "explain": "Энерги ялгаруулдаг."}, {"q": "Энерги ялгаруулдаг тул ямар урвалд орох вэ?", "opts": ["Экзотермийн урвал", "Эндотермийн урвал"], "correct": 0, "explain": "Экзотермийн урвал."}, {"q": "Амьсгалын урвалд агаарын ямар хий оролцдог вэ?", "opts": ["Хүчилтөрөгч", "Азот"], "correct": 0, "explain": "Хүчилтөрөгчтэй исэлдэнэ."}, {"q": "Гүйж дасгал хийхэд бие яагаад халдаг вэ?", "opts": ["Эсийн амьсгалын экзотермик урвал хурдасч их дулаан ялгарсан тул", "Цас орсон тул"], "correct": 0, "explain": "Илүү их энерги ялгарна."}]}, {"id": "I_6", "criterion": "8.3.1.1", "type": "fill", "text": "6. [8.3.1.1 • Нөхөх] Экзотермийн ба эндотермийн урвалын энергийн диаграммын тайлбарыг нөхнө үү.", "svg": "<svg viewBox=\"0 0 340 95\" class=\"w-full max-w-sm mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <line x1=\"25\" y1=\"75\" x2=\"150\" y2=\"75\" stroke=\"#64748b\"/><line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"75\" stroke=\"#64748b\"/>\n                  <line x1=\"35\" y1=\"28\" x2=\"75\" y2=\"28\" stroke=\"#fbbf24\" stroke-width=\"3\"/><text x=\"55\" y=\"22\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"8.5\">Эх бодис</text>\n                  <line x1=\"100\" y1=\"60\" x2=\"140\" y2=\"60\" stroke=\"#34d399\" stroke-width=\"3\"/><text x=\"120\" y=\"54\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"8.5\">Бүтээгдэхүүн</text>\n                  <line x1=\"87\" y1=\"28\" x2=\"87\" y2=\"58\" stroke=\"#f87171\" stroke-width=\"2\"/><text x=\"87\" y=\"88\" text-anchor=\"middle\" fill=\"#f87171\" font-size=\"9\" font-weight=\"bold\">А: Дулаан гарав</text>\n\n                  <line x1=\"190\" y1=\"75\" x2=\"315\" y2=\"75\" stroke=\"#64748b\"/><line x1=\"190\" y1=\"15\" x2=\"190\" y2=\"75\" stroke=\"#64748b\"/>\n                  <line x1=\"200\" y1=\"60\" x2=\"240\" y2=\"60\" stroke=\"#fbbf24\" stroke-width=\"3\"/><text x=\"220\" y=\"54\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"8.5\">Эх бодис</text>\n                  <line x1=\"265\" y1=\"28\" x2=\"305\" y2=\"28\" stroke=\"#38bdf8\" stroke-width=\"3\"/><text x=\"285\" y=\"22\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"8.5\">Бүтээгдэхүүн</text>\n                  <line x1=\"252\" y1=\"60\" x2=\"252\" y2=\"30\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"252\" y=\"88\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"9\" font-weight=\"bold\">Б: Дулаан шингээв</text>\n                </svg>", "segments": ["А диаграммд бүтээгдэхүүний энерги эх бодисоосоо бага байгаа нь энерги гадагш ялгарсныг харуулах тул ", {"blankId": 0, "options": ["эндотермик", "экзотермик", "саармаг"], "correct": "экзотермик"}, " урвал юм. Харин Б диаграммд бүтээгдэхүүний энерги өндөр болсон нь орчноос энерги ", {"blankId": 1, "options": ["ялгаруулсныг", "шингээснийг", "алдсаныг"], "correct": "шингээснийг"}, " харуулах ", {"blankId": 2, "options": ["эндотермик", "экзотермик", "шатах"], "correct": "эндотермик"}, " урвал юм."], "explain": "Экзотермик урвалд эх бодис → бүтээгдэхүүн рүү энерги буурч зөрүү нь дулаан болон ялгарна; эндотермик урвалд энерги нэмэгдэнэ.", "inlineTheory": {"title": "Энергийн түвшний диаграмм", "content": "• Эх бодис > Бүтээгдэхүүн (уруудсан) → <b>Экзотермик</b>.<br>• Эх бодис < Бүтээгдэхүүн (өгссөн) → <b>Эндотермик</b>."}, "remediation": [{"q": "А диаграммд бүтээгдэхүүний энерги эх бодисоос их үү, бага уу?", "opts": ["Бага (илүү энерги гадагш дулаан болж гарсан)", "Их"], "correct": 0, "explain": "Доош буусан тул бага."}, {"q": "Б диаграммд яагаад бүтээгдэхүүний энерги их болсон бэ?", "opts": ["Орчноос дулаан шингээж авсан учраас", "Дулаан алдсан тул"], "correct": 0, "explain": "Дулаан шингээсэн."}, {"q": "Б диаграмм ямар урвалыг дүрсэлсэн бэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Эндотермик."}, {"q": "Шатах урвал аль диаграммаар илэрхийлэгдэх вэ?", "opts": ["А диаграмм (экзотермик)", "Б диаграмм"], "correct": 0, "explain": "Шатах нь экзотермик."}]}, {"id": "I_7", "criterion": "8.3.1.2", "type": "mcq", "text": "7. [8.3.1.2 • Сонгох] Түлш гэж юу вэ ба түлшний төлөвийн 3 ангилалд хамаарах зөв жишээнүүд аль мөрөнд байна вэ?", "options": ["Хатуу: ус; Шингэн: элс; Хий: чулуу", "Хатуу: нүүрс/мод; Шингэн: бензин/дизель/спирт; Хий: байгалийн хий (метан)/пропан", "Хатуу: давс; Шингэн: мөнгөн ус; Хий: нүүрсхүчлийн хий", "Хатуу: төмөр; Шингэн: сүү; Хий: хүчилтөрөгч"], "correct": 1, "explain": "Шатаахад их хэмжээний дулаан ялгаруулдаг бодисыг түлш гэнэ. Нүүрс/мод (хатуу), бензин/спирт (шингэн), метан/пропан (хий) нь үндсэн түлшнүүд юм.", "inlineTheory": {"title": "Түлшний 3 төлөв ба жишээ", "content": "• <b>Хатуу түлш:</b> Нүүрс, мод, хүлэр.<br>• <b>Шингэн түлш:</b> Бензин, дизель, керосин, спирт.<br>• <b>Хийн түлш:</b> Байгалийн хий (метан), пропан-бутан, устөрөгч."}, "remediation": [{"q": "Хүчилтөрөгч өөрөө түлш мөн үү?", "opts": ["Үгүй, шаталтыг дэмждэг боловч өөрөө шатдаг түлш биш", "Тийм"], "correct": 0, "explain": "Метан, нүүрс зэрэг нь түлш, харин O₂ исэлдүүлэгч."}, {"q": "Шингэн түлшний жишээг сонгоно уу.", "opts": ["Бензин, спирт", "Нүүрс"], "correct": 0, "explain": "Бензин, дизель, этанол нь шингэн түлш."}, {"q": "Хийн зууханд хэрэглэдэг түлш аль төлөвт байдаг вэ?", "opts": ["Хийн түлш (пропан/бутан/метан)", "Хатуу түлш"], "correct": 0, "explain": "Ахуйн газ бол хийн түлш."}, {"q": "Түлш шатахад ямар энерги ялгардаг вэ?", "opts": ["Дулаан ба гэрлийн энерги", "Хүйтэн"], "correct": 0, "explain": "Экзотермик урвалаар дулаан ялгарна."}]}, {"id": "I_8", "criterion": "8.3.1.2", "type": "match", "text": "8. [8.3.1.2 • Харгалзуулах] 4 төрлийн түлшийг үндсэн хэрэглээ, зориулалттай нь харгалзуулна уу.", "pairs": [{"left": "Чулуун нүүрс", "right": "Дулааны цахилгаан станц ба гэр, байшин халаах"}, {"left": "Бензин ба Дизель", "right": "Автомашин, трактор зэрэг тээврийн хэрэгслийн хөдөлгүүр"}, {"left": "Керосин (Нисэхийн түлш)", "right": "Онгоцны тийрэлтэт хөдөлгүүр"}, {"left": "Спирт (Этанол) / Ахуйн газ", "right": "Лабораторийн спиртэн дэн ба аялалын хийн зуух"}], "explain": "Түлш бүрийн илч, асгалт, тээвэрлэх боломжоос хамаарч станц, авто тээвэр, нисэх, лабораторид тусгайлан ашигладаг.", "inlineTheory": {"title": "Түлшний хэрэглээ ба зориулалт", "content": "• Станц/халаалт → <b>Нүүрс</b>.<br>• Автомашин → <b>Бензин, дизель</b>.<br>• Онгоц → <b>Керосин</b>.<br>• Лаборатори → <b>Спирт</b>."}, "remediation": [{"q": "Дулааны цахилгаан станцад голчлон ямар түлш түлдэг вэ?", "opts": ["Нүүрс", "Спирт"], "correct": 0, "explain": "Монголд нүүрсийг дулаан, цахилгаан үйлдвэрлэхэд ашигладаг."}, {"q": "Онгоцонд ямар түлш хэрэглэдэг вэ?", "opts": ["Керосин", "Хүлэр"], "correct": 0, "explain": "Керосин өндөр илчтэй, хөлдөх температур багатай."}, {"q": "Химийн лабораторид уусмал халаахад юу түлдэг вэ?", "opts": ["Спирт (спиртэн дэн)", "Чулуун нүүрс"], "correct": 0, "explain": "Спирт утаагүй цэвэрхэн асдаг."}, {"q": "Автомашины хөдөлгүүрт ямар түлш ашигладаг вэ?", "opts": ["Бензин, дизель", "Мод"], "correct": 0, "explain": "Шингэн түлш."}]}, {"id": "I_9", "criterion": "8.3.1.2", "type": "fill", "text": "9. [8.3.1.2 • Нөхөх] Түлш шатах урвал ба түүний байгаль орчны нөлөөний тухай өгүүлбэрийг нөхнө үү.", "segments": ["Нүүрс, бензин, байгалийн хий зэрэг түлш нь агаар дахь ", {"blankId": 0, "options": ["азоттой", "хүчилтөрөгчтэй", "устай"], "correct": "хүчилтөрөгчтэй"}, " шатаж их хэмжээний ", {"blankId": 1, "options": ["дулаан", "мөс", "төмөр"], "correct": "дулаан"}, " ялгаруулдаг. Нүүрс, нефтийн түлш шатахад агаарт ", {"blankId": 2, "options": ["хүчилтөрөгч", "нүүрсхүчлийн хий (CO₂)", "алт"], "correct": "нүүрсхүчлийн хий (CO₂)"}, " ялгарч хүлэмжийн үзэгдлийг нэмэгдүүлдэг."], "explain": "Шатах урвалд хүчилтөрөгч шаардлагатай ба малтмал түлш шатахад CO₂ ялгардаг.", "inlineTheory": {"title": "Түлш шатах урвал", "content": "Түлш + Хүчилтөрөгч → Нүүрсхүчлийн хий + Ус + <b>Дулаан</b>."}, "remediation": [{"q": "Түлш шатахад агаарын ямар хий заавал хэрэгтэй вэ?", "opts": ["Хүчилтөрөгч", "CO₂"], "correct": 0, "explain": "Хүчилтөрөгчгүйгээр шатахгүй."}, {"q": "Малтмал түлш шатахад агаарт ямар хий ихээр ялгардаг вэ?", "opts": ["Нүүрсхүчлийн хий (CO₂)", "Гели"], "correct": 0, "explain": "CO₂ ялгарч дэлхийн дулааралд нөлөөлнө."}, {"q": "Шингэн спирт бүрэн шатахад ямар 2 бодис үүсэх вэ?", "opts": ["CO₂ ба Ус", "Төмөр ба Зэс"], "correct": 0, "explain": "Нүүрстөрөгч, устөрөгч агуулсан түлш CO₂ ба H₂O үүсгэнэ."}, {"q": "Аль түлш шатахад үнс, хөө тортог үүсдэггүй цэвэр түлш вэ?", "opts": ["Байгалийн хий / Устөрөгч", "Чулуун нүүрс"], "correct": 0, "explain": "Хийн түлш хөө тортоггүй бүрэн шатдаг."}]}, {"id": "I_10", "criterion": "8.3.1.2", "type": "mcq", "text": "10. [8.3.1.2 • Сонгох] Хоол хүнсэнд агуулагдах нүүрс ус, өөх тос нь бидний биед 'түлш'-ний үүрэг гүйцэтгэдэг. Тэгвэл түлш ба хүнсний нийтлэг шинж юу вэ?", "options": ["Хоёулаа зөвхөн хатуу төлөвт байдаг", "Хоёулаа исэлдэх үед энерги (дулаан) ялгаруулдаг", "Хоёулаа эндотермик урвалд ордог", "Хоёулаа металлаас тогтдог"], "correct": 1, "explain": "Хүнс бие дотор, түлш зуух/хөдөлгүүрт хүчилтөрөгчөөр исэлдэн энерги ялгаруулдгаараа нийтлэг.", "inlineTheory": {"title": "Биологийн ба Техникийн түлш", "content": "Хүнс ба түлш хоёулаа химийн энерги нөөцөлдөг бөгөөд хүчилтөрөгчтэй урвалд ороход <b>энерги ялгаруулдаг</b>."}, "remediation": [{"q": "Хүнсний илчлэгийг ямар нэгжээр хэмждэг вэ?", "opts": ["Килокалори (ккал) эсвэл Киложоуль (кЖ)", "Метр"], "correct": 0, "explain": "Энергийн нэгжээр хэмжинэ."}, {"q": "1 г өөх тос ба 1 г нүүрс усны аль нь илүү их илчлэгтэй вэ?", "opts": ["Өөх тос (~38 кЖ/г)", "Нүүрс ус (~17 кЖ/г)"], "correct": 0, "explain": "Өөх тос 2 дахин их энерги өгнө."}, {"q": "Биед хоол боловсроход ямар хий шаардлагатай вэ?", "opts": ["Амьсгалаар авдаг хүчилтөрөгч", "Устөрөгч"], "correct": 0, "explain": "Хүчилтөрөгчөөр исэлдэнэ."}, {"q": "Хэрэв түлш шатаахад дулаан ялгардаг бол ямар урвал вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Экзотермик."}]}, {"id": "I_11", "criterion": "8.3.1.2", "type": "mcq", "text": "11. [8.3.1.2 • Сонгох] Монгол орны нөхцөлд уулын аялал болон гэр, зуслангийн халаалтад түлш сонгохдоо юуг харгалзах ёстой вэ?", "options": ["Зөвхөн түлшний өнгийг", "Түлшний илчлэг (дулаан ялгаруулалт), хадгалалт тээвэрлэлт, утаа гаргах эсэх ба үнийг", "Зөвхөн савны хэмжээг", "Агаарт уусдаг эсэхийг"], "correct": 1, "explain": "Сайн түлш нь илчлэг өндөр, тээвэрлэж хадгалахад аюулгүй, хорт утаа багатай, олдоц сайтай байх ёстой.", "inlineTheory": {"title": "Сайн түлшний шалгуур", "content": "1. Өндөр илчлэгтэй байх.<br>2. Хорт утаа, үнс бага байх.<br>3. Хадгалах, тээвэрлэхэд амар, аюулгүй байх.<br>4. Хямд, олдоцтой байх."}, "remediation": [{"q": "Уулын аялалд том шуудай нүүрс авч явахаас жижиг хийн баллон (ахуйн газ) яагаад дээр вэ?", "opts": ["Хөнгөн, утаагүй, хурдан гал асдаг тул", "Хүнд тул"], "correct": 0, "explain": "Аялалд зөөвөрлөхөд хялбар, цэвэр."}, {"q": "Түүхий нүүрс түлэхэд ямар сөрөг тал байдаг вэ?", "opts": ["Утаа, хөө тортог, хорт хий их ялгаруулдаг", "Огт халдаггүй"], "correct": 0, "explain": "Агаарын бохирдол үүсгэдэг."}, {"q": "Түлшний 'илчлэг' гэж юуг хэлдэг вэ?", "opts": ["Нэгж масстай түлш бүрэн шатахад ялгарах дулааны хэмжээ", "Түлшний жин"], "correct": 0, "explain": "Илч өндөр бол их дулаан гаргана."}, {"q": "Устөрөгчийн түлш шатахад ямар бодис үүсдэг учраас 'хамгийн цэвэр түлш' гэдэг вэ?", "opts": ["Зөвхөн ус (H₂O) үүсдэг", "Хар утаа үүсдэг"], "correct": 0, "explain": "CO₂ огт ялгаруулдаггүй."}]}, {"id": "I_12", "criterion": "8.3.1.2", "type": "mcq", "text": "12. [8.3.1.2 • Сонгох] Хатуу түлш болох модны үртсийг шахмал түлш (брикет) болгохын гол давуу тал юу вэ?", "options": ["Усанд хөвдөг болно", "Нягт ба илчлэг нь нэмэгдэж, удаан жигд шатаж, хадгалахад зай бага эзэлнэ", "Огт шатдаггүй болно", "Шингэн түлш болж хувирна"], "correct": 1, "explain": "Хаягдал модны үртсийг шахаж нягтруулснаар дулаан ялгаруулах чадвар сайжирч, удаан шатдаг.", "inlineTheory": {"title": "Сэргээгдэх ба Шахмал түлш", "content": "Биомасс (модны үртэс) шахахад илч нь өсч, удаан цогшиж шатдаг давуу талтай."}, "remediation": [{"q": "Модны үртсийг шахахад нягт нь яах вэ?", "opts": ["Ихэснэ", "Багасна"], "correct": 0, "explain": "Ижил эзлэхүүнд илүү их түлш багтана."}, {"q": "Шахмал түлш нь хатуу түлш мөн үү?", "opts": ["Тийм", "Үгүй"], "correct": 0, "explain": "Хатуу төлөвтэй түлш."}, {"q": "Спирт (этанол)-ийг ургамлаас гаргаж авч бензинд холихыг юу гэх вэ?", "opts": ["Био-түлш", "Чулуун түлш"], "correct": 0, "explain": "Ургамлаас гаргасан сэргээгдэх түлш нь био-түлш."}, {"q": "Түлш сонгоход эдийн засаг ба экологийн алийг нь бодох ёстой вэ?", "opts": ["Хоёуланг нь", "Аль алиныг нь биш"], "correct": 0, "explain": "Илч ба цэвэр байдлыг хослуулна."}]}]}, "II": {"shortTitle": "Температур хэмжих ба Тогтоох", "title": "II түвшин: Урвалын ба түлшээр ус халаах үеийн температурыг хэмжиж тогтоох", "criteria": "Шалгуур (8.3.1.1-II, 8.3.1.2-II): Урвалын явагдах үеийн температурыг хэмжих замаар экзотермийн/эндотермийн болохыг тогтоох; төрөл бүрийн түлшийг ашиглан усыг халаах үеийн температурын өөрчлөлтийг хэмжих.", "questions": [{"id": "II_1", "criterion": "8.3.1.1", "type": "mcq", "text": "1. [8.3.1.1 • Сонгох] Хүснэгтэд 4 урвалын эхний (T₁) ба төгсгөлийн (T₂) температурын хэмжилтийг өгчээ. Аль урвал нь ХАМГИЙН ХҮЧТЭЙ экзотермийн урвал бэ?", "svg": "<table class=\"w-full max-w-md mx-auto text-xs border-collapse border border-slate-300 bg-white text-center\"><tr class=\"bg-slate-800 text-white font-bold\"><th class=\"p-1.5 border\">Урвал</th><th class=\"p-1.5 border\">Эхний T₁</th><th class=\"p-1.5 border\">Төгсгөл T₂</th></tr><tr><td class=\"p-1.5 border font-bold\">Урвал 1</td><td class=\"p-1.5 border\">20.0 °C</td><td class=\"p-1.5 border\">14.0 °C</td></tr><tr><td class=\"p-1.5 border font-bold\">Урвал 2</td><td class=\"p-1.5 border\">20.0 °C</td><td class=\"p-1.5 border\">32.0 °C</td></tr><tr><td class=\"p-1.5 border font-bold\">Урвал 3</td><td class=\"p-1.5 border\">21.0 °C</td><td class=\"p-1.5 border\">54.0 °C</td></tr><tr><td class=\"p-1.5 border font-bold\">Урвал 4</td><td class=\"p-1.5 border\">22.0 °C</td><td class=\"p-1.5 border\">11.0 °C</td></tr></table>", "options": ["Урвал 1 (ΔT = -6.0 °C)", "Урвал 2 (ΔT = +12.0 °C)", "Урвал 3 (ΔT = +33.0 °C)", "Урвал 4 (ΔT = -11.0 °C)"], "correct": 2, "explain": "Температур хамгийн ихээр өссөн урвал бол хамгийн их дулаан ялгаруулсан экзотермийн урвал: Урвал 3 (+33.0 °C).", "inlineTheory": {"title": "Температурын өөрчлөлт ΔT тооцох", "content": "<b>ΔT = T₂ - T₁</b>.<br>• ΔT &gt; 0 (өссөн) → <b>Экзотермик</b>.<br>• ΔT &lt; 0 (буурсан) → <b>Эндотермик</b>."}, "remediation": [{"q": "Урвал 3-ын температурын өсөлт (54.0 - 21.0) хэдэн °C вэ?", "opts": ["+33.0 °C", "+12.0 °C"], "correct": 0, "explain": "54.0 - 21.0 = +33.0 °C."}, {"q": "Урвал 1 ба 4 ямар төрлийн урвалууд вэ?", "opts": ["Эндотермик (температур буурсан)", "Экзотермик"], "correct": 0, "explain": "Хоёулаа хөрсөн тул эндотермик."}, {"q": "Урвал 1 ба 4-ийн аль нь илүү их дулаан шингээсэн бэ?", "opts": ["Урвал 4 (-11.0 °C)", "Урвал 1 (-6.0 °C)"], "correct": 0, "explain": "Температур 11°C-аар унасан."}, {"q": "Температурын өөрчлөлт тэг (ΔT = 0) байвал яах вэ?", "opts": ["Дулааны илэрхий өөрчлөлт гараагүй", "Дэлбэрсэн"], "correct": 0, "explain": "Дулаан ялгарч ч, шингээгдэж ч мэдэгдээгүй."}]}, {"id": "II_2", "criterion": "8.3.1.1", "type": "fill", "text": "2. [8.3.1.1 • Нөхөх] Сурагч нимбэгийн хүчил ба хүнсний содын урвалын температурыг хэмжсэн тэмдэглэлийг нөхөөрэй.", "svg": "<svg viewBox=\"0 0 280 75\" class=\"w-full max-w-xs mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"70\" y=\"32\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"10\">Эхний T₁ = 22.0°C</text>\n                  <text x=\"140\" y=\"42\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"15\" font-weight=\"bold\">→</text>\n                  <text x=\"210\" y=\"32\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10\" font-weight=\"bold\">Төгсгөл T₂ = 13.5°C</text>\n                  <text x=\"140\" y=\"62\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"10\">Нимбэгийн хүчил + Сод</text>\n                </svg>", "segments": ["Урвал явагдахад температур 22.0 °C-аас 13.5 °C болж ", {"blankId": 0, "options": ["8.5 °C-аар өссөн", "8.5 °C-аар буурсан", "35.5 °C болсон"], "correct": "8.5 °C-аар буурсан"}, " байна. Орчноос дулаан шингээсэн тул энэ нь ", {"blankId": 1, "options": ["экзотермийн", "эндотермийн", "шатах"], "correct": "эндотермийн"}, " урвал болохыг ", {"blankId": 2, "options": ["термометрээр", "мензуркээр", "жинлүүрээр"], "correct": "термометрээр"}, " хэмжиж тогтоов."], "explain": "ΔT = 13.5 - 22.0 = -8.5 °C (буурсан). Термометрээр температур буурсныг хэмжиж эндотермик урвал болохыг тогтооно.", "inlineTheory": {"title": "Эндотермик урвал хэмжих", "content": "22.0°C → 13.5°C буюу <b>-8.5°C</b> буурсан нь орчноос дулаан шингээсэн <b>эндотермик</b> урвалын баталгаа."}, "remediation": [{"q": "22.0°C-аас 13.5°C-ийг хасахад зөрүү хэд гарах вэ?", "opts": ["8.5 °C", "9.5 °C"], "correct": 0, "explain": "22.0 - 13.5 = 8.5 °C."}, {"q": "Температур буурсан тул урвал дулаан ялгаруулсан уу, шингээсэн үү?", "opts": ["Шингээсэн (эндотермик)", "Ялгаруулсан"], "correct": 0, "explain": "Уусмалаас дулаан шингээсэн."}, {"q": "Температурыг ямар багажаар хэмжсэн бэ?", "opts": ["Термометр", "Секундомер"], "correct": 0, "explain": "Термометрээр."}, {"q": "Хэрэв 22.0°C-аас 30.5°C болсон бол ямар урвал байх вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Өссөн тул экзотермик."}]}, {"id": "II_3", "criterion": "8.3.1.1", "type": "mcq", "text": "3. [8.3.1.1 • Сонгох] 25 мл давсны хүчилд 25 мл натрийн гидроксид нэмэх туршилтын термометрийн заалтуудыг ажиглаад дүгнэлт хийнэ үү.", "svg": "<svg viewBox=\"0 0 300 80\" class=\"w-full max-w-xs mx-auto bg-white rounded-xl p-2 border border-slate-200\">\n                  <text x=\"15\" y=\"25\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#334155\">1) Хүчил (энд): 21.0 °C</text>\n                  <text x=\"15\" y=\"45\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#334155\">2) Шүлт (энд): 21.0 °C</text>\n                  <text x=\"15\" y=\"65\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">3) Хольсны дараа: 28.5 °C</text>\n                </svg>", "options": ["Саармагжих урвал нь температур 7.5 °C-аар өссөн тул ЭКЗОТЕРМИК урвал байна", "Температур өөрчлөгдөөгүй тул урвал явагдаагүй", "Саармагжих урвал нь эндотермик урвал байна", "Термометр эвдэрсэн тул 42 °C болсон"], "correct": 0, "explain": "21.0°C-аас 28.5°C болж 7.5°C-аар өссөн тул хүчил + шүлтийн саармагжих урвал нь экзотермийн урвал юм.", "inlineTheory": {"title": "Саармагжих урвалын дулаан", "content": "Хүчил + Шүлт → Давс + Ус урвал үргэлж дулаан ялгаруулдаг (<b>экзотермик</b>) урвал байна."}, "remediation": [{"q": "Хольсны дараа температур хэдэн градусаар өссөн бэ?", "opts": ["7.5 °C (28.5 - 21.0)", "21.0 °C"], "correct": 0, "explain": "28.5 - 21.0 = 7.5 °C."}, {"q": "Тиймээс хүчил + шүлтийн урвал ямар ангилалд орох вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Температур өссөн тул экзотермик."}, {"q": "Хоёуланг нь холихоос өмнө яагаад тус бүрийн температурыг 21.0°C байгааг шалгадаг вэ?", "opts": ["Жинхэнэ өөрчлөлт (ΔT)-ийг зөв тооцоолохын тулд", "Хөлдөөх гэж"], "correct": 0, "explain": "Эхний температур (T₁) тодорхой байх ёстой."}, {"q": "Хэрэв 50 мл хүчил + 50 мл шүлт авбал ялгарах дулаан яах вэ?", "opts": ["2 дахин их дулаан ялгарна", "Тэг болно"], "correct": 0, "explain": "Урвалд орсон бодисын хэмжээ ихсэхэд ялгарах дулаан нэмэгдэнэ."}]}, {"id": "II_4", "criterion": "8.3.1.1", "type": "match", "text": "4. [8.3.1.1 • Харгалзуулах] Урвал тус бүрийн хэмжсэн температурын өөрчлөлтийг зөв дүгнэлттэй нь харгалзуулна уу.", "pairs": [{"left": "T₁ = 19°C → T₂ = 19°C", "right": "ΔT = 0°C (Дулааны өөрчлөлтгүй эсвэл урвал явагдаагүй)"}, {"left": "T₁ = 20°C → T₂ = 45°C", "right": "ΔT = +25°C (Хүчтэй экзотермик урвал)"}, {"left": "T₁ = 22°C → T₂ = 10°C", "right": "ΔT = -12°C (Хүчтэй эндотермик урвал)"}, {"left": "T₁ = 20°C → T₂ = 24°C", "right": "ΔT = +4°C (Сул экзотермик урвал)"}], "explain": "ΔT = T₂ - T₁ томьёогоор урвалын дулааны чиглэл ба хүчийг тодорхойлно.", "inlineTheory": {"title": "ΔT-ээр урвалын хүчийг тогтоох", "content": "+25°C (хүчтэй экзо), +4°C (сул экзо), -12°C (хүчтэй эндо), 0°C (өөрчлөлтгүй)."}, "remediation": [{"q": "T₁ = 20°C, T₂ = 45°C бол ΔT хэд вэ?", "opts": ["+25°C", "-25°C"], "correct": 0, "explain": "45 - 20 = +25°C."}, {"q": "T₁ = 22°C, T₂ = 10°C бол температур өссөн үү, буурсан уу?", "opts": ["12°C-аар буурсан (-12°C)", "Өссөн"], "correct": 0, "explain": "10 - 22 = -12°C."}, {"q": "+25°C ба +4°C хоёрын аль нь илүү их дулаан ялгаруулсан бэ?", "opts": ["+25°C", "+4°C"], "correct": 0, "explain": "Температур илүү өссөн нь."}, {"q": "Температурын өөрчлөлт 0°C бол дулаан ялгарсан уу?", "opts": ["Үгүй", "Тийм"], "correct": 0, "explain": "Өөрчлөгдөөгүй."}]}, {"id": "II_5", "criterion": "8.3.1.1", "type": "mcq", "text": "5. [8.3.1.1 • Сонгох] 50 мл усанд 1 халбага кальцийн хлорид (CaCl₂) уусгахад термометр 20°C-аас 34°C хүртэл өсөв. Харин өөр шилэнд 50 мл усанд мочевин уусгахад 20°C-аас 12°C болж буурав. Зөв дүгнэлт аль нь вэ?", "options": ["Кальцийн хлорид уусах нь экзотермик, мочевин уусах нь эндотермик процесс", "Хоёулаа эндотермик процесс", "Кальцийн хлорид уусах нь эндотермик, мочевин уусах нь экзотермик", "Усанд давс уусахад хэзээ ч температур өөрчлөгддөггүй"], "correct": 0, "explain": "CaCl₂ уусах үед дулаан ялгарч 34°C болсон (экзотермик), харин мочевин дулаан шингээж 12°C болсон (эндотермик).", "inlineTheory": {"title": "Бодис уусах үеийн дулаан", "content": "• <b>CaCl₂ + Ус:</b> Температур өснө → <b>Экзотермик</b> (дулаан жин).<br>• <b>Мочевин / NH₄NO₃ + Ус:</b> Температур буурна → <b>Эндотермик</b> (хүйтэн жин)."}, "remediation": [{"q": "Кальцийн хлорид усанд уусахад температур яасан бэ?", "opts": ["20°C-аас 34°C болж өссөн (экзотермик)", "Буурсан"], "correct": 0, "explain": "14°C-аар өссөн."}, {"q": "Мочевин усанд уусахад температур яасан бэ?", "opts": ["20°C-аас 12°C болж буурсан (эндотермик)", "Өссөн"], "correct": 0, "explain": "8°C-аар буурсан."}, {"q": "Алийг нь өвлийн халтиргаатай зам дээр цас хайлуулахад ашигладаг вэ?", "opts": ["Кальцийн хлорид (дулаан ялгаруулж мөсийг хурдан хайлуулна)", "Мочевин"], "correct": 0, "explain": "CaCl₂ дулаан ялгаруулдаг."}, {"q": "Термометрийг уусмалын хаана барьж хэмжих вэ?", "opts": ["Шингэний дунд", "Савны гадна"], "correct": 0, "explain": "Шингэний дунд хөндий барина."}]}, {"id": "II_6", "criterion": "8.3.1.1", "type": "mcq", "text": "6. [8.3.1.1 • Сонгох] Зураг дээрх график нь урвалын явцад хугацаанаас хамаарч температур хэрхэн өөрчлөгдсөнийг харуулжээ. Урвал хэдэн минутаас эхлэн дууссан ба ямар урвал вэ?", "svg": "<svg viewBox=\"0 0 280 110\" class=\"w-full max-w-xs mx-auto bg-white rounded-xl p-2 border border-slate-200\">\n                  <line x1=\"35\" y1=\"90\" x2=\"260\" y2=\"90\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n                  <line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"90\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n                  <polyline points=\"35,75 80,60 125,35 160,25 210,32 250,40\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n                  <text x=\"160\" y=\"18\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"bold\">Дээд цэг: 3 мин (46°C)</text>\n                  <text x=\"35\" y=\"103\" font-size=\"8.5\">0</text><text x=\"160\" y=\"103\" text-anchor=\"middle\" font-size=\"8.5\">3 мин</text><text x=\"250\" y=\"103\" text-anchor=\"middle\" font-size=\"8.5\">6 мин</text>\n                  <text x=\"12\" y=\"77\" font-size=\"8.5\">20°</text><text x=\"12\" y=\"28\" font-size=\"8.5\">46°</text>\n                </svg>", "options": ["Эндотермик урвал; 6 минутад дээд цэгт хүрсэн", "Экзотермик урвал; 3 минутад урвал дуусаж (46°C хүрээд) цааш аажмаар хөрч эхэлсэн", "Урвал огт явагдаагүй", "3 минутаас хойш улам их дулаан ялгарсан"], "correct": 1, "explain": "Температур 20°C-аас 46°C хүртэл өссөн тул экзотермик урвал; 3 минутад дээд цэгтээ хүрч урвал дууссаны дараа хүрээлэн буй агаарт дулаанаа алдан хөрч эхэлсэн.", "inlineTheory": {"title": "Температурын график унших", "content": "Температур дээд цэгтээ хүрэх мөч нь <b>урвал дууссан хугацаа</b> бөгөөд түүнээс хойш тасалгааны температур руу эргэж хөрнө."}, "remediation": [{"q": "Температур 20°C-аас 46°C болж өссөн нь ямар урвал вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Дулаан ялгаруулсан тул экзотермик."}, {"q": "Хэдэн минутад температур хамгийн дээд цэгтээ (46°C) хүрсэн бэ?", "opts": ["3 минутад", "6 минутад"], "correct": 0, "explain": "Графикийн орой 3 мин дээр байна."}, {"q": "3 минутаас хойш температур яагаад буурч эхэлсэн бэ?", "opts": ["Урвал дуусаж дулаан ялгарахаа больсон тул сав агаарт хөрсөн", "Эндотермик урвал эхэлсэн"], "correct": 0, "explain": "Урвал дуусахад орчны температур руу бууна."}, {"q": "Дээд өсөлт ΔT хэд вэ?", "opts": ["+26 °C (46 - 20)", "+46 °C"], "correct": 0, "explain": "46 - 20 = +26 °C."}]}, {"id": "II_7", "criterion": "8.3.1.2", "type": "mcq", "text": "7. [8.3.1.2 • Сонгох] 100 г усыг спиртэн дэнгээр 3 минут халаахад усны температур 18.0°C-аас 43.0°C болов. Температурын өөрчлөлт (ΔT) хэдэн градус вэ?", "svg": "<svg viewBox=\"0 0 260 100\" class=\"w-full max-w-xs mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"95\" y=\"14\" width=\"70\" height=\"45\" rx=\"4\" fill=\"rgba(56,189,248,0.45)\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <text x=\"130\" y=\"40\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"10\" font-weight=\"bold\">100 г ус</text>\n                  <path d=\"M130 64 Q138 75 130 82 Q122 75 130 64 Z\" fill=\"#fb923c\"/>\n                  <text x=\"130\" y=\"94\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"9.5\" font-weight=\"bold\">18.0°C → 43.0°C</text>\n                </svg>", "options": ["61.0 °C", "25.0 °C", "18.0 °C", "43.0 °C"], "correct": 1, "explain": "ΔT = T₂ - T₁ = 43.0 - 18.0 = 25.0 °C.", "inlineTheory": {"title": "Ус халаах туршилтын ΔT", "content": "Түлшээр ус халаахад усны температурын өсөлт: <b>ΔT = T₂ - T₁</b>."}, "remediation": [{"q": "43.0 °C - 18.0 °C хэд вэ?", "opts": ["25.0 °C", "35.0 °C"], "correct": 0, "explain": "43 - 18 = 25 °C."}, {"q": "Усыг хэдэн грамм авсан бэ?", "opts": ["100 г (100 мл)", "50 г"], "correct": 0, "explain": "Усны нягт 1 г/мл тул 100 г = 100 мл."}, {"q": "Түлш шатахад ус халж байгаа нь ямар урвал вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Шатах урвал дулаан ялгаруулна."}, {"q": "Ижил 25°C өсөлтөд 100 г уснаас 200 г ус авбал илүү их түлш шаардах уу?", "opts": ["Тийм, 2 дахин их дулаан хэрэгтэй", "Үгүй"], "correct": 0, "explain": "Усны масс их байвал их дулаан шаардана."}]}, {"id": "II_8", "criterion": "8.3.1.2", "type": "fill", "text": "8. [8.3.1.2 • Нөхөх] Хүснэгтэд 2 түлшээр тус бүр 100 мл усыг халаасан хэмжилтийг өгөв. Хоосон зайг тооцоолж нөхнө үү.", "svg": "<table class=\"w-full max-w-md mx-auto text-xs border-collapse border border-amber-300 bg-white text-center\"><tr class=\"bg-amber-600 text-white font-bold\"><th class=\"p-1.5 border\">Түлш (1.0 г)</th><th class=\"p-1.5 border\">Эхний T₁</th><th class=\"p-1.5 border\">Төгсгөл T₂</th><th class=\"p-1.5 border\">Өөрчлөлт ΔT</th></tr><tr><td class=\"p-1.5 border font-bold\">Этанол (спирт)</td><td class=\"p-1.5 border\">20.0 °C</td><td class=\"p-1.5 border\">42.0 °C</td><td class=\"p-1.5 border font-bold text-sky-700\">?</td></tr><tr><td class=\"p-1.5 border font-bold\">Лааны тос (парафин)</td><td class=\"p-1.5 border\">20.0 °C</td><td class=\"p-1.5 border\">55.0 °C</td><td class=\"p-1.5 border font-bold text-rose-700\">?</td></tr></table>", "segments": ["Этанол шатаахад усны температур ", {"blankId": 0, "options": ["62.0 °C", "22.0 °C", "20.0 °C"], "correct": "22.0 °C"}, "-аар өссөн бол лааны тос (парафин) шатаахад ", {"blankId": 1, "options": ["35.0 °C", "25.0 °C", "75.0 °C"], "correct": "35.0 °C"}, "-аар өссөн байна. Ижил 1.0 г түлшнээс усыг илүү халаасан нь ", {"blankId": 2, "options": ["этанол", "парафин", "аль нь ч биш"], "correct": "парафин"}, " юм."], "explain": "Этанол: 42 - 20 = 22.0°C; Парафин: 55 - 20 = 35.0°C. Ижил 1.0 г түлшнээс парафин усыг илүү их халаасан.", "inlineTheory": {"title": "Түлшний температурын өөрчлөлт харьцуулах", "content": "Ижил масс (1.0 г) түлш шатаан ижил масстай (100 г) усыг халаахад <b>ΔT нь их</b> байх түлш нь илүү их дулаан ялгаруулна."}, "remediation": [{"q": "42.0°C - 20.0°C хэд вэ?", "opts": ["22.0°C", "32.0°C"], "correct": 0, "explain": "42 - 20 = 22.0°C."}, {"q": "55.0°C - 20.0°C хэд вэ?", "opts": ["35.0°C", "45.0°C"], "correct": 0, "explain": "55 - 20 = 35.0°C."}, {"q": "Яагаад хоёр туршилтад яг ижил 100 мл ус ба ижил 1.0 г түлш авсан бэ?", "opts": ["Шударга харьцуулалт хийхийн тулд (хувьсагчийг тогтмол барих)", "Ус хэмнэх гэж"], "correct": 0, "explain": "Түлшний төрлөөс бусад нөхцөл ижил байх ёстой."}, {"q": "Аль түлш нь илүү их дулаан ялгаруулсан бэ?", "opts": ["Парафин (35°C)", "Этанол (22°C)"], "correct": 0, "explain": "Парафин усыг илүү халаасан."}]}, {"id": "II_9", "criterion": "8.3.1.2", "type": "mcq", "text": "9. [8.3.1.2 • Сонгох] 2.0 г метанолыг шатааж усыг халаах туршилтын өмнө ба дараа спиртэн дэнг жинлэжээ. Эхэнд 154.5 г, дараа нь 152.5 г байсан бол хэдэн грамм түлш шатсан бэ?", "options": ["154.5 г", "307.0 г", "2.0 г (154.5 - 152.5)", "1.0 г"], "correct": 2, "explain": "Шатсан түлшний масс = m(эхний) - m(сүүлийн) = 154.5 - 152.5 = 2.0 г.", "inlineTheory": {"title": "Шатсан түлшний массыг олох", "content": "Спиртэн дэнг шатаахаас өмнө (m₁) ба унтраасны дараа (m₂) жинлэж <b>m(түлш) = m₁ - m₂</b> олно."}, "remediation": [{"q": "154.5 г - 152.5 г хэд вэ?", "opts": ["2.0 г", "4.0 г"], "correct": 0, "explain": "154.5 - 152.5 = 2.0 г."}, {"q": "Яагаад дэнгийн масс багассан бэ?", "opts": ["Доторх спирт шатаж CO₂ ба ус болон дэгдсэн тул", "Шил хайлсан тул"], "correct": 0, "explain": "Шатсан түлшний хэмжээгээр жин буурна."}, {"q": "Шатсан түлшний массыг ямар багажаар хэмжсэн бэ?", "opts": ["Электрон жин", "Термометр"], "correct": 0, "explain": "Жингээр хэмжинэ."}, {"q": "Спиртэн дэнг таглаж унтраасны дараа яагаад хурдан жинлэх ёстой вэ?", "opts": ["Таглахгүй удвал спирт ууршиж масс нь буурах тул", "Хөлдөнө"], "correct": 0, "explain": "Спирт амархан ууршдаг."}]}, {"id": "II_10", "criterion": "8.3.1.2", "type": "match", "text": "10. [8.3.1.2 • Харгалзуулах] Түлшээр ус халаах туршилтын 4 хэмжигдэхүүнийг хэмжих багажтай нь харгалзуулна уу.", "pairs": [{"left": "Усны эзлэхүүн (100 мл)", "right": "Мензурк (хэмжээст цилиндр)"}, {"left": "Усны температурын өөрчлөлт (ΔT)", "right": "Термометр"}, {"left": "Шатсан түлшний масс (m₁ - m₂)", "right": "Электрон жин"}, {"left": "Халаасан хугацаа", "right": "Секундомер"}], "explain": "Түлшний илчийг тодорхойлох туршилтад мензурк, термометр, электрон жин, секундомер тус бүрийн үүрэгтэй.", "inlineTheory": {"title": "Калориметрийн туршилтын багаж", "content": "Эзлэхүүн → <b>Мензурк</b>; Температур → <b>Термометр</b>; Масс → <b>Жин</b>; Хугацаа → <b>Секундомер</b>."}, "remediation": [{"q": "100 мл ус хэмжихэд аль багаж тохирох вэ?", "opts": ["Мензурк", "Жин"], "correct": 0, "explain": "Эзлэхүүнийг мензуркээр хэмжинэ."}, {"q": "Усны температур хэдэн градусаар өссөнийг юугаар унших вэ?", "opts": ["Термометр", "Секундомер"], "correct": 0, "explain": "Термометрээр."}, {"q": "Хэдэн грамм спирт шатсаныг яаж мэдэх вэ?", "opts": ["Электрон жингээр өмнө ба дараа нь жинлэнэ", "Нүдээр харна"], "correct": 0, "explain": "Жинлэлтийн зөрүүгээр олно."}, {"q": "Хэрэв 100 мл усыг 20°C-аас 45°C хүртэл халаасан бол ΔT хэд вэ?", "opts": ["25 °C", "65 °C"], "correct": 0, "explain": "45 - 20 = 25 °C."}]}, {"id": "II_11", "criterion": "8.3.1.2", "type": "mcq", "text": "11. [8.3.1.2 • Сонгох] 3 төрлийн шингэн спиртийг (метанол, этанол, пропанол) ашиглан 100 г усыг ижил 30 °C-аар халаахад тус бүр хэдэн грамм шатсаныг хэмжжээ: Метанол = 2.8 г, Этанол = 2.1 г, Пропанол = 1.7 г. Аль нь хамгийн бага түлш зарцуулж усыг халаасан бэ?", "options": ["Метанол (2.8 г)", "Этанол (2.1 г)", "Бүгд адилхан", "Пропанол (ердөө 1.7 г шатаж 30°C халаасан)"], "correct": 3, "explain": "Ижил дулаан өгөхөд хамгийн бага масс (1.7 г) зарцуулсан пропанол нь хамгийн өндөр илчтэй байна.", "inlineTheory": {"title": "Түлшний зарцуулалтаар харьцуулах", "content": "Ижил хэмжээний усыг ижил градусаар халаахад <b>хамгийн бага масс</b> шатсан түлш нь <b>хамгийн их илчтэй</b> байна."}, "remediation": [{"q": "Усыг 30°C халаахад хамгийн бага масс зарцуулсан нь аль вэ?", "opts": ["Пропанол (1.7 г)", "Метанол (2.8 г)"], "correct": 0, "explain": "1.7 г < 2.1 г < 2.8 г."}, {"q": "Бага масс шатаад ижил их дулаан өгч чадсан нь ямар утгатай вэ?", "opts": ["1 г тутамдаа хамгийн их илч ялгаруулдаг", "Хамгийн муу түлш"], "correct": 0, "explain": "Өндөр илчлэгтэй."}, {"q": "Метанол яагаад хамгийн их (2.8 г) шатсан бэ?", "opts": ["1 г-аас ялгарах илч нь бусдаас бага тул", "Хамгийн өндөр илчтэй тул"], "correct": 0, "explain": "Бага илчтэй тул их хэмжээ шатаах шаардлагатай."}, {"q": "Энэ туршилтад тогтмол байлгасан зүйлс юу вэ?", "opts": ["Усны масс (100 г) ба температурын өсөлт (30°C)", "Түлшний төрөл"], "correct": 0, "explain": "Усны хэмжээ ба ΔT ижил байсан."}]}, {"id": "II_12", "criterion": "8.3.1.2", "type": "fill", "text": "12. [8.3.1.2 • Нөхөх] Түлшээр ус халаах туршилтад тогтмол барих ёстой хяналтын хувьсагчдыг нөхнө үү.", "segments": ["Түлшний төрөл бүрийг шударгаар харьцуулахын тулд саванд авах ", {"blankId": 0, "options": ["усны хэмжээг (100 мл)", "савны өнгийг", "өдрийн цагийг"], "correct": "усны хэмжээг (100 мл)"}, ", сав ба дөлний хоорондох ", {"blankId": 1, "options": ["зайг", "үнэрийг", "түлшний үнийг"], "correct": "зайг"}, ", мөн усны анхны ", {"blankId": 2, "options": ["температурыг", "хэлбэрийг", "гэрлийг"], "correct": "температурыг"}, " ижил байлгах ёстой."], "explain": "Шударга туршилт хийхийн тулд усны масс, дөл ба савны хоорондох зай, эхний температурыг тогтмол барина.", "inlineTheory": {"title": "Хяналттай туршилтын тогтмол хувьсагчид", "content": "Түлшний төрлийг л өөрчилж, <b>усны хэмжээ, дөл хүртэлх зай, анхны температур, савны материал</b>-ыг ижил байлгана."}, "remediation": [{"q": "Хэрэв нэг түлшээр 100 мл, нөгөөгөөр 200 мл ус халаавал харьцуулж болох уу?", "opts": ["Үгүй, шударга харьцуулалт болохгүй", "Тийм"], "correct": 0, "explain": "Усны масс ижил байх ёстой."}, {"q": "Савыг дөлнөөс нэг удаа 2 см, дараа нь 10 см өндөрт баривал яах вэ?", "opts": ["Дулаан алдагдал өөрчлөгдөж буруу дүн гарна", "Яг адилхан хална"], "correct": 0, "explain": "Зайг тогтмол барина."}, {"q": "Халаалтын өмнө усны анхны температурыг хэмжих шаардлагатай юу?", "opts": ["Тийм, ΔT = T₂ - T₁ олохын тулд", "Үгүй"], "correct": 0, "explain": "Заавал эхний T₁ хэмжинэ."}, {"q": "Усыг жигд халаахын тулд яах нь зүйтэй вэ?", "opts": ["Шилэн савхаар зөөлөн хутгах", "Савыг сэгсрэх"], "correct": 0, "explain": "Хутгавал температур бүх хэсэгт жигд болно."}]}]}, "III": {"shortTitle": "Хэрэглээ ба Хамгийн илчтэй түлш", "title": "III түвшин: Түлш ба Хүйтэн жингийн хэрэглээний үндэс, Хамгийн илчтэй түлш сонгох", "criteria": "Шалгуур (8.3.1.1-III, 8.3.1.2-III): Түлш, хүйтэн жин зэргийн хэрэглээний үндэс нь экзо/эндотермийн урвалтай холбоотой болохыг учирлан тайлбарлах; температурын өөрчлөлтөөр хамгийн илчтэй түлшийг сонгох.", "questions": [{"id": "III_1", "criterion": "8.3.1.1", "type": "mcq", "text": "1. [8.3.1.1 • Сонгох] Хөл бөмбөгийн тамирчин гэмтэх үед эмч нэг удаагийн 'хүйтэн жин' (instant cold pack)-ийг мушгиж дотор нь байсан уутыг хагалаад шууд хүйтэн болгож тавьжээ. Хүйтэн жингийн ажиллах шинжлэх ухааны үндэс юу вэ?", "svg": "<svg viewBox=\"0 0 300 85\" class=\"w-full max-w-xs mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"40\" y=\"15\" width=\"95\" height=\"55\" rx=\"10\" fill=\"#0284c7\" stroke=\"#7dd3fc\" stroke-width=\"2\"/>\n                  <text x=\"87\" y=\"40\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"10\" font-weight=\"bold\">Ус + NH₄NO₃</text>\n                  <text x=\"87\" y=\"56\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"9\">Хүйтэн жин</text>\n                  <text x=\"155\" y=\"47\" fill=\"#38bdf8\" font-size=\"16\" font-weight=\"bold\">→</text>\n                  <rect x=\"175\" y=\"15\" width=\"95\" height=\"55\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"222\" y=\"40\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"10\" font-weight=\"bold\">❄️ Хөрнө (T ↓)</text>\n                  <text x=\"222\" y=\"56\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"8.5\">Арьснаас дулаан шингээнэ</text>\n                </svg>", "options": ["Доторх бодисууд холилдох үед дулаан ялгаруулах экзотермийн урвал явагддаг", "Доторх аммонийн нитрат усанд уусахдаа орчноос (гэмтсэн хөлнөөс) дулаан шингээх ЭНДОТЕРМИК процесс явагддаг", "Уутны дотор мөс нуусан байдаг", "Гаднаас цахилгаанаар хөргөдөг"], "correct": 1, "explain": "Хүйтэн жин нь аммонийн нитрат + усны эндотермик уусах процесст үндэслэдэг бөгөөд арьснаас дулаан шингээж хөргөснөөр хавдрыг буулгадаг.", "inlineTheory": {"title": "Хүйтэн жин ба Халуун жингийн үндэс", "content": "• <b>Хүйтэн жин:</b> Аммонийн нитрат + Ус → <b>Эндотермик</b> (дулаан шингээж хөргөнө).<br>• <b>Халуун жин / Өөрөө халдаг хоол:</b> Кальцийн оксид/хлорид + Ус эсвэл төмрийн нунтаг + O₂ → <b>Экзотермик</b> (дулаан ялгаруулж халаана)."}, "remediation": [{"q": "Хүйтэн жин доторх уутыг хагалахаас өмнө ямар температурт байдаг вэ?", "opts": ["Тасалгааны температурт (ус ба давс тусдаа)", "-20°C хөлдүү"], "correct": 0, "explain": "Тусдаа байхдаа тасалгааны температурт хадгалагдана."}, {"q": "Уут хагарч ус + аммонийн нитрат холилдоход ямар процесс явагдах вэ?", "opts": ["Эндотермик (дулаан шингээж хүйтэн болно)", "Экзотермик"], "correct": 0, "explain": "Орчноос дулаан шингээнэ."}, {"q": "Яагаад гэмтсэн хэсгийг хүйтэн жингээр хөргөдөг вэ?", "opts": ["Өвдөлт, хавдрыг бууруулахын тулд арьснаас дулаан шингээнэ", "Арьсыг түлэхийн тулд"], "correct": 0, "explain": "Хөргөхөд судас агшиж хавдар буурна."}, {"q": "Харин өвөл гар дулаацуулагч (hand warmer) ямар урвалд үндэслэдэг вэ?", "opts": ["Экзотермик урвал (дулаан ялгаруулдаг)", "Эндотермик"], "correct": 0, "explain": "Төмрийн нунтаг исэлдэж дулаан ялгаруулна."}]}, {"id": "III_2", "criterion": "8.3.1.1", "type": "fill", "text": "2. [8.3.1.1 • Нөхөх] Аялагчдад зориулсан 'өөрөө халдаг' лаазтай хоол ба кофены ажиллах зарчмыг нөхнө үү.", "segments": ["Өөрөө халдаг савны ёроолд кальцийн оксид (түүхий шохой) ба ус тусдаа байдаг. Товчийг дарж холиход ", {"blankId": 0, "options": ["эндотермийн", "экзотермийн", "хөлдөх"], "correct": "экзотермийн"}, " урвал явагдан их хэмжээний ", {"blankId": 1, "options": ["хүйтэн", "дулаан", "утаа"], "correct": "дулаан"}, " ялгарч дээд хэсгийн хоолыг халаана. Энэ урвалын тэгшитгэл: Кальцийн оксид + Ус → ", {"blankId": 2, "options": ["Кальцийн гидроксид", "Кальцийн хлорид", "Натри"], "correct": "Кальцийн гидроксид"}, "."], "explain": "CaO + H₂O → Ca(OH)₂ урвал нь маш их дулаан ялгаруулдаг экзотермийн урвал тул хүнс халаахад ашигладаг.", "inlineTheory": {"title": "Өөрөө халдаг савны хими", "content": "<b>Кальцийн оксид + Ус → Кальцийн гидроксид + Их дулаан</b> (Экзотермик)."}, "remediation": [{"q": "Кальцийн оксид устай урвалд ороход сав халдаг уу, хөрдөг үү?", "opts": ["Маш их халдаг (экзотермик)", "Хөрдөг"], "correct": 0, "explain": "Шохой унтраах урвал их дулаан ялгаруулна."}, {"q": "Хоол ба шохой хоорондоо холилддог уу?", "opts": ["Үгүй, тусгаарлагдсан давхаргаар зөвхөн дулаан дамжина", "Тийм"], "correct": 0, "explain": "Аюулгүй байдлын үүднээс хоол тусдаа саванд байна."}, {"q": "Үүссэн бодис нь ямар ангиллын нэгдэл вэ?", "opts": ["Кальцийн гидроксид", "Кальцийн нитрат"], "correct": 0, "explain": "Оксид + Ус → Гидроксид."}, {"q": "Хэрэв бид хоол халаах биш хөргөх гэсэн бол ямар бодис хэрэглэх байсан бэ?", "opts": ["Аммонийн нитрат + Ус (эндотермик)", "Кальцийн оксид"], "correct": 0, "explain": "Эндотермик уусах процесс."}]}, {"id": "III_3", "criterion": "8.3.1.1", "type": "match", "text": "3. [8.3.1.1 • Харгалзуулах] Ахуй ба техникийн 4 хэрэглээг тэдгээрийн үндэслэсэн дулааны урвалтай нь харгалзуулна уу.", "pairs": [{"left": "Хүйтэн жин (спортын гэмтэлд)", "right": "Эндотермик (аммонийн нитрат уусахдаа дулаан шингээнэ)"}, {"left": "Өвөл гар дулаацуулагч (төмрийн нунтаг)", "right": "Экзотермик (төмөр агаарт исэлдэж дулаан ялгаруулна)"}, {"left": "Талх нарийн боов хөөлгөх (сод задрах)", "right": "Эндотермик (зуухны дулааныг шингээж CO₂ гарган задарна)"}, {"left": "Хийн зуух дээр хоол чанах (метан шатах)", "right": "Экзотермик (шаталтаар их дулаан ялгаруулна)"}], "explain": "Хэрэглээ бүр нь тухайн урвал дулаан ялгаруулдаг (экзо) эсвэл шингээдэг (эндо) шинж чанарт тулгуурлана.", "inlineTheory": {"title": "Хэрэглээ ба Урвалын дулаан", "content": "Халаах/дулаацуулах бүх хэрэглээ → <b>Экзотермик</b>; Хөргөх/халааж задлах → <b>Эндотермик</b>."}, "remediation": [{"q": "Гар дулаацуулагч уутыг сэгсэрч агаарт гаргахад яагаад дулаардаг вэ?", "opts": ["Төмрийн нунтаг агаарын O₂-тэй исэлдэх экзотермик урвал явагддаг", "Нарны гэрэл шингээдэг"], "correct": 0, "explain": "Исэлдэлт дулаан ялгаруулна."}, {"q": "Хүнсний сод зууханд халахад задрах нь ямар урвал вэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Халалтаар дулаан шингээж задарна."}, {"q": "Аль нь дулаан гаргаж хоол болгодог вэ?", "opts": ["Метан шатах (экзотермик)", "Хүйтэн жин"], "correct": 0, "explain": "Шатах урвал."}, {"q": "Аммонийн нитратын жин яагаад хүйтэн болдог вэ?", "opts": ["Эндотермик уусах процесс", "Экзотермик"], "correct": 0, "explain": "Дулаан шингээдэг."}]}, {"id": "III_4", "criterion": "8.3.1.1", "type": "mcq", "text": "4. [8.3.1.1 • Сонгох] Хэрэв түлш нь эндотермийн урвалаар шатдаг байсан бол ямар үр дагавар гарах байсан бэ?", "options": ["Өрөө улам илүү хурдан дулаарах байсан", "Түлш шатахдаа дулаан ялгаруулах биш харин орчноос дулаан шингээж хөргөх тул гэр халаах, хоол чанах боломжгүй болох байсан", "Түлш ус болж хувирах байсан", "Ямар ч ялгаагүй байх байсан"], "correct": 1, "explain": "Түлшний хэрэглээний үндэс нь шатах үедээ орчин руу их хэмжээний дулаан ялгаруулдаг (экзотермик) шинж чанар юм.", "inlineTheory": {"title": "Яагаад түлш экзотермик байх ёстой вэ?", "content": "Түлшийг бид <b>дулаан, эрчим хүч авахын тулд</b> ашигладаг тул түлшний шаталт нь заавал <b>экзотермик</b> байх ёстой."}, "remediation": [{"q": "Бид нүүрс эсвэл газыг ямар зорилгоор шатаадаг вэ?", "opts": ["Дулаан ба эрчим хүч гарган авахын тулд", "Гэрээ хөргөхийн тулд"], "correct": 0, "explain": "Дулаан авах зорилготой."}, {"q": "Хэрэв урвал орчноос дулаан шингээдэг бол орчны температур яах вэ?", "opts": ["Буурч хүйтэрнэ", "Өснө"], "correct": 0, "explain": "Хөргөх урвал."}, {"q": "Тэгвэл түлш шатах нь ямар урвал байх ёстой вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Экзотермик."}, {"q": "Эндотермик урвалыг бид хаана ашигладаг вэ?", "opts": ["Хүйтэн жин хийх ба бодис задлахад", "Машин явуулахад"], "correct": 0, "explain": "Хөргөхөд ашиглана."}]}, {"id": "III_5", "criterion": "8.3.1.1", "type": "mcq", "text": "5. [8.3.1.1 • Сонгох] Зарим цэргийн ба уулын хүнсэнд ус хиймэгц буцалж хоол халаадаг уут байдаг бол эмнэлгийн анхны тусламжийн хайрцагт мушгимагц мөс шиг хүйтэн болдог уут байдаг. Эдгээрийн зөв харьцуулалт аль нь вэ?", "options": ["Хоол халаагч нь эндотермик, хүйтэн жин нь экзотермик", "Аль аль нь цахилгаанаар ажилладаг", "Хоол халаагч нь экзотермик урвал (дулаан гаргана), хүйтэн жин нь эндотермик процесс (дулаан шингээнэ)", "Хоёулаа физикийн уурших үзэгдэл"], "correct": 2, "explain": "Хоол халаагч орчин руу дулаан ялгаруулдаг (экзотермик), хүйтэн жин орчноос дулаан шингээдэг (эндотермик).", "inlineTheory": {"title": "Энерги шилжүүлгийн 2 эсрэг чиглэл", "content": "Халуун жин/хоол халаагч = <b>Экзотермик</b>; Хүйтэн жин = <b>Эндотермик</b>."}, "remediation": [{"q": "Хоол халаахын тулд энерги хаашаа шилжих ёстой вэ?", "opts": ["Урвалаас хоол руу (экзотермик)", "Хоолноос урвал руу"], "correct": 0, "explain": "Дулаан ялгаруулж хоолонд өгнө."}, {"q": "Бие хөргөхийн тулд дулаан хаашаа шилжих ёстой вэ?", "opts": ["Биеэс хүйтэн жин рүү (эндотермик)", "Жингээс бие рүү"], "correct": 0, "explain": "Дулааныг шингээж авна."}, {"q": "Аль уутанд аммонийн нитрат байдаг вэ?", "opts": ["Хүйтэн жинд", "Хоол халаагчид"], "correct": 0, "explain": "NH₄NO₃ нь хүйтэн жинд ашиглагддаг."}, {"q": "Аль уутанд кальцийн оксид эсвэл магни/төмрийн холимог байдаг вэ?", "opts": ["Хоол халаагч (дулаан ялгаруулагч)", "Хүйтэн жинд"], "correct": 0, "explain": "Дулаан ялгаруулагчид."}]}, {"id": "III_6", "criterion": "8.3.1.1", "type": "fill", "text": "6. [8.3.1.1 • Нөхөх] Өвлийн хүйтэнд зам дээр цас хайлуулах бодис цацах нь яагаад тусалдагийг дулааны урвалтай холбон нөхнө үү.", "segments": ["Хүйтэнд зам дээр кальцийн хлорид (CaCl₂) цацахад энэ давс чийгтэй урвалд орж уусахдаа ", {"blankId": 0, "options": ["дулаан шингээх", "дулаан ялгаруулах", "хөлдөх"], "correct": "дулаан ялгаруулах"}, " буюу ", {"blankId": 1, "options": ["эндотермик", "экзотермик", "саармаг"], "correct": "экзотермик"}, " процесс явагддаг тул орчны мөсийг хайлуулах ", {"blankId": 2, "options": ["нэмэлт дулаан", "хүйтэн агаар", "усны уур"], "correct": "нэмэлт дулаан"}, " өгдөг."], "explain": "CaCl₂ уусахдаа дулаан ялгаруулдаг (экзотермик) ба усны хөлдөх температурыг бууруулдаг тул мөсийг хурдан хайлуулна.", "inlineTheory": {"title": "Кальцийн хлоридын хэрэглээ", "content": "CaCl₂ уусах нь <b>экзотермик</b> тул мөсийг хайлуулах дулаан ялгаруулна."}, "remediation": [{"q": "Кальцийн хлорид усанд уусахдаа дулаан ялгаруулдаг уу?", "opts": ["Тийм, экзотермик", "Үгүй"], "correct": 0, "explain": "Их хэмжээний дулаан ялгаруулна."}, {"q": "Тэгвэл яагаад аммонийн нитратыг мөс хайлуулахад цацдаггүй вэ?", "opts": ["Учир нь тэр орчныг улам хөргөдөг (эндотермик)", "Үнэтэй"], "correct": 0, "explain": "Улам хөлдөөнө."}, {"q": "Мөс хайлахад дулаан хэрэгтэй юу?", "opts": ["Тийм, дулаан шингээж хайлдаг", "Үгүй"], "correct": 0, "explain": "Хайлахад дулаан шаардлагатай."}, {"q": "Экзотермик урвалаас гарсан дулаан хаашаа очдог вэ?", "opts": ["Мөс ба орчин руу дамжина", "Алга болно"], "correct": 0, "explain": "Хүрээлэн буй орчинд дамжина."}]}, {"id": "III_7", "criterion": "8.3.1.2", "type": "mcq", "text": "7. [8.3.1.2 • Сонгох] Сурагч 4 өөр түлшийг ашиглан тус бүр 100 г усыг халааж, түлшний 1.0 г тутамд ногдох усны температурын өсөлтийг (ΔT/г) тооцоолжээ. Аль түлш нь ХАМГИЙН ИЛЧТЭЙ вэ?", "svg": "<table class=\"w-full max-w-md mx-auto text-xs border-collapse border border-indigo-200 bg-white text-center\"><tr class=\"bg-indigo-700 text-white font-bold\"><th class=\"p-1.5 border\">Түлш</th><th class=\"p-1.5 border\">Шатсан масс</th><th class=\"p-1.5 border\">Усны ΔT</th><th class=\"p-1.5 border\">1 г тутамд ΔT</th></tr><tr><td class=\"p-1.5 border font-bold\">А: Метанол</td><td class=\"p-1.5 border\">2.0 г</td><td class=\"p-1.5 border\">+20 °C</td><td class=\"p-1.5 border\">10 °C/г</td></tr><tr><td class=\"p-1.5 border font-bold\">Б: Этанол</td><td class=\"p-1.5 border\">2.0 г</td><td class=\"p-1.5 border\">+28 °C</td><td class=\"p-1.5 border\">14 °C/г</td></tr><tr><td class=\"p-1.5 border font-bold\">В: Бутанол</td><td class=\"p-1.5 border\">1.5 г</td><td class=\"p-1.5 border\">+27 °C</td><td class=\"p-1.5 border\">?</td></tr><tr><td class=\"p-1.5 border font-bold\">Г: Хуурай мод</td><td class=\"p-1.5 border\">4.0 г</td><td class=\"p-1.5 border\">+24 °C</td><td class=\"p-1.5 border\">6 °C/г</td></tr></table>", "options": ["А: Метанол (10 °C/г)", "Б: Этанол (14 °C/г)", "Г: Хуурай мод (6 °C/г)", "В: Бутанол (27 / 1.5 = 18 °C/г)"], "correct": 3, "explain": "1.0 г түлш тутамд усны температурыг хамгийн их өсгөсөн нь Бутанол (27 / 1.5 = 18 °C/г) тул хамгийн өндөр илчтэй түлш юм.", "inlineTheory": {"title": "1 г түлшний илчийг тооцоолох", "content": "Өөр өөр масс шатсан бол <b>ΔT ÷ m(түлш)</b> олж 1 г түлшинд ногдох халалтыг харьцуулна!"}, "remediation": [{"q": "Бутанол 1.5 г шатаж 27°C халаасан бол 1.0 г-д ногдох нь хэд вэ?", "opts": ["27 ÷ 1.5 = 18 °C/г", "13.5 °C/г"], "correct": 0, "explain": "27 / 1.5 = 18 °C/г."}, {"q": "10, 14, 18, 6 тоонуудын хамгийн их нь аль вэ?", "opts": ["18 °C/г (Бутанол)", "14 °C/г"], "correct": 0, "explain": "Бутанол хамгийн их."}, {"q": "Яагаад зөвхөн ΔT (+28°C ба +27°C)-г шууд хараад Этанолыг сонгож болохгүй вэ?", "opts": ["Этанолоос 2.0 г, Бутанолоос 1.5 г буюу өөр масс шатсан учраас", "Этанол хөх өнгөтэй"], "correct": 0, "explain": "1 г тутамд шилжүүлж байж шударга харьцуулна."}, {"q": "Хамгийн бага илчтэй нь аль вэ?", "opts": ["Хуурай мод (6 °C/г)", "Бутанол"], "correct": 0, "explain": "6 °C/г хамгийн бага."}]}, {"id": "III_8", "criterion": "8.3.1.2", "type": "mcq", "text": "8. [8.3.1.2 • Сонгох] Зураг дээрх баганан диаграммд 4 түлшний илчлэгийг (кЖ/г) харуулжээ. Пуужин эсвэл цэвэр эрчим хүчний машинд жин хэмнэж хамгийн их энерги авахын тулд аль түлшийг сонгох вэ?", "svg": "<svg viewBox=\"0 0 320 110\" class=\"w-full max-w-sm mx-auto bg-white rounded-xl p-2 border border-slate-200\">\n                  <line x1=\"35\" y1=\"85\" x2=\"300\" y2=\"85\" stroke=\"#334155\"/>\n                  <rect x=\"55\" y=\"65\" width=\"36\" height=\"20\" fill=\"#94a3b8\"/><text x=\"73\" y=\"60\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\">16</text><text x=\"73\" y=\"98\" text-anchor=\"middle\" font-size=\"8.5\">Мод</text>\n                  <rect x=\"115\" y=\"50\" width=\"36\" height=\"35\" fill=\"#475569\"/><text x=\"133\" y=\"45\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\">30</text><text x=\"133\" y=\"98\" text-anchor=\"middle\" font-size=\"8.5\">Нүүрс</text>\n                  <rect x=\"175\" y=\"32\" width=\"36\" height=\"53\" fill=\"#0284c7\"/><text x=\"193\" y=\"27\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\">46</text><text x=\"193\" y=\"98\" text-anchor=\"middle\" font-size=\"8.5\">Бензин</text>\n                  <rect x=\"235\" y=\"14\" width=\"36\" height=\"71\" fill=\"#10b981\"/><text x=\"253\" y=\"10\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#047857\">142 кЖ/г</text><text x=\"253\" y=\"98\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"bold\">Устөрөгч</text>\n                </svg>", "options": ["Устөрөгч (142 кЖ/г — бусдаас 3 дахин их илчтэй, мөн утаагүй цэвэр)", "Мод (16 кЖ/г)", "Нүүрс (30 кЖ/г)", "Бензин (46 кЖ/г)"], "correct": 0, "explain": "Устөрөгч нь 1 г тутамдаа 142 кЖ буюу хамгийн өндөр илч ялгаруулдаг, шатахад зөвхөн ус үүсгэдэг хамгийн цэвэр түлш юм.", "inlineTheory": {"title": "Түлшний илчлэгийн харьцуулалт", "content": "Мод (~16 кЖ/г) < Нүүрс (~30 кЖ/г) < Бензин (~46 кЖ/г) < <b>Устөрөгч (142 кЖ/г)</b>."}, "remediation": [{"q": "1 г устөрөгч шатахад хэдэн кЖ дулаан ялгардаг вэ?", "opts": ["142 кЖ", "16 кЖ"], "correct": 0, "explain": "Диаграммд 142 кЖ/г гэж байна."}, {"q": "1 г бензин ба 1 г нүүрсний аль нь илүү илчтэй вэ?", "opts": ["Бензин (46 кЖ/г)", "Нүүрс (30 кЖ/г)"], "correct": 0, "explain": "46 > 30."}, {"q": "Яагаад пуужинд нүүрс биш шингэн устөрөгч хэрэглэдэг вэ?", "opts": ["Бага жинд маш их энерги агуулдаг тул", "Хямд тул"], "correct": 0, "explain": "Жин хэмнэхэд маш чухал."}, {"q": "Устөрөгч шатахад агаар бохирдуулах CO₂ гарах уу?", "opts": ["Үгүй, зөвхөн усны уур үүснэ", "Тийм"], "correct": 0, "explain": "Байгальд ээлтэй."}]}, {"id": "III_9", "criterion": "8.3.1.2", "type": "fill", "text": "9. [8.3.1.2 • Нөхөх] Q = m · c · ΔT томьёо ашиглан 100 г усыг (c = 4.2 Ж/(г·°C)) 20°C-аас 45°C хүртэл халаахад шингээсэн дулааныг тооцоолно уу.", "segments": ["Усны температурын өөрчлөлт ΔT = 45 - 20 = ", {"blankId": 0, "options": ["65 °C", "25 °C", "20 °C"], "correct": "25 °C"}, " байна. Томьёонд орлуулбал Q = 100 г × 4.2 Ж/(г·°C) × 25 °C = ", {"blankId": 1, "options": ["1050 Ж", "10500 Ж (10.5 кЖ)", "4200 Ж"], "correct": "10500 Ж (10.5 кЖ)"}, ". Хэрэв үүнд 0.5 г түлш шатсан бол 1.0 г түлшнээс ялгарах дулаан ", {"blankId": 2, "options": ["21.0 кЖ/г", "5.25 кЖ/г", "10.5 кЖ/г"], "correct": "21.0 кЖ/г"}, " болно."], "explain": "ΔT = 25°C; Q = 100 × 4.2 × 25 = 10500 Ж = 10.5 кЖ. 0.5 г түлшинд 10.5 кЖ бол 1.0 г-д 10.5 / 0.5 = 21.0 кЖ/г.", "inlineTheory": {"title": "Дулааны хэмжээ тооцох томьёо", "content": "<b>Q = m · c · ΔT</b> (m = усны масс, c = 4.2 Ж/г·°C, ΔT = T₂ - T₁). 1 кЖ = 1000 Ж."}, "remediation": [{"q": "45 - 20 хэд вэ?", "opts": ["25 °C", "15 °C"], "correct": 0, "explain": "ΔT = 25°C."}, {"q": "100 × 4.2 × 25 хэдэн Жоуль болох вэ?", "opts": ["10500 Ж (10.5 кЖ)", "1050 Ж"], "correct": 0, "explain": "420 × 25 = 10500 Ж."}, {"q": "0.5 г түлш 10.5 кЖ өгсөн бол 1.0 г түлш хэдэн кЖ өгөх вэ?", "opts": ["21.0 кЖ (2 дахин их)", "5.25 кЖ"], "correct": 0, "explain": "10.5 / 0.5 = 21.0 кЖ."}, {"q": "1 киложоуль (кЖ) хэдэн жоультай тэнцүү вэ?", "opts": ["1000 Ж", "100 Ж"], "correct": 0, "explain": "1 кЖ = 1000 Ж."}]}, {"id": "III_10", "criterion": "8.3.1.2", "type": "match", "text": "10. [8.3.1.2 • Харгалзуулах] 1.0 г түлш тутамд ялгаруулсан илчийн хэмжээнээс хамааран 4 түлшийг зөв ангилалд харгалзуулна уу.", "pairs": [{"left": "Түлш А: 1 г → 100 г усыг +30°C халаана", "right": "Өндөр илчтэй түлш (Q = 12.6 кЖ/г)"}, {"left": "Түлш Б: 1 г → 100 г усыг +15°C халаана", "right": "Дунд илчтэй түлш (Q = 6.3 кЖ/г)"}, {"left": "Түлш В: 2 г → 100 г усыг +30°C халаана", "right": "Дунд илчтэй түлш (1 г-д +15°C ногдоно)"}, {"left": "Түлш Г: 1 г → 200 г усыг +20°C халаана", "right": "Хамгийн өндөр илчтэй (Q = 16.8 кЖ/г)"}], "explain": "Түлш Г нь 2 дахин их (200 г) усыг +20°C халаасан нь 100 г усыг +40°C халаасантай тэнцүү тул хамгийн их илчтэй (16.8 кЖ/г).", "inlineTheory": {"title": "Усны массыг тооцон илч олох", "content": "200 г усыг +20°C халаах = 100 г усыг <b>+40°C</b> халаахтай тэнцүү дулаан (Q = 200×4.2×20 = 16800 Ж = 16.8 кЖ)!"}, "remediation": [{"q": "100 г усыг +30°C халаах ба 200 г усыг +20°C халаах хоёрын аль нь их дулаан бэ?", "opts": ["200 × 20 = 4000 (илүү их)", "100 × 30 = 3000"], "correct": 0, "explain": "200×20 > 100×30."}, {"q": "Түлш В 2 г шатаад +30°C халаасан бол 1 г-д хэдэн градус ногдох вэ?", "opts": ["+15°C", "+60°C"], "correct": 0, "explain": "30 / 2 = 15°C."}, {"q": "Тиймээс Түлш Б ба Түлш В хоёрын илч ямар вэ?", "opts": ["Ижилхэн (хоёулаа 6.3 кЖ/г)", "Өөр"], "correct": 0, "explain": "Аль аль нь 1 г-д 100 г усыг +15°C халаана."}, {"q": "Q тооцоолоход усны масс m-ийг тооцох шаардлагатай юу?", "opts": ["Тийм, заавал m-ээр үржүүлнэ", "Үгүй"], "correct": 0, "explain": "Q = m·c·ΔT."}]}, {"id": "III_11", "criterion": "8.3.1.2", "type": "mcq", "text": "11. [8.3.1.2 • Сонгох] 2 төрлийн хуурай түлшний туршилтад: Түлш X (0.5 г) нь 50 г усыг 20°C-аас 40°C хүртэл, харин Түлш Y (1.0 г) нь 50 г усыг 20°C-аас 50°C хүртэл халаажээ. Аль нь илүү илчтэй вэ?", "options": ["Түлш Y — учир нь 50°C хүртэл халсан", "Түлш X — 1 г тутамд +40°C халаах илчтэй (Y нь ердөө +30°C/г)", "Хоёулаа яг ижил илчтэй", "Харьцуулах боломжгүй"], "correct": 1, "explain": "Түлш X: 0.5 г → +20°C тул 1.0 г → +40°C/г. Түлш Y: 1.0 г → +30°C/г. Иймд Түлш X илүү илчтэй.", "inlineTheory": {"title": "1.0 г түлшинд шилжүүлж харьцуулах", "content": "• X: 20°C / 0.5 г = <b>40 °C/г</b>.<br>• Y: 30°C / 1.0 г = <b>30 °C/г</b>."}, "remediation": [{"q": "Түлш X-ийн ΔT (40 - 20) хэд вэ?", "opts": ["+20 °C", "+40 °C"], "correct": 0, "explain": "40 - 20 = 20°C."}, {"q": "0.5 г X түлш +20°C халаасан бол 1.0 г X түлш хэдээр халаах вэ?", "opts": ["+40 °C", "+10 °C"], "correct": 0, "explain": "20 / 0.5 = 40°C."}, {"q": "Түлш Y-ийн ΔT (50 - 20) хэд вэ?", "opts": ["+30 °C", "+50 °C"], "correct": 0, "explain": "50 - 20 = 30°C."}, {"q": "Тэгвэл 1 г тутамд аль нь илүү их дулаан өгөх вэ?", "opts": ["Түлш X (40 > 30)", "Түлш Y"], "correct": 0, "explain": "Түлш X илүү илчтэй."}]}, {"id": "III_12", "criterion": "8.3.1.2", "type": "mcq", "text": "12. [8.3.1.2 • Сонгох] 100 г усыг хурдан буцалгах шаардлагатай үед Метанол (20 кЖ/г), Этанол (30 кЖ/г), Гексан (45 кЖ/г) гурвын алийг сонговол хамгийн бага түлш зарцуулах вэ?", "options": ["Метанол", "Этанол", "Гексан (45 кЖ/г — хамгийн өндөр илчлэгтэй)", "Бүгд адилхан хэмжээтэй орно"], "correct": 2, "explain": "Хамгийн их илчлэгтэй (45 кЖ/г) гексан нь ижил дулаан өгөхөд хамгийн бага масс зарцуулна.", "inlineTheory": {"title": "Илчлэг ба зарцуулалт", "content": "Түлшний илчлэг (кЖ/г) <b>өндөр</b> байх тусам ижил ажил гүйцэтгэхэд шаардагдах түлшний хэмжээ <b>бага</b> байна."}, "remediation": [{"q": "20, 30, 45 кЖ/г-аас аль нь хамгийн их илчлэгтэй вэ?", "opts": ["Гексан (45 кЖ/г)", "Метанол"], "correct": 0, "explain": "45 кЖ/г хамгийн их."}, {"q": "Их илчлэгтэй түлш их зарцуулагдах уу, бага зарцуулагдах уу?", "opts": ["Бага зарцуулагдана", "Их зарцуулагдана"], "correct": 0, "explain": "Бага массаар их дулаан өгнө."}, {"q": "Гексан 1 г шатахад хэдэн кЖ дулаан гарах вэ?", "opts": ["45 кЖ", "20 кЖ"], "correct": 0, "explain": "45 кЖ/г."}, {"q": "2 г метанол шатахад хэдэн кЖ гарах вэ?", "opts": ["40 кЖ (2 × 20)", "20 кЖ"], "correct": 0, "explain": "2 × 20 = 40 кЖ."}]}]}, "IV": {"shortTitle": "Төлөв ба Туршилтын алдаа засах", "title": "IV түвшин: Төлөвийн шилжилт (жижиг хэсгийн онол) ба Туршилтын алдааг сайжруулах", "criteria": "Шалгуур (8.3.1.1-IV, 8.3.1.2-IV): Бодисын төлөвийн өөрчлөлтийг жижиг хэсгийн онолд үндэслэн экзо/эндотермийн гэж ангилах; түлшний илчийг тодорхойлох туршилтаар гарч болзошгүй алдааг тооцон сайжруулах.", "questions": [{"id": "IV_1", "criterion": "8.3.1.1", "type": "mcq", "text": "1. [8.3.1.1 • Сонгох] Жижиг хэсгийн онолоор мөс хайлах (хатуу → шингэн) ба ус уурших (шингэн → хий) үзэгдэл яагаад ЭНДОТЕРМИК өөрчлөлтөд хамаарах вэ?", "svg": "<svg viewBox=\"0 0 340 85\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"25\" y=\"20\" width=\"60\" height=\"44\" rx=\"6\" fill=\"#0ea5e9\" opacity=\"0.35\" stroke=\"#38bdf8\"/><text x=\"55\" y=\"46\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"10\" font-weight=\"bold\">Хатуу (Мөс)</text>\n                  <text x=\"115\" y=\"42\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"9\" font-weight=\"bold\">+ Дулаан →</text>\n                  <rect x=\"145\" y=\"20\" width=\"60\" height=\"44\" rx=\"6\" fill=\"#0284c7\" opacity=\"0.55\" stroke=\"#38bdf8\"/><text x=\"175\" y=\"46\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"10\" font-weight=\"bold\">Шингэн (Ус)</text>\n                  <text x=\"235\" y=\"42\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"9\" font-weight=\"bold\">+ Дулаан →</text>\n                  <rect x=\"265\" y=\"20\" width=\"60\" height=\"44\" rx=\"6\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/><text x=\"295\" y=\"46\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"10\" font-weight=\"bold\">Хий (Уур)</text>\n                </svg>", "options": ["Жижиг хэсгүүдийн хоорондох таталцлын хүчийг даван туулж холдуулахын тулд орчноос дулааны энерги ШИНГЭЭХ шаардлагатай учраас", "Жижиг хэсгүүд хоорондоо наалдаж дулаан гадагшлуулдаг учраас", "Усны молекулууд задарч устөрөгч болдог учраас", "Жижиг хэсгүүдийн масс нэмэгддэг учраас"], "correct": 0, "explain": "Хатуу ба шингэн төлөвт жижиг хэсгүүд хүчтэй таталцаж байдаг. Тэдгээрийг суллаж холдуулах (хайлуулах, ууршуулах)-ын тулд гаднаас энерги шингээх ёстой тул эндотермик процесс болно.", "inlineTheory": {"title": "Төлөвийн шилжилт ба Жижиг хэсгийн онол", "content": "• <b>Эндотермик (Энерги шингээнэ):</b> Хайлах, уурших, буцлах, сублимаци — жижиг хэсгийн таталцлыг тасалж холдуулахад энерги хэрэгтэй.<br>• <b>Экзотермик (Энерги ялгаруулна):</b> Хөлдөх (царцах), конденсацилах — хурдтай жижиг хэсгүүд ойртож холбогдохдоо илүү энергээ гадагшлуулна."}, "remediation": [{"q": "Ус уурших үед усны жижиг хэсгүүдийн хоорондох зай яах вэ?", "opts": ["Маш ихээр холдож чөлөөтэй болно", "Ойртоно"], "correct": 0, "explain": "Хийн төлөвт маш хол байна."}, {"q": "Жижиг хэсгүүдийн таталцлыг давахын тулд энерги хэрэгтэй юу?", "opts": ["Тийм, орчноос энерги шингээнэ (эндотермик)", "Үгүй"], "correct": 0, "explain": "Тийм учраас эндотермик."}, {"q": "Шүршүүрээс гарсны дараа арьс яагаад даардаг вэ?", "opts": ["Арьсан дээрх ус ууршихдаа биеэс дулаан шингээдэг (эндотермик) тул", "Ус хөлдсөн тул"], "correct": 0, "explain": "Ууршилт биеэс дулаан авдаг."}, {"q": "Хөлдөх (шингэн → хатуу) нь эсрэг процесс тул ямар байх вэ?", "opts": ["Экзотермик (дулаан ялгаруулна)", "Эндотермик"], "correct": 0, "explain": "Хөлдөхөд дулаан ялгарна."}]}, {"id": "IV_2", "criterion": "8.3.1.1", "type": "match", "text": "2. [8.3.1.1 • Харгалзуулах] Бодисын төлөвийн 4 шилжилтийг жижиг хэсгийн хөдөлгөөн ба дулааны ангилалтай нь харгалзуулна уу.", "pairs": [{"left": "Хайлах (Хатуу → Шингэн)", "right": "Эндотермик (хөдөлгөөн ихсэж талс суларна)"}, {"left": "Уурших (Шингэн → Хий)", "right": "Эндотермик (таталцлыг бүрэн тасалж дэгдэнэ)"}, {"left": "Конденсацилах (Хий → Шингэн)", "right": "Экзотермик (жижиг хэсгүүд ойртож дулаан ялгаруулна)"}, {"left": "Царцах / Хөлдөх (Шингэн → Хатуу)", "right": "Экзотермик (жижиг хэсгүүд удааширч тогтохдоо дулаан өгнө)"}], "explain": "Хайлах ба уурших нь энерги шингээдэг (эндотермик); конденсацилах ба хөлдөх нь энерги гадагшлуулдаг (экзотермик).", "inlineTheory": {"title": "4 шилжилтийн ангилал", "content": "• Хатуу → Шингэн → Хий: <b>Эндотермик</b>.<br>• Хий → Шингэн → Хатуу: <b>Экзотермик</b>."}, "remediation": [{"q": "Усны уур хүйтэн цонхон дээр бууж дусал ус болох (конденсаци) нь ямар процесс вэ?", "opts": ["Экзотермик (энерги ялгаруулна)", "Эндотермик"], "correct": 0, "explain": "Хурдан хийн бөөмс удааширч дулаан алдана."}, {"q": "Хайлах үед жижиг хэсгийн хурд яах вэ?", "opts": ["Ихэснэ", "Тэг болно"], "correct": 0, "explain": "Энерги шингээснээр хөдөлгөөн идэвхжинэ."}, {"q": "Шингэн ус хөлдөж мөс болоход жижиг хэсгүүд яадаг вэ?", "opts": ["Байрандаа бэхлэгдэн эмх цэгцтэй болж энергээ ялгаруулна", "Хурдан ниснэ"], "correct": 0, "explain": "Эмх цэгцтэй бүтцэд орно."}, {"q": "Хуурай мөс (хатуу CO₂) шууд хий болох (сублимаци) нь ямар процесс вэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Хатуугаас хий болоход их энерги шингээнэ."}]}, {"id": "IV_3", "criterion": "8.3.1.1", "type": "fill", "text": "3. [8.3.1.1 • Нөхөх] Халаалтын муруй (усны температур буцлах ба хайлах үед тогтмол байх шалтгаан)-г жижиг хэсгийн онолоор тайлбарлан нөхнө үү.", "segments": ["Мөсийг халааж 0 °C-д хайлуулж байх зуур термометрийн заалт түр зуур өсөхгүй тогтмол байдаг. Учир нь энэ үед өгч буй бүх дулааны энерги жижиг хэсгийн хурдыг нэмэхэд биш, харин тэдгээрийн хоорондох ", {"blankId": 0, "options": ["таталцлын хүчийг таслахад", "массыг өсгөхөд", "өнгө солиход"], "correct": "таталцлын хүчийг таслахад"}, " зарцуулагддаг. Иймд хайлах нь энерги ", {"blankId": 1, "options": ["ялгаруулдаг", "шингээдэг", "алддаг"], "correct": "шингээдэг"}, " буюу ", {"blankId": 2, "options": ["экзотермик", "эндотермик", "химийн"], "correct": "эндотермик"}, " процесс юм."], "explain": "Хайлах ба буцлах үед температур өсөхгүйгээр дулаан шингээгддэг нь тэр энерги жижиг хэсгүүдийн холбоог таслахад зарцуулагдсаных юм.", "inlineTheory": {"title": "Хайлах ба буцлах үеийн нууц дулаан", "content": "Төлөвийн шилжилтийн үед өгсөн дулаан <b>жижиг хэсгийн таталцлыг суллахад</b> зарцуулагдах тул температур түр тогтмол байна."}, "remediation": [{"q": "0°C-д мөс хайлж байхад дулаан өгөөд байтал яагаад температур 0°C хэвээр байдаг вэ?", "opts": ["Дулаан нь мөсний талст бүтцийг (таталцлыг) эвдэхэд зарцуулагдаж буй тул", "Термометр гацсан тул"], "correct": 0, "explain": "Таталцлыг таслахад зарцуулагдана."}, {"q": "Мөс бүрэн хайлж ус болсны дараа үргэлжлүүлэн халаавал температур яах вэ?", "opts": ["Дахин өсч эхэлнэ", "Буурна"], "correct": 0, "explain": "Бүрэн шингэн болсны дараа хурд өсч температур нэмэгдэнэ."}, {"q": "100°C-д ус буцалж уурших нь ямар процесс вэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Ууршихад дулаан шингээнэ."}, {"q": "Хайлах үед усны молекулын химийн найрлага (H₂O) өөрчлөгддөг үү?", "opts": ["Үгүй, зөвхөн физик төлөв өөрчлөгдөнө", "Тийм"], "correct": 0, "explain": "Молекул хэвээрээ байна."}]}, {"id": "IV_4", "criterion": "8.3.1.1", "type": "mcq", "text": "4. [8.3.1.1 • Сонгох] 100°C халуун усны уур арьсанд хүрэхэд 100°C буцлам халуун уснаас илүү хүнд түлдэг. Яагаад вэ?", "options": ["100°C уур арьсан дээр хүрмэгц КОНДЕНСАЦИЛАЖ шингэн ус болохдоо (экзотермик) асар их нэмэлт дулаан ялгаруулдаг учраас", "Уур нь уснаас хүйтэн байдаг учраас", "Уур нь эндотермик процессоор арьсыг хөргөдөг учраас", "Уур нь хүчиллэг шинжтэй учраас"], "correct": 0, "explain": "Конденсацилах (хий → шингэн) нь экзотермик процесс тул уур ус болохдоо ууршихад шингээсэн бүх нууц дулаанаа арьс руу ялгаруулдаг.", "inlineTheory": {"title": "Конденсацилал ба Экзотермик дулаан", "content": "100°C уур → 100°C ус болох үед (<b>конденсаци</b>) их хэмжээний дулаан гадагш ялгардаг (<b>экзотермик</b>)."}, "remediation": [{"q": "Уур шингэн ус болох үзэгдлийг юу гэдэг вэ?", "opts": ["Конденсацилах", "Уурших"], "correct": 0, "explain": "Хий → Шингэн нь конденсаци."}, {"q": "Конденсацилах үед дулаан ялгардаг уу, шингэдэг үү?", "opts": ["Дулаан ялгардаг (экзотермик)", "Шингээгдэнэ"], "correct": 0, "explain": "Экзотермик процесс."}, {"q": "100°C уур ба 100°C усны аль нь илүү их энергитэй вэ?", "opts": ["100°C уур", "100°C ус"], "correct": 0, "explain": "Уурын жижиг хэсгүүд илүү их энергитэй."}, {"q": "Иймд уур амьд биед хүрэхэд яагаад аюултай вэ?", "opts": ["Шингэрэхдээ нэмэлт дулааныг биед өгдөг тул", "Хүйтэн тул"], "correct": 0, "explain": "Хүнд түлэгдэлт үүсгэнэ."}]}, {"id": "IV_5", "criterion": "8.3.1.1", "type": "mcq", "text": "5. [8.3.1.1 • Сонгох] Халуун зуны өдөр сэнсний өмнө нойтон алчуур өлгөхөд өрөө сэрүүцдэг. Жижиг хэсгийн онолоор үүнийг хэрхэн тайлбарлах вэ?", "options": ["Алчуур дахь усны хурдан жижиг хэсгүүд ууршиж агаарт гарахдаа өрөөний агаараас дулаан шингээдэг (эндотермик)", "Ус хөлдөхдөө дулаан ялгаруулдаг (экзотермик)", "Сэнс агаарыг шатаадаг", "Агаарт ус конденсацилдаг"], "correct": 0, "explain": "Хамгийн их кинетик энергитэй усны молекулууд алчуурнаас ууршин тасрахад үлдсэн ус ба агаараас дулаан шингээгдэн сэрүүсдэг (эндотермик).", "inlineTheory": {"title": "Ууршилтаар хөргөх зарчим", "content": "Ууршилт нь орчноос энерги шингээдэг <b>эндотермик</b> процесс тул хөлс уурших, нойтон даавуу хатах үед сэрүүцүүлдэг."}, "remediation": [{"q": "Нойтон алчуур хатах нь төлөвийн ямар шилжилт вэ?", "opts": ["Уурших (шингэн → хий)", "Хайлах"], "correct": 0, "explain": "Ус уур болж дэгдэнэ."}, {"q": "Уурших үед орчноос дулаан шингэдэг үү?", "opts": ["Тийм, эндотермик", "Үгүй"], "correct": 0, "explain": "Эндотермик процесс."}, {"q": "Бид халууцахад яагаад хөлөрдөг вэ?", "opts": ["Хөлс ууршиж биеэс илүүдэл дулааныг авч хөргөх гэж", "Арьс өнгө солих гэж"], "correct": 0, "explain": "Биеийн дулаан зохицуулалт."}, {"q": "Сэнс үлээхэд ууршилт яах вэ?", "opts": ["Хурдасна (илүү сэрүүцүүлнэ)", "Зогсоно"], "correct": 0, "explain": "Агаарын урсгал ууршилтыг хурдасгана."}]}, {"id": "IV_6", "criterion": "8.3.1.1", "type": "mcq", "text": "6. [8.3.1.1 • Сонгох] Зарим химийн урвалд: 'Эх бодисын холбоог таслахад 500 кЖ энерги шингэж, харин шинэ бүтээгдэхүүний холбоо үүсэхэд 800 кЖ энерги ялгарчээ.' Энэ урвал ямар төрлийнх вэ?", "options": ["Эндотермик (300 кЖ шингээнэ)", "Экзотермик (нийт 800 - 500 = 300 кЖ дулаан гадагш ялгаруулна)", "Энерги өөрчлөгдөхгүй", "Төлөвийн шилжилт"], "correct": 1, "explain": "Холбоо таслах (эндотермик) = +500 кЖ; Шинэ холбоо үүсгэх (экзотермик) = -800 кЖ. Ялгарсан энерги нь их тул нийтдээ 300 кЖ дулаан ялгаруулах экзотермик урвал юм.", "inlineTheory": {"title": "Холбоо таслах ба үүсгэх энерги", "content": "• Холбоо таслахад энерги <b>шингээгдэнэ</b>.<br>• Шинэ холбоо үүсэхэд энерги <b>ялгарна</b>.<br>Ялгарсан нь их бол → <b>Экзотермик</b>."}, "remediation": [{"q": "Химийн холбоог таслахад энерги шаардлагатай юу?", "opts": ["Тийм, энерги шингээгдэнэ", "Үгүй"], "correct": 0, "explain": "Энерги өгч байж холбоо тасарна."}, {"q": "Шинэ холбоо үүсэхэд энерги яадаг вэ?", "opts": ["Ялгардаг", "Шингээгдэнэ"], "correct": 0, "explain": "Тогтворжиж энерги ялгаруулна."}, {"q": "500 кЖ шингээж, 800 кЖ ялгаруулсан бол аль нь их вэ?", "opts": ["Ялгарсан нь 300 кЖ-аар их", "Шингэсэн нь их"], "correct": 0, "explain": "800 - 500 = 300 кЖ илүү ялгарсан."}, {"q": "Иймд энэ урвал савыг халаах уу, хөргөх үү?", "opts": ["Халаана (экзотермик)", "Хөргөнө"], "correct": 0, "explain": "Экзотермик урвал."}]}, {"id": "IV_7", "criterion": "8.3.1.2", "type": "mcq", "text": "7. [8.3.1.2 • Сонгох] Сурагч спиртэн дэнгээр 100 г усыг халааж этанолын илчийг хэмжихэд онолын утга (30 кЖ/г)-аас хамаагүй бага буюу 14 кЖ/г гарчээ. Үүний ГОЛ шалтгаан юу вэ?", "svg": "<svg viewBox=\"0 0 280 95\" class=\"w-full max-w-xs mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"105\" y=\"14\" width=\"70\" height=\"40\" rx=\"4\" fill=\"rgba(56,189,248,0.4)\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"140\" y=\"38\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"9.5\">100 г ус</text>\n                  <path d=\"M140 60 Q147 70 140 78 Q133 70 140 60 Z\" fill=\"#fb923c\"/>\n                  <path d=\"M110 66 Q75 55 60 35\" stroke=\"#f87171\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 2\"/><text x=\"45\" y=\"28\" fill=\"#fca5a5\" font-size=\"8.5\">Дулаан алдагдал</text>\n                  <path d=\"M170 66 Q205 55 220 35\" stroke=\"#f87171\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 2\"/><text x=\"225\" y=\"28\" fill=\"#fca5a5\" font-size=\"8.5\">Салхи ба Агаар</text>\n                </svg>", "options": ["Хүрээлэн буй агаарт дулаан их хэмжээгээр алдагдсан, мөн зэс/шилэн сав өөрөө дулааны хэсгийг шингээсэн ба бүрэн шаталт явагдаагүй", "Усны нягт гэнэт өөрчлөгдсөн", "Этанол 14 кЖ/г-аас илүү илч гаргах боломжгүй", "Термометр хэт хурдан хэмжсэн"], "correct": 0, "explain": "Задгай орчинд дөлний дулааны талаас илүү хувь нь хүрээлэн буй агаар руу алдагддаг ба стаканы хана дулаан шингээдэг тул туршилтын утга онолоос бага гардаг.", "inlineTheory": {"title": "Калориметрийн туршилтын алдаа", "content": "<b>Гол алдаанууд:</b><br>1. Агаар руу дулаан алдах (салхи).<br>2. Сав (стакан) өөрөө халахад дулаан зарцуулах.<br>3. Усны гадаргуугаас уурших.<br>4. Дутуу шаталт (хөө тортог үүсэх)."}, "remediation": [{"q": "Задгай агаарт ус халаахад спиртийн бүх дулаан зөвхөн усанд очдог уу?", "opts": ["Үгүй, ихэнх нь агаар ба савыг халаахад алдагддаг", "Тийм, 100% очно"], "correct": 0, "explain": "Агаарт дулаан алдагдана."}, {"q": "Ус халааж буй савны ёроолд хар хөө тортог тогтвол ямар алдаа гарсан бэ?", "opts": ["Хүчилтөрөгч дутаж дутуу шатсан (бага дулаан ялгарсан)", "Илүү халсан"], "correct": 0, "explain": "Дутуу шаталт илчийг бууруулна."}, {"q": "Тэгвэл туршилтын утга онолын утгаас их гарах уу, бага гарах уу?", "opts": ["Бага гарна", "Их гарна"], "correct": 0, "explain": "Алдагдлаас болж бага гарна."}, {"q": "Хэмжилтэд термометрийн үзүүр савны ёроолд хүрвэл яах вэ?", "opts": ["Савны халуун ёроолоос болж буруу их заана", "Зөв заана"], "correct": 0, "explain": "Усны дунд барина."}]}, {"id": "IV_8", "criterion": "8.3.1.2", "type": "match", "text": "8. [8.3.1.2 • Харгалзуулах] Түлшний илч тодорхойлох туршилтын 4 алдааг түүнийг ЗАСАХ (сайжруулах) аргатай нь харгалзуулна уу.", "pairs": [{"left": "Дөлнөөс хажуу тийш агаарт дулаан алдах", "right": "Металл салхины хаалт (дулаан тусгаарлагч) тойруулан тавих"}, {"left": "Халааж буй усны гадаргуугаас ууршиж дулаан алдах", "right": "Саван дээр нүхтэй таг тавьж таглах"}, {"left": "Шилэн стакан дулааныг удаан дамжуулах ба хагарах", "right": "Хөнгөн цагаан эсвэл зэс калориметрийн аяга хэрэглэх"}, {"left": "Усны ёроол хэт халж дээд хэсэг хүйтэн үлдэх", "right": "Усыг хутгуураар байнга зөөлөн хутгах"}], "explain": "Салхины хаалт, таг, металл аяга (сайн дулаан дамжуулагч) ба хутгуур ашигласнаар дулааны алдагдлыг эрс багасгаж туршилтыг сайжруулдаг.", "inlineTheory": {"title": "Туршилтыг сайжруулах 4 арга", "content": "1. <b>Салхины хаалт</b> тавих.<br>2. Усны савыг <b>таглах</b>.<br>3. Зэс/хөнгөн цагаан сав (<b>калориметр</b>) ашиглах.<br>4. Усыг тогтмол <b>хутгах</b>."}, "remediation": [{"q": "Дөлний эргэн тойронд металл хаалт тавих нь ямар ашигтай вэ?", "opts": ["Хажуу тийш дулаан алдахыг багасгана", "Усыг хөргөнө"], "correct": 0, "explain": "Дулааныг сав руу төвлөрүүлнэ."}, {"q": "Усны савыг таглахгүй халаавал яагаад алдаа гарах вэ?", "opts": ["Ус ууршихдаа дулаан авч оддог тул", "Ус хөлдөнө"], "correct": 0, "explain": "Ууршилтаар дулаан алдана."}, {"q": "Яагаад шилэн стаканаас зэс аяга илүү тохиромжтой вэ?", "opts": ["Зэс дулааныг маш сайн дамжуулж усанд хурдан өгнө", "Харагддаггүй тул"], "correct": 0, "explain": "Зэс дулаан дамжуулалт өндөртэй."}, {"q": "Халааж байхдаа усыг яагаад хутгах ёстой вэ?", "opts": ["Температурыг бүх усанд жигд тараахын тулд", "Хөөсрүүлэх гэж"], "correct": 0, "explain": "Термометр дундаж температурыг зөв заана."}]}, {"id": "IV_9", "criterion": "8.3.1.2", "type": "fill", "text": "9. [8.3.1.2 • Нөхөх] Туршилтыг сайжруулсны дараа гарсан үр дүн ба дүгнэлтийг гүйцээнэ үү.", "segments": ["Сурагч энгийн стаканаас тагтай, салхины хаалттай зэс ", {"blankId": 0, "options": ["мензурк", "калориметр", "юүлүүр"], "correct": "калориметр"}, " руу шилжин туршилтыг давтахад ижил 1.0 г спиртээр 100 г усны температур +18°C-аас ", {"blankId": 1, "options": ["+32°C болж өссөн", "+10°C болж буурсан", "тэг болсон"], "correct": "+32°C болж өссөн"}, " байна. Энэ нь дулааны ", {"blankId": 2, "options": ["алдагдлыг бууруулснаар", "алдагдлыг нэмснээр", "усыг асгаснаар"], "correct": "алдагдлыг бууруулснаар"}, " үр дүн онолын утгад ойртсоныг харуулна."], "explain": "Сайжруулсан калориметр ашиглахад дулааны алдагдал багасч, усны температурын өсөлт +18°C-аас +32°C хүртэл нэмэгдэн онолд ойртсон.", "inlineTheory": {"title": "Сайжруулалтын үр нөлөө", "content": "Алдааг засах тусам усанд шингэх дулаан нэмэгдэж, туршилтын утга онолын бодит илчид <b>ойртоно</b>."}, "remediation": [{"q": "Дулааны хэмжээ хэмжих тусгай төхөөрөмжийг юу гэдэг вэ?", "opts": ["Калориметр", "Секундомер"], "correct": 0, "explain": "Калориметр = дулаан хэмжигч."}, {"q": "Алдагдлыг багасгахад усны ΔT яасан бэ?", "opts": ["Ихэссэн (+18°C → +32°C)", "Багассан"], "correct": 0, "explain": "Илүү их дулаан усанд шингэсэн."}, {"q": "Туршилтын үр дүн онолын утгатай яг 100% тэнцэхэд яагаад хэцүү вэ?", "opts": ["Бага хэмжээний дулаан алдагдал ямар ч үед гардаг тул", "Онол буруу тул"], "correct": 0, "explain": "Дулаан тусгаарлалт төгс биш байдаг."}, {"q": "Спиртэн дэнг унтраагаад яагаад жинлэхээс өмнө тагладаг вэ?", "opts": ["Спирт ууршиж масс алдагдахаас сэргийлж", "Гал асаах гэж"], "correct": 0, "explain": "Ууршилтаас сэргийлнэ."}]}, {"id": "IV_10", "criterion": "8.3.1.2", "type": "mcq", "text": "10. [8.3.1.2 • Сонгох] 2 сурагч спиртийн илчийг хэмжихэд А сурагч дэнгийн дөл савнаас 1 см, Б сурагч 8 см зайд тавьжээ. Хэний туршилтад дулааны алдагдал ХАМГИЙН ИХ байх ба яагаад?", "options": ["А сурагчийнх — дөл хэт ойрхон тул", "Б сурагчийнх — дөл ба савны хоорондох зай хэт хол (8 см) тул дулааны ихэнх нь агаарт сарниж алдагдана", "Хоёулаа яг адилхан үр дүн гарна", "Дөл хол байх тусам ус хурдан буцална"], "correct": 1, "explain": "Дөл савнаас холдох тусам дулааны агаарт сарних алдагдал огцом нэмэгддэг; харин хэт ойр (1 см) бол хүчилтөрөгч дутаж дутуу шатна. Тохиромжтой зай (~3–4 см) чухал.", "inlineTheory": {"title": "Дөл ба Савны зай", "content": "• Хэт хол → <b>Агаарт дулаан их алдана</b>.<br>• Хэт ойр → <b>Хүчилтөрөгч дутаж дутуу шатна (хөө үүснэ)</b>."}, "remediation": [{"q": "Дөл савнаас хэт хол байвал дулаан хаашаа явах вэ?", "opts": ["Хажуугийн агаарт сарниж алдагдана", "Бүгд усанд орно"], "correct": 0, "explain": "Агаарт алдагдана."}, {"q": "Хэт ойртуулж саванд тулгавал яагаад хар хөө тортог үүсдэг вэ?", "opts": ["Агаарын хүчилтөрөгч дөлөнд хүрч чадахгүй дутуу шатдаг тул", "Ус асгарсан тул"], "correct": 0, "explain": "Дутуу шаталт болно."}, {"q": "Түлшний төрөл бүрийг харьцуулахдаа энэ зайг яах ёстой вэ?", "opts": ["Бүх туршилтад яг ижил тогтмол зайд барина", "Санамсаргүй өөрчилнө"], "correct": 0, "explain": "Тогтмол хувьсагч байх ёстой."}, {"q": "Хөө тортог үүсэх нь илчийн хэмжилтийг яах вэ?", "opts": ["Бууруулж буруу гаргана", "Нэмэгдүүлнэ"], "correct": 0, "explain": "Бүрэн шатаагүй тул бага дулаан гаргана."}]}, {"id": "IV_11", "criterion": "8.3.1.2", "type": "mcq", "text": "11. [8.3.1.2 • Сонгох] 100 г усыг халаах туршилтад этанол 1.5 г шатаад усыг 20°C-аас 50°C болгосон бол өөр нэг сурагч 200 г усыг яг тэр 1.5 г этанолоор халаавал усны температур 20°C-аас хэд орчим болох вэ?", "options": ["50 °C", "80 °C", "35 °C (ус 2 дахин их тул ΔT нь 2 дахин бага буюу +15°C нэмэгдэнэ)", "20 °C"], "correct": 2, "explain": "Ижил дулаан Q-г 2 дахин их масстай усанд өгөхөд температурын өсөлт ΔT нь 2 дахин бага (+30°C / 2 = +15°C) буюу 20 + 15 = 35°C болно.", "inlineTheory": {"title": "Масс ба Температурын урвуу хамаарал", "content": "Ижил дулаан өгөхөд усны масс 2 дахин ихэсвэл температурын өсөлт (ΔT) <b>2 дахин багасна</b>."}, "remediation": [{"q": "100 г усны температур хэдээр өссөн бэ?", "opts": ["+30 °C (50 - 20)", "+50 °C"], "correct": 0, "explain": "50 - 20 = 30°C."}, {"q": "200 г ус нь 100 г уснаас хэд дахин их вэ?", "opts": ["2 дахин их", "4 дахин их"], "correct": 0, "explain": "200 / 100 = 2."}, {"q": "Тэгвэл 200 г усны ΔT хэд болох вэ?", "opts": ["30 ÷ 2 = +15 °C", "+60 °C"], "correct": 0, "explain": "2 дахин бага буюу +15°C."}, {"q": "Эхний 20°C дээр +15°C нэмбэл төгсгөлийн температур хэд болох вэ?", "opts": ["35 °C", "50 °C"], "correct": 0, "explain": "20 + 15 = 35°C."}]}, {"id": "IV_12", "criterion": "8.3.1.2", "type": "mcq", "text": "12. [8.3.1.2 • Сонгох] Үнэлгээний нэгж 3 (Химийн энерги)-ийн нэгдсэн дүгнэлт: Түлшний илч ба дулааны урвалын аль дүгнэлт БҮРЭН ЗӨВ бэ?", "options": ["Бүх түлш эндотермик урвалаар шатаж орчныг хөргөдөг", "Экзотермик урвал нь түлш ба халуун жингийн үндэс, эндотермик урвал нь хүйтэн жингийн үндэс болдог ба түлшний илчийг калориметрт ΔT ба шатсан массаар харьцуулан тогтоодог", "Түлшний илчийг хэмжихэд зөвхөн термометр байхад л хангалттай, жин ба усны хэмжээ хамаагүй", "Мөс хайлах ба ус уурших нь экзотермик өөрчлөлт"], "correct": 1, "explain": "Химийн энерги нэгжийн гол цөм: экзо/эндотермик урвалыг таних, ахуйн хэрэглээг тайлбарлах, мөн калориметрийн туршилтаар түлшний илчийг нарийн тодорхойлох юм.", "inlineTheory": {"title": "Нэгжийн нэгдсэн дүгнэлт", "content": "• <b>Экзотермик:</b> Дулаан гаргах (түлш, халуун жин, конденсаци).<br>• <b>Эндотермик:</b> Дулаан шингээх (хүйтэн жин, хайлах, уурших).<br>• <b>Түлшний илч:</b> Q = m·c·ΔT / m(түлш)."}, "remediation": [{"q": "Хүйтэн жин ямар процесст үндэслэдэг вэ?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Эндотермик."}, {"q": "Түлш шатах нь ямар урвал вэ?", "opts": ["Экзотермик", "Эндотермик"], "correct": 0, "explain": "Экзотермик."}, {"q": "Түлшний илчийг хэмжихэд дулааны алдагдлыг яаж бууруулах вэ?", "opts": ["Таг ба салхины хаалттай калориметр ашиглах", "Сэнсээр үлээх"], "correct": 0, "explain": "Дулаан тусгаарлалт сайжруулна."}, {"q": "Мөс хайлах нь экзо уу, эндо юу?", "opts": ["Эндотермик", "Экзотермик"], "correct": 0, "explain": "Дулаан шингээж хайлдаг."}]}]}};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "8-р анги: Химийн энерги (Үнэлгээний нэгж 3)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_energi_v3_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync();
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = "";
+    if (q.type === "mcq") bodyHtml = renderMCQBody(q, st);
+    else if (q.type === "fill") bodyHtml = renderFillBody(q, st);
+    else if (q.type === "match") bodyHtml = renderMatchBody(q, st);
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      } else {
+        const theoryTitle = (q.inlineTheory && q.inlineTheory.title) ? q.inlineTheory.title : "Онолын сэргээлт";
+        const theoryContent = (q.inlineTheory && q.inlineTheory.content) ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `
+          <div class="mt-4 space-y-4">
+            <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span>
+                <span>📖 ${theoryTitle}</span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${theoryContent}</div>
+              ${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>`
+              : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}
+            </div>
+            ${st.theoryRead ? renderRemediationBox(q, st) : ""}
+          </div>`;
+      }
+    }
+    return `
+      <div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>
+        ${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}
+        <div class="mt-3">${bodyHtml}</div>
+        ${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}
+        ${postCheckHtml}
+      </div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx;
+      let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) {
+        if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; }
+        else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; }
+        else style = "border-slate-200 bg-slate-50 opacity-70";
+      } else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const correctionHint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${correctionHint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || "";
+      let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) {
+        if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; }
+        else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; }
+      }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `
+        <div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+            const isSel = chosen === oIdx;
+            let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+            if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; }
+            else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+            return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+          }).join("")}</div>
+          ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}
+        </div>`;
+    }).join("");
+
+    return `
+      <div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div>
+        <div class="space-y-3">${remHtml}</div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div>
+      </div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 48`;
+
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) {
+      if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)";
+      else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)";
+      else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)";
+      else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)";
+      else gradeLabel = "🔄 Дахин судлах (F)";
+    }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const lvlObj = LEVELS_DATA[lvl];
+      const hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) {
+          const totalQ = round2(st.initialScore + st.recoveryScore);
+          pts = `${totalQ}`;
+          if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white";
+        }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return;
+    let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}; const blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); const badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`; });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function buildSheetResultString() {
+    const grand = getGrandTotalBreakdown();
+    const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; });
+    return `Нийт: ${grand.totalText} | ${parts.join(", ")}`;
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    const ind = document.getElementById("sheet-sync-indicator");
+    if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; }
+    if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна...";
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600);
+  }
+
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+
+  function notifyParentPlatform() {
+    const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const sc = getLevelScoreBreakdown(currentLevel); const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel],
+        score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`,
+        allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct,
+        result: buildSheetResultString(), dun: grand.totalText
+      }, "*");
+    } catch (e) {}
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent && window.parent !== window) return;
+    if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return;
+    const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV");
+    const grand = getGrandTotalBreakdown();
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "",
+        daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText,
+        totalScore: grand.grandTotal, percent: `${grand.grandPct}%`,
+        tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`,
+        tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)`
+      })
+    }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {});
+  }
+
+  // =========================================================================
+  // ВИРТУАЛ ЛАБ 1: ЭКЗО/ЭНДО ТЕРМОМЕТР СИМУЛЯТОР
+  // =========================================================================
+  const LAB1_RX = {
+    neutral: { title: "🔥 Экзотермик: Давсны хүчил + Натрийн гидроксид", start: 20.0, end: 34.0, badge: "ΔT = +14.0 °C (Халсан)", desc: "Саармагжих урвал явагдахад орчин руу дулаан ялгарч температур 20.0 °C-аас 34.0 °C хүртэл өснө.", col: "#ef4444" },
+    metal: { title: "⚡ Экзотермик: Магни + Давсны хүчил", start: 20.0, end: 46.0, badge: "ΔT = +26.0 °C (Маш халсан)", desc: "Магни хүчилтэй эрчимтэй урвалд орж H₂ хий ялгаруулан савыг 46.0 °C хүртэл халаана.", col: "#f97316" },
+    citric: { title: "❄️ Эндотермик: Нимбэгийн хүчил + Хүнсний сод", start: 22.0, end: 13.5, badge: "ΔT = -8.5 °C (Хөрсөн)", desc: "Сод хүчилтэй урвалд орж CO₂ ялгаруулахдаа орчноос дулаан шингээх тул уусмал 13.5 °C болж хөрнө.", col: "#38bdf8" },
+    nh4no3: { title: "🧊 Эндотермик: Аммонийн нитрат + Ус (Хүйтэн жин)", start: 21.0, end: 6.0, badge: "ΔT = -15.0 °C (Мөс шиг)", desc: "Аммонийн нитрат усанд уусахдаа их дулаан шингээх тул температур 6.0 °C болж унана. Спортын хүйтэн жинд хэрэглэнэ.", col: "#0ea5e9" }
+  };
+  let lab1Cur = "neutral", lab1Prog = 0;
+  const l1Canvas = document.getElementById("lab1-canvas"), l1Ctx = l1Canvas.getContext("2d");
+
+  function setLab1Rx(key) {
+    lab1Cur = key; lab1Prog = 0;
+    ["neutral", "metal", "citric", "nh4no3"].forEach(k => {
+      const b = document.getElementById(`lab1-btn-${k}`);
+      if (b) b.className = k === key ? "lab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold transition" : "lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition";
+    });
+    const info = LAB1_RX[key];
+    document.getElementById("lab1-title").textContent = info.title;
+    document.getElementById("lab1-badge").textContent = info.badge;
+    document.getElementById("lab1-desc").textContent = info.desc;
+  }
+  function restartLab1() { lab1Prog = 0; }
+  function renderLab1Loop() {
+    const info = LAB1_RX[lab1Cur];
+    if (lab1Prog < 1) lab1Prog = Math.min(1, lab1Prog + 0.015);
+    const curT = info.start + (info.end - info.start) * lab1Prog;
+
+    l1Ctx.clearRect(0, 0, l1Canvas.width, l1Canvas.height);
+    // Beaker
+    l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2.5; l1Ctx.strokeRect(45, 45, 95, 115);
+    l1Ctx.fillStyle = info.end > info.start ? "rgba(249, 115, 22, 0.35)" : "rgba(56, 189, 248, 0.35)";
+    l1Ctx.fillRect(47, 85, 91, 73);
+    // Thermometer
+    l1Ctx.fillStyle = "#1e293b"; l1Ctx.strokeStyle = "#cbd5e1"; l1Ctx.lineWidth = 2;
+    l1Ctx.fillRect(190, 22, 22, 130); l1Ctx.strokeRect(190, 22, 22, 130);
+    const barH = Math.max(8, Math.min(118, (curT / 55) * 118));
+    l1Ctx.fillStyle = info.col;
+    l1Ctx.fillRect(195, 148 - barH, 12, barH);
+    l1Ctx.fillStyle = "#fde047"; l1Ctx.font = "bold 16px monospace";
+    l1Ctx.fillText(`${curT.toFixed(1)}°C`, 222, 90);
+    l1Ctx.fillStyle = "#94a3b8"; l1Ctx.font = "bold 10px Inter, sans-serif";
+    l1Ctx.fillText(`Эхлэх: ${info.start.toFixed(1)}°C`, 222, 110);
+    requestAnimationFrame(renderLab1Loop);
+  }
+
+  // =========================================================================
+  // ВИРТУАЛ ЛАБ 2: КАЛОРИМЕТР
+  // =========================================================================
+  const l2Canvas = document.getElementById("lab2-canvas"), l2Ctx = l2Canvas.getContext("2d");
+  const FUELS = {
+    methanol: { name: "Метанол", theo: 22.7 },
+    ethanol: { name: "Этанол", theo: 29.7 },
+    paraffin: { name: "Парафин", theo: 42.0 },
+    hexane: { name: "Гексан", theo: 44.8 }
+  };
+
+  function runLab2Calorimeter() {
+    const fKey = document.getElementById("lab2-fuel").value;
+    const shield = document.getElementById("lab2-shield").checked;
+    const f = FUELS[fKey];
+    const eff = shield ? 0.78 : 0.45;
+    const qExp = Number((f.theo * eff).toFixed(2));
+    const dT = Number(((qExp * 1000) / (100 * 4.2)).toFixed(1));
+    const t2 = (20.0 + dT).toFixed(1);
+
+    document.getElementById("lab2-result-box").textContent =
+      `100 г ус: 20.0°C → ${t2}°C (ΔT = +${dT}°C) | Хэмжсэн дулаан Q = ${qExp} кЖ/г (Онол: ${f.theo} кЖ/г)`;
+    document.getElementById("lab2-explain-box").innerHTML = shield
+      ? `✅ <b>Салхины хаалт + Таг ашиглалаа:</b> Дулааны алдагдал эрс багасч үр ашиг 78% болсноор ус <b>+${dT}°C</b> халж онолд ойртлоо!`
+      : `⚠️ Задгай стаканд дулааны ~55% нь агаарт алдагддаг! Дээрх <b>Салхины хаалт + Таг</b> сонголтыг дарж сайжруулалтыг шалгаарай.`;
+
+    l2Ctx.clearRect(0, 0, l2Canvas.width, l2Canvas.height);
+    if (shield) {
+      l2Ctx.strokeStyle = "#fbbf24"; l2Ctx.lineWidth = 2.5; l2Ctx.setLineDash([5, 3]);
+      l2Ctx.strokeRect(72, 22, 146, 148); l2Ctx.setLineDash([]);
+    }
+    l2Ctx.strokeStyle = "#cbd5e1"; l2Ctx.lineWidth = 2;
+    l2Ctx.strokeRect(102, 34, 86, 68);
+    l2Ctx.fillStyle = "rgba(56, 189, 248, 0.55)"; l2Ctx.fillRect(104, 52, 82, 48);
+    if (shield) { l2Ctx.fillStyle = "#94a3b8"; l2Ctx.fillRect(98, 30, 94, 5); }
+    l2Ctx.fillStyle = "#fb923c"; l2Ctx.beginPath(); l2Ctx.arc(145, 126, 14, 0, Math.PI * 2); l2Ctx.fill();
+    l2Ctx.fillStyle = "#fde047"; l2Ctx.font = "bold 11px monospace";
+    l2Ctx.fillText(`T₂ = ${t2}°C (+${dT}°C)`, 86, 166);
+  }
+
+  // =========================================================================
+  // ВИРТУАЛ ЛАБ 3: ТӨЛӨВИЙН ШИЛЖИЛТ
+  // =========================================================================
+  const LAB3_PHASES = {
+    melt: { title: "🧊 Хайлах (Хатуу → Шингэн) — Эндотермик процесс", desc: "Хатуу төлөвт нягт бэхлэгдсэн жижиг хэсгүүдийн таталцлыг сулруулахын тулд орчноос <b>дулаан шингээнэ</b>.", endo: true, speed: 1.5 },
+    boil: { title: "💨 Уурших / Буцлах (Шингэн → Хий) — Эндотермик процесс", desc: "Шингэний жижиг хэсгүүдийн хоорондох таталцлыг бүрэн тасалж чөлөөтэй нисгэхийн тулд их <b>дулаан шингээнэ</b>.", endo: true, speed: 3.0 },
+    cond: { title: "💧 Конденсацилах (Хий → Шингэн) — Экзотермик процесс", desc: "Хурдан нисч буй хийн жижиг хэсгүүд ойртож шингэн болохдоо илүү энергээ гадагш <b>дулаан болгон ялгаруулна</b>.", endo: false, speed: 1.4 },
+    freeze: { title: "❄️ Хөлдөх / Царцах (Шингэн → Хатуу) — Экзотермик процесс", desc: "Шингэний жижиг хэсгүүд удааширч талст тор үүсгэн бэхлэгдэхдээ гадагш <b>дулаан ялгаруулна</b>.", endo: false, speed: 0.4 }
+  };
+  let lab3Phase = "melt", l3Parts = Array.from({ length: 14 }, () => ({ x: 40 + Math.random() * 210, y: 35 + Math.random() * 100, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2 }));
+  const l3Canvas = document.getElementById("lab3-canvas"), l3Ctx = l3Canvas.getContext("2d");
+
+  function setLab3Phase(p) {
+    lab3Phase = p;
+    ["melt", "boil", "cond", "freeze"].forEach(k => {
+      const b = document.getElementById(`lab3-btn-${k}`);
+      if (b) b.className = k === p ? "lab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold transition" : "lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition";
+    });
+    const info = LAB3_PHASES[p];
+    document.getElementById("lab3-title").textContent = info.title;
+    document.getElementById("lab3-desc").innerHTML = info.desc;
+  }
+
+  function renderLab3Loop() {
+    const info = LAB3_PHASES[lab3Phase];
+    l3Ctx.clearRect(0, 0, l3Canvas.width, l3Canvas.height);
+    l3Parts.forEach(p => {
+      p.x += p.vx * info.speed; p.y += p.vy * info.speed;
+      if (p.x < 18 || p.x > l3Canvas.width - 18) p.vx *= -1;
+      if (p.y < 26 || p.y > l3Canvas.height - 18) p.vy *= -1;
+      l3Ctx.beginPath(); l3Ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
+      l3Ctx.fillStyle = info.endo ? "#38bdf8" : "#fb923c"; l3Ctx.fill();
+    });
+    l3Ctx.fillStyle = info.endo ? "#7dd3fc" : "#fdba74";
+    l3Ctx.font = "bold 10.5px Inter, sans-serif";
+    l3Ctx.fillText(info.endo ? "📥 Орчноос дулаан ШИНГЭЭНЭ (Эндо)" : "📤 Гадагш дулаан ЯЛГАРУУЛНА (Экзо)", 12, 16);
+    requestAnimationFrame(renderLab3Loop);
+  }
+
+  // =========================================================================
+  // НЭВТРЭЛТ БА ЭХЛҮҮЛЭЛТ
+  // =========================================================================
+  function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "8-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "8-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "8-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  setLab1Rx("neutral"); renderLab1Loop();
+  runLab2Calorimeter();
+  setLab3Phase("melt"); renderLab3Loop();
+  checkAuthAndInit();
+</script>
+</body>
+</html>

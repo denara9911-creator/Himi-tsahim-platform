@@ -1,0 +1,3591 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9-р анги: Химийн холбоо, Бодисын бүтэц ба Томьёо (Үнэлгээний нэгж 2.2 • 48 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>9-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>4.2.2. Үнэлгээний нэгж 2 (Модуль 2): Химийн холбоо ба Бодисын бүтэц</span>
+          <span>•</span>
+          <span>СҮДШ: 9.2.2.1, 9.2.2.2, 9.2.2.3</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Ион, Ковалент, Металлын холбоо, Талст оронт тор ба Молекул томьёо
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 48 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🔗</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (48 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ ХҮСНЭГТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🔗 Химийн холбоо ба 4 Талст оронт торын нэгдсэн хүснэгт (Хими 9)</h2>
+            <p class="text-xs text-slate-500">Атомын валентын электроноос хамааран үүсэх холбоо, талст тор ба физик шинж чанар</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold">СҮДШ 9.2.2.1, 9.2.2.2, 9.2.2.3</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse rounded-2xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-900 text-white font-extrabold">
+                <th class="p-2.5">Талст торын төрөл</th>
+                <th class="p-2.5">Зангилаан дахь хэсэг</th>
+                <th class="p-2.5">Хайлах / Буцлах цэг</th>
+                <th class="p-2.5">Цахилгаан дамжуулалт</th>
+                <th class="p-2.5">Жишээ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-rose-50/40">
+                <td class="p-2.5 font-extrabold text-rose-900">⚡ Ионы тор</td>
+                <td class="p-2.5">Катион (+) ба Анион (−)</td>
+                <td class="p-2.5 font-semibold">Өндөр (800–2800 °C)</td>
+                <td class="p-2.5">Хатууд Үгүй; Хайлмал/Уусмалд <b>Тийм</b></td>
+                <td class="p-2.5 font-mono">NaCl, MgO, CaCl₂</td>
+              </tr>
+              <tr class="bg-sky-50/40">
+                <td class="p-2.5 font-extrabold text-sky-900">💧 Молекулын тор</td>
+                <td class="p-2.5">Саармаг молекулууд</td>
+                <td class="p-2.5 font-semibold">Бага (-200..200 °C)</td>
+                <td class="p-2.5">Дамжуулахгүй</td>
+                <td class="p-2.5 font-mono">H₂O, CO₂, I₂, CH₄</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="p-2.5 font-extrabold text-amber-900">💎 Атомын тор</td>
+                <td class="p-2.5">Ковалент холбоот атомууд</td>
+                <td class="p-2.5 font-semibold">Маш өндөр (1700–3600 °C)</td>
+                <td class="p-2.5">Алмаз/SiO₂ Үгүй; <b>Бал чулуу Тийм</b></td>
+                <td class="p-2.5 font-mono">C (алмаз, бал), SiO₂</td>
+              </tr>
+              <tr class="bg-emerald-50/40">
+                <td class="p-2.5 font-extrabold text-emerald-900">🔩 Металлын тор</td>
+                <td class="p-2.5">Катион + Электрон далай</td>
+                <td class="p-2.5 font-semibold">Ихэвчлэн өндөр</td>
+                <td class="p-2.5">Хатуу ба Хайлмалд <b>Сайн дамжуулна</b></td>
+                <td class="p-2.5 font-mono">Fe, Cu, Al, Au</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: ЦЭГ-ХЭРЭЭС ДИАГРАММ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Цэг-Хэрээс (Dot-and-Cross) диаграмм симулятор (СҮДШ 9.2.2.1)</h2>
+            <p class="text-xs text-slate-500">Нэгдлийг сонгож электрон шилжих (ионы) болон дундаа эзэмших (ковалент) механизмыг харна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runG93Lab1('nacl')" id="g93l1-nacl" class="g93l1-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">⚡ NaCl (Ионы)</button>
+          <button onclick="runG93Lab1('mgo')" id="g93l1-mgo" class="g93l1-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">⚡ MgO (II + VI ионы)</button>
+          <button onclick="runG93Lab1('hcl')" id="g93l1-hcl" class="g93l1-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🤝 HCl (Ковалент дан)</button>
+          <button onclick="runG93Lab1('h2o')" id="g93l1-h2o" class="g93l1-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">💧 H₂O (2 холбооны хос)</button>
+          <button onclick="runG93Lab1('co2')" id="g93l1-co2" class="g93l1-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">💨 CO₂ (Давхар холбоо)</button>
+        </div>
+        <div id="g93l1-stage" class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 space-y-3 border border-slate-800"></div>
+      </div>
+
+      <!-- ЛАБ 2: АЛМАЗ VS БАЛ ЧУЛУУ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Алмаз ба Бал чулууны бүтцийн харьцуулалт (СҮДШ 9.2.2.2)</h2>
+            <p class="text-xs text-slate-500">Хоёулаа цэвэр нүүрстөрөгч (C) мөртлөө яагаад шинж чанар нь эрс ялгаатайг шалгана уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1.5 text-xs sm:text-sm">
+            <div class="font-extrabold text-sky-950">💎 Алмаз (4 ковалент холбоо)</div>
+            <p class="text-slate-700">C атом бүр 4 хөрштэйгөө 3D пирамид тор үүсгэнэ. Чөлөөт электрон <b>байхгүй</b> тул цахилгаан дамжуулахгүй, маш хатуу (шил зүсэгч).</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1.5 text-xs sm:text-sm">
+            <div class="font-extrabold text-amber-950">✏️ Бал чулуу (3 ковалент холбоо + 1 чөлөөт e⁻)</div>
+            <p class="text-slate-700">6 өнцөгт хавтгай үеүд нь сул татагддаг тул <b>гулсамтгай зөөлөн</b> (харандаа). 4 дэх электрон чөлөөтэй тул <b>цахилгаан дамжуулна</b> (электрод).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 3: 4 БОДИСЫН ТУРШИЛТЫН ХАЙРЦАГ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Бодисын физик шинжээр холбоо ба торыг таних (СҮДШ 9.2.2.2)</h2>
+            <p class="text-xs text-slate-500">Дээжийг сонгож уусах чанар, хайлах цэг, цахилгаан дамжуулалтыг туршина уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="runG93Lab3('salt')" id="g93l3-salt" class="g93l3-btn p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-xs font-extrabold">🧂 Давс (NaCl)</button>
+          <button onclick="runG93Lab3('sugar')" id="g93l3-sugar" class="g93l3-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-xs font-extrabold">🍬 Сахар (Молекул)</button>
+          <button onclick="runG93Lab3('copper')" id="g93l3-copper" class="g93l3-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-xs font-extrabold">🔩 Зэс (Cu)</button>
+          <button onclick="runG93Lab3('quartz')" id="g93l3-quartz" class="g93l3-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-xs font-extrabold">🪨 Кварц (SiO₂)</button>
+        </div>
+        <div id="g93l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-1"></div>
+      </div>
+
+      <!-- ЛАБ 4: МОЛЕКУЛ ТОМЬЁО ЗОХИОГЧ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Ионы цэнэгээр Молекул томьёо зохиогч (СҮДШ 9.2.2.3)</h2>
+            <p class="text-xs text-slate-500">Катион болон Анион сонгож, цэнэг тэнцүүлэх солбих аргаар томьёо гаргана уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="font-extrabold text-slate-800">Катион (+):</label>
+            <select id="g93l4-cat" onchange="calcG93Lab4()" class="w-full p-2 rounded-xl border border-slate-300 bg-white font-bold">
+              <option value="Na|1|0">Na⁺ (+1)</option>
+              <option value="Mg|2|0">Mg²⁺ (+2)</option>
+              <option value="Al|3|0" selected>Al³⁺ (+3)</option>
+              <option value="NH₄|1|1">NH₄⁺ (+1 нийлмэл)</option>
+              <option value="Fe|3|0">Fe³⁺ (+3)</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="font-extrabold text-slate-800">Анион (−):</label>
+            <select id="g93l4-an" onchange="calcG93Lab4()" class="w-full p-2 rounded-xl border border-slate-300 bg-white font-bold">
+              <option value="Cl|1|0">Cl⁻ (-1)</option>
+              <option value="O|2|0">O²⁻ (-2)</option>
+              <option value="OH|1|1">OH⁻ (-1 нийлмэл)</option>
+              <option value="SO₄|2|1" selected>SO₄²⁻ (-2 нийлмэл)</option>
+              <option value="PO₄|3|1">PO₄³⁻ (-3 нийлмэл)</option>
+            </select>
+          </div>
+        </div>
+        <div id="g93l4-out" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm sm:text-base font-black text-emerald-950 text-center"></div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (48 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Холбоо, Тор ба Томьёо</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Цэг-Хэрээс & Шинж чанар</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Алмаз/Бал & Нийлмэл ион</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Шинжилгээ & Томьёо зохиох</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Холбоо, Тор ба Энгийн томьёо",
+    "title": "I түвшин: Химийн холбооны төрөл, Талст тор ба Энгийн томьёо",
+    "criteria": "Шалгуур (9.2.2.1-I, 9.2.2.2-I, 9.2.2.3-I): Ион, ковалент, металлын холбоог ялган таних; талст оронт торын төрлийг нэрлэх; энгийн нэгдлийн томьёо зохиох.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "1. [9.2.2.1 • Сонгох] Металл атом (жишээ нь Na) гадаад электроноо алдаж эерэг катион, металл биш атом (Cl) электрон авч сөрөг анион болсны дараа эсрэг цэнэгтэй ионуудын ЦАХИЛГААН СТАТИК ТАТАЛЦЛААР ямар холбоо үүсдэг вэ?",
+        "options": [
+          "Устөрөгчийн холбоо",
+          "Металлын холбоо",
+          "Ионы холбоо",
+          "Ковалентын туйлгүй холбоо"
+        ],
+        "correct": 2,
+        "explain": "Металл ба металл бишийн хооронд электрон шилжиж эсрэг цэнэгтэй катион, анион үүссэнээр цахилгаан статик таталцлаар ионы холбоо үүснэ.",
+        "inlineTheory": {
+          "title": "Химийн 3 үндсэн холбоо",
+          "content": "• <b>Ионы:</b> Металл + Металл биш (электрон шилжинэ)<br>• <b>Ковалент:</b> Металл биш + Металл биш (электрон дундын хос)<br>• <b>Металлын:</b> Металл + Металл (катион + электрон далай)"
+        },
+        "remediation": [
+          {
+            "q": "Атомууд яагаад химийн холбоо үүсгэдэг вэ?",
+            "opts": [
+              "Нейтроноо алдахын тулд",
+              "Инертийн хий шиг гадаад давхраагаа 8 (эсвэл 2) электроноор дүүргэж тогтворжихын тулд"
+            ],
+            "correct": 1,
+            "explain": "Октет дүрэм."
+          },
+          {
+            "q": "Эерэг цэнэгтэй ионыг юу гэдэг вэ?",
+            "opts": [
+              "Анион",
+              "Катион"
+            ],
+            "correct": 1,
+            "explain": "Катион (+) электрон алдана."
+          },
+          {
+            "q": "Сөрөг цэнэгтэй ионыг юу гэдэг вэ?",
+            "opts": [
+              "Катион",
+              "Анион"
+            ],
+            "correct": 1,
+            "explain": "Анион (-) электрон авна."
+          },
+          {
+            "q": "NaCl нь ямар холбоотой нэгдэл вэ?",
+            "opts": [
+              "Металлын холбоо",
+              "Ионы холбоо (Na⁺ ба Cl⁻)"
+            ],
+            "correct": 1,
+            "explain": "Металл Na + металл биш Cl."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "2. [9.2.2.1 • Сонгох] Металл биш атомууд (жишээ нь H ба Cl, эсвэл H ба O) хоорондоо электроноо БҮРЭН ШИЛЖҮҮЛЭХГҮЙГЭЭР дундын электрон хос үүсгэж холбогдоход ямар холбоо үүсэх вэ?",
+        "options": [
+          "Ионы холбоо",
+          "Металлын холбоо",
+          "Соронзон холбоо",
+          "Ковалентын холбоо"
+        ],
+        "correct": 3,
+        "explain": "Хоёр металл биш атом гадаад электронуудаа дундын хос болгон ашигласнаар ковалентын холбоо үүсдэг.",
+        "inlineTheory": {
+          "title": "Ковалентын холбоо",
+          "content": "<b>Металл биш + Металл биш → Дундын электрон хос (Ковалент холбоо)</b>. Жишээ: H₂, Cl₂, H₂O, CO₂, CH₄."
+        },
+        "remediation": [
+          {
+            "q": "Cl₂ молекулд хоёр хлорын атом хэдэн хос электроныг дундаа эзэмших вэ?",
+            "opts": [
+              "1 хос электрон (дан ковалент холбоо)",
+              "7 хос"
+            ],
+            "correct": 0,
+            "explain": "Тус бүр 1 e⁻ нийлүүлж 1 хос үүсгэнэ."
+          },
+          {
+            "q": "Дараах бодисуудын аль нь ковалент холбоотой вэ?",
+            "opts": [
+              "Хоолны давс (NaCl)",
+              "Ус (H₂O)"
+            ],
+            "correct": 1,
+            "explain": "H ба O хоёулаа металл биш."
+          },
+          {
+            "q": "Ковалентын холбоонд ион үүсдэг үү?",
+            "opts": [
+              "Үгүй, молекул үүснэ",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Электрон шилжихгүй, дундаа эзэмшинэ."
+          },
+          {
+            "q": "Устөрөгчийн молекул (H₂) ямар бүтэцтэй болж тогтворжих вэ?",
+            "opts": [
+              "8 электронт",
+              "Гели шиг 2 электронт дуплет бүтэцтэй"
+            ],
+            "correct": 1,
+            "explain": "1-р давхраа 2 электроноор дүүрнэ."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "9.2.2.1",
+        "type": "fill",
+        "text": "3. [9.2.2.1 • Нөхөх] Металлын холбооны бүтцийг гүйцээнэ үү.",
+        "segments": [
+          "1) Металлын талст оронт торын зангилаан дээр эерэг цэнэгтэй ",
+          {
+            "blankId": 0,
+            "options": [
+              "анионууд",
+              "металлын ионууд (катион)",
+              "саармаг хийн молекул"
+            ],
+            "correct": "металлын ионууд (катион)"
+          },
+          " оршино.<br>2) Тэдгээрийн хооронд чөлөөтэй шилжин хөдлөх ",
+          {
+            "blankId": 1,
+            "options": [
+              "протоны бөөгнөрөл",
+              "электроны далай (чөлөөт электрон)",
+              "нейтроны урсгал"
+            ],
+            "correct": "электроны далай (чөлөөт электрон)"
+          },
+          " байрлана.<br>3) Иймд зэс (Cu), төмөр (Fe) зэрэг металлууд ",
+          {
+            "blankId": 2,
+            "options": [
+              "цахилгаан ба дулааныг сайн дамжуулдаг",
+              "огт дамжуулдаггүй",
+              "хэврэг бутардаг"
+            ],
+            "correct": "цахилгаан ба дулааныг сайн дамжуулдаг"
+          },
+          "."
+        ],
+        "explain": "Металлын катионууд ба тэдгээрийг хүрээлсэн чөлөөтэй хөдлөх электрон далай хоорондын таталцлаар металлын холбоо үүснэ.",
+        "inlineTheory": {
+          "title": "Металлын холбоо",
+          "content": "<b>Эерэг катионууд + Чөлөөт электроны далай</b> → Цахилгаан дамжуулна, давтагдаж сунана."
+        },
+        "remediation": [
+          {
+            "q": "Металлууд яагаад хатуу төлөвтөө цахилгаан сайн дамжуулдаг вэ?",
+            "opts": [
+              "Чөлөөтэй хөдөлж чадах электроны далайтай тул",
+              "Усанд уусдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Чөлөөт электрон гүйдэл зөөнө."
+          },
+          {
+            "q": "Металлыг алхаар цохиход яагаад хагарч бутардаггүй вэ?",
+            "opts": [
+              "Ионуудын үе гулсахад электрон далай холбоог хадгалж үлддэг тул",
+              "Ионгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Давтагдах, сунах шинж."
+          },
+          {
+            "q": "NaCl давс хатуу төлөвтөө металлын холбоотой юу?",
+            "opts": [
+              "Үгүй, ионы холбоотой",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Металл + металл биш = ионы."
+          },
+          {
+            "q": "Металл доторх цэнэг зөөгч нь юу вэ?",
+            "opts": [
+              "Нейтрон",
+              "Чөлөөт электрон"
+            ],
+            "correct": 1,
+            "explain": "Хөдөлгөөнт электронууд."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "9.2.2.1",
+        "type": "match",
+        "text": "4. [9.2.2.1 • Харгалзуулах] 4 бодисыг тэдгээрийн химийн холбооны төрөлтэй харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Калийн бромид (KBr)",
+            "right": "Ионы холбоо (Металл K + Металл биш Br)"
+          },
+          {
+            "left": "Нүүрсхүчлийн хий (CO₂)",
+            "right": "Ковалентын холбоо (Металл биш C + O)"
+          },
+          {
+            "left": "Хөнгөнцагаан утас (Al)",
+            "right": "Металлын холбоо (Al³⁺ ба электрон далай)"
+          },
+          {
+            "left": "Хүчилтөрөгчийн хий (O₂)",
+            "right": "Ковалентын холбоо (Дундын 2 хос электрон)"
+          }
+        ],
+        "explain": "Атомын бүтэц (металл эсвэл металл биш)-ээр нь химийн холбоог шууд ялган таньж болно.",
+        "inlineTheory": {
+          "title": "Холбоо таних хурдан жор",
+          "content": "• Металл + Металл биш = <b>Ион</b><br>• Металл биш + Металл биш = <b>Ковалент</b><br>• Металл дангаараа = <b>Металл</b>"
+        },
+        "remediation": [
+          {
+            "q": "MgO (Магнийн оксид) ямар холбоотой вэ?",
+            "opts": [
+              "Ионы холбоо",
+              "Ковалент холбоо"
+            ],
+            "correct": 0,
+            "explain": "Mg (металл) + O (металл биш)."
+          },
+          {
+            "q": "NH₃ (Аммиак) ямар холбоотой вэ?",
+            "opts": [
+              "Ковалентын холбоо",
+              "Ионы холбоо"
+            ],
+            "correct": 0,
+            "explain": "N + H хоёулаа металл биш."
+          },
+          {
+            "q": "Цэвэр алт (Au) ямар холбоотой вэ?",
+            "opts": [
+              "Ионы холбоо",
+              "Металлын холбоо"
+            ],
+            "correct": 1,
+            "explain": "Металл дангаараа."
+          },
+          {
+            "q": "CH₄ (Метан) ямар холбоотой вэ?",
+            "opts": [
+              "Ковалентын холбоо",
+              "Металлын холбоо"
+            ],
+            "correct": 0,
+            "explain": "C + H хоёулаа металл биш."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "9.2.2.2",
+        "type": "match",
+        "text": "5. [9.2.2.2 • Харгалзуулах] Хатуу бодисын 4 талст оронт торын төрлийг зангилаан дээрх жижиг хэсэгтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Ионы талст оронт тор (NaCl)",
+            "right": "Эерэг ба сөрөг цэнэгтэй ионууд"
+          },
+          {
+            "left": "Атомын талст оронт тор (Алмаз)",
+            "right": "Ковалент холбоогоор холбогдсон атомууд"
+          },
+          {
+            "left": "Молекулын талст оронт тор (Мөс, I₂)",
+            "right": "Бие даасан саармаг молекулууд"
+          },
+          {
+            "left": "Металлын талст оронт тор (Fe, Cu)",
+            "right": "Металлын катионууд ба чөлөөт электрон далай"
+          }
+        ],
+        "explain": "Талст оронт торын зангилаанд ямар жижиг хэсэг байрласнаас тухайн бодисын физик шинж чанар шууд хамаардаг.",
+        "inlineTheory": {
+          "title": "4 талст оронт тор",
+          "content": "• <b>Ионы:</b> Ионууд<br>• <b>Атомын:</b> Атомууд<br>• <b>Молекулын:</b> Молекулууд<br>• <b>Металлын:</b> Ион + e⁻ далай"
+        },
+        "remediation": [
+          {
+            "q": "Хуурай мөс (хатуу CO₂) ямар талст оронт тортой вэ?",
+            "opts": [
+              "Молекулын талст тор",
+              "Ионы талст тор"
+            ],
+            "correct": 0,
+            "explain": "CO₂ бол бие даасан молекул."
+          },
+          {
+            "q": "Элс буюу кварц (SiO₂) маш хатуу, 1700 °C-т хайлдаг нь ямар тортойг заах вэ?",
+            "opts": [
+              "Молекулын тор",
+              "Атомын талст тор"
+            ],
+            "correct": 1,
+            "explain": "Si ба O атомууд бат бөх ковалент тороор холбогдсон."
+          },
+          {
+            "q": "Иодын талст (I₂) халаахад амархан ууршдаг нь ямар тортой вэ?",
+            "opts": [
+              "Молекулын талст тор (сул молекул хоорондын хүчтэй)",
+              "Атомын тор"
+            ],
+            "correct": 0,
+            "explain": "Молекулын тор хайлах, уурших цэг бага."
+          },
+          {
+            "q": "Калийн иодид (KI)-ын зангилаан дээр юу орших вэ?",
+            "opts": [
+              "K ба I молекулууд",
+              "K⁺ ба I⁻ ионууд"
+            ],
+            "correct": 1,
+            "explain": "Ионы тор."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "6. [9.2.2.2 • Сонгох] Дараах бодисуудын аль нь МОЛЕКУЛЫН талст оронт тортой тул тасалгааны температурт хий эсвэл хялбар хайлдаг шингэн/хатуу төлөвт оршдог вэ?",
+        "options": [
+          "Нүүрсхүчлийн хий (CO₂) ба Мөс (H₂O)",
+          "Хоолны давс (NaCl)",
+          "Алмаз (C)",
+          "Зэс (Cu)"
+        ],
+        "correct": 0,
+        "explain": "Молекулын талст оронт торонд молекулуудын хооронд сул таталцах хүч үйлчилдэг тул хайлах, буцлах температур маш бага байдаг.",
+        "inlineTheory": {
+          "title": "Молекулын торын онцлог",
+          "content": "Молекул дотроо хүчтэй ковалент холбоотой ч, <b>молекул хоорондын хүч сул</b> тул амархан хайлж ууршина!"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад ус (H₂O) 0 °C-т хайлдаг хэрнээ давс (NaCl) 801 °C-т хайлдаг вэ?",
+            "opts": [
+              "Ус хөнгөн тул",
+              "Ус молекулын сул тортой, харин NaCl хүчтэй ионы тортой тул"
+            ],
+            "correct": 1,
+            "explain": "Ионы таталцал молекул хоорондын хүчнээс хамаагүй хүчтэй."
+          },
+          {
+            "q": "Метан (CH₄) -161 °C-т буцалдаг нь ямар бүтэцтэйг харуулж байна вэ?",
+            "opts": [
+              "Молекулын бүтэц (жижиг, сул таталцалтай молекул)",
+              "Атомын тор"
+            ],
+            "correct": 0,
+            "explain": "Буцлах цэг бага = молекулын бүтэц."
+          },
+          {
+            "q": "Хүчилтөрөгч (O₂) хий төлөвт орших нь ямар холбоо ба бүтэцтэй вэ?",
+            "opts": [
+              "Ковалент холбоотой, энгийн молекул",
+              "Ионы тор"
+            ],
+            "correct": 0,
+            "explain": "Энгийн молекул."
+          },
+          {
+            "q": "Молекулын бүтэцтэй бодис цэвэр уусмалдаа цахилгаан дамжуулах уу (жишээ нь сахар)?",
+            "opts": [
+              "Тийм",
+              "Үгүй, саармаг молекул тул цэнэг зөөх ион/электронгүй"
+            ],
+            "correct": 1,
+            "explain": "Цэнэг зөөгч байхгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "7. [9.2.2.2 • Сонгох] Үнэт эдлэл ба шил зүсэгч багажинд АЛМАЗЫГ ашигладаг бол харандааны гол хийхэд БАЛ ЧУЛУУ (графит)-г ашигладаг. Хоёулаа цэвэр нүүрстөрөгч (C) мөртлөө шинж чанар нь эрс өөр байгаагийн шалтгаан юу вэ?",
+        "options": [
+          "Атомуудын холбогдох орон зайн бүтэц ба талст торын зохион байгуулалт өөр учраас",
+          "Тэдгээрийн атомын протон өөр учраас",
+          "Бал чулуу ионы холбоотой учраас",
+          "Алмаз металлаас тогтдог учраас"
+        ],
+        "correct": 0,
+        "explain": "Алмаз 3 хэмжээст пирамид (4 холбоо) бүтэцтэй тул маш хатуу, бал чулуу давхарласан үе (3 холбоо) бүтэцтэй тул зөөлөн, гулсамтгай.",
+        "inlineTheory": {
+          "title": "Карбоны аллотропи",
+          "content": "Нэг элементийн өөр бүтэцтэй энгийн бодисуудыг <b>аллотропи</b> гэнэ: Алмаз (хатуу) vs Бал чулуу (зөөлөн, гүйдэл дамжуулна)."
+        },
+        "remediation": [
+          {
+            "q": "Алмаз ба бал чулуу хоёр ижилхэн нүүрстөрөгчөөс (C) тогтдог уу?",
+            "opts": [
+              "Тийм, хоёулаа цэвэр нүүрстөрөгч",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Шатвал хоёулаа зөвхөн CO₂ үүсгэнэ."
+          },
+          {
+            "q": "Харандааны үзүүр цаасан дээр мөр үлдээдэг нь бал чулууны ямар шинж вэ?",
+            "opts": [
+              "Үе хоорондын хүч сул тул амархан хуурч гулсдаг",
+              "Хайлдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Давхаргууд гулсана."
+          },
+          {
+            "q": "Шил зүсэгч, өрмийн хошуунд яагаад алмаз хэрэглэдэг вэ?",
+            "opts": [
+              "Зөөлөн тул",
+              "Байгаль дээрх хамгийн хатуу эрдэс тул"
+            ],
+            "correct": 1,
+            "explain": "Бүх атом 4 бат бөх ковалент холбоотой."
+          },
+          {
+            "q": "Зай (батарей)-ны электродод бал чулууг ашигладаг нь ямар шинжтэй нь холбоотой вэ?",
+            "opts": [
+              "Тунгалаг тул",
+              "Цахилгаан сайн дамжуулдаг"
+            ],
+            "correct": 1,
+            "explain": "Чөлөөт электронтой."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "8. [9.2.2.2 • Сонгох] Хоолны давс (NaCl)-ны талстыг алхаар цохиход яагаад металл шиг сунахгүй, харин ХАГАРЧ БУТАРДАГ (хэврэг) вэ?",
+        "options": [
+          "Үе гулсахад ижил цэнэгтэй ионууд (+ ба +, - ба -) харалдаа ирж хүчтэй түлхэлцдэг тул",
+          "Давс шингэн төлөвтэй тул",
+          "Давс молекулын тортой тул",
+          "Давсанд чөлөөт электрон далай байдаг тул"
+        ],
+        "correct": 0,
+        "explain": "Ионы талст оронт тор нь + ба - ээлжилсэн байна. Цохиход үе шилжиж +/+ болон -/- давхцвал түлхэлцээд хагардаг.",
+        "inlineTheory": {
+          "title": "Ионы талст яагаад хэврэг вэ?",
+          "content": "<b>+ − + −</b> гулсаад <b>+ − + −</b> дээр <b>− + − +</b> ирэх биш <b>+ − + −</b> дор <b>+ − + −</b> ирвэл түлхэлцэж хагарна!"
+        },
+        "remediation": [
+          {
+            "q": "Эсрэг цэнэгүүд (+ ба -) яадаг вэ?",
+            "opts": [
+              "Таталцана",
+              "Түлхэлцэнэ"
+            ],
+            "correct": 0,
+            "explain": "Эсрэг цэнэг таталцана."
+          },
+          {
+            "q": "Ижил цэнэгүүд (+ ба +, - ба -) харалдаа ирвэл яах вэ?",
+            "opts": [
+              "Хүчтэй түлхэлцэж талст хагарна",
+              "Наалдана"
+            ],
+            "correct": 0,
+            "explain": "Хэврэг чанарын шалтгаан."
+          },
+          {
+            "q": "Металл яагаад хэврэг биш давтагддаг вэ?",
+            "opts": [
+              "Цэнэггүй тул",
+              "Чөлөөт электрон далай ионуудыг барьж өгдөг тул"
+            ],
+            "correct": 1,
+            "explain": "Электрон далай зөөлрүүлэгч үүрэгтэй."
+          },
+          {
+            "q": "Ионы нэгдлүүд ерөнхийдөө ямар төлөвтэй байдаг вэ?",
+            "opts": [
+              "Тасалгаанд хий",
+              "Өндөр хайлах цэгтэй хатуу талст"
+            ],
+            "correct": 1,
+            "explain": "NaCl, MgO, CaCO₃ бүгд хатуу талст."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "9.2.2.3",
+        "type": "fill",
+        "text": "9. [9.2.2.3 • Нөхөх] Валент ба ионы цэнэгт үндэслэн энгийн хоёртын нэгдлүүдийн молекул томьёог зохионо уу.",
+        "segments": [
+          "1) Na⁺ ба Cl⁻ ионуудаас тогтох натрийн хлорид: ",
+          {
+            "blankId": 0,
+            "options": [
+              "NaCl",
+              "Na₂Cl",
+              "NaCl₂"
+            ],
+            "correct": "NaCl"
+          },
+          "<br>2) Mg²⁺ ба O²⁻ ионуудаас тогтох магнийн оксид: ",
+          {
+            "blankId": 1,
+            "options": [
+              "MgO₂",
+              "MgO",
+              "Mg₂O₂"
+            ],
+            "correct": "MgO"
+          },
+          "<br>3) H (I валент) ба O (II валент)-оос тогтох ус: ",
+          {
+            "blankId": 2,
+            "options": [
+              "H₂O₂",
+              "HO₂",
+              "H₂O"
+            ],
+            "correct": "H₂O"
+          }
+        ],
+        "explain": "Нэгдлийн нийт эерэг ба сөрөг цэнэг тэнцүү (0) байх ёстой: Na⁺+Cl⁻ → NaCl; Mg²⁺+O²⁻ → MgO; 2H(I)+O(II) → H₂O.",
+        "inlineTheory": {
+          "title": "Солбих арга (Томьёо зохиох)",
+          "content": "A^x ба B^y-ийн тооны индекс нь цэнэгийг тэнцүүлнэ (хураагдвал хураана: Mg²⁺ ба O²⁻ → <b>MgO</b>)."
+        },
+        "remediation": [
+          {
+            "q": "Калийн ион K⁺ ба фторын ион F⁻ нийлэхэд ямар томьёо гарах вэ?",
+            "opts": [
+              "K₂F",
+              "KF"
+            ],
+            "correct": 1,
+            "explain": "+1 ба -1 тэнцүү."
+          },
+          {
+            "q": "Кальцийн ион Ca²⁺ ба хүчилтөрөгчийн ион O²⁻ ямар томьёо үүсгэх вэ?",
+            "opts": [
+              "Ca₂O₂",
+              "CaO"
+            ],
+            "correct": 1,
+            "explain": "2 ба 2 хураагдаж 1:1 болно."
+          },
+          {
+            "q": "H (I) ба Cl (I) нийлж ямар молекул үүсгэх вэ?",
+            "opts": [
+              "HCl",
+              "H₂Cl"
+            ],
+            "correct": 0,
+            "explain": "1:1 харьцаа."
+          },
+          {
+            "q": "Нэгдлийн томьёонд нийт цэнэгийн нийлбэр хэд байх ёстой вэ?",
+            "opts": [
+              "+1",
+              "Тэг (0 — цахилгаан саармаг)"
+            ],
+            "correct": 1,
+            "explain": "Бүх нэгдэл саармаг байна."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "10. [9.2.2.3 • Сонгох] Кальцийн ион (Ca²⁺) ба Хлорид ион (Cl⁻)-оос тогтох кальцийн хлоридын зөв томьёо аль нь вэ?",
+        "options": [
+          "Ca₂Cl₃",
+          "Ca₂Cl",
+          "CaCl₂",
+          "CaCl"
+        ],
+        "correct": 2,
+        "explain": "Нэг Ca²⁺ (+2) ионы цэнэгийг тэнцүүлэхийн тулд хоёр Cl⁻ (2 × -1 = -2) ион хэрэгтэй тул томьёо CaCl₂ болно.",
+        "inlineTheory": {
+          "title": "Ca²⁺ + Cl⁻ → CaCl₂",
+          "content": "+2 цэнэгийг тэнцүүлэхэд 2 ширхэг -1 хэрэгтэй → <b>CaCl₂</b>."
+        },
+        "remediation": [
+          {
+            "q": "CaCl₂ нэгдлийн 1 томьёоны нэгжид нийт хэдэн ион байна вэ?",
+            "opts": [
+              "3 (1 Ca²⁺ ба 2 Cl⁻)",
+              "2"
+            ],
+            "correct": 0,
+            "explain": "1 + 2 = 3."
+          },
+          {
+            "q": "Магни (Mg²⁺) ба Бром (Br⁻)-оос ямар томьёо үүсэх вэ?",
+            "opts": [
+              "Mg₂Br",
+              "MgBr₂"
+            ],
+            "correct": 1,
+            "explain": "MgBr₂."
+          },
+          {
+            "q": "Натри (Na⁺) ба Хүчилтөрөгч (O²⁻)-өөс ямар томьёо үүсэх вэ?",
+            "opts": [
+              "Na₂O",
+              "NaO₂"
+            ],
+            "correct": 0,
+            "explain": "2 × (+1) + (-2) = 0."
+          },
+          {
+            "q": "Хөнгөнцагаан (Al³⁺) ба Хлор (Cl⁻)-оос ямар томьёо үүсэх вэ?",
+            "opts": [
+              "Al₃Cl",
+              "AlCl₃"
+            ],
+            "correct": 1,
+            "explain": "+3-ыг 3 Cl⁻ тэнцүүлнэ."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "11. [9.2.2.3 • Сонгох] Азот (III валент) ба Устөрөгч (I валент)-өөс тогтох аммиакийн молекулын томьёо аль нь вэ?",
+        "options": [
+          "NH₃",
+          "N₃H",
+          "N₂H₃",
+          "NH"
+        ],
+        "correct": 0,
+        "explain": "Азот 3 валенттай (3 ковалентын холбоо үүсгэнэ), устөрөгч 1 валенттай тул 1 N атом 3 H атомтай холбогдож NH₃ үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Ковалентын валентаар томьёо бичих",
+          "content": "• C: IV валент → CH₄<br>• N: III валент → <b>NH₃</b><br>• O: II валент → H₂O"
+        },
+        "remediation": [
+          {
+            "q": "Нүүрстөрөгч (IV валент) ба устөрөгч (I валент)-ийн нэгдэл метан ямар томьёотой вэ?",
+            "opts": [
+              "C₄H",
+              "CH₄"
+            ],
+            "correct": 1,
+            "explain": "CH₄."
+          },
+          {
+            "q": "Азот (2, 5) яагаад 3 ковалентын холбоо (III валент) үүсгэдэг вэ?",
+            "opts": [
+              "Октет (8) болоход 3 электрон дутуу тул",
+              "5 электрон дутуу тул"
+            ],
+            "correct": 0,
+            "explain": "8 - 5 = 3."
+          },
+          {
+            "q": "Хүхэр (II валент) ба устөрөгч (I валент)-ийн нэгдлийн томьёо аль нь вэ?",
+            "opts": [
+              "HS₂",
+              "H₂S"
+            ],
+            "correct": 1,
+            "explain": "H₂S."
+          },
+          {
+            "q": "CO₂ молекулд нүүрстөрөгчийн валент хэд вэ? (O нь II валент)",
+            "opts": [
+              "IV (хоёр O тус бүр II тул 2×2 = 4)",
+              "II"
+            ],
+            "correct": 0,
+            "explain": "O=C=O бүтэц."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "9.2.2.3",
+        "type": "match",
+        "text": "12. [9.2.2.3 • Харгалзуулах] 4 химийн нэгдлийн нэр ба молекул (ионы) томьёог зөв харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Натрийн оксид",
+            "right": "Na₂O"
+          },
+          {
+            "left": "Кальцийн фторид",
+            "right": "CaF₂"
+          },
+          {
+            "left": "Хөнгөнцагааны оксид",
+            "right": "Al₂O₃"
+          },
+          {
+            "left": "Нүүрстөрөгчийн тетрахлорид (C=IV, Cl=I)",
+            "right": "CCl₄"
+          }
+        ],
+        "explain": "Al³⁺ ба O²⁻-ийн ХБЕХ нь 6 тул 2 Al ба 3 O орж Al₂O₃ болно.",
+        "inlineTheory": {
+          "title": "Al₂O₃ жишээ",
+          "content": "Al³⁺ (×2 = +6) + O²⁻ (×3 = -6) = 0 → <b>Al₂O₃</b>."
+        },
+        "remediation": [
+          {
+            "q": "Al₂O₃ томьёонд Al ба O-ийн цэнэгийн нийлбэр хэд вэ?",
+            "opts": [
+              "+5",
+              "2×(+3) + 3×(-2) = 0"
+            ],
+            "correct": 1,
+            "explain": "+6 - 6 = 0."
+          },
+          {
+            "q": "Li⁺ ба N³⁻-оос тогтох литийн нитридийн томьёо юу вэ?",
+            "opts": [
+              "LiN₃",
+              "Li₃N"
+            ],
+            "correct": 1,
+            "explain": "3 Li⁺ нь 1 N³⁻-ийг тэнцүүлнэ."
+          },
+          {
+            "q": "CCl₄ молекулд нүүрстөрөгч хэдэн хлортой холбогдсон бэ?",
+            "opts": [
+              "1",
+              "4"
+            ],
+            "correct": 1,
+            "explain": "Тетра = 4."
+          },
+          {
+            "q": "CaF₂ нь ямар төрлийн холбоотой вэ?",
+            "opts": [
+              "Металлын холбоо",
+              "Ионы холбоо"
+            ],
+            "correct": 1,
+            "explain": "Металл Ca + металл биш F."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Цэг-Хэрээс диаграмм & Шинж чанар",
+    "title": "II түвшин: Ион ба Ковалент холбооны Цэг-Хэрээс диаграмм, Физик шинж чанар",
+    "criteria": "Шалгуур (9.2.2.1-II, 9.2.2.2-II, 9.2.2.3-II): Цэг-хэрээс диаграммаар ионы ба ковалентын холбоог дүрслэх; Түгээмэл нэгдлийн физик шинжийг тайлбарлах; Оксид/галидын томьёо зохиох.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "1. [9.2.2.1 • Сонгох] Зураг дээрх Цэг-Хэрээс (Dot-and-Cross) диаграммд Натри (2, 8, 1) ба Хлор (2, 8, 7) хоёрын ионы холбоо үүсэхийг харуулжээ. Зөв дүрслэл аль нь вэ?",
+        "svg": "<svg viewBox=\"0 0 360 95\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"20\" y=\"16\" width=\"135\" height=\"64\" rx=\"10\" fill=\"rgba(56,189,248,0.12)\" stroke=\"#38bdf8\"/>\n                  <text x=\"87\" y=\"42\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"13\" font-weight=\"bold\">[Na]⁺ (2, 8)</text>\n                  <text x=\"87\" y=\"62\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9\">1 e⁻ өгсөн</text>\n                  <text x=\"180\" y=\"52\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"14\" font-weight=\"bold\">⚡</text>\n                  <rect x=\"205\" y=\"16\" width=\"135\" height=\"64\" rx=\"10\" fill=\"rgba(244,63,94,0.12)\" stroke=\"#fb7185\"/>\n                  <text x=\"272\" y=\"42\" text-anchor=\"middle\" fill=\"#fda4af\" font-size=\"13\" font-weight=\"bold\">[Cl ::::×]⁻ (2, 8, 8)</text>\n                  <text x=\"272\" y=\"62\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9\">Na-ийн 1×-г авсан</text>\n                </svg>",
+        "options": [
+          "Хоёулаа электроноо дундаа хувааж молекул үүсгэнэ",
+          "Хлор 7 электроноо Натрид өгнө",
+          "Натри гадаад 1 электроноо (×) Хлорын гадаад давхраанд бүрэн шилжүүлж, дөрвөлжин хаалтанд [Na]⁺ ба [Cl]⁻ ион үүсгэнэ",
+          "Зөвхөн гадаад давхраанд 7 электрон хэвээр үлдэнэ"
+        ],
+        "correct": 2,
+        "explain": "Ионы холбооны цэг-хэрээс диаграммд электрон бүрэн шилжиж, ион бүрийг дөрвөлжин хаалт [ ] болон баруун дээд цэнэгээр нь дүрсэлдэг.",
+        "inlineTheory": {
+          "title": "Ионы холбооны Цэг-Хэрээс дүрэм",
+          "content": "1. Металл гадаад e⁻-оо бүрэн өгнө (<b>[Металл]⁺</b>)<br>2. Металл биш авч 8 болно (<b>[Металл биш (7 цэг + 1 хэрээс)]⁻</b>)"
+        },
+        "remediation": [
+          {
+            "q": "Цэг-хэрээс диаграммд «цэг (•)» ба «хэрээс (×)» яагаад өөр тэмдгээр зурдаг вэ?",
+            "opts": [
+              "Аль электрон аль атомаас ирснийг ялгаж харагдуулахын тулд",
+              "Электроны төрөл өөр тул"
+            ],
+            "correct": 0,
+            "explain": "Хэрэгцээтэй харагдах ялгалт."
+          },
+          {
+            "q": "MgO-ийн цэг-хэрээс диаграммд Mg хэдэн электроноо O-д шилжүүлэх вэ?",
+            "opts": [
+              "1 электрон",
+              "2 электрон → [Mg]²⁺ ба [O]²⁻"
+            ],
+            "correct": 1,
+            "explain": "Mg(2,8,2) + O(2,6)."
+          },
+          {
+            "q": "Ионы диаграммд дөрвөлжин хаалт [ ] яагаад тавьдаг вэ?",
+            "opts": [
+              "Гоё харагдахын тулд",
+              "Ионы нийт цэнэгийг тэмдэглэхийн тулд"
+            ],
+            "correct": 1,
+            "explain": "Бүх электрон нийлээд цэнэг үүсгэсэн."
+          },
+          {
+            "q": "CaCl₂-д 1 кальци хэдэн хлорт электрон өгөх вэ?",
+            "opts": [
+              "2 хлорт тус бүр 1 электрон (нийт 2 e⁻)",
+              "1 хлорт"
+            ],
+            "correct": 0,
+            "explain": "Ca(2,8,8,2) нь 2 Cl-д тус бүр 1-ийг өгнө."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "2. [9.2.2.1 • Сонгох] Усны молекул (H₂O)-ын ковалент холбооны цэг-хэрээс диаграммд хүчилтөрөгчийн атомыг тойрон хэдэн ХОЛБООНЫ ХОС (shared pair) ба хэдэн ЧӨЛӨӨТ ХОС (lone pair) электрон байдаг вэ?",
+        "svg": "<svg viewBox=\"0 0 240 95\" class=\"w-60 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <circle cx=\"120\" cy=\"48\" r=\"24\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/>\n                  <circle cx=\"92\" cy=\"48\" r=\"14\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/>\n                  <circle cx=\"148\" cy=\"48\" r=\"14\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/>\n                  <text x=\"120\" y=\"52\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"11\" font-weight=\"bold\">O</text>\n                  <text x=\"86\" y=\"52\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"10\" font-weight=\"bold\">H</text>\n                  <text x=\"154\" y=\"52\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"10\" font-weight=\"bold\">H</text>\n                  <text x=\"103\" y=\"48\" fill=\"#ffffff\" font-size=\"9\">•×</text>\n                  <text x=\"132\" y=\"48\" fill=\"#ffffff\" font-size=\"9\">•×</text>\n                  <text x=\"120\" y=\"29\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"9\">••</text>\n                  <text x=\"120\" y=\"72\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"9\">••</text>\n                </svg>",
+        "options": [
+          "2 холбооны хос (O–H тус бүр 1 хос) ба 2 чөлөөт хос (нийт 8 электрон)",
+          "4 холбооны хос ба 0 чөлөөт хос",
+          "Зөвхөн 2 электрон",
+          "1 холбооны хос ба 3 чөлөөт хос"
+        ],
+        "correct": 0,
+        "explain": "Хүчилтөрөгч гаднаа 6 электронтой: 2 нь 2 устөрөгчтэй тус бүр 1 хос (O–H) үүсгэж, үлдсэн 4 электрон нь 2 чөлөөт хос болж үлдэнэ.",
+        "inlineTheory": {
+          "title": "H₂O ба HCl-ийн цэг-хэрээс",
+          "content": "• <b>HCl:</b> 1 холбооны хос + Cl дээр 3 чөлөөт хос<br>• <b>H₂O:</b> 2 холбооны хос + O дээр 2 чөлөөт хос"
+        },
+        "remediation": [
+          {
+            "q": "H₂O-д устөрөгч тус бүр хэдэн электроноор тогтворжсон бэ?",
+            "opts": [
+              "2 электрон (дуплет)",
+              "8 электрон"
+            ],
+            "correct": 0,
+            "explain": "1-р давхраа 2 e⁻-оор дүүрнэ."
+          },
+          {
+            "q": "Хүчилтөрөгч нийт хэдэн электронтой харагдаж байна вэ (дундын + чөлөөт)?",
+            "opts": [
+              "8 электрон (октет)",
+              "6 электрон"
+            ],
+            "correct": 0,
+            "explain": "4 + 4 = 8."
+          },
+          {
+            "q": "HCl молекулд хэдэн холбооны хос электрон байгаа вэ?",
+            "opts": [
+              "2 хос",
+              "1 хос (дан холбоо H–Cl)"
+            ],
+            "correct": 1,
+            "explain": "1 дан холбоо."
+          },
+          {
+            "q": "Ковалент диаграммд тойргууд яагаад огтлолцдог вэ?",
+            "opts": [
+              "Андуурч зурсан",
+              "Дундын электрон хосыг харуулахын тулд"
+            ],
+            "correct": 1,
+            "explain": "Огтлолцлын бүсэд дундын хос байна."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "9.2.2.1",
+        "type": "fill",
+        "text": "3. [9.2.2.1 • Нөхөх] Энгийн молекулуудын (H₂, Cl₂, O₂, N₂) ковалент холбооны тоог нөхнө үү.",
+        "segments": [
+          "1) H₂ ба Cl₂ нь тус бүр ",
+          {
+            "blankId": 0,
+            "options": [
+              "2 хос (давхар холбоо)",
+              "3 хос",
+              "1 хос (дан холбоо)"
+            ],
+            "correct": "1 хос (дан холбоо)"
+          },
+          " үүсгэнэ.<br>2) Хүчилтөрөгчийн молекул (O₂, тус бүр 2 e⁻ дутуу) нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "3 хос",
+              "1 хос",
+              "2 хос (давхар холбоо O=O)"
+            ],
+            "correct": "2 хос (давхар холбоо O=O)"
+          },
+          " үүсгэнэ.<br>3) Азотын молекул (N₂, тус бүр 3 e⁻ дутуу) нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "2 хос",
+              "1 хос",
+              "3 хос (гурвалсан холбоо N≡N)"
+            ],
+            "correct": "3 хос (гурвалсан холбоо N≡N)"
+          },
+          " үүсгэдэг тул маш бат бөх, идэвхгүй."
+        ],
+        "explain": "Атом октет болоход хэдэн электрон дутуу байна, төдий чинээ тооны дундын хос (холбоо) үүсгэнэ: H/Cl=1, O=2, N=3.",
+        "inlineTheory": {
+          "title": "Дан, Давхар, Гурвалсан холбоо",
+          "content": "• <b>H–H, Cl–Cl:</b> 1 хос<br>• <b>O=O:</b> 2 хос (4 e⁻)<br>• <b>N≡N:</b> 3 хос (6 e⁻)"
+        },
+        "remediation": [
+          {
+            "q": "O=O молекулд дундын бүсэд нийт хэдэн электрон байгаа вэ?",
+            "opts": [
+              "4 электрон (2 хос)",
+              "2 электрон"
+            ],
+            "correct": 0,
+            "explain": "1 хос = 2 e⁻, 2 хос = 4 e⁻."
+          },
+          {
+            "q": "Яагаад агаарын 78%-ийг эзэлдэг азот (N₂) урвалд ордоггүй идэвхгүй байдаг вэ?",
+            "opts": [
+              "Нейтронгүй тул",
+              "N≡N гурвалсан холбоог таслахад маш их энерги шаардагддаг тул"
+            ],
+            "correct": 1,
+            "explain": "Гурвалсан холбоо маш бат бөх."
+          },
+          {
+            "q": "CO₂ молекулд нүүрстөрөгч ба хүчилтөрөгч бүрийн хооронд ямар холбоо байх вэ?",
+            "opts": [
+              "Давхар ковалент холбоо (O=C=O)",
+              "Ионы холбоо"
+            ],
+            "correct": 0,
+            "explain": "C 4 холбоо, O бүр 2 холбоо."
+          },
+          {
+            "q": "Cl₂ молекулд хлор бүрд хэдэн чөлөөт хос (холбоонд ороогүй) үлдэх вэ?",
+            "opts": [
+              "3 хос (6 электрон)",
+              "1 хос"
+            ],
+            "correct": 0,
+            "explain": "7 - 1 = 6 электрон (3 хос)."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "4. [9.2.2.1 • Сонгох] Металл эдлэлүүд (зэс, хөнгөнцагаан) давтагдаж нимгэн хавтгай болдог (malleable), сунаж утас болдог (ductile) нь тэдгээрийн ямар бүтэцтэй холбоотой вэ?",
+        "options": [
+          "Металл ионууд цэнэггүй байдаг",
+          "Металл дотор сул молекулын тор байдаг",
+          "Эерэг ионуудын давхарга гулсаж шилжихэд чөлөөт электрон далай тэднийг салгаж түлхэлцүүлэлгүй барьж үлддэг",
+          "Атомууд ковалент холбоогоор хатуу бэхлэгдсэн"
+        ],
+        "correct": 2,
+        "explain": "Ионы талст шиг эсрэг цэнэг давхцаж хагарахгүй — учир нь хөдөлгөөнт электрон далай шинэ байрлалд ч катионуудыг татаж холбодог.",
+        "inlineTheory": {
+          "title": "Металлын пластик шинж",
+          "content": "<b>Электроны далай</b> нь металл ионуудын хоорондох уян цавуу шиг үйлчилдэг."
+        },
+        "remediation": [
+          {
+            "q": "Алтыг хэдхэн микрон зузаантай ялтас болтол давтаж болдог нь аль холбооны ач вэ?",
+            "opts": [
+              "Ионы холбоо",
+              "Металлын холбоо"
+            ],
+            "correct": 1,
+            "explain": "Металлын холбоо хагардаггүй."
+          },
+          {
+            "q": "Цахилгаан утас хийхэд зэс, хөнгөнцагааныг ашигладаг шалтгаан юу вэ?",
+            "opts": [
+              "Уян сунах чадвартай бөгөөд чөлөөт электроноор гүйдэл сайн дамжуулдаг",
+              "Зэвэрдэггүй хий тул"
+            ],
+            "correct": 0,
+            "explain": "Сунамтгай + дамжуулагч."
+          },
+          {
+            "q": "Металлууд гялалзсан өнгөтэй байдаг нь юутай холбоотой вэ?",
+            "opts": [
+              "Ус шингээдэг тул",
+              "Чөлөөт электронууд гэрлийг ойлгодог тул"
+            ],
+            "correct": 1,
+            "explain": "Металлын гялга."
+          },
+          {
+            "q": "Хайлсан металл цахилгаан дамжуулах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хатуу болон шингэн аль ч төлөвтөө дамжуулна"
+            ],
+            "correct": 1,
+            "explain": "Чөлөөт электронууд хэвээр байна."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "5. [9.2.2.2 • Сонгох] Хүснэгт дэх 4 үл мэдэгдэх бодисын физик шинжийг харьцуулаад АЛЬ нь ИОНЫ НЭГДЭЛ болохыг тодорхойлно уу.",
+        "svg": "<div class=\"overflow-x-auto\"><table class=\"w-full text-xs text-center border border-slate-300 rounded-lg bg-white\">\n                  <tr class=\"bg-slate-800 text-white\"><th class=\"p-1.5\">Бодис</th><th>Хайлах цэг</th><th>Хатуу төлөвт дамжуулах</th><th>Хайлмал/уусмалд дамжуулах</th></tr>\n                  <tr><td class=\"p-1.5 font-bold\">А</td><td>-182 °C</td><td>Үгүй</td><td>Үгүй</td></tr>\n                  <tr class=\"bg-sky-50\"><td class=\"p-1.5 font-bold\">Б</td><td>801 °C</td><td>Үгүй</td><td class=\"font-bold text-emerald-700\">Тийм (Сайн)</td></tr>\n                  <tr><td class=\"p-1.5 font-bold\">В</td><td>1085 °C</td><td class=\"font-bold text-emerald-700\">Тийм</td><td>Тийм</td></tr>\n                  <tr><td class=\"p-1.5 font-bold\">Г</td><td>3550 °C</td><td>Үгүй</td><td>Үгүй (Уусаагүй)</td></tr>\n                </table></div>",
+        "options": [
+          "Б бодис (Өндөр хайлах цэгтэй, хатууд дамжуулахгүй ч хайлмал/уусмалд чөлөөт ионоор дамжуулдаг)",
+          "А бодис (Молекулын бүтэцтэй)",
+          "В бодис (Металл)",
+          "Г бодис (Атомын талст тор)"
+        ],
+        "correct": 0,
+        "explain": "Ионы нэгдэл хатуу үед ионууд хөдөлж чадахгүй тул дамжуулахгүй, харин хайлуулах эсвэл усанд уусгахад ионууд чөлөөлөгдөж цахилгаан дамжуулдаг.",
+        "inlineTheory": {
+          "title": "Хүснэгтээр таних түлхүүр",
+          "content": "• Хатууд Үгүй + Хайлмал/Уусмалд Тийм = <b>Ион (Б)</b><br>• Хатууд Тийм = <b>Металл (В)</b><br>• Бага T + Дамжуулахгүй = <b>Молекул (А)</b><br>• Маш өндөр T + Дамжуулахгүй = <b>Атомын тор (Г)</b>"
+        },
+        "remediation": [
+          {
+            "q": "Хүснэгтийн А бодис (-182 °C) ямар бүтэцтэй вэ?",
+            "opts": [
+              "Ионы",
+              "Молекулын (жишээ нь метан CH₄)"
+            ],
+            "correct": 1,
+            "explain": "Маш бага хайлах цэг."
+          },
+          {
+            "q": "В бодис (1085 °C, хатууд дамжуулна) ямар төрлийн бодис вэ?",
+            "opts": [
+              "Металл (жишээ нь зэс)",
+              "Ионы давс"
+            ],
+            "correct": 0,
+            "explain": "Хатуу төлөвт дамжуулна."
+          },
+          {
+            "q": "Г бодис (3550 °C, дамжуулахгүй) ямар бодис байж болох вэ?",
+            "opts": [
+              "Ус",
+              "Алмаз эсвэл Кварц (Атомын тор)"
+            ],
+            "correct": 1,
+            "explain": "Маш өндөр хайлах цэг, тусгаарлагч."
+          },
+          {
+            "q": "Яагаад хуурай давс (NaCl) хатууд цахилгаан дамжуулдаггүй вэ?",
+            "opts": [
+              "Ионууд талст торонд бэхлэгдэж хөдөлж чадахгүй тул",
+              "Ион байхгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Хөдөлгөөнт цэнэг зөөгч шаардлагатай."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "9.2.2.2",
+        "type": "fill",
+        "text": "6. [9.2.2.2 • Нөхөх] Түгээмэл бодисуудын физик шинжийн ялгааг талст оронт тортой нь холбон нөхнө үү.",
+        "segments": [
+          "1) NaCl нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "амархан ууршдаг",
+              "туйлт усны молекулд татагдаж уусдаг",
+              "огт уусдаггүй"
+            ],
+            "correct": "туйлт усны молекулд татагдаж уусдаг"
+          },
+          " тул усан уусмал нь цахилгаан дамжуулна.<br>2) Элсэн чихэр (C₁₂H₂₂O₁₁) усанд уусдаг ч ",
+          {
+            "blankId": 1,
+            "options": [
+              "металл",
+              "ионы нэгдэл",
+              "ион үүсгэдэггүй саармаг молекул"
+            ],
+            "correct": "ион үүсгэдэггүй саармаг молекул"
+          },
+          " учраас уусмал нь цахилгаан дамжуулахгүй.<br>3) Иод (I₂) ба лаа нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "металлын тортой",
+              "атомын талст тортой",
+              "молекулын талст тортой"
+            ],
+            "correct": "молекулын талст тортой"
+          },
+          " тул бага температурт хайлж ууршина."
+        ],
+        "explain": "Давсны уусмал чөлөөт Na⁺, Cl⁻ ионуудтай тул гүйдэл дамжуулдаг бол сахарын уусмал зөвхөн саармаг молекултай тул дамжуулахгүй.",
+        "inlineTheory": {
+          "title": "Электролит vs Электролит биш",
+          "content": "Усанд уусаад <b>ионд задардаг</b> (NaCl, HCl) → дамжуулна.<br>Саармаг <b>молекулаараа уусдаг</b> (сахар, спирт) → дамжуулахгүй."
+        },
+        "remediation": [
+          {
+            "q": "Нэрмэл цэвэр ус (H₂O) цахилгаан сайн дамжуулдаг уу?",
+            "opts": [
+              "Тийм, металл шиг дамжуулна",
+              "Үгүй, цэвэр ус маш муу дамжуулагч (давс холилдвол сайн дамжуулна)"
+            ],
+            "correct": 1,
+            "explain": "Цэвэр усанд ион бараг байхгүй."
+          },
+          {
+            "q": "Сахарыг халаахад ~186 °C-т амархан хайлж карамель болдог нь ямар бүтэцтэйг харуулдаг вэ?",
+            "opts": [
+              "Молекулын бүтэц",
+              "Атомын тор"
+            ],
+            "correct": 0,
+            "explain": "Хайлах цэг бага."
+          },
+          {
+            "q": "Хүнсний давс усанд уусахад усны молекулууд Na⁺, Cl⁻-ийг хүрээлж салгаж авдаг уу?",
+            "opts": [
+              "Тийм (гидратаци)",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Туйлт ус ионыг салгана."
+          },
+          {
+            "q": "NaCl-ийн 801 °C хайлах цэгийг давж хайлуулбал цахилгаан дамжуулах уу?",
+            "opts": [
+              "Тийм, хайлмалд ионууд чөлөөтэй хөдөлнө",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Хайлмал электролит."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "7. [9.2.2.2 • Сонгох] Хүхэр (S₈) ба Төмөр (Fe)-ийг харьцуулахад Хүхэр нь шар өнгөтэй, хэврэг, 115 °C-т хайлдаг, цахилгаан дамжуулдаггүй бол Төмөр 1538 °C-т хайлж, гүйдэл сайн дамжуулдаг. Яагаад?",
+        "options": [
+          "Хүхэр металлын холбоотой",
+          "Төмөр молекулын тортой",
+          "Хүхэр нь 8 атомт молекулын талст тортой (молекул хоорондын хүч сул); Төмөр нь бат бөх металлын талст тортой (электрон далайтай)",
+          "Хоёулаа ионы тортой"
+        ],
+        "correct": 2,
+        "explain": "S₈ молекулууд хоорондоо сул таталцах тул хэврэг, хайлах цэг бага; харин Fe катионууд электроны далайд бат бөх холбогддог.",
+        "inlineTheory": {
+          "title": "Металл vs Металл бишийн бүтэц",
+          "content": "<b>S₈, P₄, I₂:</b> Молекулын тор (хэврэг, бага хайлах цэг).<br><b>Fe, Cu, Al:</b> Металлын тор (бат бөх, дамжуулагч)."
+        },
+        "remediation": [
+          {
+            "q": "S₈ молекул дотор хүхрийн атомууд хоорондоо ямар холбоогоор холбогддог вэ?",
+            "opts": [
+              "Ковалентын холбоо",
+              "Ионы холбоо"
+            ],
+            "correct": 0,
+            "explain": "Металл биш + металл биш."
+          },
+          {
+            "q": "Хүхрийг хайлуулахад ямар холбоо тасардаг вэ?",
+            "opts": [
+              "S₈ молекулууд хоорондын сул таталцлын хүч",
+              "Атомын цөм"
+            ],
+            "correct": 0,
+            "explain": "Молекул доторх ковалент холбоо хэвээр үлдэнэ."
+          },
+          {
+            "q": "Төмрийн уян хатан, бат бөх шинж ямар холбоотой вэ?",
+            "opts": [
+              "Молекулын холбоо",
+              "Металлын холбоо"
+            ],
+            "correct": 1,
+            "explain": "Металлын тор."
+          },
+          {
+            "q": "Аль нь тасалгааны температурт цахилгаан дамжуулах вэ?",
+            "opts": [
+              "Зөвхөн Хүхэр (S₈)",
+              "Зөвхөн Төмөр (Fe)"
+            ],
+            "correct": 1,
+            "explain": "Хүхэр тусгаарлагч."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "9.2.2.2",
+        "type": "match",
+        "text": "8. [9.2.2.2 • Харгалзуулах] 4 түгээмэл бодисын хэрэглээг түүний бүтэц-шинж чанарын шалтгаантай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Керамик / Шил / Кварц (SiO₂)",
+            "right": "Өндөр температурт тэсвэртэй, хатуу — атомын талст оронт тор"
+          },
+          {
+            "left": "Зэс утас (Cu)",
+            "right": "Цахилгаан дамжуулалт өндөр, сунамтгай — металлын холбоо"
+          },
+          {
+            "left": "Харандааны гол (Бал чулуу)",
+            "right": "Үеүд нь сул татагддаг тул амархан хуурч бичдэг"
+          },
+          {
+            "left": "Хөлдүү хоол хадгалах хуурай мөс (CO₂)",
+            "right": "Сублимацлагдаж амархан хий болдог — молекулын тор"
+          }
+        ],
+        "explain": "Аж үйлдвэр ба өдөр тутмын хэрэглээ бүр бодисын дотоод холбоо, талст тор дээр суурилдаг.",
+        "inlineTheory": {
+          "title": "Бүтэц → Шинж чанар → Хэрэглээ",
+          "content": "Аливаа бодисын хэрэглээ нь түүний химийн холбоо, бүтцийн шууд тусгал юм."
+        },
+        "remediation": [
+          {
+            "q": "SiO₂ (цахиурын диоксид) нь CO₂-той адилхан хий биш, яагаад хатуу элс/чулуу байдаг вэ?",
+            "opts": [
+              "SiO₂ металл тул",
+              "CO₂ нь салангид молекул, харин SiO₂ нь тасралтгүй 3D атомын тортой тул"
+            ],
+            "correct": 1,
+            "explain": "Маш чухал ялгаа: CO₂ (молекул) vs SiO₂ (атомын тор)!"
+          },
+          {
+            "q": "Зэсийг тогоо, уур халаагчинд ашигладаг нь ямар шинжтэй холбоотой вэ?",
+            "opts": [
+              "Дулаан ба цахилгаан сайн дамжуулдаг",
+              "Хурдан ууршдаг"
+            ],
+            "correct": 0,
+            "explain": "Чөлөөт электрон дулаан зөөнө."
+          },
+          {
+            "q": "Хуурай мөс яагаад шингэн шалбааг үлдээхгүйгээр хөргөдөг вэ?",
+            "opts": [
+              "Алмаз шиг хатуу тул",
+              "Ердийн даралтад шууд хий болж сублимацлагддаг тул"
+            ],
+            "correct": 1,
+            "explain": "Молекулын сул тор."
+          },
+          {
+            "q": "Алмаз цахилгаан дамжуулдаг уу?",
+            "opts": [
+              "Үгүй, бүх 4 электрон нь ковалент холбоонд түгжигдсэн тул",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Чөлөөт электронгүй."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "9. [9.2.2.3 • Сонгох] Төмөр (III)-ийн хлорид ба Төмөр (III)-ийн оксидын молекул (томьёоны нэгж) томьёо харгалзан аль нь вэ?",
+        "options": [
+          "FeCl₃ ба Fe₂O₃",
+          "FeCl₃ ба FeO₃",
+          "FeCl₂ ба FeO",
+          "Fe₃Cl ба Fe₃O₂"
+        ],
+        "correct": 0,
+        "explain": "Төмөр (III) нь Fe³⁺ (+3) ион; Cl⁻ (-1) тул FeCl₃; O²⁻ (-2) тул 2 Fe³⁺ ба 3 O²⁻ нийлж Fe₂O₃ үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Ром тоо = Катионы цэнэг",
+          "content": "• Төмөр (II) = <b>Fe²⁺</b> → FeCl₂, FeO<br>• Төмөр (III) = <b>Fe³⁺</b> → <b>FeCl₃, Fe₂O₃</b>"
+        },
+        "remediation": [
+          {
+            "q": "FeO нэгдэл дэх төмрийн цэнэг (валент) хэд вэ?",
+            "opts": [
+              "+2 (Төмөр II)",
+              "+3"
+            ],
+            "correct": 0,
+            "explain": "O²⁻-г тэнцүүлэхэд Fe²⁺ байна."
+          },
+          {
+            "q": "Зэс (II)-ийн оксидын томьёо аль нь вэ?",
+            "opts": [
+              "CuO",
+              "Cu₂O"
+            ],
+            "correct": 0,
+            "explain": "Cu²⁺ ба O²⁻ → CuO."
+          },
+          {
+            "q": "Зэс (I)-ийн оксидын томьёо аль нь вэ?",
+            "opts": [
+              "Cu₂O",
+              "CuO"
+            ],
+            "correct": 0,
+            "explain": "2 Cu⁺ + O²⁻ → Cu₂O."
+          },
+          {
+            "q": "Хром (III)-ийн сульфидын (S²⁻) томьёо юу вэ?",
+            "opts": [
+              "Cr₂S₃",
+              "CrS₃"
+            ],
+            "correct": 0,
+            "explain": "Cr³⁺ ба S²⁻ → Cr₂S₃."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "9.2.2.3",
+        "type": "fill",
+        "text": "10. [9.2.2.3 • Нөхөх] Хүхрийн (IV) ба (VI) оксид, мөн Фосфорын (V) оксидын томьёог зохионо уу (O = II валент).",
+        "segments": [
+          "1) Хүхэр (IV) оксид: ",
+          {
+            "blankId": 0,
+            "options": [
+              "SO₂",
+              "SO₃",
+              "S₂O"
+            ],
+            "correct": "SO₂"
+          },
+          "<br>2) Хүхэр (VI) оксид: ",
+          {
+            "blankId": 1,
+            "options": [
+              "SO₃",
+              "S₂O₆",
+              "SO₂"
+            ],
+            "correct": "SO₃"
+          },
+          "<br>3) Фосфор (V) оксид: ",
+          {
+            "blankId": 2,
+            "options": [
+              "PO₅",
+              "P₂O₅",
+              "P₅O₂"
+            ],
+            "correct": "P₂O₅"
+          }
+        ],
+        "explain": "S(IV) ба O(II) → 4:2 хураагдаж SO₂; S(VI) ба O(II) → 6:2 хураагдаж SO₃; P(V) ба O(II) → P₂O₅.",
+        "inlineTheory": {
+          "title": "Оксидын томьёо (индекс хураах)",
+          "content": "Индексүүд тэгш тоогоор хуваагдвал заавал хураана: S₂O₄ → <b>SO₂</b>; S₂O₆ → <b>SO₃</b>."
+        },
+        "remediation": [
+          {
+            "q": "Азот (IV) оксидын томьёо аль нь вэ?",
+            "opts": [
+              "N₂O₄ (молекулын димер биш, хамгийн энгийн нь NO₂)",
+              "NO₂"
+            ],
+            "correct": 1,
+            "explain": "N(IV) ба O(II) → NO₂."
+          },
+          {
+            "q": "Манган (IV) оксидын томьёо аль нь вэ?",
+            "opts": [
+              "Mn₂O₄",
+              "MnO₂"
+            ],
+            "correct": 1,
+            "explain": "4 ба 2 хураагдана."
+          },
+          {
+            "q": "Хлор (VII) оксидын томьёо аль нь вэ?",
+            "opts": [
+              "ClO₇",
+              "Cl₂O₇"
+            ],
+            "correct": 1,
+            "explain": "7 ба 2 хураагдахгүй тул Cl₂O₇."
+          },
+          {
+            "q": "P₂O₅-ийн 1 молекулд нийт хэдэн атом байна вэ?",
+            "opts": [
+              "5",
+              "7 (2 P + 5 O)"
+            ],
+            "correct": 1,
+            "explain": "2 + 5 = 7."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "11. [9.2.2.3 • Сонгох] Элемент X нь 2-р үе, IIIA бүлэгт; Y нь 2-р үе, VIA бүлэгт оршдог бол X ба Y-ийн үүсгэх нэгдлийн томьёо аль нь вэ?",
+        "options": [
+          "X₂Y₃ (B₂O₃)",
+          "XY₂",
+          "XY",
+          "X₃Y₂"
+        ],
+        "correct": 0,
+        "explain": "IIIA бүлэг → 3 валент/цэнэг (+3); VIA бүлэг → 2 валент/цэнэг (-2). Солбиход X₂Y₃ (Бор оксид B₂O₃) гарна.",
+        "inlineTheory": {
+          "title": "Бүлгээс Томьёо зохиох",
+          "content": "• IA → +1; IIA → +2; IIIA → +3<br>• VA → -3; VIA → -2; VIIA → -1"
+        },
+        "remediation": [
+          {
+            "q": "IIIA бүлгийн элемент гадаад давхраандаа хэдэн электронтой вэ?",
+            "opts": [
+              "5",
+              "3"
+            ],
+            "correct": 1,
+            "explain": "III = 3."
+          },
+          {
+            "q": "VIA бүлгийн элемент октет болоход хэдэн электрон дутуу вэ?",
+            "opts": [
+              "6",
+              "2 (8 - 6 = 2)"
+            ],
+            "correct": 1,
+            "explain": "Валент = 2."
+          },
+          {
+            "q": "Хэрэв IIA бүлгийн X ба VIIA бүлгийн Y нийлбэл томьёо нь юу болох вэ?",
+            "opts": [
+              "XY₂",
+              "X₂Y"
+            ],
+            "correct": 0,
+            "explain": "+2 ба -1 → XY₂."
+          },
+          {
+            "q": "2-р үе, IIIA ба VIA элементүүд нь яг ямар элементүүд вэ?",
+            "opts": [
+              "Бор (B) ба Хүчилтөрөгч (O)",
+              "Хөнгөнцагаан ба Хүхэр"
+            ],
+            "correct": 0,
+            "explain": "2-р үед B, O оршино."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "12. [9.2.2.3 • Сонгох] Кальцийн нитрид (Ca²⁺ ба N³⁻) болон Натрийн сульфид (Na⁺ ба S²⁻)-ийн томьёо харгалзан аль нь вэ?",
+        "options": [
+          "Ca₃N₂ ба Na₂S",
+          "Ca₂N₃ ба NaS₂",
+          "Ca₃N₂ ба NaS",
+          "CaN ба NaS"
+        ],
+        "correct": 0,
+        "explain": "3×(+2) + 2×(-3) = 0 → Ca₃N₂; 2×(+1) + (-2) = 0 → Na₂S.",
+        "inlineTheory": {
+          "title": "Азот ба Хүхрийн анион",
+          "content": "• Нитрид: <b>N³⁻</b><br>• Сульфид: <b>S²⁻</b><br>• Фосфид: <b>P³⁻</b>"
+        },
+        "remediation": [
+          {
+            "q": "Магнийн нитридийн (Mg²⁺ ба N³⁻) томьёо юу вэ?",
+            "opts": [
+              "Mg₂N₃",
+              "Mg₃N₂"
+            ],
+            "correct": 1,
+            "explain": "3×2 = 2×3 = 6."
+          },
+          {
+            "q": "Хөнгөнцагааны нитрид (Al³⁺ ба N³⁻) ямар томьёотой вэ?",
+            "opts": [
+              "AlN",
+              "Al₃N₃"
+            ],
+            "correct": 0,
+            "explain": "3 ба 3 хураагдаж AlN болно."
+          },
+          {
+            "q": "Калийн сульфидын (K⁺ ба S²⁻) томьёо юу вэ?",
+            "opts": [
+              "KS₂",
+              "K₂S"
+            ],
+            "correct": 1,
+            "explain": "K₂S."
+          },
+          {
+            "q": "Төмөр (II) сульфидын (Fe²⁺ ба S²⁻) томьёо юу вэ?",
+            "opts": [
+              "Fe₂S",
+              "FeS"
+            ],
+            "correct": 1,
+            "explain": "+2 ба -2 хураагдана."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Нийлмэл ион, Алмаз vs Бал & Тооцоо",
+    "title": "III түвшин: I-VI бүлгийн холбоо, Алмаз ба Бал чулуу, Нийлмэл ионы томьёо",
+    "criteria": "Шалгуур (9.2.2.1-III, 9.2.2.2-III, 9.2.2.3-III): I, II ба VI бүлгийн цэг-хэрээс ба ковалентын валент; Алмаз/бал чулууны бүтэц; Нийлмэл ионтой томьёо зохиох.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "1. [9.2.2.1 • Сонгох] IA бүлгийн Натри (2, 8, 1) ба VIA бүлгийн Хүчилтөрөгч (2, 6) хоёр ионы холбоо үүсгэж Na₂O болдог. Цэг-хэрээс диаграммаар энэ урвал яагаад заавал 2 Na атом шаарддаг вэ?",
+        "options": [
+          "Хүчилтөрөгч 2 Na атомд 1, 1 электрон өгдөг тул",
+          "Натри нь 2 электрон алддаг тул",
+          "Зөвхөн 1 Na ба 1 O хангалттай",
+          "Хүчилтөрөгч октет болоход 2 электрон хэрэгтэй, харин нэг Na атом зөвхөн 1 электрон өгч чадах тул 2 ширхэг [Na]⁺ үүсгэж [O]²⁻-тай холбогдоно"
+        ],
+        "correct": 3,
+        "explain": "O (2, 6) нь 2 электрон дутуу. Na (2, 8, 1) ганцхан гадаад электронтой тул 2 ширхэг Na атом тус бүр 1 e⁻-оо өгч 2[Na]⁺ [O]²⁻ үүсгэнэ.",
+        "inlineTheory": {
+          "title": "I, II ба VI бүлгийн ионы диаграмм",
+          "content": "• <b>IA + VIA:</b> 2[Na]⁺ [:O:]²⁻ (Na₂O)<br>• <b>IIA + VIA:</b> [Mg]²⁺ [:O:]²⁻ (MgO — 1:1 шилжилт)"
+        },
+        "remediation": [
+          {
+            "q": "Mg (IIA) ба S (VIA) нийлж MgS үүсгэхэд хэдэн электрон шилжих вэ?",
+            "opts": [
+              "Mg-ээс 2 электрон S рүү шилжинэ",
+              "1 электрон"
+            ],
+            "correct": 0,
+            "explain": "Mg(2,8,2) нь 2 e⁻-оо S(2,8,6)-д өгнө."
+          },
+          {
+            "q": "Li₂S-ийн цэг-хэрээс диаграммд хэдэн [Li]⁺ катион байх вэ?",
+            "opts": [
+              "2 ширхэг [Li]⁺",
+              "1 ширхэг"
+            ],
+            "correct": 0,
+            "explain": "S²⁻-ийг тэнцүүлэхэд 2 Li⁺ хэрэгтэй."
+          },
+          {
+            "q": "[O]²⁻ ион хэдэн цэг ба хэдэн хэрээстэй (гадаад давхраандаа) харагдах вэ?",
+            "opts": [
+              "Өөрийн 6 цэг + Натриас авсан 2 хэрээс = 8",
+              "8 цэг"
+            ],
+            "correct": 0,
+            "explain": "6 + 2 = 8."
+          },
+          {
+            "q": "K₂O нэгдлийн ионы харьцаа хэд вэ?",
+            "opts": [
+              "2 : 1",
+              "1 : 2"
+            ],
+            "correct": 0,
+            "explain": "2 K⁺ : 1 O²⁻."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "9.2.2.1",
+        "type": "fill",
+        "text": "2. [9.2.2.1 • Нөхөх] Элементийн үүсгэдэг ковалент холбооны тоо буюу валентаас молекулын томьёог гаргах зүй тогтлыг нөхнө үү.",
+        "segments": [
+          "1) Цахиур (Si, IVA) 4 ковалент холбоо, Хлор (Cl, VIIA) 1 холбоо үүсгэх тул нэгдлийн томьёо: ",
+          {
+            "blankId": 0,
+            "options": [
+              "SiCl₂",
+              "SiCl₄",
+              "Si₄Cl"
+            ],
+            "correct": "SiCl₄"
+          },
+          "<br>2) Фосфор (P, VA) ихэвчлэн 3 ковалент холбоо, Устөрөгч (H) 1 холбоо үүсгэх тул фосфин: ",
+          {
+            "blankId": 1,
+            "options": [
+              "PH₃",
+              "P₃H",
+              "PH₅"
+            ],
+            "correct": "PH₃"
+          },
+          "<br>3) Хүхэр (S, VIA) 2 ковалент холбоо, Фтор (F) 1 холбоо үүсгэх тул: ",
+          {
+            "blankId": 2,
+            "options": [
+              "SF₆",
+              "S₂F",
+              "SF₂"
+            ],
+            "correct": "SF₂"
+          }
+        ],
+        "explain": "Ковалентын валент = 8 - (Бүлгийн дугаар): IVA=4, VA=3, VIA=2, VIIA=1 (тухайн энгийн гидрид, галидад).",
+        "inlineTheory": {
+          "title": "Ковалентын холбооны тоо",
+          "content": "• C, Si → <b>4</b> холбоо<br>• N, P → <b>3</b> холбоо<br>• O, S → <b>2</b> холбоо<br>• F, Cl, H → <b>1</b> холбоо"
+        },
+        "remediation": [
+          {
+            "q": "Нүүрстөрөгч (C) ба Фтор (F) ямар томьёотой молекул үүсгэх вэ?",
+            "opts": [
+              "CF₄",
+              "C₄F"
+            ],
+            "correct": 0,
+            "explain": "C=4, F=1 → CF₄."
+          },
+          {
+            "q": "NCl₃ молекулд азот хэдэн ковалентын холбоо үүсгэсэн бэ?",
+            "opts": [
+              "3 холбоо",
+              "1 холбоо"
+            ],
+            "correct": 0,
+            "explain": "3 Cl-той тус бүр 1 холбоо."
+          },
+          {
+            "q": "OF₂ (хүчилтөрөгчийн дифторид)-д хүчилтөрөгч хэдэн чөлөөт хос электронтой вэ?",
+            "opts": [
+              "2 чөлөөт хос",
+              "0"
+            ],
+            "correct": 0,
+            "explain": "6-аас 2-ыг нь холбоонд, 4 нь (2 хос) чөлөөт."
+          },
+          {
+            "q": "CO₂ ба SiO₂ хоёрын ялгаа юу вэ?",
+            "opts": [
+              "Хоёулаа хий",
+              "CO₂ жижиг молекул, SiO₂ нь том атомын тор"
+            ],
+            "correct": 1,
+            "explain": "SiO₂ бол кварц."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "3. [9.2.2.1 • Сонгох] Үл мэдэгдэх Z элемент нь хайлсан болон уусмал төлөвтөө цахилгаан дамжуулдаггүй, 25 °C-т шингэн төлөвтэй бөгөөд зөвхөн металл биш элементүүдээс тогтоно. Z нь ямар холбоо ба бүтэцтэй вэ?",
+        "options": [
+          "Металлын холбоотой",
+          "Атомын талст тортой (учир нь хайлах цэг 3000+ °C биш)",
+          "Ионы холбоотой талст",
+          "Ковалент холбоотой, энгийн молекулын бүтэцтэй"
+        ],
+        "correct": 3,
+        "explain": "Металл бишүүдээс тогтсон + цахилгаан дамжуулдаггүй + 25 °C-т шингэн (хайлах, буцлах цэг бага) → энгийн молекулын бүтэцтэй ковалент нэгдэл (жишээ нь H₂O, C₂H₅OH, Br₂).",
+        "inlineTheory": {
+          "title": "Шинжээс Холбоог тогтоох",
+          "content": "<b>Металл бишүүд + Дамжуулдаггүй + Шингэн/Хий</b> = Энгийн молекул, ковалент холбоо."
+        },
+        "remediation": [
+          {
+            "q": "Бром (Br₂) тасалгааны температурт шингэн байдаг нь ямар бүтэцтэй вэ?",
+            "opts": [
+              "Ионы тор",
+              "Ковалент холбоотой, энгийн молекулын бүтэц"
+            ],
+            "correct": 1,
+            "explain": "Br₂ молекулууд."
+          },
+          {
+            "q": "Хэрэв бодис 25 °C-т шингэн хэрнээ гүйдэл сайн дамжуулдаг металл байвал тэр юу байж болох вэ?",
+            "opts": [
+              "Ус",
+              "Мөнгөн ус (Hg) — металлын холбоотой цорын ганц шингэн металл"
+            ],
+            "correct": 1,
+            "explain": "Hg металлын холбоотой."
+          },
+          {
+            "q": "Ионы нэгдэл 25 °C-т шингэн байх тохиолдол ердийн нөхцөлд элбэг үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй, ихэнх нь өндөр хайлах цэгтэй хатуу талст"
+            ],
+            "correct": 1,
+            "explain": "Ионы таталцал маш хүчтэй."
+          },
+          {
+            "q": "Энгийн молекул дотор электрон дамжуулах ион бий юу?",
+            "opts": [
+              "Үгүй",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Молекул саармаг."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "9.2.2.1",
+        "type": "match",
+        "text": "4. [9.2.2.1 • Харгалзуулах] 4 химийн томьёог тэдгээрийн холбооны төрөл ба бүтцийн ангилалтай харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "K₂O (Калийн оксид)",
+            "right": "Ионы холбоо, ионы талст оронт тор"
+          },
+          {
+            "left": "C (Алмаз)",
+            "right": "Ковалентын холбоо, атомын талст оронт тор"
+          },
+          {
+            "left": "HCl (Хлорт устөрөгчийн хий)",
+            "right": "Ковалентын холбоо, энгийн молекул"
+          },
+          {
+            "left": "Mg (Магни тууз)",
+            "right": "Металлын холбоо, металлын талст тор"
+          }
+        ],
+        "explain": "Ковалент холбоотой бодисууд нь энгийн молекул (HCl, H₂O) эсвэл аварга атомын тор (алмаз, SiO₂) гэж 2 ялгаатай бүтэц үүсгэдэг.",
+        "inlineTheory": {
+          "title": "Ковалентын 2 салаа",
+          "content": "Ковалент холбоо: 1) <b>Жижиг молекул</b> (бага T) эсвэл 2) <b>Атомын тор</b> (асар өндөр T: Алмаз, SiO₂)."
+        },
+        "remediation": [
+          {
+            "q": "HCl хий нь цэвэр шингэн төлөвтөө цахилгаан дамжуулах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, ковалент молекул тул (усанд уусгахад л H⁺, Cl⁻ үүсгэж дамжуулна)"
+            ],
+            "correct": 1,
+            "explain": "Цэвэр HCl бол молекул."
+          },
+          {
+            "q": "K₂O хайлмалаараа цахилгаан дамжуулах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, K⁺ ба O²⁻ ионд задарна"
+            ],
+            "correct": 1,
+            "explain": "Ионы нэгдэл."
+          },
+          {
+            "q": "Магни (Mg) ба Алмаз (C) хоёрын аль нь алхаар давтагдах вэ?",
+            "opts": [
+              "Алмаз",
+              "Магни (металлын холбоо)"
+            ],
+            "correct": 1,
+            "explain": "Алмаз хатуу ч хэврэг."
+          },
+          {
+            "q": "Кварц (SiO₂) ба Бал чулууны нийтлэг тал юу вэ?",
+            "opts": [
+              "Хоёулаа ковалент холбоотой атомын талст тор",
+              "Хоёулаа ионы тор"
+            ],
+            "correct": 0,
+            "explain": "Атомын тор."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "5. [9.2.2.2 • Сонгох] Бал чулуу (графит) нь цахилгаан сайн дамжуулдаг бөгөөд зөөлөн, харин Алмаз нь цахилгаан огт дамжуулдаггүй бөгөөд маш хатуу байдгийг АТОМЫН БҮТЦЭЭР хэрхэн тайлбарлах вэ?",
+        "svg": "<svg viewBox=\"0 0 360 95\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"90\" y=\"20\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10\" font-weight=\"bold\">💎 Алмаз (4 холбоо = 3D)</text>\n                  <circle cx=\"90\" cy=\"48\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"66\" cy=\"70\" r=\"5\" fill=\"#94a3b8\"/><circle cx=\"114\" cy=\"70\" r=\"5\" fill=\"#94a3b8\"/><circle cx=\"90\" cy=\"30\" r=\"5\" fill=\"#94a3b8\"/>\n                  <line x1=\"90\" y1=\"48\" x2=\"66\" y2=\"70\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"90\" y1=\"48\" x2=\"114\" y2=\"70\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"90\" y1=\"48\" x2=\"90\" y2=\"30\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <text x=\"90\" y=\"88\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"8.5\">Чөлөөт e⁻ байхгүй</text>\n                  <text x=\"270\" y=\"20\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"10\" font-weight=\"bold\">✏️ Бал чулуу (3 холбоо = Үе)</text>\n                  <line x1=\"215\" y1=\"40\" x2=\"325\" y2=\"40\" stroke=\"#fbbf24\" stroke-width=\"3\"/>\n                  <line x1=\"215\" y1=\"62\" x2=\"325\" y2=\"62\" stroke=\"#fbbf24\" stroke-width=\"3\"/>\n                  <line x1=\"245\" y1=\"40\" x2=\"245\" y2=\"62\" stroke=\"#64748b\" stroke-dasharray=\"2 2\"/>\n                  <line x1=\"295\" y1=\"40\" x2=\"295\" y2=\"62\" stroke=\"#64748b\" stroke-dasharray=\"2 2\"/>\n                  <text x=\"270\" y=\"88\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"8.5\">Үе хооронд сул + 4 дэх e⁻ чөлөөтэй!</text>\n                </svg>",
+        "options": [
+          "Бал чулуунд C атом 4 холбоо үүсгэдэг",
+          "Бал чулуу нь металл учраас дамжуулдаг",
+          "Алмазад C атом бүр 4 ковалент холбоо үүсгэж чөлөөт электронгүй 3D тор болдог; Бал чулуунд C атом 3 холбоо үүсгэж 6 өнцөгт үе болох ба 4 дэх электрон чөлөөтэй хөдөлдөг",
+          "Алмаз нь молекулын тортой тул хатуу"
+        ],
+        "correct": 2,
+        "explain": "Нүүрстөрөгч гаднаа 4 электронтой. Алмаз 4-үүлэнг нь холбоонд оруулдаг; бал чулуу 3-ыг нь хавтгай 6 өнцөгт үе болгож, 4 дэхийг чөлөөтэй үлдээдэг.",
+        "inlineTheory": {
+          "title": "Алмаз vs Бал чулуу (4 vs 3 холбоо)",
+          "content": "• <b>Алмаз (4 холбоо):</b> Хатуу + Тусгаарлагч<br>• <b>Бал чулуу (3 холбоо + 1 чөлөөт e⁻):</b> Зөөлөн (үе гулсана) + Дамжуулагч"
+        },
+        "remediation": [
+          {
+            "q": "Бал чулуунд нэг нүүрстөрөгчийн атом хэдэн хөрштэйгөө ковалент холбоо үүсгэх вэ?",
+            "opts": [
+              "4",
+              "3"
+            ],
+            "correct": 1,
+            "explain": "6 өнцөгт хавтгай үе = 3 холбоо."
+          },
+          {
+            "q": "Бал чулууг тосолгооны материал (хуурай тослогч) болгон ашигладаг шалтгаан юу вэ?",
+            "opts": [
+              "Маш хатуу тул",
+              "Үе хоорондын хүч сул тул амархан гулсдаг"
+            ],
+            "correct": 1,
+            "explain": "Хавтгай үеүүд бие бие дээрээ гулсана."
+          },
+          {
+            "q": "Алмазын хайлах цэг ~3550 °C байдаг нь юутай холбоотой вэ?",
+            "opts": [
+              "Бүх 3D ковалент холбоог таслахад асар их энерги хэрэгтэй тул",
+              "Молекул хоорондын хүчтэй тул"
+            ],
+            "correct": 0,
+            "explain": "Атомын талст тор."
+          },
+          {
+            "q": "Цахилгаан моторын шүүр (щетка) хийхэд яагаад бал чулуу ашигладаг вэ?",
+            "opts": [
+              "Тунгалаг тул",
+              "Гүйдэл дамжуулдаг бөгөөд гулгамтгай тул"
+            ],
+            "correct": 1,
+            "explain": "Дамжуулагч + гулсамтгай."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "6. [9.2.2.2 • Сонгох] Металл биш элементүүд (жишээ нь Cl₂, O₂, N₂, CH₄) яагаад урвалд орохдоо үүссэн молекул нь цахилгаан гүйдэл дамжуулдаггүй бөгөөд хайлах, буцлах цэг нь бага байдаг вэ?",
+        "options": [
+          "Атомын тор үүсгэдэг тул",
+          "Тэдгээр нь саармаг жижиг молекулууд үүсгэдэг ба молекулууд хоорондоо сул хүчээр таталцдаг тул",
+          "Электроноо бүрэн алддаг тул",
+          "Чөлөөт ионтой тул"
+        ],
+        "correct": 1,
+        "explain": "Ковалентын энгийн молекулууд цэнэггүй саармаг байдаг тул гүйдэл дамжуулахгүй, хоорондын таталцал сул тул бага температурт хий/шингэн болдог.",
+        "inlineTheory": {
+          "title": "Энгийн молекулын 2 шинж",
+          "content": "1. Цэнэггүй → <b>Гүйдэл дамжуулахгүй</b>.<br>2. Молекул хоорондын хүч сул → <b>Бага T-т хайлж буцална</b>."
+        },
+        "remediation": [
+          {
+            "q": "N₂ хий -196 °C-т шингэрдэг. N₂-ийг шингэрүүлэхэд молекул доторх N≡N холбоо тасардаг уу?",
+            "opts": [
+              "Тийм, атомууд салдаг",
+              "Үгүй, зөвхөн N₂ молекулууд хоорондын сул хүчийг л давдаг"
+            ],
+            "correct": 1,
+            "explain": "Төлөв солигдоход молекул эвдрэхгүй!"
+          },
+          {
+            "q": "Хэрэв молекулын хэмжээ томорвол (жишээ нь F₂ → Cl₂ → Br₂ → I₂) хайлах, буцлах цэг яах вэ?",
+            "opts": [
+              "Буурна",
+              "Өснө (хийнээс шингэн, хатуу болно)"
+            ],
+            "correct": 1,
+            "explain": "Электрон олширч молекул хоорондын таталцал нэмэгдэнэ."
+          },
+          {
+            "q": "Шингэн бром (Br₂) цахилгаан дамжуулах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй"
+            ],
+            "correct": 1,
+            "explain": "Саармаг молекул."
+          },
+          {
+            "q": "CO₂-ийг гал унтраагуурт ашигладаг нь ямар шинж чанартай вэ?",
+            "opts": [
+              "Ионы давс тул",
+              "Агаараас хүнд хий бөгөөд шаталтыг дэмждэггүй"
+            ],
+            "correct": 1,
+            "explain": "Аюулгүй, шатдаггүй хий."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "9.2.2.2",
+        "type": "fill",
+        "text": "7. [9.2.2.2 • Нөхөх] Бодисын бүтэц ба шинж чанарын харьцуулалтыг нөхнө үү.",
+        "segments": [
+          "1) MgO (хайлах цэг 2852 °C) нь NaCl (801 °C)-аас илүү өндөр температурт хайлдаг нь Mg²⁺ ба O²⁻ ионууд ",
+          {
+            "blankId": 0,
+            "options": [
+              "металлын холбоотой тул",
+              "илүү хөнгөн тул",
+              "илүү их цэнэгтэй (+2, -2) тул хүчтэй таталцдагтай"
+            ],
+            "correct": "илүү их цэнэгтэй (+2, -2) тул хүчтэй таталцдагтай"
+          },
+          " холбоотой.<br>2) Хүхэр (S₈) усанд уусдаггүй нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "хэт хатуу металл тул",
+              "ионы тортой тул",
+              "туйлгүй молекул тул туйлт усанд татагдахгүй"
+            ],
+            "correct": "туйлгүй молекул тул туйлт усанд татагдахгүй"
+          },
+          " байгаагийнх.<br>3) Цэвэр алт (Au) гоёл чимэглэлд тохиромжтой нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "усанд уусдаг",
+              "металлын холбоогоор давтагдамтгай, мөн зэвэрдэггүй",
+              "молекулын тортой"
+            ],
+            "correct": "металлын холбоогоор давтагдамтгай, мөн зэвэрдэггүй"
+          },
+          " учраас юм."
+        ],
+        "explain": "Ионы цэнэг (+1/-1 vs +2/-2) ихсэхэд таталцах хүч ба хайлах цэг эрс өсдөг.",
+        "inlineTheory": {
+          "title": "Цэнэг их → Хайлах цэг өндөр",
+          "content": "NaCl (±1, 801°C) &lt; <b>MgO (±2, 2852°C)</b>."
+        },
+        "remediation": [
+          {
+            "q": "NaCl ба CaO хоёрын аль нь илүү өндөр хайлах цэгтэй вэ?",
+            "opts": [
+              "CaO (+2 ба -2 цэнэгтэй тул)",
+              "NaCl"
+            ],
+            "correct": 0,
+            "explain": "Ионы цэнэг их тусам таталцал их."
+          },
+          {
+            "q": "Иод (I₂) усанд муу уусдаг хэрнээ органик уусгагчид (бензин/гексан) сайн уусдаг нь яагаад вэ?",
+            "opts": [
+              "Төстэй нь төстэйгөө: туйлгүй I₂ туйлгүй уусгагчид уусна",
+              "Иод ион тул"
+            ],
+            "correct": 0,
+            "explain": "Туйлгүй + Туйлгүй сайн уусна."
+          },
+          {
+            "q": "Хөнгөнцагааныг (Al) онгоцны их бие хийхэд ашигладаг нь ямар шинжтэй вэ?",
+            "opts": [
+              "Шингэн тул",
+              "Хөнгөн, бат бөх, зэврэлтээс хамгаалах оксидын хальстай"
+            ],
+            "correct": 1,
+            "explain": "Нягт бага (2.7 г/см³) + бат бөх."
+          },
+          {
+            "q": "Давсны уусмал дамжуулах уу, хатуу давс дамжуулах уу?",
+            "opts": [
+              "Давсны уусмал (чөлөөт ионтой)",
+              "Хатуу давс"
+            ],
+            "correct": 0,
+            "explain": "Уусмалд ионууд хөдөлнө."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "8. [9.2.2.2 • Сонгох] Үнэлгээний шалгалт дээр 4 сурагч «Алмаз ба Бал чулуу»-г тайлбарлажээ. Хэнийх нь тайлбар АЛДААТАЙ байна вэ?",
+        "options": [
+          "Ану: «Алмаз 4 ковалент холбоотой 3D тор тул хамгийн хатуу»",
+          "Тэмүүлэн: «Хоёулаа цэвэр нүүрстөрөгчийн аллотропи хэлбэр»",
+          "Болд: «Бал чулуу нь металлын холбоотой учраас цахилгаан дамжуулдаг»",
+          "Сараа: «Бал чулуунд 4 дэх электрон нь үе дотор чөлөөтэй хөдөлдөг»"
+        ],
+        "correct": 2,
+        "explain": "Бал чулуу бол металл биш нүүрстөрөгч тул ковалентын холбоотой атомын талст тортой (металлын холбоо биш!). Гэхдээ үе доторх 4 дэх делокалчлагдсан чөлөөт электроны ачаар цахилгаан дамжуулдаг.",
+        "inlineTheory": {
+          "title": "Чухал ялгаа!",
+          "content": "Бал чулуу цахилгаан дамжуулдаг цорын ганц металл биш эрдсийн нэг боловч <b>металлын холбоотой биш, ковалент холбоотой атомын тор</b> юм."
+        },
+        "remediation": [
+          {
+            "q": "Бал чулуу ямар элементээс тогтдог вэ?",
+            "opts": [
+              "Зөвхөн нүүрстөрөгч (C — металл биш)",
+              "Хар тугалга (Pb)"
+            ],
+            "correct": 0,
+            "explain": "Харандааны бал нь хар тугалга биш, нүүрстөрөгч!"
+          },
+          {
+            "q": "Бал чулуунд цахилгаан гүйдлийг юу дамжуулдаг вэ?",
+            "opts": [
+              "Үе дагуу чөлөөтэй хөдөлж буй 4 дэх электронууд",
+              "Ууссан ионууд"
+            ],
+            "correct": 0,
+            "explain": "Делокалчлагдсан электронууд."
+          },
+          {
+            "q": "Алмазыг хүчилд хийвэл уусах уу?",
+            "opts": [
+              "Шууд хөөсөрч уусна",
+              "Үгүй, ковалент тор маш бат бөх, идэвхгүй"
+            ],
+            "correct": 1,
+            "explain": "Химийн хувьд маш тогтвортой."
+          },
+          {
+            "q": "Атомын талст оронт тортой өөр нэг бодис нэрлэнэ үү.",
+            "opts": [
+              "Ус (H₂O)",
+              "Кварц (SiO₂) ба Цахиур (Si)"
+            ],
+            "correct": 1,
+            "explain": "Si ба SiO₂ нь алмазтай төстэй 3D тортой."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "9. [9.2.2.3 • Сонгох] Кальцийн гидроксид (Ca²⁺ ба OH⁻) болон Хөнгөнцагааны сульфат (Al³⁺ ба SO₄²⁻)-ийн зөв томьёо аль нь вэ?",
+        "options": [
+          "CaOH₂ ба Al₂SO₄₃",
+          "Ca₂OH ба Al(SO₄)₃",
+          "Ca(OH)₂ ба Al₂(SO₄)₃",
+          "Ca(OH)₂ ба Al₃(SO₄)₂"
+        ],
+        "correct": 2,
+        "explain": "Нийлмэл ион (OH⁻, SO₄²⁻) 2 буюу түүнээс олон орвол ЗААВАЛ хаалтанд ( ) авна: Ca(OH)₂, Al₂(SO₄)₃.",
+        "inlineTheory": {
+          "title": "Нийлмэл ионы хаалтны дүрэм",
+          "content": "Индекс > 1 үед нийлмэл ионыг хаалтанд авна: <b>Ca(OH)₂</b> (CaOH₂ гэж бичиж болохгүй!)."
+        },
+        "remediation": [
+          {
+            "q": "Магнийн нитрат (Mg²⁺ ба NO₃⁻)-ын зөв томьёо аль нь вэ?",
+            "opts": [
+              "MgNO₃₂",
+              "Mg(NO₃)₂"
+            ],
+            "correct": 1,
+            "explain": "NO₃⁻-ийг хаалтанд авч 2 тавина."
+          },
+          {
+            "q": "Натрийн гидроксид (Na⁺ ба OH⁻)-д хаалт хэрэгтэй юу?",
+            "opts": [
+              "Тийм, Na(OH)₁",
+              "Үгүй (индекс 1 тул NaOH)"
+            ],
+            "correct": 1,
+            "explain": "1 үед хаалт тавихгүй."
+          },
+          {
+            "q": "Al₂(SO₄)₃-ийн 1 нэгжид нийт хэдэн хүчилтөрөгчийн (O) атом байна вэ?",
+            "opts": [
+              "4",
+              "12 (4 × 3)"
+            ],
+            "correct": 1,
+            "explain": "SO₄ дотор 4 O × 3 = 12."
+          },
+          {
+            "q": "Цайрын карбонат (Zn²⁺ ба CO₃²⁻)-ын томьёо юу вэ?",
+            "opts": [
+              "ZnCO₃",
+              "Zn₂(CO₃)₂"
+            ],
+            "correct": 0,
+            "explain": "+2 ба -2 хураагдана."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "9.2.2.3",
+        "type": "fill",
+        "text": "10. [9.2.2.3 • Нөхөх] Нийлмэл ионуудын (NH₄⁺, CO₃²⁻, PO₄³⁻, NO₃⁻) нэгдлийн томьёог зохионо уу.",
+        "segments": [
+          "1) Аммонийн карбонат (NH₄⁺ ба CO₃²⁻): ",
+          {
+            "blankId": 0,
+            "options": [
+              "(NH₄)₂CO₃",
+              "NH₄(CO₃)₂",
+              "NH₄CO₃"
+            ],
+            "correct": "(NH₄)₂CO₃"
+          },
+          "<br>2) Кальцийн фосфат (Ca²⁺ ба PO₄³⁻): ",
+          {
+            "blankId": 1,
+            "options": [
+              "CaPO₄",
+              "Ca₂(PO₄)₃",
+              "Ca₃(PO₄)₂"
+            ],
+            "correct": "Ca₃(PO₄)₂"
+          },
+          "<br>3) Хөнгөнцагааны нитрат (Al³⁺ ба NO₃⁻): ",
+          {
+            "blankId": 2,
+            "options": [
+              "Al(NO₃)₃",
+              "Al₃NO₃",
+              "Al(NO₃)₂"
+            ],
+            "correct": "Al(NO₃)₃"
+          }
+        ],
+        "explain": "2 NH₄⁺ нь 1 CO₃²⁻-ийг тэнцүүлнэ → (NH₄)₂CO₃; 3 Ca²⁺ нь 2 PO₄³⁻-ийг тэнцүүлнэ → Ca₃(PO₄)₂; 1 Al³⁺ нь 3 NO₃⁻-ийг тэнцүүлнэ → Al(NO₃)₃.",
+        "inlineTheory": {
+          "title": "Түгээмэл 5 нийлмэл ион",
+          "content": "• <b>NH₄⁺</b> (+1) • <b>OH⁻</b> (-1) • <b>NO₃⁻</b> (-1)<br>• <b>SO₄²⁻</b> (-2) • <b>CO₃²⁻</b> (-2) • <b>PO₄³⁻</b> (-3)"
+        },
+        "remediation": [
+          {
+            "q": "Аммонийн хлорид (NH₄⁺ ба Cl⁻)-ын томьёо юу вэ?",
+            "opts": [
+              "NH₄Cl",
+              "(NH₄)₂Cl"
+            ],
+            "correct": 0,
+            "explain": "+1 ба -1 = 0."
+          },
+          {
+            "q": "Натрийн фосфат (Na⁺ ба PO₄³⁻)-ын томьёо юу вэ?",
+            "opts": [
+              "Na₃PO₄",
+              "Na(PO₄)₃"
+            ],
+            "correct": 0,
+            "explain": "3 Na⁺ хэрэгтэй."
+          },
+          {
+            "q": "(NH₄)₂SO₄ (аммонийн сульфат)-д нийт хэдэн азот (N) ба устөрөгч (H) байгаа вэ?",
+            "opts": [
+              "2 N, 8 H",
+              "1 N, 4 H"
+            ],
+            "correct": 0,
+            "explain": "1×2=2 N, 4×2=8 H."
+          },
+          {
+            "q": "Хүхрийн хүчлийн (H⁺ ба SO₄²⁻) томьёо юу вэ?",
+            "opts": [
+              "H₂SO₄",
+              "HSO₄"
+            ],
+            "correct": 0,
+            "explain": "2 H⁺ + SO₄²⁻ → H₂SO₄."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "9.2.2.3",
+        "type": "match",
+        "text": "11. [9.2.2.3 • Харгалзуулах] 4 давс/суурийн нэрийг зөв химийн томьёотой нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Зэс (II)-ийн сульфат",
+            "right": "CuSO₄"
+          },
+          {
+            "left": "Барийн гидроксид",
+            "right": "Ba(OH)₂"
+          },
+          {
+            "left": "Калийн карбонат",
+            "right": "K₂CO₃"
+          },
+          {
+            "left": "Төмөр (III)-ийн нитрат",
+            "right": "Fe(NO₃)₃"
+          }
+        ],
+        "explain": "Цэнэгүүдийн тэнцвэрийг шалгахад: Cu²⁺SO₄²⁻, Ba²⁺(OH⁻)₂, (K⁺)₂CO₃²⁻, Fe³⁺(NO₃⁻)₃.",
+        "inlineTheory": {
+          "title": "Шалгах арга",
+          "content": "Томьёоны баруун ба зүүн талын нийт цэнэгийг нэмэхэд <b>үргэлж 0</b> гарна!"
+        },
+        "remediation": [
+          {
+            "q": "CuSO₄ доторх SO₄²⁻ ионы цэнэг хэд вэ?",
+            "opts": [
+              "-2",
+              "-1"
+            ],
+            "correct": 0,
+            "explain": "Сульфат ион = -2."
+          },
+          {
+            "q": "Төмөр (II)-ийн гидроксидын томьёо юу вэ?",
+            "opts": [
+              "Fe(OH)₃",
+              "Fe(OH)₂"
+            ],
+            "correct": 1,
+            "explain": "Fe²⁺ тул 2 OH⁻."
+          },
+          {
+            "q": "Натрийн карбонат (сод)-ын томьёо аль нь вэ?",
+            "opts": [
+              "Na₂CO₃",
+              "NaCO₃"
+            ],
+            "correct": 0,
+            "explain": "Na⁺ ба CO₃²⁻."
+          },
+          {
+            "q": "Мөнгөний нитрат (Ag⁺ ба NO₃⁻)-ын томьёо юу вэ?",
+            "opts": [
+              "AgNO₃",
+              "Ag(NO₃)₂"
+            ],
+            "correct": 0,
+            "explain": "+1 ба -1."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "12. [9.2.2.3 • Сонгох] Дараах томьёонуудын алинд нь валент/цэнэгийн алдаа ГАРСАН байна вэ?",
+        "options": [
+          "MgNO₃ (Магнийн нитрат — зөв нь Mg(NO₃)₂)",
+          "Al₂(SO₄)₃ (Хөнгөнцагааны сульфат)",
+          "CaCO₃ (Кальцийн карбонат)",
+          "Na₃PO₄ (Натрийн фосфат)"
+        ],
+        "correct": 0,
+        "explain": "Магни Mg²⁺ (+2) ба нитрат NO₃⁻ (-1) тул нийт цэнэг +2-1 = +1 болж саармагжихгүй; зөв нь Mg(NO₃)₂.",
+        "inlineTheory": {
+          "title": "Алдаа олох шалгуур",
+          "content": "Mg²⁺ (+2) + NO₃⁻ (-1) ≠ 0! Тэнцүүлэхийн тулд 2 NO₃⁻ хэрэгтэй."
+        },
+        "remediation": [
+          {
+            "q": "CaCO₃-т кальци ба карбонатын цэнэг хэд хэд вэ?",
+            "opts": [
+              "+1 ба -1",
+              "Ca²⁺ (+2) ба CO₃²⁻ (-2)"
+            ],
+            "correct": 1,
+            "explain": "+2 - 2 = 0."
+          },
+          {
+            "q": "Na₃PO₄-т фосфат ионы цэнэг хэд вэ?",
+            "opts": [
+              "-1",
+              "-3"
+            ],
+            "correct": 1,
+            "explain": "3 Na⁺-г тэнцүүлж байна."
+          },
+          {
+            "q": "Хар тугалга (II)-ийн нитратын зөв томьёо аль нь вэ?",
+            "opts": [
+              "Pb(NO₃)₂",
+              "PbNO₃"
+            ],
+            "correct": 0,
+            "explain": "Pb²⁺ ба NO₃⁻."
+          },
+          {
+            "q": "Аммонийн фосфатын (NH₄⁺ ба PO₄³⁻) томьёо аль нь вэ?",
+            "opts": [
+              "NH₄(PO₄)₃",
+              "(NH₄)₃PO₄"
+            ],
+            "correct": 1,
+            "explain": "3 NH₄⁺ + 1 PO₄³⁻."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Гүн шинжилгээ & Үл мэдэгдэх томьёо",
+    "title": "IV түвшин: Физик шинжийн нарийн учирлал, Холбоо тогтоох ба Томьёо зохиох",
+    "criteria": "Шалгуур (9.2.2.1-IV, 9.2.2.2-IV, 9.2.2.3-IV): Ион, металлын шинжийн ялгааг учирлах; Бодисын шинж чанарыг талст тортой холбон тайлбарлах; Электрон бүтцээс томьёо зохиох.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "1. [9.2.2.1 • Сонгох] Натри (Na, 11) ба Хөнгөнцагаан (Al, 13) хоёулаа металлын холбоотой ч Хөнгөнцагаан нь Натриас ХАМААГҮЙ ХАТУУ (хайлах цэг: Al 660 °C vs Na 98 °C) бөгөөд цахилгаан илүү сайн дамжуулдаг. Шалтгаан нь юу вэ?",
+        "options": [
+          "Натрид чөлөөт электрон байхгүй тул",
+          "Натри металл биш тул",
+          "Al нь +3 цэнэгтэй жижиг катион ба атом бүрээс 3 чөлөөт электрон далайд өгдөг тул металлын холбоо Na⁺ (1 e⁻, том радиус)-аас хамаагүй хүчтэй",
+          "Хөнгөнцагаан ионы холбоотой тул"
+        ],
+        "correct": 2,
+        "explain": "Металлын катионы цэнэг өсөж (+1 → +2 → +3), радиус багасаж, электрон далайн нягтрал нэмэгдэхэд металлын холбооны бат бөх ба цахилгаан дамжуулалт өсдөг.",
+        "inlineTheory": {
+          "title": "Металлуудын физик шинжийн ялгаа",
+          "content": "<b>Na (+1, 1 e⁻) &lt; Mg (+2, 2 e⁻) &lt; Al (+3, 3 e⁻)</b> → Холбоо чангарч, хайлах цэг ба хатуулаг өснө!"
+        },
+        "remediation": [
+          {
+            "q": "Натри (Na) ба Магни (Mg)-ийн алинд нь металлын холбоо илүү хүчтэй вэ?",
+            "opts": [
+              "Натри (Na⁺)",
+              "Магни (Mg²⁺ нь 2 электрон далайд өгнө)"
+            ],
+            "correct": 1,
+            "explain": "Mg 650 °C, Na 98 °C-т хайлдаг."
+          },
+          {
+            "q": "Хөнгөнцагааны 1 атом электрон далайд хэдэн электрон нийлүүлэх вэ?",
+            "opts": [
+              "3 электрон",
+              "1 электрон"
+            ],
+            "correct": 0,
+            "explain": "IIIA бүлэг (2, 8, 3)."
+          },
+          {
+            "q": "Кали (K) ба Натри (Na) хоёрын аль нь арай илүү өндөр хайлах цэгтэй вэ?",
+            "opts": [
+              "Натри (жижиг радиустай тул цөм электрон далайг илүү чанга татна)",
+              "Кали"
+            ],
+            "correct": 0,
+            "explain": "Na 98°C vs K 63°C."
+          },
+          {
+            "q": "Металлын цахилгаан дамжуулах чадвар яагаад температураас хамаардаг вэ?",
+            "opts": [
+              "Электрон устдаг тул",
+              "Халаахад катионууд их хэлбэлзэж электроны урсгалд саад болдог тул"
+            ],
+            "correct": 1,
+            "explain": "Хүйтэнд металл илүү сайн дамжуулдаг."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "2. [9.2.2.1 • Сонгох] 3 элементийн электрон хуваарилалт: P(2, 8, 1), Q(2, 8, 4), R(2, 8, 7). Эдгээрийн хооронд үүсэх P–R болон Q–R холбооны төрөл ямар байх вэ?",
+        "options": [
+          "Хоёулаа ковалентын холбоо",
+          "P–R нь ионы холбоо (PR буюу NaCl); Q–R нь ковалентын холбоо (QR₄ буюу SiCl₄)",
+          "Хоёулаа ионы холбоо",
+          "P–R нь металлын холбоо"
+        ],
+        "correct": 1,
+        "explain": "P(2,8,1) металл ба R(2,8,7) металл биш → Ионы холбоо; Q(2,8,4) металл биш (Si) ба R(2,8,7) металл биш → Ковалентын холбоо.",
+        "inlineTheory": {
+          "title": "Электрон бүтцээр Холбоо тогтоох",
+          "content": "• Гаднаа 1–3 e⁻ (металл) + 5–7 e⁻ (металл биш) → <b>Ион</b><br>• Гаднаа 4–7 e⁻ + 4–7 e⁻ → <b>Ковалент</b>"
+        },
+        "remediation": [
+          {
+            "q": "P (2, 8, 1) дангаараа байхдаа ямар холбоо үүсгэдэг вэ?",
+            "opts": [
+              "Ковалент холбоо",
+              "Металлын холбоо (Натри)"
+            ],
+            "correct": 1,
+            "explain": "Дан металл = металлын холбоо."
+          },
+          {
+            "q": "R (2, 8, 7) өөртэйгөө холбогдож R₂ молекул үүсгэхэд ямар холбоо үүсэх вэ?",
+            "opts": [
+              "Ионы холбоо",
+              "Ковалентын туйлгүй холбоо (Cl₂)"
+            ],
+            "correct": 1,
+            "explain": "Ижил 2 металл биш атом."
+          },
+          {
+            "q": "Q (2, 8, 4) ямар элемент вэ?",
+            "opts": [
+              "Нүүрстөрөгч (C)",
+              "Цахиур (Si)"
+            ],
+            "correct": 1,
+            "explain": "Z = 14."
+          },
+          {
+            "q": "PR нэгдлийн усан уусмал цахилгаан дамжуулах уу?",
+            "opts": [
+              "Тийм (Na⁺, Cl⁻)",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Ионы нэгдэл."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "9.2.2.1",
+        "type": "fill",
+        "text": "3. [9.2.2.1 • Нөхөх] Ионы нэгдэл ба Энгийн ковалент нэгдлийн цахилгаан дамжуулах механизмын ялгааг нөхнө үү.",
+        "segments": [
+          "1) NaCl-ийг 850 °C-т хайлуулахад ",
+          {
+            "blankId": 0,
+            "options": [
+              "Na⁺ ба Cl⁻ ионууд чөлөөтэй хөдөлж",
+              "саармаг молекулууд нисэж",
+              "чөлөөт электрон далай үүсэж"
+            ],
+            "correct": "Na⁺ ба Cl⁻ ионууд чөлөөтэй хөдөлж"
+          },
+          " цахилгаан дамжуулна.<br>2) Гэтэл элсэн чихэр эсвэл лааны тосыг хайлуулахад ",
+          {
+            "blankId": 1,
+            "options": [
+              "металл үүсэх тул",
+              "ионы тор хадгалагдах тул",
+              "зөвхөн цэнэггүй саармаг молекул үлдэх тул"
+            ],
+            "correct": "зөвхөн цэнэггүй саармаг молекул үлдэх тул"
+          },
+          " цахилгаан дамжуулахгүй.<br>3) Харин металл утас цахилгаан дамжуулахдаа ",
+          {
+            "blankId": 2,
+            "options": [
+              "чөлөөт электроны урсгалаар (атом шилжихгүй)",
+              "катион нүүж",
+              "ууссан ионоор"
+            ],
+            "correct": "чөлөөт электроны урсгалаар (атом шилжихгүй)"
+          },
+          " дамжуулдаг."
+        ],
+        "explain": "Цахилгаан дамжуулалт = хөдөлгөөнт цэнэг зөөгч: Металлд (электрон), Ионы хайлмал/уусмалд (ионууд), Молекулд (байхгүй).",
+        "inlineTheory": {
+          "title": "Цэнэг зөөгчдийн ялгаа",
+          "content": "• <b>Металл:</b> e⁻ урсана (бодис задрахгүй).<br>• <b>Ионы хайлмал/уусмал:</b> Ионууд (+ ба −) хөдөлнө."
+        },
+        "remediation": [
+          {
+            "q": "Хайлсан натрийн хлоридоор гүйдэл гүйхэд ямар үзэгдэл явагдах вэ?",
+            "opts": [
+              "Электродууд дээр Na ба Cl₂ ялгарна (электролиз)",
+              "Юу ч болохгүй"
+            ],
+            "correct": 0,
+            "explain": "Ионууд электрод руу очно."
+          },
+          {
+            "q": "Хөнгөнцагаан утсаар гүйдэл гүйхэд утас химийн хувьд задардаг уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, зөвхөн электрон гүйдэг"
+            ],
+            "correct": 1,
+            "explain": "Металл гүйдэл дамжуулахад задрахгүй."
+          },
+          {
+            "q": "Шилэн савтай цэвэр этанол спирт (C₂H₅OH) гүйдэл дамжуулах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, ковалент молекул"
+            ],
+            "correct": 1,
+            "explain": "Ион байхгүй."
+          },
+          {
+            "q": "Хүчил (HCl)-ийг усанд уусгахад яагаад уусмал нь гүйдэл дамжуулдаг болдог вэ?",
+            "opts": [
+              "HCl металл тул",
+              "Устай урвалд орж H⁺ ба Cl⁻ ион үүсгэдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Диссоциаци явагдана."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "9.2.2.1",
+        "type": "mcq",
+        "text": "4. [9.2.2.1 • Сонгох] CO молекул дахь атомууд электрон хэрхэн хуваалцдагийг харьцуулаад, HCl ба NH₃-ийн ковалентын холбооноос юугаараа ялгаатайг дүгнэнэ үү (C=4, H=1, Cl=7, N=5, O=6 гадаад e⁻).",
+        "options": [
+          "NH₃ нь давхар холбоотой",
+          "HCl нь ионы талст тортой",
+          "HCl нь 1 хос (дан), NH₃ нь 3 ширхэг дан холбоотой бол CO нь гурвалсан холбоотой (1 нь донор-акцепторын механизмаар үүсдэг)",
+          "Бүгд ионы холбоотой"
+        ],
+        "correct": 2,
+        "explain": "Атом бүр октет (8) болохын тулд HCl-д 1, NH₃-т 3 дан холбоо үүсдэг бол CO-д нүүрстөрөгчийн дутууг нөхөхөөр 3 хос дундаа эзэмшиж гурвалсан холбоо үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Ковалентын холбооны олон янз байдал",
+          "content": "Атомууд октет бүрдүүлэхийн тулд дан, давхар, гурвалсан болон донор-акцептор холбоо үүсгэж чаддаг."
+        },
+        "remediation": [
+          {
+            "q": "NH₃-т азот дээр хэдэн чөлөөт хос электрон үлдэх вэ?",
+            "opts": [
+              "1 чөлөөт хос (5 - 3 = 2 e⁻)",
+              "0"
+            ],
+            "correct": 0,
+            "explain": "Азот NH₄⁺ болохдоо түүгээр H⁺-тэй холбогддог."
+          },
+          {
+            "q": "HCl нь NH₃-аас цөөхөн холбоотой (1 vs 3) нь юутай холбоотой вэ?",
+            "opts": [
+              "Массаас",
+              "Хлорт октет болоход 1 e⁻, харин Азотод 3 e⁻ дутуу тул"
+            ],
+            "correct": 1,
+            "explain": "8-7=1 vs 8-5=3."
+          },
+          {
+            "q": "CO (угаарын хий) яагаад N₂-той ижил гурвалсан холбоотой, ижил масстай (28) байдаг вэ?",
+            "opts": [
+              "Санамсаргүй",
+              "C(4) + O(6) = 10 гадаад e⁻ нь N(5) + N(5) = 10-тай тэнцүү тул"
+            ],
+            "correct": 1,
+            "explain": "Изоэлектронт молекул!"
+          },
+          {
+            "q": "CO₂ (O=C=O) молекул шугаман бүтэцтэй юу?",
+            "opts": [
+              "Үгүй, бөөрөнхий",
+              "Тийм, 180° шулуун"
+            ],
+            "correct": 1,
+            "explain": "O=C=O шулуун бүтэцтэй."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "5. [9.2.2.2 • Сонгох] Натрийн хлорид (NaCl, 801 °C), Алмаз (C, 3550 °C), Мөс (H₂O, 0 °C), Вольфрам (W, 3422 °C) гэсэн 4 бодис бүгд өөр өөр төрлийн талст тортой. Эдгээрийн дотроос МЭДЭГДЭХҮЙЦ ӨНДӨР ХАЙЛАХ ЦЭГТЭЙ боловч ЦАХИЛГААН ОГТ ДАМЖУУЛДАГГҮЙ нь аль хоёр төлөв вэ?",
+        "options": [
+          "Вольфрам ба Мөс",
+          "Мөс ба Бал чулуу",
+          "Хатуу төлөв дэх NaCl (ионы тор) ба Алмаз (атомын тор)",
+          "Хайлсан NaCl ба Вольфрам"
+        ],
+        "correct": 2,
+        "explain": "Хатуу NaCl-д ионууд бэхлэгдсэн, Алмазад бүх электрон холбоонд түгжигдсэн тул хоёулаа өндөр хайлах цэгтэй ч хатуудаа цахилгаан дамжуулахгүй.",
+        "inlineTheory": {
+          "title": "4 торын харьцуулсан дүгнэлт",
+          "content": "• <b>Дамжуулна (хатуу):</b> Металл (W), Бал чулуу<br>• <b>Дамжуулахгүй (хатуу), өндөр T:</b> Ионы (NaCl), Атомын (Алмаз)<br>• <b>Дамжуулахгүй, бага T:</b> Молекулын (Мөс)"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад вольфрамыг (W) улайсах чийдэнгийн утас хийхэд ашигладаг вэ?",
+            "opts": [
+              "Хямд хуванцар тул",
+              "3422 °C маш өндөр хайлах цэгтэй бөгөөд цахилгаан дамжуулдаг металл тул"
+            ],
+            "correct": 1,
+            "explain": "Хамгийн өндөр хайлах цэгтэй металл."
+          },
+          {
+            "q": "Хайлсан NaCl (850 °C) ба хайлсан Алмазын аль нь цахилгаан дамжуулах вэ?",
+            "opts": [
+              "Хайлсан NaCl (чөлөөт ионуудтай)",
+              "Хайлсан Алмаз"
+            ],
+            "correct": 0,
+            "explain": "Ионы хайлмал дамжуулна."
+          },
+          {
+            "q": "Яагаад мөс (0 °C) алмазаас хамаагүй бага температурт хайлдаг вэ?",
+            "opts": [
+              "Мөс ионтой тул",
+              "Мөс сул молекул хоорондын хүчтэй тул"
+            ],
+            "correct": 1,
+            "explain": "Молекулын тор."
+          },
+          {
+            "q": "Эдгээр 4 бодисын алийг нь усанд уусгахад цахилгаан дамжуулах уусмал гарах вэ?",
+            "opts": [
+              "Алмаз",
+              "NaCl"
+            ],
+            "correct": 1,
+            "explain": "Давсны уусмал дамжуулна."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "9.2.2.2",
+        "type": "match",
+        "text": "6. [9.2.2.2 • Харгалзуулах] Материалын инженерчлэлийн 4 сонголтыг химийн холбоо-бүтцийн үндэслэлтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Халаалтын зуухны доторлогоо хийх (MgO эсвэл SiO₂)",
+            "right": "Ионы эсвэл атомын бат бөх тор тул 2000+ °C-т хайлахгүй"
+          },
+          {
+            "left": "Өндөр хүчдэлийн цахилгааны шонгийн тусгаарлагч (Шаазан/Шил)",
+            "right": "Атомын/ионы хатуу бүтэц тул чөлөөт электрон, чөлөөт ионгүй"
+          },
+          {
+            "left": "Хөлдүү усыг цэвэршүүлэхгүйгээр хийн баллонд шахсан шингэн пропан",
+            "right": "Сул молекулын таталцалтай тул бага даралтаар шингэрдэг"
+          },
+          {
+            "left": "Өрөм ба зүсэгчийн ир бүрэх титаны карбид / алмаз",
+            "right": "Бүх чиглэлд бат бөх ковалент сүлжээтэй 3D атомын тор"
+          }
+        ],
+        "explain": "Шинж чанар (хатуулаг, дулаан тэсвэр, тусгаарлагч) нь 100% дотоод бүтцээс урган гардаг.",
+        "inlineTheory": {
+          "title": "Шинж чанар → Инженерийн хэрэглээ",
+          "content": "Тусгаарлагч = Чөлөөт цэнэггүй; Галд тэсвэртэй = Бат бөх ион/атомын тор."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад өндөр хүчдэлийн утас барьдаг тусгаарлагчийг төмрөөр хийдэггүй вэ?",
+            "opts": [
+              "Төмөр хөнгөн тул",
+              "Төмөр чөлөөт электронтой тул гүйдэл дамжуулж цахилгаанд цохиулна"
+            ],
+            "correct": 1,
+            "explain": "Тусгаарлагчид чөлөөт электрон байх ёсгүй."
+          },
+          {
+            "q": "Хайлсан ган хийдэг зуухны тоосгонд MgO ашигладаг нь MgO-ийн ямар шинж вэ?",
+            "opts": [
+              "2852 °C хайлах цэгтэй (Fe 1538 °C-аас өндөр)",
+              "Усанд хурдан хайлдаг"
+            ],
+            "correct": 0,
+            "explain": "Mg²⁺ ба O²⁻ маш бат бөх."
+          },
+          {
+            "q": "Пропан (C₃H₈) хий яагаад баллонд шингэрч багтдаг вэ?",
+            "opts": [
+              "Жижиг саармаг молекулууд тул даралтаар ойртож шингэн болно",
+              "Ионы холбоотой тул"
+            ],
+            "correct": 0,
+            "explain": "Молекулын бүтэц."
+          },
+          {
+            "q": "Графит (бал чулуу)-ыг ган хайлуулах тигель хийхэд ашигладаг шалтгаан юу вэ?",
+            "opts": [
+              "50 °C-т хайлдаг тул",
+              "Ковалент холбоотой тул ~3600 °C хүртэл хайлдаггүй"
+            ],
+            "correct": 1,
+            "explain": "Атомын тор өндөр температурт тэсвэртэй."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "7. [9.2.2.2 • Сонгох] Адилхан нүүрстөрөгчийн нэгдлүүд мөртлөө CH₄ (метан) -161 °C-т, харин полиэтилен хуванцар (C₂H₄)ₙ +120 °C-т хайлдаг. Молекулын бүтцээр үүнийг хэрхэн тайлбарлах вэ?",
+        "options": [
+          "Полиэтилен нь олон мянган атомтай маш урт гинжин макромолекул тул молекул хоорондын таталцлын хүч жижиг CH₄-аас олон дахин их байдаг",
+          "Метан нь металлын холбоотой тул",
+          "Полиэтилен ионы холбоотой тул",
+          "Полиэтиленд устөрөгч байдаггүй тул"
+        ],
+        "correct": 0,
+        "explain": "Молекулын хэмжээ ба электроны тоо өсөх тусам молекул хоорондын таталцлын хүч нэмэгдэж, хайлах цэг өсдөг (хий → шингэн → лаа → хуванцар).",
+        "inlineTheory": {
+          "title": "Молекулын хэмжээ ба Хайлах цэг",
+          "content": "<b>Жижиг молекул (CH₄) → Урт гинж (Лаа C₂₀H₄₂) → Полимер</b>: Молекул хоорондын таталцал өсөж хайлах цэг өснө!"
+        },
+        "remediation": [
+          {
+            "q": "CH₄ (метан) ба C₈H₁₈ (октан, бензин) хоёрын аль нь тасалгааны температурт шингэн байх вэ?",
+            "opts": [
+              "Метан",
+              "Октан (C₈H₁₈ — том молекул тул таталцал их)"
+            ],
+            "correct": 1,
+            "explain": "Молекул томрох тусам хий → шингэн → хатуу болно."
+          },
+          {
+            "q": "Полиэтилен уут цахилгаан дамжуулдаг уу?",
+            "opts": [
+              "Үгүй, ковалент полимер тул сайн тусгаарлагч",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Цахилгаан утасны бүрээс хийдэг!"
+          },
+          {
+            "q": "Полимер доторх C–C ба C–H холбоо ямар холбоо вэ?",
+            "opts": [
+              "Ионы холбоо",
+              "Ковалентын холбоо"
+            ],
+            "correct": 1,
+            "explain": "Металл бишүүдийн холбоо."
+          },
+          {
+            "q": "Лааны тосыг хайлуулахад C–C ковалент холбоо тасардаг уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, зөвхөн гинжнүүд хоорондын сул хүч л сулардаг"
+            ],
+            "correct": 1,
+            "explain": "Физик хайлалт."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "9.2.2.2",
+        "type": "mcq",
+        "text": "8. [9.2.2.2 • Сонгох] 9-р ангийн сурагч 2 цагаан нунтаг дээр туршилт хийжээ: X нунтаг усанд амархан уусаж, уусмал нь чийдэн асаав; харин Y нунтаг усанд огт уусаагүй ч этанолд уусаж, 75 °C-т хайлав. X ба Y юу вэ?",
+        "options": [
+          "X — Алмаз; Y — Төмөр",
+          "X — Ионы нэгдэл (жишээ нь NaCl эсвэл KNO₃); Y — Молекулын бүтэцтэй ковалент нэгдэл (жишээ нь лаа/иод/нафталин)",
+          "X — Молекулын нэгдэл; Y — Ионы нэгдэл",
+          "Хоёулаа металлын холбоотой"
+        ],
+        "correct": 1,
+        "explain": "Усанд уусаж чийдэн асаадаг (ион үүсгэдэг) нь X = ионы нэгдэл; усанд уусаагүй, бага температурт (75 °C) хайлдаг нь Y = молекулын ковалент бодис.",
+        "inlineTheory": {
+          "title": "Туршилтаар таних",
+          "content": "Усанд уусах + гүйдэл дамжуулах = <b>Ионы</b>; Усанд уусахгүй + бага T-т хайлах = <b>Туйлгүй молекул</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв чийдэн асахгүйгээр усанд уусаад 186 °C-т хайлдаг бол ямар бодис байж болох вэ?",
+            "opts": [
+              "Сахар (туйлт молекул)",
+              "Төмөр"
+            ],
+            "correct": 0,
+            "explain": "Туйлт молекул усанд уусах ч гүйдэл дамжуулахгүй."
+          },
+          {
+            "q": "Y нунтаг 75 °C-т хайлсан хайлмал нь чийдэн асаах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, цэнэгтэй ионгүй"
+            ],
+            "correct": 1,
+            "explain": "Молекулын хайлмал дамжуулахгүй."
+          },
+          {
+            "q": "X нунтаг яагаад усанд сайн ууссан бэ?",
+            "opts": [
+              "Усны туйлт молекулууд X-ийн эерэг, сөрөг ионуудыг татаж салгасан тул",
+              "Ус халуун тул"
+            ],
+            "correct": 0,
+            "explain": "Ионууд усанд гидратжина."
+          },
+          {
+            "q": "Энэ туршилтад чийдэн асах нь юу байгааг баталдаг вэ?",
+            "opts": [
+              "Хүчилтөрөгч",
+              "Хөдөлгөөнт цэнэг зөөгч (чөлөөт ион эсвэл электрон)"
+            ],
+            "correct": 1,
+            "explain": "Гүйдлийн хэлхээ битүүрнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "9. [9.2.2.3 • Сонгох] Үл мэдэгдэх X элемент нь (2, 8, 2), Y элемент нь (2, 5) электрон хуваарилалттай. X ба Y харилцан үйлчлэхэд үүсэх ионы нэгдлийн томьёо ба холбооны төрөл аль нь вэ?",
+        "options": [
+          "X₃Y₂ — Ионы холбоо (Mg₃N₂)",
+          "XY — Ионы холбоо",
+          "X₃Y — Металлын холбоо",
+          "X₂Y₃ — Ковалентын холбоо"
+        ],
+        "correct": 0,
+        "explain": "X(2,8,2) нь 2 e⁻ алдаж X²⁺ (+2) болно (Mg); Y(2,5) нь 3 e⁻ авч Y³⁻ (-3) болно (N). Солбиход X₃Y₂ (Mg₃N₂) ионы нэгдэл үүснэ.",
+        "inlineTheory": {
+          "title": "Электрон бүтэц → Ионы цэнэг → Томьёо",
+          "content": "1. X(2,8,2) → <b>X²⁺</b><br>2. Y(2,5) → 8-5=3 e⁻ авна → <b>Y³⁻</b><br>3. Солбих → <b>X₃Y₂</b>"
+        },
+        "remediation": [
+          {
+            "q": "X(2, 8, 2) ямар цэнэгтэй ион болох вэ?",
+            "opts": [
+              "X²⁻",
+              "X²⁺ (2 электрон алдана)"
+            ],
+            "correct": 1,
+            "explain": "Гаднаа 2 e⁻ тул алдах нь хялбар."
+          },
+          {
+            "q": "Y(2, 5) октет болоход хэдэн электрон хэрэгтэй вэ?",
+            "opts": [
+              "3 (Y³⁻)",
+              "5"
+            ],
+            "correct": 0,
+            "explain": "8 - 5 = 3."
+          },
+          {
+            "q": "3 × (+2) + 2 × (-3) хэд вэ?",
+            "opts": [
+              "+1",
+              "0"
+            ],
+            "correct": 1,
+            "explain": "+6 - 6 = 0."
+          },
+          {
+            "q": "X ба Y үелэх хүснэгтийн яг ямар элементүүд вэ?",
+            "opts": [
+              "Магни (Mg) ба Азот (N)",
+              "Кальци ба Хүчилтөрөгч"
+            ],
+            "correct": 0,
+            "explain": "Z=12 (Mg), Z=7 (N)."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "9.2.2.3",
+        "type": "fill",
+        "text": "10. [9.2.2.3 • Нөхөх] A(2, 8, 3), B(2, 6), C(2, 4), D(2, 8, 7) элементүүдээс үүсэх нэгдлүүдийн томьёог зохионо уу.",
+        "segments": [
+          "1) A ба B-ийн үүсгэх ионы нэгдэл: ",
+          {
+            "blankId": 0,
+            "options": [
+              "A₃B₂",
+              "AB",
+              "A₂B₃"
+            ],
+            "correct": "A₂B₃"
+          },
+          "<br>2) C ба D-ийн үүсгэх ковалент нэгдэл: ",
+          {
+            "blankId": 1,
+            "options": [
+              "CD₂",
+              "CD₄",
+              "C₄D"
+            ],
+            "correct": "CD₄"
+          },
+          "<br>3) A ба D-ийн үүсгэх нэгдэл: ",
+          {
+            "blankId": 2,
+            "options": [
+              "A₃D",
+              "AD₃",
+              "AD"
+            ],
+            "correct": "AD₃"
+          }
+        ],
+        "explain": "A(Al³⁺), B(O²⁻) → A₂B₃ (Al₂O₃); C(C, IV валент), D(Cl, I валент) → CD₄ (CCl₄); A³⁺, D⁻ → AD₃ (AlCl₃).",
+        "inlineTheory": {
+          "title": "Тэмдэгт элементээр томьёолох",
+          "content": "Гадаад электроноос валент/цэнэгийг ол: 3→(+3), 6→(-2), 4→(IV), 7→(-1/I)."
+        },
+        "remediation": [
+          {
+            "q": "C (2, 4) хэдэн ковалентын холбоо үүсгэх чадвартай вэ?",
+            "opts": [
+              "2",
+              "4 (8 - 4 = 4)"
+            ],
+            "correct": 1,
+            "explain": "IVA бүлэг = IV валент."
+          },
+          {
+            "q": "B (2, 6) ба D (2, 8, 7) хоёулаа металл биш үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм (O ба Cl)"
+            ],
+            "correct": 1,
+            "explain": "VIA ба VIIA."
+          },
+          {
+            "q": "A (2, 8, 3) нь үелэх хүснэгтийн аль элемент вэ?",
+            "opts": [
+              "Хөнгөнцагаан (Al)",
+              "Бор (B)"
+            ],
+            "correct": 0,
+            "explain": "Z = 13."
+          },
+          {
+            "q": "B ба C-ийн үүсгэх хамгийн энгийн оксидын томьёо юу вэ?",
+            "opts": [
+              "C₂B",
+              "CB₂ (CO₂)"
+            ],
+            "correct": 1,
+            "explain": "C(IV) ба B(II) → CB₂."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "11. [9.2.2.3 • Сонгох] М металлын сульфатын томьёо нь M₂(SO₄)₃ болохыг мэдэж байна. Тэгвэл яг тэр М металлын фосфат ба нитратын томьёо аль нь байх вэ?",
+        "options": [
+          "M₃PO₄ ба MNO₃",
+          "MPO₄ ба M(NO₃)₃",
+          "M₂(PO₄)₃ ба M(NO₃)₂",
+          "M₃(PO₄)₂ ба M(NO₃)₃"
+        ],
+        "correct": 1,
+        "explain": "M₂(SO₄)₃-аас 3 SO₄²⁻ (-6)-ийг 2 M тэнцүүлж буй тул M³⁺ (+3) байна. Иймд PO₄³⁻ (-3)-тай 1:1 → MPO₄; NO₃⁻ (-1)-тай → M(NO₃)₃.",
+        "inlineTheory": {
+          "title": "Өгөгдсөн томьёоноос Металлын цэнэг олох",
+          "content": "M₂(SO₄)₃ → 3×(-2) = -6 → 2M = +6 → <b>M = +3 (M³⁺)</b>!"
+        },
+        "remediation": [
+          {
+            "q": "M₂(SO₄)₃ доторх M металлын цэнэг хэд вэ?",
+            "opts": [
+              "+3",
+              "+2"
+            ],
+            "correct": 0,
+            "explain": "SO₄²⁻ нь -2, 3 ширхэг нь -6 тул 2 M нь +6 буюу нэг бүр +3."
+          },
+          {
+            "q": "M³⁺ ба PO₄³⁻ хоёрын цэнэг хураагдах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, +3 ба -3 хураагдаж 1:1 буюу MPO₄ болно"
+            ],
+            "correct": 1,
+            "explain": "Хамгийн энгийн харьцаа 1:1."
+          },
+          {
+            "q": "M металлын оксидын томьёо ямар байх вэ?",
+            "opts": [
+              "MO",
+              "M₂O₃"
+            ],
+            "correct": 1,
+            "explain": "M³⁺ ба O²⁻ → M₂O₃."
+          },
+          {
+            "q": "M металлын гидроксидын томьёо юу байх вэ?",
+            "opts": [
+              "M(OH)₃",
+              "M(OH)₂"
+            ],
+            "correct": 0,
+            "explain": "M³⁺ ба 3 OH⁻."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "9.2.2.3",
+        "type": "mcq",
+        "text": "12. [9.2.2.3 • Сонгох] Үнэлгээний нэгж 2 (Модуль 2: Химийн холбоо, Бүтэц ба Молекул томьёо)-ийн нэгдсэн дүгнэлт: Атомын валентын электроноос бодисын хэрэглээ хүртэлх гинжин холбоо аль нь вэ?",
+        "options": [
+          "Зөвхөн масс → Хайлах цэг → Атомын дугаар",
+          "Хэрэглээ → Нейтроны тоо → Холбооны төрөл",
+          "Холбооны төрөл ба бүтэц хоёр ямар ч хамааралгүй",
+          "Валентын электрон → Холбооны төрөл (Ион/Ковалент/Металл) ба Томьёо → Талст тор (Бүтэц) → Физик шинж чанар → Практик хэрэглээ"
+        ],
+        "correct": 3,
+        "explain": "Атомын гадаад электронт бүтэц нь ямар холбоо, томьёо, талст тор үүсэхийг тодорхойлж, тэр нь бодисын шинж чанар ба хүний хэрэглээг шийддэг.",
+        "inlineTheory": {
+          "title": "9.2.2 — Химийн гол гинж",
+          "content": "<b>Электрон бүтэц → Холбоо ба Томьёо → Талст тор → Шинж чанар → Хэрэглээ</b>."
+        },
+        "remediation": [
+          {
+            "q": "Химийн холбоо үүсэхэд ямар электронууд оролцдог вэ?",
+            "opts": [
+              "Зөвхөн гадаад давхрааны (валентын) электронууд",
+              "Дотоод K давхрааны электрон"
+            ],
+            "correct": 0,
+            "explain": "Валентын электрон."
+          },
+          {
+            "q": "Томьёо бичихэд ионы нэгдлийн нийт цэнэг үргэлж хэд байх вэ?",
+            "opts": [
+              "0 (тэг)",
+              "+2"
+            ],
+            "correct": 0,
+            "explain": "Цахилгаан саармаг."
+          },
+          {
+            "q": "Яагаад алмаз ба бал чулуу хоёр ижил элемент атлаа өөр хэрэглээтэй вэ?",
+            "opts": [
+              "Өөр элемент тул",
+              "Талст оронт торын бүтэц нь өөр учраас"
+            ],
+            "correct": 1,
+            "explain": "Бүтэц → шинж чанар → хэрэглээ."
+          },
+          {
+            "q": "Усанд ууссан давс яагаад гүйдэл дамжуулдаг вэ?",
+            "opts": [
+              "Чөлөөт электрон далайтай тул",
+              "Чөлөөт ионууд хөдөлдөг тул"
+            ],
+            "correct": 1,
+            "explain": "Уусмалд ионууд цэнэг зөөнө."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "9-р анги: Химийн холбоо, Бодисын бүтэц ба Томьёо (Үнэлгээний нэгж 2.2)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 48`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 48) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+const G93L1 = {
+  nacl: `<div class="font-extrabold text-rose-300 text-sm">⚡ NaCl — Ионы холбоо (IA + VIIA)</div><p class="text-xs sm:text-sm text-slate-300">Na (2, 8, 1) гадаад 1× электроноо Cl (2, 8, 7)-д бүрэн шилжүүлж <b>[Na]⁺ (2, 8)</b> ба <b>[Cl ::::×]⁻ (2, 8, 8)</b> ион үүсгэн цахилгаан статик хүчээр таталцана.</p>`,
+  mgo: `<div class="font-extrabold text-rose-300 text-sm">⚡ MgO — Ионы холбоо (IIA + VIA)</div><p class="text-xs sm:text-sm text-slate-300">Mg (2, 8, 2) гадаад 2× электроноо O (2, 6)-д шилжүүлснээр <b>[Mg]²⁺ (2, 8)</b> ба <b>[O :::××]²⁻ (2, 8)</b> үүснэ. Цэнэг их (+2, -2) тул 2852 °C-т хайлдаг!</p>`,
+  hcl: `<div class="font-extrabold text-sky-300 text-sm">🤝 HCl — Дан ковалент холбоо</div><p class="text-xs sm:text-sm text-slate-300">H (1) ба Cl (2, 8, 7) тус бүр 1 электрон нийлүүлж <b>1 дундын хос (H •× Cl)</b> үүсгэнэ. Cl дээр 3 чөлөөт хос үлдэнэ.</p>`,
+  h2o: `<div class="font-extrabold text-sky-300 text-sm">💧 H₂O — Хоёр дан ковалент холбоо</div><p class="text-xs sm:text-sm text-slate-300">O (2, 6) нь 2 ширхэг H-тай тус бүр 1 хос (нийт 2 холбооны хос) үүсгэж, хүчилтөрөгч дээр <b>2 чөлөөт хос</b> үлдэнэ.</p>`,
+  co2: `<div class="font-extrabold text-amber-300 text-sm">💨 CO₂ — Давхар ковалент холбоо (O=C=O)</div><p class="text-xs sm:text-sm text-slate-300">Нүүрстөрөгч (2, 4) хүчилтөрөгч бүртэй 2 хос электрон (нийт 4 холбоо) дундаа эзэмшиж шулуун молекул үүсгэнэ.</p>`
+};
+
+function runG93Lab1(k) {
+  document.querySelectorAll('.g93l1-btn').forEach(b => b.className = 'g93l1-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('g93l1-' + k);
+  if (a) a.className = 'g93l1-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold';
+  document.getElementById('g93l1-stage').innerHTML = G93L1[k] || '';
+}
+
+const G93L3 = {
+  salt: "🧂 <b>NaCl (Ионы тор):</b> Хайлах цэг 801 °C • Усанд сайн уусна • Хатууд дамжуулахгүй, <b>Уусмал ба хайлмалдаа цахилгаан дамжуулна</b> • Хэврэг.",
+  sugar: "🍬 <b>Сахар (Молекулын тор):</b> Хайлах цэг 186 °C • Усанд сайн уусна • <b>Цахилгаан огт дамжуулахгүй</b> (саармаг молекул).",
+  copper: "🔩 <b>Зэс (Металлын тор):</b> Хайлах цэг 1085 °C • Усанд уусахгүй • <b>Хатуу төлөвтөө цахилгаан маш сайн дамжуулна</b> • Давтагдана.",
+  quartz: "🪨 <b>Кварц SiO₂ (Атомын тор):</b> Хайлах цэг 1710 °C • Усанд уусахгүй • <b>Цахилгаан дамжуулахгүй</b> • Маш хатуу."
+};
+function runG93Lab3(k) {
+  document.querySelectorAll('.g93l3-btn').forEach(b => b.className = 'g93l3-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-xs font-extrabold');
+  const a = document.getElementById('g93l3-' + k);
+  if (a) a.className = 'g93l3-btn p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-xs font-extrabold';
+  document.getElementById('g93l3-out').innerHTML = G93L3[k] || '';
+}
+
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+function calcG93Lab4() {
+  const [csym, cvalStr, cpoly] = document.getElementById('g93l4-cat').value.split('|');
+  const [asym, avalStr, apoly] = document.getElementById('g93l4-an').value.split('|');
+  const cv = Number(cvalStr), av = Number(avalStr);
+  const g = gcd(cv, av);
+  const cIdx = av / g, aIdx = cv / g;
+  const sub = n => n === 1 ? '' : String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+  const cPart = (cpoly === '1' && cIdx > 1) ? `(${csym})${sub(cIdx)}` : `${csym}${sub(cIdx)}`;
+  const aPart = (apoly === '1' && aIdx > 1) ? `(${asym})${sub(aIdx)}` : `${asym}${sub(aIdx)}`;
+  document.getElementById('g93l4-out').innerHTML = `Томьёо: <span class="text-emerald-700 text-xl ml-1">${cPart}${aPart}</span> <span class="text-xs font-normal text-slate-600 ml-2">(Нийт цэнэг: ${cIdx}×(+${cv}) + ${aIdx}×(-${av}) = 0)</span>`;
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "9-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "9-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "9-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runG93Lab1('nacl'); runG93Lab3('salt'); calcG93Lab4(); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

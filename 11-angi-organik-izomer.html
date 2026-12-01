@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Органик хими 1 — Томьёо, Изомер ба Урвалын төрөл</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Органик хими (1-р хэсэг)</span>
+          <span>•</span>
+          <span>СҮД 11.6.1 (11.11.1а–б, 11.11.3а–в)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Органик нэгдлийн томьёо, Изомер ба Урвалын төрөл
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🧬</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: ТОМЬЁОНЫ 4 ХЭЛБЭР БА ИЗОМЕРИЙН ТӨРӨЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Органик томьёоны хэлбэрүүд ба Изомерийн ангилал
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.11.1а, 11.11.3а–б • Молекулын томьёо ижил боловч бүтэц ба орон зайн байрлалаараа хэрхэн ялгардагийг харьцуулаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 items-center">
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Изомерийн төрөл:</span>
+          <button type="button" onclick="setLab1Iso('chain')" id="l1i-chain" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-700 bg-sky-600 text-white transition">🌿 Салбарлалтын (C₄H₁₀)</button>
+          <button type="button" onclick="setLab1Iso('pos')" id="l1i-pos" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">📍 Байршлын (C₃H₇OH)</button>
+          <button type="button" onclick="setLab1Iso('func')" id="l1i-func" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-400 bg-emerald-50 text-emerald-950 hover:bg-emerald-100 transition">🧩 Функциональ бүлгийн (C₂H₆O)</button>
+          <button type="button" onclick="setLab1Iso('geom')" id="l1i-geom" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100 transition">🔄 Цис / Транс (Бут-2-ен)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="480" height="235" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-3 text-xs leading-relaxed">
+            <div id="l1-info-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2"></div>
+            <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 text-slate-700">
+              <b>📘 Томьёоны 4 төрөл:</b><br/>
+              1. <b>Ерөнхий:</b> CₙH₂ₙ₊₂ &nbsp; 2. <b>Хураангуй:</b> CH₃CH₂CH₂CH₃<br/>
+              3. <b>Дэлгэмэл:</b> бүх C–H холбоо зурна &nbsp; 4. <b>Холбоосон (араг яс):</b> зигзаг зураас.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ОРГАНИК УРВАЛЫН ТӨРӨЛ БА МЕХАНИЗМ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Органик урвалын төрөл ба Урвалжийн ангилал
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.11.1б • Нэгдэх, халалцах, ялгаруулах, гидролиз ба Радикал / Электрофиль / Нуклеофиль урвалжийг ялгаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setLab2Rx('sub')" id="l2r-sub" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition">🔁 Халалцах (Радикал)</button>
+          <button type="button" onclick="setLab2Rx('add')" id="l2r-add" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">➕ Нэгдэх (Электрофиль)</button>
+          <button type="button" onclick="setLab2Rx('elim')" id="l2r-elim" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">➖ Ялгаруулах (Дегидратаци)</button>
+          <button type="button" onclick="setLab2Rx('hyd')" id="l2r-hyd" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">💧 Гидролиз (Нуклеофиль)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab2-canvas" width="440" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l2-info-box" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-2 text-slate-800"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5"><b>☀️ Радикал (Cl•)</b><p class="text-[11px] text-slate-700 mt-0.5">Хослоогүй 1e⁻-той жижиг хэсэг (гомолиз).</p></div>
+              <div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5"><b>⚡ Электрофиль (E⁺)</b><p class="text-[11px] text-slate-700 mt-0.5">Электронд дуртай, e⁻ хос авдаг (Br⁺, H⁺).</p></div>
+              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><b>🎯 Нуклеофиль (Nu:⁻)</b><p class="text-[11px] text-slate-700 mt-0.5">Чөлөөт e⁻ хостой, цөмд дуртай (OH⁻, :NH₃).</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Томьёо ба Функциональ бүлэг</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Байгууллын изомер</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Цис–Транс ба Оптик изомер</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Урвалын төрөл ба Механизм</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • Органик хими 1: Томьёо ба Изомер (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Томьёо ба Функциональ бүлэг",
+      title: "ГТ I түвшин: Органик томьёоны төрөл, Гомологи ба ИЮПАК нэршил",
+      criteria: "СЗ 11.11.1а • СҮД 11.6.1 (ГТ-I): Ерөнхий, хураангуй, дэлгэмэл, холбоосон томьёо ба функциональ бүлгийг таних.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Холбоосон (араг ясны) томьёонд 'зигзаг' шугамын орой бүр болон төгсгөл бүр юуг илэрхийлдэг вэ?",
+          options: [
+            "Хүчилтөрөгчийн атом ба устөрөгчийн ион",
+            "Нүүрстөрөгчийн (C) атом ба түүний 4 валентыг гүйцээх далд устөрөгчид",
+            "Азотын атом ба давхар холбооны электронууд",
+            "Зөвхөн галоген ба металлын ионууд"
+          ],
+          correct: 1,
+          explain: "СЗ 11.11.1а: Холбоосон томьёонд C ба түүнтэй холбогдсон H-ийг бичихгүй, зөвхөн орой, төгсгөлөөр тэмдэглэнэ."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] CH₃CH₂CH₂CH₃ гэсэн хураангуй томьёонд харгалзах молекулын томьёо ба нэр аль нь вэ?",
+          options: [
+            "C₄H₈, бутен",
+            "C₃H₈, пропан",
+            "C₄H₁₀, бутан",
+            "C₅H₁₂, пентан"
+          ],
+          correct: 2,
+          explain: "4 ширхэг C ба 3+2+2+3 = 10 ширхэг H тул C₄H₁₀ (бутан)."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Эмпирик томьёо ба Молекулын томьёоны ялгааг нөхнө үү.",
+          segments: [
+            "Бутены (C₄H₈) молекул дахь атомын хамгийн энгийн бүхэл харьцаа буюу ",
+            { blankId: 0, options: ["эмпирик томьёо", "дэлгэмэл томьёо", "ерөнхий томьёо"], correct: "эмпирик томьёо" },
+            " нь ",
+            { blankId: 1, options: ["CH₄", "CH₂", "C₂H₄"], correct: "CH₂" },
+            " байна."
+          ],
+          explain: "4 : 8 = 1 : 2 тул эмпирик томьёо CH₂."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Органик нэгдлийн ангийг функциональ бүлэгтэй нь холбоно уу.",
+          pairs: [
+            { left: "Спирт (жишээ нь этанол)", right: "−OH (гидроксил бүлэг)" },
+            { left: "Альдегид (жишээ нь этаналь)", right: "−CHO (карбонил төгсгөлд)" },
+            { left: "Карбон хүчил (жишээ нь этаны хүчил)", right: "−COOH (карбоксил бүлэг)" }
+          ],
+          explain: "Функциональ бүлэг нь тухайн ангийн химийн шинжийг тодорхойлно."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Алкан, алкен ба спиртийн ерөнхий томьёоны зөв эгнээ аль нь вэ?",
+          options: [
+            "Алкан: CₙH₂ₙ₊₂;  Алкен: CₙH₂ₙ;  Спирт: CₙH₂ₙ₊₁OH",
+            "Алкан: CₙH₂ₙ;  Алкен: CₙH₂ₙ₋₂;  Спирт: CₙH₂ₙO₂",
+            "Алкан: CₙH₂ₙ₊₂;  Алкен: CₙH₂ₙ₊₂;  Спирт: CₙH₂ₙOH",
+            "Алкан: CₙHₙ;  Алкен: CₙH₂ₙ;  Спирт: CₙHₙOH"
+          ],
+          correct: 0,
+          explain: "Гомологи эгнээ бүрийн дараагийн гишүүн −CH₂− бүлгээр ялгагдана."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Холбоосон томьёон дээр 4 оргилтой энгийн зигзаг зураас ба нэг төгсгөлд нь '−OH' бичсэн байвал ямар нэгдэл вэ?",
+          options: [
+            "Пропан-1-ол (3 нүүрстөрөгчтэй)",
+            "Пентан-1-ол (5 нүүрстөрөгчтэй)",
+            "Бутанон (кетон)",
+            "Бутан-1-ол (4 нүүрстөрөгчтэй)"
+          ],
+          correct: 3,
+          explain: "4 цэг (C1–C2–C3–C4) + OH → CH₃CH₂CH₂CH₂OH (бутан-1-ол)."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] CH₃CH(CH₃)CH₂CH₃ нэгдлийг ИЮПАК нэршлээр хэрхэн зөв нэрлэх вэ?",
+          options: [
+            "2-метилбутан",
+            "3-метилбутан",
+            "2-этилпропан",
+            "Пентан"
+          ],
+          correct: 0,
+          explain: "Хамгийн урт гинж = 4 (бутан), салбарлалтад ойр талаас дугаарлахад 2-р байрт метил бүлэг байна."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Нүүрстөрөгчийн атомын валент ба холбооны тоог нөхнө үү.",
+          segments: [
+            "Органик нэгдэлд нүүрстөрөгчийн (C) атом үргэлж ",
+            { blankId: 0, options: ["2", "4", "6"], correct: "4" },
+            " ковалент холбоо, хүчилтөрөгч ",
+            { blankId: 1, options: ["2", "3", "4"], correct: "2" },
+            " холбоо, устөрөгч 1 холбоо үүсгэнэ."
+          ],
+          explain: "Бүтэц зурахдаа C=4, O=2, N=3, H/Hal=1 холбоог үргэлж шалгаарай."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Изомерууд гэдэг нь ямар нэгдлүүдийг хэлэх вэ?",
+          options: [
+            "Молекулын томьёо өөр боловч хайлах цэг нь ижил нэгдлүүд",
+            "Нэг ижил молекулын томьёотой боловч бүтэц буюу орон зайн байрлал нь ялгаатай нэгдлүүд",
+            "Зөвхөн нэг изотопоос тогтсон энгийн металлууд",
+            "Ижил функциональ бүлэгтэй боловч нүүрстөрөгчийн тоо нь өөр гомологууд"
+          ],
+          correct: 1,
+          explain: "Изомер = ижил молекулын томьёо, өөр бүтэц!"
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] CH₃–CO–CH₃ (пропанон) ямар ангийн нэгдэлд хамаарах вэ?",
+          options: [
+            "Альдегид",
+            "Карбон хүчил",
+            "Кетон",
+            "Нийлмэл эфир"
+          ],
+          correct: 2,
+          explain: "C=O карбонил бүлэг нь хоёр C атомын дунд байрласан тул кетон (пропанон буюу ацетон)."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] (CH₃)₃CBr нэгдлийн ИЮПАК нэр аль нь вэ?",
+          options: [
+            "1-бромбутан",
+            "2-бромбутан",
+            "1-бром-2-метилпропан",
+            "2-бром-2-метилпропан"
+          ],
+          correct: 3,
+          explain: "Урт гинж нь 3 C (пропан), 2-р C дээр Br ба CH₃ хоёулаа байна."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Этил этаноат (CH₃COOCH₂CH₃) дотор ямар функциональ бүлэг байгаа вэ?",
+          options: [
+            "Нийлмэл эфирийн бүлэг (−COO−)",
+            "Спиртийн бүлэг (−OH)",
+            "Альдегидийн бүлэг (−CHO)",
+            "Галогеналкилын бүлэг (−Cl)"
+          ],
+          correct: 0,
+          explain: "R–COO–R' нь нийлмэл эфирийн бүлэг."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Байгууллын изомер",
+      title: "ГТ II түвшин: Салбарлалтын, Байршлын ба Функциональ бүлгийн изомер",
+      criteria: "СЗ 11.11.3а • СҮД 11.6.1 (ГТ-II): Байгууллын изомерийг 3 төрлөөр нь ангилах ба боломжит изомерийг олох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Бутан (CH₃CH₂CH₂CH₃) ба 2-метилпропан (CH₃CH(CH₃)CH₃) хоёр ямар төрлийн изомер вэ?",
+          options: [
+            "Байршлын изомер",
+            "Салбарлалтын (нүүрстөрөгчийн хэлхээний) изомер",
+            "Функциональ бүлгийн изомер",
+            "Геометрийн цис–транс изомер"
+          ],
+          correct: 1,
+          explain: "Нүүрстөрөгчийн араг яс шулуун ба салбарласан байдлаар өөрчлөгдсөн тул салбарлалтын изомер."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Пропан-1-ол (CH₃CH₂CH₂OH) ба Пропан-2-ол (CH₃CH(OH)CH₃) хоёр ямар төрлийн изомер вэ?",
+          options: [
+            "Салбарлалтын изомер",
+            "Функциональ бүлгийн изомер",
+            "Байршлын изомер (−OH бүлгийн байршил өөр)",
+            "Оптик толин изомер"
+          ],
+          correct: 2,
+          explain: "Ижил гинж, ижил −OH бүлэг боловч гинжин дээрх байрлал (1-р эсвэл 2-р C) өөр байна."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Функциональ бүлгийн изомерийн жишээг нөхнө үү.",
+          segments: [
+            "Этанол (CH₃CH₂OH) ба диметилийн эфир (CH₃OCH₃) нь хоёулаа ижил ",
+            { blankId: 0, options: ["C₂H₆O", "C₂H₄O₂", "C₃H₈O"], correct: "C₂H₆O" },
+            " молекулын томьёотой боловч өөр ангид ордог тул ",
+            { blankId: 1, options: ["байршлын изомер", "функциональ бүлгийн изомер", "геометрийн изомер"], correct: "функциональ бүлгийн изомер" },
+            " юм."
+          ],
+          explain: "Өөр өөр функциональ бүлэг (жишээ нь альдегид ба кетон, спирт ба энгийн эфир) үүсгэвэл функциональ бүлгийн изомер гэнэ."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] C₅H₁₂ (пентан) томьёонд нийт хэдэн байгууллын изомер байдаг вэ?",
+          options: [
+            "3 изомер (пентан, 2-метилбутан, 2,2-диметилпропан)",
+            "2 изомер (пентан ба метилбутан)",
+            "4 изомер",
+            "5 изомер"
+          ],
+          correct: 0,
+          explain: "C₅H₁₂ нь яг 3 байгууллын изомертэй."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] Дараах изомер хосуудыг зөв ангилалтай нь холбоно уу.",
+          pairs: [
+            { left: "Пропаналь ба Пропанон (C₃H₆O)", right: "Функциональ бүлгийн изомер" },
+            { left: "Бут-1-ен ба Бут-2-ен (C₄H₈)", right: "Байршлын изомер (давхар холбооны байршил)" },
+            { left: "Пентан ба 2,2-диметилпропан (C₅H₁₂)", right: "Салбарлалтын изомер" }
+          ],
+          explain: "СЗ 11.11.3а: 3 төрлийн байгууллын изомерийг ялгах нь шалгалтын суурь чадвар."
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] Карбон хүчил ба Нийлмэл эфирийн изомерийг нөхнө үү.",
+          segments: [
+            "Пропаны хүчил (CH₃CH₂COOH) ба метил этаноат (CH₃COOCH₃) нь хоёулаа ",
+            { blankId: 0, options: ["C₃H₆O₂", "C₃H₈O", "C₃H₆O"], correct: "C₃H₆O₂" },
+            " томьёотой ",
+            { blankId: 1, options: ["салбарлалтын", "функциональ бүлгийн", "оптик"], correct: "функциональ бүлгийн" },
+            " изомер юм."
+          ],
+          explain: "Карбон хүчил (R–COOH) ба нийлмэл эфир (R–COO–R') хоорондоо функциональ бүлгийн изомер болдог."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] C₃H₆ томьёонд ямар хоёр байгууллын изомер (функциональ бүлгийн/цагирагийн) оршин байх вэ?",
+          options: [
+            "Пропен ба Пропин",
+            "Пропан ба Циклопропан",
+            "Пропен ба 2-метилэтен",
+            "Пропен (CH₃CH=CH₂) ба Циклопропан (3 гишүүнт цагираг)"
+          ],
+          correct: 3,
+          explain: "Алкен ба циклоалкан хоёулаа CₙH₂ₙ ерөнхий томьёотой тул хоорондоо изомер болно."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] C₄H₉Cl томьёонд нийт хэдэн байгууллын изомер байгаа вэ?",
+          options: [
+            "4 изомер (1-хлорбутан, 2-хлорбутан, 1-хлор-2-метилпропан, 2-хлор-2-метилпропан)",
+            "2 изомер",
+            "3 изомер",
+            "5 изомер"
+          ],
+          correct: 0,
+          explain: "Шулуун бутан дээр 2, салбарласан метилпропан дээр 2 → нийт 4 изомер."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Дараах хосуудын аль нь Изомер БИШ вэ?",
+          options: [
+            "Бутан ба 2-метилпропан",
+            "1-хлорпропан ба 1-хлорбутан",
+            "Бутан-1-ол ба Бутан-2-ол",
+            "Этаны хүчил ба Метил метаноат"
+          ],
+          correct: 1,
+          explain: "1-хлорпропан (C₃) ба 1-хлорбутан (C₄) нь өөр молекулын томьёотой тул изомер биш, гомолог юм!"
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Салбарлалтын изомер яагаад пропан (C₃H₈) дээр байдаггүй, харин бутан (C₄H₁₀)-аас эхэлж үүсдэг вэ?",
+          options: [
+            "Пропаны нүүрстөрөгчийн атомууд хоорондоо давхар холбоогоор холбогддог тул",
+            "3 ширхэг C-ийг 2-р C дээр салбарлуулж бичихэд гол гинж 3 C хэвээр пропан хэвээр үлдэх тул",
+            "Пропан нь хий төлөвтэй тул изомер үүсгэх боломжгүй",
+            "Хамгийн багадаа 6 нүүрстөрөгч байж л салбарлалт үүсдэг"
+          ],
+          correct: 1,
+          explain: "Төгсгөлийн C дээр метил тавих нь гинжийг уртасгаж байгаа хэрэг болохоос салбар биш."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Бутан ба 2-метилпропан хоёрын буцлах цэг ямар ялгаатай вэ?",
+          options: [
+            "Салбарласан 2-метилпропаны буцлах цэг илүү өндөр",
+            "Хоёулаа яг ижил буцлах цэгтэй",
+            "Шулуун гинжтэй бутаны буцлах цэг илүү өндөр (гадаргуу их, Ван-дер-Ваальс хүчтэй)",
+            "Хоёулаа усанд уусдаг тул устөрөгчийн холбоотой"
+          ],
+          correct: 2,
+          explain: "Салбарлах тусам молекул бөмбөрцөг хэлбэртэй болж хүрэлцэх талбай багасан буцлах цэг буурна."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] C₃H₈O томьёонд нийт хэдэн спирт ба энгийн эфирийн байгууллын изомер байдаг вэ?",
+          options: [
+            "Нийт 2 (зөвхөн 2 спирт)",
+            "Нийт 4",
+            "Нийт 5",
+            "Нийт 3 (пропан-1-ол, пропан-2-ол, метоксиэтан)"
+          ],
+          correct: 3,
+          explain: "2 спирт (байршлын) + 1 энгийн эфир (CH₃OCH₂CH₃) = 3 изомер."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Цис–Транс ба Оптик изомер",
+      title: "ГТ III түвшин: Геометрийн (цис, транс) ба Оптик (хираль төв) изомер",
+      criteria: "СЗ 11.11.3б, 11.11.3в • СҮД 11.6.1 (ГТ-III): Пи холбооны эргэлт хязгаарлагдах шалтгаан ба хираль нүүрстөрөгчийг таних.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Яагаад алкан дээр биш, зөвхөн АЛКЕН (C=C) дээр геометрийн (цис, транс) изомер үүсдэг вэ?",
+          options: [
+            "C=C давхар холбооны π-холбоо нь тэнхлэгээ дагаж чөлөөтэй эргэхийг хязгаарладаг тул",
+            "Алканы C–C дан холбоо нь огт эргэдэггүй хөшүүн холбоо тул",
+            "Алкенууд бүгд хий төлөвт оршдог тул хэлбэрээ амархан сольдог",
+            "Давхар холбоонд устөрөгчийн атом ордоггүй учраас"
+          ],
+          correct: 0,
+          explain: "СЗ 11.11.3б: Дан σ-холбоо чөлөөтэй эргэдэг бол π-холбооны давхцал эргэхийг хориглоно."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Алкен цис–транс изомертой байхын тулд C=C холбооны 2 нүүрстөрөгч тус бүр ямар нөхцөл хангах ёстой вэ?",
+          options: [
+            "Нэг талын C атом дээр хоёр ижил бүлэг холбогдсон байх",
+            "C=C-ийн нүүрстөрөгч тус бүр өөр хоорондоо ЯЛГААТАЙ 2 бүлэг/атомтой холбогдсон байх",
+            "Заавал хлор буюу бром агуулсан байх",
+            "Хамгийн багадаа 6 нүүрстөрөгчтэй байх"
+          ],
+          correct: 1,
+          explain: "Хэрэв нэг C дээр ижил 2 бүлэг (жишээ нь =CH₂) байвал байрыг нь солиход яг ижил молекул хэвээр байна!"
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Цис-бут-2-ен ба Транс-бут-2-ений бүтцийг нөхнө үү.",
+          segments: [
+            "Цис-бут-2-енд хоёр метил бүлэг (−CH₃) давхар холбооны ",
+            { blankId: 0, options: ["нэг талд", "эсрэг талд", "босоо тэнхлэгт"], correct: "нэг талд" },
+            " байрлана; харин ",
+            { blankId: 1, options: ["транс-бут-2-енд", "бут-1-енд", "цис-пропенд"], correct: "транс-бут-2-енд" },
+            " диагональ буюу эсрэг талд байрлана."
+          ],
+          explain: "Цис = ижил тал; Транс = эсрэг тал."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Дараах 4 алкенаас АЛЬ НЬ цис–транс геометрийн изомер үүсгэх ВЭ?",
+          options: [
+            "Этен (CH₂=CH₂)",
+            "Пропен (CH₃–CH=CH₂)",
+            "2-метилпропен ((CH₃)₂C=CH₂)",
+            "1,2-дихлорэтен (ClHC=CHCl)"
+          ],
+          correct: 3,
+          explain: "ClHC=CHCl дээр хоёр C тус бүр (H, Cl) ялгаатай 2 бүлэгтэй тул цис ба транс үүсгэнэ."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Орон зайн (стерео) изомерийн ойлголтуудыг холбоно уу.",
+          pairs: [
+            { left: "Хираль төв (асимметрик C*)", right: "Өөр хоорондоо ЯЛГААТАЙ 4 бүлэгтэй холбогдсон C атом" },
+            { left: "Толин (оптик) изомер / Энантиомер", right: "Баруун ба зүүн гар шиг толин тусгал боловч давхцдаггүй хос" },
+            { left: "Геометрийн изомер", right: "C=C эргэлт хязгаарлагдсанаас үүсэх цис ба транс" }
+          ],
+          explain: "Стереоизомерууд = холболтын дараалал ижил ч орон зайн байрлал нь өөр."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Бутан-2-ол (CH₃–CH(OH)–CH₂–CH₃) молекул дотор хэдэн ХИРАЛЬ нүүрстөрөгчийн атом (C*) байгаа вэ?",
+          options: [
+            "1 ширхэг (C2 нь −H, −OH, −CH₃, −C₂H₅ гэсэн 4 өөр бүлэгтэй)",
+            "0 ширхэг (ямар ч хираль төвгүй)",
+            "2 ширхэг",
+            "4 ширхэг"
+          ],
+          correct: 0,
+          explain: "C2 атом нь 4 ялгаатай бүлэгтэй холбогдсон тул оптик изомер үүсгэнэ."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Яагаад Пропан-2-ол (CH₃–CH(OH)–CH₃) оптик изомер үүсгэдэггүй вэ?",
+          options: [
+            "Дундаа давхар холбоогүй учраас",
+            "Төв C2 атом дээр хоёр ИЖИЛ метил (−CH₃) бүлэг холбогдсон тул хираль биш",
+            "Усанд сайн уусдаг шингэн тул",
+            "Молекулын масс нь 60 г/моль-оос бага учраас"
+          ],
+          correct: 1,
+          explain: "Хираль байхын тулд 4 бүлэг бүгд ялгаатай байх ёстой."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] Хоёр энантиомер (жишээ нь D- ба L-сүүний хүчил) физикийн ямар шинж чанараараа ЯЛГААТАЙ байдаг вэ?",
+          options: [
+            "Хайлах цэг ба буцлах цэгээрээ",
+            "Нягт ба усанд уусах чанараараа",
+            "Туйлширсан гэрлийн хавтгайг эргүүлэх чиглэлээрээ (+ ба −)",
+            "Молийн массаараа"
+          ],
+          correct: 2,
+          explain: "Энантиомеруудын буцлах цэг, нягт ижил ч туйлширсан гэрлийг эсрэг зүгт эргүүлнэ."
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Таллидомид ба эмийн үйлдвэрлэлд хираль изомерийн ач холбогдлыг нөхнө үү.",
+          segments: [
+            "Биеийн ферментүүд өөрсдөө ",
+            { blankId: 0, options: ["хираль", "шугаман", "металл"], correct: "хираль" },
+            " бүтэцтэй тул эмийн нэг энантиомер нь эмчилдэг бол нөгөө ",
+            { blankId: 1, options: ["толин изомер нь", "давхар холбоо нь", "давс нь"], correct: "толин изомер нь" },
+            " хортой гаж нөлөө үзүүлж болдог."
+          ],
+          explain: "Түлхүүр–цоожны зарчмаар фермент зөвхөн тохирох 3D изомертой холбогдоно."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Бут-1-ен (CH₂=CHCH₂CH₃) ба Бут-2-ен (CH₃CH=CHCH₃) хоёрын аль нь цис–транс изомертэй вэ?",
+          options: [
+            "Бут-1-ен",
+            "Хоёулаа цис–транс изомертэй",
+            "Аль нь ч цис–транс изомергүй",
+            "Зөвхөн Бут-2-ен"
+          ],
+          correct: 3,
+          explain: "Бут-1-ен нь төгсгөлдөө =CH₂ (хоёр ижил H)-той тул цис-трансгүй; Бут-2-ен нь цис ба транс үүсгэнэ."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Цис-1,2-дихлорэтен ба транс-1,2-дихлорэтены аль нь туйлтай молекул бөгөөд өндөр буцлах цэгтэй вэ?",
+          options: [
+            "Цис-изомер нь хоёр Cl нэг талдаа тул диполь нийлбэр тэг биш (туйлтай), буцлах цэг өндөр",
+            "Транс-изомер нь илүү туйлтай",
+            "Хоёулаа туйлгүй",
+            "Транс-изомер нь устөрөгчийн холбоотой"
+          ],
+          correct: 0,
+          explain: "Транс-изомерт эсрэг талын C–Cl диполиуд бие биенээ устгана; цис-изомерт нийлбэр диполь ≠ 0."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Сүүний хүчил CH₃–CH(OH)–COOH доторхи хираль C* атом ямар 4 бүлэгтэй холбогдсон бэ?",
+          options: [
+            "−CH₃, −CH₃, −OH, −COOH",
+            "−H, −OH, −CH₃, −COOH",
+            "−H, −H, −OH, −COOH",
+            "−O, −OH, −CH₃, −H"
+          ],
+          correct: 1,
+          explain: "C2 атом нь −H, −OH, −CH₃, −COOH гэсэн 4 өөр бүлэгтэй тул хираль."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Урвалын төрөл ба Механизм",
+      title: "ГТ IV түвшин: Органик урвалын төрөл, Гомолиз/Гетеролиз ба Механизм",
+      criteria: "СЗ 11.11.1б • СҮД 11.6.1 (ГТ-IV): Нэгдэх, халалцах, ялгаруулах, гидролиз ба радикал/электрофиль/нуклеофиль урвалжийг таних.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] CH₂=CH₂ + HBr → CH₃–CH₂Br урвал ямар төрөл ба механизмаар явагдах вэ?",
+          options: [
+            "Радикал халалцах урвал",
+            "Электрофиль нэгдэх урвал",
+            "Нуклеофиль ялгаруулах урвал",
+            "Гидролизийн урвал"
+          ],
+          correct: 1,
+          explain: "C=C давхар холбооны π-электрон нь электрофиль Hδ⁺ руу довтолж нэгдэх урвал явуулна."
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Ковалент холбоо тасрах 2 төрлийг нөхнө үү.",
+          segments: [
+            "Холбооны 2 электрон тэгш хуваагдаж чөлөөт радикал үүсэхийг ",
+            { blankId: 0, options: ["гомолиз", "гетеролиз", "гидролиз"], correct: "гомолиз" },
+            " гэнэ; харин хоёулаа нэг атомд шилжиж катион, анион үүсэхийг ",
+            { blankId: 1, options: ["гомолиз", "гетеролиз", "сублимаци"], correct: "гетеролиз" },
+            " гэнэ."
+          ],
+          explain: "Гомолиз → радикал (•); Гетеролиз → ион (+ ба −)."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] CH₄ + Cl₂ —(UV)→ CH₃Cl + HCl урвалд UV гэрлийн үүрэг юу вэ?",
+          options: [
+            "Cl–Cl холбоог гомолизоор тасалж хоёр Cl• чөлөөт радикал үүсгэнэ (өдөөлт)",
+            "Метаны C–H холбоог гетеролизоор тасалж CH₃⁺ ион үүсгэнэ",
+            "Урвалыг хөргөж удаашруулах ингибитор болно",
+            "HCl хийг буцааж хлор болгож задална"
+          ],
+          correct: 0,
+          explain: "UV фотон нь хамгийн сул Cl–Cl холбоог тасалж радикал гинжин урвалыг эхлүүлнэ."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] Дараах жижиг хэсгүүдээс АЛЬ НЬ ЭЛЕКТРОФИЛЬ (электрон хос хүлээн авагч) вэ?",
+          options: [
+            "OH⁻ (гидроксид ион)",
+            ":NH₃ (аммиак)",
+            "CN⁻ (цианид ион)",
+            "NO₂⁺ эсвэл H⁺ эсвэл Brδ⁺"
+          ],
+          correct: 3,
+          explain: "OH⁻, NH₃, CN⁻ бүгд чөлөөт e⁻ хостой тул нуклеофиль; харин эерэг цэнэгтэй NO₂⁺, H⁺ бол электрофиль."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Органик урвалын тэгшитгэлүүдийг урвалын төрөлтэй нь холбоно уу.",
+          pairs: [
+            { left: "CH₃CH₂OH → CH₂=CH₂ + H₂O", right: "Ялгаруулах (элиминаци) урвал" },
+            { left: "CH₃CH₂Br + NaOH(уус) → CH₃CH₂OH + NaBr", right: "Нуклеофиль халалцах / Гидролиз" },
+            { left: "CH₂=CH₂ + Br₂ → CH₂BrCH₂Br", right: "Электрофиль нэгдэх урвал" }
+          ],
+          explain: "Бүтээгдэхүүнээс нь харвал: давхар холбоо үүсвэл ялгаруулах, алга болвол нэгдэх, бүлэг солигдвол халалцах."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] Механизмын зураг дээрх БҮТЭН МУРУЙ СУМ (↷) нь юуг илэрхийлдэг вэ?",
+          options: [
+            "Атомын цөмийн шилжилтийг",
+            "Нэг хос (2 ширхэг) электроны шилжилтийг",
+            "Зөвхөн ганц электроны шилжилтийг",
+            "Урвалын дулаан ΔH-ийн чиглэлийг"
+          ],
+          correct: 1,
+          explain: "Бүтэн хос толгойтой сум = 2 электроны шилжилт (гетеролиз); хагас сум (дэгээ) = 1 электроны шилжилт (радикал)."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] CH₃CH₂Br-ийг усан NaOH-тай халаахад спирт үүсдэг бол спиртэн дэх халуун өтгөн NaOH-тай халаахад этен (CH₂=CH₂) үүсдэг. Сүүлийнх нь ямар урвал вэ?",
+          options: [
+            "Нэгдэх урвал",
+            "Исэлдэх урвал",
+            "Ялгаруулах (дегидрогалогенжих) урвал",
+            "Эфиржих урвал"
+          ],
+          correct: 2,
+          explain: "HBr ялгарч C=C давхар холбоо үүссэн тул ялгаруулах урвал."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Гидролизийн урвалын тодорхойлолтыг нөхнө үү.",
+          segments: [
+            "Усны молекул буюу OH⁻ ионы оролцоотойгоор органик молекулын холбоог таслан задлах урвалыг ",
+            { blankId: 0, options: ["гидратаци", "гидролиз", "полимержилт"], correct: "гидролиз" },
+            " гэнэ (жишээ нь галогеналкил → ",
+            { blankId: 1, options: ["спирт", "алкан", "алкен"], correct: "спирт" },
+            ")."
+          ],
+          explain: "R–X + H₂O/OH⁻ → R–OH + X⁻."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Чөлөөт радикал гинжин урвалын 3 үе шатны зөв дараалал аль нь вэ?",
+          options: [
+            "Зогсолт → Өрнөлт → Өдөөлт",
+            "Өрнөлт → Өдөөлт → Зогсолт",
+            "Халалцах → Нэгдэх → Ялгаруулах",
+            "Өдөөлт (Initiation) → Өрнөлт (Propagation) → Зогсолт (Termination)"
+          ],
+          correct: 3,
+          explain: "1) Cl₂ → 2Cl• (Өдөөлт); 2) Cl• + CH₄ → CH₃• + HCl (Өрнөлт); 3) 2Cl• → Cl₂ (Зогсолт)."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Нитробензол үүсэх: C₆H₆ + NO₂⁺ → C₆H₅NO₂ + H⁺ урвалд бензолын цагираг руу довтолж буй NO₂⁺ нь ямар урвалж вэ?",
+          options: [
+            "Электрофиль (E⁺)",
+            "Нуклеофиль (Nu:⁻)",
+            "Чөлөөт радикал (•)",
+            "Бренстедийн суурь"
+          ],
+          correct: 0,
+          explain: "NO₂⁺ эерэг цэнэгтэй тул бензолын π-электрон руу довтолдог электрофиль."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] C₄H₈O томьёотой альдегид ба кетоны бүх байгууллын изомерийн нийлбэр хэд вэ?",
+          options: [
+            "2 (зөвхөн бутаналь ба бутанон)",
+            "3 (бутаналь, 2-метилпропаналь, бутанон)",
+            "4",
+            "1"
+          ],
+          correct: 1,
+          explain: "2 альдегид (CH₃CH₂CH₂CHO, (CH₃)₂CHCHO) + 1 кетон (CH₃COCH₂CH₃) = 3 изомер."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] 11-р ангийн Органик химийн эхний хэсгийн гол дүгнэлт аль нь вэ?",
+          options: [
+            "Ижил томьёотой бүх органик бодис яг ижил шинж чанартай байна",
+            "Давхар холбоо нь дан холбооноос илүү чөлөөтэй эргэдэг",
+            "Молекулын бүтэц (изомер, хираль, C=C) ба электрон шилжилт (E⁺, Nu:⁻, •) нь урвалын төрлийг тодорхойлно",
+            "Зөвхөн металлууд л органик урвалд ордог"
+          ],
+          correct: 2,
+          explain: "Энэ нь СҮД 11.6.1-ийн бүрэн дүгнэлт юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Холбоосон томьёоны орой бүр юуг заадаг вэ?", options: ["Нүүрстөрөгчийн (C) атом", "Хүчилтөрөгч", "Хлор"], correct: 0, explain: "Араг ясны томьёонд орой бүр C атом байна." },
+      { type: "mcq", text: "Нөхөх 2: −OH функциональ бүлэг аль ангийнх вэ?", options: ["Альдегид", "Спирт", "Карбон хүчил"], correct: 1, explain: "−OH = гидроксил бүлэг (спирт)." },
+      { type: "mcq", text: "Нөхөх 3: C₄H₈-ийн эмпирик томьёо аль нь вэ?", options: ["C₂H₄", "CH", "CH₂"], correct: 2, explain: "4:8-ийг 4-д хуваахад CH₂." },
+      { type: "mcq", text: "Нөхөх 4: Нүүрстөрөгчийн атом органик нэгдэлд хэдэн холбоо үүсгэдэг вэ?", options: ["2", "4", "6"], correct: 1, explain: "C нь үргэлж 4 ковалент холбоотой." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Бутан ба 2-метилпропан хоёр ямар изомер вэ?", options: ["Салбарлалтын изомер", "Геометрийн изомер", "Оптик изомер"], correct: 0, explain: "Хэлхээ нь шулуун ба салбарласан." },
+      { type: "mcq", text: "Нөхөх 2: Пропан-1-ол ба Пропан-2-ол ямар изомер вэ?", options: ["Салбарлалтын", "Байршлын изомер", "Функциональ бүлгийн"], correct: 1, explain: "−OH бүлгийн байрлал өөр." },
+      { type: "mcq", text: "Нөхөх 3: Этанол ба диметилийн эфир (C₂H₆O) ямар изомер вэ?", options: ["Байршлын", "Цис-транс", "Функциональ бүлгийн изомер"], correct: 2, explain: "−OH ба −O− өөр функциональ бүлэгтэй." },
+      { type: "mcq", text: "Нөхөх 4: C₅H₁₂ томьёо хэдэн изомертэй вэ?", options: ["2", "3", "5"], correct: 1, explain: "Пентан, 2-метилбутан, 2,2-диметилпропан." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Цис–транс изомер яагаад C=C дээр үүсдэг вэ?", options: ["π-холбоо эргэлтийг хязгаарладаг тул", "C=C сул тул", "Усанд уусдаг тул"], correct: 0, explain: "Давхар холбоо чөлөөтэй эргэхгүй." },
+      { type: "mcq", text: "Нөхөх 2: Хираль нүүрстөрөгч (C*) гэж юу вэ?", options: ["Давхар холбоотой C", "4 ялгаатай бүлэгтэй холбогдсон C", "Ижил 2 бүлэгтэй C"], correct: 1, explain: "4 өөр бүлэгтэй бол толин изомер үүсгэнэ." },
+      { type: "mcq", text: "Нөхөх 3: Этен (CH₂=CH₂) цис-транс изомер үүсгэх үү?", options: ["Тийм", "Заримдаа", "Үгүй, C дээр 2 ижил H байгаа тул"], correct: 2, explain: "C тус бүр ялгаатай 2 бүлэгтэй байх ёстой." },
+      { type: "mcq", text: "Нөхөх 4: Энантиомерууд юугаараа ялгардаг вэ?", options: ["Буцлах цэгээр", "Туйлширсан гэрэл эргүүлэх чиглэлээр", "Молийн массаар"], correct: 1, explain: "Оптик идэвхээрээ (+ / −) ялгарна." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Гомолизоор ямар жижиг хэсэг үүсдэг вэ?", options: ["Чөлөөт радикал (•)", "Катион", "Анион"], correct: 0, explain: "Тэгш хуваагдахад радикал үүснэ." },
+      { type: "mcq", text: "Нөхөх 2: CH₂=CH₂ + Br₂ → CH₂BrCH₂Br ямар урвал вэ?", options: ["Халалцах", "Электрофиль нэгдэх", "Ялгаруулах"], correct: 1, explain: "Давхар холбоо задарч нэмэгдсэн." },
+      { type: "mcq", text: "Нөхөх 3: OH⁻ ба :NH₃ ямар урвалж вэ?", options: ["Электрофиль", "Радикал", "Нуклеофиль (e⁻ хос донор)"], correct: 2, explain: "Чөлөөт электрон хосоороо довтолно." },
+      { type: "mcq", text: "Нөхөх 4: Спиртээс ус ялгарч алкен үүсэх нь ямар урвал вэ?", options: ["Нэгдэх", "Ялгаруулах (элиминаци)", "Гидролиз"], correct: 1, explain: "Жижиг молекул H₂O ялгарч C=C үүснэ." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-organik-izomer.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_org_part1_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: ИЗОМЕР ХАРЬЦУУЛАГЧ
+  let lab1Iso = "chain";
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1Iso(iso) {
+    lab1Iso = iso;
+    const st = {
+      chain: ["border-sky-700 bg-sky-600 text-white", "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"],
+      pos: ["border-indigo-700 bg-indigo-600 text-white", "border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100"],
+      func: ["border-emerald-700 bg-emerald-600 text-white", "border-emerald-400 bg-emerald-50 text-emerald-950 hover:bg-emerald-100"],
+      geom: ["border-amber-700 bg-amber-600 text-white", "border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100"]
+    };
+    ["chain", "pos", "func", "geom"].forEach(k => {
+      const b = document.getElementById(`l1i-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === iso ? st[k][0] : st[k][1]}`;
+    });
+    drawLab1();
+  }
+
+  function drawLab1() {
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    const info = document.getElementById("l1-info-box");
+
+    // Two panels
+    l1Ctx.strokeStyle = "#334155"; l1Ctx.lineWidth = 1.5;
+    l1Ctx.strokeRect(14, 16, 215, 200);
+    l1Ctx.strokeRect(248, 16, 218, 200);
+
+    if (lab1Iso === "chain") {
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("Бутан (Шулуун, -0.5°C)", 40, 40);
+      l1Ctx.fillText("2-метилпропан (-11.7°C)", 272, 40);
+      // Skeletal zigzag butane
+      l1Ctx.strokeStyle = "#f8fafc"; l1Ctx.lineWidth = 3;
+      l1Ctx.beginPath(); l1Ctx.moveTo(45, 130); l1Ctx.lineTo(95, 95); l1Ctx.lineTo(145, 130); l1Ctx.lineTo(195, 95); l1Ctx.stroke();
+      // Skeletal isobutane
+      l1Ctx.beginPath(); l1Ctx.moveTo(295, 145); l1Ctx.lineTo(355, 110); l1Ctx.lineTo(415, 145); l1Ctx.moveTo(355, 110); l1Ctx.lineTo(355, 65); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 11px monospace";
+      l1Ctx.fillText("CH₃–CH₂–CH₂–CH₃", 58, 185);
+      l1Ctx.fillText("CH₃–CH(CH₃)–CH₃", 290, 185);
+      info.innerHTML = `<div class="font-extrabold text-slate-900 text-sm">🌿 Салбарлалтын изомер (C₄H₁₀)</div><p class="text-slate-700">Молекулын томьёо ижил (C₄H₁₀) боловч нүүрстөрөгчийн араг яс шулуун ба салбарласан тул хүрэлцэх талбай ба буцлах цэг нь өөрчлөгдөнө.</p>`;
+    } else if (lab1Iso === "pos") {
+      l1Ctx.fillStyle = "#818cf8"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("Пропан-1-ол (97°C)", 45, 40);
+      l1Ctx.fillText("Пропан-2-ол (82°C)", 285, 40);
+      l1Ctx.strokeStyle = "#f8fafc"; l1Ctx.lineWidth = 3;
+      l1Ctx.beginPath(); l1Ctx.moveTo(45, 125); l1Ctx.lineTo(95, 95); l1Ctx.lineTo(145, 125); l1Ctx.lineTo(185, 102); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fb7185"; l1Ctx.font = "bold 13px Inter"; l1Ctx.fillText("OH", 188, 106);
+
+      l1Ctx.strokeStyle = "#f8fafc";
+      l1Ctx.beginPath(); l1Ctx.moveTo(290, 130); l1Ctx.lineTo(350, 100); l1Ctx.lineTo(410, 130); l1Ctx.moveTo(350, 100); l1Ctx.lineTo(350, 68); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fb7185"; l1Ctx.fillText("OH", 340, 62);
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 11px monospace";
+      l1Ctx.fillText("CH₃–CH₂–CH₂–OH", 58, 185);
+      l1Ctx.fillText("CH₃–CH(OH)–CH₃", 295, 185);
+      info.innerHTML = `<div class="font-extrabold text-slate-900 text-sm">📍 Байршлын изомер (C₃H₇OH)</div><p class="text-slate-700">Ижил спиртийн −OH бүлэг нүүрстөрөгчийн гинжний <b>1-р</b> эсвэл <b>2-р</b> атом дээр байрласнаараа ялгаатай.</p>`;
+    } else if (lab1Iso === "func") {
+      l1Ctx.fillStyle = "#34d399"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("Этанол (Спирт, +78°C)", 40, 40);
+      l1Ctx.fillText("Диметилийн эфир (−24°C)", 268, 40);
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 13px monospace";
+      l1Ctx.fillText("CH₃–CH₂–OH", 65, 118);
+      l1Ctx.fillText("CH₃–O–CH₃", 308, 118);
+      l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.font = "11px Inter";
+      l1Ctx.fillText("H-холбоотой (Шингэн)", 55, 165);
+      l1Ctx.fillText("H-холбоогүй (Хий)", 295, 165);
+      info.innerHTML = `<div class="font-extrabold text-slate-900 text-sm">🧩 Функциональ бүлгийн изомер (C₂H₆O)</div><p class="text-slate-700">Ижил C₂H₆O томьёотой ч нэг нь спирт (−OH, H-холбоотой шингэн), нөгөө нь энгийн эфир (−O−, хий) тул шинж чанар эрс өөр!</p>`;
+    } else {
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("Цис-бут-2-ен (Ижил тал)", 38, 40);
+      l1Ctx.fillText("Транс-бут-2-ен (Эсрэг тал)", 268, 40);
+      // C=C cis
+      l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 3;
+      l1Ctx.beginPath(); l1Ctx.moveTo(95, 112); l1Ctx.lineTo(145, 112); l1Ctx.moveTo(95, 120); l1Ctx.lineTo(145, 120); l1Ctx.stroke();
+      l1Ctx.strokeStyle = "#f8fafc"; l1Ctx.lineWidth = 2.2;
+      l1Ctx.beginPath(); l1Ctx.moveTo(95, 116); l1Ctx.lineTo(65, 82); l1Ctx.moveTo(145, 116); l1Ctx.lineTo(175, 82); l1Ctx.stroke();
+      l1Ctx.beginPath(); l1Ctx.moveTo(95, 116); l1Ctx.lineTo(65, 150); l1Ctx.moveTo(145, 116); l1Ctx.lineTo(175, 150); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#34d399"; l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText("CH₃", 42, 78); l1Ctx.fillText("CH₃", 172, 78);
+      l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.fillText("H", 54, 158); l1Ctx.fillText("H", 176, 158);
+
+      // C=C trans
+      l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 3;
+      l1Ctx.beginPath(); l1Ctx.moveTo(330, 112); l1Ctx.lineTo(380, 112); l1Ctx.moveTo(330, 120); l1Ctx.lineTo(380, 120); l1Ctx.stroke();
+      l1Ctx.strokeStyle = "#f8fafc"; l1Ctx.lineWidth = 2.2;
+      l1Ctx.beginPath(); l1Ctx.moveTo(330, 116); l1Ctx.lineTo(300, 82); l1Ctx.moveTo(380, 116); l1Ctx.lineTo(410, 150); l1Ctx.stroke();
+      l1Ctx.beginPath(); l1Ctx.moveTo(330, 116); l1Ctx.lineTo(300, 150); l1Ctx.moveTo(380, 116); l1Ctx.lineTo(410, 82); l1Ctx.stroke();
+      l1Ctx.fillStyle = "#34d399"; l1Ctx.fillText("CH₃", 276, 78); l1Ctx.fillText("CH₃", 412, 158);
+      l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.fillText("H", 288, 158); l1Ctx.fillText("H", 412, 78);
+
+      info.innerHTML = `<div class="font-extrabold text-slate-900 text-sm">🔄 Геометрийн изомер (π-холбоо)</div><p class="text-slate-700">C=C давхар холбооны π-холбоо эргэлтийг хориглодог тул хоёр −CH₃ бүлэг ижил талд (<b>цис</b>) эсвэл эсрэг талд (<b>транс</b>) тогтдог.</p>`;
+    }
+  }
+
+  // LAB 2: ОРГАНИК УРВАЛЫН ТӨРӨЛ
+  let lab2Rx = "sub";
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  const RX_DATA = {
+    sub: { title: "Халалцах (Радикал механизм)", eq: "CH₄ + Cl₂ —(UV)→ CH₃Cl + HCl", mech: "Cl–Cl гомолиз → Cl• радикал үүсч H-ийг хална", desc: "Нэг атом эсвэл бүлгийг нөгөө атом/бүлгээр сольж байна. UV гэрэл нь радикал үүсгэхэд шаардлагатай." },
+    add: { title: "Нэгдэх (Электрофиль механизм)", eq: "CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br", mech: "π-холбоо тасарч, 2 шинэ σ-холбоо үүснэ", desc: "Ханаагүй C=C давхар холбоонд Br₂ молекул нэгдэж өнгө нь арилна (бромгүйжүүлэх сорил)." },
+    elim: { title: "Ялгаруулах (Элиминаци)", eq: "CH₃CH₂OH —(H₂SO₄, 170°C)→ CH₂=CH₂ + H₂O", mech: "Жижиг молекул (H₂O) тасарч C=C давхар холбоо үүснэ", desc: "Ханасан нэгдлээс ус эсвэл галогенустөрөгч ялгаран ханаагүй алкен үүсгэдэг." },
+    hyd: { title: "Гидролиз (Нуклеофиль халалцах)", eq: "CH₃CH₂Br + OH⁻ → CH₃CH₂OH + Br⁻", mech: "OH⁻ чөлөөт e⁻ хосоор Cδ⁺ руу довтолно", desc: "Нуклеофиль OH⁻ ион нь C–Br холбоог гетеролизоор таслан бромыг орлож спирт үүсгэнэ." }
+  };
+
+  function setLab2Rx(r) {
+    lab2Rx = r;
+    ["sub", "add", "elim", "hyd"].forEach(k => {
+      const b = document.getElementById(`l2r-${k}`);
+      if (b) b.className = k === r
+        ? "px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition"
+        : "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition";
+    });
+    drawLab2();
+  }
+
+  function drawLab2() {
+    const rx = RX_DATA[lab2Rx];
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    l2Ctx.fillStyle = "#38bdf8"; l2Ctx.font = "bold 13px Inter";
+    l2Ctx.fillText(rx.title, 18, 32);
+
+    l2Ctx.fillStyle = "#0f172a"; l2Ctx.fillRect(18, 52, 404, 72);
+    l2Ctx.strokeStyle = "#6366f1"; l2Ctx.lineWidth = 1.6; l2Ctx.strokeRect(18, 52, 404, 72);
+    l2Ctx.fillStyle = "#fde047"; l2Ctx.font = "bold 12px monospace";
+    l2Ctx.fillText(rx.eq, 28, 92);
+
+    l2Ctx.fillStyle = "#34d399"; l2Ctx.font = "bold 11px Inter";
+    l2Ctx.fillText(`Механизм: ${rx.mech}`, 18, 158);
+
+    document.getElementById("l2-info-box").innerHTML = `
+      <div class="font-extrabold text-indigo-950 text-sm">${rx.title}</div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-indigo-200 font-bold text-slate-900">${rx.eq}</div>
+      <p class="text-slate-700">${rx.desc}</p>
+    `;
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Iso("chain");
+  setLab2Rx("sub");
+</script>
+</body>
+</html>

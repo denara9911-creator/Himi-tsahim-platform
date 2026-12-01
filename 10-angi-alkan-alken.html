@@ -1,0 +1,4253 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-р анги: Алкан ба Алкен — Бүтэц, Шинж чанар, Урвал (10.6.2.1 • 60 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>10-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>1.2.6. Үнэлгээний нэгж 6 (Модуль 2): Алкан ба Алкен</span>
+          <span>•</span>
+          <span>СҮДШ: 10.6.2.1</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Алкан ба Алкен: Изомери, ИЮПАК нэршил, Халах/Нэгдэх урвал, Крекинг
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 60 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 60 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🧬</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (60 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1. ОНОЛ & ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">СҮДШ 10.6.2.1 • 10-р анги</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Алкан ба Алкены бүтэц, ИЮПАК нэршил, Химийн идэвх ба Урвалууд</h2>
+          </div>
+          <a href="https://econtent.edu.mn/book/10rangi" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">📖 10-р ангийн сурах бичиг</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+            <div class="font-extrabold text-sky-950">🧩 1. Бүтэц, Изомери &amp; Физик шинж</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Алкан (CₙH₂ₙ₊₂):</b> Бүх холбоо дан (σ, 109.5° тетраэдр).</li>
+              <li><b>Алкен (CₙH₂ₙ):</b> C=C давхар холбоо (1σ + 1π, 120° хавтгай).</li>
+              <li><b>Зүй тогтол:</b> C тоо ↑ → T_буц ↑; харин <b>салбарлалт ↑ → T_буц ↓</b> (гадаргуу багасна).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-amber-950">⚗️ 2. Халах vs Нэгдэх &amp; Бромын ус</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Алкан:</b> Бат бөх σ-холбоотой → гэрэлд (hν) Cl₂-той <b>халах урвал</b>.</li>
+              <li><b>Алкен:</b> Сул π-холбоотой → Br₂-той <b>нэгдэх урвал</b> (харанхуйд ч!).</li>
+              <li><b>Ялган таних:</b> Бромын ус (Br₂(aq)) алкен дээр <b>ӨНГӨГҮЙ</b> болно!</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="font-extrabold text-emerald-950">🏭 3. Этен гарган авах &amp; Крекинг</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Крекинг:</b> Том алкан → Жижиг алкан + Алкен (ж: C₁₀H₂₂ → C₈H₁₈ + C₂H₄).</li>
+              <li><b>Үйлдвэр:</b> C₂H₆ —(800°C)→ C₂H₄ + H₂.</li>
+              <li><b>Лаборатори:</b> C₂H₅OH —(H₂SO₄, 170°C)→ C₂H₄↑ + H₂O (усаар түрж хураана).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: ИЮПАК, ИЗОМЕРИ & 3D БҮТЭЦ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Алкан ба Алкены изомер, ИЮПАК нэршил ба 3D бүтэц</h2>
+            <p class="text-xs text-slate-500">Молекулыг сонгоод хураангуй томьёо, холбооны өнцөг ба буцлах цэгийг харна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE108Lab1('butane')" id="e108l1-butane" class="e108l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">Бутан (C₄H₁₀)</button>
+          <button onclick="runE108Lab1('isobutane')" id="e108l1-isobutane" class="e108l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">2-метилпропан (C₄H₁₀)</button>
+          <button onclick="runE108Lab1('ethene')" id="e108l1-ethene" class="e108l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Этен (C₂H₄)</button>
+          <button onclick="runE108Lab1('but1ene')" id="e108l1-but1ene" class="e108l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Бут-1-ен (C₄H₈)</button>
+          <button onclick="runE108Lab1('but2ene')" id="e108l1-but2ene" class="e108l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Бут-2-ен (C₄H₈)</button>
+        </div>
+        <div id="e108l1-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 2: БРОМЫН УСНЫ ЧАНАРЫН УРВАЛ & ХАЛАХ/НЭГДЭХ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Бромын усны сорил — Халах vs Нэгдэх урвалын симулятор</h2>
+            <p class="text-xs text-slate-500">Нүүрсустөрөгч ба нөхцөлийг сонгоод хуруу шилний өнгө болон урвалын механизмыг шалгана уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Нүүрсустөрөгч</label>
+            <select id="e108l2-hc" onchange="runE108Lab2()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="alkane">Гексан / Метан (Алкан — зөвхөн σ-холбоо)</option>
+              <option value="alkene" selected>Гексен / Этен (Алкен — σ + сул π-холбоо)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Урвалж ба Нөхцөл</label>
+            <select id="e108l2-reag" onchange="runE108Lab2()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="br2_aq" selected>Бромын ус Br₂(aq) — өрөөний t°, харанхуйд</option>
+              <option value="cl2_hv">Хлор Cl₂ + Хэт ягаан гэрэл (hν)</option>
+              <option value="o2">Хүчилтөрөгч O₂ + Гал (Бүрэн шаталт)</option>
+            </select>
+          </div>
+        </div>
+        <div id="e108l2-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 3: ЭТЕН ГАРГАН АВАХ 2 АРГА & КРЕКИНГ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Этен гарган авах арга (Лаборатори vs Үйлдвэрийн Крекинг)</h2>
+            <p class="text-xs text-slate-500">Төрөл бүрийн крекинг ба этанолын дегидратацийн үе шатыг сонгож туршина уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE108Lab3('dehyd')" id="e108l3-dehyd" class="e108l3-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🧪 Лаб: Этанолын дегидратаци</button>
+          <button onclick="runE108Lab3('ethane_crack')" id="e108l3-ethane_crack" class="e108l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🏭 Үйлдвэр: Этаны крекинг</button>
+          <button onclick="runE108Lab3('decane_crack')" id="e108l3-decane_crack" class="e108l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🛢️ Хүнд алканы крекинг (C₁₀H₂₂)</button>
+        </div>
+        <div id="e108l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 4: ГОМОЛОГИЙН ТӨЛӨВ БА БУЦЛАХ ЦЭГ ТААМАГЛАГЧ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Гомологийн физикийн шинж чанар таамаглагч (n = 1–8)</h2>
+            <p class="text-xs text-slate-500">Нүүрстөрөгчийн атомын тоо (n)-г гулсуулж алкан ба алкены төлөв, молийн масс, буцлах цэгийг ажиглаарай</p>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold text-slate-700">
+            <span>Нүүрстөрөгчийн тоо (n): <span id="e108l4-nval" class="text-rose-600 text-sm">4</span></span>
+            <span>Төлөв (25 °C) ба Молийн масс</span>
+          </div>
+          <input type="range" id="e108l4-n" min="1" max="8" value="4" oninput="runE108Lab4()" class="w-full accent-rose-600">
+        </div>
+        <div id="e108l4-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (60 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Изомери & ИЮПАК нэршил</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">3D Загвар, Холбоо & Крекинг</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Физик шинж, Br₂ & Этен</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Шинж таамаглал & Стехиометр</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "ИЮПАК нэршил, Изомери & Үндсэн урвал",
+    "title": "I түвшин: Алкан ба Алкены томьёо, ИЮПАК нэршил ба Үндсэн урвалууд",
+    "criteria": "Шалгуур (10.6.2.1-I): Алкан, алкены изомерийн дэлгэрэнгүй ба хураангуй томьёо бичих, ИЮПАК нэршлээр нэрлэх; хлортой халах, бромтой нэгдэх, шатах, этанолын дегидратацийн тэгшитгэл бичих.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "1. [10.6.2.1 • Сонгох] **CH₃–CH(CH₃)–CH₂–CH₃** гэсэн хураангуй томьёотой алканы ИЮПАК (олон улсын) зөв нэршил аль нь вэ?",
+        "options": [
+          "3-метилбутан",
+          "2-этилпропан",
+          "2-метилбутан",
+          "Пентан"
+        ],
+        "correct": 2,
+        "explain": "Хамгийн урт нүүрстөрөгчийн гинж 4 атомтай (бутан). Салбарлалт (–CH₃ метил бүлэг) ойр тал буюу зүүнээс дугаарлавал 2-р C дээр байрлах тул 2-метилбутан гэнэ.",
+        "inlineTheory": {
+          "title": "ИЮПАК нэрлэх 3 алхам",
+          "content": "1) Хамгийн урт тасралтгүй C гинжийг ол (бутан = 4).<br>2) Салбарлалт эсвэл давхар холбоонд <b>хамгийн ойр талаас</b> дугаарла.<br>3) Байрлал-салбарлалт + үндсэн нэр → <b>2-метилбутан</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хамгийн урт C гинжид 4 нүүрстөрөгчийн атом байвал үндсэн алканы нэр юу вэ?",
+            "opts": [
+              "Бутан",
+              "Пропан"
+            ],
+            "correct": 0,
+            "explain": "1-метан, 2-этан, 3-пропан, 4-бутан."
+          },
+          {
+            "q": "Зүүнээс дугаарлавал метил бүлэг 2-р C дээр, баруунаас дугаарлавал 3-р C дээр байвал алийг нь сонгох вэ?",
+            "opts": [
+              "Бага тоо буюу 2-ыг сонгоно",
+              "3-ыг сонгоно"
+            ],
+            "correct": 0,
+            "explain": "ИЮПАК дүрмээр салбарлалт хамгийн бага дугаартай байна."
+          },
+          {
+            "q": "–CH₃ бүлгийг нэршилд юу гэж нэрлэдэг вэ?",
+            "opts": [
+              "Метил",
+              "Этил"
+            ],
+            "correct": 0,
+            "explain": "–CH₃ нь метил, –C₂H₅ нь этил."
+          },
+          {
+            "q": "2-метилбутаны молекул томьёо аль нь вэ?",
+            "opts": [
+              "C₅H₁₂",
+              "C₄H₁₀"
+            ],
+            "correct": 0,
+            "explain": "Нийт 5 C, 12 H атомтой (пентаны изомер)."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "2. [10.6.2.1 • Сонгох] **CH₃–CH=CH–CH₃** гэсэн алкены ИЮПАК нэршил ба молекул томьёог зөв тодорхойлно уу.",
+        "options": [
+          "2-метилпропен (C₄H₈)",
+          "Бут-2-ен (C₄H₈)",
+          "Бут-1-ен (C₄H₈)",
+          "Бутан (C₄H₁₀)"
+        ],
+        "correct": 1,
+        "explain": "4 C атомтай алкен тул үндсэн нэр бутен. Давхар холбоо (=) 2 ба 3-р C атомын хооронд байгаа тул бут-2-ен гэж нэрлэнэ.",
+        "inlineTheory": {
+          "title": "Алкены ИЮПАК нэршил",
+          "content": "Алкены ерөнхий томьёо: <b>CₙH₂ₙ</b>. Давхар холбоо орсон хамгийн урт гинжийг давхар холбоонд ойр талаас дугаарлаж <b>-ен</b> төгсгөл авна."
+        },
+        "remediation": [
+          {
+            "q": "Алкены ерөнхий томьёо аль нь вэ?",
+            "opts": [
+              "CₙH₂ₙ₊₂",
+              "CₙH₂ₙ"
+            ],
+            "correct": 1,
+            "explain": "Нэг давхар холбоотой алкен CₙH₂ₙ байна."
+          },
+          {
+            "q": "CH₂=CH–CH₂–CH₃ нэгдлийн нэр юу вэ?",
+            "opts": [
+              "Бут-1-ен",
+              "Бут-2-ен"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоо 1 ба 2-р C-ийн хооронд байна."
+          },
+          {
+            "q": "Бут-1-ен ба Бут-2-ен хоёр хоорондоо ямар хамааралтай вэ?",
+            "opts": [
+              "Байрлалын изомерууд (ижил C₄H₈ томьёотой)",
+              "Ижил бодис"
+            ],
+            "correct": 0,
+            "explain": "Молекул томьёо ижил C₄H₈, давхар холбооны байрлал өөр."
+          },
+          {
+            "q": "Этений молекул томьёо аль нь вэ?",
+            "opts": [
+              "C₂H₆",
+              "C₂H₄"
+            ],
+            "correct": 1,
+            "explain": "Хамгийн энгийн алкен: CH₂=CH₂."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "10.6.2.1",
+        "type": "match",
+        "text": "3. [10.6.2.1 • Харгалзуулах] Дараах нүүрсустөрөгчдийн хураангуй томьёог ИЮПАК нэртэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "CH₃–CH₂–CH₂–CH₃",
+            "right": "Бутан"
+          },
+          {
+            "left": "CH₃–CH(CH₃)–CH₃",
+            "right": "2-метилпропан"
+          },
+          {
+            "left": "CH₂=CH–CH₃",
+            "right": "Пропен"
+          },
+          {
+            "left": "CH₂=C(CH₃)–CH₃",
+            "right": "2-метилпропен"
+          }
+        ],
+        "explain": "Шугаман 4 C-тэй алкан бол бутан, салбарласан нь 2-метилпропан. 3 C-тэй алкен пропен, салбарласан C₄H₈ бол 2-метилпропен.",
+        "inlineTheory": {
+          "title": "C₄ изомерууд",
+          "content": "• C₄H₁₀-д 2 изомер бий: Бутан, 2-метилпропан.<br>• C₄H₈ алкенд 3 изомер бий: Бут-1-ен, Бут-2-ен, 2-метилпропен."
+        },
+        "remediation": [
+          {
+            "q": "Бутан ба 2-метилпропан хоёр ямар томьёогоороо ижил вэ?",
+            "opts": [
+              "Молекул томьёо C₄H₁₀",
+              "Байгууллын томьёо"
+            ],
+            "correct": 0,
+            "explain": "Изомерууд ижил молекул томьёотой, өөр бүтэцтэй."
+          },
+          {
+            "q": "CH₂=CH–CH₃-д яагаад проп-1-ен гэж дугаар заах шаардлагагүй байж болох вэ?",
+            "opts": [
+              "Аль ч талаас эхэлсэн давхар холбоо 1-р байрлалд байдаг тул",
+              "Давхар холбоогүй тул"
+            ],
+            "correct": 0,
+            "explain": "Пропен ганц л шугаман байрлалтай."
+          },
+          {
+            "q": "2-метилпропены молекулд нийт хэдэн C атом байна вэ?",
+            "opts": [
+              "4 атом C (C₄H₈)",
+              "3 атом C"
+            ],
+            "correct": 0,
+            "explain": "Пропен (3) + метил (1) = 4 C."
+          },
+          {
+            "q": "Алкан ба Алкены нэршлийн ялгаатай төгсгөл юу вэ?",
+            "opts": [
+              "-ол ба -аль",
+              "-ан ба -ен"
+            ],
+            "correct": 1,
+            "explain": "Дан холбоо -ан, давхар холбоо -ен."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "4. [10.6.2.1 • Нөхөх] **Метан хлортой халах** ба **Этен бромтой нэгдэх** урвалын тэгшитгэлийг гүйцээнэ үү.",
+        "segments": [
+          "1) CH₄ + Cl₂ —(гэрэл hν)→ ",
+          {
+            "blankId": 0,
+            "options": [
+              "CCl₄",
+              "CH₂Cl₂ + H₂",
+              "CH₃Cl + HCl"
+            ],
+            "correct": "CH₃Cl + HCl"
+          },
+          "<br>2) CH₂=CH₂ + Br₂ → ",
+          {
+            "blankId": 1,
+            "options": [
+              "CH₂Br–CH₂Br",
+              "C₂H₆ + Br₂",
+              "CH₂=CHBr + HBr"
+            ],
+            "correct": "CH₂Br–CH₂Br"
+          },
+          "<br>3) Этений бромтой урвал нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "халах урвал",
+              "задрах урвал",
+              "нэгдэх урвал"
+            ],
+            "correct": "нэгдэх урвал"
+          },
+          " юм."
+        ],
+        "explain": "Метан нь гэрлийн үйлчлэлээр хлортой ХАЛАХ урвалд орж хлорметан + HCl үүсгэнэ. Этен нь бромтой НЭГДЭХ урвалд орж 1,2-дибромэтан үүсгэнэ (HBr гарахгүй!).",
+        "inlineTheory": {
+          "title": "Халах vs Нэгдэх",
+          "content": "• <b>Алкан (ханах):</b> H-ийг Cl-оор солино → 2 бүтээгдэхүүн (CH₃Cl + HCl).<br>• <b>Алкен (ханаагүй):</b> Давхар холбоо задарч 2 Br шууд сууна → ганц бүтээгдэхүүн (C₂H₄Br₂)."
+        },
+        "remediation": [
+          {
+            "q": "Метаны хлоржих халах урвал явагдахад ямар нөхцөл зайлшгүй хэрэгтэй вэ?",
+            "opts": [
+              "Усан уусмал",
+              "Хэт ягаан туяа / гэрэл (hν)"
+            ],
+            "correct": 1,
+            "explain": "Гэрлээр Cl₂ радикал болон задарна."
+          },
+          {
+            "q": "CH₂Br–CH₂Br нэгдлийн ИЮПАК нэр юу вэ?",
+            "opts": [
+              "1,1-дибромэтен",
+              "1,2-дибромэтан"
+            ],
+            "correct": 1,
+            "explain": "1 болон 2-р C дээр Br тус бүр нэг байрласан."
+          },
+          {
+            "q": "Алкены бромжих урвалд HBr хий ялгарах уу?",
+            "opts": [
+              "Үгүй, нэгдэх урвал тул ганц л бүтээгдэхүүн үүснэ",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Нэгдэх урвалд илүү хий ялгарахгүй."
+          },
+          {
+            "q": "Хлорметан (CH₃Cl) нь цааш илүүдэл Cl₂-той дахин халах урвалд орж чадах уу?",
+            "opts": [
+              "Тийм, CH₂Cl₂, CHCl₃, CCl₄ хүртэл халагдана",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Шат дараалсан халах урвал."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "5. [10.6.2.1 • Сонгох] **Этаны бүрэн шатах** урвалын тэнцүүлсэн тэгшитгэл аль нь вэ?",
+        "options": [
+          "2C₂H₆ + 5O₂ → 4CO + 6H₂O",
+          "2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O",
+          "C₂H₆ + 3O₂ → 2CO₂ + 3H₂O",
+          "C₂H₆ + 4O₂ → 2CO₂ + 3H₂O"
+        ],
+        "correct": 1,
+        "explain": "1 моль C₂H₆ шатахад 2 CO₂ ба 3 H₂O үүсэхэд 4 + 3 = 7 ширхэг O атом буюу 3.5 O₂ хэрэгтэй. Бүхэл коэффициент болгохын тулд 2-оор үржүүлбэл: 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O.",
+        "inlineTheory": {
+          "title": "Шатах урвалыг тэнцүүлэх",
+          "content": "1) C-ийн тоогоор CO₂ тавь.<br>2) H/2-оор H₂O тавь.<br>3) O-г тоолж бутархай гарвал бүгдийг ×2 үржүүл."
+        },
+        "remediation": [
+          {
+            "q": "1 моль этан (C₂H₆) бүрэн шатахад хэдэн моль H₂O үүсэх вэ?",
+            "opts": [
+              "3 моль H₂O",
+              "6 моль H₂O"
+            ],
+            "correct": 0,
+            "explain": "6 H атом → 3 H₂O."
+          },
+          {
+            "q": "Этен (C₂H₄) бүрэн шатахад хэдэн моль O₂ хэрэгтэй вэ? (C₂H₄ + ?O₂ → 2CO₂ + 2H₂O)",
+            "opts": [
+              "3 моль O₂",
+              "3.5 моль O₂"
+            ],
+            "correct": 0,
+            "explain": "2×2 + 2×1 = 6 атом O → 3O₂."
+          },
+          {
+            "q": "Хүчилтөрөгч дутагдаж этан дутуу шатвал CO₂-ын оронд юу үүсэж болох вэ?",
+            "opts": [
+              "H₂SO₄",
+              "Угаарын хий (CO) эсвэл хөө (C)"
+            ],
+            "correct": 1,
+            "explain": "Дутуу шаталтаар CO ба тортог үүснэ."
+          },
+          {
+            "q": "Аливаа нүүрсустөрөгч бүрэн шатах урвал нь дулаан ялгаруулах уу?",
+            "opts": [
+              "Тийм, экзотерм урвал",
+              "Үгүй, эндотерм"
+            ],
+            "correct": 0,
+            "explain": "Бүх шатах урвал экзотерм."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "6. [10.6.2.1 • Сонгох] **Этанолын дегидратациар (ус татах урвалаар) этен гарган авах** урвалын зөв тэгшитгэл аль нь вэ?",
+        "options": [
+          "2C₂H₅OH → C₄H₁₀ + H₂O",
+          "C₂H₅OH + H₂O → C₂H₆ + O₂",
+          "C₂H₅OH + O₂ → 2CO₂ + 3H₂O",
+          "C₂H₅OH —(конц. H₂SO₄, 170°C)→ C₂H₄↑ + H₂O"
+        ],
+        "correct": 3,
+        "explain": "Дегидратаци гэдэг нь молекулаас ус (H₂O) салгаж авах урвал. Концентрат хүхрийн хүчил (эсвэл халуун Al₂O₃) нь этанолоос –OH ба хөрш –H-ийг салгаж этен (CH₂=CH₂) үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Дегидратаци (Ус алдах)",
+          "content": "CH₃–CH₂–OH → CH₂=CH₂ + H₂O. Катализатор: <b>конц. H₂SO₄ (170 °C)</b> эсвэл <b>Al₂O₃ (350 °C)</b>."
+        },
+        "remediation": [
+          {
+            "q": "«Дегидратаци» гэдэг үг ямар утгатай вэ?",
+            "opts": [
+              "Ус нэмэх",
+              "Молекулаас ус (H₂O) салгаж авах"
+            ],
+            "correct": 1,
+            "explain": "Де- (салгах) + гидра- (ус)."
+          },
+          {
+            "q": "Этанолын молекул томьёо аль нь вэ?",
+            "opts": [
+              "CH₃OH",
+              "C₂H₅OH (C₂H₆O)"
+            ],
+            "correct": 1,
+            "explain": "Этилийн спирт = C₂H₅OH."
+          },
+          {
+            "q": "Хүхрийн хүчил энэ урвалд ямар үүрэг гүйцэтгэдэг вэ?",
+            "opts": [
+              "Исэлдүүлэгч",
+              "Ус татагч болон катализатор"
+            ],
+            "correct": 1,
+            "explain": "Конц. H₂SO₄ усыг өөртөө татдаг."
+          },
+          {
+            "q": "Пропан-1-ол (C₃H₇OH)-ыг дегидратацид оруулбал ямар алкен үүсэх вэ?",
+            "opts": [
+              "Пропен (C₃H₆)",
+              "Этен (C₂H₄)"
+            ],
+            "correct": 0,
+            "explain": "3 C-тэй спиртээс 3 C-тэй алкен үүснэ."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "7. [10.6.2.1 • Сонгох] Дараах **дэлгэрэнгүй байгууллын томьёо** ямар бодисыг илэрхийлж байна вэ?",
+        "svg": "<svg viewBox=\"0 0 260 110\" class=\"w-64 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"50\" y=\"60\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">C</text>\n                  <text x=\"110\" y=\"60\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">C</text>\n                  <text x=\"170\" y=\"60\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">C</text>\n                  <line x1=\"65\" y1=\"53\" x2=\"105\" y2=\"53\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n                  <line x1=\"65\" y1=\"59\" x2=\"105\" y2=\"59\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n                  <line x1=\"125\" y1=\"56\" x2=\"165\" y2=\"56\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/>\n                  <line x1=\"55\" y1=\"42\" x2=\"40\" y2=\"25\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"28\" y=\"23\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"55\" y1=\"68\" x2=\"40\" y2=\"85\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"28\" y=\"96\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"115\" y1=\"42\" x2=\"115\" y2=\"22\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"110\" y=\"18\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"175\" y1=\"42\" x2=\"175\" y2=\"22\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"170\" y=\"18\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"175\" y1=\"68\" x2=\"175\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"170\" y=\"100\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"185\" y1=\"56\" x2=\"210\" y2=\"56\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"214\" y=\"60\" fill=\"#fde047\" font-size=\"12\">H</text>\n                </svg>",
+        "options": [
+          "Пропен (CH₂=CH–CH₃)",
+          "Пропан (CH₃–CH₂–CH₃)",
+          "Бут-1-ен (CH₂=CH–CH₂–CH₃)",
+          "Этен (CH₂=CH₂)"
+        ],
+        "correct": 0,
+        "explain": "Гинжинд 3 нүүрстөрөгчийн атом, эхний хоёр C-ийн хооронд давхар холбоо (=), нийт 6 H атом байгаа тул Пропен (C₃H₆) юм.",
+        "inlineTheory": {
+          "title": "Дэлгэрэнгүй томьёо унших",
+          "content": "Нүүрстөрөгч бүр <b>4 валенттай</b> (4 зураас). Зурагт C1=C2 (давхар холбоо) + C2–C3 (дан холбоо) → Пропен."
+        },
+        "remediation": [
+          {
+            "q": "Зураг дээрх 1-р нүүрстөрөгчийн атом хэдэн H-тай холбогдсон байна вэ?",
+            "opts": [
+              "3 H",
+              "2 H (нийт 4 холбоо: 2 давхар + 2 H)"
+            ],
+            "correct": 1,
+            "explain": "CH₂= хэсэг."
+          },
+          {
+            "q": "2-р нүүрстөрөгчийн атом дээр хэдэн H байна вэ?",
+            "opts": [
+              "1 H (2 зүүн + 1 баруун + 1 H = 4)",
+              "2 H"
+            ],
+            "correct": 0,
+            "explain": "=CH– хэсэг."
+          },
+          {
+            "q": "Хэрэв бүх C–C холбоо дан байсан бол хэдэн H байх ёстой вэ?",
+            "opts": [
+              "8 H (пропан C₃H₈)",
+              "6 H"
+            ],
+            "correct": 0,
+            "explain": "C₃H₈ = 3×2+2."
+          },
+          {
+            "q": "Пропеныг бромын усанд хийвэл ямар урвал явагдах вэ?",
+            "opts": [
+              "Халах урвал",
+              "Нэгдэх урвал явагдаж 1,2-дибромпропан үүснэ"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбоо тасарч Br₂ нэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "8. [10.6.2.1 • Сонгох] **C₅H₁₂ (пентан)**-ы нийт хэдэн байгууллын изомер байдаг вэ?",
+        "options": [
+          "5 изомер",
+          "2 изомер",
+          "3 изомер (пентан, 2-метилбутан, 2,2-диметилпропан)",
+          "4 изомер"
+        ],
+        "correct": 2,
+        "explain": "C₅H₁₂-д яг 3 бүтцийн изомер бий: (1) шугаман пентан, (2) 2-метилбутан, (3) 2,2-диметилпропан (неопентан).",
+        "inlineTheory": {
+          "title": "Алканы изомерийн тоо",
+          "content": "C₁–C₃: 1 • C₄H₁₀: 2 • <b>C₅H₁₂: 3</b> • C₆H₁₄: 5."
+        },
+        "remediation": [
+          {
+            "q": "2,2-диметилпропан доторх хамгийн урт үндсэн гинж хэдэн C атомтай вэ?",
+            "opts": [
+              "3 атом C (пропан)",
+              "5 атом C"
+            ],
+            "correct": 0,
+            "explain": "Төвийн C дээр 2 метил салбарласан пропан."
+          },
+          {
+            "q": "Метан (CH₄), Этан (C₂H₆), Пропан (C₃H₈) гуравт изомер бий юу?",
+            "opts": [
+              "Үгүй, тус бүр ганц л бүтэцтэй",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Салбарлах боломж C₄-өөс эхэлнэ."
+          },
+          {
+            "q": "C₅H₁₂-ын 3 изомерийн молекул масс ямар байх вэ?",
+            "opts": [
+              "Өөр өөр",
+              "Бүгд ижил 72 г/моль"
+            ],
+            "correct": 1,
+            "explain": "Изомерууд ижил M-тэй."
+          },
+          {
+            "q": "2-метилбутаны хураангуй томьёо аль нь вэ?",
+            "opts": [
+              "CH₃–(CH₂)₃–CH₃",
+              "CH₃–CH(CH₃)–CH₂–CH₃"
+            ],
+            "correct": 1,
+            "explain": "4 C гинжний 2-р байрлалд –CH₃."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "9. [10.6.2.1 • Нөхөх] **Пропан (C₃H₈)** ба **Пропен (C₃H₆)**-ы үндсэн урвалын тэгшитгэлийг нөхнө үү.",
+        "segments": [
+          "1) Шатах: C₃H₈ + ",
+          {
+            "blankId": 0,
+            "options": [
+              "3O₂",
+              "5O₂",
+              "4O₂"
+            ],
+            "correct": "5O₂"
+          },
+          " → 3CO₂ + 4H₂O<br>2) Халах (гэрэл): C₃H₈ + Cl₂ → ",
+          {
+            "blankId": 1,
+            "options": [
+              "C₃H₆ + H₂",
+              "C₃H₇Cl + HCl",
+              "C₃H₈Cl₂"
+            ],
+            "correct": "C₃H₇Cl + HCl"
+          },
+          "<br>3) Нэгдэх: CH₂=CH–CH₃ + Br₂ → ",
+          {
+            "blankId": 2,
+            "options": [
+              "CH₂Br–CHBr–CH₃",
+              "CH₂=CH–CH₂Br + HBr",
+              "C₃H₈"
+            ],
+            "correct": "CH₂Br–CHBr–CH₃"
+          }
+        ],
+        "explain": "Пропан: 3 CO₂ (6 O) + 4 H₂O (4 O) = 10 O → 5O₂. Хлоржих үед HCl ялгарна. Пропен дээр Br₂ давхар холбооны дагуу 1 ба 2-р C дээр нэмэгдэнэ.",
+        "inlineTheory": {
+          "title": "Тэгшитгэлийн загвар",
+          "content": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.<br>C₃H₆ + Br₂ → C₃H₆Br₂ (1,2-дибромпропан)."
+        },
+        "remediation": [
+          {
+            "q": "3CO₂ + 4H₂O нийлээд хэдэн ширхэг хүчилтөрөгчийн (O) атом агуулж байна вэ?",
+            "opts": [
+              "10 ширхэг O (буюу 5O₂)",
+              "7 ширхэг O"
+            ],
+            "correct": 0,
+            "explain": "3×2 + 4×1 = 10."
+          },
+          {
+            "q": "Пропены 1 ба 2-р C дээр Br нэмэгдэхэд үүсэх бүтээгдэхүүний нэр юу вэ?",
+            "opts": [
+              "1,2-дибромпропан",
+              "1,3-дибромпропан"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоотой 2 нүүрстөрөгч дээр Br очно."
+          },
+          {
+            "q": "Пропанд Br₂ хийгээд гэрэлгүй харанхуйд байлгавал урвал явагдах уу?",
+            "opts": [
+              "Хурдан явагдана",
+              "Үгүй, ханасан алкан тул"
+            ],
+            "correct": 1,
+            "explain": "Харанхуйд зөвхөн алкен урвалд орно."
+          },
+          {
+            "q": "Пропанаас 1 H халахад үүсэх бүтээгдэхүүний томьёо юу вэ?",
+            "opts": [
+              "C₃H₆Cl₂",
+              "C₃H₇Cl (+ HCl)"
+            ],
+            "correct": 1,
+            "explain": "8 H-аас 1 нь Cl-оор солигдоно."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "10. [10.6.2.1 • Сонгох] **C₄H₈** молекул томьёотой, задгай гинжтэй **алкены** нийт хэдэн байгууллын (бүтцийн) изомер бичиж болох вэ?",
+        "options": [
+          "3 (бут-1-ен, бут-2-ен, 2-метилпропен)",
+          "2 (бут-1-ен, бут-2-ен)",
+          "1 (зөвхөн бутен)",
+          "4"
+        ],
+        "correct": 0,
+        "explain": "Задгай гинжтэй C₄H₈ алкенд 3 бүтцийн изомер бий: (1) CH₂=CH–CH₂–CH₃ (бут-1-ен), (2) CH₃–CH=CH–CH₃ (бут-2-ен), (3) CH₂=C(CH₃)–CH₃ (2-метилпропен).",
+        "inlineTheory": {
+          "title": "C₄H₈-ийн 3 бүтцийн изомер",
+          "content": "1) Бут-1-ен<br>2) Бут-2-ен (энэ нь дотроо цис/транс огторгуйн изомертой!)<br>3) 2-метилпропен"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад бут-3-ен гэж байхгүй вэ?",
+            "opts": [
+              "Баруун талаас дугаарлавал тэр нь бут-1-ен болчихдог тул",
+              "Тийм атом байхгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоонд ойр талаас дугаарлана."
+          },
+          {
+            "q": "2-метилпропенийг мөн өөрөөр юу гэж нэрлэдэг вэ?",
+            "opts": [
+              "Неопентан",
+              "Изобутилен (2-метилпроп-1-ен)"
+            ],
+            "correct": 1,
+            "explain": "Салбарласан C₄H₈ алкен."
+          },
+          {
+            "q": "CH₃–CH=CH–CH₃ нь бут-1-енээс юугаараа ялгаатай вэ?",
+            "opts": [
+              "C атомын тоогоороо",
+              "Давхар холбооны байрлалаараа"
+            ],
+            "correct": 1,
+            "explain": "Байрлалын изомер."
+          },
+          {
+            "q": "Алкеныг нэрлэхэд -ен төгсгөлийн өмнө ямар тоо бичдэг вэ?",
+            "opts": [
+              "Давхар холбоо эхэлж буй C атомын дугаар",
+              "Молекул масс"
+            ],
+            "correct": 0,
+            "explain": "Ж: бут-1-ен, бут-2-ен."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "11. [10.6.2.1 • Сонгох] Дараах бүтцийн томьёог ИЮПАК нэршлээр зөв нэрлэнэ үү: **CH₃–CH₂–CH(CH₃)–CH₂–CH₃**.",
+        "options": [
+          "3-метилпентан",
+          "2-метилпентан",
+          "2-этилбутан",
+          "Гексан"
+        ],
+        "correct": 0,
+        "explain": "Хамгийн урт гинж 5 C атомтай (пентан). Зүүн ба баруун аль ч талаас тоолсон –CH₃ салбарлалт яг 3-р C дээр байгаа тул 3-метилпентан гэнэ.",
+        "inlineTheory": {
+          "title": "2-этилбутан гэж болох уу?",
+          "content": "Болохгүй! Этил (2 C) гэж тооцсон урт гинж нь үнэндээ <b>5 C (пентан)</b> болдог. Үргэлж ХАМГИЙН УРТ гинжийг сонго!"
+        },
+        "remediation": [
+          {
+            "q": "3-метилпентанд нийт хэдэн C атом байна вэ?",
+            "opts": [
+              "5 атом C",
+              "6 атом C (C₆H₁₄)"
+            ],
+            "correct": 1,
+            "explain": "Пентан (5) + метил (1) = 6 C."
+          },
+          {
+            "q": "CH₃–CH(CH₃)–CH₂–CH₂–CH₃ нь ямар нэртэй вэ?",
+            "opts": [
+              "4-метилпентан",
+              "2-метилпентан"
+            ],
+            "correct": 1,
+            "explain": "Зүүнээс тоолбол 2-р C дээр байна."
+          },
+          {
+            "q": "2-метилпентан ба 3-метилпентан хоёр ямар хамааралтай вэ?",
+            "opts": [
+              "Ижил бодис",
+              "C₆H₁₄-ийн байгууллын изомерууд"
+            ],
+            "correct": 1,
+            "explain": "Метилийн байрлал өөр."
+          },
+          {
+            "q": "Хэрэв 2-р C дээр 2 ширхэг –CH₃ байвал нэршил юу болох вэ?",
+            "opts": [
+              "2-диметилбутан",
+              "2,2-диметилбутан"
+            ],
+            "correct": 1,
+            "explain": "Байрлал бүрийг давтаж 2,2- гэж бичнэ."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "12. [10.6.2.1 • Сонгох] **Этен (C₂H₄)** нь хүчилтөрөгчид бүрэн шатахад үүсэх бүтээгдэхүүн ба коэффициент аль нь вэ?",
+        "options": [
+          "C₂H₄ + 2O₂ → 2CO₂ + 2H₂O",
+          "C₂H₄ + 3O₂ → 2CO₂ + 2H₂O",
+          "2C₂H₄ + 7O₂ → 4CO₂ + 4H₂O",
+          "C₂H₄ + 3O₂ → 2CO + 2H₂O"
+        ],
+        "correct": 1,
+        "explain": "C₂ → 2CO₂ (4 O), H₄ → 2H₂O (2 O). Нийт 6 атом O = 3O₂.",
+        "inlineTheory": {
+          "title": "Этений шаталт",
+          "content": "C₂H₄ + 3O₂ → 2CO₂ + 2H₂O (+ дулаан)."
+        },
+        "remediation": [
+          {
+            "q": "1 моль этен бүрэн шатахад хэдэн моль CO₂ үүсэх вэ?",
+            "opts": [
+              "1 моль CO₂",
+              "2 моль CO₂"
+            ],
+            "correct": 1,
+            "explain": "C₂ нь 2 CO₂ өгнө."
+          },
+          {
+            "q": "Ижил 2 моль нүүрстөрөгчтэй этан (3.5 O₂) ба этен (3 O₂) хоёрын аль нь шатахад арай бага O₂ шаардах вэ?",
+            "opts": [
+              "Этан",
+              "Этен (учир нь H нь 2-оор цөөн)"
+            ],
+            "correct": 1,
+            "explain": "C₂H₄ нь C₂H₆-аас 2 H-аар бага."
+          },
+          {
+            "q": "Этен агаарт шатахдаа метанаас илүү гэрэлтдэг (тортогтой) дөл гаргадгийн учир юу вэ?",
+            "opts": [
+              "H ихтэй тул",
+              "C-ийн массын эзлэх хувь өндөр тул"
+            ],
+            "correct": 1,
+            "explain": "C₂H₄-д C нь 85.7%, CH₄-д 75%."
+          },
+          {
+            "q": "Бүтэн шаталтаар үүсдэг CO₂ хий шохойн усыг яах вэ?",
+            "opts": [
+              "Хөх болгоно",
+              "Цагаан тунадас (CaCO₃) үүсгэж булингартуулна"
+            ],
+            "correct": 1,
+            "explain": "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O."
+          }
+        ]
+      },
+      {
+        "id": "I_13",
+        "criterion": "10.6.2.1",
+        "type": "match",
+        "text": "13. [10.6.2.1 • Харгалзуулах] Урвалын тэгшитгэл бүрийг харгалзах урвалын төрөлтэй нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "C₂H₆ + Cl₂ —(hν)→ C₂H₅Cl + HCl",
+            "right": "Халах урвал (Алкан)"
+          },
+          {
+            "left": "C₂H₄ + Br₂ → C₂H₄Br₂",
+            "right": "Нэгдэх урвал (Алкен)"
+          },
+          {
+            "left": "C₂H₅OH —(H₂SO₄, 170°C)→ C₂H₄ + H₂O",
+            "right": "Дегидратаци (Ус алдах)"
+          },
+          {
+            "left": "CH₄ + 2O₂ → CO₂ + 2H₂O",
+            "right": "Бүрэн шатах урвал"
+          }
+        ],
+        "explain": "Алкан = халах, Алкен = нэгдэх, Спирт → Алкен + H₂O = дегидратаци, + O₂ → CO₂ + H₂O = шатах урвал.",
+        "inlineTheory": {
+          "title": "4 үндсэн урвал",
+          "content": "Халах (алкан + Cl₂) • Нэгдэх (алкен + Br₂) • Дегидратаци (спирт → алкен) • Шатах (+ O₂)."
+        },
+        "remediation": [
+          {
+            "q": "Этаны хлортой урвалд яагаад заавал HCl дагалдаж гардаг вэ?",
+            "opts": [
+              "Ус задардаг тул",
+              "Этанаас халагдсан H атом үлдсэн Cl-той нийлдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Халах урвалын онцлог."
+          },
+          {
+            "q": "Этений бромтой нэгдэх урвалд хэдэн бүтээгдэхүүн үүсдэг вэ?",
+            "opts": [
+              "2 бүтээгдэхүүн",
+              "Зөвхөн 1 бүтээгдэхүүн (1,2-дибромэтан)"
+            ],
+            "correct": 1,
+            "explain": "А+В → АВ."
+          },
+          {
+            "q": "Этанолын дегидратацид этений хамт ямар бодис үүсэх вэ?",
+            "opts": [
+              "Устөрөгч (H₂)",
+              "Ус (H₂O)"
+            ],
+            "correct": 1,
+            "explain": "Дегидратаци = ус салах."
+          },
+          {
+            "q": "Метан шатахад 1 моль CH₄-өөс хэдэн моль H₂O үүсэх вэ?",
+            "opts": [
+              "2 моль H₂O",
+              "1 моль H₂O"
+            ],
+            "correct": 0,
+            "explain": "CH₄ + 2O₂ → CO₂ + 2H₂O."
+          }
+        ]
+      },
+      {
+        "id": "I_14",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "14. [10.6.2.1 • Сонгох] Дараах нэгдлүүдээс АЛЬ нь **2-метилбут-1-ен** мөн бэ?",
+        "options": [
+          "CH₃–CH(CH₃)–CH₂–CH₃",
+          "CH₂=C(CH₃)–CH₂–CH₃",
+          "CH₂=CH–CH(CH₃)–CH₃",
+          "CH₃–C(CH₃)=CH–CH₃"
+        ],
+        "correct": 1,
+        "explain": "Бут-1-ен гэдэг нь 1 ба 2-р C-ийн хооронд давхар холбоотой 4 C гинж (CH₂=CH–CH₂–CH₃). 2-р C дээр метил бүлэг (–CH₃) орвол CH₂=C(CH₃)–CH₂–CH₃ болно.",
+        "inlineTheory": {
+          "title": "Нэрнээс томьёо бичих",
+          "content": "1) Үндсэн гинж (бут = 4 C).<br>2) 1-ен → C1=C2.<br>3) 2-метил → C2 дээр –CH₃.<br>4) H-ээр дүүргэ (валент 4)."
+        },
+        "remediation": [
+          {
+            "q": "CH₃–C(CH₃)=CH–CH₃ нэгдлийн нэр юу вэ?",
+            "opts": [
+              "2-метилбут-1-ен",
+              "2-метилбут-2-ен"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбоо 2 ба 3-р C хооронд байна."
+          },
+          {
+            "q": "CH₂=CH–CH(CH₃)–CH₃ нэгдлийн нэр юу вэ?",
+            "opts": [
+              "2-метилбут-3-ен",
+              "3-метилбут-1-ен"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбоонд ойр зүүн талаас дугаарлана!"
+          },
+          {
+            "q": "Алкенийг дугаарлахдаа салбарлалтаас илүү юунд ойр талаас дугаарлах вэ?",
+            "opts": [
+              "Метилд ойр талаас",
+              "Давхар холбоонд (=) ойр талаас"
+            ],
+            "correct": 1,
+            "explain": "Функциональ бүлэг / давхар холбоо тэргүүлэх эрхтэй."
+          },
+          {
+            "q": "2-метилбут-1-ен ба пентен хоёр изомер мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хоёулаа C₅H₁₀ томьёотой"
+            ],
+            "correct": 1,
+            "explain": "Бүгд C₅H₁₀."
+          }
+        ]
+      },
+      {
+        "id": "I_15",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "15. [10.6.2.1 • Нөхөх] Алкан ба Алкены үндсэн шинж чанарыг харьцуулан нөхнө үү.",
+        "segments": [
+          "1) Алканы бүх C–C холбоо дан тул ",
+          {
+            "blankId": 0,
+            "options": [
+              "ханасан",
+              "ароматик",
+              "ханаагүй"
+            ],
+            "correct": "ханасан"
+          },
+          " нүүрсустөрөгч гэнэ.<br>2) Алкен нь нэг C=C давхар холбоотой тул ",
+          {
+            "blankId": 1,
+            "options": [
+              "ханасан",
+              "ханаагүй",
+              "давс"
+            ],
+            "correct": "ханаагүй"
+          },
+          " нүүрсустөрөгч бөгөөд ",
+          {
+            "blankId": 2,
+            "options": [
+              "зөвхөн халах",
+              "нэгдэх"
+            ],
+            "correct": "нэгдэх"
+          },
+          " урвалд амархан ордог."
+        ],
+        "explain": "Алкан = дан холбоотой, ханасан. Алкен = C=C давхар холбоотой, ханаагүй, нэгдэх урвалд ордог.",
+        "inlineTheory": {
+          "title": "Ханасан vs Ханаагүй",
+          "content": "<b>Ханасан (Алкан):</b> C–C дан холбоо, CₙH₂ₙ₊₂.<br><b>Ханаагүй (Алкен):</b> C=C давхар холбоо, CₙH₂ₙ."
+        },
+        "remediation": [
+          {
+            "q": "Ханасан нүүрсустөрөгчийн ерөнхий томьёо аль нь вэ?",
+            "opts": [
+              "CₙH₂ₙ",
+              "CₙH₂ₙ₊₂"
+            ],
+            "correct": 1,
+            "explain": "Хамгийн их H агуулсан тул ханасан."
+          },
+          {
+            "q": "Хэрэв n=6 бол алканы томьёо ба нэр юу вэ?",
+            "opts": [
+              "C₆H₁₂, гексен",
+              "C₆H₁₄, гексан"
+            ],
+            "correct": 1,
+            "explain": "6×2 + 2 = 14."
+          },
+          {
+            "q": "Этен (C₂H₄)-ээс гадна өөр ямар нэгдэл ханаагүй байж болох вэ?",
+            "opts": [
+              "Пропен, бутен, этин",
+              "Метан, этан"
+            ],
+            "correct": 0,
+            "explain": "Давхар буюу гурвалсан холбоотой."
+          },
+          {
+            "q": "Метан яагаад нэгдэх урвалд ордоггүй вэ?",
+            "opts": [
+              "Хий тул",
+              "Чөлөөт давхар/гурвалсан холбоо байхгүй, бүгд бат бөх дан холбоо тул"
+            ],
+            "correct": 1,
+            "explain": "4 валент бүрэн дүүрэн."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "3D загвар, Холбооны идэвх & Крекинг",
+    "title": "II түвшин: Иштэй бөмбөлөг загвар, Химийн холбоо-Идэвх ба Крекинг",
+    "criteria": "Шалгуур (10.6.2.1-II): Изомерийн бүтцийг иштэй бөмбөлөг, масштаб загвараар илэрхийлэх; холбоонд үндэслэн халах/нэгдэх идэвхийн ялгааг тайлбарлах; крекингийн тэгшитгэл бичиж бүтээгдэхүүнийг нэрлэх.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "1. [10.6.2.1 • Сонгох] Зураг дээрх **иштэй бөмбөлөг (ball-and-stick)** загвар (хар = C, цагаан = H) ямар бодисыг илэрхийлж байна вэ?",
+        "svg": "<svg viewBox=\"0 0 240 120\" class=\"w-64 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <line x1=\"60\" y1=\"70\" x2=\"120\" y2=\"45\" stroke=\"#94a3b8\" stroke-width=\"4\"/>\n                  <line x1=\"120\" y1=\"45\" x2=\"180\" y2=\"70\" stroke=\"#94a3b8\" stroke-width=\"4\"/>\n                  <line x1=\"120\" y1=\"45\" x2=\"120\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"4\"/>\n                  <circle cx=\"60\" cy=\"70\" r=\"12\" fill=\"#334155\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <circle cx=\"120\" cy=\"45\" r=\"13\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <circle cx=\"180\" cy=\"70\" r=\"12\" fill=\"#334155\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <circle cx=\"120\" cy=\"95\" r=\"12\" fill=\"#334155\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <circle cx=\"38\" cy=\"58\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"42\" cy=\"88\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"72\" cy=\"90\" r=\"5\" fill=\"#f8fafc\"/>\n                  <circle cx=\"120\" cy=\"22\" r=\"5\" fill=\"#f8fafc\"/>\n                  <circle cx=\"202\" cy=\"58\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"198\" cy=\"88\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"168\" cy=\"90\" r=\"5\" fill=\"#f8fafc\"/>\n                  <circle cx=\"100\" cy=\"108\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"140\" cy=\"108\" r=\"5\" fill=\"#f8fafc\"/><circle cx=\"120\" cy=\"115\" r=\"5\" fill=\"#f8fafc\"/>\n                  <text x=\"120\" y=\"14\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9\">Хар = C (4 ширхэг), Цагаан = H (10 ширхэг)</text>\n                </svg>",
+        "options": [
+          "2-метилпропан (изобутан, C₄H₁₀)",
+          "2-метилпропен (C₄H₈)",
+          "Пропан (C₃H₈)",
+          "Шугаман бутан (n-бутан, C₄H₁₀)"
+        ],
+        "correct": 0,
+        "explain": "Төвийн цэнхэр хүрээтэй нүүрстөрөгчийн атом 3 өөр C-тэй, 1 H-тэй холбогдож салбарласан бүтэц үүсгэсэн тул энэ нь бутаны изомер болох 2-метилпропан (изобутан) юм.",
+        "inlineTheory": {
+          "title": "Иштэй бөмбөлөг vs Масштаб загвар",
+          "content": "• <b>Иштэй бөмбөлөг:</b> Холбооны өнцөг ба дан/давхар савхыг тод харуулна.<br>• <b>Масштаб загвар:</b> Атомууд нягт наалдсан бодит эзэлхүүнийг харуулна."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв 4 C атом бүгд нэг шугаман зигзаг гинжээр дараалан холбогдсон бол ямар изомер болох вэ?",
+            "opts": [
+              "2-метилпропан",
+              "Бутан (n-бутан)"
+            ],
+            "correct": 1,
+            "explain": "Салбарлаагүй гинж нь n-бутан."
+          },
+          {
+            "q": "Алкан дахь C атомын тетраэдр холбооны өнцөг ойролцоогоор хэдэн градус байдаг вэ?",
+            "opts": [
+              "~109.5°",
+              "90° эсвэл 180°"
+            ],
+            "correct": 0,
+            "explain": "sp³ эрлийзжилт → 109.5°."
+          },
+          {
+            "q": "Молекул загвар дээр хар бөмбөлөг 3 C, цагаан 8 H байвал аль бодис вэ?",
+            "opts": [
+              "Этан",
+              "Пропан (C₃H₈)"
+            ],
+            "correct": 1,
+            "explain": "C₃H₈ = пропан."
+          },
+          {
+            "q": "Загвар дээр хоёр C атомын хооронд 2 ширхэг холбогч иш байвал тэр юу вэ?",
+            "opts": [
+              "C=C давхар холбоо (алкен)",
+              "Дан холбоо"
+            ],
+            "correct": 0,
+            "explain": "2 иш = давхар холбоо."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "2. [10.6.2.1 • Сонгох] **Этен (CH₂=CH₂)**-ийн молекул загвар ба **этан (CH₃–CH₃)**-ы молекул загварын орон зайн бүтцийн гол ялгаа юу вэ?",
+        "options": [
+          "Этен хавтгай гурвалжин (120° өнцөгтэй, C=C хоёр савхтай, эргэлдэх боломжгүй), харин этан тетраэдр (109.5°, дан савхны дагуу чөлөөтэй эргэнэ)",
+          "Аль аль нь шулуун 180°",
+          "Этен тетраэдр (109.5°), этан хавтгай (120°)",
+          "Этенд H атомууд бөмбөлөгт багтахгүй"
+        ],
+        "correct": 0,
+        "explain": "Этений C=C давхар холбоо нь бүх 6 атомыг нэг хавтгайд 120° өнцгөөр бэхэлдэг (эргэлтийг хориглодог), харин этаны C–C дан холбоо 109.5° ба эргэлдэх боломжтой.",
+        "inlineTheory": {
+          "title": "Этен vs Этаны 3D бүтэц",
+          "content": "• <b>Этен:</b> Хавтгай бүтэц, 120°, C=C эргэлдэхгүй (цис/транс үүсгэх үндэс!).<br>• <b>Этан:</b> Тетраэдр 109.5°, дан холбоо чөлөөтэй эргэнэ."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад бут-2-ен (CH₃–CH=CH–CH₃) дээр цис- ба транс- изомер үүсдэг вэ?",
+            "opts": [
+              "C–C дан холбоо эргэлддэг тул",
+              "C=C давхар холбоо эргэлдэж чаддаггүй тул"
+            ],
+            "correct": 1,
+            "explain": "π-холбоо эргэлтийг түгждэг."
+          },
+          {
+            "q": "Алкан дахь 109.5° өнцгийн улмаас урт гинж ямар хэлбэртэй харагддаг вэ?",
+            "opts": [
+              "Төгс шулуун саваа",
+              "Зигзаг (тахир) хэлбэртэй"
+            ],
+            "correct": 1,
+            "explain": "109.5° нь зигзаг үүсгэнэ."
+          },
+          {
+            "q": "Масштаб загвар (space-filling) нь иштэй бөмбөлөгөөс юугаараа илүү бодитой вэ?",
+            "opts": [
+              "Өнгө нь тод",
+              "Атомуудын жинхэнэ харьцангуй хэмжээ ба үүлний давхцлыг харуулдаг"
+            ],
+            "correct": 1,
+            "explain": "Орон зайн дүүргэлтийг харуулна."
+          },
+          {
+            "q": "Этений бүх 6 атом нэг хавтгайд оршдог уу?",
+            "opts": [
+              "Тийм, хавтгай молекул",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "sp² эрлийзжилт → 120° хавтгай."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "3. [10.6.2.1 • Сонгох] Яагаад **алкен (жишээ нь этен)** нь **алкан (жишээ нь этан)**-аас химийн хувьд ХАМААГҮЙ ИДЭВХТЭЙ байж бромын устай өрөөний температурт шууд нэгдэх урвалд ордог вэ?",
+        "options": [
+          "Алканд давхар холбоо байдаг тул",
+          "Алкены C=C давхар холбооны нэг нь бат бөх σ (сигма), нөгөө нь сул π (пи) холбоо байдаг ба π-холбоо амархан тасарч Br₂-той нэгддэг; харин алканд зөвхөн бат бөх, туйлгүй σ-холбоонууд бий",
+          "Этен илүү хүнд учраас",
+          "Алканд устөрөгч дутагддаг тул"
+        ],
+        "correct": 1,
+        "explain": "Алканы C–C ба C–H холбоо нь зөвхөн бат бөх σ-холбоо ба цахилгаан сөрөг чанарын ялгаа бага (туйлгүй) тул ердийн нөхцөлд идэвхгүй (зөвхөн хатуу нөхцөлд халах урвалд орно). Алкены π-холбоонд электрон нягт өндөр бөгөөд сул тул амархан тасарч нэгдэнэ.",
+        "inlineTheory": {
+          "title": "Холбоо → Идэвх",
+          "content": "• <b>Алкан:</b> Бат бөх σ-холбоо (туйлгүй) → Идэвх муутай (Халах урвал).<br>• <b>Алкен:</b> 1 σ + <b>1 сул π-холбоо</b> → Маш идэвхтэй (Нэгдэх урвал)."
+        },
+        "remediation": [
+          {
+            "q": "Давхар холбоо (C=C) нь ямар 2 ковалент холбооноос тогтдог вэ?",
+            "opts": [
+              "2 пи холбоо",
+              "1 сигма (σ) + 1 пи (π) холбоо"
+            ],
+            "correct": 1,
+            "explain": "Эхний холбоо σ, хоёр дахь нь сул π."
+          },
+          {
+            "q": "Бром нэгдэхэд C=C холбооны аль нь тасардаг вэ?",
+            "opts": [
+              "Зөвхөн сул π-холбоо тасарч, σ-холбоо үлдэнэ",
+              "Хоёулаа тасарч молекул хуваагдана"
+            ],
+            "correct": 0,
+            "explain": "C–C үндсэн араг яс хэвээр үлдэнэ."
+          },
+          {
+            "q": "Яагаад алканыг «парафин» (лат. бага идэвхтэй) гэж нэрлэдэг байсан бэ?",
+            "opts": [
+              "Өрөөний температурт хүчил, шүлт, Br₂-той урвалд ордоггүй идэвхгүй тул",
+              "Усанд уусдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Parum affinis = идэвх багатай."
+          },
+          {
+            "q": "Электрофил (жишээ нь Br₂) яагаад C=C холбоо руу татагддаг вэ?",
+            "opts": [
+              "π-холбоонд электроны нягтрал өндөр тул",
+              "C атом эерэг цэнэгтэй тул"
+            ],
+            "correct": 0,
+            "explain": "π-электронууд урвалд хөтөлнө."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "4. [10.6.2.1 • Сонгох] **Деканы крекинг** явагдах тэгшитгэлийг гүйцээж, үүссэн алкеныг нэрлэнэ үү: **C₁₀H₂₂ —(t°, катализатор)→ C₈H₁₈ + X**",
+        "options": [
+          "X = C₂H₆ (Этан); C₈H₁₈ = Октан",
+          "X = CH₄ (Метан); C₈H₁₈ = Октен",
+          "X = C₂H₄ (Этен); C₈H₁₈ = Октан",
+          "X = C₃H₆ (Пропен)"
+        ],
+        "correct": 2,
+        "explain": "Атомын тэнцэл: C: 10 − 8 = 2, H: 22 − 18 = 4 → X = C₂H₄ (этен). Крекингээр том алкан задарч жижиг алкан (октан) + алкен (этен) үүсдэг!",
+        "inlineTheory": {
+          "title": "Крекингийн алтан дүрэм",
+          "content": "<b>Том Алкан → Жижиг Алкан + Алкен</b> (ховор тохиолдолд H₂).<br>Жишээ: C₁₀H₂₂ → C₈H₁₈ + C₂H₄."
+        },
+        "remediation": [
+          {
+            "q": "10 C-ээс 8 C хасагдахад X бодист хэдэн C үлдэх вэ?",
+            "opts": [
+              "3 C",
+              "2 C"
+            ],
+            "correct": 1,
+            "explain": "10 − 8 = 2."
+          },
+          {
+            "q": "22 H-аас 18 H хасагдахад хэдэн H үлдэх вэ?",
+            "opts": [
+              "4 H (C₂H₄ — этен)",
+              "6 H"
+            ],
+            "correct": 0,
+            "explain": "22 − 18 = 4."
+          },
+          {
+            "q": "Нефтийн үйлдвэрт крекинг хийхийн гол ашиг юу вэ?",
+            "opts": [
+              "Эрэлт багатай хүнд мазутаас эрэлттэй бензин (октан) ба хуванцарын түүхий эд (этен) гаргах",
+              "Мазут ихэсгэх"
+            ],
+            "correct": 0,
+            "explain": "Өндөр ашигтай боловсруулалт."
+          },
+          {
+            "q": "Крекинг урвалд катализатороор ихэвчлэн юу ашигладаг вэ?",
+            "opts": [
+              "Цеолит (Al₂O₃·SiO₂) ба 450–500 °C",
+              "Конц. H₂SO₄, 0 °C"
+            ],
+            "correct": 0,
+            "explain": "Каталитик крекинг."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "5. [10.6.2.1 • Нөхөх] **Гексаны (C₆H₁₄)** крекингийн хоёр боломжит замыг гүйцээж нэрлэнэ үү.",
+        "segments": [
+          "1) C₆H₁₄ → C₄H₁₀ + ",
+          {
+            "blankId": 0,
+            "options": [
+              "CH₄ (метан)",
+              "C₂H₄ (этен)",
+              "C₂H₆ (этан)"
+            ],
+            "correct": "C₂H₄ (этен)"
+          },
+          "<br>2) C₆H₁₄ → ",
+          {
+            "blankId": 1,
+            "options": [
+              "C₂H₆ (этан)",
+              "C₃H₆ (пропен)",
+              "C₃H₈ (пропан)"
+            ],
+            "correct": "C₃H₈ (пропан)"
+          },
+          " + C₃H₆ (пропен)<br>3) Хоёр урвал хоёулаа ",
+          {
+            "blankId": 2,
+            "options": [
+              "зөвхөн спирт",
+              "алкан ба алкены холимог",
+              "зөвхөн алкан"
+            ],
+            "correct": "алкан ба алкены холимог"
+          },
+          " үүсгэж байна."
+        ],
+        "explain": "1) 6−4=2 C, 14−10=4 H → C₂H₄ (этен). 2) 6−3=3 C, 14−6=8 H → C₃H₈ (пропан). Крекингээр санамсаргүй цэгээс C–C тасардаг тул олон холимог үүснэ.",
+        "inlineTheory": {
+          "title": "Атомын балансаар олох",
+          "content": "Зүүн талын C ба H-ийн нийлбэр баруун талынхтай яг тэнцүү байх ёстой!"
+        },
+        "remediation": [
+          {
+            "q": "C₄H₁₀ гэдэг бүтээгдэхүүний нэр юу вэ?",
+            "opts": [
+              "Бутен",
+              "Бутан"
+            ],
+            "correct": 1,
+            "explain": "4×2+2=10 тул алкан."
+          },
+          {
+            "q": "C₃H₆ гэдэг бүтээгдэхүүний нэр юу вэ?",
+            "opts": [
+              "Пропен",
+              "Пропан"
+            ],
+            "correct": 0,
+            "explain": "3×2=6 тул алкен."
+          },
+          {
+            "q": "Крекинг нь ямар урвалын төрөлд хамаарах вэ?",
+            "opts": [
+              "Нэгдэх урвал",
+              "Дулааны задралын урвал"
+            ],
+            "correct": 1,
+            "explain": "Том молекул жижиг болон задарна."
+          },
+          {
+            "q": "C₈H₁₈-ийг крекинг хийхэд C₅H₁₂ үүссэн бол нөгөө бүтээгдэхүүн нь юу вэ?",
+            "opts": [
+              "C₃H₈",
+              "C₃H₆ (пропен)"
+            ],
+            "correct": 1,
+            "explain": "8−5=3, 18−12=6."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "6. [10.6.2.1 • Сонгох] Зураг дээр **C₄H₈**-ын хоёр өөр изомерийн бүтэц байна. Эдгээрийг зөв танина уу.",
+        "svg": "<svg viewBox=\"0 0 260 110\" class=\"w-68 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"65\" y=\"18\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10\" font-weight=\"bold\">Загвар А</text>\n                  <line x1=\"25\" y1=\"55\" x2=\"60\" y2=\"38\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n                  <line x1=\"27\" y1=\"61\" x2=\"62\" y2=\"44\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n                  <line x1=\"60\" y1=\"41\" x2=\"90\" y2=\"62\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <line x1=\"90\" y1=\"62\" x2=\"118\" y2=\"45\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <circle cx=\"25\" cy=\"58\" r=\"8\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <circle cx=\"60\" cy=\"41\" r=\"8\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <circle cx=\"90\" cy=\"62\" r=\"8\" fill=\"#334155\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <circle cx=\"118\" cy=\"45\" r=\"8\" fill=\"#334155\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <line x1=\"140\" y1=\"15\" x2=\"140\" y2=\"100\" stroke=\"#475569\" stroke-dasharray=\"3 3\"/>\n                  <text x=\"200\" y=\"18\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"10\" font-weight=\"bold\">Загвар Б</text>\n                  <line x1=\"160\" y1=\"62\" x2=\"195\" y2=\"62\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <line x1=\"195\" y1=\"59\" x2=\"225\" y2=\"42\" stroke=\"#fbbf24\" stroke-width=\"3\"/>\n                  <line x1=\"198\" y1=\"65\" x2=\"228\" y2=\"48\" stroke=\"#fbbf24\" stroke-width=\"3\"/>\n                  <line x1=\"195\" y1=\"62\" x2=\"195\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n                  <circle cx=\"160\" cy=\"62\" r=\"8\" fill=\"#334155\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <circle cx=\"195\" cy=\"62\" r=\"8\" fill=\"#0f172a\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n                  <circle cx=\"226\" cy=\"45\" r=\"8\" fill=\"#0f172a\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n                  <circle cx=\"195\" cy=\"92\" r=\"8\" fill=\"#334155\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                </svg>",
+        "options": [
+          "А = Пропен;  Б = Бут-1-ен",
+          "А = Бут-1-ен (давхар холбоо 1-р байрлалд);  Б = 2-метилпропен (салбарласан давхар холбоо)",
+          "Аль аль нь ижил бодис",
+          "А = Бут-2-ен;  Б = Бутан"
+        ],
+        "correct": 1,
+        "explain": "А загварт 4 C дараалан холбогдож эхний хоёр C-ийн хооронд 2 иш (давхар холбоо) байна → Бут-1-ен. Б загварт төвийн C нь 3 өөр C-тэй холбогдож (салбарласан) нэгтэй нь давхар холбоо үүсгэсэн → 2-метилпропен.",
+        "inlineTheory": {
+          "title": "Загвар унших",
+          "content": "Давхар ишний байрлал ба гинжний салбарлалтыг ажигласнаар бүтцийн изомерийг ялгана."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв А загвар дээр давхар иш 2 ба 3-р C-ийн хооронд байсан бол юу болох вэ?",
+            "opts": [
+              "Бут-2-ен",
+              "Бут-1-ен"
+            ],
+            "correct": 0,
+            "explain": "Дунд нь байвал бут-2-ен."
+          },
+          {
+            "q": "А ба Б хоёр бромын усыг өнгөгүй болгох уу?",
+            "opts": [
+              "Тийм, хоёулаа C=C давхар холбоотой тул",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Бүх алкен бромын усыг өнгөгүйжүүлнэ."
+          },
+          {
+            "q": "Б загвар дахь давхар холбоогүй хоёр C дээр хэдэн H-ийн бөмбөлөг залгах вэ?",
+            "opts": [
+              "Тус бүр 3 H (нийт 6 H, дээр нь CH₂= дээр 2 H → нийт 8 H)",
+              "2 H"
+            ],
+            "correct": 0,
+            "explain": "CH₂=C(CH₃)₂."
+          },
+          {
+            "q": "Эдгээр хоёр бодисын молекул томьёо ямар вэ?",
+            "opts": [
+              "C₄H₁₀",
+              "C₄H₈"
+            ],
+            "correct": 1,
+            "explain": "Хоёулаа C₄H₈."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "10.6.2.1",
+        "type": "match",
+        "text": "7. [10.6.2.1 • Харгалзуулах] Алкан ба Алкены химийн идэвх ба урвалын онцлогийг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Метан + Cl₂ (гэрэл)",
+            "right": "Халах урвал (σ-холбоо тасарч HCl үүснэ)"
+          },
+          {
+            "left": "Этен + Br₂ (харанхуйд ч)",
+            "right": "Нэгдэх урвал (сул π-холбоо тасарч Br сууна)"
+          },
+          {
+            "left": "Метан + Br₂(aq) (харанхуйд)",
+            "right": "Урвал явагдахгүй (туйлгүй σ-холбоо тогтвортой)"
+          },
+          {
+            "left": "Октан (C₈H₁₈) —(крекинг)→",
+            "right": "C–C холбоо тасарч алкан + алкен үүснэ"
+          }
+        ],
+        "explain": "Холбооны бат бөх чанар (σ vs π) нь ямар нөхцөлд ямар урвал явагдахыг шууд тодорхойлдог.",
+        "inlineTheory": {
+          "title": "Урвал ↔ Холбоо",
+          "content": "σ-холбоо → гэрэл эсвэл өндөр t° шаардана. π-холбоо → өрөөний t°-д ч шууд нэгдэнэ."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад алканы C–H холбоо өрөөний температурт Br₂-той урвалд ордоггүй вэ?",
+            "opts": [
+              "C–H σ-холбоо маш бат бөх, туйлгүй тул",
+              "H байхгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Идэвхжүүлэлтийн энерги өндөр."
+          },
+          {
+            "q": "Алкены ямар холбоо Br₂-той мөргөлдөхөд амархан тасардаг вэ?",
+            "opts": [
+              "σ (сигма) холбоо",
+              "π (пи) холбоо"
+            ],
+            "correct": 1,
+            "explain": "Хажуугийн давхцалтай тул сул."
+          },
+          {
+            "q": "Крекингийн үед молекулын аль холбоо тасардаг вэ?",
+            "opts": [
+              "Өндөр температурт C–C дан холбоо тасардаг",
+              "Зөвхөн H–H"
+            ],
+            "correct": 0,
+            "explain": "Урт гинжийг богино болгоно."
+          },
+          {
+            "q": "Этен + H₂ —(Ni, t°)→ Этан урвал нь ямар урвал вэ?",
+            "opts": [
+              "Халах урвал",
+              "Устөрөгчжих нэгдэх урвал"
+            ],
+            "correct": 1,
+            "explain": "π-холбоо тасарч H₂ нэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "8. [10.6.2.1 • Сонгох] **Пентаны (C₅H₁₂)** крекингийн тэгшитгэл ба үүссэн бүтээгдэхүүний зөв нэрийг сонгоно уу: **C₅H₁₂ → C₃H₈ + ?**",
+        "options": [
+          "Метан (CH₄) ба Бутен (C₄H₈)",
+          "Этан (C₂H₆) ба Пропен (C₃H₆)",
+          "Этен (C₂H₄) ба Пропан (C₃H₈)",
+          "Зөвхөн устөрөгч"
+        ],
+        "correct": 2,
+        "explain": "C₅H₁₂ − C₃H₈ = C₂H₄ (Этен). Бүтээгдэхүүнүүд нь Пропан ба Этен.",
+        "inlineTheory": {
+          "title": "Пентаны крекинг",
+          "content": "C₅H₁₂ → C₃H₈ (пропан) + C₂H₄ (этен)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв C₅H₁₂ крекингээр CH₄ үүссэн бол нөгөө бүтээгдэхүүн нь юу байх вэ?",
+            "opts": [
+              "C₄H₁₀",
+              "C₄H₈ (бутен)"
+            ],
+            "correct": 1,
+            "explain": "5−1=4, 12−4=8."
+          },
+          {
+            "q": "Крекингээр хоёр алкан (жишээ нь C₃H₈ + C₂H₆) зэрэг үүсэж болох уу?",
+            "opts": [
+              "Үгүй, H-ийн тоо хүрэхгүй (8+6=14 > 12)!",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Заавал нэг алкан + нэг алкен (эсвэл H₂) үүснэ!"
+          },
+          {
+            "q": "Үйлдвэрт крекинг хийхэд ямар температур хэрэглэдэг вэ?",
+            "opts": [
+              "Өндөр температур (450–800 °C)",
+              "0 °C"
+            ],
+            "correct": 0,
+            "explain": "Эндотерм задралын процесс."
+          },
+          {
+            "q": "Этенийг полиэтилен (хуванцар) хийхэд ашигладаг уу?",
+            "opts": [
+              "Тийм, крекингээс гарсан этен бол хамгийн гол түүхий эд",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Полимержилтийн мономер."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "9. [10.6.2.1 • Сонгох] **C₄H₁₀ (бутан)** крекингийн үед хоёр замаар задарч болно: (1) → C₂H₆ + C₂H₄ ба (2) → CH₄ + C₃H₆. Хоёр дахь замаар үүсэх бүтээгдэхүүний нэр юу вэ?",
+        "options": [
+          "Этан ба Этен",
+          "Метан ба Пропан",
+          "Этен ба Бутен",
+          "Метан ба Пропен"
+        ],
+        "correct": 3,
+        "explain": "CH₄ нь метан, C₃H₆ нь пропен.",
+        "inlineTheory": {
+          "title": "Бутаны крекинг",
+          "content": "Зам 1: Этан + Этен • Зам 2: Метан + Пропен."
+        },
+        "remediation": [
+          {
+            "q": "Зам 1-ээр үүсэх C₂H₆ ба C₂H₄-ийн нэр юу вэ?",
+            "opts": [
+              "Этан ба Этен",
+              "Метан ба Пропен"
+            ],
+            "correct": 0,
+            "explain": "2 C-тэй алкан ба алкен."
+          },
+          {
+            "q": "Энэ хоёр замын алинд ч нийт C-ийн тоо хэдтэй тэнцүү вэ?",
+            "opts": [
+              "5 C",
+              "4 C"
+            ],
+            "correct": 1,
+            "explain": "1+3=4 ба 2+2=4."
+          },
+          {
+            "q": "Хэрэв бутанаас дегидрогенжих урвалаар H₂ салгавал юу үүсэх вэ?",
+            "opts": [
+              "C₄H₈ (бутен) + H₂",
+              "CH₄"
+            ],
+            "correct": 0,
+            "explain": "C₄H₁₀ → C₄H₈ + H₂."
+          },
+          {
+            "q": "Пропенийг хуванцар (полипропилен) үйлдвэрлэхэд ашигладаг уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоотой тул полимержинэ."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "10. [10.6.2.1 • Сонгох] Метан ба Хлорын урвалыг (**CH₄ + Cl₂ → CH₃Cl + HCl**) яагаад **ХАЛАХ урвал** гэж нэрлэдэг вэ?",
+        "options": [
+          "Cl₂ молекул бүхлээрээ метанд нэмэгддэг тул",
+          "Метан шатдаг тул",
+          "Давхар холбоо тасардаг тул",
+          "Метаны C–H σ-холбоо тасарч, 1 устөрөгчийн атомын байрыг хлорын атом эзэлдэг (сольдог) тул"
+        ],
+        "correct": 3,
+        "explain": "Нэг атом (H) нөгөө атомаар (Cl) солигдож байгаа учраас халах урвал (substitution) гэнэ.",
+        "inlineTheory": {
+          "title": "Халах урвалын мөн чанар",
+          "content": "R–H + Cl–Cl → R–Cl + H–Cl. Ханасан алканд заавал ямар нэг атом гарч байж шинэ атом орно!"
+        },
+        "remediation": [
+          {
+            "q": "Этан (C₂H₆) гэрэлд Cl₂-той халах урвалд орвол ямар бүтээгдэхүүн үүсэх вэ?",
+            "opts": [
+              "C₂H₅Cl (хлорэтан) + HCl",
+              "C₂H₆Cl₂"
+            ],
+            "correct": 0,
+            "explain": "1 H нь Cl-оор солигдоно."
+          },
+          {
+            "q": "Халах урвалын эхэнд Cl–Cl холбоог гэрэл яаж задалдаг вэ?",
+            "opts": [
+              "Ион үүсгэж",
+              "Чөлөөт хлорын радикал (2Cl•) үүсгэж"
+            ],
+            "correct": 1,
+            "explain": "Радикал механизм."
+          },
+          {
+            "q": "Яагаад алкан дээр шууд Cl₂ нэмээд ганц бүтээгдэхүүн C₂H₆Cl₂ үүсэх боломжгүй вэ?",
+            "opts": [
+              "Хлор хий тул",
+              "Нүүрстөрөгчийн валент 4 тул 5 дахь холбоо үүсгэж чадахгүй"
+            ],
+            "correct": 1,
+            "explain": "C зөвхөн 4 холбоотой байна."
+          },
+          {
+            "q": "CH₃Cl + Cl₂ —(hν)→ ? + HCl дараагийн шат юу вэ?",
+            "opts": [
+              "CH₄",
+              "CH₂Cl₂ (дихлорметан)"
+            ],
+            "correct": 1,
+            "explain": "Дахиад нэг H солигдоно."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "11. [10.6.2.1 • Нөхөх] Иштэй бөмбөлөг загвар ба Химийн холбооны ойлголтыг гүйцээнэ үү.",
+        "segments": [
+          "1) Алкены давхар холбоонд ",
+          {
+            "blankId": 0,
+            "options": [
+              "2 σ",
+              "2 π",
+              "1 σ ба 1 π"
+            ],
+            "correct": "1 σ ба 1 π"
+          },
+          " холбоо байх бөгөөд π-холбоо сул тул ",
+          {
+            "blankId": 1,
+            "options": [
+              "нэгдэх",
+              "халах"
+            ],
+            "correct": "нэгдэх"
+          },
+          " урвал хялбар явагдана.<br>2) Этений молекулын H–C–H өнцөг ойролцоогоор ",
+          {
+            "blankId": 2,
+            "options": [
+              "120°",
+              "180°",
+              "109.5°"
+            ],
+            "correct": "120°"
+          },
+          " байна."
+        ],
+        "explain": "Алкен: 1σ + 1π, π сул тул нэгдэх урвал явагдана, өнцөг 120°.",
+        "inlineTheory": {
+          "title": "Өнцөг ба Холбоо",
+          "content": "Алкан: σ, 109.5°, халах • Алкен: σ+π, 120°, нэгдэх."
+        },
+        "remediation": [
+          {
+            "q": "Алканы H–C–H өнцөг ойролцоогоор хэд вэ?",
+            "opts": [
+              "109.5°",
+              "120°"
+            ],
+            "correct": 0,
+            "explain": "Тетраэдр бүтэц."
+          },
+          {
+            "q": "Этен ба Br₂ урвалд ороход үүссэн 1,2-дибромэтаны C–C холбооны өнцөг ямар болох вэ?",
+            "opts": [
+              "120° хэвээр",
+              "109.5° (дан холбоотой тетраэдр болно)"
+            ],
+            "correct": 1,
+            "explain": "Ханаагүйгээс ханасан руу шилжинэ!"
+          },
+          {
+            "q": "Масштаб загвар дээр атомууд яаж дүрслэгддэг вэ?",
+            "opts": [
+              "Саваатай",
+              "Холбогч саваа харагдахгүй, бөмбөлгүүд хоорондоо наалдсан"
+            ],
+            "correct": 1,
+            "explain": "Бодит электрон үүлний эзэлхүүн."
+          },
+          {
+            "q": "Иштэй бөмбөлөг загварын давуу тал юу вэ?",
+            "opts": [
+              "Дан ба давхар холбоо, холбооны өнцгийг тодорхой харж болно",
+              "Эзэлхүүнийг яг хэмжинэ"
+            ],
+            "correct": 0,
+            "explain": "Бүтцийн схемд сайн."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "12. [10.6.2.1 • Сонгох] **C₁₂H₂₆ (додекан)**-ы крекингийн үед 1 моль октан (C₈H₁₈) үүссэн бол дагалдаж үүсэх алкены томьёо ба нэр юу вэ?",
+        "options": [
+          "C₂H₄ (Этен)",
+          "C₄H₁₀ (Бутан)",
+          "C₃H₆ (Пропен)",
+          "C₄H₈ (Бутен)"
+        ],
+        "correct": 3,
+        "explain": "12 − 8 = 4 C; 26 − 18 = 8 H → C₄H₈ (бутен: бут-1-ен эсвэл бут-2-ен).",
+        "inlineTheory": {
+          "title": "C₁₂H₂₆ крекинг",
+          "content": "C₁₂H₂₆ → C₈H₁₈ (октан — бензин) + C₄H₈ (бутен)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв 1 моль C₁₂H₂₆-аас 1 моль гептан (C₇H₁₆) + 1 моль пропен (C₃H₆) + 1 моль X үүссэн бол X юу вэ?",
+            "opts": [
+              "C₂H₄ (этен)",
+              "C₂H₆"
+            ],
+            "correct": 0,
+            "explain": "12−7−3=2 C, 26−16−6=4 H."
+          },
+          {
+            "q": "Октан ямар түлшний үндсэн бүрэлдэхүүн бэ?",
+            "opts": [
+              "Бензин",
+              "Битум"
+            ],
+            "correct": 0,
+            "explain": "C₅–C₁₀ бензин."
+          },
+          {
+            "q": "Крекингээр гарсан бутен (C₄H₈) бромын устай урвалд орох уу?",
+            "opts": [
+              "Тийм, өнгөгүй болгоно",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоотой тул."
+          },
+          {
+            "q": "Яагаад түүхий нефтийг шууд нэрэхэд гарсан бензин дэлхийн хэрэгцээнд хүрэлцдэггүй вэ?",
+            "opts": [
+              "Бензин шатдаггүй тул",
+              "Хүнд фракцууд (мазут) их хувь эзэлдэг тул крекингээр бензин болгож нэмэгдүүлдэг"
+            ],
+            "correct": 1,
+            "explain": "Нефть боловсруулалтын эдийн засаг."
+          }
+        ]
+      },
+      {
+        "id": "II_13",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "13. [10.6.2.1 • Сонгох] **C₃H₆ + HBr → ?** (Пропен дээр бромтустөрөгч нэгдэх) урвалын гол бүтээгдэхүүнийг (Марковниковын дүрмээр) нэрлэнэ үү.",
+        "options": [
+          "Пропан + Br₂",
+          "1,2-дибромпропан",
+          "2-бромпропан (CH₃–CHBr–CH₃)",
+          "1-бромпропан (CH₂Br–CH₂–CH₃)"
+        ],
+        "correct": 2,
+        "explain": "Устөрөгч (H) нь илүү олон H-тэй нүүрстөрөгч (CH₂=) дээр, бром (Br) нь цөөн H-тэй (–CH=) дээр очиж 2-бромпропан үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Марковниковын дүрэм (Баяжихад баян нь)",
+          "content": "CH₂=CH–CH₃ + HBr → CH₃–<b>CHBr</b>–CH₃ (H нь CH₂ дээр, Br нь CH дээр)."
+        },
+        "remediation": [
+          {
+            "q": "CH₂=CH–CH₃ дээр аль C нь илүү олон H атомтай вэ?",
+            "opts": [
+              "2-р C (1 H-тай)",
+              "1-р C (2 H-тай)"
+            ],
+            "correct": 1,
+            "explain": "2 > 1."
+          },
+          {
+            "q": "Тэгвэл H⁺ нь аль C дээр очих вэ?",
+            "opts": [
+              "1-р C дээр (CH₃ болно)",
+              "2-р C дээр"
+            ],
+            "correct": 0,
+            "explain": "Илүү их H-тэй дээр нь H очно."
+          },
+          {
+            "q": "Этен (CH₂=CH₂) + HCl урвалаас ямар нэгдэл үүсэх вэ?",
+            "opts": [
+              "1,2-дихлорэтан",
+              "Хлорэтан (CH₃–CH₂Cl)"
+            ],
+            "correct": 1,
+            "explain": "Энд хоёр C ижил тул нэг л бүтээгдэхүүн."
+          },
+          {
+            "q": "Энэ урвал халах уу, нэгдэх урвал уу?",
+            "opts": [
+              "Халах урвал",
+              "Нэгдэх урвал"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбоо тасарч H ба Br нэмэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_14",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "14. [10.6.2.1 • Сонгох] Зураг дээр **этений (C₂H₄)** молекулын бүдүүвч байна. Энд нийт хэдэн **сигма (σ)** ба **пи (π)** холбоо байгааг тоолно уу.",
+        "svg": "<svg viewBox=\"0 0 220 100\" class=\"w-60 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"72\" y=\"55\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"bold\">C</text>\n                  <text x=\"132\" y=\"55\" fill=\"#f8fafc\" font-size=\"15\" font-weight=\"bold\">C</text>\n                  <line x1=\"88\" y1=\"47\" x2=\"128\" y2=\"47\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n                  <line x1=\"88\" y1=\"53\" x2=\"128\" y2=\"53\" stroke=\"#f43f5e\" stroke-width=\"2.5\"/>\n                  <line x1=\"70\" y1=\"40\" x2=\"45\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"32\" y=\"20\" fill=\"#fde047\" font-size=\"13\">H</text>\n                  <line x1=\"70\" y1=\"62\" x2=\"45\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"32\" y=\"90\" fill=\"#fde047\" font-size=\"13\">H</text>\n                  <line x1=\"145\" y1=\"40\" x2=\"170\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"174\" y=\"20\" fill=\"#fde047\" font-size=\"13\">H</text>\n                  <line x1=\"145\" y1=\"62\" x2=\"170\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <text x=\"174\" y=\"90\" fill=\"#fde047\" font-size=\"13\">H</text>\n                </svg>",
+        "options": [
+          "4 σ-холбоо ба 2 π-холбоо",
+          "2 σ-холбоо ба 4 π-холбоо",
+          "6 σ-холбоо ба 0 π-холбоо",
+          "5 σ-холбоо (4 C–H + 1 C–C) ба 1 π-холбоо"
+        ],
+        "correct": 3,
+        "explain": "Аливаа дан холбоо (4 C–H) нь σ, давхар холбооны нэг нь σ, нөгөө улаан нь π байна. Нийт 5 σ + 1 π = 6 холбоо.",
+        "inlineTheory": {
+          "title": "σ ба π тоолох дүрэм",
+          "content": "Дан холбоо = 1 σ.<br>Давхар холбоо = 1 σ + 1 π."
+        },
+        "remediation": [
+          {
+            "q": "Этан (C₂H₆)-д нийт хэдэн σ ба π холбоо байдаг вэ?",
+            "opts": [
+              "7 σ-холбоо (6 C–H + 1 C–C) ба 0 π-холбоо",
+              "6 σ ба 1 π"
+            ],
+            "correct": 0,
+            "explain": "Бүх холбоо дан тул π байхгүй."
+          },
+          {
+            "q": "Пропен (CH₂=CH–CH₃)-д хэдэн π-холбоо байх вэ?",
+            "opts": [
+              "2 π-холбоо",
+              "1 π-холбоо"
+            ],
+            "correct": 1,
+            "explain": "Ганц л давхар холбоотой."
+          },
+          {
+            "q": "Аль холбоо нь хоёр атомын цөмийг холбосон тэнхлэгийн дагуу шууд давхцаж үүсдэг вэ?",
+            "opts": [
+              "π (пи) холбоо",
+              "σ (сигма) холбоо — тиймээс илүү бат бөх"
+            ],
+            "correct": 1,
+            "explain": "Тэнхлэгийн дагуух давхцал."
+          },
+          {
+            "q": "Бромтой нэгдэх үед зураг дээрх аль өнгийн холбоо тасардаг вэ?",
+            "opts": [
+              "Улаан (π-холбоо)",
+              "Цэнхэр ба саарал σ-холбоо"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн π тасарна."
+          }
+        ]
+      },
+      {
+        "id": "II_15",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "15. [10.6.2.1 • Сонгох] Үйлдвэрт **хүнд мазутын (жишээ нь C₁₆H₃₄)** крекингийг явуулахад яагаад **катализатор** ашигладаг вэ?",
+        "options": [
+          "Мазутыг хөлдөөхийн тулд",
+          "Бага температур, бага даралтад урвалыг хурдасгаж, илүү чанартай (салбарласан, өндөр октантай) бензин гаргаж авахын тулд",
+          "Зөвхөн ус гаргахын тулд",
+          "Зардлыг нэмэгдүүлэх гэж"
+        ],
+        "correct": 1,
+        "explain": "Дулааны крекинг 700–800 °C шаарддаг бол каталитик крекинг (цеолит) ~450–500 °C-т илүү хурдан явагдаж, сайн бензин өгдөг.",
+        "inlineTheory": {
+          "title": "Каталитик крекинг",
+          "content": "Температур бууруулна (энерги хэмнэнэ) + Салбарласан изомер ихтэй сайн бензин гаргана."
+        },
+        "remediation": [
+          {
+            "q": "Катализатор урвалын эцэст өөрөө зарцуулагдаж алга болдог уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, урвалыг хурдасгаад хэвээр үлдэнэ"
+            ],
+            "correct": 1,
+            "explain": "Катализаторын үндсэн шинж."
+          },
+          {
+            "q": "C₁₆H₃₄ крекингээр C₈H₁₈ ба C₈H₁₆ үүсвэл C₈H₁₆ нь ямар ангид орох вэ?",
+            "opts": [
+              "Алкен (октен)",
+              "Алкан"
+            ],
+            "correct": 0,
+            "explain": "CₙH₂ₙ томьёотой."
+          },
+          {
+            "q": "Крекинг урвал нь экзотерм үү, эндотерм үү?",
+            "opts": [
+              "Эндотерм (холбоо таслахад дулаан шингээнэ)",
+              "Экзотерм"
+            ],
+            "correct": 0,
+            "explain": "Халааж задалдаг."
+          },
+          {
+            "q": "Шингэн алканыг усанд хийвэл уусах уу?",
+            "opts": [
+              "Бүрэн уусна",
+              "Үгүй, туйлгүй тул усан дээр хөвж үелэнэ"
+            ],
+            "correct": 1,
+            "explain": "Уснаас хөнгөн ба туйлгүй."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Физик шинж, Бромын ус & Этен гаргах арга",
+    "title": "III түвшин: Физикийн шинж чанарын зүй тогтол, Бромын усны урвал ба Этен гаргах арга",
+    "criteria": "Шалгуур (10.6.2.1-III): Бүтэц байгуулалд үндэслэн физикийн шинж чанарын зүй тогтлыг илрүүлэх; бромын устай урвалаар ялган таних; үйлдвэрт этаны крекинг, лабораторид этанолын дегидратациар этен гаргахыг тайлбарлах.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "1. [10.6.2.1 • Сонгох] Хоёр ширхэг таних тэмдэггүй шилэнд шингэн **Гексан (C₆H₁₄)** ба **Гексен (C₆H₁₂)** байна. Тэдгээрийг хэрхэн шууд ялган таних вэ?",
+        "options": [
+          "Гексан бромын усыг өнгөгүй болгоно",
+          "Хоёулан дээр нь улбар шар-хүрэн өнгийн БРОМЫН УС (Br₂(aq)) дусааж сэгсэрнэ: Гексен бромын усыг ӨНГӨГҮЙ болгоно, Гексан өнгө өөрчлөхгүй",
+          "Хоёуланг нь лакмусаар шалгана",
+          "Аль алинд нь ус нэмнэ"
+        ],
+        "correct": 1,
+        "explain": "Гексен нь C=C давхар холбоотой тул өрөөний температурт Br₂-той нэгдэх урвалд орж 1,2-дибромгексан үүсгэн хүрэн өнгийг арилгана. Гексан нь ханасан тул харанхуйд/өрөөний нөхцөлд Br₂-той урвалд орохгүй.",
+        "inlineTheory": {
+          "title": "Бромын усны чанарын урвал",
+          "content": "• <b>Алкен + Br₂(aq) (улбар-хүрэн)</b> → <b>ӨНГӨГҮЙ</b> ✅ (Нэгдэх урвал).<br>• <b>Алкан + Br₂(aq)</b> → Өнгө хэвээр ❌ (Урвал явагдахгүй)."
+        },
+        "remediation": [
+          {
+            "q": "Бромын ус (Br₂(aq)) анх ямар өнгөтэй байдаг вэ?",
+            "opts": [
+              "Цэнхэр өнгөтэй",
+              "Улбар шар - хүрэн өнгөтэй"
+            ],
+            "correct": 1,
+            "explain": "Ууссан бром хүрэн шар өнгө өгнө."
+          },
+          {
+            "q": "Яагаад гексен бромын усыг өнгөгүй болгодог вэ?",
+            "opts": [
+              "Бром ууршдаг тул",
+              "Чөлөөт Br₂ нь гексений давхар холбоотой нэгдэж өнгөгүй дибромгексан болдог тул"
+            ],
+            "correct": 1,
+            "explain": "Шинэ өнгөгүй бодис үүснэ."
+          },
+          {
+            "q": "Өөр ямар урвалжаар алкеныг алканаас ялгаж болох вэ?",
+            "opts": [
+              "Калийн перманганат (KMnO₄ — ягаан өнгө арилна)",
+              "Хлорт натрийн уусмал"
+            ],
+            "correct": 0,
+            "explain": "Байерийн сорил."
+          },
+          {
+            "q": "Хэрэв гексан + бромын усыг сэгсэрвэл ямар үе үүсэх вэ?",
+            "opts": [
+              "Хөөсөрнө",
+              "Дээд үе нь өнгөтэй/тунгалаг хоёр үе тусгаарлагдана (бром гександ уусаж хүрэн хэвээр үлдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "Химийн урвал явагдаагүй, зүгээр экстракц явагдана."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "2. [10.6.2.1 • Сонгох] Пентаны гурван изомер болох **Пентан (T_буц = 36 °C)**, **2-метилбутан (T_буц = 28 °C)**, **2,2-диметилпропан (T_буц = 9.5 °C)** бүгд яг ижил молийн масстай (72 г/моль). Яагаад салбарлалт ихсэх тусам буцлах температур БУУРДАГ вэ?",
+        "options": [
+          "Салбарласан алканд устөрөгчийн холбоо үүсдэг тул",
+          "Салбарласан молекул илүү хүнд байдаг тул",
+          "Салбарлалт ихсэхэд молекул бөмбөрцөг хэлбэртэй болж гадаргуугийн талбай багасдаг тул молекул хоорондын Ван-дер-Ваальсын таталцах хүч суларна",
+          "Салбарлахад ковалент холбоо тасардаг тул"
+        ],
+        "correct": 2,
+        "explain": "Шугаман пентан урт тул зэрэгцээ молекулууд олон цэгээр хүрэлцэж Ван-дер-Ваальсын хүч хүчтэй байдаг. 2,2-диметилпропан бөмбөг шиг хэлбэртэй тул хүрэлцэх гадаргуу бага, салгахад бага дулаан шаардана.",
+        "inlineTheory": {
+          "title": "Салбарлалт ба Буцлах цэг",
+          "content": "Ижил C тоотой үед: <b>Шугаман &gt; 1 салбар &gt; 2 салбар</b> (T_буц буурна). Учир нь гадаргуу багасч Ван-дер-Ваальсын хүч суларна!"
+        },
+        "remediation": [
+          {
+            "q": "Бутан (T_буц = -0.5 °C) ба 2-метилпропан (T_буц = -11.7 °C) хоёрын аль нь салбарласан бэ?",
+            "opts": [
+              "Бутан",
+              "2-метилпропан (тиймээс T_буц бага)"
+            ],
+            "correct": 1,
+            "explain": "Бага буцлах цэгтэй нь салбарласан."
+          },
+          {
+            "q": "Алкан ба Алкены молекулуудын хооронд ямар хүч үйлчилдэг вэ?",
+            "opts": [
+              "Сул Ван-дер-Ваальсын (Лондоны дисперсийн) хүч",
+              "Ионы холбоо"
+            ],
+            "correct": 0,
+            "explain": "Туйлгүй молекулууд тул."
+          },
+          {
+            "q": "Буцлах үед (шингэн → хий) ямар холбоо тасардаг вэ?",
+            "opts": [
+              "Молекул ХООРОНДЫН Ван-дер-Ваальсын хүч (C–C ба C–H ковалент холбоо ТАСРАХГҮЙ!)",
+              "C–C ковалент холбоо"
+            ],
+            "correct": 0,
+            "explain": "Физик үзэгдэлд молекул задрахгүй."
+          },
+          {
+            "q": "9.5 °C-т буцалдаг 2,2-диметилпропан нь 20 °C өрөөнд ямар төлөвт байх вэ?",
+            "opts": [
+              "Хийн төлөвт",
+              "Хатуу төлөвт"
+            ],
+            "correct": 0,
+            "explain": "20 °C > 9.5 °C тул аль хэдийн буцалж хий болсон."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "3. [10.6.2.1 • Сонгох] **Лабораторид этанолын дегидратациар этен гарган авах** туршилтын үед яагаад этен хийг **усаар түрж** хурааж авдаг ба мөн яагаад колбонд бага зэрэг **элс** эсвэл **буцалгах чулуу** хийдэг вэ?",
+        "options": [
+          "Этен усанд маш сайн уусдаг тул",
+          "Ус этентэй урвалд орж этанол үүсгэнэ",
+          "Зөвхөн өнгө өгөхийн тулд",
+          "Этен усанд маш муу уусдаг (туйлгүй) тул усаар түрж хураана; элс/буцалгах чулуу нь этанол-хүхрийн хүчлийн холимгийг гэнэт цацагдахаас сэргийлж жигд буцалгана"
+        ],
+        "correct": 3,
+        "explain": "Лабораторид C₂H₅OH + конц. H₂SO₄ (170 °C) халаахад этен хий гарна. C₂H₄-ийн молийн масс 28 (агаар ~29) тул агаараар түрэхэд холилддог, харин усанд уусдаггүй тул усаар түрэх нь хамгийн цэвэр арга юм!",
+        "inlineTheory": {
+          "title": "Лабораторийн этен гаргах угсралт",
+          "content": "1) Колбо: Этанол + конц. H₂SO₄ + элс (170 °C).<br>2) NaOH угаалгын шил (дайвар SO₂/CO₂-г шингээнэ).<br>3) Усаар түрж хураана (C₂H₄ усанд уусахгүй)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв халаах үед температур хэт өсөж конц. H₂SO₄ этанолыг нүүрсжүүлэн SO₂, CO₂ үүсгэвэл ямар уусмалаар дамжуулж цэвэрлэх вэ?",
+            "opts": [
+              "NaOH (шүлтийн) уусмалаар (хүчиллэг SO₂, CO₂-ыг барина)",
+              "Усаар"
+            ],
+            "correct": 0,
+            "explain": "NaOH + SO₂ → Na₂SO₃."
+          },
+          {
+            "q": "Лабораторид этанолыг конц. H₂SO₄ биш хатуу Al₂O₃ катализатор дээгүүр 350 °C-т нэвтрүүлж этен гаргаж болох уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, шилэн хөвөнд шингээсэн этанолын уурыг Al₂O₃-аар үлээлгэдэг"
+            ],
+            "correct": 1,
+            "explain": "Аюулгүй, хүчилгүй лабораторийн арга."
+          },
+          {
+            "q": "Этений молийн масс (28 г/моль) агаарынхаас (29 г/моль) ямар ялгаатай вэ?",
+            "opts": [
+              "Бараг тэнцүү тул агаарыг дээш эсвэл доош түрэхэд тохиромжгүй",
+              "5 дахин хүнд"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс усаар түрж хураана."
+          },
+          {
+            "q": "Яагаад гарах этенийг эхэлж галын дөлөнд шалгаж үзэхдээ болгоомжтой байх ёстой вэ?",
+            "opts": [
+              "Колбонд анх байсан агаартай холилдвол тэсрэх аюултай тул",
+              "Огт шатдаггүй тул"
+            ],
+            "correct": 0,
+            "explain": "Эхний хий агаартай холилдсон байдаг."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "4. [10.6.2.1 • Сонгох] **Үйлдвэрт этен гарган авах** үндсэн арга болох **этаны уурын крекинг** (C₂H₆ —(800°C, уур)→ C₂H₄ + H₂) ба лабораторийн аргын гол ялгаа юу вэ?",
+        "options": [
+          "Хоёр аргад яг ижил түүхий эд ордог",
+          "Үйлдвэрт хямд бөгөөд элбэг байгалийн хийн этан (эсвэл нафта)-ыг өндөр температурт (800 °C) ууртай хольж крекинглэн их хэмжээгээр гаргадаг; лабораторид үнэтэй этанолыг дегидратаци хийдэг",
+          "Этаны крекингээр ус үүсдэг",
+          "Үйлдвэрт этанол ашигладаг, лабораторид 800 °C зуух ашигладаг"
+        ],
+        "correct": 1,
+        "explain": "Этаны крекинг (C₂H₆ → C₂H₄ + H₂) нь үйлдвэрт сая сая тонн этен ба устөрөгч зэрэг гаргах хямд арга; харин лабораторид 800 °C байх боломжгүй тул этанолын дегидратацийг ашиглана.",
+        "inlineTheory": {
+          "title": "Үйлдвэр vs Лаборатори",
+          "content": "• <b>Үйлдвэр:</b> C₂H₆ → C₂H₄ + H₂ (800 °C, уурын крекинг, хямд).<br>• <b>Лаборатори:</b> C₂H₅OH → C₂H₄ + H₂O (170 °C, H₂SO₄ эсвэл Al₂O₃)."
+        },
+        "remediation": [
+          {
+            "q": "Этаны крекингээр (C₂H₆ → C₂H₄ + H₂) этенээс гадна ямар ашигтай хий үүсдэг вэ?",
+            "opts": [
+              "Хүчилтөрөгч (O₂)",
+              "Устөрөгч (H₂)"
+            ],
+            "correct": 1,
+            "explain": "Аммиак синтез болон түлшинд ашиглана."
+          },
+          {
+            "q": "Яагаад үйлдвэрт этанолоос этен гарган авах нь эдийн засгийн хувьд ашиггүй вэ?",
+            "opts": [
+              "Этанол нь нефть ба байгалийн хийн этанаас илүү үнэтэй тул",
+              "Урвал явагддаггүй тул"
+            ],
+            "correct": 0,
+            "explain": "Түүхий эдийн өртөг."
+          },
+          {
+            "q": "Этаны крекингт усны уур яагаад хольдог вэ?",
+            "opts": [
+              "Кокс (нүүрс) тогтохоос сэргийлж, урвалыг жигдрүүлэхийн тулд",
+              "Этаныг уусгах"
+            ],
+            "correct": 0,
+            "explain": "Steam cracking."
+          },
+          {
+            "q": "Хэрэв 1 моль C₂H₆ бүрэн крекингэд орвол нийт хэдэн моль хий үүсэх вэ?",
+            "opts": [
+              "2 моль хий (1 C₂H₄ + 1 H₂)",
+              "1 моль хий"
+            ],
+            "correct": 0,
+            "explain": "Молийн тоо 2 дахин өснө."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "5. [10.6.2.1 • Нөхөх] Нүүрстөрөгчийн тоо ба физикийн шинж чанарын зүй тогтлыг нөхнө үү.",
+        "segments": [
+          "1) Гомологи эгнээний дагуу CH₂ бүлгээр нэмэгдэх тусам молекул масс ба электроны тоо өсөж ",
+          {
+            "blankId": 0,
+            "options": [
+              "Ван-дер-Ваальсын хүч",
+              "ионы холбоо",
+              "устөрөгчийн холбоо"
+            ],
+            "correct": "Ван-дер-Ваальсын хүч"
+          },
+          " ихэсдэг тул буцлах температур ",
+          {
+            "blankId": 1,
+            "options": [
+              "өөрчлөгдөхгүй",
+              "өснө",
+              "буурна"
+            ],
+            "correct": "өснө"
+          },
+          ".<br>2) Ижил C тоотой алкен ба алкан хоёулаа туйлгүй тул усанд ",
+          {
+            "blankId": 2,
+            "options": [
+              "сайн уусдаг",
+              "уусдаггүй"
+            ],
+            "correct": "уусдаггүй"
+          },
+          "."
+        ],
+        "explain": "C тоо ↑ → молекул масс ↑ → Ван-дер-Ваальсын хүч ↑ → T_буц, нягт, зуурамтгай чанар ↑. Туйлгүй тул усанд уусахгүй.",
+        "inlineTheory": {
+          "title": "Гомологийн зүй тогтол",
+          "content": "C тоо ↑ ⇒ M ↑ ⇒ Дисперсийн хүч ↑ ⇒ T_буц ↑, T_хайлах ↑, Зуурамтгай ↑."
+        },
+        "remediation": [
+          {
+            "q": "Бутан (C₄H₁₀) ба Пентан (C₅H₁₂) хоёрын аль нь илүү өндөр температурт буцлах вэ?",
+            "opts": [
+              "Пентан (36 °C > -0.5 °C)",
+              "Бутан"
+            ],
+            "correct": 0,
+            "explain": "Пентан 5 C-тэй тул илүү хүчтэй таталцана."
+          },
+          {
+            "q": "Пропен (C₃H₆) ба Гексен (C₆H₁₂) хоёрын аль нь өрөөний температурт шингэн байх вэ?",
+            "opts": [
+              "Гексен (C₆H₁₂)",
+              "Пропен (хий)"
+            ],
+            "correct": 0,
+            "explain": "C₂–C₄ хий, C₅+ шингэн."
+          },
+          {
+            "q": "Алканууд бензин эсвэл тетрахлорметан (CCl₄) зэрэг органик уусгагчид уусах уу?",
+            "opts": [
+              "Тийм, ижилхэн туйлгүй тул сайн уусна",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Ижил нь ижлээ уусгана."
+          },
+          {
+            "q": "Шингэн алкануудын нягт (~0.65–0.78 г/см³) усныхаас (1 г/см³) ямар байдаг вэ?",
+            "opts": [
+              "Их тул живнэ",
+              "Бага тул усан дээр хөвнө"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс шатаж буй бензинийг усаар унтрааж болохгүй!"
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "6. [10.6.2.1 • Сонгох] Хоёр ширхэг адилхан өнгөгүй хийтэй баллон: нэгэнд нь **Этан (C₂H₆)**, нөгөөд нь **Этен (C₂H₄)** бий. Бромын устай урвалд оруулахад ажиглагдах үзэгдэл ба урвалын тэгшитгэл аль нь вэ?",
+        "options": [
+          "Этан бромын усыг өнгөгүй болгоно",
+          "Этен: CH₂=CH₂ + Br₂(aq) → CH₂Br–CH₂Br (улбар шар-хүрэн өнгө арилж өнгөгүй болно); Этан: урвал явагдахгүй (өнгө хэвээр)",
+          "Этен улаан тунадас үүсгэнэ",
+          "Аль нь ч өнгө өөрчлөхгүй"
+        ],
+        "correct": 1,
+        "explain": "Алкений чанарын урвал: Этен хийг бромын усаар нэвтрүүлэхэд Br₂ нэгдэж 1,2-дибромэтан үүсгэн уусмалыг өнгөгүй болгоно.",
+        "inlineTheory": {
+          "title": "Хийн холимог ялгах",
+          "content": "Этан + Этен холимгийг бромын усаар нэвтрүүлбэл этен шингээгдэж, цэвэр этан цааш гарна!"
+        },
+        "remediation": [
+          {
+            "q": "Үүссэн 1,2-дибромэтан нь өрөөний температурт ямар төлөвтэй, уснаас хүнд үү?",
+            "opts": [
+              "Өнгөгүй хүнд тосорхог шингэн (ёроолд тунана)",
+              "Хий"
+            ],
+            "correct": 0,
+            "explain": "2 Br атомтой тул ρ ≈ 2.18 г/см³."
+          },
+          {
+            "q": "Хэрэв хийн холимгийг KMnO₄-ийн уусмалаар нэвтрүүлбэл аль хий урвалд орох вэ?",
+            "opts": [
+              "Зөвхөн этан",
+              "Зөвхөн этен (ягаан өнгө арилна)"
+            ],
+            "correct": 1,
+            "explain": "KMnO₄ давхар холбоог исэлдүүлж диол болгоно."
+          },
+          {
+            "q": "Этаныг бромын уур дээр нарны хурц гэрэлд тавибал яах вэ?",
+            "opts": [
+              "Удаан халах урвал явагдаж HBr хий ялгарна (лакмус улайлгана!)",
+              "Нэгдэнэ"
+            ],
+            "correct": 0,
+            "explain": "Гэрэлтэй үед халах урвал явагдана."
+          },
+          {
+            "q": "Бромын усаар этен ба пропенийг хооронд нь ялгаж чадах уу?",
+            "opts": [
+              "Үгүй, хоёулаа алкен тул хоёулаа өнгөгүй болгоно",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн ханасан ба ханаагүйг ялгана."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "10.6.2.1",
+        "type": "match",
+        "text": "7. [10.6.2.1 • Харгалзуулах] Физик шинж чанар ба үүссэн шалтгааныг зөв холбоно уу.",
+        "pairs": [
+          {
+            "left": "Метан (-162 °C) < Бутан (-0.5 °C) < Октан (126 °C)",
+            "right": "C тоо өсөхөд Ван-дер-Ваальсын хүч өссөн"
+          },
+          {
+            "left": "Пентан (36 °C) > 2,2-диметилпропан (9.5 °C)",
+            "right": "Салбарлалт өсөхөд гадаргуу багассан"
+          },
+          {
+            "left": "Этен (-104 °C) ба Этан (-89 °C) буцлах цэг бага",
+            "right": "Жижиг туйлгүй молекул, сул таталцал"
+          },
+          {
+            "left": "Алкан ба алкен усанд уусахгүй",
+            "right": "Устай устөрөгчийн холбоо үүсгэж чадахгүй"
+          }
+        ],
+        "explain": "Физик шинж чанарын бүх өөрчлөлт нь молекул хоорондын хүч ба молекулын хэлбэртэй шууд холбоотой.",
+        "inlineTheory": {
+          "title": "Шалтгаан-үр дагавар",
+          "content": "1) C тоо → Дисперсийн хүч.<br>2) Салбарлалт → Гадаргуу.<br>3) Туйлгүй → Усанд уусахгүй."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад этанол (C₂H₅OH, 78 °C) нь этанаас (C₂H₆, -89 °C) хамаагүй өндөр температурт буцалдаг вэ?",
+            "opts": [
+              "Этанолд хүчтэй устөрөгчийн холбоо байдаг тул",
+              "Молийн масс бага тул"
+            ],
+            "correct": 0,
+            "explain": "–OH бүлэг устөрөгчийн холбоо үүсгэнэ."
+          },
+          {
+            "q": "2-метилпентан ба 2,2-диметилбутан хоёрын аль нь илүү өндөр T_буц-тай вэ?",
+            "opts": [
+              "2,2-диметилбутан",
+              "2-метилпентан (1 салбартай > 2 салбартай)"
+            ],
+            "correct": 1,
+            "explain": "Салбар цөөн байх тусам T_буц өндөр."
+          },
+          {
+            "q": "Өндөр температурт буцалдаг C₂₀H₄₂ (парафин) нь өрөөний температурт ямар төлөвт байх вэ?",
+            "opts": [
+              "Хий",
+              "Хатуу (лав)"
+            ],
+            "correct": 1,
+            "explain": "C₁₆+ нь хатуу."
+          },
+          {
+            "q": "Метан ба Этанолын аль нь усанд сайн уусах вэ?",
+            "opts": [
+              "Метан",
+              "Этанол (туйлт –OH бүлэгтэй)"
+            ],
+            "correct": 1,
+            "explain": "Туйлт ба устөрөгчийн холбоо."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "8. [10.6.2.1 • Сонгох] Зураг дээрх **Лабораторид этанолоос этен гарган авах** төхөөрөмжийн A, B, C хэсгүүдийг зөв тодорхойлно уу.",
+        "svg": "<svg viewBox=\"0 0 280 105\" class=\"w-72 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"20\" y=\"55\" width=\"42\" height=\"32\" rx=\"6\" fill=\"#451a03\" stroke=\"#f97316\" stroke-width=\"2\"/>\n                  <text x=\"41\" y=\"75\" text-anchor=\"middle\" fill=\"#fdba74\" font-size=\"9\" font-weight=\"bold\">A (170°C)</text>\n                  <path d=\"M41 55 L41 30 L110 30 L110 68\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/>\n                  <rect x=\"92\" y=\"48\" width=\"38\" height=\"40\" rx=\"4\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"111\" y=\"82\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"8\" font-weight=\"bold\">B (NaOH)</text>\n                  <path d=\"M118 48 L118 25 L200 25 L200 78\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/>\n                  <rect x=\"175\" y=\"50\" width=\"70\" height=\"42\" rx=\"4\" fill=\"#0284c7\" opacity=\"0.35\" stroke=\"#38bdf8\"/>\n                  <rect x=\"195\" y=\"32\" width=\"28\" height=\"44\" rx=\"3\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n                  <text x=\"209\" y=\"52\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"9\" font-weight=\"bold\">C</text>\n                </svg>",
+        "options": [
+          "A = Этанол + конц. H₂SO₄ + элс;  B = NaOH уусмал (SO₂/CO₂ шингээгч);  C = Усаар түрж хурааж буй этен хий",
+          "A = Метан;  B = Бромын ус;  C = Устөрөгч",
+          "A = Этан + ус;  B = Хүчил;  C = Хүчилтөрөгч",
+          "A = Битум;  B = Бензин;  C = Керосин"
+        ],
+        "correct": 0,
+        "explain": "A колбонд этанолыг конц. H₂SO₄-тэй 170 °C халаана. B шилэнд дайвар хүчиллэг хий (SO₂, CO₂)-г NaOH-оор цэвэрлэнэ. C саванд цэвэр этенийг усаар түрж цуглуулна.",
+        "inlineTheory": {
+          "title": "Туршилтын хэсгүүд",
+          "content": "Колбо (C₂H₅OH + H₂SO₄) → NaOH шүүлтүүр → Усан ванн (C₂H₄ хураах)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв B саванд NaOH биш зөвхөн бромын ус хийвэл этен C сав руу очих уу?",
+            "opts": [
+              "Үгүй, этен бүгд бромын устай урвалд орж шингээгдэнэ!",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Бромын ус этенийг барьж авна."
+          },
+          {
+            "q": "Урвалын төгсгөлд галаа унтраахаасаа өмнө усанд дүрсэн хий дамжуулах хоолойг яагаад заавал сугалж авдаг вэ?",
+            "opts": [
+              "Колбо хөрөх үед даралт буурч хүйтэн ус буцаж сорогдон колбо хагарахаас сэргийлэх",
+              "Хийг хурдасгах"
+            ],
+            "correct": 0,
+            "explain": "Аюулгүй ажиллагааны чухал дүрэм!"
+          },
+          {
+            "q": "Хэрэв температур 170 °C биш 140 °C байвал этанолоос этений оронд юу үүсдэг вэ?",
+            "opts": [
+              "Метан",
+              "Диэтилийн эфир (C₂H₅–O–C₂H₅)"
+            ],
+            "correct": 1,
+            "explain": "140 °C: молекул хоорондын дегидратаци."
+          },
+          {
+            "q": "Хурааж авсан C савтай хийг шүдэнзээр асаавал ямар дөлөөр шатах вэ?",
+            "opts": [
+              "Шатдаггүй",
+              "Гэрэлтсэн шаргал дөлөөр (C₂H₄ + 3O₂ → 2CO₂ + 2H₂O)"
+            ],
+            "correct": 1,
+            "explain": "Метанаас илүү тод гэрэлтэй дөлтэй."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "9. [10.6.2.1 • Сонгох] Ижил C атомын тоотой **Бутан (C₄H₁₀, T_буц = -0.5 °C)** ба **Бут-1-ен (C₄H₈, T_буц = -6.3 °C)** хоёрын буцлах цэг яагаад ойролцоо боловч бутан бага зэрэг өндөр байдаг вэ?",
+        "options": [
+          "Бут-1-ен хатуу бодис тул",
+          "Бут-1-ен усанд уусдаг тул",
+          "Тэдгээрийн молекул масс ба хэмжээ маш ойролцоо (58 ба 56 г/моль), гэхдээ бутан 2 электрон/2 H-аар илүү тул Ван-дер-Ваальсын хүч нь өчүүхэн илүү",
+          "Бутан ионы холбоотой тул"
+        ],
+        "correct": 2,
+        "explain": "C₄H₁₀ (M=58) ба C₄H₈ (M=56) хоёулаа туйлгүй. Бутан нь арай илүү электрон ба масстай учраас Ван-дер-Ваальсын хүч нь яльгүй хүчтэй (-0.5 °C > -6.3 °C).",
+        "inlineTheory": {
+          "title": "Алкан vs Алкены T_буц",
+          "content": "Ижил C тоонд алкан ба алкены T_буц маш ойролцоо; ихэвчлэн <b>Алкан &ge; Алкен</b> (электроны тоо +2 тул)."
+        },
+        "remediation": [
+          {
+            "q": "Гексан (C₆H₁₄, 69 °C) ба Гекс-1-ен (C₆H₁₂, 63 °C) хоёрын аль нь 65 °C-т буцалж дууссан байх вэ?",
+            "opts": [
+              "Гекс-1-ен (63 °C < 65 °C)",
+              "Гексан"
+            ],
+            "correct": 0,
+            "explain": "63 °C-т буцална."
+          },
+          {
+            "q": "Бутан ба Бут-1-ен өрөөний температурт (25 °C) ямар төлөвт орших вэ?",
+            "opts": [
+              "Хоёулаа хий (-0.5 °C ба -6.3 °C < 25 °C)",
+              "Шингэн"
+            ],
+            "correct": 0,
+            "explain": "C₁–C₄ алкан, алкен хий байна."
+          },
+          {
+            "q": "Эдгээрийг буцлах цэгээр нь нэрлэж ялгах амар уу эсвэл бромын усаар ялгах амар уу?",
+            "opts": [
+              "Буцлах цэг ойролцоо тул нэрэхэд амар",
+              "Бромын усаар ялгах нь маш амархан"
+            ],
+            "correct": 1,
+            "explain": "Химийн чанарын урвал хурдан бөгөөд тодорхой."
+          },
+          {
+            "q": "Өвлийн хүйтэнд (-10 °C) гадаа бутантай баллон асах уу?",
+            "opts": [
+              "Хэцүү, учир нь -10 °C < -0.5 °C тул бутан шингэн хэвээр ууршихгүй (пропан -42 °C хэрэгтэй!)",
+              "Асна"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс өвөл пропан ихтэй хий хэрэглэнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "10. [10.6.2.1 • Нөхөх] Этен гарган авах хоёр аргыг харьцуулан нөхнө үү.",
+        "segments": [
+          "1) Үйлдвэрт байгалийн хийн этанаас гаргах урвал: C₂H₆ —(800°C)→ C₂H₄ + ",
+          {
+            "blankId": 0,
+            "options": [
+              "H₂O",
+              "O₂",
+              "H₂"
+            ],
+            "correct": "H₂"
+          },
+          " (үүнийг ",
+          {
+            "blankId": 1,
+            "options": [
+              "шатах",
+              "дегидратаци",
+              "крекинг / дегидрогенжих"
+            ],
+            "correct": "крекинг / дегидрогенжих"
+          },
+          " гэнэ).<br>2) Лабораторид этанолоос гаргах урвал: C₂H₅OH —(H₂SO₄, 170°C)→ C₂H₄ + ",
+          {
+            "blankId": 2,
+            "options": [
+              "CO₂",
+              "H₂O",
+              "H₂"
+            ],
+            "correct": "H₂O"
+          },
+          "."
+        ],
+        "explain": "Үйлдвэр: этан → этен + H₂ (крекинг). Лаборатори: этанол → этен + H₂O (дегидратаци).",
+        "inlineTheory": {
+          "title": "Этен гаргах 2 зам",
+          "content": "Этан (−H₂) → Этен ← (−H₂O) Этанол."
+        },
+        "remediation": [
+          {
+            "q": "Этанаас этен болоход ямар молекул салсан бэ?",
+            "opts": [
+              "H₂ (устөрөгч)",
+              "H₂O"
+            ],
+            "correct": 0,
+            "explain": "C₂H₆ − H₂ = C₂H₄."
+          },
+          {
+            "q": "Этанолоос этен болоход ямар молекул салсан бэ?",
+            "opts": [
+              "H₂",
+              "H₂O (ус)"
+            ],
+            "correct": 1,
+            "explain": "C₂H₆O − H₂O = C₂H₄."
+          },
+          {
+            "q": "Лабораторид гаргасан этенийг бромын устай хуруу шил рүү үлээлгэвэл юу болох вэ?",
+            "opts": [
+              "Улаан болно",
+              "Бромын ус өнгөгүй болно"
+            ],
+            "correct": 1,
+            "explain": "Этен үүссэний баталгаа."
+          },
+          {
+            "q": "Аль арга нь полиэтилен үйлдвэрлэдэг том завод дээр ашиглагддаг вэ?",
+            "opts": [
+              "Үйлдвэрийн этан/нафта крекинг",
+              "Шилэн колбонд этанол халаах"
+            ],
+            "correct": 0,
+            "explain": "Аж үйлдвэрийн масштаб."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "11. [10.6.2.1 • Сонгох] Дараах 4 нэгдлийг **буцлах температур ӨСӨХ дарааллаар** зөв эрэмбэлнэ үү: **(1) Пропан, (2) Метан, (3) 2-метилпропан, (4) Бутан**.",
+        "options": [
+          "Метан < Бутан < Пропан < 2-метилпропан",
+          "Метан (-162 °C) < Пропан (-42 °C) < 2-метилпропан (-11.7 °C) < Бутан (-0.5 °C)",
+          "Пропан < Метан < Бутан < 2-метилпропан",
+          "Бутан < 2-метилпропан < Пропан < Метан"
+        ],
+        "correct": 1,
+        "explain": "C тоо өсөхөд (1 < 3 < 4) буцлах цэг өснө. C=4 дээр салбарласан 2-метилпропан нь шугаман бутанаас бага буцлах цэгтэй.",
+        "inlineTheory": {
+          "title": "Эрэмбэлэх давхар дүрэм",
+          "content": "1) Эхлээд C тоогоор ялга (C₁ < C₃ < C₄).<br>2) Ижил C тоонд салбарласан < шугаман."
+        },
+        "remediation": [
+          {
+            "q": "Метан ба Пропан хоёрын аль нь бага температурт буцлах вэ?",
+            "opts": [
+              "Метан (-162 °C)",
+              "Пропан (-42 °C)"
+            ],
+            "correct": 0,
+            "explain": "1 C < 3 C."
+          },
+          {
+            "q": "Бутан ба 2-метилпропан хоёрын аль нь өндөр буцлах цэгтэй вэ?",
+            "opts": [
+              "Бутан (шугаман тул)",
+              "2-метилпропан"
+            ],
+            "correct": 0,
+            "explain": "Шугаман > салбарласан."
+          },
+          {
+            "q": "Ахуйн хийн баллонд яагаад метан биш пропан-бутан хийдэг вэ?",
+            "opts": [
+              "Пропан-бутан бага даралтад ч шингэрдэг, харин метан өрөөний t°-д шингэрэхгүй тул",
+              "Метан шатдаггүй тул"
+            ],
+            "correct": 0,
+            "explain": "Шингэрүүлэхэд хялбар."
+          },
+          {
+            "q": "Энэ 4 хий бүгд өрөөний температурт ямар өнгөтэй вэ?",
+            "opts": [
+              "Өнгөгүй хий",
+              "Шар хий"
+            ],
+            "correct": 0,
+            "explain": "Алканууд өнгөгүй."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "12. [10.6.2.1 • Сонгох] **Цис-бут-2-ен** ба **Транс-бут-2-ен** гэсэн геометрийн (огторгуйн) изомер яагаад этен дээр биш харин **бут-2-ен** дээр үүсдэг вэ?",
+        "options": [
+          "Зөвхөн бутанд үүснэ",
+          "Этен 4 C-тэй тул",
+          "C=C давхар холбоо эргэлдэж чадахгүй бөгөөд давхар холбоотой хоёр нүүрстөрөгч тус бүр хоёр өөр бүлэгтэй (–H ба –CH₃) холбогдсон тул",
+          "Бут-2-ен дан холбоотой тул"
+        ],
+        "correct": 2,
+        "explain": "Цис/транс изомерийн 2 нөхцөл: (1) C=C эргэлдэхгүй байх, (2) давхар холбооны C бүр 2 ЯЛГААТАЙ бүлэгтэй байх. Бут-1-ен дээр C1 нь 2 ижил H-тэй тул цис/транс үүсэхгүй!",
+        "inlineTheory": {
+          "title": "Цис / Транс нөхцөл",
+          "content": "• <b>Цис:</b> Хоёр –CH₃ нэг талд.<br>• <b>Транс:</b> Хоёр –CH₃ эсрэг талд.<br>Этен ба Бут-1-ен-д үүсэхгүй (ижил 2 H-тай тул)."
+        },
+        "remediation": [
+          {
+            "q": "Пропен (CH₂=CH–CH₃)-д цис/транс изомер байгаа юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, учир нь эхний C дээр 2 ижил H байгаа тул"
+            ],
+            "correct": 1,
+            "explain": "Эргүүлж тавихад яг адилхан болно."
+          },
+          {
+            "q": "2-метилпропенд (CH₂=C(CH₃)₂) цис/транс изомер бий юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй (C1 нь хоёр H-тэй, C2 нь хоёр CH₃-тай)"
+            ],
+            "correct": 1,
+            "explain": "Ижил бүлэгтэй тул үгүй."
+          },
+          {
+            "q": "Цис-бут-2-ен (+3.7 °C) ба транс-бут-2-ен (+0.9 °C) хоёр бромын усыг хоёулаа өнгөгүй болгох уу?",
+            "opts": [
+              "Тийм, хоёулаа C=C холбоотой",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Химийн шинж нь адил."
+          },
+          {
+            "q": "Аль изомер нь хоёр CH₃ бүлгийг нэг талд нь агуулдаг вэ?",
+            "opts": [
+              "Цис-бут-2-ен",
+              "Транс-бут-2-ен"
+            ],
+            "correct": 0,
+            "explain": "Цис = нэг талд, транс = хөндлөн эсрэг талд."
+          }
+        ]
+      },
+      {
+        "id": "III_13",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "13. [10.6.2.1 • Сонгох] Алкеныг **пропан** (алкан)-аас ялгах туршилтад **усан бус шингэн бром (цэвэр Br₂)** биш **бромын ус (Br₂-ийн усан уусмал)** хэрэглэх нь ямар давуу талтай вэ?",
+        "options": [
+          "Цэвэр бром алкентэй урвалд ордоггүй",
+          "Цэвэр бром маш идэмхий, хортой, дэгдэмхий шингэн тул шингэлсэн бромын ус аюулгүй бөгөөд өнгөний өөрчлөлтийг тод ажиглахад хялбар",
+          "Бромын ус өнгөгүй байдаг",
+          "Бромын ус илүү их утаа гаргадаг"
+        ],
+        "correct": 1,
+        "explain": "Лабораторийн аюулгүй ажиллагаа: Цэвэр шингэн бром арьсыг түлж хортой уур гаргадаг бол шингэрүүлсэн бромын ус (улбар шар) нь аюул багатай бөгөөд өнгө арилахыг тод харуулдаг.",
+        "inlineTheory": {
+          "title": "Бромын усны сорил",
+          "content": "Аюулгүй, мэдрэг, 100% ялгах урвал."
+        },
+        "remediation": [
+          {
+            "q": "Бромын усны урвал явагдахад гэрэл (hν) заавал хэрэгтэй юу?",
+            "opts": [
+              "Үгүй, харанхуйд ч агшин зуур явагдана",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Алкены π-холбоо шууд урвалд орно."
+          },
+          {
+            "q": "Хэрэв туршилтад этанол болон бромын усыг холивол өнгөгүй болох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй (этанол давхар холбоогүй тул)"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн C=C эсвэл C≡C."
+          },
+          {
+            "q": "Устөрөгч (H₂) хий бромын усыг өнгөгүй болгох уу?",
+            "opts": [
+              "Шууд болгоно",
+              "Өрөөний температурт үгүй"
+            ],
+            "correct": 1,
+            "explain": "Катализаторгүй урвалд орохгүй."
+          },
+          {
+            "q": "Бензин (голдуу алкан) ба крекингийн бензин (алкен агуулсан) хоёрыг бромын усаар ялгаж болох уу?",
+            "opts": [
+              "Тийм, крекингийн бензин бромын усыг өнгөгүй болгоно",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Маш сайн практик арга."
+          }
+        ]
+      },
+      {
+        "id": "III_14",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "14. [10.6.2.1 • Нөхөх] Чанарын урвалын хүснэгтийг нөхнө үү.",
+        "segments": [
+          "1) Шингэн гександ бромын ус хийхэд: ",
+          {
+            "blankId": 0,
+            "options": [
+              "өнгөгүй болно",
+              "хар тунадас бууна",
+              "өнгө арилахгүй (улбар-хүрэн хэвээр)"
+            ],
+            "correct": "өнгө арилахгүй (улбар-хүрэн хэвээр)"
+          },
+          ".<br>2) Шингэн гексенд бромын ус хийхэд: ",
+          {
+            "blankId": 1,
+            "options": [
+              "цэнхэр болно",
+              "өнгө хэвээр үлдэнэ",
+              "өнгөгүй болно"
+            ],
+            "correct": "өнгөгүй болно"
+          },
+          ".<br>3) Учир нь гексенд ",
+          {
+            "blankId": 2,
+            "options": [
+              "C=C давхар холбоо",
+              "C–C дан холбоо",
+              "–OH бүлэг"
+            ],
+            "correct": "C=C давхар холбоо"
+          },
+          " бий."
+        ],
+        "explain": "Гексан (ханасан) → өнгө арилахгүй. Гексен (C=C) → бромын усыг өнгөгүй болгоно.",
+        "inlineTheory": {
+          "title": "Дүгнэлт",
+          "content": "C=C байгаа эсэхийг Br₂(aq)-аар шалгана."
+        },
+        "remediation": [
+          {
+            "q": "Циклогексан (C₆H₁₂, бүх холбоо дан цагираг) бромын усыг өнгөгүй болгох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй! Хэдийгээр C₆H₁₂ томьёотой ч давхар холбоогүй тул"
+            ],
+            "correct": 1,
+            "explain": "Гол шинж нь C=C давхар холбоо байх эсэх!"
+          },
+          {
+            "q": "Хэрэв үл мэдэгдэх шингэн бромын усыг өнгөгүй болгосон бол тэр юу байж болох вэ?",
+            "opts": [
+              "Ханасан алкан",
+              "Ханаагүй нүүрсустөрөгч (жишээ нь алкен)"
+            ],
+            "correct": 1,
+            "explain": "Ханаагүй холбоотой."
+          },
+          {
+            "q": "Бромын усаар ялгахад гарах 1,2-дибромгексан нь аль ангийн бодис вэ?",
+            "opts": [
+              "Алкен",
+              "Галогеналкан"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбоо арилж дан холбоо болсон."
+          },
+          {
+            "q": "Пропаныг гэрэлд хлоржуулбал урвал хэр хурдан явагдах вэ?",
+            "opts": [
+              "Мөсөнд ч явагдана",
+              "Гэрлийн үйлчлэлээр явагдана, харин харанхуйд огт явахгүй"
+            ],
+            "correct": 1,
+            "explain": "Гэрэл шаардлагатай."
+          }
+        ]
+      },
+      {
+        "id": "III_15",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "15. [10.6.2.1 • Сонгох] Декан ($\text{C}_{10}\text{H}_{22}$) ба Метан ($\text{CH}_4$)-ы шатах ба физикийн шинжийг харьцуулахад аль нь **ҮНЭН** бэ?",
+        "options": [
+          "Декан (174 °C) шингэн төлөвтэй, их хөөтэй дөлөөр шатна; Метан (-162 °C) хийн төлөвтэй, цэвэр цэнхэр дөлөөр шатна",
+          "Декан хий, метан шингэн",
+          "Декан усанд бүрэн уусна",
+          "Метан деканаас өндөр температурт буцална"
+        ],
+        "correct": 0,
+        "explain": "C₁₀H₂₂ нь урт гинжтэй тул Ван-дер-Ваальсын хүч их → 174 °C-т буцлах шингэн бөгөөд С-ийн агуулга их тул бүрэн бус шаталт/хөө үүсгэх хандлагатай.",
+        "inlineTheory": {
+          "title": "Метан vs Декан",
+          "content": "C₁ (хий, -162 °C, цэнхэр дөл) vs C₁₀ (шингэн, 174 °C, шаргал дөл)."
+        },
+        "remediation": [
+          {
+            "q": "174 °C-т буцалдаг декан 25 °C-т ямар төлөвт байх вэ?",
+            "opts": [
+              "Шингэн",
+              "Хий"
+            ],
+            "correct": 0,
+            "explain": "25 °C < 174 °C."
+          },
+          {
+            "q": "Деканы утаа яагаад метанаас их байдаг вэ?",
+            "opts": [
+              "Хүхэр ихтэй тул",
+              "10 C шатахад 15.5 O₂ хэрэгтэй тул агаарт хүчилтөрөгч дутагдаж хөө үүсдэг"
+            ],
+            "correct": 1,
+            "explain": "Их O₂ шаардана."
+          },
+          {
+            "q": "Декан ба Усыг холивол аль нь дээрээ хөвөх вэ?",
+            "opts": [
+              "Декан (ρ ≈ 0.73 < 1.0 г/см³)",
+              "Ус"
+            ],
+            "correct": 0,
+            "explain": "Декан хөнгөн."
+          },
+          {
+            "q": "Деканыг крекинг хийвэл 2 моль жижиг молекул үүсэж болох уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, жишээ нь октан + этен"
+            ],
+            "correct": 1,
+            "explain": "C₁₀H₂₂ → C₈H₁₈ + C₂H₄."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Шинж чанар таамаглах & Стехиометрийн тооцоо",
+    "title": "IV түвшин: Физикийн шинж чанар таамаглах ба Стехиометр, Гарц, Цэвэршлийн бодлогууд",
+    "criteria": "Шалгуур (10.6.2.1-IV): Гомологийн зүй тогтлоор физикийн шинж чанарыг таамаглах; стехиометрийн тооцоо, бүтээгдэхүүний гарц, цэвэршлийн зэрэгтэй холбоотой тооцоот бодлого бодох.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "1. [10.6.2.1 • Сонгох] Хүснэгтэд шугаман алкануудын буцлах цэг өгөгджээ: **Пентан (C₅) = 36 °C**, **Гексан (C₆) = 69 °C**, **Октан (C₈) = 126 °C**. Зүй тогтолд үндэслэн **Гептан (C₇H₁₆)**-ы буцлах цэг ба **25 °C**-т орших төлөвийг таамаглана уу.",
+        "options": [
+          "~160 °C орчим, хатуу төлөвтэй",
+          "~50 °C орчим, хийн төлөвтэй",
+          "~98 °C орчим, шингэн төлөвтэй",
+          "~20 °C орчим, хийн төлөвтэй"
+        ],
+        "correct": 2,
+        "explain": "69 °C ба 126 °C-ийн дунд: (69 + 126)/2 = 97.5 °C (бодит утга 98.4 °C!). 25 °C < 98 °C тул шингэн байна.",
+        "inlineTheory": {
+          "title": "Гомологийн интерполяци",
+          "content": "Нэг CH₂ нэмэгдэхэд T_буц дунджаар +25–30 °C өсдөг. C₆ (69) → C₇ (~98) → C₈ (126)."
+        },
+        "remediation": [
+          {
+            "q": "Тэгвэл Нонан (C₉H₂₀)-ы буцлах цэг ойролцоогоор хэд орчим байх вэ?",
+            "opts": [
+              "~150–155 °C (126 + ~25 °C)",
+              "~110 °C"
+            ],
+            "correct": 0,
+            "explain": "Бодит утга 151 °C."
+          },
+          {
+            "q": "Хэрэв гексан 69 °C-т буцалдаг бол гексаны салбарласан изомер 2,2-диметилбутаны T_буц ямар байх ёстой вэ?",
+            "opts": [
+              "69 °C-аас БАГА (~50 °C)",
+              "69 °C-аас ИХ (~90 °C)"
+            ],
+            "correct": 0,
+            "explain": "Салбарлалт T_буц-ыг бууруулна (бодит 49.7 °C)."
+          },
+          {
+            "q": "Эйкозан (C₂₀H₄₂)-ы хайлах цэг ~37 °C бол 20 °C өрөөнд ямар төлөвт байх вэ?",
+            "opts": [
+              "Хатуу (лав хэлбэртэй)",
+              "Шингэн"
+            ],
+            "correct": 0,
+            "explain": "20 °C < 37 °C тул хайлаагүй хатуу байна."
+          },
+          {
+            "q": "C₅-аас C₈ хүртэл нягт хэрхэн өөрчлөгдөх вэ?",
+            "opts": [
+              "Огцом буурна",
+              "Аажмаар өснө (0.63 → 0.70 г/см³), гэхдээ 1.0-ээс бага хэвээр"
+            ],
+            "correct": 1,
+            "explain": "Уртсах тусам нягт бага зэрэг өснө."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "2. [10.6.2.1 • Сонгох] **92 г цэвэр этанол (C₂H₅OH, M = 46 г/моль)**-ыг концентрат хүхрийн хүчлээр дегидратаци хийхэд **80% гарцтайгаар** хэдэн литр этен (C₂H₄, х.н. V_m = 22.4 л/моль) гарган авах вэ?",
+        "options": [
+          "17.92 л этен",
+          "35.84 л этен",
+          "22.4 л этен",
+          "44.8 л этен"
+        ],
+        "correct": 1,
+        "explain": "n(этанол) = 92 / 46 = 2 моль. Онолын этен = 2 моль (2 × 22.4 = 44.8 л). Бодит 80% гарцтай эзэлхүүн = 44.8 × 0.80 = 35.84 л.",
+        "inlineTheory": {
+          "title": "Гарцын тооцоо",
+          "content": "1) n(эх бодис) = m / M.<br>2) Онолын V = n × 22.4.<br>3) Бодит V = V(онол) × (η / 100)."
+        },
+        "remediation": [
+          {
+            "q": "92 г этанол нь хэдэн моль болох вэ? (M = 46 г/моль)",
+            "opts": [
+              "2.0 моль",
+              "1.0 моль"
+            ],
+            "correct": 0,
+            "explain": "92 / 46 = 2."
+          },
+          {
+            "q": "100% гарцтай байсан бол 2 моль этен х.н.-д хэдэн литр эзлэх вэ?",
+            "opts": [
+              "44.8 л",
+              "22.4 л"
+            ],
+            "correct": 0,
+            "explain": "2 × 22.4 = 44.8 л."
+          },
+          {
+            "q": "Бодит гарц 80% гэдэг нь онолын утгыг хэдээр үржүүлнэ гэсэн үг вэ?",
+            "opts": [
+              "0.80-аар",
+              "1.25-аар"
+            ],
+            "correct": 0,
+            "explain": "Бодит үр дүн онолынхоос бага."
+          },
+          {
+            "q": "Яагаад бодит туршилтад гарц 100% хүрдэггүй вэ?",
+            "opts": [
+              "H₂SO₄ уусдаг тул",
+              "Гаж урвал (эфир үүсэх, нүүрсжих) болон алдагдал гардаг тул"
+            ],
+            "correct": 1,
+            "explain": "Бодит нөхцөлийн алдагдал."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "3. [10.6.2.1 • Сонгох] Холимогт байгаа **100 г техникийн этанол (цэвэршил 92%)**-ыг дегидратацид оруулж **75% гарцтай** этен гарган авсан бол хэдэн грамм этен (M = 28 г/моль) үүссэн бэ?",
+        "options": [
+          "21 г этен",
+          "42 г этен",
+          "28 г этен",
+          "56 г этен"
+        ],
+        "correct": 1,
+        "explain": "Цэвэр этанол = 100 × 0.92 = 92 г = 2 моль. Онолын этен = 2 × 28 = 56 г. Бодит (75% гарц) = 56 × 0.75 = 42 г.",
+        "inlineTheory": {
+          "title": "Цэвэршил + Гарц",
+          "content": "m(цэвэр) = m(холимог) × w → n → m(онол) → m(бодит) = m(онол) × η."
+        },
+        "remediation": [
+          {
+            "q": "100 г техникийн этанолын 92% нь цэвэр бол хэдэн грамм цэвэр этанол байгаа вэ?",
+            "opts": [
+              "8 г",
+              "92 г"
+            ],
+            "correct": 1,
+            "explain": "100 × 0.92 = 92 г."
+          },
+          {
+            "q": "2 моль этен (M = 28 г/моль)-ий онолын масс хэдэн грамм вэ?",
+            "opts": [
+              "28 г",
+              "56 г"
+            ],
+            "correct": 1,
+            "explain": "2 × 28 = 56 г."
+          },
+          {
+            "q": "56 г-ийн 75% (3/4) нь хэд вэ?",
+            "opts": [
+              "48 г",
+              "42 г"
+            ],
+            "correct": 1,
+            "explain": "56 × 0.75 = 42 г."
+          },
+          {
+            "q": "Техникийн этанолд үлдсэн 8% хольц нь ихэвчлэн юу байдаг вэ?",
+            "opts": [
+              "Бензин",
+              "Ус (92% спирт)"
+            ],
+            "correct": 1,
+            "explain": "Усан спиртийн холимог."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "4. [10.6.2.1 • Сонгох] **Этан ба Этений 10 л (х.н.) хийн холимгийг** илүүдэл бромын усаар нэвтрүүлэхэд шилний жин **5.6 г-аар нэмэгдэв** (этен M = 28 г/моль шингээгдсэн). Анхны холимог дахь **этений эзэлхүүний хувь (%)** хэд байсан бэ?",
+        "options": [
+          "56.0% этен",
+          "44.8% этен (4.48 л этен)",
+          "50.0% этен",
+          "22.4% этен"
+        ],
+        "correct": 1,
+        "explain": "Шингээгдсэн масс = этений масс = 5.6 г. n(C₂H₄) = 5.6 / 28 = 0.2 моль. V(C₂H₄) = 0.2 × 22.4 = 4.48 л. Эзэлхүүний хувь = (4.48 / 10) × 100% = 44.8%.",
+        "inlineTheory": {
+          "title": "Жингийн өсөлтөөр холимог олох",
+          "content": "Бромын ус зөвхөн <b>алкеныг</b> барина! Δm = m(алкен) ⇒ n = Δm / M ⇒ V = n × 22.4."
+        },
+        "remediation": [
+          {
+            "q": "Бромын усны шилний масс 5.6 г-аар нэмэгдсэн нь ямар хий шингэснийх вэ?",
+            "opts": [
+              "Этан (C₂H₆)",
+              "Этен (C₂H₄)"
+            ],
+            "correct": 1,
+            "explain": "Этан бромын усаар шууд гараад явна."
+          },
+          {
+            "q": "5.6 г этен (M = 28 г/моль) хэдэн моль болох вэ?",
+            "opts": [
+              "0.5 моль",
+              "0.2 моль"
+            ],
+            "correct": 1,
+            "explain": "5.6 / 28 = 0.2."
+          },
+          {
+            "q": "0.2 моль хий х.н.-д хэдэн литр эзлэх вэ?",
+            "opts": [
+              "4.48 л",
+              "2.24 л"
+            ],
+            "correct": 0,
+            "explain": "0.2 × 22.4 = 4.48 л."
+          },
+          {
+            "q": "Тэгвэл холимогт үлдсэн этаны эзэлхүүний хувь хэд вэ?",
+            "opts": [
+              "55.2% (5.52 л)",
+              "44.8%"
+            ],
+            "correct": 0,
+            "explain": "100% − 44.8% = 55.2%."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "5. [10.6.2.1 • Сонгох] **4.2 г алкен** нь **16 г бромтой (Br₂, M = 160 г/моль)** бүрэн нэгдэж дибромалкан үүсгэв. Энэ ямар алкен байсан бэ?",
+        "options": [
+          "Этен (C₂H₄, M = 28 г/моль)",
+          "Пропен (C₃H₆, M = 42 г/моль)",
+          "Пентен (C₅H₁₀, M = 70 г/моль)",
+          "Бутен (C₄H₈, M = 56 г/моль)"
+        ],
+        "correct": 1,
+        "explain": "n(Br₂) = 16 / 160 = 0.1 моль. Алкен + Br₂ урвал 1:1 молийн харьцаатай тул n(алкен) = 0.1 моль. M(алкен) = 4.2 / 0.1 = 42 г/моль. CₙH₂ₙ = 14n = 42 → n = 3 → C₃H₆ (Пропен).",
+        "inlineTheory": {
+          "title": "Алкены томьёо олох",
+          "content": "1) n(алкен) = n(Br₂).<br>2) M = m / n.<br>3) 14n = M ⇒ n = C тоо."
+        },
+        "remediation": [
+          {
+            "q": "16 г Br₂ (M = 160 г/моль) хэдэн моль болох вэ?",
+            "opts": [
+              "0.1 моль",
+              "0.2 моль"
+            ],
+            "correct": 0,
+            "explain": "16 / 160 = 0.1."
+          },
+          {
+            "q": "0.1 моль алкений масс 4.2 г бол молийн масс M нь хэд вэ?",
+            "opts": [
+              "42 г/моль",
+              "28 г/моль"
+            ],
+            "correct": 0,
+            "explain": "4.2 / 0.1 = 42."
+          },
+          {
+            "q": "CₙH₂ₙ томьёотой алкений молийн масс 14n = 42 бол n хэд вэ?",
+            "opts": [
+              "n = 3 (пропен C₃H₆)",
+              "n = 4"
+            ],
+            "correct": 0,
+            "explain": "42 / 14 = 3."
+          },
+          {
+            "q": "Үүссэн 0.1 моль 1,2-дибромпропаны нийт масс хэдэн грамм байх вэ?",
+            "opts": [
+              "16 г",
+              "20.2 г (4.2 + 16)"
+            ],
+            "correct": 1,
+            "explain": "Масс хадгалагдах хууль: 4.2 + 16 = 20.2 г."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "6. [10.6.2.1 • Сонгох] Үйлдвэрт **300 кг этан (C₂H₆, M = 30 г/моль)**-ыг уурын крекингэд оруулахад **90% гарцтай** хэдэн кг **этен (C₂H₄, M = 28 г/моль)** гарган авах вэ?",
+        "options": [
+          "252 кг этен",
+          "140 кг этен",
+          "280 кг этен",
+          "270 кг этен"
+        ],
+        "correct": 0,
+        "explain": "n(этан) = 300 кг / 30 = 10 кмоль. Онолын этен = 10 кмоль × 28 = 280 кг. 90% гарцтай = 280 × 0.90 = 252 кг.",
+        "inlineTheory": {
+          "title": "Үйлдвэрийн тооцоо (кмоль)",
+          "content": "C₂H₆ → C₂H₄ + H₂. 30 кг этанаас 100% гарцаар 28 кг этен гарна."
+        },
+        "remediation": [
+          {
+            "q": "300 кг этан (M = 30 кг/кмоль) хэдэн кмоль болох вэ?",
+            "opts": [
+              "30 кмоль",
+              "10 кмоль"
+            ],
+            "correct": 1,
+            "explain": "300 / 30 = 10."
+          },
+          {
+            "q": "10 кмоль этен (M = 28 кг/кмоль) хэдэн кг болох вэ?",
+            "opts": [
+              "300 кг",
+              "280 кг"
+            ],
+            "correct": 1,
+            "explain": "10 × 28 = 280 кг."
+          },
+          {
+            "q": "280 кг-ийн 90% гарц нь хэдэн кг вэ?",
+            "opts": [
+              "260 кг",
+              "252 кг"
+            ],
+            "correct": 1,
+            "explain": "280 × 0.9 = 252."
+          },
+          {
+            "q": "Зэрэгцэн үүссэн 9 кмоль устөрөгчийн (H₂, M = 2) масс хэдэн кг байх вэ?",
+            "opts": [
+              "9 кг",
+              "18 кг"
+            ],
+            "correct": 1,
+            "explain": "9 × 2 = 18 кг."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "7. [10.6.2.1 • Сонгох] Хүснэгтийн өгөгдлийг ашиглан **Октен (C₈H₁₆)** болон **2,2,4-триметилпентан (C₈H₁₈)**-ы физикийн шинж чанарыг харьцуулж ЗӨВ таамаглалыг сонгоно уу. *(Шугаман Октан C₈H₁₈ = 126 °C, Гептен C₇H₁₄ = 93 °C)*",
+        "options": [
+          "Октен 40 °C буцална",
+          "2,2,4-триметилпентан 180 °C буцална",
+          "Октен ~121–122 °C буцална (гептенээс +28 °C өндөр), харин салбарласан 2,2,4-триметилпентан (~99 °C) нь шугаман октанаас (126 °C) хамаагүй бага температурт буцална",
+          "Бүгд хийн төлөвтэй"
+        ],
+        "correct": 2,
+        "explain": "Шугаман C₇ алкен (93 °C) → C₈ алкен ~121 °C (бодит 121.3 °C). Харин 3 салбартай C₈H₁₈ нь бөмбөрцөгдүү хэлбэртэй тул шугаман октанаас ~27 °C доогуур (99.3 °C) буцална!",
+        "inlineTheory": {
+          "title": "Таамаглалын хосолсон дүрэм",
+          "content": "+1 CH₂ ≈ +28 °C • Олон салбарлалт ⇒ T_буц эрс буурна."
+        },
+        "remediation": [
+          {
+            "q": "2,2,4-триметилпентан (изооктан) нь яагаад шугаман октанаас бага температурт буцалдаг вэ?",
+            "opts": [
+              "3 метил салбарлалт гадаргууг багасгаж Ван-дер-Ваальсын хүчийг сулруулдаг тул",
+              "Октан илүү хөнгөн тул"
+            ],
+            "correct": 0,
+            "explain": "Хүрэлцэх талбай бага."
+          },
+          {
+            "q": "Өрөөний 25 °C температурт эдгээр бодис ямар төлөвт орших вэ?",
+            "opts": [
+              "Шингэн төлөвт",
+              "Хийн төлөвт"
+            ],
+            "correct": 0,
+            "explain": "99 °C ба 121 °C > 25 °C."
+          },
+          {
+            "q": "Этилэн/Этен (C₂H₄, -104 °C), Пропен (C₃H₆, -48 °C), Бут-1-ен (C₄H₈, -6 °C) бол Пент-1-ен (C₅H₁₀) хэд орчимд буцлах вэ?",
+            "opts": [
+              "~30 °C (шингэн)",
+              "~-20 °C"
+            ],
+            "correct": 0,
+            "explain": "Бодит утга 30.0 °C!"
+          },
+          {
+            "q": "Яагаад C₁-ээс C₂ руу шилжих буцлах цэгийн өсөлт (+55 °C) нь C₇-оос C₈ руу шилжихээс (+28 °C) их байдаг вэ?",
+            "opts": [
+              "Бага молекул дээр нэг CH₂ нэмэхэд массын харьцангуй өсөлт илүү их байдаг тул",
+              "Ус ордог тул"
+            ],
+            "correct": 0,
+            "explain": "28 → 42 нь +50% өсөлт."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "8. [10.6.2.1 • Сонгох] **80% цэвэршилтэй 20 г метан (CH₄, M = 16 г/моль)**-ыг гэрэлд хлортой халах урвалд оруулахад **75% гарцтай** хэдэн грамм **хлорметан (CH₃Cl, M = 50.5 г/моль)** үүсэх вэ?",
+        "options": [
+          "50.5 г хлорметан",
+          "37.88 г хлорметан",
+          "63.13 г хлорметан",
+          "25.25 г хлорметан"
+        ],
+        "correct": 1,
+        "explain": "Цэвэр метан = 20 × 0.80 = 16 г = 1 моль. Онолын CH₃Cl = 1 × 50.5 = 50.5 г. Бодит 75% гарцтай = 50.5 × 0.75 = 37.875 ≈ 37.88 г.",
+        "inlineTheory": {
+          "title": "Халах урвалын тооцоо",
+          "content": "CH₄ + Cl₂ → CH₃Cl + HCl. 16 г CH₄ → 50.5 г CH₃Cl (100% үед)."
+        },
+        "remediation": [
+          {
+            "q": "20 г метаны 80% цэвэршил нь хэдэн грамм цэвэр CH₄ болох вэ?",
+            "opts": [
+              "16 г (1 моль)",
+              "18 г"
+            ],
+            "correct": 0,
+            "explain": "20 × 0.8 = 16 г."
+          },
+          {
+            "q": "CH₃Cl-ийн молийн масс (C=12, H=1, Cl=35.5) хэд вэ?",
+            "opts": [
+              "50.5 г/моль",
+              "48.5 г/моль"
+            ],
+            "correct": 0,
+            "explain": "12 + 3 + 35.5 = 50.5."
+          },
+          {
+            "q": "50.5 г-ийн 75% гарц хэд болох вэ?",
+            "opts": [
+              "40.5 г",
+              "37.88 г"
+            ],
+            "correct": 1,
+            "explain": "50.5 × 0.75 = 37.875."
+          },
+          {
+            "q": "Үүссэн HCl хийг усанд уусгавал ямар хүчил үүсэх вэ?",
+            "opts": [
+              "Хүхрийн хүчил",
+              "Давсны хүчил (HCl(aq))"
+            ],
+            "correct": 1,
+            "explain": "Хлорустөрөгчийн усан уусмал."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "9. [10.6.2.1 • Сонгох] **7 г бут-1-ен (C₄H₈, M = 56 г/моль)**-ийг бромтой нэгдүүлэхэд **18.9 г 1,2-дибромбутан (C₄H₈Br₂, M = 216 г/моль)** гарган авчээ. Урвалын **бүтээгдэхүүний гарц (%)** хэд вэ?",
+        "options": [
+          "90%",
+          "80%",
+          "75%",
+          "70%"
+        ],
+        "correct": 3,
+        "explain": "n(бут-1-ен) = 7 / 56 = 0.125 моль. Онолын масс (C₄H₈Br₂) = 0.125 × 216 = 27.0 г. Гарц = (18.9 / 27.0) × 100% = 70%.",
+        "inlineTheory": {
+          "title": "Гарц (%) олох томьёо",
+          "content": "<b>η = (m_бодит / m_онол) × 100%</b>. Энд 18.9 / 27.0 = 0.70 = 70%."
+        },
+        "remediation": [
+          {
+            "q": "7 г бут-1-ен (M = 56 г/моль) хэдэн моль болох вэ?",
+            "opts": [
+              "0.25 моль",
+              "0.125 моль (1/8 моль)"
+            ],
+            "correct": 1,
+            "explain": "7 / 56 = 0.125."
+          },
+          {
+            "q": "0.125 моль 1,2-дибромбутан (M = 216 г/моль)-ы онолын масс хэд вэ?",
+            "opts": [
+              "27.0 г",
+              "21.6 г"
+            ],
+            "correct": 0,
+            "explain": "216 / 8 = 27 г."
+          },
+          {
+            "q": "18.9-ийг 27.0-д хуваавал хэд гарах вэ?",
+            "opts": [
+              "0.80 буюу 80%",
+              "0.70 буюу 70%"
+            ],
+            "correct": 1,
+            "explain": "27 × 0.7 = 18.9."
+          },
+          {
+            "q": "Хэрэв 100% гарцтай байсан бол яг хэдэн грамм Br₂ зарцуулагдах байсан бэ?",
+            "opts": [
+              "20.0 г (0.125 × 160)",
+              "16.0 г"
+            ],
+            "correct": 0,
+            "explain": "27.0 − 7.0 = 20.0 г."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "10. [10.6.2.1 • Нөхөх] **5.6 л этен (х.н., V_m = 22.4 л/моль)** бүрэн шатах үеийн тооцоог нөхнө үү: `C₂H₄ + 3O₂ → 2CO₂ + 2H₂O`",
+        "segments": [
+          "1) 5.6 л этен нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "0.5 моль",
+              "0.25 моль",
+              "1.0 моль"
+            ],
+            "correct": "0.25 моль"
+          },
+          " юм.<br>2) Шаардагдах хүчилтөрөгчийн (O₂) эзэлхүүн (х.н.): ",
+          {
+            "blankId": 1,
+            "options": [
+              "11.2 л",
+              "16.8 л",
+              "5.6 л"
+            ],
+            "correct": "16.8 л"
+          },
+          ".<br>3) Үүсэх CO₂-ийн масс (M = 44 г/моль): ",
+          {
+            "blankId": 2,
+            "options": [
+              "22 г",
+              "11 г",
+              "44 г"
+            ],
+            "correct": "22 г"
+          },
+          "."
+        ],
+        "explain": "n(C₂H₄) = 5.6 / 22.4 = 0.25 моль. V(O₂) = 3 × 5.6 = 16.8 л. n(CO₂) = 2 × 0.25 = 0.5 моль → m(CO₂) = 0.5 × 44 = 22 г.",
+        "inlineTheory": {
+          "title": "Хийн эзэлхүүний харьцаа",
+          "content": "Авогадрогийн хууль: Хийнүүдийн эзэлхүүний харьцаа коэффициентийн харьцаатай тэнцүү! V(O₂) = 3 × V(C₂H₄)."
+        },
+        "remediation": [
+          {
+            "q": "5.6 л хий х.н.-д (22.4 л/моль) хэдэн моль вэ?",
+            "opts": [
+              "0.5 моль",
+              "0.25 моль (1/4 моль)"
+            ],
+            "correct": 1,
+            "explain": "5.6 / 22.4 = 0.25."
+          },
+          {
+            "q": "1 эзэлхүүн этенд 3 эзэлхүүн O₂ ордог бол 5.6 л-т хэдэн л O₂ орох вэ?",
+            "opts": [
+              "11.2 л",
+              "16.8 л"
+            ],
+            "correct": 1,
+            "explain": "5.6 × 3 = 16.8 л."
+          },
+          {
+            "q": "0.25 моль этенээс хэдэн моль CO₂ үүсэх вэ?",
+            "opts": [
+              "0.5 моль (2 × 0.25)",
+              "0.25 моль"
+            ],
+            "correct": 0,
+            "explain": "1 : 2 харьцаа."
+          },
+          {
+            "q": "0.5 моль CO₂ (M = 44) хэдэн грамм болох вэ?",
+            "opts": [
+              "22 г",
+              "44 г"
+            ],
+            "correct": 0,
+            "explain": "0.5 × 44 = 22 г."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "11. [10.6.2.1 • Сонгох] **75% цэвэршилтэй 100 г бутан (C₄H₁₀, M = 58 г/моль)**-ыг шатаахад үүсэх CO₂ хийг илүүдэл шохойн усаар (Ca(OH)₂) нэвтрүүлбэл хэдэн грамм **CaCO₃ тунадас (M = 100 г/моль)** буух вэ? *(75 г цэвэр бутан ≈ 1.29 моль бус, тооцоонд 58 г цэвэр бутан буюу 58% цэвэршил гэж бодохгүйгээр яг өгсөн 75%-аар бодно уу: 75/58 = 1.293 моль → 5.17 моль CO₂ → ~517 г CaCO₃)*",
+        "options": [
+          "400.0 г CaCO₃",
+          "258.6 г CaCO₃",
+          "517.2 г CaCO₃",
+          "129.3 г CaCO₃"
+        ],
+        "correct": 2,
+        "explain": "Цэвэр бутан = 100 × 0.75 = 75 г. n(C₄H₁₀) = 75 / 58 = 1.2931 моль. 1 моль C₄H₁₀ → 4 моль CO₂ → 4 моль CaCO₃. n(CaCO₃) = 4 × 1.2931 = 5.1724 моль. m(CaCO₃) = 5.1724 × 100 = 517.2 г.",
+        "inlineTheory": {
+          "title": "Гинжин стехиометр",
+          "content": "C₄H₁₀ → 4CO₂ → 4CaCO₃↓. Иймд n(CaCO₃) = 4 × n(C₄H₁₀)."
+        },
+        "remediation": [
+          {
+            "q": "1 моль бутан (C₄H₁₀) шатахад хэдэн моль CO₂ үүсэх вэ?",
+            "opts": [
+              "4 моль CO₂",
+              "2 моль CO₂"
+            ],
+            "correct": 0,
+            "explain": "4 нүүрстөрөгчийн атомтай."
+          },
+          {
+            "q": "1 моль CO₂ илүүдэл шохойн устай урвалдахад хэдэн моль CaCO₃ үүсэх вэ?",
+            "opts": [
+              "1 моль CaCO₃",
+              "2 моль"
+            ],
+            "correct": 0,
+            "explain": "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O."
+          },
+          {
+            "q": "75 г цэвэр бутан хэдэн моль вэ? (M = 58 г/моль)",
+            "opts": [
+              "2.0 моль",
+              "1.293 моль"
+            ],
+            "correct": 1,
+            "explain": "75 / 58 ≈ 1.293."
+          },
+          {
+            "q": "CaCO₃-ийн молийн масс (Ca=40, C=12, O=16) хэд вэ?",
+            "opts": [
+              "84 г/моль",
+              "100 г/моль"
+            ],
+            "correct": 1,
+            "explain": "40 + 12 + 48 = 100."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "12. [10.6.2.1 • Сонгох] Этен, Пропен, Бут-1-ен гурвын нягт (хий х.н.) ба **молийн масс (28, 42, 56 г/моль)**-т үндэслэн **Пент-1-ен (C₅H₁₀)**-ийн уурын нягт агаартай харьцуулахад ($D_{\text{агаар}}$, $M_{\text{агаар}} = 29$) ямар байхыг таамаглана уу.",
+        "options": [
+          "D_агаар ≈ 0.5 (агаараас хөнгөн)",
+          "D_агаар = 1.0 (агаартай тэнцүү)",
+          "D_агаар = 70 / 29 ≈ 2.41 (агаараас ~2.4 дахин хүнд)",
+          "D_агаар ≈ 5.0"
+        ],
+        "correct": 2,
+        "explain": "C₅H₁₀-ийн молийн масс M = 5×12 + 10×1 = 70 г/моль. Харьцангуй нягт D_агаар = M(хий) / 29 = 70 / 29 ≈ 2.41.",
+        "inlineTheory": {
+          "title": "Харьцангуй нягт",
+          "content": "<b>D_агаар = M / 29</b>. Пропен (42/29=1.45), Бутен (56/29=1.93), Пентен (70/29=2.41)."
+        },
+        "remediation": [
+          {
+            "q": "C₅H₁₀-ийн молийн масс хэд вэ?",
+            "opts": [
+              "70 г/моль",
+              "56 г/моль"
+            ],
+            "correct": 0,
+            "explain": "5×12 + 10 = 70."
+          },
+          {
+            "q": "Метан (M = 16) агаараас (M = 29) хөнгөн үү, хүнд үү?",
+            "opts": [
+              "Хүнд",
+              "Хөнгөн (16 < 29, дээш хөөрнө)"
+            ],
+            "correct": 1,
+            "explain": "16 / 29 = 0.55 < 1."
+          },
+          {
+            "q": "Пропан (M = 44) шалны доогуур хуримтлагдах уу, таазанд хөөрөх үү?",
+            "opts": [
+              "Таазанд хөөрнө",
+              "Шалны доогуур хуримтлагдана (44 > 29, агаараас хүнд)"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс хийн мэдрэгчийг доор тавьдаг."
+          },
+          {
+            "q": "29 гэсэн тоо юуг илэрхийлдэг вэ?",
+            "opts": [
+              "Агаарын дундаж молийн масс (г/моль)",
+              "Усны молийн масс"
+            ],
+            "correct": 0,
+            "explain": "78% N₂ + 21% O₂ ≈ 29 г/моль."
+          }
+        ]
+      },
+      {
+        "id": "IV_13",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "13. [10.6.2.1 • Сонгох] Лабораторид **60% гарцтайгаар** яг **11.2 л этен (х.н., 22.4 л/моль)** гарган авахын тулд **92% цэвэршилтэй техникийн этанол (M = 46 г/моль)**-оос хэдэн грамм авах шаардлагатай вэ?",
+        "options": [
+          "41.67 г техникийн этанол",
+          "50.00 г техникийн этанол",
+          "23.00 г техникийн этанол",
+          "38.33 г техникийн этанол"
+        ],
+        "correct": 0,
+        "explain": "1) n(бодит этен) = 11.2 / 22.4 = 0.5 моль. 2) 60% гарц тул шаардлагатай цэвэр этанол = 0.5 / 0.60 = 0.8333 моль → m(цэвэр) = 0.8333 × 46 = 38.333 г. 3) 92% цэвэршил тул техникийн этанол = 38.333 / 0.92 = 41.67 г.",
+        "inlineTheory": {
+          "title": "Урвуу тооцоо (Бүтээгдэхүүн → Түүхий эд)",
+          "content": "Эх бодисыг олохдоо гарц (0.60) болон цэвэршилд (0.92) <b>ХУВААНА</b> (түүхий эд илүү их орно!)."
+        },
+        "remediation": [
+          {
+            "q": "11.2 л этен хэдэн моль болох вэ?",
+            "opts": [
+              "1.0 моль",
+              "0.5 моль"
+            ],
+            "correct": 1,
+            "explain": "11.2 / 22.4 = 0.5."
+          },
+          {
+            "q": "Хэрэв 100% гарцтай байсан бол 0.5 моль этенд хэдэн грамм цэвэр этанол орох байсан бэ?",
+            "opts": [
+              "46 г",
+              "23 г (0.5 × 46)"
+            ],
+            "correct": 1,
+            "explain": "0.5 × 46 = 23 г."
+          },
+          {
+            "q": "Гарц 60% байвал түүхий эд 23 г-аас их орох уу, бага орох уу?",
+            "opts": [
+              "Их (23 / 0.60 = 38.33 г)",
+              "Бага"
+            ],
+            "correct": 0,
+            "explain": "Алдагдлыг нөхөж их авна."
+          },
+          {
+            "q": "92% цэвэршилтэй техникийн этанол нь цэвэр этанолоос хэдэн граммаар илүү жинтэй байх вэ?",
+            "opts": [
+              "38.33 / 0.92 = 41.67 г",
+              "35.2 г"
+            ],
+            "correct": 0,
+            "explain": "Хольц нь нэмэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_14",
+        "criterion": "10.6.2.1",
+        "type": "mcq",
+        "text": "14. [10.6.2.1 • Сонгох] **72 г пентан (C₅H₁₂, M = 72 г/моль)**-ыг бүрэн крекингэд оруулахад **100% задарч** зөвхөн `C₅H₁₂ → C₃H₈ + C₂H₄` урвал явагджээ. Хэрэв үүссэн хийн холимгийг бромын усаар нэвтрүүлбэл хэдэн грамм **Br₂ (M = 160 г/моль)** урвалд орох вэ?",
+        "options": [
+          "80 г Br₂",
+          "0 г Br₂",
+          "160 г Br₂",
+          "320 г Br₂"
+        ],
+        "correct": 2,
+        "explain": "n(C₅H₁₂) = 72 / 72 = 1 моль → 1 моль C₃H₈ + 1 моль C₂H₄ үүснэ. Зөвхөн 1 моль C₂H₄ бромын устай 1:1 урвалд орох тул 1 × 160 = 160 г Br₂ зарцуулагдана.",
+        "inlineTheory": {
+          "title": "Крекинг + Бромжилт",
+          "content": "1 моль C₅H₁₂ → 1 моль C₃H₈ (урвалд орохгүй) + 1 моль C₂H₄ (1 моль Br₂-тай урвалд орно)."
+        },
+        "remediation": [
+          {
+            "q": "72 г пентан хэдэн моль болох вэ?",
+            "opts": [
+              "1.0 моль",
+              "2.0 моль"
+            ],
+            "correct": 0,
+            "explain": "5×12 + 12 = 72."
+          },
+          {
+            "q": "Крекингээс үүссэн хоёр хийн аль нь бромын устай урвалд орох вэ?",
+            "opts": [
+              "Этен (C₂H₄)",
+              "Пропан (C₃H₈)"
+            ],
+            "correct": 0,
+            "explain": "Алкен л урвалд орно."
+          },
+          {
+            "q": "1 моль этен хэдэн моль Br₂-той нэгдэх вэ?",
+            "opts": [
+              "1 моль Br₂ (160 г)",
+              "2 моль Br₂"
+            ],
+            "correct": 0,
+            "explain": "Br = 80, Br₂ = 160."
+          },
+          {
+            "q": "Үүссэн 1 моль 1,2-дибромэтаны масс хэдэн грамм болох вэ?",
+            "opts": [
+              "160 г",
+              "188 г (28 + 160)"
+            ],
+            "correct": 1,
+            "explain": "C₂H₄Br₂ = 28 + 160 = 188."
+          }
+        ]
+      },
+      {
+        "id": "IV_15",
+        "criterion": "10.6.2.1",
+        "type": "fill",
+        "text": "15. [10.6.2.1 • Нөхөх] **Гексен-1 (C₆H₁₂, M = 84 г/моль)** болон түүний гомологийн зүй тогтол, тооцоог гүйцээнэ үү.",
+        "segments": [
+          "1) Хэрэв Пент-1-ен 30 °C, Гепт-1-ен 94 °C-т буцалдаг бол Гекс-1-ений буцлах цэг ойролцоогоор ",
+          {
+            "blankId": 0,
+            "options": [
+              "62–64 °C",
+              "130 °C",
+              "20 °C"
+            ],
+            "correct": "62–64 °C"
+          },
+          " байна.<br>2) 42 г гекс-1-ен нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "0.5 моль",
+              "1.0 моль",
+              "0.25 моль"
+            ],
+            "correct": "0.5 моль"
+          },
+          " бөгөөд бүрэн шатахад ",
+          {
+            "blankId": 2,
+            "options": [
+              "1.5 моль CO₂",
+              "3 моль CO₂",
+              "6 моль CO₂"
+            ],
+            "correct": "3 моль CO₂"
+          },
+          " үүсгэнэ."
+        ],
+        "explain": "(30 + 94)/2 = 62 °C (бодит 63.5 °C). 42 / 84 = 0.5 моль гексен. 1 моль C₆H₁₂ → 6 CO₂ тул 0.5 моль → 3 моль CO₂.",
+        "inlineTheory": {
+          "title": "Таамаглал + Молийн тооцоо",
+          "content": "C₅ (30) → C₆ (~63) → C₇ (94). n = 42/84 = 0.5 моль → 0.5 × 6 = 3 моль CO₂."
+        },
+        "remediation": [
+          {
+            "q": "Гекс-1-ен (C₆H₁₂)-ий молийн масс хэд вэ?",
+            "opts": [
+              "84 г/моль",
+              "86 г/моль"
+            ],
+            "correct": 0,
+            "explain": "6×12 + 12 = 84."
+          },
+          {
+            "q": "0.5 моль C₆H₁₂ нь хэдэн моль Br₂-той нэгдэх вэ?",
+            "opts": [
+              "0.5 моль Br₂ (80 г)",
+              "1.0 моль Br₂"
+            ],
+            "correct": 0,
+            "explain": "1:1 харьцаа."
+          },
+          {
+            "q": "3 моль CO₂ нь хэдэн грамм болох вэ?",
+            "opts": [
+              "88 г",
+              "132 г (3 × 44)"
+            ],
+            "correct": 1,
+            "explain": "3 × 44 = 132 г."
+          },
+          {
+            "q": "C₅–C₇ алкенууд өрөөний 25 °C температурт ямар төлөвт байх вэ?",
+            "opts": [
+              "Хий",
+              "Шингэн"
+            ],
+            "correct": 1,
+            "explain": "Буцлах цэг бүгд > 25 °C."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "10-р анги: Алкан ба Алкен (Үнэлгээний нэгж 6 • 10.6.2.1)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 60`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 60`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 60) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 15 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const E108L1 = {
+  butane: {title:"Бутан (CH₃–CH₂–CH₂–CH₃)", tb:"-0.5 °C", bond:"Бүх C–C дан σ-холбоо (109.5° тетраэдр)", desc:"Шугаман 4 нүүрстөрөгчтэй алкан. Салбарлалтгүй тул Ван-дер-Ваальсын хүч нь изобутанаас хүчтэй."},
+  isobutane: {title:"2-метилпропан (CH₃–CH(CH₃)–CH₃)", tb:"-11.7 °C", bond:"Бүх C–C дан σ-холбоо (109.5° тетраэдр)", desc:"Бутаны байгууллын изомер (C₄H₁₀). Салбарласан тул гадаргуу бага, буцлах цэг нь -11.7 °C болж буурна."},
+  ethene: {title:"Этен (CH₂=CH₂)", tb:"-103.7 °C", bond:"C=C (1 σ + 1 сул π-холбоо), 120° хавтгай", desc:"Хамгийн энгийн алкен. Бүх 6 атом нэг хавтгайд оршино. Давхар холбоо эргэлдэхгүй, π-холбоо амархан тасарна."},
+  but1ene: {title:"Бут-1-ен (CH₂=CH–CH₂–CH₃)", tb:"-6.3 °C", bond:"C1=C2 давхар холбоо (120°), C3–C4 дан (109.5°)", desc:"C₄H₈-ийн байрлалын изомер. Давхар холбоо 1 ба 2-р C-ийн хооронд тул цис/транс изомер үүсгэхгүй."},
+  but2ene: {title:"Бут-2-ен (CH₃–CH=CH–CH₃)", tb:"+3.7 °C (цис) / +0.9 °C (транс)", bond:"C2=C3 давхар холбоо (120°, эргэлдэхгүй)", desc:"Давхар холбооны C тус бүр H ба CH₃ гэсэн 2 өөр бүлэгтэй тул Цис- ба Транс- огторгуйн изомер үүсгэнэ!"}
+};
+function runE108Lab1(k) {
+  document.querySelectorAll('.e108l1-btn').forEach(b => b.className = 'e108l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e108l1-' + k);
+  if (a) a.className = 'e108l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold';
+  const d = E108L1[k];
+  document.getElementById('e108l1-out').innerHTML = `
+    <div class="font-extrabold text-sky-300 text-base">${d.title}</div>
+    <div>• <b>Буцлах температур:</b> ${d.tb} &nbsp;|&nbsp; <b>Холбоо:</b> ${d.bond}</div>
+    <div class="text-slate-300">${d.desc}</div>
+  `;
+}
+
+function runE108Lab2() {
+  const hc = document.getElementById('e108l2-hc').value;
+  const r = document.getElementById('e108l2-reag').value;
+  let res = "";
+  if (r === 'br2_aq') {
+    if (hc === 'alkene') {
+      res = "<div class='font-extrabold text-emerald-300 text-base'>✅ ӨНГӨГҮЙ БОЛНО! (Чанарын нэгдэх урвал)</div><div>CH₂=CH–R + Br₂(aq) → CH₂Br–CHBr–R. Сул π-холбоо агшин зуур тасарч Br нэмэгдэнэ.</div>";
+    } else {
+      res = "<div class='font-extrabold text-amber-300 text-base'>❌ ӨНГӨ ӨӨРЧЛӨГДӨХГҮЙ (Урвал явагдахгүй)</div><div>Улбар шар-хүрэн өнгө хэвээр үлдэнэ. Алканы бүх холбоо бат бөх, туйлгүй σ-холбоо тул харанхуйд Br₂-той урвалд орохгүй.</div>";
+    }
+  } else if (r === 'cl2_hv') {
+    if (hc === 'alkane') {
+      res = "<div class='font-extrabold text-sky-300 text-base'>☀️ ХАЛАХ УРВАЛ ЯВАГДАНА (Гэрэлтэй үед)</div><div>CH₄ + Cl₂ —(hν)→ CH₃Cl + HCl↑. 1 H атом Cl-оор солигдож HCl хий ялгарна (чийгтэй хөх лакмусыг улайлгана).</div>";
+    } else {
+      res = "<div class='font-extrabold text-emerald-300 text-base'>⚡ НЭГДЭХ УРВАЛ ЯВАГДАНА</div><div>CH₂=CH₂ + Cl₂ → CH₂Cl–CH₂Cl (1,2-дихлорэтан).</div>";
+    }
+  } else {
+    res = hc === 'alkene'
+      ? "<div class='font-extrabold text-orange-300 text-base'>🔥 ШАТАХ УРВАЛ (Гэрэлтсэн дөл)</div><div>C₂H₄ + 3O₂ → 2CO₂ + 2H₂O (+ дулаан). C-ийн хувь өндөр тул алканаас илүү тод/тортогтой шатна.</div>"
+      : "<div class='font-extrabold text-sky-300 text-base'>🔥 ШАТАХ УРВАЛ (Цэвэр цэнхэр дөл)</div><div>CH₄ + 2O₂ → CO₂ + 2H₂O (+ дулаан). Метан цэнхэр дөлөөр бүрэн шатна.</div>";
+  }
+  document.getElementById('e108l2-out').innerHTML = res;
+}
+
+const E108L3 = {
+  dehyd: "<div class='font-extrabold text-emerald-300 text-base'>🧪 Лаборатори: Этанолын дегидратаци</div><div><b>Урвал:</b> C₂H₅OH —(конц. H₂SO₄, 170 °C эсвэл Al₂O₃)→ C₂H₄↑ + H₂O.<br><b>Анхаар:</b> Элс хийж жигд буцалгана → NaOH шүүлтүүрээр SO₂/CO₂-г барина → Усаар түрж хураана (C₂H₄ усанд уусахгүй!).</div>",
+  ethane_crack: "<div class='font-extrabold text-sky-300 text-base'>🏭 Үйлдвэр: Этаны уурын крекинг</div><div><b>Урвал:</b> C₂H₆ —(800 °C, усны уур)→ C₂H₄ + H₂.<br>Байгалийн хийгээс их хэмжээний этен (полиэтилений түүхий эд) болон устөрөгч гаргах хамгийн хямд үйлдвэрийн арга.</div>",
+  decane_crack: "<div class='font-extrabold text-amber-300 text-base'>🛢️ Хүнд алканы крекинг (Декан C₁₀H₂₂)</div><div><b>Урвал:</b> C₁₀H₂₂ —(450–500 °C, цеолит)→ C₈H₁₈ (Октан/Бензин) + C₂H₄ (Этен).<br>Эрэлт багатай хүнд фракцаас өндөр үнэтэй бензин ба алкен гаргана!</div>"
+};
+function runE108Lab3(k) {
+  document.querySelectorAll('.e108l3-btn').forEach(b => b.className = 'e108l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e108l3-' + k);
+  if (a) a.className = 'e108l3-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold';
+  document.getElementById('e108l3-out').innerHTML = E108L3[k] || '';
+}
+
+const ALK_NAMES = ["","Метан","Этан","Пропан","Бутан","Пентан","Гексан","Гептан","Октан"];
+const ALKENE_NAMES = ["","(Байхгүй)","Этен","Пропен","Бут-1-ен","Пент-1-ен","Гекс-1-ен","Гепт-1-ен","Окт-1-ен"];
+const ALK_TB = [0,-162,-89,-42,-0.5,36,69,98,126];
+const ALKENE_TB = [0,null,-104,-48,-6.3,30,63.5,93.6,121.3];
+function runE108Lab4() {
+  const n = Number(document.getElementById('e108l4-n').value);
+  document.getElementById('e108l4-nval').textContent = n;
+  const alkF = n === 1 ? "CH₄" : `C${n}H${2*n+2}`;
+  const state = n <= 4 ? "Хий (25 °C-т)" : "Шингэн (25 °C-т)";
+  const alkeneInfo = n === 1
+    ? "C=C давхар холбоонд дор хаяж 2 C хэрэгтэй тул n=1 алкен байхгүй."
+    : `${ALKENE_NAMES[n]} (C${n}H${2*n}) • M = ${14*n} г/моль • T_буц ≈ ${ALKENE_TB[n]} °C`;
+  document.getElementById('e108l4-out').innerHTML = `
+    <div class="font-extrabold text-rose-300 text-base">n = ${n} → Төлөв (25 °C): <b>${state}</b></div>
+    <div>• <b>Алкан:</b> ${ALK_NAMES[n]} (${alkF}) • M = ${14*n+2} г/моль • T_буц ≈ ${ALK_TB[n]} °C</div>
+    <div>• <b>Алкен:</b> ${alkeneInfo}</div>
+  `;
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "10-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "10-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "10-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runE108Lab1('butane'); runE108Lab2(); runE108Lab3('dehyd'); runE108Lab4(); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

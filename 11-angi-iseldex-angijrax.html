@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Исэлдэх-ангижрах урвал ба Электрон-ионы баланс</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 5: Органик биш хими</span>
+          <span>•</span>
+          <span>СҮД 11.5.3 (11.6а, 11.6б, 11.6в)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Исэлдэх-ангижрах урвал ба Электрон-ионы балансын арга
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>⚡</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: ИСЭЛДЭХҮЙН ХЭМ БА MnO4- / Cr2O7^2- ОРЧНООС ХАМААРСАН ӨНГӨ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Исэлдэхүйн хэм ба MnO₄⁻ / Cr₂O₇²⁻ ионуудын өнгөний хувирал
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.6а, 11.6б • Перманганат ба дихромат ионууд урвалын орчноос хамааран хэрхэн өөрчлөгдөхийг туршаарай</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetLab1()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition shrink-0">
+            🔄 Анхны төлөв
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Исэлдүүлэгч:</span>
+            <button type="button" onclick="setLab1Ox('mno4')" id="l1o-mno4" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-fuchsia-700 bg-fuchsia-600 text-white transition">🟣 KMnO₄ (MnO₄⁻, +7)</button>
+            <button type="button" onclick="setLab1Ox('cr2o7')" id="l1o-cr2o7" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-orange-400 bg-orange-50 text-orange-950 hover:bg-orange-100 transition">🟠 K₂Cr₂O₇ (Cr₂O₇²⁻, +6)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Урвалын орчин:</span>
+            <button type="button" onclick="setLab1Env('acid')" id="l1e-acid" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-rose-700 bg-rose-600 text-white transition">🔴 Хүчиллэг (H₂SO₄ / H⁺)</button>
+            <button type="button" onclick="setLab1Env('neutral')" id="l1e-neutral" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100 transition">🟢 Саармаг (H₂O)</button>
+            <button type="button" onclick="setLab1Env('base')" id="l1e-base" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">🔵 Шүлтлэг (NaOH / OH⁻)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="440" height="235" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l1-info-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2"></div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1">
+              <div class="font-extrabold text-amber-950">📌 Санах алтан дүрэм (OIL RIG):</div>
+              <p class="text-slate-700">• <b>Исэлдэх (Oxidation):</b> Электрон <b>АЛДАНА</b>, исэлдэхүйн хэм <b>ӨСНӨ</b> (жишээ нь Fe²⁺ → Fe³⁺ + e⁻).<br/>
+              • <b>Ангижрах (Reduction):</b> Электрон <b>АВНА</b>, исэлдэхүйн хэм <b>БУУРНА</b> (жишээ нь Mn⁺⁷ + 5e⁻ → Mn²⁺).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ЭЛЕКТРОН-ИОНЫ БАЛАНСЫН 5 АЛХАМТ ТЭНЦҮҮЛЭГЧ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Электрон-ионы балансын (Хагас урвал) 5 алхамт тэнцүүлэгч
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.6в, СҮД 11.5.3 • Урвал сонгоод алхам бүрээр хэрхэн тэнцүүлдгийг шалгаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Жишээ урвал:</span>
+            <button type="button" onclick="setLab2Eq(0)" id="l2q-0" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-900 bg-slate-900 text-white transition">1. MnO₄⁻ + Fe²⁺ (H⁺)</button>
+            <button type="button" onclick="setLab2Eq(1)" id="l2q-1" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">2. Cr₂O₇²⁻ + Fe²⁺ (H⁺)</button>
+            <button type="button" onclick="setLab2Eq(2)" id="l2q-2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">3. Cu + NO₃⁻ (H⁺)</button>
+            <button type="button" onclick="setLab2Eq(3)" id="l2q-3" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">4. MnO₄⁻ + SO₃²⁻ (OH⁻)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Алхам:</span>
+            <button type="button" onclick="setLab2Step(0)" id="l2s-0" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-indigo-700 bg-indigo-600 text-white transition">1. Исэлдэхүйн хэм</button>
+            <button type="button" onclick="setLab2Step(1)" id="l2s-1" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">2. Хоёр хагас урвал</button>
+            <button type="button" onclick="setLab2Step(2)" id="l2s-2" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">3. O ба H тэнцүүлэх</button>
+            <button type="button" onclick="setLab2Step(3)" id="l2s-3" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">4. e⁻ ба үржүүлэгч</button>
+            <button type="button" onclick="setLab2Step(4)" id="l2s-4" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-emerald-400 bg-emerald-50 text-emerald-950 hover:bg-emerald-100 transition">5. Эцсийн тэгшитгэл</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab2-canvas" width="460" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-3 text-xs leading-relaxed">
+            <div id="l2-step-box" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-2 text-slate-800"></div>
+            <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 text-slate-700">
+              <b>⚖️ Хүчилтөрөгч (O) ба Устөрөгч (H) тэнцүүлэх дүрэм:</b><br/>
+              • Хүчиллэг орчинд: дутуу O бүрд <b>+H₂O</b>, нөгөө талд <b>+2H⁺</b>.<br/>
+              • Шүлтлэг орчинд: дутуу O-г <b>OH⁻</b> ба <b>H₂O</b>-оор тэнцүүлнэ.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Исэлдэхүйн хэм</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Исэлдэх ба Ангижрах</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Хагас урвал ба Өнгө</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Тэнцүүлэх ба Титрлэлт</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • Исэлдэх-ангижрах урвал (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Исэлдэхүйн хэм",
+      title: "ГТ I түвшин: Нэгдэл ба Ион дахь атомын исэлдэхүйн хэмийг тооцоолох",
+      criteria: "СЗ 11.6а • СҮД 11.5.3 (ГТ-I): Энгийн бодис, нейтрал молекул ба олон атомт ион дахь атомын исэлдэхүйн хэмийг олох.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Энгийн бодис (O₂, Fe, Cl₂, S₈) дахь атомын исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "Үргэлж 0 байна, учир нь ижил атомууд электроныг тэгш хуваалцдаг",
+            "Бүлгийн дугаартай тэнцүү эерэг утгатай байна",
+            "Электроны тооноос хамаарч −1 эсвэл −2 байна",
+            "Температур өсөхөд +1 болж өөрчлөгдөнө"
+          ],
+          correct: 0,
+          explain: "СЗ 11.6а: Ижил атомуудын хооронд электрон шилжилт байхгүй тул дан бодист исэлдэхүйн хэм үргэлж 0."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] K₂Cr₂O₇ (калийн дихромат) дахь хром (Cr)-ын исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+3, учир нь хром ихэнхдээ гурван электрон алддаг",
+            "+6, учир нь 2(+1) + 2x + 7(−2) = 0 тул x = +6",
+            "+7, учир нь хүчилтөрөгчийн тоо долоо байдаг",
+            "+2, учир нь калийн нийлбэр цэнэг хоёртой тэнцүү"
+          ],
+          correct: 1,
+          explain: "K(+1), O(−2): 2(+1) + 2x + 7(−2) = 0 → 2x = 12 → x = +6."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Исэлдэхүйн хэмийг тооцоолох үндсэн дүрмийг нөхнө үү.",
+          segments: [
+            "Саармаг молекул дахь бүх атомын исэлдэхүйн хэмийн нийлбэр ",
+            { blankId: 0, options: ["+1", "0", "−1"], correct: "0" },
+            "-тэй тэнцүү, харин олон атомт ионд (жишээ нь SO₄²⁻) ",
+            { blankId: 1, options: ["ионы цэнэгтэй", "тэгтэй", "протоны тоотой"], correct: "ионы цэнэгтэй" },
+            " тэнцүү байна."
+          ],
+          explain: "Нейтрал нэгдэлд Σ = 0; ионд Σ = ионы цэнэг."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Дараах ион ба нэгдлүүд дэх онцгой исэлдэхүйн хэмийг холбоно уу.",
+          pairs: [
+            { left: "H₂O₂ дахь O (пероксид)", right: "−1 исэлдэхүйн хэмтэй" },
+            { left: "OF₂ дахь O (фторид)", right: "+2 исэлдэхүйн хэмтэй" },
+            { left: "NaH дахь H (гидрид)", right: "−1 исэлдэхүйн хэмтэй" }
+          ],
+          explain: "Ихэнхдээ O = −2, H = +1 байдаг ч пероксид, фторид, металлын гидрид дээр өөр байна!"
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] MnO₄⁻ (перманганат ион) дахь марганец (Mn)-ын исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+4",
+            "+6",
+            "+7",
+            "+5"
+          ],
+          correct: 2,
+          explain: "x + 4(−2) = −1 → x − 8 = −1 → x = +7."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] NH₄⁺ (аммонийн ион) дахь азот (N)-ын исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+3",
+            "+5",
+            "−1",
+            "−3"
+          ],
+          correct: 3,
+          explain: "H нь +1 тул x + 4(+1) = +1 → x = −3."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] H₂SO₄ ба SO₃²⁻ хоёрт хүхэр (S)-ийн исэлдэхүйн хэм тус бүр хэд вэ?",
+          options: [
+            "H₂SO₄-д +6; SO₃²⁻-д +4",
+            "H₂SO₄-д +4; SO₃²⁻-д +6",
+            "Хоёуланд нь +6 байна",
+            "H₂SO₄-д −2; SO₃²⁻-д +4"
+          ],
+          correct: 0,
+          explain: "H₂SO₄: 2(+1)+x+4(−2)=0 → +6; SO₃²⁻: x+3(−2)=−2 → +4."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] ClO₃⁻ ба ClO⁻ ион дахь хлорын исэлдэхүйн хэмийг нөхнө үү.",
+          segments: [
+            "ClO₃⁻ (хлорат) ионд хлор нь ",
+            { blankId: 0, options: ["+3", "+5", "+7"], correct: "+5" },
+            " исэлдэхүйн хэмтэй, харин ClO⁻ (гипохлорит) ионд ",
+            { blankId: 1, options: ["+1", "−1", "+3"], correct: "+1" },
+            " исэлдэхүйн хэмтэй байна."
+          ],
+          explain: "ClO₃⁻: x − 6 = −1 → +5; ClO⁻: x − 2 = −1 → +1."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Fe₃O₄ (төмрийн соронзон исэл) дахь төмрийн дундаж исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+2",
+            "+8/3 (+2.67)",
+            "+3",
+            "+4"
+          ],
+          correct: 1,
+          explain: "3x + 4(−2) = 0 → x = +8/3 (үнэндээ нэг Fe²⁺ ба хоёр Fe³⁺ агуулдаг холимог оксид)."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] NO₃⁻, NO₂, NO, N₂O нэгдлүүдээс альд нь азот +3 эсвэл +4 исэлдэхүйн хэмтэй вэ?",
+          options: [
+            "NO₃⁻-д +5, харин NO₂-т +4 байна",
+            "NO-д +4, харин N₂O-д +3 байна",
+            "NO₂-т +4 (мөн N₂O₃-т +3) байна",
+            "Бүгдэд нь азот +5 исэлдэхүйн хэмтэй"
+          ],
+          correct: 2,
+          explain: "NO₂: x + 2(−2) = 0 → +4; NO: +2; N₂O: +1; NO₃⁻: +5."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] K₂S₂O₃ (натри/калийн тиосульфат) дахь хүхрийн дундаж исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+6",
+            "+4",
+            "−2",
+            "+2"
+          ],
+          correct: 3,
+          explain: "2(+1) + 2x + 3(−2) = 0 → 2x = 4 → x = +2."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Дараах 4 нэгдлийн альд нь фосфор +5 биш, +3 исэлдэхүйн хэмтэй байгаа вэ?",
+          options: [
+            "H₃PO₃ (фосфорын хүчил)",
+            "PCl₅",
+            "H₃PO₄",
+            "P₄O₁₀"
+          ],
+          correct: 0,
+          explain: "H₃PO₃: 3(+1) + x + 3(−2) = 0 → x = +3; харин PCl₅, H₃PO₄, P₄O₁₀ бүгд +5."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Исэлдэх ба Ангижрах",
+      title: "ГТ II түвшин: Электроны шилжилтээр исэлдэх, ангижрах процессыг таних",
+      criteria: "СЗ 11.6б • СҮД 11.5.3 (ГТ-II): Исэлдэх-ангижрах урвалыг энгийн урвалаас ялгах, исэлдүүлэгч ба ангижруулагчийг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Дараах 4 урвалын аль нь ИСЭЛДЭХ-АНГИЖРАХ УРВАЛ БИШ вэ?",
+          options: [
+            "2Mg + O₂ → 2MgO",
+            "BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl",
+            "Zn + 2HCl → ZnCl₂ + H₂↑",
+            "Cl₂ + 2KBr → 2KCl + Br₂"
+          ],
+          correct: 1,
+          explain: "Ион солилцох (тунадасжих, саармагжих) урвалд аль ч атомын исэлдэхүйн хэм өөрчлөгдөхгүй!"
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] CuO + H₂ → Cu + H₂O урвалд аль бодис ИСЭЛДҮҮЛЭГЧ, аль нь АНГИЖРУУЛАГЧ вэ?",
+          options: [
+            "CuO ангижруулагч, H₂ исэлдүүлэгч",
+            "Аль аль нь исэлдүүлэгч болж ажиллана",
+            "CuO (Cu²⁺) исэлдүүлэгч, H₂ ангижруулагч",
+            "Ус исэлдүүлэгч, зэс ангижруулагч"
+          ],
+          correct: 2,
+          explain: "Cu(+2 → 0) электрон авч ангижирсан тул CuO исэлдүүлэгч; H(0 → +1) электрон алдаж исэлдсэн тул H₂ ангижруулагч."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Исэлдэх ба Ангижрах ойлголтыг электроны шилжилтээр нөхнө үү.",
+          segments: [
+            "Атом эсвэл ион электрон ",
+            { blankId: 0, options: ["авах", "алдах", "хуваах"], correct: "алдах" },
+            " үзэгдлийг исэлдэх гэх ба энэ үед исэлдэхүйн хэм ",
+            { blankId: 1, options: ["өснө", "буурна", "тэг болно"], correct: "өснө" },
+            "."
+          ],
+          explain: "Сөрөг цэнэгтэй электрон алдахад атомын исэлдэхүйн хэм эерэг тийш өснө."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Fe₂O₃ + 3CO → 2Fe + 3CO₂ урвалд нүүрстөрөгчийн исэлдэхүйн хэм хэрхэн өөрчлөгдсөн бэ?",
+          options: [
+            "+2-оос +4 болж исэлдсэн",
+            "+4-өөс +2 болж ангижирсан",
+            "0-ээс +4 болж исэлдсэн",
+            "+2 хэвээр өөрчлөгдөөгүй"
+          ],
+          correct: 0,
+          explain: "CO-д C нь +2; CO₂-т C нь +4 → +2 → +4 болж исэлдсэн (CO нь ангижруулагч)."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] Хагас процессуудыг исэлдэх эсвэл ангижрах төрөлтэй нь холбоно уу.",
+          pairs: [
+            { left: "Fe²⁺ → Fe³⁺ + e⁻", right: "Исэлдэх процесс (электрон алдсан)" },
+            { left: "Cl₂ + 2e⁻ → 2Cl⁻", right: "Ангижрах процесс (электрон авсан)" },
+            { left: "2H₂O₂ → 2H₂O + O₂", right: "Диспропорци (O⁻¹ зэрэг исэлдэж, ангижирсан)" }
+          ],
+          explain: "СЗ 11.6б: Электрон баруун талд байвал исэлдэх, зүүн талд байвал ангижрах хагас урвал."
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] CaCO₃ → CaO + CO₂ урвал исэлдэх-ангижрах урвал мөн эсэхийг нөхнө үү.",
+          segments: [
+            "Энэ урвалд Ca(+2), C(+4), O(−2)-ийн исэлдэхүйн хэм ",
+            { blankId: 0, options: ["өөрчлөгдсөн", "огт өөрчлөгдөөгүй", "сөрөг болсон"], correct: "огт өөрчлөгдөөгүй" },
+            " тул исэлдэх-ангижрах урвал ",
+            { blankId: 1, options: ["мөн", "биш", "заримдаа мөн"], correct: "биш" },
+            "."
+          ],
+          explain: "Дулааны задрал бүгд И/А урвал биш! Зөвхөн исэлдэхүйн хэм өөрчлөгдсөн үед л И/А болно."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] 2Na + 2H₂O → 2NaOH + H₂↑ урвалд аль атом ангижирч байгаа вэ?",
+          options: [
+            "Натри (Na: 0 → +1)",
+            "Хүчилтөрөгч (O: −2 → 0)",
+            "Натри ба хүчилтөрөгч хоёулаа",
+            "Устөрөгч (H: +1 → 0)"
+          ],
+          correct: 3,
+          explain: "H₂O дахь H(+1)-ийн тал нь H₂(0) болж электрон авч ангижирсан; Na(0 → +1) исэлдсэн."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Дараах ионуудаас аль нь ЗӨВХӨН ИСЭЛДҮҮЛЭГЧ (хамгийн дээд исэлдэхүйн хэмтэй тул цааш исэлдэх боломжгүй) байж чадах вэ?",
+          options: [
+            "MnO₄⁻ (Mn нь +7)",
+            "Fe²⁺ (Fe нь +2)",
+            "SO₂ (S нь +4)",
+            "I⁻ (I нь −1)"
+          ],
+          correct: 0,
+          explain: "Mn(+7) нь дээд хэмтэй тул зөвхөн электрон авч ангижирна (өөрөөр хэлбэл зөвхөн исэлдүүлэгч болно)."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Дараах жижиг хэсгүүдээс аль нь ЗӨВХӨН АНГИЖРУУЛАГЧ (хамгийн доод исэлдэхүйн хэмтэй) байх вэ?",
+          options: [
+            "Cr₂O₇²⁻ (Cr нь +6)",
+            "S²⁻ (S нь −2)",
+            "NO₂ (N нь +4)",
+            "Fe³⁺ (Fe нь +3)"
+          ],
+          correct: 1,
+          explain: "S²⁻ нь −2 хамгийн доод хэмтэй тул электрон нэмж авах боломжгүй, зөвхөн электрон алдана (ангижруулагч)."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] 2KClO₃ → 2KCl + 3O₂↑ урвалд аль элемент исэлдэж, аль нь ангижирсан бэ?",
+          options: [
+            "K исэлдэнэ, Cl ангижирна",
+            "Cl исэлдэнэ, O ангижирна",
+            "O(−2 → 0) исэлдэнэ, Cl(+5 → −1) ангижирна",
+            "Исэлдэхүйн хэм өөрчлөгдөөгүй тул И/А урвал биш"
+          ],
+          correct: 2,
+          explain: "Cl(+5 → −1) 6 электрон авна; O(−2 → 0) электрон алдана."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Яагаад Fe²⁺ ион нь Fe³⁺-аас ялгаатай нь исэлдүүлэгч ба ангижруулагчийн аль ч үүргийг гүйцэтгэж чаддаг вэ?",
+          options: [
+            "Төмрийн +2 хэм нь 0 ба +3-ийн дунд оршдог тул электрон алдаж ч (→ Fe³⁺), авч ч (→ Fe) чадна",
+            "Fe²⁺ ион нь хамгийн дээд исэлдэхүйн хэмтэй учраас",
+            "Fe²⁺ нь усанд уусдаггүй тул ямар ч урвалд орохгүй",
+            "Зөвхөн хүчиллэг орчинд Fe²⁺ нь протон болж хувирдаг учраас"
+          ],
+          correct: 0,
+          explain: "Дундын исэлдэхүйн хэмтэй ион, молекулууд (Fe²⁺, SO₂, H₂O₂, NO₂⁻) хоёрдмол И/А шинжтэй."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] Zn + CuSO₄ → ZnSO₄ + Cu урвалд 1 моль Zn хэдэн моль электрон шилжүүлэх вэ?",
+          options: [
+            "1 моль электрон",
+            "4 моль электрон",
+            "3 моль электрон",
+            "2 моль электрон"
+          ],
+          correct: 3,
+          explain: "Zn(0) → Zn²⁺ + 2e⁻ ба Cu²⁺ + 2e⁻ → Cu(0)."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Хагас урвал ба Өнгө",
+      title: "ГТ III түвшин: MnO₄⁻, Cr₂O₇²⁻ өнгөний хувирал ба Хагас урвал бичих",
+      criteria: "СЗ 11.6в • СҮД 11.5.3 (ГТ-III): Орчноос хамаарсан өнгөний өөрчлөлтийг таних, хагас урвалыг O, H, цэнэгээр тэнцүүлэх.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Хүчиллэг (H₂SO₄) орчинд KMnO₄-ийн тод ягаан уусмалыг ангижруулагч (Fe²⁺)-тай холиход ямар өнгөтэй болж хувирах вэ?",
+          options: [
+            "Ягаан өнгө арилж бараг өнгөгүй (цайвар ягаавтар Mn²⁺) болно",
+            "Хар хүрэн MnO₂ тунадас бууж уусмал булингартана",
+            "Тод ногоон MnO₄²⁻ уусмал болж хувирна",
+            "Шар-ногоон Cl₂ хий ялгарч уусмал шарлана"
+          ],
+          correct: 0,
+          explain: "Хүчиллэг орчинд MnO₄⁻ (+7, ягаан) + 8H⁺ + 5e⁻ → Mn²⁺ (+2, өнгөгүй) + 4H₂O."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Хүчиллэг орчинд K₂Cr₂O₇ (улбар шар)-ийг этанол буюу Fe²⁺-аар үйлчилбэл ямар өнгөтэй болох вэ?",
+          options: [
+            "Тод ягаан өнгөтэй (MnO₄⁻)",
+            "Цэнхэр-ногоон / тод ногоон өнгөтэй (Cr³⁺)",
+            "Шар өнгөтэй (CrO₄²⁻)",
+            "Өнгөгүй тунгалаг болно"
+          ],
+          correct: 1,
+          explain: "Cr₂O₇²⁻ (+6, улбар шар) + 14H⁺ + 6e⁻ → 2Cr³⁺ (+3, ногоон) + 7H₂O."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Перманганатын ангижрах хагас урвалыг тэнцүүлнэ үү (хүчиллэг орчин).",
+          segments: [
+            "MnO₄⁻ + ",
+            { blankId: 0, options: ["4H⁺", "8H⁺", "2H⁺"], correct: "8H⁺" },
+            " + ",
+            { blankId: 1, options: ["3e⁻", "5e⁻", "2e⁻"], correct: "5e⁻" },
+            " → Mn²⁺ + 4H₂O"
+          ],
+          explain: "4 ширхэг O-г тэнцүүлэхэд 4H₂O, тиймээс 8H⁺ хэрэгтэй; цэнэг (−1 + 8) = +7-оос +2 болоход 5e⁻ авна."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Хүчтэй ШҮЛТЛЭГ (NaOH) орчинд MnO₄⁻ ангижрахдаа ямар ион ба өнгө үүсгэдэг вэ?",
+          options: [
+            "Өнгөгүй Mn²⁺ ион",
+            "Бор хүрэн MnO₂ тунадас",
+            "Ногоон өнгөтэй манганат ион MnO₄²⁻ (+6)",
+            "Шар өнгөтэй CrO₄²⁻ ион"
+          ],
+          correct: 2,
+          explain: "Шүлтлэг орчинд MnO₄⁻ (+7, ягаан) + e⁻ → MnO₄²⁻ (+6, тод ногоон)!"
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] KMnO₄-ийн ангижрах бүтээгдэхүүн ба өнгийг орчинтой нь холбоно уу.",
+          pairs: [
+            { left: "Хүчиллэг орчин (H⁺)", right: "Mn²⁺ (+2) — Өнгөгүй уусмал (5e⁻ авна)" },
+            { left: "Саармаг орчин (H₂O)", right: "MnO₂ (+4) — Хүрэн тунадас (3e⁻ авна)" },
+            { left: "Шүлтлэг орчин (OH⁻)", right: "MnO₄²⁻ (+6) — Ногоон уусмал (1e⁻ авна)" }
+          ],
+          explain: "Орчны pH өсөх тусам Mn(+7)-ийн ангижрах гүн багасдаг (+2 ← +4 ← +6)!"
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Cr₂O₇²⁻ + 14H⁺ + ? e⁻ → 2Cr³⁺ + 7H₂O хагас урвалд хэдэн электрон дутуу байна вэ?",
+          options: [
+            "3e⁻",
+            "5e⁻",
+            "12e⁻",
+            "6e⁻"
+          ],
+          correct: 3,
+          explain: "2 ширхэг Cr(+6) нь 2 ширхэг Cr(+3) болоход 2 × 3 = 6 электрон авна."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O хагас урвалд азотын исэлдэхүйн хэм хэдээс хэд болсон бэ?",
+          options: [
+            "+5-аас +2 болсон",
+            "+3-аас +2 болсон",
+            "+5-аас +4 болсон",
+            "−3-аас 0 болсон"
+          ],
+          correct: 0,
+          explain: "NO₃⁻-д N(+5), NO-д N(+2) тул 3 электрон авч ангижирсан."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] C₂O₄²⁻ → 2CO₂ + 2e⁻ хагас урвалд оксалат ион дахь нүүрстөрөгчийн исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+4",
+            "+3",
+            "+2",
+            "+1"
+          ],
+          correct: 1,
+          explain: "2x + 4(−2) = −2 → 2x = 6 → x = +3."
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Шүлтлэг орчинд ClO⁻ үүсэх хагас урвалыг нөхнө үү.",
+          segments: [
+            "Cl₂ + 4OH⁻ → 2ClO⁻ + ",
+            { blankId: 0, options: ["H₂O", "2H₂O", "4H₂O"], correct: "2H₂O" },
+            " + ",
+            { blankId: 1, options: ["2e⁻", "4e⁻", "1e⁻"], correct: "2e⁻" }
+          ],
+          explain: "Цэнэгийн баланс: зүүн талд −4; баруун талд 2(−1) + 2(−1) = −4. 4H ба 4O тэнцүү."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Саармаг орчинд SO₃²⁻ + H₂O → SO₄²⁻ + 2H⁺ + 2e⁻ урвалын тэнцвэрийг шалгавал баруун талын нийт цэнэг хэд вэ?",
+          options: [
+            "0",
+            "+2",
+            "−2 (зүүн талын SO₃²⁻-той тэнцүү)",
+            "−4"
+          ],
+          correct: 2,
+          explain: "Баруун талд: (−2) + 2(+1) + 2(−1) = −2. Хагас урвал бүрт атом ч, цэнэг ч тэнцүү байх ёстой!"
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] KMnO₄-аар титрлэхэд яагаад HCl (давсны хүчил) биш, зөвхөн шингэрүүлсэн H₂SO₄-ээр хүчиллэгжүүлдэг вэ?",
+          options: [
+            "HCl нь KMnO₄-тэй урвалдаж илүү сайн титрлэгддэг тул",
+            "H₂SO₄ нь усыг шингээж урвалыг зогсоодог тул",
+            "HCl нь сул хүчил учраас H⁺ ион үүсгэдэггүй тул",
+            "MnO₄⁻ нь HCl дахь Cl⁻ ионыг исэлдүүлж Cl₂ хий болгон үр дүнг гажуудуулдаг тул"
+          ],
+          correct: 3,
+          explain: "MnO₄⁻ нь Cl⁻-ийг Cl₂ болтол исэлдүүлдэг; харин SO₄²⁻ дахь S(+6) цааш исэлдэхгүй."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Хагас урвал: H₂O₂ → O₂ + 2H⁺ + 2e⁻. Энд H₂O₂ ямар үүрэг гүйцэтгэж байна вэ?",
+          options: [
+            "Электрон алдаж исэлдэж буй тул ангижруулагч",
+            "Электрон авч ангижирч буй тул исэлдүүлэгч",
+            "Зөвхөн хүчиллэг орчин үүсгэгч катализатор",
+            "Исэлдэхүйн хэм өөрчлөгдөөгүй саармаг бодис"
+          ],
+          correct: 0,
+          explain: "O(−1) → O(0) + e⁻ учраас электрон өгч ангижруулагч болж байна."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Тэнцүүлэх ба Титрлэлт",
+      title: "ГТ IV түвшин: Нарийн И/А тэгшитгэл тэнцүүлэх ба Титрлэлтийн тооцоо",
+      criteria: "СЗ 11.6в, СҮД 11.5.3 (ГТ-IV): Электрон-ионы балансаар бүрэн тэгшитгэл тэнцүүлэх ба стехиометрийн тооцоо хийх.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] a MnO₄⁻ + b Fe²⁺ + c H⁺ → Mn²⁺ + d Fe³⁺ + e H₂O тэгшитгэлийн зөв коэффициентүүд (a, b, c, d, e) аль нь вэ?",
+          options: [
+            "1, 3, 4, 3, 2",
+            "1, 5, 8, 5, 4",
+            "2, 5, 16, 5, 8",
+            "1, 2, 4, 2, 2"
+          ],
+          correct: 1,
+          explain: "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O ба 5(Fe²⁺ → Fe³⁺ + e⁻) тул коэффициент 1, 5, 8, 5, 4."
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Cr₂O₇²⁻ ба Fe²⁺-ийн хүчиллэг орчин дахь урвалын стехиометрийн харьцааг нөхнө үү.",
+          segments: [
+            "1 моль Cr₂O₇²⁻ нь ",
+            { blankId: 0, options: ["3 моль", "6 моль", "5 моль"], correct: "6 моль" },
+            " электрон авдаг тул яг ",
+            { blankId: 1, options: ["6 моль Fe²⁺", "3 моль Fe²⁺", "1 моль Fe²⁺"], correct: "6 моль Fe²⁺" },
+            " ионтой бүрэн урвалдана."
+          ],
+          explain: "Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] 3Cu + 8H⁺ + 2NO₃⁻ → 3Cu²⁺ + 2NO + 4H₂O тэгшитгэлд яагаад Cu-ийн өмнө 3, NO₃⁻-ийн өмнө 2 тавьсан бэ?",
+          options: [
+            "Cu нь 2e⁻ алдана, NO₃⁻ нь 3e⁻ авна; 2 ба 3-ийн хамгийн бага ерөнхий хуваагдагч нь 6 тул",
+            "Зэс нь 3 валенттай, харин азот нь 2 валенттай тул",
+            "Усны молекул 4 байгаа тул түүний хагасыг авсан",
+            "Зэсийн молийн масс азотоос 1.5 дахин их учраас"
+          ],
+          correct: 0,
+          explain: "3(Cu → Cu²⁺ + 2e⁻) ба 2(NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O) → нийт 6e⁻ тэнцэнэ."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] 25.0 см³ 0.10 моль/дм³ FeSO₄-ийн хүчиллэг уусмалыг бүрэн исэлдүүлэхэд 0.020 моль/дм³ KMnO₄-ийн уусмалаас хэдэн см³ шаардагдах вэ?",
+          options: [
+            "5.0 см³",
+            "12.5 см³",
+            "50.0 см³",
+            "25.0 см³"
+          ],
+          correct: 3,
+          explain: "n(Fe²⁺) = 0.025 × 0.10 = 0.0025 моль. 1:5 харьцаа тул n(MnO₄⁻) = 0.0025/5 = 0.0005 моль → V = 0.0005 / 0.020 = 0.025 дм³ = 25.0 см³."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] 1 моль исэлдүүлэгч хүчиллэг орчинд авах электроны тоог холбоно уу.",
+          pairs: [
+            { left: "1 моль MnO₄⁻ (→ Mn²⁺)", right: "5 моль электрон авна" },
+            { left: "1 моль Cr₂O₇²⁻ (→ 2Cr³⁺)", right: "6 моль электрон авна" },
+            { left: "1 моль H₂O₂ (→ 2H₂O)", right: "2 моль электрон авна" }
+          ],
+          explain: "Энэ 3 утгыг мэдэж байвал титрлэлтийн бүх бодлогыг маш хурдан бодно!"
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O урвалыг тэнцүүлэхэд ашигласан хамгийн бага ерөнхий электроны тоо хэд вэ?",
+          options: [
+            "5 электрон",
+            "10 электрон (2×5e⁻ ба 5×2e⁻)",
+            "16 электрон",
+            "8 электрон"
+          ],
+          correct: 1,
+          explain: "MnO₄⁻ 5e⁻ авна; C₂O₄²⁻ 2e⁻ алдана → ХБЕХ(5, 2) = 10 электрон."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] KMnO₄-аар Fe²⁺-ийг титрлэхэд яагаад тусгай өнгөний ИНДИКАТОР нэмэх шаардлагагүй байдаг вэ?",
+          options: [
+            "Fe²⁺ нь өөрөө улаан өнгөтэй тул урвалын төгсгөлийг заана",
+            "Урвалаар үүсэх ус нь уусмалыг хөх өнгөтэй болгодог тул",
+            "KMnO₄ өөрөө тод ягаан тул эквивалент цэг дээр илүүдэл дусал уусмалыг цайвар ягаан болгоно",
+            "Титрлэлтийн явцад хий ялгарч урвал дууссаныг мэдэгдэнэ"
+          ],
+          correct: 2,
+          explain: "KMnO₄ нь өөрөө индикатор (self-indicator): урвал дуусахад илүүдэл 1 дусал MnO₄⁻ ягаан туяа өгнө."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Аммиакийн катализаторт исэлдэх (азотын хүчил үйлдвэрлэх) урвалыг нөхнө үү.",
+          segments: [
+            "4NH₃ + 5O₂ → 4NO + ",
+            { blankId: 0, options: ["4H₂O", "6H₂O", "2H₂O"], correct: "6H₂O" },
+            " урвалд азотын исэлдэхүйн хэм −3-аас ",
+            { blankId: 1, options: ["+2", "+4", "+5"], correct: "+2" },
+            " болж өснө."
+          ],
+          explain: "N(−3 → +2) нь 5e⁻ алдана; O₂ нь 4e⁻ авна → 4NH₃ + 5O₂."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] 20.0 см³ 0.050 моль/дм³ K₂Cr₂O₇ уусмал нь хэдэн моль Sn²⁺ ионыг Sn⁴⁺ болтол исэлдүүлж чадах вэ?",
+          options: [
+            "0.0010 моль Sn²⁺",
+            "0.0060 моль Sn²⁺",
+            "0.0020 моль Sn²⁺",
+            "0.0030 моль Sn²⁺"
+          ],
+          correct: 3,
+          explain: "n(Cr₂O₇²⁻) = 0.020 × 0.050 = 0.0010 моль (6e⁻ авна = 0.0060 моль e⁻). Sn²⁺ → Sn⁴⁺ + 2e⁻ тул n(Sn²⁺) = 0.0060 / 2 = 0.0030 моль."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Шүлтлэг орчинд: 2MnO₄⁻ + SO₃²⁻ + 2OH⁻ → 2MnO₄²⁻ + SO₄²⁻ + H₂O. Энд SO₃²⁻-ийн урд яагаад 1, харин MnO₄⁻-ийн урд 2 байна вэ?",
+          options: [
+            "SO₃²⁻ (+4→+6) нь 2e⁻ алдана; харин MnO₄⁻ (+7→+6) нь 1e⁻ авна",
+            "Шүлтлэг орчинд хүхэр 1e⁻ алдаж, марганец 2e⁻ авдаг тул",
+            "OH⁻ ионы тоог 2 болгохын тулд дураараа авсан",
+            "Усны молекулыг устгахын тулд 2-оор үржүүлсэн"
+          ],
+          correct: 0,
+          explain: "Электрон баланс: 2(MnO₄⁻ + e⁻ → MnO₄²⁻) ба 1(SO₃²⁻ + 2OH⁻ → SO₄²⁻ + H₂O + 2e⁻)."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] 3Cl₂ + 6OH⁻ → 5Cl⁻ + ClO₃⁻ + 3H₂O диспропорцийн урвалд нийт 3 моль Cl₂-аас хэдэн моль нь исэлдэж, хэдэн моль нь ангижирсан бэ?",
+          options: [
+            "1.5 моль исэлдэж, 1.5 моль ангижирсан",
+            "0.5 моль Cl₂ исэлдэж (→1 ClO₃⁻), 2.5 моль Cl₂ ангижирсан (→5 Cl⁻)",
+            "2.5 моль Cl₂ исэлдэж, 0.5 моль Cl₂ ангижирсан",
+            "Зөвхөн 1 моль Cl₂ исэлдэж, үлдсэн 2 моль нь усанд ууссан"
+          ],
+          correct: 1,
+          explain: "Бүтээгдэхүүн: 5 Cl⁻ (2.5 Cl₂ ангижирсан) ба 1 ClO₃⁻ (0.5 Cl₂ исэлдсэн) → харьцаа 1 : 5!"
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] Электрон-ионы балансын аргаар тэгшитгэл тэнцүүлэхэд ямар 2 үндсэн зүйл ЗААВАЛ тэнцүү байх ёстой вэ?",
+          options: [
+            "Зөвхөн баруун ба зүүн талын урвалжийн эзлэхүүн",
+            "Зөвхөн уусмалын өнгө ба температур",
+            "Атомын тоо БА нийт цахилгаан цэнэг (өгсөн e⁻ = авсан e⁻)",
+            "Шүлт ба хүчлийн молекул массын нийлбэр"
+          ],
+          correct: 2,
+          explain: "Масс хадгалагдах (атомын тоо) ба цэнэг хадгалагдах (алдсан e⁻ = авсан e⁻) хууль биелэх ёстой."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Дан бодис (O₂, Fe) дахь исэлдэхүйн хэм хэд вэ?", options: ["Үргэлж 0", "+1", "−2"], correct: 0, explain: "Дан бодист исэлдэхүйн хэм = 0." },
+      { type: "mcq", text: "Нөхөх 2: MnO₄⁻ ион дахь Mn-ийн исэлдэхүйн хэм хэд вэ?", options: ["+4", "+7", "+2"], correct: 1, explain: "x + 4(−2) = −1 → x = +7." },
+      { type: "mcq", text: "Нөхөх 3: K₂Cr₂O₇ дахь Cr-ын исэлдэхүйн хэм хэд вэ?", options: ["+3", "+4", "+6"], correct: 2, explain: "2(+1) + 2x + 7(−2) = 0 → x = +6." },
+      { type: "mcq", text: "Нөхөх 4: Саармаг молекул дахь исэлдэхүйн хэмийн нийлбэр хэд вэ?", options: ["+1", "0", "−1"], correct: 1, explain: "Нейтрал нэгдэлд Σ = 0." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Электрон алдах үзэгдлийг юу гэдэг вэ?", options: ["Исэлдэх", "Ангижрах", "Саармагжих"], correct: 0, explain: "Электрон алдах = Исэлдэх (хэм өснө)." },
+      { type: "mcq", text: "Нөхөх 2: Электрон авч ангижирч буй бодис ямар үүрэгтэй вэ?", options: ["Ангижруулагч", "Исэлдүүлэгч", "Катализатор"], correct: 1, explain: "Бусдаас электрон авдаг тул исэлдүүлэгч." },
+      { type: "mcq", text: "Нөхөх 3: BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl нь И/А урвал мөн үү?", options: ["Тийм, маш хүчтэй И/А урвал", "Заримдаа мөн", "Үгүй, исэлдэхүйн хэм өөрчлөгдөөгүй"], correct: 2, explain: "Солилцох урвал И/А биш." },
+      { type: "mcq", text: "Нөхөх 4: Fe²⁺ → Fe³⁺ + e⁻ нь ямар процесс вэ?", options: ["Ангижрах", "Исэлдэх", "Задрал"], correct: 1, explain: "+2 → +3 өсч 1e⁻ алдсан тул исэлдэх." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Хүчиллэг орчинд ягаан MnO₄⁻ ямар өнгөтэй болдог вэ?", options: ["Өнгөгүй (Mn²⁺)", "Ногоон (MnO₄²⁻)", "Хүрэн тунадас (MnO₂)"], correct: 0, explain: "Mn(+7) → Mn(+2) 5e⁻ авч өнгөгүй болно." },
+      { type: "mcq", text: "Нөхөх 2: Хүчиллэг орчинд улбар шар Cr₂O₇²⁻ ямар өнгөтэй болох вэ?", options: ["Өнгөгүй", "Ногоон (Cr³⁺)", "Ягаан"], correct: 1, explain: "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ (ногоон) + 7H₂O." },
+      { type: "mcq", text: "Нөхөх 3: Шүлтлэг орчинд MnO₄⁻ ямар өнгөтэй ион үүсгэх вэ?", options: ["Өнгөгүй Mn²⁺", "Шар CrO₄²⁻", "Ногоон MnO₄²⁻"], correct: 2, explain: "Шүлтэд 1e⁻ авч ногоон манганат болно." },
+      { type: "mcq", text: "Нөхөх 4: KMnO₄ титрлэлтэд ямар хүчил хэрэглэдэг вэ?", options: ["Шингэрүүлсэн H₂SO₄", "Өтгөн HCl", "Цууны хүчил"], correct: 0, explain: "HCl нь Cl₂ болж исэлддэг тул H₂SO₄ ашиглана." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: 1 моль MnO₄⁻ хүчилд хэдэн моль Fe²⁺-ийг исэлдүүлэх вэ?", options: ["1 моль", "5 моль", "3 моль"], correct: 1, explain: "MnO₄⁻ 5e⁻ авна, Fe²⁺ 1e⁻ өгнө → 1 : 5." },
+      { type: "mcq", text: "Нөхөх 2: 1 моль Cr₂O₇²⁻ хүчилд хэдэн моль электрон авах вэ?", options: ["3 моль", "5 моль", "6 моль"], correct: 2, explain: "2Cr(+6) → 2Cr(+3) тул 6e⁻." },
+      { type: "mcq", text: "Нөхөх 3: Тэгшитгэл тэнцүүлэхэд алдсан ба авсан электроны тоо ямар байх ёстой вэ?", options: ["Тэнцүү", "Авсан нь их", "Алдсан нь их"], correct: 0, explain: "Электроны баланс: алдсан e⁻ = авсан e⁻." },
+      { type: "mcq", text: "Нөхөх 4: KMnO₄ титрлэлтэд нэмэлт индикатор хэрэгтэй юу?", options: ["Тийм, фенолфталеин", "Үгүй, өөрөө тод ягаан индикатор", "Тийм, цардуул"], correct: 1, explain: "Илүүдэл 1 дусал MnO₄⁻ ягаан өнгө өгнө." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-iseldex-angijrax.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_redox_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: MnO4- / Cr2O7^2- ОРЧНООС ХАМААРСАН ӨНГӨ БА ХЭМ
+  let lab1Ox = "mno4", lab1Env = "acid";
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  const LAB1_STATES = {
+    "mno4_acid": { startCol: "#c026d3", endCol: "#fce7f3", startLbl: "MnO₄⁻ (+7, Ягаан)", endLbl: "Mn²⁺ (+2, Өнгөгүй)", eq: "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O", eGain: 5, oxFrom: "+7", oxTo: "+2", ppt: false, desc: "Хүчиллэг орчинд KMnO₄ хамгийн гүн ангижирч (+7 → +2, 5e⁻ авч) ягаан өнгө арилна." },
+    "mno4_neutral": { startCol: "#c026d3", endCol: "#78350f", startLbl: "MnO₄⁻ (+7, Ягаан)", endLbl: "MnO₂ (+4, Хүрэн тунадас)", eq: "MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂↓ + 4OH⁻", eGain: 3, oxFrom: "+7", oxTo: "+4", ppt: true, desc: "Саармаг орчинд 3 электрон авч усанд уусдаггүй хүрэн MnO₂ тунадас бууна." },
+    "mno4_base": { startCol: "#c026d3", endCol: "#10b981", startLbl: "MnO₄⁻ (+7, Ягаан)", endLbl: "MnO₄²⁻ (+6, Ногоон)", eq: "MnO₄⁻ + e⁻ → MnO₄²⁻", eGain: 1, oxFrom: "+7", oxTo: "+6", ppt: false, desc: "Хүчтэй шүлтлэг орчинд ердөө 1 электрон авч тод ногоон манганат ион үүсгэнэ." },
+    "cr2o7_acid": { startCol: "#f97316", endCol: "#16a34a", startLbl: "Cr₂O₇²⁻ (+6, Улбар шар)", endLbl: "Cr³⁺ (+3, Ногоон)", eq: "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O", eGain: 6, oxFrom: "+6", oxTo: "+3", ppt: false, desc: "Хүчиллэг орчинд улбар шар дихромат ион 6 электрон авч тод ногоон Cr³⁺ болно." },
+    "cr2o7_neutral": { startCol: "#f97316", endCol: "#f97316", startLbl: "Cr₂O₇²⁻ (+6)", endLbl: "Cr₂O₇²⁻ ⇌ CrO₄²⁻ (+6)", eq: "Cr₂O₇²⁻ + H₂O ⇌ 2CrO₄²⁻ + 2H⁺", eGain: 0, oxFrom: "+6", oxTo: "+6", ppt: false, desc: "Саармаг орчинд И/А урвал муу явагдана; харин тэнцвэрийн өнгө улбар-шар завсар байна." },
+    "cr2o7_base": { startCol: "#f97316", endCol: "#eab308", startLbl: "Cr₂O₇²⁻ (+6, Улбар)", endLbl: "CrO₄²⁻ (+6, Шар)", eq: "Cr₂O₇²⁻ + 2OH⁻ → 2CrO₄²⁻ + H₂O", eGain: 0, oxFrom: "+6", oxTo: "+6", ppt: false, desc: "Шүлт нэмэхэд И/А урвал биш, харин хүчил-суурийн шилжилтээр шар хромат (CrO₄²⁻, +6 хэвээр) үүснэ." }
+  };
+
+  function setLab1Ox(o) {
+    lab1Ox = o;
+    document.getElementById("l1o-mno4").className = o === "mno4"
+      ? "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-fuchsia-700 bg-fuchsia-600 text-white transition"
+      : "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-fuchsia-300 bg-fuchsia-50 text-fuchsia-950 hover:bg-fuchsia-100 transition";
+    document.getElementById("l1o-cr2o7").className = o === "cr2o7"
+      ? "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-orange-700 bg-orange-600 text-white transition"
+      : "px-3 py-1.5 rounded-xl text-xs font-extrabold border border-orange-400 bg-orange-50 text-orange-950 hover:bg-orange-100 transition";
+    drawLab1();
+  }
+
+  function setLab1Env(e) {
+    lab1Env = e;
+    const st = {
+      acid: ["border-rose-700 bg-rose-600 text-white", "border-rose-300 bg-rose-50 text-rose-950 hover:bg-rose-100"],
+      neutral: ["border-sky-700 bg-sky-600 text-white", "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"],
+      base: ["border-indigo-700 bg-indigo-600 text-white", "border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100"]
+    };
+    ["acid", "neutral", "base"].forEach(k => {
+      const b = document.getElementById(`l1e-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === e ? st[k][0] : st[k][1]}`;
+    });
+    drawLab1();
+  }
+
+  function resetLab1() { setLab1Ox("mno4"); setLab1Env("acid"); }
+
+  function drawLab1() {
+    const st = LAB1_STATES[`${lab1Ox}_${lab1Env}`];
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+
+    // Two beakers: Before -> After
+    [[45, st.startCol, "Урвалын өмнө", st.startLbl, false], [260, st.endCol, "Урвалын дараа", st.endLbl, st.ppt]].forEach(([bx, col, topTxt, botTxt, hasPpt]) => {
+      l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2.2;
+      l1Ctx.beginPath(); l1Ctx.moveTo(bx, 52); l1Ctx.lineTo(bx, 175); l1Ctx.lineTo(bx + 110, 175); l1Ctx.lineTo(bx + 110, 52); l1Ctx.stroke();
+      l1Ctx.fillStyle = col; l1Ctx.globalAlpha = 0.72;
+      l1Ctx.fillRect(bx + 2, 92, 106, 81);
+      l1Ctx.globalAlpha = 1;
+      if (hasPpt) {
+        l1Ctx.fillStyle = "#451a03";
+        l1Ctx.fillRect(bx + 4, 160, 102, 13);
+      }
+      l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.font = "bold 11px Inter"; l1Ctx.fillText(topTxt, bx + 12, 38);
+      l1Ctx.fillStyle = "#fde047"; l1Ctx.font = "bold 10px Inter"; l1Ctx.fillText(botTxt, bx - 6, 198);
+    });
+
+    // Arrow
+    l1Ctx.fillStyle = "#38bdf8"; l1Ctx.font = "bold 14px Inter";
+    l1Ctx.fillText(st.eGain > 0 ? `+ ${st.eGain}e⁻ →` : "H⁺ / OH⁻ →", 172, 125);
+    l1Ctx.fillStyle = "#94a3b8"; l1Ctx.font = "bold 11px Inter";
+    l1Ctx.fillText(`Исэлдэхүйн хэм: ${st.oxFrom} → ${st.oxTo}`, 138, 222);
+
+    document.getElementById("l1-info-box").innerHTML = `
+      <div class="font-extrabold text-slate-900 text-sm">${st.startLbl} → ${st.endLbl}</div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-sky-200 font-bold text-slate-900">${st.eq}</div>
+      <p class="text-slate-700">${st.desc}</p>
+    `;
+  }
+
+  // LAB 2: ЭЛЕКТРОН-ИОНЫ БАЛАНСЫН 5 АЛХАМТ ТЭНЦҮҮЛЭГЧ
+  const EQ_STEPS = [
+    {
+      title: "MnO₄⁻ + Fe²⁺ + H⁺ → Mn²⁺ + Fe³⁺ + H₂O",
+      steps: [
+        { head: "Алхам 1: Исэлдэхүйн хэмийг тодорхойлох", lines: ["MnO₄⁻: Mn(+7)  →  Mn²⁺: Mn(+2)  (буурсан = ангижирна)", "Fe²⁺ (+2)  →  Fe³⁺ (+3)  (өссөн = исэлдэнэ)"], note: "Нэг элемент исэлдэж (+2→+3), нөгөө нь ангижирч (+7→+2) байна." },
+        { head: "Алхам 2: Хоёр хагас урвал бичих", lines: ["Ангижрах: MnO₄⁻ → Mn²⁺", "Исэлдэх: Fe²⁺ → Fe³⁺"], note: "Үндсэн атомыг (Mn ба Fe) тэнцүү эсэхийг шалгана (1 = 1)." },
+        { head: "Алхам 3: O ба H-ийг H₂O, H⁺-аар тэнцүүлэх", lines: ["MnO₄⁻ + 8H⁺ → Mn²⁺ + 4H₂O", "Fe²⁺ → Fe³⁺ (O, H байхгүй)"], note: "Зүүн талд 4 ширхэг O байгаа тул баруун талд 4H₂O, зүүнд 8H⁺ нэмнэ." },
+        { head: "Алхам 4: Цэнэгийг e⁻-оор тэнцүүлэх ба үржүүлэх", lines: ["MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O   | × 1", "Fe²⁺ → Fe³⁺ + e⁻                  | × 5"], note: "5e⁻ ба 1e⁻-ийн ХБЕХ нь 5 тул Fe²⁺ хагас урвалыг 5-аар үржүүлнэ." },
+        { head: "Алхам 5: Нэмж эцсийн тэгшитгэл гаргах", lines: ["MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O", "Шалгалт: Зүүн цэнэг = −1 + 10 + 8 = +17 | Баруун = +2 + 15 = +17 ✅"], note: "Атом ба цэнэг хоёулаа бүрэн тэнцлээ!" }
+      ]
+    },
+    {
+      title: "Cr₂O₇²⁻ + Fe²⁺ + H⁺ → Cr³⁺ + Fe³⁺ + H₂O",
+      steps: [
+        { head: "Алхам 1: Исэлдэхүйн хэм", lines: ["Cr₂O₇²⁻: Cr(+6) → Cr³⁺: Cr(+3)", "Fe²⁺ (+2) → Fe³⁺ (+3)"], note: "Дихромат ионд 2 ширхэг Cr атом байгааг анхаар!" },
+        { head: "Алхам 2: Хоёр хагас урвал (Cr-г 2 болгох!)", lines: ["Cr₂O₇²⁻ → 2Cr³⁺", "Fe²⁺ → Fe³⁺"], note: "Cr₂O₇²⁻ дээр 2 Cr байгаа тул баруун талд заавал 2Cr³⁺ бичнэ." },
+        { head: "Алхам 3: O ба H тэнцүүлэх", lines: ["Cr₂O₇²⁻ + 14H⁺ → 2Cr³⁺ + 7H₂O", "Fe²⁺ → Fe³⁺"], note: "7 ширхэг O тул 7H₂O ба 14H⁺ нэмнэ." },
+        { head: "Алхам 4: Электроны баланс (6e⁻ ба 1e⁻)", lines: ["Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O | × 1", "Fe²⁺ → Fe³⁺ + e⁻                    | × 6"], note: "2Cr(+6) → 2Cr(+3) болоход нийт 6 электрон шаардлагатай." },
+        { head: "Алхам 5: Эцсийн тэнцүүлсэн тэгшитгэл", lines: ["Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O", "Шалгалт: Зүүн цэнэг = −2 + 12 + 14 = +24 | Баруун = 6 + 18 = +24 ✅"], note: "1 моль Cr₂O₇²⁻ нь 6 моль Fe²⁺-тэй урвалдана." }
+      ]
+    },
+    {
+      title: "Cu + NO₃⁻ + H⁺ → Cu²⁺ + NO + H₂O",
+      steps: [
+        { head: "Алхам 1: Исэлдэхүйн хэм", lines: ["Cu (0) → Cu²⁺ (+2)   (исэлдэнэ)", "NO₃⁻: N(+5) → NO: N(+2)  (ангижирна)"], note: "Шингэн азотын хүчилд Cu уусаж NO хий ялгардаг." },
+        { head: "Алхам 2: Хоёр хагас урвал", lines: ["Cu → Cu²⁺", "NO₃⁻ → NO"], note: "Cu ба N тус бүр 1 атом." },
+        { head: "Алхам 3: O ба H тэнцүүлэх", lines: ["Cu → Cu²⁺", "NO₃⁻ + 4H⁺ → NO + 2H₂O"], note: "Зүүнд 3 O, баруунд 1 O тул 2 O дутуу → +2H₂O ба +4H⁺." },
+        { head: "Алхам 4: Электроны баланс (2e⁻ ба 3e⁻)", lines: ["Cu → Cu²⁺ + 2e⁻             | × 3", "NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O | × 2"], note: "ХБЕХ(2, 3) = 6 электрон." },
+        { head: "Алхам 5: Эцсийн тэнцүүлсэн тэгшитгэл", lines: ["3Cu + 2NO₃⁻ + 8H⁺ → 3Cu²⁺ + 2NO + 4H₂O", "Шалгалт: Зүүн цэнэг = −2 + 8 = +6 | Баруун = 3(+2) = +6 ✅"], note: "Молекул хэлбэрт: 3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O." }
+      ]
+    },
+    {
+      title: "MnO₄⁻ + SO₃²⁻ + OH⁻ → MnO₄²⁻ + SO₄²⁻ + H₂O",
+      steps: [
+        { head: "Алхам 1: Исэлдэхүйн хэм (Шүлтлэг орчин)", lines: ["MnO₄⁻: Mn(+7) → MnO₄²⁻: Mn(+6)", "SO₃²⁻: S(+4) → SO₄²⁻: S(+6)"], note: "Шүлтлэг орчинд MnO₄⁻ ердөө 1e⁻ авч MnO₄²⁻ болно." },
+        { head: "Алхам 2: Хоёр хагас урвал", lines: ["MnO₄⁻ → MnO₄²⁻", "SO₃²⁻ → SO₄²⁻"], note: "Анхаар: шүлтлэг орчинд H⁺ байхгүй, зөвхөн OH⁻ ба H₂O ашиглана!" },
+        { head: "Алхам 3: Шүлтлэг орчинд O, H тэнцүүлэх", lines: ["MnO₄⁻ → MnO₄²⁻", "SO₃²⁻ + 2OH⁻ → SO₄²⁻ + H₂O"], note: "O нэг ширхэг дутуу талд 2OH⁻, нөгөө талд H₂O нэмнэ." },
+        { head: "Алхам 4: Электроны баланс (1e⁻ ба 2e⁻)", lines: ["MnO₄⁻ + e⁻ → MnO₄²⁻           | × 2", "SO₃²⁻ + 2OH⁻ → SO₄²⁻ + H₂O + 2e⁻ | × 1"], note: "ХБЕХ(1, 2) = 2 электрон." },
+        { head: "Алхам 5: Эцсийн тэнцүүлсэн тэгшитгэл", lines: ["2MnO₄⁻ + SO₃²⁻ + 2OH⁻ → 2MnO₄²⁻ + SO₄²⁻ + H₂O", "Шалгалт: Зүүн = −2 −2 −2 = −6 | Баруун = −4 −2 = −6 ✅"], note: "Шүлтлэг орчинд цэнэг сөрөг хэдий ч хоёр тал яг тэнцүү!" }
+      ]
+    }
+  ];
+
+  let lab2Eq = 0, lab2Step = 0;
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function setLab2Eq(idx) {
+    lab2Eq = idx;
+    [0, 1, 2, 3].forEach(i => {
+      const b = document.getElementById(`l2q-${i}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${i === idx ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200"}`;
+    });
+    drawLab2();
+  }
+
+  function setLab2Step(st) {
+    lab2Step = st;
+    [0, 1, 2, 3, 4].forEach(i => {
+      const b = document.getElementById(`l2s-${i}`);
+      if (b) {
+        if (i === 4) b.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold border transition ${i === st ? "border-emerald-700 bg-emerald-600 text-white" : "border-emerald-400 bg-emerald-50 text-emerald-950 hover:bg-emerald-100"}`;
+        else b.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold border transition ${i === st ? "border-indigo-700 bg-indigo-600 text-white" : "border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100"}`;
+      }
+    });
+    drawLab2();
+  }
+
+  function drawLab2() {
+    const eqObj = EQ_STEPS[lab2Eq];
+    const stObj = eqObj.steps[lab2Step];
+
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    l2Ctx.fillStyle = "#94a3b8"; l2Ctx.font = "bold 11px Inter";
+    l2Ctx.fillText(eqObj.title, 18, 26);
+
+    l2Ctx.fillStyle = "#fbbf24"; l2Ctx.font = "bold 12px Inter";
+    l2Ctx.fillText(stObj.head, 18, 56);
+
+    l2Ctx.fillStyle = "#0f172a"; l2Ctx.fillRect(14, 72, 432, 92);
+    l2Ctx.strokeStyle = lab2Step === 4 ? "#10b981" : "#38bdf8"; l2Ctx.lineWidth = 1.6;
+    l2Ctx.strokeRect(14, 72, 432, 92);
+
+    l2Ctx.fillStyle = lab2Step === 4 ? "#34d399" : "#f8fafc";
+    l2Ctx.font = "bold 12px monospace";
+    l2Ctx.fillText(stObj.lines[0], 24, 106);
+    l2Ctx.fillStyle = "#7dd3fc";
+    l2Ctx.fillText(stObj.lines[1], 24, 138);
+
+    l2Ctx.fillStyle = "#cbd5e1"; l2Ctx.font = "11px Inter";
+    l2Ctx.fillText(`Алхам ${lab2Step + 1} / 5`, 18, 188);
+
+    document.getElementById("l2-step-box").innerHTML = `
+      <div class="font-extrabold text-indigo-950 text-sm">${stObj.head}</div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-indigo-200 font-bold text-slate-900 space-y-1">
+        <div>${stObj.lines[0]}</div>
+        <div>${stObj.lines[1]}</div>
+      </div>
+      <p class="text-slate-700">${stObj.note}</p>
+    `;
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  resetLab1();
+  setLab2Eq(0);
+  setLab2Step(0);
+</script>
+</body>
+</html>

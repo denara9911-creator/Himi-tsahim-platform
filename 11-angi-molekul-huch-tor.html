@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Молекул хоорондын хүч ба Талст оронт тор</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .lab-preset-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 3 (Модуль 2): Молекул хоорондын хүч ба Талст тор</span>
+          <span>•</span>
+          <span>СҮД 11.3.2 (11.3.2.1 – 11.3.2.2)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Ван дер Ваальсын хүч, Устөрөгчийн холбоо ба Талст оронт тор
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>❄️</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <div class="bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-100">💡 Яагаад ус 100°C-д буцалж, мөс усанд хөвдөг вэ?</div>
+          <h2 class="text-base sm:text-lg font-extrabold">Молекул ДОТОРХ холбоо биш, молекул ХООРОНДЫН хүч буцлах цэгийг шийддэг!</h2>
+          <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">
+            Ус буцлах үед H–O холбоо тасардаггүй — харин нэг усны молекул нөгөө усны молекулаасаа салдаг. Доорх 4 лабораториор үүнийг нүдээр харъя.
+          </p>
+        </div>
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-sky-900 hover:bg-sky-50 text-xs font-extrabold shadow transition">
+          Шууд даалгавар руу орох →
+        </button>
+      </div>
+
+      <!-- LAB 1: МОЛЕКУЛ ХООРОНДЫН ХҮЧНИЙ 3 ТӨРӨЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Молекул хоорондын хүчний 3 түвшин
+              </h2>
+              <p class="text-xs text-slate-500">Дисперсийн хүч (сул) → Байнгын диполь-диполь (дунд) → Устөрөгчийн холбоо (хүчтэй)</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setLab1Force('disp')" id="l1f-disp" class="lab-preset-btn active px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition">1. Дисперс (I₂ / CH₄)</button>
+            <button type="button" onclick="setLab1Force('dip')" id="l1f-dip" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">2. Диполь–диполь (HCl)</button>
+            <button type="button" onclick="setLab1Force('hbond')" id="l1f-hbond" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">3. Устөрөгчийн холбоо (H₂O)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="420" height="190" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm text-slate-700">
+            <div id="l1-force-desc" class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1.5 leading-relaxed"></div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs font-semibold">
+              📊 Хүчний эрэмбэ: <b>Ковалент холбоо (100%)</b> ≫ Устөрөгчийн холбоо (~10%) &gt; Диполь-диполь (~2%) &gt; Дисперс (~0.5%)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: "FON" ДҮРЭМ БА БУЦЛАХ ЦЭГИЙН ГАЖИГ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Устөрөгчийн холбоо шалгагч ("FON" дүрэм) ба Буцлах цэг
+              </h2>
+              <p class="text-xs text-slate-500">СҮДШ 11.3.2.1 • Молекулуудын хооронд устөрөгчийн холбоо үүсэх эсэхийг шалгаж, графикийг хараарай</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="checkHBondMol('H2O')" id="l2m-H2O" class="lab-preset-btn active px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition">H₂O</button>
+            <button type="button" onclick="checkHBondMol('NH3')" id="l2m-NH3" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">NH₃</button>
+            <button type="button" onclick="checkHBondMol('H2S')" id="l2m-H2S" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">H₂S</button>
+            <button type="button" onclick="checkHBondMol('CH4')" id="l2m-CH4" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">CH₄</button>
+            <button type="button" onclick="checkHBondMol('EtOH')" id="l2m-EtOH" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">C₂H₅OH (Спирт)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab2-canvas" width="420" height="190" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm text-slate-700">
+            <div id="l2-hbond-result" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-1.5 leading-relaxed"></div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs font-bold text-amber-950">
+              🔑 "FON" алтан дүрэм: Устөрөгч (H) нь зөвхөн <b>F (фтор), O (хүчилтөрөгч), N (азот)</b> гурвын аль нэгтэй ШУУД холбогдсон үед л молекул хооронд устөрөгчийн холбоо үүсгэнэ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: МӨС БА ШИНГЭН УСНЫ НЯГТ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-cyan-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 3: Мөс яагаад усанд хөвдөг вэ? (Устөрөгчийн холбооны нөлөө)
+              </h2>
+              <p class="text-xs text-slate-500">0°C (Мөс) ба 25°C (Шингэн ус) горимыг сольж молекулуудын зайг харьцуулаарай</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setLab3Ice(true)" id="l3i-ice" class="lab-preset-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold border transition">🧊 0°C Мөс (0.92 г/см³)</button>
+            <button type="button" onclick="setLab3Ice(false)" id="l3i-water" class="lab-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">💧 25°C Ус (1.00 г/см³)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab3-canvas" width="420" height="175" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <div id="l3-ice-desc" class="rounded-2xl bg-cyan-50 border border-cyan-200 p-4 space-y-1.5 leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 4: ТАЛСТ ОРОНТ ТОРЫН 4 ТӨРӨЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 4: Талст оронт торын 4 төрөл ангилагч
+              </h2>
+              <p class="text-xs text-slate-500">СҮДШ 11.3.2.2 • Атомын, Молекулын, Ионы, Металлын торын зангилаа ба шинж чанар</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setLab4Lattice('atom')" id="l4l-atom" class="lab-preset-btn active px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition">💎 Атомын (Алмаз, SiO₂)</button>
+            <button type="button" onclick="setLab4Lattice('mol')" id="l4l-mol" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">❄️ Молекулын (I₂, Мөс)</button>
+            <button type="button" onclick="setLab4Lattice('ion')" id="l4l-ion" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">🧂 Ионы (NaCl)</button>
+            <button type="button" onclick="setLab4Lattice('met')" id="l4l-met" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">🪙 Металлын (Cu, Fe)</button>
+          </div>
+        </div>
+
+        <div id="l4-lattice-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Ван дер Ваальс ба H-холбоо</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">"FON" дүрэм ба Шалгах</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Буцлах цэг ба Мөс</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Талст оронт тор ангилах</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 12 ДААЛГАВАР
+              </span>
+              <button type="button" id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллах
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Буруу хариулсан ч онолыг уншаад нөхөх 4 асуултаар оноогоо бүрэн авах боломжтой!
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button type="button" onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Гүйцэтгэлийн түвшин бүрийн дүн (Түвшин бүр 12 оноо)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            48 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Ван дер Ваальс ба H-холбоо",
+      title: "ГТ I түвшин: Молекул хоорондын хүчний төрөл ба " + '"FON"' + " үндэс",
+      criteria: "СҮДШ 11.3.2.1 & 11.3.2.2 (ГТ-I): Ван дер Ваальсын хүч (дисперс, диполь-диполь), устөрөгчийн холбоо болон талст оронт торын үндсэн 4 төрлийг таних.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Ус буцалж уур болж хувирах үед ямар холбоо тасардаг вэ?",
+          options: [
+            "Усны молекул доторх O–H ковалент холбоо тасарна",
+            "Усны молекулуудын ХООРОНД орших устөрөгчийн холбоо ба молекул хоорондын хүч тасарна",
+            "Устөрөгч ба хүчилтөрөгчийн цөм задарна",
+            "Ионы холбоо тасарна"
+          ],
+          correct: 1,
+          explain: "Хайлах ба буцлах үед молекул доторх бат бөх ковалент холбоо хэвээр үлдэж, зөвхөн молекул хоорондын сул хүч тасардаг."
+        },
+        {
+          id: "I_2", type: "match",
+          text: "2. [Харгалзуулах] Молекул хоорондын хүчний 3 үндсэн төрлийг тайлбартай нь харгалзуулна уу.",
+          pairs: [
+            { left: "Дисперсийн хүч (түр зуурын диполь)", right: "Бүх молекулд (ялангуяа туйлгүй CH₄, I₂, Ar) үүсэх хамгийн сул хүч" },
+            { left: "Байнгын диполь–диполийн хүч", right: "Туйлтай молекулууд (жишээ нь HCl, HBr)-ын δ⁺ ба δ⁻ таталцал" },
+            { left: "Устөрөгчийн холбоо", right: "H нь F, O, N-тэй холбогдсон үед үүсэх хамгийн хүчтэй молекул хоорондын хүч" }
+          ],
+          explain: "Дисперс < Диполь-диполь < Устөрөгчийн холбоо гэж хүч нь өснө."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Устөрөгчийн холбоо үүсэх нөхцөлийг нөхнө үү.",
+          segments: [
+            "Молекул хооронд устөрөгчийн холбоо үүсэхийн тулд H атом нь өндөр цахилгаан сөрөг чанартай ",
+            { blankId: 0, options: ["F, O, N", "C, S, P", "Na, K, Ca"], correct: "F, O, N" },
+            " атомуудын аль нэгтэй шууд холбогдсон байх ёстой бөгөөд нөгөө молекулын ",
+            { blankId: 1, options: ["чөлөөт хос электронтой", "цөмтэй", "нейтронтой"], correct: "чөлөөт хос электронтой" },
+            " таталцана."
+          ],
+          explain: "Устөрөгчийн холбоо = H–(F, O, N) ба нөгөө молекулын (F, O, N)-ийн чөлөөт хос электроны хооронд үүснэ."
+        },
+        {
+          id: "I_4", type: "mcq",
+          text: "4. [Сонгох] Талст оронт торын үндсэн 4 төрөл аль нь вэ?",
+          options: [
+            "Атомын, молекулын, ионы, металлын талст оронт тор",
+            "Хийн, шингэний, плазмын, хатуу тор",
+            "Протоны, нейтроны, электроны, кваркийн тор",
+            "Зөвхөн ионы ба молекулын 2 тор"
+          ],
+          correct: 0,
+          explain: "Бодисын талст бүтцийг Атом, Молекул, Ион, Металлын гэж 4 ангилна."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Дараах бодисуудын алинд нь зөвхөн дисперсийн (түр зуурын диполийн) хүч үйлчлэх вэ?",
+          options: ["H₂O", "HCl", "CH₄ (Метан, туйлгүй)", "NH₃"],
+          correct: 2,
+          explain: "CH₄ нь тэгш хэмтэй туйлгүй молекул учраас байнгын диполь ба H-холбоо үүсгэхгүй, зөвхөн дисперсийн хүчтэй."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Ямар ч атом ба молекулын хооронд ямар хүч ЗААВАЛ байдаг вэ?",
+          options: ["Ионы хүч", "Металлын холбоо", "Дисперсийн (Лондоны) хүч", "Устөрөгчийн холбоо"],
+          correct: 2,
+          explain: "Электрон байнга хөдөлж түр зуурын диполь үүсгэдэг тул дисперсийн хүч бүх молекулд байна."
+        },
+        {
+          id: "I_7", type: "fill",
+          text: "7. [Нөхөх] Талст оронт торын зангилаа дээр ямар жижиг хэсгүүд байрладгийг нөхнө үү.",
+          segments: [
+            "Ионы талст оронт торын зангилаа дээр эсрэг цэнэгтэй ",
+            { blankId: 0, options: ["катион ба анионууд", "саармаг молекулууд", "чөлөөт атомууд"], correct: "катион ба анионууд" },
+            " байрлана. Харин молекулын талст оронт торын зангилаа дээр ",
+            { blankId: 1, options: ["молекулууд", "металлын ион", "протонууд"], correct: "молекулууд" },
+            " оршино."
+          ],
+          explain: "Торны нэр нь зангилаан дээр байрлах жижиг хэсгийн нэрээр нэрлэгдэнэ."
+        },
+        {
+          id: "I_8", type: "mcq",
+          text: "8. [Сонгох] Дараах хосуудаас аль нь молекулуудынхаа хооронд УСТӨРӨГЧИЙН ХОЛБОО үүсгэж чадах вэ?",
+          options: ["CH₄ ба C₂H₆", "NH₃ ба HF", "CO₂ ба Cl₂", "HCl ба HBr"],
+          correct: 1,
+          explain: "NH₃ (N–H) болон HF (H–F) нь 'FON' дүрэмд нийцнэ."
+        },
+        {
+          id: "I_9", type: "match",
+          text: "9. [Харгалзуулах] Бодисуудыг талст оронт торын төрөлтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Алмаз (C) ба Кварц (SiO₂)", right: "Атомын талст оронт тор" },
+            { left: "Хуурай мөс (CO₂) ба Иод (I₂)", right: "Молекулын талст оронт тор" },
+            { left: "Хоолны давс (NaCl)", right: "Ионы талст оронт тор" }
+          ],
+          explain: "Алмаз/SiO₂ = атом; CO₂/I₂ = молекул; NaCl = ион."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] VII бүлгийн энгийн бодисууд F₂ (хий), Cl₂ (хий), Br₂ (шингэн), I₂ (хатуу) болж буцлах цэг нь доошлох тусам яагаад өсдөг вэ?",
+          options: [
+            "Устөрөгчийн холбоо үүсдэг тул",
+            "Электроны тоо ба молекул масс өсөхөд дисперсийн хүч хүчтэй болдог тул",
+            "Ионы холбоо үүсдэг тул",
+            "Металлын холбоо үүсдэг тул"
+          ],
+          correct: 1,
+          explain: "Молекул томрох (электроны тоо ихсэх) тусам түр зуурын диполь амархан үүсч дисперсийн хүч нэмэгдэнэ."
+        },
+        {
+          id: "I_11", type: "fill",
+          text: "11. [Нөхөх] Устөрөгчийн холбооны хүчийг ковалент холбоотой харьцуулан нөхнө үү.",
+          segments: [
+            "Устөрөгчийн холбоо нь молекул хоорондын хүчнүүд дотроо хамгийн ",
+            { blankId: 0, options: ["хүчтэй", "сул", "тэг"], correct: "хүчтэй" },
+            " нь боловч молекул доторх ковалент холбооноос ойролцоогоор 10 дахин ",
+            { blankId: 1, options: ["сул", "хүчтэй", "урт биш"], correct: "сул" },
+            " байдаг."
+          ],
+          explain: "H-холбоо (~20 кЖ/моль) нь ковалент холбоо (~400 кЖ/моль)-ноос хамаагүй сул."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Мөнгө (Ag) ба Зэс (Cu) ямар талст оронт тортой вэ?",
+          options: ["Ионы тор", "Молекулын тор", "Атомын тор", "Металлын талст оронт тор"],
+          correct: 3,
+          explain: "Бүх цэвэр металл нь металлын талст оронт тортой."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: '"FON" дүрэм ба Шалгах',
+      title: "ГТ II түвшин: Молекулын бүтцээс Устөрөгчийн холбоо ба Ван дер Ваальсын хүч тогтоох",
+      criteria: "СҮДШ 11.3.2.1 (ГТ-II): Өгсөн молекулын бүтэц байгууллаас устөрөгчийн холбоо болон диполь-диполь, дисперсийн хүч үүсэх эсэхийг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Формальдегид (H₂C=O) молекулуудын хооронд ямар хүч үйлчлэх ба тэдгээрийн ХООРОНД устөрөгчийн холбоо үүсэх үү?",
+          options: [
+            "Устөрөгчийн холбоо үүснэ, учир нь H ба O хоёулаа бий",
+            "Цэвэр H₂C=O молекул дотор H нь C-тэй (O-тэй биш) холбогдсон тул өөр хоорондоо устөрөгчийн холбоо ҮҮСГЭХГҮЙ; харин диполь–диполийн хүч үйлчилнэ",
+            "Зөвхөн ионы холбоо үүснэ",
+            "Зөвхөн дисперсийн хүч үүснэ, туйлгүй тул"
+          ],
+          correct: 1,
+          explain: "Маш чухал анхаарах зүйл! H₂C=O-д H нь C-д холбогдсон, O-д шууд холбогдоогүй тул өөр хоорондоо H-холбоо үүсгэхгүй (гэхдээ устай холиход усны H-тай үүсгэж чадна)."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Этанол (CH₃CH₂OH) болон Диметилийн эфир (CH₃–O–CH₃) ижил молекул масстай (M=46) боловч этанол 78°C-д, эфир -24°C-д буцалдаг. Шалтгаан юу вэ?",
+          options: [
+            "Этанолд O–H бүлэг байгаа тул молекул хоорондоо УСТӨРӨГЧИЙН ХОЛБОО үүсгэдэг; эфирт O–H байхгүй",
+            "Эфир нь металлын холбоотой тул",
+            "Этанол нь ионы нэгдэл тул",
+            "Эфир нь илүү хүнд учраас"
+          ],
+          correct: 0,
+          explain: "CH₃CH₂–O–H нь –OH бүлэгтэй тул устөрөгчийн холбоо үүсгэж буцлах цэгийг нь 100°C-аар өсгөнө!"
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Усны нэг молекул хүрээлэн буй бусад усны молекулуудтай хэдэн устөрөгчийн холбоо үүсгэж болохыг нөхнө үү.",
+          segments: [
+            "Усны (H₂O) хүчилтөрөгч дээр 2 ширхэг ",
+            { blankId: 0, options: ["чөлөөт хос электрон", "протон", "давхар холбоо"], correct: "чөлөөт хос электрон" },
+            " байх ба 2 ширхэг δ⁺ устөрөгч байгаа тул нэг усны молекул хамгийн ихдээ ",
+            { blankId: 1, options: ["4", "1", "8"], correct: "4" },
+            " ширхэг устөрөгчийн холбоо үүсгэж чадна."
+          ],
+          explain: "2 чөлөөт хос + 2 H атом = дээд тал нь 4 устөрөгчийн холбоо (тетраэдр орчин)."
+        },
+        {
+          id: "II_4", type: "match",
+          text: "4. [Харгалзуулах] Дараах органик ба органик биш бодисуудыг молекул хоорондын гол хүчтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Цууны хүчил (CH₃COOH)", right: "Устөрөгчийн холбоо (–OH бүлэгтэй)" },
+            { left: "Хлорт устөрөгч (HCl)", right: "Байнгын диполь–диполийн хүч" },
+            { left: "Пропан (C₃H₈)", right: "Зөвхөн дисперсийн (Лондоны) хүч" }
+          ],
+          explain: "CH₃COOH нь H-холбоо үүсгэж димер ч болдог; HCl нь туйлтай; C₃H₈ нь туйлгүй."
+        },
+        {
+          id: "II_5", type: "mcq",
+          text: "5. [Сонгох] Дараах бодисуудаас аль нь ӨӨР ХООРОНДОО устөрөгчийн холбоо үүсгэж ЧАДАХГҮЙ вэ?",
+          options: ["NH₃", "HF", "CH₃NH₂ (Метиламин)", "H₂S"],
+          correct: 3,
+          explain: "Хүхэр (S) нь F, O, N-ийн алинд нь ч орохгүй (цахилгаан сөрөг чанар 2.5 бага) тул H₂S устөрөгчийн холбоо үүсгэхгүй."
+        },
+        {
+          id: "II_6", type: "mcq",
+          text: "6. [Сонгох] Устөрөгчийн холбоо үүсэхэд O, N, F атомууд яагаад бусад элементүүдээс (жишээ нь Cl, S) онцгой байдаг вэ?",
+          options: [
+            "Учир нь тэдгээр нь атомын радиус жижигтэй, маш өндөр цахилгаан сөрөг чанартай ба чөлөөт хос электронтой",
+            "Учир нь тэдгээр нь металлууд",
+            "Учир нь тэдгээр нь хамгийн хүнд элементүүд",
+            "Учир нь тэдгээр нь гадаад давхраандаа 1 электронтой"
+          ],
+          correct: 0,
+          explain: "Өндөр Δχ нь H дээр хүчтэй δ⁺ цэнэг үүсгэж, жижиг радиус нь чөлөөт хос электронд ойр таталцах нөхцөл бүрдүүлнэ."
+        },
+        {
+          id: "II_7", type: "fill",
+          text: "7. [Нөхөх] Түр зуурын диполь (дисперсийн хүч) хэрхэн үүсдэгийг нөхнө үү.",
+          segments: [
+            "Туйлгүй молекулд электрон үүл тасралтгүй хөдөлж байх агшинд нэг талдаа түр зуур бөөгнөрч ",
+            { blankId: 0, options: ["түр зуурын диполь", "ионы холбоо", "ковалент холбоо"], correct: "түр зуурын диполь" },
+            " үүсгэнэ. Энэ нь хөрш молекулын электроныг түлхэж ",
+            { blankId: 1, options: ["индукцлагдсан диполь", "катион", "цөм"], correct: "индукцлагдсан диполь" },
+            " үүсгэн таталцана."
+          ],
+          explain: "Түр зуурын диполь → индукцлагдсан диполь таталцал = Дисперсийн (Лондоны) хүч."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Пропан (C₃H₈, M=44) ба Бутан (C₄H₁₀, M=58) хоёрын аль нь өндөр температурт буцлах вэ, яагаад?",
+          options: [
+            "Пропан, учир нь хөнгөн",
+            "Бутан, учир нь молекул масс ба электроны тоо их тул дисперсийн хүч илүү хүчтэй",
+            "Яг ижил температурт буцална",
+            "Бутан нь устөрөгчийн холбоотой тул"
+          ],
+          correct: 1,
+          explain: "Нүүрсустөрөгчийн хэлхээ уртсах тусам электроны тоо ба гадаргуугийн талбай өсч дисперсийн хүч нэмэгдэнэ."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] CH₃F (фторметан) ба CH₃OH (метанол) хоёрын алинд нь устөрөгчийн холбоо үүсэх вэ?",
+          options: [
+            "Хоёуланд нь, учир нь F ба O хоёулаа бий",
+            "Зөвхөн CH₃OH-д (учир нь H нь O-тэй шууд холбогдсон); CH₃F-д бүх H нь зөвхөн C-тэй холбогдсон тул H-холбоо үүсэхгүй",
+            "Зөвхөн CH₃F-д",
+            "Аль алинд нь үүсэхгүй"
+          ],
+          correct: 1,
+          explain: "CH₃F-д F нь C-тэй холбогдсон, H нь F-тэй холбогдоогүй! Тиймээс зөвхөн CH₃OH-д O–H бүлэг бий."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Инертийн хий (He, Ne, Ar, Kr, Xe)-н буцлах цэг доошлох тусам өсдөг нь ямар хүчтэй холбоотой вэ?",
+          options: ["Ионы хүч", "Устөрөгчийн холбоо", "Дисперсийн хүч", "Байнгын диполь"],
+          correct: 2,
+          explain: "Дан атомт хийнүүдийн хооронд зөвхөн дисперсийн хүч үйлчлэх ба электроны тоо өсөхөд хүчирхэгжинэ."
+        },
+        {
+          id: "II_11", type: "fill",
+          text: "11. [Нөхөх] Аммиак (NH₃) усанд яагаад маш сайн уусдгийг нөхнө үү.",
+          segments: [
+            "NH₃ ба H₂O молекулууд нь хоёулаа ",
+            { blankId: 0, options: ["туйлтай", "туйлгүй", "металл"], correct: "туйлтай" },
+            " бөгөөд хоорондоо ",
+            { blankId: 1, options: ["устөрөгчийн холбоо", "ионы тор", "металлын далай"], correct: "устөрөгчийн холбоо" },
+            " үүсгэдэг тул аммиак усанд асар их уусдаг."
+          ],
+          explain: "NH₃ ба H₂O хооронд N···H–O ба N–H···O устөрөгчийн холбоо үүснэ."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] I₂ ба Br₂-ийг харьцуулахад I₂ яагаад тасалгааны температурт хатуу, Br₂ нь шингэн төлөвт оршдог вэ?",
+          options: [
+            "I₂ нь илүү олон электронтой тул дисперсийн хүч нь Br₂-оос илүү хүчтэй",
+            "I₂ нь ионы талст тул",
+            "Br₂ нь устөрөгчийн холбоотой тул",
+            "I₂ нь металл тул"
+          ],
+          correct: 0,
+          explain: "I₂-ийн электроны үүл том ба электрон олон тул дисперсийн хүч ихтэй → хатуу төлөвтэй."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Буцлах цэг ба Мөс",
+      title: "ГТ III түвшин: Устөрөгчийн холбооны нөлөөгөөр Буцлах цэг ба Нягтыг тайлбарлах",
+      criteria: "СҮДШ 11.3.2.1 & 11.3.2.2 (ГТ-III): VI, VII бүлгийн гидридүүдийн буцлах цэгийн зүй тогтлын гажиг ба мөсний нягтын онцлогийг устөрөгчийн холбоогоор тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] VI бүлгийн гидридүүд: H₂O (+100°C), H₂S (-60°C), H₂Se (-41°C), H₂Te (-2°C). Яагаад H₂O хамгийн хөнгөн мөртлөө хамгийн өндөр температурт буцалдаг вэ?",
+          options: [
+            "H₂O молекул хоорондоо хүчтэй устөрөгчийн холбоо үүсгэдэг тул түүнийг таслахад их дулаан шаардагдана",
+            "H₂S нь ионы холбоотой тул",
+            "H₂O нь металлын талст тортой тул",
+            "H₂Te-д устөрөгчийн холбоо байдаг тул"
+          ],
+          correct: 0,
+          explain: "H₂S → H₂Se → H₂Te дарааллаар дисперсийн хүч өсч буцлах цэг өсдөг; харин H₂O устөрөгчийн холбооны ачаар 100°C-д буцална."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Мөс (хатуу H₂O) яагаад шингэн усан дээр хөвдөг вэ?",
+          options: [
+            "Мөс болоход устөрөгчийн холбоо нь молекулуудыг 6 өнцөгт нээлттэй (хоосон зайтай) тор болгон барьж эзлэхүүн нь тэлж, нягт нь уснаас бага (0.92 < 1.00) болдог",
+            "Мөсөнд агаарын бөмбөлөг заавал хөлддөг тул",
+            "Мөс нь ионы талст болдог тул",
+            "Мөсний молекулууд уснаас хөнгөн атомтай тул"
+          ],
+          correct: 0,
+          explain: "Мөс хайлахад нээлттэй 6 өнцөгт тор нурж молекулууд илүү нягт байрладаг тул шингэн ус илүү нягт байна."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] VII бүлгийн гидридүүдийн буцлах цэгийг харьцуулан нөхнө үү: HF (+19.5°C), HCl (-85°C), HBr (-67°C), HI (-35°C).",
+          segments: [
+            "HCl-ээс HI рүү буцлах цэг өсч байгаа нь молекул масс ба электроны тоо ихсэж ",
+            { blankId: 0, options: ["дисперсийн хүч", "устөрөгчийн холбоо", "ионы холбоо"], correct: "дисперсийн хүч" },
+            " өссөнтэй холбоотой. Харин HF бусдаасаа огцом өндөр байгаа нь ",
+            { blankId: 1, options: ["устөрөгчийн холбоо", "ковалент холбооны тасралт", "металлын далай"], correct: "устөрөгчийн холбоо" },
+            " үүссэнтэй холбоотой."
+          ],
+          explain: "HF → устөрөгчийн холбоо; HCl < HBr < HI → дисперсийн хүч өснө."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Салбарласан изобутан ба шулуун гинжит бутан (хоёулаа C₄H₁₀) хоёрын аль нь илүү өндөр температурт буцлах вэ?",
+          options: [
+            "Шулуун гинжит бутан, учир нь гадаргуугийн хүрэлцэх талбай их тул дисперсийн хүч илүү хүчтэй",
+            "Салбарласан изобутан, учир нь бөмбөрцөг шиг тул",
+            "Яг ижил температурт буцална",
+            "Аль аль нь устөрөгчийн холбоотой"
+          ],
+          correct: 0,
+          explain: "Шулуун хэлхээтэй молекулууд бие биедээ илүү ойр, том талбайгаар хүрэлцдэг тул дисперсийн хүч их байна."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Буцлах цэгийн өгөгдлийг зөв шалтгаантай нь харгалзуулна уу.",
+          pairs: [
+            { left: "H₂O (100°C) > HF (19.5°C)", right: "Нэг H₂O молекул дээд тал нь 4 ширхэг H-холбоо үүсгэн сүлжилдэг тул" },
+            { left: "NH₃ (-33°C) > PH₃ (-88°C)", right: "NH₃ нь устөрөгчийн холбоотой, PH₃ нь зөвхөн сул диполь/дисперстэй" },
+            { left: "CH₄ (-161°C) < SiH₄ (-112°C)", right: "Хоёулаа H-холбоогүй тул электрон олонтой SiH₄-ийн дисперс их" }
+          ],
+          explain: "H₂O нь HF-ээс их буцлах цэгтэй байдаг нь 4 H-холбоо (HF дээд тал нь 2) үүсгэдэгтэй холбоотой!"
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Усны гадаргуугийн таталцал өндөр (жижиг шавж усан дээр явж чаддаг) байдгийн шалтгаан юу вэ?",
+          options: [
+            "Усны молекулуудын хоорондох устөрөгчийн холбоонууд гадаргуу дээрх молекулуудыг дотогш хүчтэй татдаг тул",
+            "Ус нь металл учраас",
+            "Ус нь 100%-ийн ионы нэгдэл тул",
+            "Дисперсийн хүч тэг тул"
+          ],
+          correct: 0,
+          explain: "Устөрөгчийн холбооны сүлжээ нь усны гадаргуугийн таталцлыг өндөр болгодог."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] CH₃CH₂CH₂OH (пропанол) ба CH₃CH₂CH₃ (пропан)-ы аль нь усанд сайн уусч, өндөр буцлах цэгтэй байх вэ?",
+          options: [
+            "Пропанол, учир нь –OH бүлэгтэй тул устай болон өөр хоорондоо устөрөгчийн холбоо үүсгэнэ",
+            "Пропан, учир нь туйлгүй",
+            "Хоёулаа усанд уусахгүй",
+            "Пропанол нь зөвхөн хий төлөвтэй"
+          ],
+          correct: 0,
+          explain: "–OH бүлэг устөрөгчийн холбоо үүсгэж буцлах цэг ба усанд уусах чанарыг эрс нэмэгдүүлнэ."
+        },
+        {
+          id: "III_8", type: "fill",
+          text: "8. [Нөхөх] ДНХ-ийн хос мушгиа ба уургийн бүтцэд устөрөгчийн холбооны үүргийг нөхнө үү.",
+          segments: [
+            "ДНХ-ийн хоёр гинжийг азотлог сууриудын (A=T, G≡C) хооронд үүсэх ",
+            { blankId: 0, options: ["устөрөгчийн холбоо", "металлын холбоо", "ионы талст"], correct: "устөрөгчийн холбоо" },
+            " барьж байдаг тул хэлбэрээ хадгалахын зэрэгцээ хуулбарлагдах үед амархан ",
+            { blankId: 1, options: ["салж чаддаг", "хайлдаг", "ууршдаг"], correct: "салж чаддаг" },
+            "."
+          ],
+          explain: "H-холбоо нь тогтвортой мөртлөө эргэн задрах чадвартай тул амьд организмд нэн чухал."
+        },
+        {
+          id: "III_9", type: "mcq",
+          text: "9. [Сонгох] Дараах бодисуудыг буцлах цэгийн ӨСӨХ дарааллаар (багаас их рүү) байрлуулсан зөв эгнээ аль нь вэ? (CH₄, HCl, H₂O)",
+          options: [
+            "H₂O < HCl < CH₄",
+            "CH₄ (дисперс) < HCl (диполь–диполь) < H₂O (устөрөгчийн холбоо)",
+            "HCl < CH₄ < H₂O",
+            "CH₄ < H₂O < HCl"
+          ],
+          correct: 1,
+          explain: "Хүчний өсөх дараалал: CH₄ (-161°C) < HCl (-85°C) < H₂O (+100°C)."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Ацетон (CH₃–CO–CH₃) нь өөр хоорондоо устөрөгчийн холбоо үүсгэхгүй боловч яагаад усанд сайн уусдаг вэ?",
+          options: [
+            "Ацетоны C=O бүлгийн хүчилтөрөгчийн чөлөөт хос электрон нь усны δ⁺ устөрөгчтэй устөрөгчийн холбоо үүсгэж чаддаг тул",
+            "Ацетон нь металл тул",
+            "Ацетон ионы тор үүсгэдэг тул",
+            "Ус туйлгүй уусгагч тул"
+          ],
+          correct: 0,
+          explain: "Өөрөө H-холбооны донор биш ч гэсэн O дээрээ чөлөөт хостой тул H-холбооны акцептор болж усанд уусна."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Хүйтэн өвөл нуурын гадаргуу дээр мөс тогтож, ёроолд нь ус шингэн хэвээр үлддэг нь байгальд ямар ач холбогдолтой вэ?",
+          options: [
+            "Усны амьтад мөсөн доорх шингэн усанд өвөлжих боломж бүрддэг",
+            "Бүх загас хөлдөж мөхдөг",
+            "Ус бүхэлдээ ууршдаг",
+            "Ямар ч ач холбогдолгүй"
+          ],
+          correct: 0,
+          explain: "Мөс хөвж дээрээс нь дулаан тусгаарлах бүрхүүл үүсгэдэг."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Ойролцоо молекул масстай N₂ (M=28) ба CO (M=28) хоёрын аль нь арай өндөр буцлах цэгтэй вэ?",
+          options: [
+            "CO, учир нь N₂ туйлгүй (зөвхөн дисперс), харин CO нь бага зэрэг туйлтай тул нэмэлт диполь–диполийн хүчтэй",
+            "N₂, учир нь гурвалсан холбоотой",
+            "Яг тэнцүү",
+            "CO нь устөрөгчийн холбоотой"
+          ],
+          correct: 0,
+          explain: "Ижил масс ба электроны тоотой үед туйлтай молекул нь илүү хүчтэй таталцана."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Талст оронт тор ангилах",
+      title: "ГТ IV түвшин: Холбооны төрөл ба H-холбоонд үндэслэн Талст оронт торыг ангилах",
+      criteria: "СҮД 11.3.2 • СҮДШ 11.3.2.2 (ГТ-IV): Химийн холбоо болон устөрөгчийн холбоотой эсэхийг тогтоох замаар бодисыг атомын, молекулын, ионы, металлын талст оронт тороор ангилж, шинж чанарыг тайлбарлах.",
+      questions: [
+        {
+          id: "IV_1", type: "match",
+          text: "1. [Харгалзуулах] 4 бодисыг химийн холбоо ба талст оронт торын төрлөөр нь зөв ангилна уу.",
+          pairs: [
+            { left: "Кварц (SiO₂) — маш хатуу, Тхайлах=1710°C", right: "Атомын талст оронт тор (ковалент холбооны сүлжээ)" },
+            { left: "Магнийн оксид (MgO) — Тхайлах=2852°C, хайлмал дамжуулна", right: "Ионы талст оронт тор (Mg²⁺ ба O²⁻)" },
+            { left: "Сахароз (C₁₂H₂₂O₁₁) — Тхайлах=186°C, H-холбоотой", right: "Молекулын талст оронт тор (молекул хоорондын хүч)" }
+          ],
+          explain: "Өндөр хайлах цэг + дамжуулахгүй = атомын; хайлмал дамжуулна = ионы; нам хайлах цэг = молекулын тор."
+        },
+        {
+          id: "IV_2", type: "mcq",
+          text: "2. [Сонгох] Алмаз ба Бал чулуу (графит) хоёулаа цэвэр нүүрстөрөгчийн атомын талст оронт тортой боловч шинж чанараараа ялгаатай. Зөв тайлбар аль нь вэ?",
+          options: [
+            "Алмазад C бүр 4 ковалент холбоо (тетраэдр) үүсгэдэг тул маш хатуу, тусгаарлагч; Графитад C бүр 3 холбоо үүсгэж давхаргууд үүсгэх ба 4 дэх чөлөөт электроноор гүйдэл дамжуулна",
+            "Алмаз нь ионы, графит нь металлын тортой",
+            "Графит нь молекулын тортой",
+            "Ямар ч ялгаагүй"
+          ],
+          correct: 0,
+          explain: "Графитын давхарга хооронд сул Ван дер Ваальсын хүч үйлчилдэг тул зөөлөн, хуудаслаж хальтирна."
+        },
+        {
+          id: "IV_3", type: "fill",
+          text: "3. [Нөхөх] Мөс ба Иод хоёулаа молекулын талст оронт тортой боловч мөс (0°C) ба иод (114°C)-ийн хайлах цэгийг харьцуулан нөхнө үү.",
+          segments: [
+            "Мөсний торын зангилаа дээрх H₂O молекулууд ",
+            { blankId: 0, options: ["устөрөгчийн холбоогоор", "ионы холбоогоор", "металлын холбоогоор"], correct: "устөрөгчийн холбоогоор" },
+            " холбогддог бол I₂ (M=254)-ийн молекулууд маш том тул хүчтэй ",
+            { blankId: 1, options: ["дисперсийн хүчээр", "устөрөгчийн холбоогоор", "атомын холбоогоор"], correct: "дисперсийн хүчээр" },
+            " холбогдоно."
+          ],
+          explain: "Аль аль нь молекулын тор боловч H₂O-д H-холбоо, I₂-т том электрон үүлний дисперсийн хүч давамгайлна."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] MgO (Тхайлах = 2852°C) ба NaCl (Тхайлах = 801°C) хоёулаа ионы талст оронт тортой ч MgO яагаад 3 дахин өндөр температурт хайлдаг вэ?",
+          options: [
+            "Mg²⁺ ба O²⁻ ионууд нь 2+ ба 2- их цэнэгтэй, мөн жижиг радиустай тул ионы таталцал Na⁺ ба Cl⁻-ээс хамаагүй хүчтэй",
+            "MgO нь атомын тортой тул",
+            "NaCl нь молекулын тортой тул",
+            "MgO нь металлын тортой тул"
+          ],
+          correct: 0,
+          explain: "Ионы цэнэг өндөр, радиус жижиг байх тусам талст торын энерги эрс өснө."
+        },
+        {
+          id: "IV_5", type: "mcq",
+          text: "5. [Сонгох] Хүхэр (S₈) ба Цахиурын карбид (SiC)-ийн аль нь молекулын, аль нь атомын талст оронт тортой вэ?",
+          options: [
+            "S₈ = молекулын тор (Тхайлах 115°C); SiC = атомын тор (Тхайлах 2730°C, маш хатуу)",
+            "S₈ = атомын тор; SiC = молекулын тор",
+            "Хоёулаа ионы тор",
+            "Хоёулаа металлын тор"
+          ],
+          correct: 0,
+          explain: "S₈ нь 8 атомт салангид молекулууд тул молекулын тор; SiC нь тасралтгүй ковалент сүлжээ тул атомын тор."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] Металлын талст оронт торыг ямар шинж чанараар нь бусад 3 торноос хялбар ялгаж таних вэ?",
+          options: [
+            "Хатуу төлөвт цахилгаан ба дулааныг сайн дамжуулдаг, давтагдаж сунах (уян) чанартай, металлын гялбаатай",
+            "Усанд уусаж ион үүсгэдэг, цохиход бутардаг",
+            "Цахилгаан огт дамжуулахгүй, маш нам хайлах цэгтэй",
+            "Зөвхөн хийн төлөвт оршино"
+          ],
+          correct: 0,
+          explain: "Электрон далайн чөлөөт хөдөлгөөн нь металлын өвөрмөц шинжийг бүрдүүлнэ."
+        },
+        {
+          id: "IV_7", type: "fill",
+          text: "7. [Нөхөх] Бодисын бүтцийг талст оронт тороор ангилах алгоритмыг нөхнө үү.",
+          segments: [
+            "Хэрэв бодис нь зөвхөн металл бол → металлын тор; металл + металл биш бол → ",
+            { blankId: 0, options: ["ионы тор", "молекулын тор", "атомын тор"], correct: "ионы тор" },
+            "; харин металл бишүүд салангид молекул үүсгэж байвал → ",
+            { blankId: 1, options: ["молекулын тор", "металлын тор", "ионы тор"], correct: "молекулын тор" },
+            ", аварга тасралтгүй ковалент сүлжээ бол → атомын тор гэнэ."
+          ],
+          explain: "Энэ 4 алхмаар ямар ч бодисын торын төрлийг алдаагүй тогтоож болно."
+        },
+        {
+          id: "IV_8", type: "mcq",
+          text: "8. [Сонгох] 4 бодисыг хайлах цэгийн БУУРАХ дарааллаар (хамгийн ихээс бага руу) зөв байрлуулсныг олно уу: Алмаз (C), NaCl, Мөс (H₂O), Хуурай мөс (CO₂).",
+          options: [
+            "Алмаз (атом) > NaCl (ион) > Мөс (молекул + H-холбоо) > CO₂ (молекул, дисперс)",
+            "NaCl > Алмаз > CO₂ > Мөс",
+            "CO₂ > Мөс > NaCl > Алмаз",
+            "Алмаз > Мөс > NaCl > CO₂"
+          ],
+          correct: 0,
+          explain: "Алмаз (~3550°C) > NaCl (801°C) > Мөс (0°C) > CO₂ (-78°C)."
+        },
+        {
+          id: "IV_9", type: "match",
+          text: "9. [Харгалзуулах] Талст оронт торын төрлүүдийг таслах хүчтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Атомын тор (SiO₂) хайлуулахад", right: "Хүчтэй ковалент холбоонуудыг тасална" },
+            { left: "Ионы тор (KCl) хайлуулахад", right: "Эсрэг цэнэгтэй ионуудын электростатик таталцлыг тасална" },
+            { left: "Молекулын тор (C₆H₁₂O₆) хайлуулахад", right: "Зөвхөн молекул хоорондын хүч (H-холбоо/Ван дер Ваальс)-ийг тасална" }
+          ],
+          explain: "Хайлах цэг нь торын зангилаануудыг холбож буй хүчний хэмжээнээс шууд хамаарна."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Хөнгөн цагаан (Al), Натри (Na), Магни (Mg) гурвын аль нь металлын холбоо хамгийн хүчтэй бөгөөд хайлах цэг өндөр байх вэ?",
+          options: [
+            "Na (1+ ион, 1 валентын e⁻)",
+            "Mg (2+ ион, 2 валентын e⁻)",
+            "Al (3+ ион, 3 валентын e⁻, жижиг радиустай тул электрон далайтай хамгийн хүчтэй таталцана)",
+            "Гурвуулаа яг ижил"
+          ],
+          correct: 2,
+          explain: "Катионы цэнэг (+3) ба электрон далайн нягт ихсэхэд металлын холбоо хүчтэй болно."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Бензойны хүчил (C₆H₅COOH) ба Нафталин (C₁₀H₈) хоёулаа молекулын талст тортой. Аль нь устөрөгчийн холбоотой ба усанд арай илүү уусах вэ?",
+          options: [
+            "Бензойны хүчил (–COOH бүлэг нь устай H-холбоо үүсгэнэ)",
+            "Нафталин",
+            "Аль нь ч H-холбоо үүсгэхгүй",
+            "Нафталин нь ионы тортой"
+          ],
+          correct: 0,
+          explain: "–COOH бүлэгт O–H байгаа тул устөрөгчийн холбоо үүсгэнэ."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] Үл мэдэгдэх бодис X: Хатуу, маш хатуу биш боловч 0°C-д хайлдаг, устөрөгчийн холбоотой, хатуу төлөв нь шингэнээсээ бага нягттай. Бодис X ямар талст оронт тортой вэ?",
+          options: ["Атомын тор", "Ионы тор", "Молекулын талст оронт тор (Ус / Мөс)", "Металлын тор"],
+          correct: 2,
+          explain: "Устөрөгчийн холбоотой молекулын талст оронт тор (мөс)."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Ус буцлах үед ямар хүч тасардаг вэ?", options: ["Молекул хоорондын хүч (устөрөгчийн холбоо)", "O–H ковалент холбоо", "Атомын цөм"], correct: 0, explain: "Буцлах үед молекулууд бие биенээсээ сална." },
+      { type: "mcq", text: "Нөхөх 2: Устөрөгчийн холбоо үүсэхэд H аль 3 элементтэй холбогдсон байх ёстой вэ?", options: ["F, O, N", "C, S, P", "Na, Mg, Al"], correct: 0, explain: "'FON' дүрэм: F, O, N." },
+      { type: "mcq", text: "Нөхөх 3: Бүх молекулд үүсдэг хамгийн түгээмэл сул хүч аль нь вэ?", options: ["Дисперсийн хүч", "Устөрөгчийн холбоо", "Металлын холбоо"], correct: 0, explain: "Түр зуурын диполийн дисперсийн хүч бүх молекулд бий." },
+      { type: "mcq", text: "Нөхөх 4: Алмаз ба Кварц (SiO₂) ямар талст тортой вэ?", options: ["Атомын тор", "Молекулын тор", "Ионы тор"], correct: 0, explain: "Бүгд хүчтэй ковалент сүлжээгээр холбогдсон атомын тор." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: CH₃F молекул өөр хоорондоо устөрөгчийн холбоо үүсгэх үү?", options: ["Үгүй, учир нь H нь C-тэй (F-тэй биш) холбогдсон", "Тийм, F байгаа тул", "Тийм, ионы тул"], correct: 0, explain: "H нь заавал F, O, N-тэй ШУУД холбогдсон байх ёстой." },
+      { type: "mcq", text: "Нөхөх 2: Этанол (C₂H₅OH) ба Диметилийн эфир (CH₃OCH₃) хоёрын аль нь H-холбоо үүсгэх вэ?", options: ["Этанол (O–H бүлэгтэй тул)", "Эфир", "Аль нь ч биш"], correct: 0, explain: "Этанолд O–H бүлэг бий." },
+      { type: "mcq", text: "Нөхөх 3: Нэг усны молекул дээд тал нь хэдэн H-холбоо үүсгэж чадах вэ?", options: ["4", "1", "10"], correct: 0, explain: "2 H атом + 2 чөлөөт хос = 4 H-холбоо." },
+      { type: "mcq", text: "Нөхөх 4: Дисперсийн хүч хэзээ өсдөг вэ?", options: ["Молекул масс ба электроны тоо ихсэхэд", "Температур өсөхөд", "Электрон багасахад"], correct: 0, explain: "Электрон олон болох тусам түр зуурын диполь хүчтэй үүснэ." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: H₂O нь H₂S-ээс хамаагүй өндөр температурт (100°C vs -60°C) буцалдаг шалтгаан юу вэ?", options: ["H₂O-д хүчтэй устөрөгчийн холбоо байдаг тул", "H₂S илүү хөнгөн тул", "H₂O металл тул"], correct: 0, explain: "Устөрөгчийн холбоо буцлах цэгийг өсгөнө." },
+      { type: "mcq", text: "Нөхөх 2: Мөс яагаад усанд хөвдөг вэ?", options: ["Мөсөнд H-холбоо нь хоосон зайтай тор үүсгэж нягтыг багасгадаг тул", "Мөс давстай тул", "Ус хий тул"], correct: 0, explain: "Нээлттэй 6 өнцөгт тор нь мөсний нягтыг бууруулна." },
+      { type: "mcq", text: "Нөхөх 3: Шулуун ба салбарласан нүүрсустөрөгчийн аль нь өндөр буцлах цэгтэй вэ?", options: ["Шулуун хэлхээтэй (хүрэлцэх талбай их тул)", "Салбарласан", "Яг ижил"], correct: 0, explain: "Их талбайгаар хүрэлцвэл дисперсийн хүч их байна." },
+      { type: "mcq", text: "Нөхөх 4: ДНХ-ийн хос мушгиаг ямар хүч холбож барьдаг вэ?", options: ["Устөрөгчийн холбоо", "Металлын холбоо", "Дисперс"], correct: 0, explain: "Азотлог сууриуд H-холбоогоор холбогдоно." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Маш өндөр хайлах цэгтэй (1710°C), цахилгаан дамжуулдаггүй SiO₂ ямар тортой вэ?", options: ["Атомын талст тор", "Молекулын тор", "Металлын тор"], correct: 0, explain: "SiO₂ нь аварга ковалент (атомын) тор." },
+      { type: "mcq", text: "Нөхөх 2: Графит яагаад цахилгаан дамжуулдаг вэ?", options: ["Давхарга дотор чөлөөт π-электрон байдаг тул", "Ионы тортой тул", "Устай тул"], correct: 0, explain: "C бүрийн 4 дэх электрон чөлөөтэй хөдөлнө." },
+      { type: "mcq", text: "Нөхөх 3: MgO яагаад NaCl-аас өндөр температурт хайлдаг вэ?", options: ["Mg²⁺ ба O²⁻ нь 2+/2- илүү их цэнэгтэй тул", "MgO молекулын тор тул", "NaCl металл тул"], correct: 0, explain: "Ионы цэнэг ихсэхэд торын энерги өснө." },
+      { type: "mcq", text: "Нөхөх 4: Хайлах цэгийн зөв буурах дараалал аль нь вэ?", options: ["Атомын > Ионы > Молекулын", "Молекулын > Ионы > Атомын", "Ионы > Атомын > Молекулын"], correct: 0, explain: "Ковалент сүлжээ > Ион > Молекул хоорондын хүч." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-р анги: Молекул хоорондын хүч ба Талст тор",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+
+  function showToast(msg, type = "warn") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim " +
+      (type === "success"
+        ? "bg-emerald-900 text-emerald-50 border-emerald-500"
+        : "bg-amber-950 text-amber-100 border-amber-400");
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_11angi_molhuch_v1_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.qStates) {
+        qStates = parsed.qStates;
+        if (parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) { qStates = {}; }
+  }
+
+  function persistState() {
+    try { localStorage.setItem(getLocalStateKey(), JSON.stringify({ qStates, currentLevel, currentMainTab })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    persistState();
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+    showToast(`🔄 ${lvl} түвшний 12 даалгаврыг шинэчиллээ. Дахин ажиллана уу!`, "success");
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    document.getElementById("btn-retake-level").classList.toggle("hidden", !hasChecked);
+    document.getElementById("btn-next-level").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map(q => renderQuestionCard(q)).join("");
+  }
+
+  function renderQuestionCard(q) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+        const isSel = st.userAns === oIdx;
+        let style = "border-slate-200 bg-white hover:border-sky-400";
+        if (st.checked) {
+          if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+          else if (isSel) style = "border-rose-400 bg-rose-50 text-rose-950";
+          else style = "border-slate-200 bg-slate-50 opacity-70";
+        } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+        return `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+          <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-sky-600" : "border-slate-400"}">
+            ${isSel ? `<span class="w-2 h-2 rounded-full bg-sky-600"></span>` : ""}
+          </span>
+          <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+        </div>`;
+      }).join("")}</div>`;
+    } else if (q.type === "fill") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      bodyHtml = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${q.segments.map(seg => {
+        if (typeof seg === "string") return `<span>${seg}</span>`;
+        const val = ansObj[seg.blankId] !== undefined ? ansObj[seg.blankId] : "";
+        const opts = seg.options.map((o, idx) => `<option value="${idx}" ${String(val) === String(idx) ? "selected" : ""}>${o}</option>`).join("");
+        const chosenText = val !== "" ? seg.options[Number(val)] : "";
+        const hint = (st.checked && chosenText !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+        return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 border-sky-400 bg-sky-50 font-extrabold text-xs sm:text-sm"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+      }).join("")}</div>`;
+    } else if (q.type === "match") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const sortedIndices = q.pairs.map((_, i) => i).sort((a, b) => q.pairs[a].right.localeCompare(q.pairs[b].right));
+      bodyHtml = `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+        const val = ansObj[pIdx] !== undefined ? ansObj[pIdx] : "";
+        const hint = (st.checked && Number(val) !== pIdx) ? `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>` : "";
+        return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 border-slate-200 bg-white">
+          <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800">${pIdx + 1}. ${pair.left}</div>
+          <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+          <div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"><option value="">-- Тохирохыг сонгоно уу --</option>${sortedIndices.map(origIdx => `<option value="${origIdx}" ${String(val) === String(origIdx) ? "selected" : ""}>${q.pairs[origIdx].right}</option>`).join("")}</select>${hint}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! 1 оноо авлаа.</b><br/>💡 ${q.explain}</div>`;
+      } else {
+        const remHtml = q.remediation.map((rq, rIdx) => {
+          const chosen = st.remAnswers[rIdx];
+          return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              const style = isSel ? "border-amber-500 bg-amber-50 font-bold" : "border-slate-200 bg-slate-50";
+              return `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-amber-600" : "border-slate-400"}">
+                  ${isSel ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>` : ""}
+                </span>
+                <span>${opt}</span>
+              </div>`;
+            }).join("")}</div>
+            ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? "text-emerald-700" : "text-rose-700"}">${chosen === rq.correct ? "✓ +0.25: " : "✕ 0: "}${rq.explain}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        postCheckHtml = `<div class="mt-4 space-y-4">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-2.5">
+            <div class="text-xs sm:text-sm font-extrabold text-sky-950">📖 ${q.inlineTheory.title}</div>
+            <div class="text-xs sm:text-sm text-slate-800 bg-white rounded-xl p-3.5 border border-sky-200">${q.inlineTheory.content}</div>
+            ${!st.theoryRead ? `<div class="flex justify-end"><button type="button" onclick="markTheoryStudied('${q.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">📖 Онолыг судалсан → Нөхөх 4 асуулт</button></div>` : ""}
+          </div>
+          ${st.theoryRead ? `<div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Оноо нөхөх 4 асуулт (4 × 0.25 = 1 оноо)</span>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">+${st.recoveryScore} / 1 оноо</span>` : ""}</div>
+            <div class="space-y-3">${remHtml}</div>
+            ${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">✅ Нөхөх 4 асуултыг шалгах</button></div>` : ""}
+          </div>` : ""}
+        </div>`;
+      }
+    }
+
+    return `<div id="card_${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? "border-emerald-300" : "border-amber-300") : "border-slate-200 bg-slate-50/50"} p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>
+      <div>${bodyHtml}</div>
+      ${!st.checked ? `<div class="mt-4 flex justify-end"><button type="button" onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">✅ Хариу шалгах</button></div>` : ""}
+      ${postCheckHtml}
+    </div>`;
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; persistState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[bId] = val; persistState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pIdx] = val; persistState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; persistState(); renderCurrentLevel(); } }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    let ok = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) return showToast("⚠️ Хариултын хувилбараас нэгийг сонгоно уу!");
+      ok = Number(st.userAns) === Number(q.correct);
+    } else if (q.type === "fill") {
+      const a = st.userAns || {};
+      const bl = q.segments.filter(s => typeof s === "object");
+      if (bl.some(b => a[b.blankId] === undefined || a[b.blankId] === "")) return showToast("⚠️ Хоосон нүднүүдийг бүгдийг нь сонгож бөглөнө үү!");
+      ok = bl.every(b => b.options[Number(a[b.blankId])] === b.correct);
+    } else if (q.type === "match") {
+      const a = st.userAns || {};
+      if (q.pairs.some((_, i) => a[i] === undefined || a[i] === "")) return showToast("⚠️ Бүх мөрийг харгалзуулан сонгоно уу!");
+      ok = q.pairs.every((_, i) => Number(a[i]) === i);
+    }
+
+    st.checked = true;
+    st.initialScore = ok ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(ok ? "✅ Зөв хариуллаа! +1 оноо" : "📘 Хариу буруу байна. Доорх онолыг уншаад оноогоо нөхөөрэй!", ok ? "success" : "warn");
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined) return showToast(`⚠️ ${i + 1}-р нөхөх асуултын хариуг сонгоно уу!`);
+    }
+    let right = 0;
+    q.remediation.forEach((rq, i) => { if (Number(st.remAnswers[i]) === Number(rq.correct)) right++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(right * 0.25);
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(`✅ Нөхөх шалгалт дууслаа: +${st.recoveryScore} оноо нэмэгдлээ!`, "success");
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { grandTotal = round2(grandTotal + getLevelScoreBreakdown(lvl).ets); });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      document.getElementById(`badge-${lvl}`).textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}`;
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${ansCount} / 48`;
+    document.getElementById("sum-grade-badge").textContent = ansCount === 0 ? "Эхлээгүй" : (grand.grandPct >= 80 ? "🌟 Сайн / Маш сайн" : "📘 Сэргээн бататгах");
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600"; let pts = "—";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // ==========================================
+  // LAB 1: МОЛЕКУЛ ХООРОНДЫН ХҮЧ
+  // ==========================================
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1Force(type) {
+    ["disp", "dip", "hbond"].forEach(k => document.getElementById(`l1f-${k}`).classList.toggle("active", k === type));
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    const desc = document.getElementById("l1-force-desc");
+
+    if (type === "disp") {
+      [120, 300].forEach(cx => {
+        l1Ctx.beginPath(); l1Ctx.ellipse(cx, 95, 50, 32, 0, 0, Math.PI * 2);
+        l1Ctx.fillStyle = "rgba(148, 163, 184, 0.3)"; l1Ctx.fill();
+        l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2; l1Ctx.stroke();
+        l1Ctx.fillStyle = "#38bdf8"; l1Ctx.font = "bold 12px Inter"; l1Ctx.fillText("δ⁺", cx - 32, 99);
+        l1Ctx.fillStyle = "#f43f5e"; l1Ctx.fillText("δ⁻", cx + 18, 99);
+      });
+      l1Ctx.strokeStyle = "#fbbf24"; l1Ctx.setLineDash([4, 4]);
+      l1Ctx.beginPath(); l1Ctx.moveTo(175, 95); l1Ctx.lineTo(245, 95); l1Ctx.stroke(); l1Ctx.setLineDash([]);
+      desc.innerHTML = `<div class="font-extrabold text-sky-950">🌊 1. Дисперсийн (Лондоны) хүч: Бүх молекулд үүснэ</div><p>Электрон үүл түр зуур нэг талдаа бөөгнөрч δ⁺ ба δ⁻ туйл үүсгэнэ. Молекул том, электрон олон байх тусам хүчтэй болно.</p>`;
+    } else if (type === "dip") {
+      [[90, "H", "Cl"], [245, "H", "Cl"]].forEach(([x, a, b]) => {
+        l1Ctx.fillStyle = "#38bdf8"; l1Ctx.fillRect(x, 76, 40, 38);
+        l1Ctx.fillStyle = "#f43f5e"; l1Ctx.fillRect(x + 40, 76, 45, 38);
+        l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 14px Inter";
+        l1Ctx.fillText(a + " δ⁺", x + 6, 100); l1Ctx.fillText(b + " δ⁻", x + 44, 100);
+      });
+      l1Ctx.strokeStyle = "#fbbf24"; l1Ctx.lineWidth = 2.5; l1Ctx.setLineDash([5, 4]);
+      l1Ctx.beginPath(); l1Ctx.moveTo(180, 95); l1Ctx.lineTo(240, 95); l1Ctx.stroke(); l1Ctx.setLineDash([]);
+      desc.innerHTML = `<div class="font-extrabold text-sky-950">🧲 2. Диполь–диполийн хүч: Туйлтай молекулууд (HCl)</div><p>Нэг молекулын байнгын сөрөг туйл (δ⁻) нөгөө молекулын эерэг туйл (δ⁺)-ыг байнга татаж байна.</p>`;
+    } else {
+      // H2O ... H2O
+      l1Ctx.fillStyle = "#f43f5e"; l1Ctx.beginPath(); l1Ctx.arc(105, 95, 18, 0, Math.PI * 2); l1Ctx.fill();
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.beginPath(); l1Ctx.arc(145, 95, 11, 0, Math.PI * 2); l1Ctx.fill();
+      l1Ctx.beginPath(); l1Ctx.arc(92, 65, 11, 0, Math.PI * 2); l1Ctx.fill();
+      l1Ctx.fillStyle = "#f43f5e"; l1Ctx.beginPath(); l1Ctx.arc(285, 95, 18, 0, Math.PI * 2); l1Ctx.fill();
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.beginPath(); l1Ctx.arc(325, 72, 11, 0, Math.PI * 2); l1Ctx.fill();
+      l1Ctx.beginPath(); l1Ctx.arc(325, 118, 11, 0, Math.PI * 2); l1Ctx.fill();
+
+      l1Ctx.strokeStyle = "#34d399"; l1Ctx.lineWidth = 3; l1Ctx.setLineDash([6, 4]);
+      l1Ctx.beginPath(); l1Ctx.moveTo(160, 95); l1Ctx.lineTo(262, 95); l1Ctx.stroke(); l1Ctx.setLineDash([]);
+      l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("O", 100, 100); l1Ctx.fillText("H", 141, 100); l1Ctx.fillText(":O", 276, 100);
+      l1Ctx.fillStyle = "#34d399"; l1Ctx.fillText("Устөрөгчийн холбоо", 160, 75);
+      desc.innerHTML = `<div class="font-extrabold text-sky-950">💎 3. Устөрөгчийн холбоо (H₂O): Хамгийн хүчтэй молекул хоорондын хүч</div><p>δ⁺ устөрөгч нь хөрш хүчилтөрөгчийн чөлөөт хос электронд хүчтэй татагдана.</p>`;
+    }
+  }
+
+  // ==========================================
+  // LAB 2: FON ДҮРЭМ БА БУЦЛАХ ЦЭГИЙН ГРАФИК
+  // ==========================================
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function checkHBondMol(mol) {
+    ["H2O", "NH3", "H2S", "CH4", "EtOH"].forEach(k => document.getElementById(`l2m-${k}`).classList.toggle("active", k === mol));
+    const map = {
+      H2O:  { ok: true,  t: "✅ H₂O: Устөрөгчийн холбоо ҮҮСНЭ (Буцлах цэг: +100°C)", d: "H нь O-тэй шууд холбогдсон ба O дээр 2 чөлөөт хос электронтой → 4 хүртэл H-холбоо үүснэ." },
+      NH3:  { ok: true,  t: "✅ NH₃: Устөрөгчийн холбоо ҮҮСНЭ (Буцлах цэг: -33°C)", d: "H нь N-тэй шууд холбогдсон ба N дээр 1 чөлөөт хос электронтой." },
+      H2S:  { ok: false, t: "❌ H₂S: Устөрөгчийн холбоо ҮҮСЭХГҮЙ (Буцлах цэг: -60°C)", d: "Хүхэр (S) нь F, O, N-д ордоггүй тул зөвхөн сул диполь–диполь ба дисперсийн хүч үйлчилнэ." },
+      CH4:  { ok: false, t: "❌ CH₄: Устөрөгчийн холбоо ҮҮСЭХГҮЙ (Буцлах цэг: -161°C)", d: "Нүүрстөрөгч (C) нь F, O, N биш, мөн молекул туйлгүй тул зөвхөн сул дисперсийн хүчтэй." },
+      EtOH: { ok: true,  t: "✅ C₂H₅OH: Устөрөгчийн холбоо ҮҮСНЭ (Буцлах цэг: +78°C)", d: "Спиртийн –OH бүлэгт H нь O-тэй шууд холбогдсон тул хүчтэй H-холбоо үүсгэж өндөр температурт буцална." }
+    };
+    const info = map[mol];
+    document.getElementById("l2-hbond-result").innerHTML = `<div class="font-extrabold ${info.ok ? "text-emerald-900" : "text-rose-900"}">${info.t}</div><p>${info.d}</p>`;
+
+    // VI бүлгийн гидридүүдийн буцлах цэгийн график зурах
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    l2Ctx.strokeStyle = "#475569"; l2Ctx.lineWidth = 1.5;
+    l2Ctx.beginPath(); l2Ctx.moveTo(45, 20); l2Ctx.lineTo(45, 160); l2Ctx.lineTo(395, 160); l2Ctx.stroke();
+    l2Ctx.fillStyle = "#94a3b8"; l2Ctx.font = "bold 10px Inter";
+    l2Ctx.fillText("+100°C", 6, 34); l2Ctx.fillText("0°C", 20, 95); l2Ctx.fillText("-60°C", 12, 138);
+
+    const pts = [
+      { lbl: "H₂O", x: 95,  y: 30, col: "#34d399" },
+      { lbl: "H₂S", x: 185, y: 136, col: "#38bdf8" },
+      { lbl: "H₂Se", x: 275, y: 122, col: "#38bdf8" },
+      { lbl: "H₂Te", x: 365, y: 98, col: "#38bdf8" }
+    ];
+    l2Ctx.strokeStyle = "#94a3b8"; l2Ctx.lineWidth = 2;
+    l2Ctx.beginPath();
+    pts.forEach((p, idx) => { if (idx === 0) l2Ctx.moveTo(p.x, p.y); else l2Ctx.lineTo(p.x, p.y); });
+    l2Ctx.stroke();
+
+    pts.forEach(p => {
+      l2Ctx.beginPath(); l2Ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+      l2Ctx.fillStyle = p.col; l2Ctx.fill();
+      l2Ctx.fillStyle = "#fff"; l2Ctx.font = "bold 11px Inter";
+      l2Ctx.fillText(p.lbl, p.x - 12, p.y + 18);
+    });
+    l2Ctx.fillStyle = "#34d399"; l2Ctx.font = "bold 11px Inter";
+    l2Ctx.fillText("↑ H-холбооны гажиг (+100°C!)", 125, 34);
+  }
+
+  // ==========================================
+  // LAB 3: МӨС БА УС
+  // ==========================================
+  const l3Can = document.getElementById("lab3-canvas"), l3Ctx = l3Can.getContext("2d");
+
+  function setLab3Ice(isIce) {
+    document.getElementById("l3i-ice").classList.toggle("active", isIce);
+    document.getElementById("l3i-water").classList.toggle("active", !isIce);
+    l3Ctx.clearRect(0, 0, l3Can.width, l3Can.height);
+    const desc = document.getElementById("l3-ice-desc");
+
+    if (isIce) {
+      // 6 өнцөгт нээлттэй тор
+      const cx = 210, cy = 88, r = 52;
+      const pts = Array.from({ length: 6 }, (_, i) => [cx + Math.cos((i * Math.PI) / 3) * r, cy + Math.sin((i * Math.PI) / 3) * r]);
+      l3Ctx.strokeStyle = "#38bdf8"; l3Ctx.lineWidth = 2.5; l3Ctx.setLineDash([4, 3]);
+      l3Ctx.beginPath();
+      pts.forEach(([x, y], i) => { if (i === 0) l3Ctx.moveTo(x, y); else l3Ctx.lineTo(x, y); });
+      l3Ctx.closePath(); l3Ctx.stroke(); l3Ctx.setLineDash([]);
+      pts.forEach(([x, y]) => {
+        l3Ctx.beginPath(); l3Ctx.arc(x, y, 10, 0, Math.PI * 2); l3Ctx.fillStyle = "#f43f5e"; l3Ctx.fill();
+      });
+      l3Ctx.fillStyle = "#94a3b8"; l3Ctx.font = "bold 11px Inter";
+      l3Ctx.fillText("Хоосон зай", 178, 92);
+      desc.innerHTML = `<div class="font-extrabold text-cyan-950">🧊 Мөс (0°C): Нээлттэй 6 өнцөгт тор (Нягт = 0.92 г/см³)</div><p>Устөрөгчийн холбоонууд молекулуудыг хатуу 6 өнцөгт сүлжээнд барьснаар дунд нь хоосон зай үүсч эзлэхүүн тэлнэ → Мөс усанд хөвнө!</p>`;
+    } else {
+      const coords = [[145,55],[185,72],[215,52],[250,76],[165,105],[205,112],[242,110],[188,136],[230,138],[275,98]];
+      coords.forEach(([x, y]) => {
+        l3Ctx.beginPath(); l3Ctx.arc(x, y, 10, 0, Math.PI * 2); l3Ctx.fillStyle = "#38bdf8"; l3Ctx.fill();
+      });
+      desc.innerHTML = `<div class="font-extrabold text-cyan-950">💧 Шингэн ус (25°C): Нягтшил ихтэй (Нягт = 1.00 г/см³)</div><p>Халаахад мөсний нээлттэй тор задарч молекулууд хоосон зай руугаа ойртон нягтардаг учраас ус мөснөөс хүнд байна.</p>`;
+    }
+  }
+
+  // ==========================================
+  // LAB 4: ТАЛСТ ОРОНТ ТОР
+  // ==========================================
+  function setLab4Lattice(type) {
+    ["atom", "mol", "ion", "met"].forEach(k => document.getElementById(`l4l-${k}`).classList.toggle("active", k === type));
+    const map = {
+      atom: [
+        { k: "Зангилааны хэсэг", v: "Атомууд", c: "bg-sky-50 border-sky-200 text-sky-950" },
+        { k: "Холбооны хүч", v: "Тасралтгүй ковалент", c: "bg-indigo-50 border-indigo-200 text-indigo-950" },
+        { k: "Хайлах цэг / Хатуулаг", v: "Маш өндөр, маш хатуу", c: "bg-amber-50 border-amber-200 text-amber-950" },
+        { k: "Жишээ", v: "Алмаз (C), SiO₂, SiC", c: "bg-emerald-50 border-emerald-200 text-emerald-950" }
+      ],
+      mol: [
+        { k: "Зангилааны хэсэг", v: "Молекулууд", c: "bg-sky-50 border-sky-200 text-sky-950" },
+        { k: "Холбооны хүч", v: "Ван дер Ваальс / H-холбоо", c: "bg-indigo-50 border-indigo-200 text-indigo-950" },
+        { k: "Хайлах цэг / Дамжуулалт", v: "Нам цэгтэй, тусгаарлагч", c: "bg-amber-50 border-amber-200 text-amber-950" },
+        { k: "Жишээ", v: "I₂, Мөс (H₂O), CO₂, S₈", c: "bg-emerald-50 border-emerald-200 text-emerald-950" }
+      ],
+      ion: [
+        { k: "Зангилааны хэсэг", v: "Катион (+) ба Анион (-)", c: "bg-sky-50 border-sky-200 text-sky-950" },
+        { k: "Холбооны хүч", v: "Ионы электростатик", c: "bg-indigo-50 border-indigo-200 text-indigo-950" },
+        { k: "Дамжуулалт / Шинж", v: "Хайлмалд дамжуулна, хэврэг", c: "bg-amber-50 border-amber-200 text-amber-950" },
+        { k: "Жишээ", v: "NaCl, MgO, CaF₂", c: "bg-emerald-50 border-emerald-200 text-emerald-950" }
+      ],
+      met: [
+        { k: "Зангилааны хэсэг", v: "Металлын ион + e⁻ далай", c: "bg-sky-50 border-sky-200 text-sky-950" },
+        { k: "Холбооны хүч", v: "Металлын холбоо", c: "bg-indigo-50 border-indigo-200 text-indigo-950" },
+        { k: "Шинж чанар", v: "Давтагдах, сайн дамжуулна", c: "bg-amber-50 border-amber-200 text-amber-950" },
+        { k: "Жишээ", v: "Cu, Fe, Al, Au", c: "bg-emerald-50 border-emerald-200 text-emerald-950" }
+      ]
+    };
+    document.getElementById("l4-lattice-grid").innerHTML = map[type].map(x => `
+      <div class="rounded-2xl border p-3.5 ${x.c}">
+        <div class="text-[11px] font-bold opacity-80">${x.k}</div>
+        <div class="text-sm font-extrabold mt-1">${x.v}</div>
+      </div>
+    `).join("");
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Force("disp");
+  checkHBondMol("H2O");
+  setLab3Ice(true);
+  setLab4Lattice("atom");
+</script>
+</body>
+</html>

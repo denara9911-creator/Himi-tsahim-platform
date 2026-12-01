@@ -1,0 +1,4258 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-р анги: Хайлмал ба Уусмалын электролиз, Бүтээгдэхүүн таамаглах ба Тооцоот бодлого (10.4.2.1 • 60 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>10-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>1.2.4. Үнэлгээний нэгж 4 (Модуль 3): Электролиз ба Тооцоо</span>
+          <span>•</span>
+          <span>СҮДШ: 10.4.2.1</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Хайлмал ба Усан уусмалын электролиз: Бүтээгдэхүүн таамаглах, Таних ба Стехиометрийн бодлого
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 60 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 60 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🧬</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (60 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1. ОНОЛ & ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">СҮДШ 10.4.2.1 • 10-р анги (Модуль 3)</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Хайлмал ба Усан уусмалын электролизын онол (Хурдан давталт)</h2>
+          </div>
+          <a href="https://econtent.edu.mn/book/10rangi" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">📖 10-р ангийн сурах бичиг</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+            <div class="font-extrabold text-sky-950">🔥 1. Бинар хайлмал (Усгүй)</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Катод (−):</b> Металл бүр өөрөө сууна (Na, K, Ca, Mg, Al, Pb).</li>
+              <li><b>Анод (+):</b> Металл биш ялгарна (Cl₂, Br₂, I₂, O₂, S).</li>
+              <li>Ж: 2NaCl(ш) → 2Na + Cl₂↑; 2Al₂O₃(ш) → 4Al + 3O₂↑.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-amber-950">💧 2. Усан уусмалын дүрэм (Инерт)</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Катод (−):</b> Идэвхтэй (K–Al) → <b>H₂↑</b>; Идэвхгүй (Cu, Ag, Au) → <b>Металл</b>.</li>
+              <li><b>Анод (+):</b> Cl⁻, Br⁻, I⁻ → <b>Галоген</b>; SO₄²⁻, NO₃⁻, F⁻ → <b>O₂↑</b>.</li>
+              <li>Таних: OH⁻ (фенолфталеин ягаан), H⁺ (лакмус улаан), I₂+цардуул (хөх).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="font-extrabold text-emerald-950">📐 3. Стехиометрийн тооцоо</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>n = m / M</b>, <b>V(ХН) = n × 22.4 л/моль</b>.</li>
+              <li><b>Цуваа хэлхээ:</b> Бүх саванд гүйх <b>n(e⁻) тэнцүү</b>!</li>
+              <li><b>Гарц:</b> m(бодит) = m(онол) × η.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: ХАЙЛМАЛ VS УУСМАЛ ХАРЬЦУУЛАГЧ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Бинар нэгдлийн Хайлмал vs Уусмал харьцуулагч (10.4.2.1)</h2>
+            <p class="text-xs text-slate-500">Нэгдлийг сонгоод хайлмал болон усан уусмал дахь ялгаатай бүтээгдэхүүнийг харна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE103Lab1('nacl')" id="e103l1-nacl" class="e103l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">NaCl</button>
+          <button onclick="runE103Lab1('cucl2')" id="e103l1-cucl2" class="e103l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">CuCl₂</button>
+          <button onclick="runE103Lab1('kbr')" id="e103l1-kbr" class="e103l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">KBr</button>
+          <button onclick="runE103Lab1('naf')" id="e103l1-naf" class="e103l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">NaF</button>
+          <button onclick="runE103Lab1('pbbr2')" id="e103l1-pbbr2" class="e103l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">PbBr₂ (хайлмал)</button>
+        </div>
+        <div id="e103l1-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 2: БҮТЭЭГДЭХҮҮН ТАНИХ СОРИЛ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Анод, Катодын бүтээгдэхүүн таних индикатор ба сорил</h2>
+            <p class="text-xs text-slate-500">Туршилтыг сонгож өнгө болон хийн шинж тэмдгийг шалгаарай</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE103Lab2('ki_starch')" id="e103l2-ki_starch" class="e103l2-btn px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">🟣 KI + Цардуул + ФФ</button>
+          <button onclick="runE103Lab2('nacl_ff')" id="e103l2-nacl_ff" class="e103l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🩷 NaCl + Фенолфталеин</button>
+          <button onclick="runE103Lab2('cuso4_lit')" id="e103l2-cuso4_lit" class="e103l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🔵 CuSO₄ + Хөх лакмус</button>
+          <button onclick="runE103Lab2('na2so4_uni')" id="e103l2-na2so4_uni" class="e103l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🌈 Na₂SO₄ + Универсал</button>
+        </div>
+        <div id="e103l2-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 3: СТЕХИОМЕТРИЙН ТООЦООНЫ МАШИН -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Электролизын стехиометрийн тооцоолуур</h2>
+            <p class="text-xs text-slate-500">Урвалд орсон давсны молийг сонгоод катод/анодын масс, эзэлхүүнийг (ХН) бодож шалгаарай</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Бодис</label>
+            <select id="e103l3-sub" onchange="runE103Lab3()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="nacl_m">Хайлмал NaCl (2NaCl → 2Na + Cl₂)</option>
+              <option value="cucl2_a">Уусмал CuCl₂ (CuCl₂ → Cu + Cl₂)</option>
+              <option value="al2o3_m">Хайлмал Al₂O₃ (2Al₂O₃ → 4Al + 3O₂)</option>
+              <option value="h2o">Ус задрах (2H₂O → 2H₂ + O₂)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Задарсан бодисын моль (n)</label>
+            <select id="e103l3-mol" onchange="runE103Lab3()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="0.5">0.5 моль</option>
+              <option value="1" selected>1.0 моль</option>
+              <option value="2">2.0 моль</option>
+            </select>
+          </div>
+        </div>
+        <div id="e103l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 4: ЦУВАА ХЭЛХЭЭ БА ГАРЦ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Бодлого бодох 3 түлхүүр дүрэм</h2>
+            <p class="text-xs text-slate-500">Хүнд бодлогуудад хамгийн их ашиглагддаг тооцооны 3 зарчим</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
+            <div class="font-extrabold text-sky-950">🔗 Цуваа электролизер</div>
+            <p class="text-slate-700">1 моль e⁻ гүйхэд: <b>1 моль Ag (108г)</b>, <b>0.5 моль Cu (32г)</b>, <b>0.33 моль Al (9г)</b> сууна.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-950">📈 Проценттой уусмал</div>
+            <p class="text-slate-700">Эхлээд m(бодис) = m(уусмал) × ω%/100%-аар цэвэр давсыг олоод моль руу шилжүүлнэ.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="font-extrabold text-rose-950">🎯 Гарцын тооцоо</div>
+            <p class="text-slate-700">m(бодит) = m(онол) × η%. Жишээ: 48 г × 80% = 38.4 г.</p>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (60 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Бинар хайлмалын электролиз</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Хайлмал ба Уусмалын таамаглал</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Анод, Катодын бодис таних</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Стехиометрийн тооцоот бодлого</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Бинар нэгдлийн хайлмалын электролиз",
+    "title": "I түвшин: Бинар нэгдлийн хайлмалын электролизоор үүсэх бүтээгдэхүүн тогтоох",
+    "criteria": "Шалгуур (10.4.2.1-I): Бинар нэгдлийн (2 элементээс тогтсон давс, оксид) хайлмалын электролизоор катод ба анод дээр үүсэх бүтээгдэхүүнийг тогтоож тэгшитгэл бичих.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "1. [10.4.2.1 • Сонгох] «Бинар нэгдэл» гэж юу вэ? Түүний хайлмалын электролизоор катод ба анод дээр ямар бүтээгдэхүүн үүсдэг вэ?",
+        "options": [
+          "2 элементээс тогтсон нэгдэл (NaCl, PbBr₂, Al₂O₃ г.м.); Катод (−) дээр металл, Анод (+) дээр металл биш үүснэ",
+          "Катод дээр металл биш, Анод дээр металл үүснэ",
+          "3 элементээс тогтсон хүчил; Катод дээр ус, Анод дээр давс үүснэ",
+          "Зөвхөн усанд ууссан сахар; Бүтээгдэхүүн үүсэхгүй"
+        ],
+        "correct": 0,
+        "explain": "Бинар нэгдэл (MₐX_b) нь металлын катион (Mⁿ⁺) ба металл бишийн анион (Xᵐ⁻)-оос тогтоно. Хайлмалд ус байхгүй тул катод (−) дээр цэвэр металл M, анод (+) дээр металл биш X₂ (эсвэл O₂, S) ялгарна.",
+        "inlineTheory": {
+          "title": "Бинар нэгдлийн хайлмалын электролиз",
+          "content": "• <b>Ерөнхий схем:</b> MₐX_b(ш) → <b>Катод (−): Металл (M)</b> + <b>Анод (+): Металл биш (Cl₂, Br₂, O₂)</b>.<br>• Хайлмалд ус байхгүй тул өрсөлдөгч ион байхгүй!"
+        },
+        "remediation": [
+          {
+            "q": "Дараах нэгдлүүдээс АЛЬ нь бинар нэгдэл вэ?",
+            "opts": [
+              "Na₂SO₄ (3 элемент)",
+              "MgCl₂ (2 элемент: Mg ба Cl)"
+            ],
+            "correct": 1,
+            "explain": "Бинар = 2 элементээс тогтсон."
+          },
+          {
+            "q": "Хайлмал бинар давс дотор ямар цэнэгтэй ионууд байх вэ?",
+            "opts": [
+              "H⁺ ба OH⁻ ионууд",
+              "Металлын катион (+) ба металл бишийн анион (−)"
+            ],
+            "correct": 1,
+            "explain": "Усгүй хайлмал зөвхөн давсны ионуудтай."
+          },
+          {
+            "q": "Катод (−) руу аль ион татагдаж металл болон ангижрах вэ?",
+            "opts": [
+              "Эерэг катион (Mⁿ⁺)",
+              "Сөрөг анион"
+            ],
+            "correct": 0,
+            "explain": "Mⁿ⁺ + ne⁻ → M."
+          },
+          {
+            "q": "Анод (+) руу аль ион татагдаж металл биш болон исэлдэх вэ?",
+            "opts": [
+              "Эерэг катион",
+              "Сөрөг анион (X⁻)"
+            ],
+            "correct": 1,
+            "explain": "2X⁻ → X₂ + 2e⁻."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "2. [10.4.2.1 • Нөхөх] Хайлмал натрийн хлорид (NaCl)-ын электролизын бүтээгдэхүүн ба тэгшитгэлийг нөхнө үү.",
+        "segments": [
+          "1) Катод (−): Na⁺ + e⁻ → ",
+          {
+            "blankId": 0,
+            "options": [
+              "H₂(хий)",
+              "NaOH",
+              "Na(ш)"
+            ],
+            "correct": "Na(ш)"
+          },
+          "<br>2) Анод (+): 2Cl⁻ → ",
+          {
+            "blankId": 1,
+            "options": [
+              "Cl₂↑ + 2e⁻",
+              "HCl",
+              "O₂↑ + 4e⁻"
+            ],
+            "correct": "Cl₂↑ + 2e⁻"
+          },
+          "<br>3) Нийт тэгшитгэл: 2NaCl(ш) → ",
+          {
+            "blankId": 2,
+            "options": [
+              "Na₂ + Cl₂",
+              "2NaOH + H₂↑",
+              "2Na + Cl₂↑"
+            ],
+            "correct": "2Na + Cl₂↑"
+          }
+        ],
+        "explain": "Хайлмал NaCl нь усгүй учир катод дээр мөнгөлөг шингэн Na металл, анод дээр шар-ногоон Cl₂ хий ялгарна.",
+        "inlineTheory": {
+          "title": "Хайлмал NaCl (Дауны процесс)",
+          "content": "2NaCl(ш) —(электролиз)→ 2Na(ш) + Cl₂(хий)↑."
+        },
+        "remediation": [
+          {
+            "q": "Хайлмал NaCl электролизд ямар хий анод дээр ялгарах вэ?",
+            "opts": [
+              "Хлор (Cl₂)",
+              "Хүчилтөрөгч (O₂)"
+            ],
+            "correct": 0,
+            "explain": "Cl⁻ исэлдэж Cl₂ болно."
+          },
+          {
+            "q": "Яагаад хайлмал NaCl-ийг агаарын хүчилтөрөгчөөс тусгаарласан орчинд хийдэг вэ?",
+            "opts": [
+              "Ялгарсан халуун Na металл агаарт шатаж исэлдэхгүйн тулд",
+              "Хлор уусдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Шингэн Na агаарт маш идэвхтэй шатна."
+          },
+          {
+            "q": "Хайлмал NaCl-аас 1 моль Cl₂ гарахад хэдэн моль Na үүсэх вэ?",
+            "opts": [
+              "1 моль Na",
+              "2 моль Na"
+            ],
+            "correct": 1,
+            "explain": "2NaCl → 2Na + Cl₂."
+          },
+          {
+            "q": "Хатуу NaCl-д 12 В залгавал Na ба Cl₂ үүсэх үү?",
+            "opts": [
+              "Үгүй, хатуу давс гүйдэл дамжуулахгүй тул 801 °C-д хайлуулах ёстой",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Хатуу ионт тор хөдөлгөөнгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "10.4.2.1",
+        "type": "match",
+        "text": "3. [10.4.2.1 • Харгалзуулах] 4 бинар нэгдлийн хайлмалын электролизын бүтээгдэхүүнийг зөв харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "KBr(ш) — Калийн бромид",
+            "right": "Катод: K(ш)  |  Анод: Br₂(уур)"
+          },
+          {
+            "left": "PbCl₂(ш) — Хар тугалга(II) хлорид",
+            "right": "Катод: Pb(ш)  |  Анод: Cl₂(хий)"
+          },
+          {
+            "left": "MgI₂(ш) — Магнийн иодид",
+            "right": "Катод: Mg(хат/ш)  |  Анод: I₂(уур)"
+          },
+          {
+            "left": "Al₂O₃(ш) — Хөнгөнцагааны оксид",
+            "right": "Катод: Al(ш)  |  Анод: O₂(хий)"
+          }
+        ],
+        "explain": "Хайлмал бүрд катодод металл, анодод галоген (Cl₂, Br₂, I₂) эсвэл хүчилтөрөгч (O₂) ялгарна.",
+        "inlineTheory": {
+          "title": "Бинар хайлмалын бүтээгдэхүүн",
+          "content": "• Хлорид → Металл + Cl₂<br>• Бромид → Металл + Br₂<br>• Иодид → Металл + I₂<br>• Оксид → Металл + O₂"
+        },
+        "remediation": [
+          {
+            "q": "Хайлмал CaCl₂-ийн электролизоор катод ба анод дээр юу үүсэх вэ?",
+            "opts": [
+              "Катод: Ca, Анод: Cl₂",
+              "Катод: Cl₂, Анод: Ca"
+            ],
+            "correct": 0,
+            "explain": "Ca²⁺ + 2e⁻ → Ca; 2Cl⁻ → Cl₂ + 2e⁻."
+          },
+          {
+            "q": "Хайлмал LiF-ийн электролизоор анод дээр ямар хий ялгарах вэ?",
+            "opts": [
+              "Фтор (F₂)",
+              "Устөрөгч (H₂)"
+            ],
+            "correct": 0,
+            "explain": "Фторыг зөвхөн хайлмал фторидын электролизоор авдаг!"
+          },
+          {
+            "q": "Хайлмал ZnBr₂-ын электролизоор катод дээр юу ялгарах вэ?",
+            "opts": [
+              "Цайр металл (Zn)",
+              "Бром (Br₂)"
+            ],
+            "correct": 0,
+            "explain": "Zn²⁺ катион катодод сууна."
+          },
+          {
+            "q": "Хайлмал Al₂O₃-ийн анодын хагас урвал аль нь вэ?",
+            "opts": [
+              "2O²⁻ → O₂ + 4e⁻",
+              "Al³⁺ + 3e⁻ → Al"
+            ],
+            "correct": 0,
+            "explain": "Оксид ион O²⁻ исэлдэн O₂ болно."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "4. [10.4.2.1 • Сонгох] Хайлмал магнийн хлорид (MgCl₂)-ын электролизын үед анод болон катод дээр ямар хагас урвал явагдаж, тэнцүүлсэн нийт тэгшитгэл хэрхэн бичигдэх вэ?",
+        "options": [
+          "Катод: Mg²⁺ + e⁻ → Mg;  Нийт: 2MgCl₂ → 2Mg + Cl₂",
+          "Катод: Mg²⁺ + 2e⁻ → Mg;  Анод: 2Cl⁻ → Cl₂ + 2e⁻;  Нийт: MgCl₂(ш) → Mg + Cl₂↑",
+          "Нийт: MgCl₂ + H₂O → Mg(OH)₂ + HCl",
+          "Катод: 2Cl⁻ → Cl₂ + 2e⁻;  Анод: Mg²⁺ + 2e⁻ → Mg"
+        ],
+        "correct": 1,
+        "explain": "Mg²⁺ 2 электрон авч Mg болно, 2Cl⁻ 2 электрон алдаж Cl₂ болно. Нийт: MgCl₂(ш) → Mg(ш) + Cl₂↑.",
+        "inlineTheory": {
+          "title": "MgCl₂ хайлмалын электролиз",
+          "content": "Үйлдвэрт хөнгөн металл магнийг далайн уснаас ялгасан MgCl₂ хайлмалын электролизоор гаргадаг."
+        },
+        "remediation": [
+          {
+            "q": "Mg²⁺ ионыг ангижруулж 1 моль Mg авахад хэдэн моль e⁻ хэрэгтэй вэ?",
+            "opts": [
+              "1 моль e⁻",
+              "2 моль e⁻"
+            ],
+            "correct": 1,
+            "explain": "Mg²⁺ + 2e⁻ → Mg."
+          },
+          {
+            "q": "Хайлмал KCl-ийн тэнцүүлсэн электролизын тэгшитгэл аль нь вэ?",
+            "opts": [
+              "KCl(ш) → K + Cl₂",
+              "2KCl(ш) → 2K + Cl₂↑"
+            ],
+            "correct": 1,
+            "explain": "Хлорын атом 2 байх ёстой."
+          },
+          {
+            "q": "Хайлмал FeCl₃-ийн тэнцүүлсэн электролизын тэгшитгэлд FeCl₃-ийн өмнө хэд гэсэн коэффициент тавих вэ?",
+            "opts": [
+              "1",
+              "2 (2FeCl₃ → 2Fe + 3Cl₂)"
+            ],
+            "correct": 1,
+            "explain": "3 ба 2-ыг тэнцүүлнэ (6 хлор = 3Cl₂)."
+          },
+          {
+            "q": "Хайлмал CuBr₂-ийн электролизоор анод дээр юу үүсэх вэ?",
+            "opts": [
+              "Бром (Br₂)",
+              "Зэс (Cu)"
+            ],
+            "correct": 0,
+            "explain": "2Br⁻ → Br₂ + 2e⁻."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "5. [10.4.2.1 • Сонгох] Хайлмал хөнгөнцагааны оксид (Al₂O₃)-ыг электролиз хийх тэнцүүлсэн нийт тэгшитгэл аль нь вэ?",
+        "options": [
+          "Al₂O₃(ш) → 2Al + O₂",
+          "2Al₂O₃(ш) → 4Al(ш) + 3O₂(хий)↑",
+          "Al₂O₃(ш) → Al + O₃",
+          "4Al₂O₃(ш) → 4Al + 6O₂"
+        ],
+        "correct": 1,
+        "explain": "Атом тэнцүүлбэл: 2Al₂O₃ → 4Al + 3O₂↑ (зүүн ба баруунд 4 Al, 6 O; нийт 12 электрон шилжинэ).",
+        "inlineTheory": {
+          "title": "Al₂O₃ хайлмалын электролиз",
+          "content": "• Катод: 4Al³⁺ + 12e⁻ → 4Al.<br>• Анод: 6O²⁻ → 3O₂↑ + 12e⁻.<br>• Нийт: <b>2Al₂O₃ → 4Al + 3O₂↑</b>."
+        },
+        "remediation": [
+          {
+            "q": "2 моль Al₂O₃-ыг бүрэн электролиз хийхэд хэдэн моль Al үүсэх вэ?",
+            "opts": [
+              "2 моль Al",
+              "4 моль Al"
+            ],
+            "correct": 1,
+            "explain": "1 моль Al₂O₃ дотор 2 моль Al бий."
+          },
+          {
+            "q": "Мөн тэр үед анод дээр хэдэн моль O₂ ялгарах вэ?",
+            "opts": [
+              "1 моль O₂",
+              "3 моль O₂"
+            ],
+            "correct": 1,
+            "explain": "2Al₂O₃ → 4Al + 3O₂."
+          },
+          {
+            "q": "Al³⁺ ион хэдэн электрон авч ангижрах вэ?",
+            "opts": [
+              "2 электрон",
+              "3 электрон"
+            ],
+            "correct": 1,
+            "explain": "Al³⁺ + 3e⁻ → Al."
+          },
+          {
+            "q": "Яагаад Al₂O₃-ийг усанд уусгаад электролиз хийж болдоггүй вэ?",
+            "opts": [
+              "Амархан уусдаг",
+              "Al₂O₃ усанд огт уусдаггүй (мөн ууссан ч Al³⁺ биш H₂O ангижирна)"
+            ],
+            "correct": 1,
+            "explain": "Усанд уусдаггүй оксид."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "6. [10.4.2.1 • Сонгох] Хайлмал хар тугалга(II) бромид (PbBr₂)-ыг шилэн саванд халааж хайлуулаад графит электродоор гүйдэл өгөхөд ямар үзэгдэл ажиглагдах вэ?",
+        "svg": "<svg viewBox=\"0 0 240 105\" class=\"w-60 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"55\" y=\"38\" width=\"130\" height=\"55\" rx=\"6\" fill=\"#0f172a\" stroke=\"#f59e0b\" stroke-width=\"2\"/>\n                  <rect x=\"57\" y=\"55\" width=\"126\" height=\"36\" fill=\"#451a03\" opacity=\"0.7\"/>\n                  <rect x=\"80\" y=\"25\" width=\"10\" height=\"55\" fill=\"#64748b\"/>\n                  <rect x=\"150\" y=\"25\" width=\"10\" height=\"55\" fill=\"#64748b\"/>\n                  <text x=\"85\" y=\"20\" text-anchor=\"middle\" fill=\"#60a5fa\" font-size=\"10\" font-weight=\"bold\">Катод (−)</text>\n                  <text x=\"155\" y=\"20\" text-anchor=\"middle\" fill=\"#f87171\" font-size=\"10\" font-weight=\"bold\">Анод (+)</text>\n                  <circle cx=\"85\" cy=\"82\" r=\"5\" fill=\"#cbd5e1\"/>\n                  <text x=\"155\" y=\"47\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"10\" font-weight=\"bold\">Br₂↑</text>\n                </svg>",
+        "options": [
+          "Устөрөгч ба хүчилтөрөгч хий гарна",
+          "Катод дээр Br₂, Анод дээр Pb ялгарна",
+          "Хайлмал нь цэнхэр өнгөтэй болно",
+          "Анод (+) дээр улаан-хүрэн бромын уур (Br₂) ялгарч, Катод (−) доор мөнгөлөг саарал хар тугалга (Pb) тунана"
+        ],
+        "correct": 3,
+        "explain": "PbBr₂(ш) → Pb(ш) + Br₂↑. Бром нь өндөр температурт улаан-хүрэн өнгийн хорт уур болж анодоос гарна; хар тугалга нягт ихтэй тул катодын доор хуримтлагдана.",
+        "inlineTheory": {
+          "title": "Сургуулийн лабын сонгодог туршилт: PbBr₂(ш)",
+          "content": "• PbBr₂ нь ~373 °C-д хайлдаг (NaCl-аас хамаагүй амархан!).<br>• Катод (−): Pb (саарал металл).<br>• Анод (+): Br₂ (хүрэн уур)."
+        },
+        "remediation": [
+          {
+            "q": "PbBr₂-ын электролизыг яагаад заавал татах шүүгээнд хийдэг вэ?",
+            "opts": [
+              "Хар тугалга хий болдог тул",
+              "Анодоос ялгарах бромын уур (Br₂) хортой, амьсгалын зам цочроодог тул"
+            ],
+            "correct": 1,
+            "explain": "Бром хортой."
+          },
+          {
+            "q": "Халаагчийг унтрааж PbBr₂ буцаж хөрж хатуурвал чийдэн/гүйдэл яах вэ?",
+            "opts": [
+              "Үргэлжилнэ",
+              "Зогсоно (хатуу төлөвт Pb²⁺, Br⁻ хөдөлж чадахгүй)"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн хайлмал үед гүйдэл дамжина."
+          },
+          {
+            "q": "Энд графит электрод ямар үүрэгтэй вэ?",
+            "opts": [
+              "Инерт (өөрөө урвалд орохгүй электрон дамжуулагч)",
+              "Бромтой урвалд орно"
+            ],
+            "correct": 0,
+            "explain": "Графит инерт."
+          },
+          {
+            "q": "Pb²⁺ + 2e⁻ → Pb урвал аль электрод дээр явагдах вэ?",
+            "opts": [
+              "Катод (−)",
+              "Анод (+)"
+            ],
+            "correct": 0,
+            "explain": "Ангижралт = Катод."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "7. [10.4.2.1 • Нөхөх] Төрөл бүрийн бинар давсны хайлмалын электролизын бүтээгдэхүүнийг нөхнө үү.",
+        "segments": [
+          "1) Хайлмал LiCl → Катод (−): ",
+          {
+            "blankId": 0,
+            "options": [
+              "Li",
+              "H₂",
+              "Cl₂"
+            ],
+            "correct": "Li"
+          },
+          ", Анод (+): Cl₂.<br>2) Хайлмал Na₂S (натрийн сульфид) → Катод (−): Na, Анод (+): ",
+          {
+            "blankId": 1,
+            "options": [
+              "O₂",
+              "S (хүхэр)",
+              "H₂S"
+            ],
+            "correct": "S (хүхэр)"
+          },
+          ".<br>3) Хайлмал CuCl₂ → Катод (−): ",
+          {
+            "blankId": 2,
+            "options": [
+              "H₂",
+              "Cu",
+              "Cl₂"
+            ],
+            "correct": "Cu"
+          },
+          ", Анод (+): Cl₂."
+        ],
+        "explain": "Сульфид S²⁻ анод дээр S²⁻ → S + 2e⁻ болон хүхэр ялгаруулна. Катион бүгд катод дээр дан металл болно.",
+        "inlineTheory": {
+          "title": "Бинар нэгдлийн хайлмал = Энгийн задрал",
+          "content": "Ямар ч бинар нэгдэл MₐX_b хайлмалаараа электролизд ороход шууд 2 элементдээ (M ба X) задарна!"
+        },
+        "remediation": [
+          {
+            "q": "Хайлмал NaH (натрийн гидрид: Na⁺ ба H⁻)-ийн электролизоор анод (+) дээр юу гарах вэ?",
+            "opts": [
+              "Устөрөгч (H₂) — учир нь гидрид ион H⁻ сөрөг тул анод руу очно!",
+              "Натри (Na)"
+            ],
+            "correct": 0,
+            "explain": "2H⁻ → H₂↑ + 2e⁻ (онцгой сонирхолтой жишээ!)."
+          },
+          {
+            "q": "Хайлмал CaBr₂-ын электролизоор катод дээр юу үүсэх вэ?",
+            "opts": [
+              "Бром (Br₂)",
+              "Кальци (Ca)"
+            ],
+            "correct": 1,
+            "explain": "Ca²⁺ + 2e⁻ → Ca."
+          },
+          {
+            "q": "Хайлмал BaI₂-ын электролизоор анод дээр юу үүсэх вэ?",
+            "opts": [
+              "Иод (I₂)",
+              "Бари (Ba)"
+            ],
+            "correct": 0,
+            "explain": "2I⁻ → I₂ + 2e⁻."
+          },
+          {
+            "q": "Хайлмал FeS-ийн электролизоор ямар 2 дан бодис гарах вэ?",
+            "opts": [
+              "Fe ба S",
+              "Fe ба O₂"
+            ],
+            "correct": 0,
+            "explain": "2 элемент: Төмөр ба Хүхэр."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "8. [10.4.2.1 • Сонгох] Хайлмал цайрын хлорид (ZnCl₂) ба хайлмал калийн иодид (KI)-ийн электролизоор катод дээр үүсэх металлууд дарааллаараа аль нь вэ?",
+        "options": [
+          "Cl₂ ба I₂",
+          "Zn (Цайр) ба K (Кали)",
+          "H₂ ба H₂",
+          "ZnO ба KOH"
+        ],
+        "correct": 1,
+        "explain": "Хайлмалд ус байхгүй тул металлын идэвх ямар ч байсан катод дээр тухайн металл өөрөө (Zn ба K) ангижирч ялгарна.",
+        "inlineTheory": {
+          "title": "Хайлмалд идэвх хамаарахгүй!",
+          "content": "Хайлмалд өрсөлдөгч ус байхгүй тул хамгийн идэвхтэй металлууд (K, Na, Ca, Mg, Al) хүртэл катод дээр цэврээрээ ялгарна."
+        },
+        "remediation": [
+          {
+            "q": "Кали (K) металлыг яагаад KCl-ийн усан уусмалаас биш хайлмалаас гаргадаг вэ?",
+            "opts": [
+              "KCl усанд уусдаггүй тул",
+              "Усан уусмалд K⁺-ийн оронд ус ангижирч H₂ гардаг тул"
+            ],
+            "correct": 1,
+            "explain": "K ус руу орвол тэсэрч урвалд орно."
+          },
+          {
+            "q": "Хайлмал KI-ийн анод дээр юу ялгарах вэ?",
+            "opts": [
+              "Ягаан ууртай иод (I₂)",
+              "Хүчилтөрөгч"
+            ],
+            "correct": 0,
+            "explain": "2I⁻ → I₂ + 2e⁻."
+          },
+          {
+            "q": "Хайлмал NaCl ба Хайлмал ZnCl₂ хоёрын анодын бүтээгдэхүүн ижил үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хоёуланд нь Cl₂ хий ялгарна"
+            ],
+            "correct": 1,
+            "explain": "Хоёулаа хлорид тул анодод Cl₂."
+          },
+          {
+            "q": "ZnCl₂(ш) → Zn + Cl₂ тэгшитгэлийг тэнцүүлэхэд нэмэлт коэффициент хэрэгтэй юу?",
+            "opts": [
+              "Тийм, 2 тавина",
+              "Үгүй, аль хэдийн тэнцүү (1 Zn, 2 Cl)"
+            ],
+            "correct": 1,
+            "explain": "1:1:1 харьцаа."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "9. [10.4.2.1 • Сонгох] Хайлмал натрийн оксид (Na₂O)-ыг электролиз хийвэл нийт тэгшитгэл ба бүтээгдэхүүн ямар байх вэ?",
+        "options": [
+          "2Na₂O(ш) → 4Na + O₂↑ (Катод: Na, Анод: O₂)",
+          "Катод: O₂, Анод: Na",
+          "Na₂O(ш) → 2Na + O",
+          "Na₂O + H₂O → 2NaOH"
+        ],
+        "correct": 0,
+        "explain": "Na⁺ катод дээр Na (4Na⁺ + 4e⁻ → 4Na), O²⁻ анод дээр O₂ (2O²⁻ → O₂ + 4e⁻) болно.",
+        "inlineTheory": {
+          "title": "Оксидын хайлмал",
+          "content": "Металлын оксидын хайлмалаас Катодод металл, Анодод O₂ хий гарна."
+        },
+        "remediation": [
+          {
+            "q": "Na₂O(ш) электролизод 1 моль O₂ ялгарахад хэдэн моль Na үүсэх вэ?",
+            "opts": [
+              "4 моль Na",
+              "2 моль Na"
+            ],
+            "correct": 0,
+            "explain": "2Na₂O → 4Na + O₂."
+          },
+          {
+            "q": "O²⁻ ион O₂ молекул болоход 1 ион хэдэн электрон алдах вэ?",
+            "opts": [
+              "2 электрон (2O²⁻ → O₂ + 4e⁻)",
+              "1 электрон"
+            ],
+            "correct": 0,
+            "explain": "-2 → 0."
+          },
+          {
+            "q": "Хайлмал MgO-ийн электролизоор катод дээр юу үүсэх вэ?",
+            "opts": [
+              "Mg",
+              "O₂"
+            ],
+            "correct": 0,
+            "explain": "Mg²⁺ + 2e⁻ → Mg."
+          },
+          {
+            "q": "2MgO(ш) → 2Mg + O₂ урвалд 2 моль MgO-оос хэдэн моль O₂ гарах вэ?",
+            "opts": [
+              "1 моль O₂",
+              "2 моль O₂"
+            ],
+            "correct": 0,
+            "explain": "2:1 харьцаа."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "10. [10.4.2.1 • Сонгох] Хайлмал CuCl₂ ба Хайлмал AgCl-ийг электролиз хийхэд 2 савны анод дээр ялгарах бодис ижил үү?",
+        "options": [
+          "AgCl огт электролизд орохгүй",
+          "Үгүй, AgCl-д O₂ гарна",
+          "Тийм, хоёр савны анод (+) дээр хоёуланд нь хлор (Cl₂) хий ялгарна",
+          "Зөвхөн металлууд ялгарна"
+        ],
+        "correct": 2,
+        "explain": "Хоёулаа хлорид анионтой (Cl⁻) бинар нэгдэл тул хайлмалын анод дээр 2Cl⁻ → Cl₂↑ + 2e⁻ урвал ижил явагдана.",
+        "inlineTheory": {
+          "title": "Ижил анионтой хайлмалууд",
+          "content": "Хлоридын хайлмалууд (NaCl, CaCl₂, CuCl₂, AgCl) бүгд анод дээр Cl₂↑ ялгаруулна."
+        },
+        "remediation": [
+          {
+            "q": "Хайлмал CuCl₂-ийн катод дээр юу үүсэх вэ?",
+            "opts": [
+              "Хлор (Cl₂)",
+              "Зэс (Cu)"
+            ],
+            "correct": 1,
+            "explain": "Cu²⁺ + 2e⁻ → Cu."
+          },
+          {
+            "q": "Хайлмал AgCl-ийн катод дээр юу үүсэх вэ?",
+            "opts": [
+              "Хлор (Cl₂)",
+              "Мөнгө (Ag)"
+            ],
+            "correct": 1,
+            "explain": "Ag⁺ + e⁻ → Ag."
+          },
+          {
+            "q": "Хайлмал AgBr-ийн анод дээр юу ялгарах вэ?",
+            "opts": [
+              "Бром (Br₂)",
+              "Мөнгө (Ag)"
+            ],
+            "correct": 0,
+            "explain": "Бромид = Br₂."
+          },
+          {
+            "q": "2AgCl(ш) → 2Ag + Cl₂ урвалд 2 моль AgCl-аас хэдэн моль Ag үүсэх вэ?",
+            "opts": [
+              "1 моль Ag",
+              "2 моль Ag"
+            ],
+            "correct": 1,
+            "explain": "1:1 харьцаатай."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "11. [10.4.2.1 • Нөхөх] Хайлмал CaCl₂ ба Хайлмал AlCl₃-ийн электролизын тэгшитгэлийг нөхөж бичнэ үү.",
+        "segments": [
+          "1) CaCl₂(ш) → ",
+          {
+            "blankId": 0,
+            "options": [
+              "Ca + Cl₂↑",
+              "Ca + 2Cl",
+              "Ca(OH)₂ + H₂"
+            ],
+            "correct": "Ca + Cl₂↑"
+          },
+          "<br>2) 2AlCl₃(ш) → ",
+          {
+            "blankId": 1,
+            "options": [
+              "Al₂ + 3Cl₂",
+              "2Al + Cl₂↑",
+              "2Al + 3Cl₂↑"
+            ],
+            "correct": "2Al + 3Cl₂↑"
+          }
+        ],
+        "explain": "CaCl₂ нь 1:1 Ca ба Cl₂ өгнө. AlCl₃ нь 2AlCl₃ → 2Al + 3Cl₂↑ болж тэнцэнэ.",
+        "inlineTheory": {
+          "title": "Хлоридын тэгшитгэл тэнцүүлэх",
+          "content": "MClₙ хайлмалд Cl-ийн тоо сондгой (n=1, 3) бол <b>2MClₙ</b> гэж 2 дахин авч тэнцүүлнэ."
+        },
+        "remediation": [
+          {
+            "q": "2FeCl₃(ш) → ? + 3Cl₂↑ хоосон зайд юу байх вэ?",
+            "opts": [
+              "2Fe",
+              "Fe₂"
+            ],
+            "correct": 0,
+            "explain": "Дан металл атомаар бичигдэнэ (2Fe)."
+          },
+          {
+            "q": "2LiBr(ш) → 2Li + ? хоосон зайд юу байх вэ?",
+            "opts": [
+              "Br₂",
+              "2Br"
+            ],
+            "correct": 0,
+            "explain": "Бром хоёр атомт молекул Br₂ хэлбэрээр ялгарна."
+          },
+          {
+            "q": "Хайлмал CaCl₂ электролизэд 1 моль Ca үүсэхэд хэдэн моль Cl₂ үүсэх вэ?",
+            "opts": [
+              "1 моль Cl₂",
+              "2 моль Cl₂"
+            ],
+            "correct": 0,
+            "explain": "CaCl₂ → Ca + Cl₂."
+          },
+          {
+            "q": "2AlCl₃ → 2Al + 3Cl₂ урвалд нийт хэдэн моль электрон шилжсэн бэ?",
+            "opts": [
+              "6 моль e⁻",
+              "3 моль e⁻"
+            ],
+            "correct": 0,
+            "explain": "2 × 3 = 6 моль."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "12. [10.4.2.1 • Сонгох] Хайлмал калийн фторид (KF)-ыг электролиз хийхэд яагаад заавал усан уусмал биш хайлмалаар нь явуулдаг вэ?",
+        "options": [
+          "Хайлмалд хүчдэл 0 В байдаг тул",
+          "Учир нь K (катод) ба F₂ (анод) хоёул устай маш хүчтэй урвалд ордог тул усан уусмалд K ч, F₂ ч гарахгүй (зөвхөн ус задарч H₂, O₂ гарна)",
+          "Учир нь F₂ нь металл тул",
+          "Учир нь KF усанд огт уусдаггүй"
+        ],
+        "correct": 1,
+        "explain": "Кали нь хамгийн идэвхтэй металл, фтор нь хамгийн идэвхтэй металл биш! Уусмалд аль нь ч үүсэхгүй, зөвхөн ус задарна. Иймд цэвэр K ба F₂-ыг зөвхөн хайлмалаас авна.",
+        "inlineTheory": {
+          "title": "Фторидын онцлог",
+          "content": "F₂-ыг гаргах цорын ганц арга бол усгүй хайлмал фторидын (KF·HF) электролиз юм."
+        },
+        "remediation": [
+          {
+            "q": "2KF(ш) → 2K + F₂↑ урвалд F₂ аль электрод дээр ялгарах вэ?",
+            "opts": [
+              "Анод (+)",
+              "Катод (−)"
+            ],
+            "correct": 0,
+            "explain": "2F⁻ → F₂ + 2e⁻."
+          },
+          {
+            "q": "Усан уусмалд F⁻ ион исэлддэг үү, ус исэлддэг үү?",
+            "opts": [
+              "F₂ гарна",
+              "Ус исэлдэж O₂↑ гарна (F⁻ нь уснаас хэцүү исэлдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "F⁻-ийн исэлдэх потенциал маш өндөр тул ус түрүүлнэ."
+          },
+          {
+            "q": "Хайлмал LiCl-аас ямар хоёр бодис гарах вэ?",
+            "opts": [
+              "H₂ ба Cl₂",
+              "Li ба Cl₂"
+            ],
+            "correct": 1,
+            "explain": "Хайлмал тул Li ба Cl₂."
+          },
+          {
+            "q": "Электролизын хайлмалыг хийхэд металлын ион хаашаа нүүх вэ?",
+            "opts": [
+              "Анод (+) руу",
+              "Катод (−) руу"
+            ],
+            "correct": 1,
+            "explain": "Катион → Катод."
+          }
+        ]
+      },
+      {
+        "id": "I_13",
+        "criterion": "10.4.2.1",
+        "type": "match",
+        "text": "13. [10.4.2.1 • Харгалзуулах] Хайлмал электролизын 4 хагас урвалыг харгалзах бодистой нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "Al³⁺ + 3e⁻ → Al",
+            "right": "Хайлмал Al₂O₃-ийн катод (−)"
+          },
+          {
+            "left": "2O²⁻ → O₂↑ + 4e⁻",
+            "right": "Хайлмал Al₂O₃-ийн анод (+)"
+          },
+          {
+            "left": "Na⁺ + e⁻ → Na",
+            "right": "Хайлмал NaCl-ийн катод (−)"
+          },
+          {
+            "left": "2Br⁻ → Br₂↑ + 2e⁻",
+            "right": "Хайлмал PbBr₂-ийн анод (+)"
+          }
+        ],
+        "explain": "Хагас урвалыг цэнэг ба электродоор нь зөв таньж сурах нь томьёо бичих үндэс.",
+        "inlineTheory": {
+          "title": "Хайлмалын хагас урвалууд",
+          "content": "Катодод үргэлж Mⁿ⁺ + ne⁻ → M; Анодод X⁻/O²⁻ исэлдэнэ."
+        },
+        "remediation": [
+          {
+            "q": "Ca²⁺ + 2e⁻ → Ca нь аль давсны хайлмалын катодын урвал вэ?",
+            "opts": [
+              "NaCl(ш)",
+              "CaCl₂(ш)"
+            ],
+            "correct": 1,
+            "explain": "Ca²⁺ агуулсан давс."
+          },
+          {
+            "q": "2I⁻ → I₂ + 2e⁻ нь ямар электродын урвал вэ?",
+            "opts": [
+              "Анод (+)",
+              "Катод (−)"
+            ],
+            "correct": 0,
+            "explain": "Электрон алдаж буй анод."
+          },
+          {
+            "q": "Бари (Ba) металлыг BaCl₂ хайлмалаас гаргахад катодын урвал аль нь вэ?",
+            "opts": [
+              "Ba²⁺ + 2e⁻ → Ba",
+              "Ba⁺ + e⁻ → Ba"
+            ],
+            "correct": 0,
+            "explain": "Бари IIA бүлэг (+2)."
+          },
+          {
+            "q": "Хайлмалын электролизод устөрөгч хий (H₂) ялгарах уу? (давс нь NaCl, KBr, MgCl₂ бол)",
+            "opts": [
+              "Тийм",
+              "Үгүй, устөрөгч агуулсан ус байхгүй"
+            ],
+            "correct": 1,
+            "explain": "Усгүй хайлмалд H₂ гарахгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_14",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "14. [10.4.2.1 • Сонгох] Зөвхөн бинар нэгдлүүдийг (2 элемент) сонгоод хайлмалын электролизоор нь дан металл гарган авч болдог металлууд аль вэ?",
+        "options": [
+          "Na (NaCl-аас), Mg (MgCl₂-аас), Al (Al₂O₃-аас), Ca (CaCl₂-аас)",
+          "Зөвхөн металл бишүүд",
+          "Зөвхөн Au, Ag",
+          "Шүлтийн металлууд хайлмалын электролизд ордоггүй"
+        ],
+        "correct": 0,
+        "explain": "Идэвхтэй металлууд (K, Na, Ca, Mg, Al)-ыг байгалийн нэгдлээс нь нүүрсээр ангижруулж болдоггүй тул үйлдвэрт хайлмалын электролизоор (электрометаллурги) гарган авдаг.",
+        "inlineTheory": {
+          "title": "Электрометаллургийн ач холбогдол",
+          "content": "<b>K, Na, Ca, Mg, Al</b> зэрэг маш идэвхтэй металлуудыг гаргах гол үйлдвэрийн арга бол бинар нэгдлийн хайлмалын электролиз юм."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад Al₂O₃-аас хөнгөнцагааныг нүүрсээр (C) хайлуулж авч болдоггүй вэ?",
+            "opts": [
+              "Хөнгөнцагаан хайлдаггүй тул",
+              "Al нь нүүрснээс илүү идэвхтэй тул Al₂O₃-ыг C ангижруулж чадахгүй"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс электролиз ашигладаг."
+          },
+          {
+            "q": "Монгол эсвэл дэлхийд хөнгөнцагааны үйлдвэрүүд яагаад том усан цахилгаан станцын дэргэд байгуулагддаг вэ?",
+            "opts": [
+              "Электролиз нь асар их цахилгаан эрчим хүч шаарддаг тул",
+              "Ус уудаг тул"
+            ],
+            "correct": 0,
+            "explain": "1 тонн Al гаргахад ~14,000 кВт·ц цахилгаан орно."
+          },
+          {
+            "q": "Натри металлыг NaCl(уус)-аас гарган авч болох уу?",
+            "opts": [
+              "Үгүй, зөвхөн NaCl(ш) хайлмалаас",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Уусмалаас H₂ гарна."
+          },
+          {
+            "q": "MgCl₂ хайлмалаас 1 тонн Mg гарахад дагалдах ямар ашигтай бүтээгдэхүүн анод дээр гарах вэ?",
+            "opts": [
+              "Хлор (Cl₂)",
+              "Хүчилтөрөгч"
+            ],
+            "correct": 0,
+            "explain": "Хлорыг химийн үйлдвэрт ашиглана."
+          }
+        ]
+      },
+      {
+        "id": "I_15",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "15. [10.4.2.1 • Сонгох] Хайлмал ZnCl₂-ыг электролиз хийх үед электроны шилжилтийн тооцоог хийнэ үү: 1 моль Zn гарган авахад хэдэн моль Cl₂ хий ялгарах бөгөөд хэдэн моль электрон гүйх вэ?",
+        "options": [
+          "1 моль Cl₂ ялгарч, 2 моль электрон гүйнэ",
+          "1 моль Cl₂, 4 моль электрон",
+          "0.5 моль Cl₂ ялгарч, 1 моль электрон гүйнэ",
+          "2 моль Cl₂ ялгарч, 1 моль электрон гүйнэ"
+        ],
+        "correct": 0,
+        "explain": "ZnCl₂(ш) → Zn + Cl₂↑. Катод: Zn²⁺ + 2e⁻ → Zn (2 моль e⁻); Анод: 2Cl⁻ → Cl₂ + 2e⁻ (1 моль Cl₂).",
+        "inlineTheory": {
+          "title": "Хайлмалын молийн харьцаа",
+          "content": "ZnCl₂ → 1 Zn + 1 Cl₂ (2 моль e⁻ шилжинэ)."
+        },
+        "remediation": [
+          {
+            "q": "2 моль NaCl(ш)-ыг бүрэн электролиз хийвэл хэдэн моль Cl₂ гарах вэ?",
+            "opts": [
+              "1 моль Cl₂",
+              "2 моль Cl₂"
+            ],
+            "correct": 0,
+            "explain": "2NaCl → 2Na + Cl₂."
+          },
+          {
+            "q": "2 моль NaCl(ш)-ыг электролиз хийхэд хэдэн моль e⁻ шилжих вэ?",
+            "opts": [
+              "2 моль e⁻",
+              "1 моль e⁻"
+            ],
+            "correct": 0,
+            "explain": "Na⁺ бүр 1 e⁻ авна."
+          },
+          {
+            "q": "Хайлмал CaBr₂-аас 2 моль Ca гаргахад хэдэн моль Br₂ үүсэх вэ?",
+            "opts": [
+              "1 моль Br₂",
+              "2 моль Br₂"
+            ],
+            "correct": 1,
+            "explain": "1:1 харьцаа."
+          },
+          {
+            "q": "1 моль Pb гаргахад (PbBr₂ хайлмалаас) хэдэн моль e⁻ хэрэгтэй вэ?",
+            "opts": [
+              "2 моль e⁻",
+              "4 моль e⁻"
+            ],
+            "correct": 0,
+            "explain": "Pb²⁺ + 2e⁻ → Pb."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Хайлмал ба Усан уусмалын таамаглал",
+    "title": "II түвшин: Металлын идэвхийн эгнээнд үндэслэн Хайлмал ба Уусмалын бүтээгдэхүүн таамаглах",
+    "criteria": "Шалгуур (10.4.2.1-II): Бинар нэгдлийн хайлмал болон усан уусмалын электролизын бүтээгдэхүүнийг металлын идэвхийн эгнээгээр таамаглаж тэгшитгэл бичих.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "1. [10.4.2.1 • Сонгох] Хоёр өөр туршилт хийв: (1) Хайлмал NaCl-ийн электролиз; (2) Усан уусмал NaCl-ийн электролиз (инерт графит электрод). Аль эгнээнд бүтээгдэхүүний ялгааг ЗӨВ таамагласан бэ?",
+        "options": [
+          "(2) Уусмал → Катод: Na, Анод: O₂",
+          "(1) Хайлмал → Катод: Na, Анод: Cl₂;   (2) Уусмал → Катод: H₂ (уусмалд NaOH), Анод: Cl₂",
+          "(1) Хайлмал → H₂ ба Cl₂;   (2) Уусмал → Na ба O₂",
+          "(1) ба (2) хоёулаа яг адилхан Na ба Cl₂ өгнө"
+        ],
+        "correct": 1,
+        "explain": "Na нь (H)-ээс өндөр идэвхтэй металл! Хайлмалд Na⁺ өөрөө ангижирна; усан уусмалд Na⁺-ийн оронд ус ангижирч 2H₂O + 2e⁻ → H₂↑ + 2OH⁻ явагдана.",
+        "inlineTheory": {
+          "title": "Усан уусмалын Катодын ДҮРЭМ (Металлын идэвх)",
+          "content": "• <b>1-р бүлэг (K–Al):</b> Маш идэвхтэй → Катод дээр <b>H₂↑</b> (ус ангижирна).<br>• <b>2-р бүлэг (Zn–Pb):</b> Дунд зэрэг → Концентрациас хамаарч Металл эсвэл H₂ (ихэвчлэн хамт).<br>• <b>3-р бүлэг (Cu, Ag, Au — H-ээс баруун):</b> Идэвхгүй → Катод дээр <b>Металл</b> сууна!"
+        },
+        "remediation": [
+          {
+            "q": "KCl-ийн усан уусмалын электролизоор катод дээр K үүсэх үү, H₂ үүсэх үү?",
+            "opts": [
+              "K металл",
+              "H₂ (Кали нь Al-аас дээш буюу маш идэвхтэй металл)"
+            ],
+            "correct": 1,
+            "explain": "Ус түрүүлж ангижирна."
+          },
+          {
+            "q": "AgF эсвэл CuCl₂-ийн усан уусмалд катод дээр юу суух вэ?",
+            "opts": [
+              "H₂ хий",
+              "Cu эсвэл Ag металл (H-ээс идэвхгүй тул)"
+            ],
+            "correct": 1,
+            "explain": "Идэвхгүй металлын катион уснаас амархан ангижирна."
+          },
+          {
+            "q": "MgBr₂-ийн усан уусмалд катод дээр юу ялгарах вэ?",
+            "opts": [
+              "Mg металл",
+              "H₂ хий (Mg нь Al-аас ч идэвхтэй)"
+            ],
+            "correct": 1,
+            "explain": "Mg идэвхтэй металл."
+          },
+          {
+            "q": "NaCl-ийн усан уусмалын электролизоор уусмалд ямар шүлт үүсдэг вэ?",
+            "opts": [
+              "HCl",
+              "NaOH"
+            ],
+            "correct": 1,
+            "explain": "2NaCl + 2H₂O → H₂↑ + Cl₂↑ + 2NaOH."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "2. [10.4.2.1 • Сонгох] Зэсийн (II) хлоридын (CuCl₂) УСАН УУСМАЛЫГ инерт электродоор электролиз хийвэл катод болон анод дээр юу үүсэх вэ?",
+        "options": [
+          "Катод (−): H₂↑;  Анод (+): Cl₂↑",
+          "Катод (−): Зэс (Cu);  Анод (+): Хлор (Cl₂↑);  Нийт: CuCl₂(уус) → Cu + Cl₂↑",
+          "Катод (−): H₂↑;  Анод (+): O₂↑",
+          "Катод (−): Cu;  Анод (+): O₂↑"
+        ],
+        "correct": 1,
+        "explain": "Cu нь устөрөгчөөс идэвхгүй тул катодод Cu²⁺ + 2e⁻ → Cu. Cl⁻ нь хүчилтөрөгчгүй галогенид тул анодод 2Cl⁻ → Cl₂↑ + 2e⁻. Иймд хайлмал ба уусмал хоёуланд нь Cu ба Cl₂ үүснэ!",
+        "inlineTheory": {
+          "title": "CuCl₂: Хайлмал ба Уусмалын ижил үр дүн!",
+          "content": "Cu (идэвхгүй) ба Cl⁻ (галоген) тул <b>CuCl₂(уус) → Cu + Cl₂↑</b> (ус урвалд орохгүй!)."
+        },
+        "remediation": [
+          {
+            "q": "CuCl₂ усан уусмалын электролизын явцад цэнхэр уусмалын өнгө яах вэ?",
+            "opts": [
+              "Цайрч өнгөгүй болно (Cu²⁺ дуусаж байгаа тул)",
+              "Улам хөх болно"
+            ],
+            "correct": 0,
+            "explain": "Cu²⁺ металл болон сууна."
+          },
+          {
+            "q": "CuBr₂-ийн усан уусмалыг электролиз хийхэд катод ба анод дээр юу үүсэх вэ?",
+            "opts": [
+              "Катод: H₂, Анод: O₂",
+              "Катод: Cu, Анод: Br₂"
+            ],
+            "correct": 1,
+            "explain": "Cu ба Br₂."
+          },
+          {
+            "q": "AgNO₃-ийн усан уусмалд катод дээр Ag суух уу, H₂ гарах уу?",
+            "opts": [
+              "Ag металл сууна (Ag нь H-ээс идэвхгүй)",
+              "H₂ гарна"
+            ],
+            "correct": 0,
+            "explain": "Ag⁺ + e⁻ → Ag."
+          },
+          {
+            "q": "Харин AgNO₃-ийн усан уусмалын анод дээр юу гарах вэ?",
+            "opts": [
+              "NO₂ хий",
+              "O₂ хий (NO₃⁻ хүчилтөрөгчтэй тул ус исэлдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "Хүчилтөрөгчтэй анионы оронд ус исэлдэн O₂ гарна."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "3. [10.4.2.1 • Нөхөх] Усан уусмалын электролизын үед АНОД (+) дээр явагдах өрсөлдөөний дүрмийг нөхнө үү (инерт электрод).",
+        "segments": [
+          "1) Хүчилтөрөгчгүй галогенид ионууд (Cl⁻, Br⁻, I⁻) байвал анод дээр ",
+          {
+            "blankId": 0,
+            "options": [
+              "галоген (Cl₂, Br₂, I₂)",
+              "хүчилтөрөгч (O₂)",
+              "устөрөгч (H₂)"
+            ],
+            "correct": "галоген (Cl₂, Br₂, I₂)"
+          },
+          " ялгарна.<br>2) Хүчилтөрөгчтэй анионууд (SO₄²⁻, NO₃⁻, PO₄³⁻, CO₃²⁻) болон ",
+          {
+            "blankId": 1,
+            "options": [
+              "фторид (F⁻)",
+              "бромид (Br⁻)",
+              "иодид (I⁻)"
+            ],
+            "correct": "фторид (F⁻)"
+          },
+          " байвал оронд нь ус исэлдэж ",
+          {
+            "blankId": 2,
+            "options": [
+              "F₂↑",
+              "O₂↑ + 4H⁺",
+              "H₂↑ + 2OH⁻"
+            ],
+            "correct": "O₂↑ + 4H⁺"
+          },
+          " үүснэ."
+        ],
+        "explain": "Анод (+) дээрх исэлдэх амархан дараалал: S²⁻ > I⁻ > Br⁻ > Cl⁻ > H₂O > SO₄²⁻, NO₃⁻, F⁻.",
+        "inlineTheory": {
+          "title": "Анодын дүрэм (Инерт электрод)",
+          "content": "• <b>Cl⁻, Br⁻, I⁻, S²⁻:</b> Өөрсдөө исэлдэнэ (Cl₂, Br₂, I₂, S).<br>• <b>SO₄²⁻, NO₃⁻, CO₃²⁻, F⁻:</b> Исэлдэхгүй → <b>2H₂O → O₂↑ + 4H⁺ + 4e⁻</b>."
+        },
+        "remediation": [
+          {
+            "q": "KI-ийн усан уусмалыг электролиз хийхэд анод дээр юу үүсэх вэ?",
+            "opts": [
+              "Хүчилтөрөгч (O₂)",
+              "Иод (I₂)"
+            ],
+            "correct": 1,
+            "explain": "I⁻ нь уснаас амархан исэлдэнэ."
+          },
+          {
+            "q": "Na₂SO₄-ийн усан уусмалын анод дээр юу ялгарах вэ?",
+            "opts": [
+              "O₂ хий",
+              "SO₂ хий"
+            ],
+            "correct": 0,
+            "explain": "SO₄²⁻ хүчилтөрөгчтэй тул ус исэлдэнэ."
+          },
+          {
+            "q": "KF-ийн усан уусмалын анод дээр юу ялгарах вэ?",
+            "opts": [
+              "O₂ хий (F⁻ уснаас хэцүү исэлдэнэ)",
+              "F₂ хий"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн хайлмал KF-аас F₂ гарна."
+          },
+          {
+            "q": "NaBr усан уусмалын катод ба анод дээр юу үүсэх вэ?",
+            "opts": [
+              "Катод: Na, Анод: O₂",
+              "Катод: H₂, Анод: Br₂"
+            ],
+            "correct": 1,
+            "explain": "Na идэвхтэй (H₂), Br⁻ галоген (Br₂)."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "10.4.2.1",
+        "type": "match",
+        "text": "4. [10.4.2.1 • Харгалзуулах] Өгөгдсөн 4 бинар нэгдлийн УСАН УУСМАЛЫН электролизын бүтээгдэхүүнийг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "KCl(уус) — Калийн хлорид",
+            "right": "Катод: H₂  |  Анод: Cl₂  (уусмалд KOH)"
+          },
+          {
+            "left": "CuBr₂(уус) — Зэс(II) бромид",
+            "right": "Катод: Cu  |  Анод: Br₂"
+          },
+          {
+            "left": "NaF(уус) — Натрийн фторид",
+            "right": "Катод: H₂  |  Анод: O₂  (зөвхөн ус задарна)"
+          },
+          {
+            "left": "HCl(уус) — Давсны хүчил",
+            "right": "Катод: H₂  |  Анод: Cl₂"
+          }
+        ],
+        "explain": "Уусмалд NaF нь Na (идэвхтэй → H₂) ба F⁻ (исэлдэхгүй → O₂) тул бодитоор зөвхөн ус задарна!",
+        "inlineTheory": {
+          "title": "Бинар нэгдлийн уусмалын 4 хувилбар",
+          "content": "1) KCl → H₂ + Cl₂ + KOH<br>2) CuBr₂ → Cu + Br₂<br>3) NaF → H₂ + O₂<br>4) HCl → H₂ + Cl₂"
+        },
+        "remediation": [
+          {
+            "q": "HBr-ийн уусмалыг электролиз хийхэд катод ба анод дээр юу гарах вэ?",
+            "opts": [
+              "Катод: H₂, Анод: Br₂",
+              "Катод: Br₂, Анод: H₂"
+            ],
+            "correct": 0,
+            "explain": "2H⁺ + 2e⁻ → H₂; 2Br⁻ → Br₂ + 2e⁻."
+          },
+          {
+            "q": "KCl(уус) ба KCl(ш) хоёрын алинд нь катод дээр кали металл гарах вэ?",
+            "opts": [
+              "KCl(уус) уусмалд",
+              "KCl(ш) хайлмалд"
+            ],
+            "correct": 1,
+            "explain": "Уусмалд H₂ гарна."
+          },
+          {
+            "q": "CaCl₂-ийн усан уусмалд катод дээр юу үүсэх вэ?",
+            "opts": [
+              "H₂ хий (Ca идэвхтэй металл)",
+              "Ca металл"
+            ],
+            "correct": 0,
+            "explain": "Ca > Al тул H₂ гарна."
+          },
+          {
+            "q": "AuCl₃-ийн усан уусмалын электролизд катод дээр юу үүсэх вэ?",
+            "opts": [
+              "Алт (Au) — хамгийн идэвхгүй тул",
+              "H₂"
+            ],
+            "correct": 0,
+            "explain": "Au³⁺ + 3e⁻ → Au."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "5. [10.4.2.1 • Сонгох] Давсны усан уусмалын электролизын үед КАТОД дээр H₂, АНОД дээр O₂ хий ялгарчээ (өөрөөр хэлбэл зөвхөн ус задарсан). Энэ давс аль нь байх боломжтой вэ?",
+        "options": [
+          "NaF эсвэл K₂SO₄ эсвэл NaNO₃",
+          "NaCl",
+          "AgNO₃",
+          "CuCl₂"
+        ],
+        "correct": 0,
+        "explain": "Зөвхөн ус задрахын тулд катион нь идэвхтэй металл (K–Al → H₂), анион нь F⁻ эсвэл хүчилтөрөгчтэй анион (SO₄²⁻, NO₃⁻ → O₂) байх ёстой.",
+        "inlineTheory": {
+          "title": "Усны электролизтэй тэнцүү давс",
+          "content": "<b>Идэвхтэй металл (Na, K, Mg) + (SO₄²⁻, NO₃⁻, F⁻)</b> = Зөвхөн <b>2H₂O → 2H₂↑ + O₂↑</b>."
+        },
+        "remediation": [
+          {
+            "q": "NaCl(уус) яагаад зөвхөн ус задлахгүй вэ?",
+            "opts": [
+              "Cl⁻ ион нь уснаас түрүүлж анод дээр Cl₂ болон исэлддэг тул",
+              "Na нь H₂ гаргахгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Анод дээр O₂ биш Cl₂ гарна."
+          },
+          {
+            "q": "AgNO₃(уус) яагаад зөвхөн ус задлахгүй вэ?",
+            "opts": [
+              "Ag⁺ ион нь уснаас түрүүлж катод дээр Ag болон ангижирдаг тул",
+              "NO₃⁻ задардаг тул"
+            ],
+            "correct": 0,
+            "explain": "Катод дээр H₂ биш Ag сууна."
+          },
+          {
+            "q": "MgSO₄(уус) электролиз хийхэд ямар 2 хий гарах вэ?",
+            "opts": [
+              "H₂ (катод) ба O₂ (анод)",
+              "Mg ба SO₂"
+            ],
+            "correct": 0,
+            "explain": "Mg идэвхтэй, SO₄²⁻ хүчилтөрөгчтэй."
+          },
+          {
+            "q": "Хэрэв K₂SO₄ уусмалыг удаан электролиз хийвэл уусмалын концентраци яах вэ?",
+            "opts": [
+              "Өснө (ус задарч багасаад давс үлдэнэ)",
+              "Багасна"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн ус ууршиж/задарч хорогдоно."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "6. [10.4.2.1 • Сонгох] 2NaBr(уус) + 2H₂O → ? уусмалын электролизын бүрэн тэнцүүлсэн тэгшитгэлийг сонгоно уу.",
+        "options": [
+          "NaBr + H₂O → NaH + HBrO",
+          "2NaBr(уус) + 2H₂O → 2Na + O₂↑ + 2HBr",
+          "2NaBr(уус) → 2Na + Br₂",
+          "2NaBr(уус) + 2H₂O → H₂↑ + Br₂ + 2NaOH"
+        ],
+        "correct": 3,
+        "explain": "Катод: 2H₂O + 2e⁻ → H₂↑ + 2OH⁻. Анод: 2Br⁻ → Br₂ + 2e⁻. Na⁺ ба OH⁻ уусмалд NaOH үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Идэвхтэй металлын галогенидын уусмал",
+          "content": "<b>2MX(уус) + 2H₂O → H₂↑ + X₂ + 2MOH</b> (M = K, Na; X = Cl, Br, I)."
+        },
+        "remediation": [
+          {
+            "q": "2KI(уус) + 2H₂O → ? + I₂ + 2KOH хоосон зайд ямар хий бичих вэ?",
+            "opts": [
+              "O₂↑",
+              "H₂↑"
+            ],
+            "correct": 1,
+            "explain": "Катодоос H₂ хий гарна."
+          },
+          {
+            "q": "Энэ урвалд уусмалын орчин ямар болох вэ?",
+            "opts": [
+              "Хүчиллэг",
+              "Шүлтлэг (KOH үүснэ)"
+            ],
+            "correct": 1,
+            "explain": "OH⁻ ион хуримтлагдана."
+          },
+          {
+            "q": "Харин 2KI(ш) хайлмал байсан бол бүтээгдэхүүн юу байх вэ?",
+            "opts": [
+              "H₂ + I₂ + 2KOH",
+              "2K + I₂"
+            ],
+            "correct": 1,
+            "explain": "Хайлмалд ус байхгүй."
+          },
+          {
+            "q": "Br₂ нь усны өнгөнд яаж нөлөөлөх вэ?",
+            "opts": [
+              "Анодын орчим улбар шар-хүрэн өнгөтэй болно",
+              "Өнгөгүй байна"
+            ],
+            "correct": 0,
+            "explain": "Ууссан бром шар-хүрэн өнгөтэй."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "7. [10.4.2.1 • Сонгох] Дунд зэргийн идэвхтэй металлын давс, жишээ нь ZnCl₂-ийн концентрацитай усан уусмалыг электролиз хийвэл катод дээр ямар процесс явагддаг вэ?",
+        "options": [
+          "ZnCl₂ усанд огт уусдаггүй",
+          "Зөвхөн хүчилтөрөгч (O₂) катодоос гарна",
+          "Zn нь идэвхийн эгнээнд дунд бүлэгт (Al–H хооронд) ордог тул концентрацитай уусмалд Zn металл ба бага зэрэг H₂ хий ЗЭРЭГ ялгарах боломжтой",
+          "Зөвхөн цэвэр Na сууна"
+        ],
+        "correct": 2,
+        "explain": "Дунд идэвхтэй металлууд (Zn, Fe, Ni, Sn, Pb) нь Al-аас идэвхгүй ч H-ээс идэвхтэй тул их концентрацитай үед металл нь H₂-тай өрсөлдөн зэрэг ялгардаг (шингэн уусмалд H₂ давамгайлна).",
+        "inlineTheory": {
+          "title": "Дунд бүлгийн металлууд (Zn, Fe, Ni, Sn, Pb)",
+          "content": "Эдгээр металлын давсны уусмалд катод дээр <b>Металл + H₂↑</b> хоёулаа өрсөлдөн үүсдэг (үйлдвэрт pH ба концентрацийг тохируулж Zn, Ni авдаг)."
+        },
+        "remediation": [
+          {
+            "q": "Al ба Zn хоёрын аль нь усан уусмалын электролизоор катодод ялгарах боломжтой вэ?",
+            "opts": [
+              "Zn (дунд идэвхтэй)",
+              "Al (маш идэвхтэй, огт ялгарахгүй)"
+            ],
+            "correct": 0,
+            "explain": "Үйлдвэрт ZnSO₄ уусмалаас цэвэр Zn авдаг!"
+          },
+          {
+            "q": "Маш шингэрүүлсэн ZnCl₂ уусмалд катод дээр аль нь илүү гарах вэ?",
+            "opts": [
+              "H₂ хий (усны молекул маш олон тул)",
+              "Цэвэр Zn"
+            ],
+            "correct": 0,
+            "explain": "Шингэрүүлсэн уусмалд ус давамгайлна."
+          },
+          {
+            "q": "Cu ба Zn хоёрын алинд нь усан уусмалаас 100% металл нь амархан суух вэ?",
+            "opts": [
+              "Zn",
+              "Cu (H-ээс идэвхгүй тул өрсөлдөгчгүй)"
+            ],
+            "correct": 1,
+            "explain": "Cu²⁺ уснаас түрүүлнэ."
+          },
+          {
+            "q": "ZnCl₂(уус)-ийн анод дээр юу ялгарах вэ?",
+            "opts": [
+              "Cl₂ хий",
+              "Zn"
+            ],
+            "correct": 0,
+            "explain": "Cl⁻ → Cl₂."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "8. [10.4.2.1 • Нөхөх] Нэг ижил CuCl₂ бодисыг (А) хайлмалаар, (Б) усан уусмалаар электролиз хийхэд гарах үр дүнг харьцуулна уу.",
+        "segments": [
+          "1) CuCl₂(ш) хайлмал → Катод: ",
+          {
+            "blankId": 0,
+            "options": [
+              "Cu",
+              "Cl₂",
+              "H₂"
+            ],
+            "correct": "Cu"
+          },
+          ", Анод: ",
+          {
+            "blankId": 1,
+            "options": [
+              "O₂",
+              "Cu",
+              "Cl₂"
+            ],
+            "correct": "Cl₂"
+          },
+          ".<br>2) CuCl₂(уус) уусмал → Катод: Cu, Анод: Cl₂. Тиймээс энэ хоёр тохиолдлын бүтээгдэхүүн ",
+          {
+            "blankId": 2,
+            "options": [
+              "яг ижил",
+              "тэс өөр",
+              "огт ялгарахгүй"
+            ],
+            "correct": "яг ижил"
+          },
+          " байна."
+        ],
+        "explain": "Cu (H-ээс баруун) ба Cl⁻ (хүчилтөрөгчгүй галоген) тул ус урвалд оролцохгүй, хайлмал ч бай уусмал ч бай яг ижил Cu + Cl₂ гарна.",
+        "inlineTheory": {
+          "title": "Хайлмал ба Уусмал ижил байх нөхцөл",
+          "content": "(H-ээс идэвхгүй металл) + (Cl⁻/Br⁻/I⁻) бол хайлмал = уусмал! Жишээ: CuCl₂, CuBr₂, PtCl₄."
+        },
+        "remediation": [
+          {
+            "q": "NaCl хайлмал ба NaCl уусмалын бүтээгдэхүүн ижил үү?",
+            "opts": [
+              "Тийм, ижил",
+              "Үгүй! Хайлмалд Na+Cl₂, уусмалд H₂+Cl₂+NaOH"
+            ],
+            "correct": 1,
+            "explain": "Na идэвхтэй тул ялгаатай."
+          },
+          {
+            "q": "CuBr₂ хайлмал ба CuBr₂ уусмалын бүтээгдэхүүн ижил үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хоёуланд нь Cu ба Br₂"
+            ],
+            "correct": 1,
+            "explain": "Cu идэвхгүй, Br⁻ галоген."
+          },
+          {
+            "q": "CuSO₄ усан уусмалд анод дээр яагаад O₂ гардаг вэ?",
+            "opts": [
+              "SO₄²⁻ ион уснаас хэцүү исэлддэг тул ус исэлдэнэ",
+              "Зэс хий болдог тул"
+            ],
+            "correct": 0,
+            "explain": "SO₄²⁻ оролцохгүй."
+          },
+          {
+            "q": "2CuSO₄ + 2H₂O → 2Cu + O₂↑ + 2H₂SO₄ урвалд 2 моль Cu суухад хэдэн моль O₂ ялгарах вэ?",
+            "opts": [
+              "1 моль O₂",
+              "2 моль O₂"
+            ],
+            "correct": 0,
+            "explain": "2:1 харьцаа."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "9. [10.4.2.1 • Сонгох] BaCl₂-ийн усан уусмалын электролизын тэгшитгэлийг бичнэ үү. (Ba нь K, Na-тай адил маш идэвхтэй металл)",
+        "options": [
+          "BaCl₂(уус) → Ba + Cl₂↑",
+          "Урвал явагдахгүй",
+          "BaCl₂(уус) + 2H₂O → H₂↑ + Cl₂↑ + Ba(OH)₂(уус)",
+          "BaCl₂(уус) + 2H₂O → Ba + O₂↑ + 2HCl"
+        ],
+        "correct": 2,
+        "explain": "Ba > Al тул катод дээр H₂↑ ба OH⁻ үүснэ. Cl⁻ тул анод дээр Cl₂↑ гарна. Уусмалд Ba(OH)₂ шүлт үлдэнэ.",
+        "inlineTheory": {
+          "title": "BaCl₂ ба CaCl₂ уусмалын электролиз",
+          "content": "<b>MCl₂(уус) + 2H₂O → H₂↑ + Cl₂↑ + M(OH)₂</b> (M = Ca, Ba, Sr)."
+        },
+        "remediation": [
+          {
+            "q": "BaCl₂-ийн уусмалд фенолфталеин дусаагаад электролиз хийвэл катодын дэргэд ямар өнгө гарах вэ?",
+            "opts": [
+              "Ягаан/бөөрөлзгөнө (Ba(OH)₂ шүлт үүссэн тул)",
+              "Өнгөгүй хэвээр"
+            ],
+            "correct": 0,
+            "explain": "OH⁻ ион фенолфталеиныг ягаан болгоно."
+          },
+          {
+            "q": "Харин BaCl₂(ш) хайлмалыг электролиз хийвэл катод дээр юу үүсэх вэ?",
+            "opts": [
+              "Устөрөгч (H₂)",
+              "Бари металл (Ba)"
+            ],
+            "correct": 1,
+            "explain": "Хайлмалд ус байхгүй."
+          },
+          {
+            "q": "BaCl₂(уус) электролизд 1 моль Cl₂ гарахад хэдэн моль H₂ ялгарах вэ?",
+            "opts": [
+              "1 моль H₂ (1:1 харьцаатай)",
+              "2 моль H₂"
+            ],
+            "correct": 0,
+            "explain": "BaCl₂ + 2H₂O → H₂ + Cl₂ + Ba(OH)₂."
+          },
+          {
+            "q": "Уусмалд Ba²⁺ ба SO₄²⁻ нийлээд тунадас болох уу? (BaCl₂ уусмалд)",
+            "opts": [
+              "Тийм",
+              "Үгүй, энд SO₄²⁻ байхгүй, зөвхөн уусдаг Ba(OH)₂ үүснэ"
+            ],
+            "correct": 1,
+            "explain": "Ba(OH)₂ усанд уусдаг шүлт."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "10. [10.4.2.1 • Сонгох] Маш шингэрүүлсэн (0.01 М) NaCl-ийн уусмалыг удаан электролиз хийхэд Cl⁻ дууссаны дараа Анод (+) дээр ямар хий ялгарч эхлэх вэ?",
+        "options": [
+          "Азот (N₂)",
+          "Устөрөгч (H₂↑)",
+          "Натри (Na)",
+          "Хүчилтөрөгч (O₂↑) — учир нь Cl⁻ ион дуусахад ус исэлдэж эхэлнэ"
+        ],
+        "correct": 3,
+        "explain": "Cl⁻ ион дуусахад (эсвэл концентраци нь хэт бага үед) анод дээр усны исэлдэлт 2H₂O → O₂↑ + 4H⁺ + 4e⁻ давамгайлж O₂ гарч эхэлнэ.",
+        "inlineTheory": {
+          "title": "Концентрацийн нөлөө (Шингэн NaCl)",
+          "content": "• Концентрацитай NaCl: Анодод <b>Cl₂↑</b>.<br>• Маш шингэн NaCl (эсвэл Cl⁻ дуусахад): Анодод <b>O₂↑</b> мөн дагалддаг!"
+        },
+        "remediation": [
+          {
+            "q": "Шингэрүүлсэн NaCl уусмалын катод дээр ямар хий гарах вэ?",
+            "opts": [
+              "Үргэлж H₂↑",
+              "Na"
+            ],
+            "correct": 0,
+            "explain": "Катод дээр аль ч тохиолдолд H₂."
+          },
+          {
+            "q": "Хлор-шүлтийн үйлдвэрт яагаад заавал ханасан (концентрацитай) NaCl уусмал ашигладаг вэ?",
+            "opts": [
+              "Бага давс орохын тулд",
+              "Анодод O₂ холилдохгүй цэвэр Cl₂ хий авахын тулд"
+            ],
+            "correct": 1,
+            "explain": "O₂ холилдвол цэвэр хлор гарахгүй."
+          },
+          {
+            "q": "4OH⁻ → O₂ + 2H₂O + 4e⁻ урвалд хүчилтөрөгчийн ИХ яаж өөрчлөгдсөн бэ?",
+            "opts": [
+              "-2 → 0 (исэлдсэн)",
+              "0 → -2"
+            ],
+            "correct": 0,
+            "explain": "Анод дээр исэлдэлт."
+          },
+          {
+            "q": "Катодоос гарах H₂ ба Анодоос гарах O₂-ийн эзэлхүүний харьцаа (ус задрахад) хэд вэ?",
+            "opts": [
+              "2 : 1",
+              "1 : 2"
+            ],
+            "correct": 0,
+            "explain": "2H₂O → 2H₂ + O₂."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "11. [10.4.2.1 • Сонгох] Хүхрийн хүчил (H₂SO₄)-ийн усан уусмалыг инерт Pt электродоор электролиз хийхэд катод ба анод дээр юу ялгарах вэ?",
+        "options": [
+          "Катод (−): S;  Анод (+): SO₂",
+          "Катод (−): O₂;  Анод (+): H₂",
+          "Катод (−): H₂↑;  Анод (+): O₂↑ (бодитойгоор ус задарч H₂SO₄ концентраци өснө)",
+          "Электролиз явагдахгүй"
+        ],
+        "correct": 2,
+        "explain": "H⁺ катод дээр H₂↑, SO₄²⁻-ийн оронд ус анод дээр O₂↑ ялгаруулна. Хүхрийн хүчил хорогдохгүй, харин ус багасаж хүчил өтгөрнө.",
+        "inlineTheory": {
+          "title": "Хүчиллэг ус ба H₂SO₄ электролиз",
+          "content": "• Катод: 2H⁺ + 2e⁻ → <b>H₂↑</b>.<br>• Анод: 2H₂O → <b>O₂↑</b> + 4H⁺ + 4e⁻."
+        },
+        "remediation": [
+          {
+            "q": "HNO₃ уусмалыг электролиз хийхэд мөн адил H₂ ба O₂ ялгарах уу?",
+            "opts": [
+              "Тийм (концентраци их биш бол)",
+              "Үгүй, N₂ гарна"
+            ],
+            "correct": 0,
+            "explain": "NO₃⁻ нь O₂ өгнө."
+          },
+          {
+            "q": "Харин HCl уусмалын электролизод анод дээр юу гарах вэ?",
+            "opts": [
+              "O₂↑",
+              "Cl₂↑ (хүчилтөрөгчгүй анион тул)"
+            ],
+            "correct": 1,
+            "explain": "2HCl → H₂ + Cl₂."
+          },
+          {
+            "q": "NaOH шүлтийн уусмалыг электролиз хийвэл юу гарах вэ?",
+            "opts": [
+              "Na ба O₂",
+              "H₂ (катод) ба O₂ (анод)"
+            ],
+            "correct": 1,
+            "explain": "Na⁺ идэвхтэй (H₂), OH⁻ исэлдэж O₂ өгнө."
+          },
+          {
+            "q": "4OH⁻ → O₂ + 2H₂O + 4e⁻ нь шүлтийн уусмалын аль электродын урвал вэ?",
+            "opts": [
+              "Катод (−)",
+              "Анод (+)"
+            ],
+            "correct": 1,
+            "explain": "Шүлтийн орчинд OH⁻ исэлдэж O₂ гарна."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "10.4.2.1",
+        "type": "match",
+        "text": "12. [10.4.2.1 • Харгалзуулах] 4 бинар нэгдлийн (хайлмал vs уусмал) ялгааг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "LiCl (хайлмал)",
+            "right": "Li + Cl₂"
+          },
+          {
+            "left": "LiCl (усан уусмал)",
+            "right": "H₂ + Cl₂ + LiOH"
+          },
+          {
+            "left": "AgF (усан уусмал)",
+            "right": "Ag + O₂ + HNO₃ биш HF"
+          },
+          {
+            "left": "MgI₂ (усан уусмал)",
+            "right": "H₂ + I₂ + Mg(OH)₂↓"
+          }
+        ],
+        "explain": "AgF(уус): Ag идэвхгүй тул Ag сууна, F⁻ исэлдэхгүй тул O₂ гарч уусмалд HF үүснэ. MgI₂(уус): Mg идэвхтэй тул H₂ гарч, Mg(OH)₂ тунадас унаж болно.",
+        "inlineTheory": {
+          "title": "Бүрэн таамаглалын матриц",
+          "content": "Катионы идэвх ба Анионы төрлийг хослуулан харвал ямар ч давсны бүтээгдэхүүнийг алдахгүй таамаглана."
+        },
+        "remediation": [
+          {
+            "q": "AgF(ш) хайлмалын электролизоор юу гарах вэ?",
+            "opts": [
+              "Ag ба O₂",
+              "Ag ба F₂"
+            ],
+            "correct": 1,
+            "explain": "Хайлмалд усгүй тул F₂ гарна."
+          },
+          {
+            "q": "MgCl₂(уус) уусмалын электролизд катод дээр үүссэн OH⁻ нь Mg²⁺-тай нийлж юу үүсгэх вэ?",
+            "opts": [
+              "Цагаан өнгийн Mg(OH)₂↓ тунадас",
+              "Mg металл"
+            ],
+            "correct": 0,
+            "explain": "Mg(OH)₂ усанд уусдаггүй суурь."
+          },
+          {
+            "q": "LiCl(уус) ба NaCl(уус)-ийн электролизын хийн бүтээгдэхүүн адилхан уу?",
+            "opts": [
+              "Тийм, хоёуланд нь H₂ ба Cl₂ хий гарна",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Li ба Na хоёул 1-р бүлгийн идэвхтэй металл."
+          },
+          {
+            "q": "CuI₂ (байгальд тогтворгүй ч Cu²⁺ ба I⁻) уусмалд юу гарах байсан бэ?",
+            "opts": [
+              "H₂ ба O₂",
+              "Cu ба I₂"
+            ],
+            "correct": 1,
+            "explain": "Cu идэвхгүй, I⁻ галоген."
+          }
+        ]
+      },
+      {
+        "id": "II_13",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "13. [10.4.2.1 • Сонгох] Хэрэв 1 моль CuCl₂-ийн уусмалд 1 моль NaCl хольсон холимог уусмалыг электролиз хийж эхэлбэл ЭХНИЙ ЭЭЛЖИНД катод ба анод дээр юу ялгарах вэ?",
+        "options": [
+          "Катод: Эхлээд Na сууна",
+          "Катод: Эхлээд Cu сууна (Cu²⁺ нь H₂O-оос амархан ангижирна); Анод: Cl₂ хий ялгарна",
+          "Юу ч ялгарахгүй",
+          "Катод: Эхлээд H₂, Анод: O₂"
+        ],
+        "correct": 1,
+        "explain": "Холимог ионтой уусмалд хамгийн идэвхгүй металлын катион (Cu²⁺) нь түрүүлж катодод ангижирна! Cu²⁺ дууссаны дараа л ус ангижирч H₂ гарч эхэлнэ.",
+        "inlineTheory": {
+          "title": "Холимог уусмалын дараалал",
+          "content": "Катодод түрүүлж ангижрах дараалал: <b>Ag⁺ > Cu²⁺ > H⁺(ус) > Zn²⁺ > Na⁺</b>."
+        },
+        "remediation": [
+          {
+            "q": "AgNO₃ ба Cu(NO₃)₂ хольсон уусмалд катод дээр ЭХЛЭЭД аль металл суух вэ?",
+            "opts": [
+              "Зэс (Cu)",
+              "Мөнгө (Ag) — учир нь Ag нь Cu-аас ч идэвхгүй"
+            ],
+            "correct": 1,
+            "explain": "Хамгийн идэвхгүй катион түрүүлнэ!"
+          },
+          {
+            "q": "Cu²⁺ бүгд сууж дууссаны дараа NaCl үлдсэн уусмалын катод дээр юу гарч эхлэх вэ?",
+            "opts": [
+              "Устөрөгч (H₂↑)",
+              "Натри (Na)"
+            ],
+            "correct": 0,
+            "explain": "Ус ангижирна."
+          },
+          {
+            "q": "NaBr ба NaCl холимог уусмалд анод дээр ЭХЛЭЭД аль нь исэлдэх вэ?",
+            "opts": [
+              "Br⁻ (Br₂) — учир нь I⁻ > Br⁻ > Cl⁻ дарааллаар исэлдэнэ",
+              "Cl⁻"
+            ],
+            "correct": 0,
+            "explain": "Том анион (I⁻, Br⁻) электроноо амархан өгнө."
+          },
+          {
+            "q": "NaI ба NaCl холимогт анодод түрүүлж юу ялгарах вэ?",
+            "opts": [
+              "I₂",
+              "Cl₂"
+            ],
+            "correct": 0,
+            "explain": "I⁻ хамгийн амархан исэлдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_14",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "14. [10.4.2.1 • Сонгох] Хайлмал ба уусмалын электролизын тухай дараах мэдэгдлүүдийн АЛЬ нь БУРУУ бэ?",
+        "options": [
+          "CuCl₂-ийн хайлмал ба усан уусмалын бүтээгдэхүүн ижилхэн Cu ба Cl₂ байна",
+          "Хайлмал давсанд ус байхгүй тул катод дээр заавал металл үүснэ",
+          "Идэвхтэй металлын (Na, Ca, Mg) усан уусмалын электролизоор катод дээр цэвэр металл гарган авч болно",
+          "Хүчилтөрөгчтэй анион (SO₄²⁻, NO₃⁻) агуулсан усан уусмалын анодод O₂ хий ялгарна"
+        ],
+        "correct": 2,
+        "explain": "Идэвхтэй металлын (K–Al) усан уусмалд металл үүсэхгүй, ус ангижирч H₂↑ ялгардаг тул эхний өгүүлбэр буруу.",
+        "inlineTheory": {
+          "title": "Анхаарах алдаа",
+          "content": "Усан уусмалаас <b>K, Na, Ca, Mg, Al</b> металлыг ХЭЗЭЭ Ч гарган авч чадахгүй (зөвхөн H₂ гарна)."
+        },
+        "remediation": [
+          {
+            "q": "Усан уусмалаас гарган авч болдог металл аль нь вэ?",
+            "opts": [
+              "Na эсвэл K",
+              "Cu эсвэл Ag"
+            ],
+            "correct": 1,
+            "explain": "H-ээс идэвхгүй металлууд."
+          },
+          {
+            "q": "K₂SO₄-ийн усан уусмалд анод дээр юу ялгарах вэ?",
+            "opts": [
+              "K",
+              "O₂ хий"
+            ],
+            "correct": 1,
+            "explain": "Анодод ус исэлдэнэ."
+          },
+          {
+            "q": "Хэрэв анод нь инерт биш ЗЭС (Cu) байвал CuSO₄ уусмалын анод дээр юу болох вэ?",
+            "opts": [
+              "O₂ гарна",
+              "O₂ гарахгүй, зэс анод уусан Cu²⁺ болно"
+            ],
+            "correct": 1,
+            "explain": "Идэвхтэй анод өөрөө уусна."
+          },
+          {
+            "q": "NaCl хайлмал ба уусмалын алинд нь NaOH үүсдэг вэ?",
+            "opts": [
+              "Уусмалд",
+              "Хайлмалд"
+            ],
+            "correct": 0,
+            "explain": "Ус оролцсон тул NaOH үүснэ."
+          }
+        ]
+      },
+      {
+        "id": "II_15",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "15. [10.4.2.1 • Нөхөх] CaBr₂-ийн (1) хайлмал болон (2) усан уусмалын электролизын ялгааг нөхнө үү.",
+        "segments": [
+          "1) CaBr₂(ш) хайлмал → Катод: ",
+          {
+            "blankId": 0,
+            "options": [
+              "H₂",
+              "Ca(OH)₂",
+              "Ca"
+            ],
+            "correct": "Ca"
+          },
+          ", Анод: Br₂.<br>2) CaBr₂(уус) уусмал → Катод: ",
+          {
+            "blankId": 1,
+            "options": [
+              "O₂↑",
+              "Ca",
+              "H₂↑ (уусмалд Ca(OH)₂)"
+            ],
+            "correct": "H₂↑ (уусмалд Ca(OH)₂)"
+          },
+          ", Анод: ",
+          {
+            "blankId": 2,
+            "options": [
+              "O₂",
+              "H₂",
+              "Br₂"
+            ],
+            "correct": "Br₂"
+          },
+          "."
+        ],
+        "explain": "Ca нь Al-аас дээш идэвхтэй металл тул хайлмалд Ca, харин уусмалд H₂↑ + Ca(OH)₂ үүснэ. Анод дээр Br⁻ галоген тул хоёуланд нь Br₂ гарна.",
+        "inlineTheory": {
+          "title": "CaBr₂ жишээ",
+          "content": "Хайлмал: CaBr₂ → Ca + Br₂<br>Уусмал: CaBr₂ + 2H₂O → H₂↑ + Br₂ + Ca(OH)₂."
+        },
+        "remediation": [
+          {
+            "q": "CaBr₂(уус) электролизын дараа уусмал ямар орчинтой болох вэ?",
+            "opts": [
+              "Шүлтлэг (Ca(OH)₂)",
+              "Хүчиллэг"
+            ],
+            "correct": 0,
+            "explain": "OH⁻ үүссэн."
+          },
+          {
+            "q": "Анод дээр үүссэн бромыг усанд харахад ямар өнгөтэй байх вэ?",
+            "opts": [
+              "Цэнхэр",
+              "Улбар шар-хүрэн"
+            ],
+            "correct": 1,
+            "explain": "Бромын усны өнгө."
+          },
+          {
+            "q": "CaBr₂(ш) хайлмалд катодын хагас урвал аль нь вэ?",
+            "opts": [
+              "Ca²⁺ + 2e⁻ → Ca",
+              "2H₂O + 2e⁻ → H₂ + 2OH⁻"
+            ],
+            "correct": 0,
+            "explain": "Ус байхгүй."
+          },
+          {
+            "q": "Анодын хагас урвал хоёуланд нь ижил үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм (2Br⁻ → Br₂ + 2e⁻)"
+            ],
+            "correct": 1,
+            "explain": "Br⁻ өөрөө исэлдэнэ."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Анод, Катодын бодисыг туршилтаар таних",
+    "title": "III түвшин: Давсны усан уусмалын электролизоор анод, катод дээр үүссэн бодисыг таних",
+    "criteria": "Шалгуур (10.4.2.1-III): Индикатор, хийн туршилт (шүдэнз, цаас), өнгө ба тунадасны шинж тэмдгээр анод, катод дээр үүссэн бодисыг таних.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "1. [10.4.2.1 • Сонгох] U хэлбэрийн шилэн хоолойд NaCl-ийн усан уусмал хийж, хэдэн дусал **фенолфталеин** нэмээд электролиз явуулав. Электродуудын орчим ямар өөрчлөлт ажиглагдах вэ?",
+        "svg": "<svg viewBox=\"0 0 240 110\" class=\"w-60 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <path d=\"M55 25 L55 80 Q55 98 120 98 Q185 98 185 80 L185 25\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"18\" opacity=\"0.25\"/>\n                  <path d=\"M46 25 L46 80 Q46 105 120 105 Q194 105 194 80 L194 25\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <path d=\"M64 25 L64 78 Q64 90 120 90 Q176 90 176 78 L176 25\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <rect x=\"52\" y=\"15\" width=\"6\" height=\"45\" fill=\"#cbd5e1\"/>\n                  <rect x=\"182\" y=\"15\" width=\"6\" height=\"45\" fill=\"#cbd5e1\"/>\n                  <circle cx=\"55\" cy=\"48\" r=\"10\" fill=\"#ec4899\" opacity=\"0.7\"/>\n                  <text x=\"55\" y=\"12\" text-anchor=\"middle\" fill=\"#60a5fa\" font-size=\"9\" font-weight=\"bold\">Катод (−)</text>\n                  <text x=\"185\" y=\"12\" text-anchor=\"middle\" fill=\"#f87171\" font-size=\"9\" font-weight=\"bold\">Анод (+)</text>\n                  <text x=\"55\" y=\"75\" text-anchor=\"middle\" fill=\"#f9a8d4\" font-size=\"8\">Ягаан + H₂↑</text>\n                  <text x=\"185\" y=\"75\" text-anchor=\"middle\" fill=\"#bef264\" font-size=\"8\">Cl₂↑</text>\n                </svg>",
+        "options": [
+          "Хоёр талд хоёуланд нь улаан тунадас унана",
+          "Катод (−) орчмын уусмал бөөрөлзгөнө ЯГААН болж (OH⁻) өнгөгүй хий (H₂) гарна; Анод (+) дээр хурц үнэртэй шар-ногоон хий (Cl₂) гарна",
+          "Анод (+) орчим ягаан болно",
+          "Уусмал огт өнгө орохгүй"
+        ],
+        "correct": 1,
+        "explain": "Катод дээр 2H₂O + 2e⁻ → H₂↑ + 2OH⁻ явагдаж шүлтлэг OH⁻ үүсэх тул фенолфталеин ягаан өнгө өгнө! Анодоос хлор (Cl₂) ялгарна.",
+        "inlineTheory": {
+          "title": "Уусмалын электролизыг таних индикатор",
+          "content": "• <b>Катод дээр OH⁻ үүсэх (NaCl, KBr, KI):</b> Фенолфталеин → <b>Ягаан</b>; Лакмус → <b>Хөх</b>.<br>• <b>Анод дээр H⁺ үүсэх (CuSO₄, AgNO₃):</b> Лакмус → <b>Улаан</b>; Метилоранж → <b>Улаан</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв фенолфталейны оронд хөх лакмус дусаасан бол NaCl-ийн катод ба анод ямар өнгө үзүүлэх вэ?",
+            "opts": [
+              "Катод улаан болно",
+              "Катод хөх хэвээр, Анод дээр Cl₂ нь лакмусыг улааруулж цайруулна (өнгөгүй болгоно)"
+            ],
+            "correct": 1,
+            "explain": "Хлор нь устай HClO үүсгэж будгийг цайруулдаг!"
+          },
+          {
+            "q": "Катодоос гарч буй өнгөгүй H₂ хийг яаж шалгах вэ?",
+            "opts": [
+              "Асаасан шүдэнз барихад «пүг» дуу гарган шатна",
+              "Шохойн усыг булингартуулна"
+            ],
+            "correct": 0,
+            "explain": "Устөрөгчийн сонгодог сорил."
+          },
+          {
+            "q": "Анодоос гарсан Cl₂ хийн амсарт чийгтэй иод-цардуулын цаас баривал яах вэ?",
+            "opts": [
+              "Хөх-хар өнгөтэй болно (Cl₂ + 2I⁻ → 2Cl⁻ + I₂; I₂ цардуулыг хөхрүүлнэ)",
+              "Өөрчлөгдөхгүй"
+            ],
+            "correct": 0,
+            "explain": "Хлорын мэдрэг таних урвал."
+          },
+          {
+            "q": "Анодод яагаад хлорыг уусмал дотроос биш хий хэлбэрээр хөөсөрч байхыг хардаг вэ?",
+            "opts": [
+              "Cl₂ усанд хязгаарлагдмал уусаж илүүдэл нь хийн бөмбөлөг болж дэгддэг тул",
+              "Металл тул"
+            ],
+            "correct": 0,
+            "explain": "Бөмбөлөг ялгарах нь хий үүссэний шинж."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "10.4.2.1",
+        "type": "match",
+        "text": "2. [10.4.2.1 • Харгалзуулах] Электролизын үед электрод дээр үүссэн 4 бодисыг ТАНИХ СОРИЛТОЙ нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Устөрөгч (H₂) — Катод",
+            "right": "Асаасан зомгол ойртуулахад «пүг» дуу гаргаж шатна"
+          },
+          {
+            "left": "Хүчилтөрөгч (O₂) — Анод",
+            "right": "Унтарч байгаа цогтой зомголыг тод бадрааж асаана"
+          },
+          {
+            "left": "Хлор (Cl₂) — Анод",
+            "right": "Шар-ногоон, чийгтэй лакмусыг цайруулж, KI-цардуулыг хөхрүүлнэ"
+          },
+          {
+            "left": "Иод (I₂) — Анод",
+            "right": "Уусмал хүрэн болж, цардуул нэмэхэд гүн хөх өнгө өгнө"
+          }
+        ],
+        "explain": "Хийн болон галогены таних урвал нь практик дээр анод, катод дээр ямар бодис үүссэнийг нотлох гол арга юм.",
+        "inlineTheory": {
+          "title": "Бүтээгдэхүүн таних 4 алтан сорил",
+          "content": "• <b>H₂:</b> Пүг дуу (шатна) • <b>O₂:</b> Цог бадраана • <b>Cl₂:</b> Лакмус цайруулна • <b>I₂:</b> Цардуулыг хөхрүүлнэ."
+        },
+        "remediation": [
+          {
+            "q": "K₂SO₄ уусмалын анод дээр цугларсан хийнд цогтой зомгол хийхэд тод дүрэлзэн асав. Энэ ямар хий вэ?",
+            "opts": [
+              "Хүчилтөрөгч (O₂)",
+              "Устөрөгч (H₂)"
+            ],
+            "correct": 0,
+            "explain": "O₂ шаталтыг дэмждэг."
+          },
+          {
+            "q": "KI уусмалыг цардуул + фенолфталеинтай хамт электролиз хийхэд Анод ба Катод ямар өнгөтэй болох вэ?",
+            "opts": [
+              "Анод гүн ХӨХ (I₂ + цардуул), Катод ЯГААН (OH⁻ + фенолфталеин)",
+              "Анод ягаан, Катод хөх"
+            ],
+            "correct": 0,
+            "explain": "Гайхалтай 2 өнгийн туршилт!"
+          },
+          {
+            "q": "Яагаад иод (I₂) цардуултай нийлэхээр хөх болдог вэ?",
+            "opts": [
+              "Иодын молекул цардуулын мушгиа бүтцэд орж цэнэг шилжүүлэх комплекс үүсгэдэг",
+              "Хүчил тул"
+            ],
+            "correct": 0,
+            "explain": "Иод-цардуулын урвал."
+          },
+          {
+            "q": "Бром (Br₂) ямар өнгөөр танигддаг вэ?",
+            "opts": [
+              "Ягаан өнгө",
+              "Улбар шар-хүрэн өнгө ба эвгүй үнэртэй уур"
+            ],
+            "correct": 1,
+            "explain": "Бромын уусмал улбар шар-хүрэн."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "3. [10.4.2.1 • Сонгох] Үл мэдэгдэх давсны уусмалыг инерт графит электродоор электролиз хийхэд: (1) Катод дээр улаан-хүрэн металл бүрхүүл тогтож, (2) Анод дээр цогтой зомголыг бадраадаг өнгөгүй хий ялгарав, (3) Уусмал хүчиллэг болжээ. Энэ ямар давс байсан бэ?",
+        "options": [
+          "CuSO₄ эсвэл Cu(NO₃)₂",
+          "NaCl",
+          "CuCl₂",
+          "AgNO₃"
+        ],
+        "correct": 0,
+        "explain": "Улаан-хүрэн металл = Cu; цог бадраах хий = O₂ (хүчилтөрөгчтэй анион SO₄²⁻ эсвэл NO₃⁻); хүчиллэг = H₂SO₄ эсвэл HNO₃. AgNO₃-д мөнгөлөг саарал Ag суух байсан.",
+        "inlineTheory": {
+          "title": "Шинж тэмдгээр давс таах",
+          "content": "• Улаан-хүрэн металл = <b>Cu</b>.<br>• Саарал/мөнгөлөг = <b>Ag / Pb / Zn</b>.<br>• Анод O₂ + хүчиллэг = <b>SO₄²⁻ эсвэл NO₃⁻</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв анод дээр O₂ биш шар-ногоон хий (Cl₂) гарсан бол тэр зэсийн ямар давс байх вэ?",
+            "opts": [
+              "CuSO₄",
+              "CuCl₂"
+            ],
+            "correct": 1,
+            "explain": "Хлорид ион Cl⁻ нь Cl₂ өгнө."
+          },
+          {
+            "q": "Хэрэв катод дээр мөнгөлөг цагаан металл, анод дээр O₂ гарч уусмал хүчиллэг болсон бол аль давс вэ?",
+            "opts": [
+              "NaNO₃",
+              "AgNO₃"
+            ],
+            "correct": 1,
+            "explain": "AgNO₃ → Ag + O₂ + HNO₃."
+          },
+          {
+            "q": "Хэрэв катод дээр хий гарч уусмал шүлтлэг, анод дээр улбар шар-хүрэн шингэн/уусмал үүссэн бол аль давс вэ?",
+            "opts": [
+              "KBr эсвэл NaBr",
+              "KCl"
+            ],
+            "correct": 0,
+            "explain": "H₂ + Br₂ + KOH."
+          },
+          {
+            "q": "Уусмал хүчиллэг болсныг ямар цаасаар шалгах вэ?",
+            "opts": [
+              "Фенолфталеин ягаан болно",
+              "Хөх лакмусын цаас улаан болно"
+            ],
+            "correct": 1,
+            "explain": "Хүчилд лакмус улайдаг."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "4. [10.4.2.1 • Нөхөх] KI-ийн усан уусмалыг цардуул ба фенолфталеин нэмэн электролиз хийхэд гарах өнгөний өөрчлөлтийг нөхнө үү.",
+        "segments": [
+          "1) Катод (−) дээр H₂ хий ялгарч OH⁻ үүсэх тул фенолфталеин ",
+          {
+            "blankId": 0,
+            "options": [
+              "бөөрөлзгөнө ягаан",
+              "гүн хөх",
+              "шар"
+            ],
+            "correct": "бөөрөлзгөнө ягаан"
+          },
+          " өнгөтэй болно.<br>2) Анод (+) дээр 2I⁻ → I₂ + 2e⁻ явагдаж үүссэн иод (I₂) цардуултай урвалдан ",
+          {
+            "blankId": 1,
+            "options": [
+              "ягаан",
+              "өнгөгүй",
+              "гүн хөх"
+            ],
+            "correct": "гүн хөх"
+          },
+          " өнгөтэй болно."
+        ],
+        "explain": "Нэг U-хоолойн хоёр тал яг 2 өөр тод өнгө (Ягаан ба Гүн хөх) болдог хамгийн сонирхолтой туршилт!",
+        "inlineTheory": {
+          "title": "KI + Цардуул + Фенолфталеин туршилт",
+          "content": "• Катод (−): H₂↑ + OH⁻ → <b>Ягаан</b>.<br>• Анод (+): I₂ + цардуул → <b>Хөх</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв фенолфталейн нэмэлгүй зөвхөн цардуул нэмбэл катод тал ямар өнгөтэй байх вэ?",
+            "opts": [
+              "Өнгөгүй хэвээр (зөвхөн H₂ хий гарна)",
+              "Хөх"
+            ],
+            "correct": 0,
+            "explain": "OH⁻ цардуулыг өнгөнд оруулахгүй."
+          },
+          {
+            "q": "Хэрэв цардуул нэмэлгүй зөвхөн фенолфталеин нэмбэл анод тал ямар өнгөтэй харагдах вэ?",
+            "opts": [
+              "I₂-ийн шар-хүрэн өнгөтэй (ягаан биш)",
+              "Ягаан"
+            ],
+            "correct": 0,
+            "explain": "Усанд ууссан иод хүрэн шар."
+          },
+          {
+            "q": "KI-ийн уусмалд pH-ийн өөрчлөлт ямар байх вэ?",
+            "opts": [
+              "Өснө (>7, KOH үүснэ)",
+              "Буурна"
+            ],
+            "correct": 0,
+            "explain": "2KI + 2H₂O → H₂ + I₂ + 2KOH."
+          },
+          {
+            "q": "Энэ уусмалын анод дээр яагаад хий гарахгүй байна вэ?",
+            "opts": [
+              "Учир нь I₂ нь өрөөний температурт хатуу/уусмалд уусдаг тул хий бөмбөлөг үүсгэхгүй",
+              "Урвал болохгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Cl₂ бол хий, Br₂ шингэн, I₂ хатуу."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "5. [10.4.2.1 • Сонгох] Na₂SO₄-ийн усан уусмалд бүх нийтийн индикатор (Universal indicator, саармагт ногоон, хүчилд улаан, шүлтэд хөх/нил ягаан) хийгээд электролиз явуулав. Хоёр электродын орчим өнгө яаж хувирах вэ?",
+        "options": [
+          "Уусмал хар болно",
+          "Хоёр тал хоёулаа ногоон хэвээр байна",
+          "Катод улаан, Анод хөх болно",
+          "Катод (−) орчим хөх/нил ягаан (OH⁻ үүснэ);  Анод (+) орчим улаан (H⁺ үүснэ)"
+        ],
+        "correct": 3,
+        "explain": "Na₂SO₄ уусмалд: Катод дээр 2H₂O+2e⁻→H₂+2OH⁻ (шүлтлэг → хөх/ягаан), Анод дээр 2H₂O→O₂+4H⁺+4e⁻ (хүчиллэг → улаан). Хольвол буцаад ногоон (саармаг) болно!",
+        "inlineTheory": {
+          "title": "Саармаг давсны хоёр туйлт pH",
+          "content": "Na₂SO₄ эсвэл KNO₃ уусмалд электролиз явуулахад катодын дэргэд түр хугацаанд шүлтлэг (OH⁻), анодын дэргэд хүчиллэг (H⁺) бүс үүсдэг!"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв Na₂SO₄-ийн уусмалыг электролизын дараа сайн хутгавал индикаторын өнгө буцаад ямар болох вэ?",
+            "opts": [
+              "Ногоон (саармаг — учир нь тэнцүү тооны H⁺ ба OH⁻ нийлж H₂O болно)",
+              "Улаан хэвээр"
+            ],
+            "correct": 0,
+            "explain": "2H⁺ + 2OH⁻ → 2H₂O."
+          },
+          {
+            "q": "Анод дээр H⁺ үүсдэгийг ямар хагас урвалаар харуулдаг вэ?",
+            "opts": [
+              "2H₂O → O₂↑ + 4H⁺ + 4e⁻",
+              "2H⁺ + 2e⁻ → H₂"
+            ],
+            "correct": 0,
+            "explain": "Ус исэлдэхэд H⁺ ялгарна."
+          },
+          {
+            "q": "Катод дээр ямар хий ялгарсан бэ?",
+            "opts": [
+              "Устөрөгч (H₂)",
+              "Хүчилтөрөгч (O₂)"
+            ],
+            "correct": 0,
+            "explain": "2H₂O + 2e⁻ → H₂ + 2OH⁻."
+          },
+          {
+            "q": "Анод дээр ямар хий ялгарсан бэ?",
+            "opts": [
+              "Хүчилтөрөгч (O₂)",
+              "SO₂"
+            ],
+            "correct": 0,
+            "explain": "SO₄²⁻ урвалд орохгүй."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "6. [10.4.2.1 • Сонгох] Сурагч CuCl₂-ийн уусмалын электролизын явцад 2 электрод дээр үүссэн бодисыг шалгав. Катодын улаан өнгөр ба анодын хийг хэрхэн батлах вэ?",
+        "options": [
+          "Катодоос O₂ хий гарч цог бадраана",
+          "Анод дээр зэс сууна",
+          "Уусмалын pH 14 болно",
+          "Катод дээр зэс (Cu) суусан ба уусмалын цэнхэр өнгө цайрна; Анодоос гарсан Cl₂ хий чийгтэй хөх лакмусын цаасыг улайлгаад дараа нь цайруулна"
+        ],
+        "correct": 3,
+        "explain": "Cu²⁺ нь Cu болон катодод суух тул уусмалын цэнхэр өнгө бүдгэрнэ. Cl₂ нь усанд HCl + HClO үүсгэдэг тул лакмусыг эхлээд улайлгаад (HCl), дараа нь өнгийг нь арилгана (HClO).",
+        "inlineTheory": {
+          "title": "Хлорын цайруулах шинж",
+          "content": "Cl₂ + H₂O ⇌ HCl (хүчил → улаан) + HClO (цайруулагч → өнгөгүй)."
+        },
+        "remediation": [
+          {
+            "q": "CuCl₂ уусмалын анхны цэнхэр өнгө ямар ионы ачаар байдаг вэ?",
+            "opts": [
+              "Гидратжсан Cu²⁺ ион",
+              "Cl⁻ ион"
+            ],
+            "correct": 0,
+            "explain": "Зэсийн(II) ион цэнхэр."
+          },
+          {
+            "q": "Cl₂ хий яагаад хуурай лакмусын цаасыг цайруулдаггүй, харин ЧИЙГТЭЙ цаасыг цайруулдаг вэ?",
+            "opts": [
+              "Устай урвалд орж HClO үүсгэж байж цайруулдаг тул",
+              "Хуурай цаас хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Ус заавал хэрэгтэй."
+          },
+          {
+            "q": "Катод дээр суусан улаан хүрэн бодисын масс хугацааны туршид яах вэ?",
+            "opts": [
+              "Нэмэгдэнэ",
+              "Багасна"
+            ],
+            "correct": 0,
+            "explain": "Зэс хуримтлагдана."
+          },
+          {
+            "q": "Хэрэв анод нь графит биш зэс (Cu) байсан бол Cl₂ гарах байсан уу?",
+            "opts": [
+              "Үгүй, зэс анод өөрөө исэлдэж уусаад Cl₂ гарахгүй байсан",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Идэвхтэй анод уусна."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "7. [10.4.2.1 • Сонгох] Хоёр өөр электролизын савны: А саванд катод дээр мөнгөлөг талст сууж, анод дээр O₂ хий гарав; Б саванд катод дээр H₂ хий, анод дээр O₂ хий гарав. Эдгээр савнуудад ямар уусмалууд байсан бэ?",
+        "options": [
+          "А сав = NaCl(уус);  Б сав = CuCl₂(уус)",
+          "А сав = AgNO₃(уус);  Б сав = KNO₃(уус)",
+          "А сав = CuSO₄(уус);  Б сав = NaBr(уус)",
+          "А сав = KCl(уус);  Б сав = AgNO₃(уус)"
+        ],
+        "correct": 1,
+        "explain": "AgNO₃ → Катод мөнгөлөг Ag, Анод O₂. KNO₃ → Катод H₂, Анод O₂.",
+        "inlineTheory": {
+          "title": "Таамаглалыг туршилтаар батлах",
+          "content": "• Мөнгөлөг металл + O₂ = <b>AgNO₃</b>.<br>• H₂ + O₂ = <b>KNO₃ / Na₂SO₄</b>."
+        },
+        "remediation": [
+          {
+            "q": "AgNO₃ уусмалын электролизын явцад уусмалын pH яах вэ?",
+            "opts": [
+              "Буурна (HNO₃ хүчил үүснэ)",
+              "Өснө"
+            ],
+            "correct": 0,
+            "explain": "2H₂O → O₂ + 4H⁺ + 4e⁻."
+          },
+          {
+            "q": "KNO₃ уусмалын электролизод уусмалын масс яах вэ?",
+            "opts": [
+              "Багасна (ус H₂ ба O₂ болон дэгдэнэ)",
+              "Өснө"
+            ],
+            "correct": 0,
+            "explain": "Хий гарч масс буурна."
+          },
+          {
+            "q": "AgNO₃ электролизын үед анод дээр O₂ гарсныг яаж батлах вэ?",
+            "opts": [
+              "Шохойн усаар",
+              "Цогтой зомгол барьж асаах"
+            ],
+            "correct": 1,
+            "explain": "Цог бадраах сорил."
+          },
+          {
+            "q": "AgNO₃ электролиз хийхэд яагаад AgCl биш AgNO₃ авдаг вэ?",
+            "opts": [
+              "AgCl цэнхэр тул",
+              "AgNO₃ усанд сайн уусдаг, AgCl уусдаггүй тул"
+            ],
+            "correct": 1,
+            "explain": "Уусах чанар."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "8. [10.4.2.1 • Нөхөх] CuSO₄ уусмалыг инерт графитаар электролиз хийх үеийн өөрчлөлтийг нөхнө үү.",
+        "segments": [
+          "1) Катод (−) дээр ",
+          {
+            "blankId": 0,
+            "options": [
+              "H₂ хий",
+              "саарал Ag",
+              "улаан-хүрэн Cu бүрхүүл"
+            ],
+            "correct": "улаан-хүрэн Cu бүрхүүл"
+          },
+          " үүснэ.<br>2) Анод (+) дээр өнгөгүй ",
+          {
+            "blankId": 1,
+            "options": [
+              "Cl₂ хий",
+              "SO₂ хий",
+              "O₂ хий"
+            ],
+            "correct": "O₂ хий"
+          },
+          " ялгарна.<br>3) Уусмал дахь H⁺ нэмэгдэх тул хөх лакмус ",
+          {
+            "blankId": 2,
+            "options": [
+              "шар",
+              "хөх",
+              "улаан"
+            ],
+            "correct": "улаан"
+          },
+          " болж, цэнхэр өнгө нь аажмаар цайрна."
+        ],
+        "explain": "2CuSO₄ + 2H₂O → 2Cu + O₂↑ + 2H₂SO₄.",
+        "inlineTheory": {
+          "title": "CuSO₄ (инерт) шинж тэмдэг",
+          "content": "1) Улаан зэс (катод) • 2) O₂ бөмбөлөг (анод) • 3) Хөх өнгө цайрах • 4) pH буурах (хүчил)."
+        },
+        "remediation": [
+          {
+            "q": "CuSO₄ электролизын үед цэнхэр өнгө бүрэн арилтал явуулбал ямар хүчлийн уусмал үлдэх вэ?",
+            "opts": [
+              "H₂SO₄",
+              "HCl"
+            ],
+            "correct": 0,
+            "explain": "Хүхрийн хүчил үлдэнэ."
+          },
+          {
+            "q": "Cu²⁺ бүгд дууссаны дараа үлдсэн H₂SO₄ уусмалын катод дээр юу гарч эхлэх вэ?",
+            "opts": [
+              "Зэс",
+              "H₂ хий"
+            ],
+            "correct": 1,
+            "explain": "Зэсийн ион дуусахаар H⁺ ангижирна."
+          },
+          {
+            "q": "Анод дээр гарсан хийн үүсгүүр болох урвалыг заана уу.",
+            "opts": [
+              "SO₄²⁻ → SO₂ + O₂ + 2e⁻",
+              "2H₂O → O₂ + 4H⁺ + 4e⁻"
+            ],
+            "correct": 1,
+            "explain": "Ус исэлдэнэ."
+          },
+          {
+            "q": "Зэсийг таних хамгийн энгийн нүдэн шинж юу вэ?",
+            "opts": [
+              "Улаан-хүрэн гялалзсан металл өнгөр",
+              "Хар нунтаг"
+            ],
+            "correct": 0,
+            "explain": "Улаан-хүрэн өнгө."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "9. [10.4.2.1 • Сонгох] Натрийн бромид (NaBr)-ын уусмалыг электролиз хийхэд Анод (+) орчмоос улбар шар-хүрэн өнгө тархаж эхлэв. Энэ өнгө ямар бодис үүссэнийг илэрхийлж байна вэ?",
+        "options": [
+          "Устөрөгч (H₂)",
+          "Натрийн гидроксид (NaOH)",
+          "Усанд ууссан чөлөөт бром (Br₂)",
+          "Хүчилтөрөгч (O₂)"
+        ],
+        "correct": 2,
+        "explain": "2Br⁻ → Br₂ + 2e⁻ урвалаар үүссэн Br₂ уусмалд уусаж улбар шар-хүрэн (бромын ус) өнгө үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Галогены уусмал дахь өнгө",
+          "content": "• Cl₂ (уус): Цайвар шар-ногоон.<br>• Br₂ (уус): Улбар шар-хүрэн.<br>• I₂ (уус): Бор-хүрэн (цардуултай гүн хөх)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв уг уусмал дээр органик уусгагч (гексан эсвэл бензин) нэмж сэгсэрвэл бром ямар давхарга руу орох вэ?",
+            "opts": [
+              "Дээд органик давхарга руу орж тод улбар шар-хүрэн болно",
+              "Алгуур алга болно"
+            ],
+            "correct": 0,
+            "explain": "Бром туйлгүй уусгагчид сайн уусдаг."
+          },
+          {
+            "q": "NaBr(уус)-ийн катод дээр ямар хий ялгарах вэ?",
+            "opts": [
+              "H₂ хий",
+              "Br₂"
+            ],
+            "correct": 0,
+            "explain": "Na идэвхтэй тул H₂."
+          },
+          {
+            "q": "NaBr(уус) электролизод уусмалд ямар шүлт үүсэх вэ?",
+            "opts": [
+              "NaOH",
+              "HBr"
+            ],
+            "correct": 0,
+            "explain": "Катодоос OH⁻ үлдэнэ."
+          },
+          {
+            "q": "2NaBr + 2H₂O → H₂ + Br₂ + 2NaOH урвалд 2 моль NaBr-аас хэдэн моль NaOH үүсэх вэ?",
+            "opts": [
+              "1 моль NaOH",
+              "2 моль NaOH"
+            ],
+            "correct": 1,
+            "explain": "2:2 = 1:1."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "10. [10.4.2.1 • Сонгох] Хоёр хуруу шилэнд электролизын үед катод ба анодоос гарсан хийнүүдийг цуглуулав: Катодын хий нь 20 мл, Анодын хий нь 10 мл байв. Эдгээр хийг шалгахад АЛЬ нь ЗӨВ танилт вэ?",
+        "options": [
+          "Хоёулаа агаар",
+          "20 мл нь O₂,  10 мл нь H₂",
+          "20 мл нь Cl₂,  10 мл нь H₂",
+          "20 мл нь H₂ (пүг хийж шатна),  10 мл нь O₂ (цогтой зомголыг бадраана)"
+        ],
+        "correct": 3,
+        "explain": "Ус задрах 2H₂O → 2H₂↑ + O₂↑ урвалаар H₂ ба O₂-ийн эзэлхүүн үргэлж 2:1 (20 мл : 10 мл) харьцаатай байна.",
+        "inlineTheory": {
+          "title": "Эзэлхүүний 2:1 харьцаа",
+          "content": "Авогадрогийн хуулиар молийн харьцаа = хийн эзэлхүүний харьцаа ⇒ V(H₂) = 2 × V(O₂)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв NaCl усан уусмалыг электролиз хийвэл (2NaCl+2H₂O→H₂+Cl₂+2NaOH) H₂ ба Cl₂-ийн моль/эзэлхүүний харьцаа онолын хувьд хэд байх вэ?",
+            "opts": [
+              "2 : 1",
+              "1 : 1 (гэхдээ Cl₂ усанд бага зэрэг уусаж болно)"
+            ],
+            "correct": 1,
+            "explain": "1 моль H₂ : 1 моль Cl₂."
+          },
+          {
+            "q": "Гофманы аппаратад ус электролиз хийхэд катодын талд 30 мл хий цугларвал анодод хэдэн мл хий цугларах вэ?",
+            "opts": [
+              "60 мл O₂",
+              "15 мл O₂"
+            ],
+            "correct": 1,
+            "explain": "30 / 2 = 15 мл."
+          },
+          {
+            "q": "Хэрэв 20 мл H₂ ба 10 мл O₂-ийг хольж оч өгвөл юу үүсэх вэ?",
+            "opts": [
+              "Тэсэрч (тэсрэх хий) буцаад ус (H₂O) болно",
+              "Давс үүснэ"
+            ],
+            "correct": 0,
+            "explain": "2H₂ + O₂ → 2H₂O."
+          },
+          {
+            "q": "Аль электродод үргэлж 2 дахин их хий (H₂) цуглардаг вэ?",
+            "opts": [
+              "Катод (−)",
+              "Анод (+)"
+            ],
+            "correct": 0,
+            "explain": "H₂ катодод үүснэ."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "11. [10.4.2.1 • Сонгох] Хэрэв электролизын үед анод дээр ялгарсан хий нь хурц үнэртэй, цаасыг цайруулдаг бөгөөд NaOH уусмал дундуур нэвтрүүлэхэд шингээгддэг бол анод дээр ямар анион исэлдсэн бэ?",
+        "options": [
+          "OH⁻ (→ O₂ хий)",
+          "SO₄²⁻ (→ O₂ хий)",
+          "Cl⁻ (хлорид ион → Cl₂ хий)",
+          "NO₃⁻ (→ O₂ хий)"
+        ],
+        "correct": 2,
+        "explain": "Шар-ногоон, цайруулагч, NaOH-д шингээгддэг (Cl₂ + 2NaOH → NaCl + NaClO + H₂O) хий бол зөвхөн хлор (Cl₂) юм.",
+        "inlineTheory": {
+          "title": "Хлорыг урвалаар таних",
+          "content": "Cl₂ + 2NaOH → NaCl + NaClO + H₂O (белизна үүснэ)."
+        },
+        "remediation": [
+          {
+            "q": "O₂ хий NaOH уусмалд уусах уу?",
+            "opts": [
+              "Бараг уусахгүй",
+              "Маш сайн уусна"
+            ],
+            "correct": 0,
+            "explain": "Хүчиллэг хий биш."
+          },
+          {
+            "q": "NaClO-ийн ахуйн хэрэглээ юу вэ?",
+            "opts": [
+              "Хүнсний давс",
+              "Цайруулагч, халдваргүйжүүлэгч (Белизна)"
+            ],
+            "correct": 1,
+            "explain": "Ариутгагч бодис."
+          },
+          {
+            "q": "Cl₂ хий агаараас хүнд үү, хөнгөн үү? (M(Cl₂)=71, M(агаар)=29)",
+            "opts": [
+              "2.4 дахин хүнд тул савны ёроолд тунана",
+              "Хөнгөн"
+            ],
+            "correct": 0,
+            "explain": "71 > 29."
+          },
+          {
+            "q": "Тиймээс Cl₂ хийг ямар аргаар цуглуулдаг вэ?",
+            "opts": [
+              "Агаарыг дээш нь түрж (хуруу шилний амсрыг дээш харуулж)",
+              "Урвуу харуулж"
+            ],
+            "correct": 0,
+            "explain": "Хүнд хий доош хуримтлагдана."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "10.4.2.1",
+        "type": "match",
+        "text": "12. [10.4.2.1 • Харгалзуулах] 4 давсны уусмалын электролизын дараах pH (индикатор)-ийн өөрчлөлтийг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "NaCl(уус) → NaOH үүснэ",
+            "right": "pH > 7 (Фенолфталеин ягаан)"
+          },
+          {
+            "left": "CuSO₄(уус) → H₂SO₄ үүснэ",
+            "right": "pH < 7 (Хөх лакмус улаан)"
+          },
+          {
+            "left": "KNO₃(уус) → Зөвхөн ус задарна",
+            "right": "pH ≈ 7 (Саармаг хэвээр)"
+          },
+          {
+            "left": "AgNO₃(уус) → HNO₃ үүснэ",
+            "right": "pH < 7 (Метилоранж улаан)"
+          }
+        ],
+        "explain": "Электролизын дараа уусмал шүлтлэг болох уу, хүчиллэг болох уу гэдгийг индикатораар хялбар шалгана.",
+        "inlineTheory": {
+          "title": "Электролизын pH-ийн 3 төрөл",
+          "content": "• Идэвхтэй металл + Галоген → <b>Шүлтлэг (pH↑)</b>.<br>• Идэвхгүй металл + Хүчилтөрөгчтэй хүчил → <b>Хүчиллэг (pH↓)</b>.<br>• Идэвхтэй металл + Хүчилтөрөгчтэй хүчил → <b>Саармаг (pH=7)</b>."
+        },
+        "remediation": [
+          {
+            "q": "KBr(уус) электролизын дараа pH яах вэ?",
+            "opts": [
+              "Буурна",
+              "Өснө (pH > 7, KOH үүснэ)"
+            ],
+            "correct": 1,
+            "explain": "Идэвхтэй металл + галоген."
+          },
+          {
+            "q": "Cu(NO₃)₂(уус) электролизын дараа pH яах вэ?",
+            "opts": [
+              "Өснө",
+              "Буурна (pH < 7, HNO₃ үүснэ)"
+            ],
+            "correct": 1,
+            "explain": "Идэвхгүй металл + хүчилтөрөгчтэй хүчил."
+          },
+          {
+            "q": "CuCl₂(уус) электролиз бүрэн дуусахад уусмалд юу үлдэх вэ?",
+            "opts": [
+              "NaOH",
+              "Цэвэр ус (pH ≈ 7)"
+            ],
+            "correct": 1,
+            "explain": "CuCl₂ → Cu + Cl₂."
+          },
+          {
+            "q": "Na₂SO₄(уус) электролиз хийхэд уусмал бүхэлдээ хүчиллэг болох уу?",
+            "opts": [
+              "Үгүй, хутгавал саармаг (pH=7) хэвээр байна",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн ус задарсан."
+          }
+        ]
+      },
+      {
+        "id": "III_13",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "13. [10.4.2.1 • Сонгох] KCl уусмалын электролизын үед катод ба анод дээр ялгарах бодисыг зөв таньсан өгүүлбэр аль нь вэ?",
+        "options": [
+          "Катод дээр K металл, Анод дээр O₂",
+          "Катод дээр Cl₂, Анод дээр H₂",
+          "Анод дээр OH⁻ үүснэ",
+          "Катод дээр H₂ (пүг хийн шатна) ба OH⁻ (фенолфталеин ягаанаар будна); Анод дээр Cl₂ (чийгтэй лакмус цайруулна)"
+        ],
+        "correct": 3,
+        "explain": "2KCl + 2H₂O → H₂↑(катод) + Cl₂↑(анод) + 2KOH(катод орчим).",
+        "inlineTheory": {
+          "title": "KCl уусмалын танилт",
+          "content": "NaCl-тай яг ижил: Катодод H₂ + KOH; Анодод Cl₂."
+        },
+        "remediation": [
+          {
+            "q": "KCl уусмалын электролизд анодоос гарсан Cl₂ хийг ямар цаасаар таних вэ?",
+            "opts": [
+              "Хуурай цагаан цаас",
+              "Чийгтэй иод-цардуулын цаас (хөх болно) эсвэл чийгтэй лакмус"
+            ],
+            "correct": 1,
+            "explain": "Cl₂ + I⁻ → I₂."
+          },
+          {
+            "q": "Катодоос гарсан хий агаараас хөнгөн үү?",
+            "opts": [
+              "Хүнд",
+              "Тийм, H₂ (M=2) хамгийн хөнгөн хий"
+            ],
+            "correct": 1,
+            "explain": "2 < 29."
+          },
+          {
+            "q": "Хэрэв KCl уусмалыг хайлмал KCl-ээр соливол катод дээр ямар металл харагдах вэ?",
+            "opts": [
+              "Зэс",
+              "Мөнгөлөг кали (K)"
+            ],
+            "correct": 1,
+            "explain": "Хайлмал тул K ялгарна."
+          },
+          {
+            "q": "KOH уусмал нь ямар индикаторыг хөх болгох вэ?",
+            "opts": [
+              "Улаан лакмусыг хөх болгоно",
+              "Метилоранжийг улаан болгоно"
+            ],
+            "correct": 0,
+            "explain": "Шүлтэд лакмус хөх."
+          }
+        ]
+      },
+      {
+        "id": "III_14",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "14. [10.4.2.1 • Сонгох] Электролизын савны анод ба катод дээр үүссэн бодис: Катод дээр хар саарал металл талст ургаж, Анод дээр O₂ хий гарав. Анод ба катодын шинжээс харахад энэ ямар нэгдэл байж болох вэ?",
+        "options": [
+          "K₂SO₄(уус)",
+          "CuCl₂(уус)",
+          "NaCl(уус)",
+          "Pb(NO₃)₂(уус) эсвэл AgNO₃(уус)"
+        ],
+        "correct": 3,
+        "explain": "Ag эсвэл Pb нь улаан биш мөнгөлөг/саарал металл талст хэлбэрээр катод дээр сууна; NO₃⁻ нь анод дээр O₂ өгнө.",
+        "inlineTheory": {
+          "title": "Металлын өнгөөр таних",
+          "content": "• Улаан-хүрэн = <b>Cu</b> • Мөнгөлөг/Саарал = <b>Ag, Pb, Zn</b> • Шар = <b>Au</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв Pb(NO₃)₂ уусмалын электролизд анод дээр O₂ гарсан бол уусмалд ямар хүчил үлдэх вэ?",
+            "opts": [
+              "HCl",
+              "HNO₃"
+            ],
+            "correct": 1,
+            "explain": "NO₃⁻ + H⁺ = HNO₃."
+          },
+          {
+            "q": "CuCl₂-д яагаад анод дээр O₂ гарахгүй вэ?",
+            "opts": [
+              "Cu байгаа тул",
+              "Cl⁻ байгаа тул Cl₂ гарна"
+            ],
+            "correct": 1,
+            "explain": "Хлорид ион Cl₂ өгнө."
+          },
+          {
+            "q": "K₂SO₄-д яагаад катод дээр металл суухгүй вэ?",
+            "opts": [
+              "SO₄²⁻ саад болно",
+              "K идэвхтэй металл тул H₂ гарна"
+            ],
+            "correct": 1,
+            "explain": "K > Al."
+          },
+          {
+            "q": "Анодод O₂ гарсныг яаж шалгах вэ?",
+            "opts": [
+              "Цардуулаар",
+              "Цогтой зомгол бадрааж асаана"
+            ],
+            "correct": 1,
+            "explain": "O₂ цогийг бадраана."
+          }
+        ]
+      },
+      {
+        "id": "III_15",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "15. [10.4.2.1 • Сонгох] Гальваник буюу электролизын саванд давсны уусмалыг электролиз хийж байхад 2 электрод дээр хоёуланд нь ХИЙ ялгарч, уусмалд ШҮЛТ үүсэв. Энэ ямар давсны уусмал вэ?",
+        "options": [
+          "CuSO₄",
+          "NaCl эсвэл KCl эсвэл NaBr(халуун үед)",
+          "CuCl₂",
+          "AgNO₃"
+        ],
+        "correct": 1,
+        "explain": "Хоёр талд хоёуланд нь хий (H₂ ба Cl₂) гарч, уусмалд шүлт (NaOH/KOH) үлдэх нь идэвхтэй металлын хлоридын уусмал (NaCl, KCl, BaCl₂) юм!",
+        "inlineTheory": {
+          "title": "2 хий + Шүлт",
+          "content": "<b>NaCl/KCl/BaCl₂(уус)</b> → Катод H₂↑ + Анод Cl₂↑ + Уусмал шүлтлэг."
+        },
+        "remediation": [
+          {
+            "q": "CuSO₄-т яагаад 2 хий гарахгүй вэ?",
+            "opts": [
+              "Катод дээр хатуу Cu суудаг тул (зөвхөн анод O₂)",
+              "Анод дээр хий гарахгүй"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн 1 хий (O₂) гарна."
+          },
+          {
+            "q": "CuCl₂-т хэдэн хий гарах вэ?",
+            "opts": [
+              "2 хий",
+              "Зөвхөн 1 хий (анод дээр Cl₂; катод дээр хатуу Cu)"
+            ],
+            "correct": 1,
+            "explain": "Cu хатуу тул 1 хий."
+          },
+          {
+            "q": "Na₂SO₄ уусмалд 2 хий (H₂ ба O₂) гардаг ч яагаад уусмал бүхэлдээ шүлтлэг болохгүй вэ?",
+            "opts": [
+              "Давс урвалд орно",
+              "Катодод OH⁻, анодод ижил тооны H⁺ үүсэж саармагждаг тул"
+            ],
+            "correct": 1,
+            "explain": "Нийт уусмал саармаг хэвээр."
+          },
+          {
+            "q": "NaCl уусмалаас H₂ ба Cl₂ ялгарах нийт тэгшитгэлийг заана уу.",
+            "opts": [
+              "NaCl → Na + Cl",
+              "2NaCl + 2H₂O → H₂↑ + Cl₂↑ + 2NaOH"
+            ],
+            "correct": 1,
+            "explain": "Хлор-шүлтийн тэгшитгэл."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Стехиометрийн тооцоот бодлого",
+    "title": "IV түвшин: Бинар нэгдлийн электролизтой холбоотой стехиометрийн тооцоот бодлого",
+    "criteria": "Шалгуур (10.4.2.1-IV): Бинар нэгдлийн хайлмал ба уусмалын электролизын тэгшитгэлээр масс, моль, хийн эзэлхүүн (ХН 22.4 л/моль), гарц (%) ба уусмалын өөрчлөлтийг тооцоолох.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "1. [10.4.2.1 • Бодлого] 117 г цэвэр хоолны давсны (NaCl) хайлмалыг бүрэн электролиз хийвэл катод дээр хэдэн грамм натри (Na) ба анод дээр ХН-д хэдэн литр хлор (Cl₂) үүсэх вэ? (M(Na)=23, M(Cl)=35.5, Vₘ=22.4 л/моль)",
+        "options": [
+          "23 г Na  ба  44.8 л Cl₂",
+          "46 г Na  ба  22.4 л Cl₂",
+          "46 г Na  ба  44.8 л Cl₂",
+          "92 г Na  ба  11.2 л Cl₂"
+        ],
+        "correct": 1,
+        "explain": "M(NaCl)=58.5 г/моль. n(NaCl) = 117 / 58.5 = 2 моль. Тэгшитгэл: 2NaCl(ш) → 2Na + Cl₂↑. Иймд n(Na) = 2 моль → m(Na) = 2×23 = 46 г. n(Cl₂) = 1 моль → V(Cl₂) = 1×22.4 = 22.4 л.",
+        "inlineTheory": {
+          "title": "Стехиометрийн 3 алхам",
+          "content": "1) Өгөгдлөөс <b>n = m / M</b> (эсвэл V / 22.4) ол.<br>2) Тэнцүүлсэн тэгшитгэлийн коэффициентээр харьцуул.<br>3) Хүссэн <b>m = n·M</b> эсвэл <b>V = n·22.4</b>-ийг бод."
+        },
+        "remediation": [
+          {
+            "q": "NaCl-ийн молийн масс (M) хэд вэ? (Na=23, Cl=35.5)",
+            "opts": [
+              "55.5 г/моль",
+              "58.5 г/моль"
+            ],
+            "correct": 1,
+            "explain": "23 + 35.5 = 58.5."
+          },
+          {
+            "q": "117 г NaCl хэдэн моль болох вэ?",
+            "opts": [
+              "1 моль",
+              "2 моль"
+            ],
+            "correct": 1,
+            "explain": "117 / 58.5 = 2."
+          },
+          {
+            "q": "2 моль NaCl-аас хэдэн моль Cl₂ үүсэх вэ?",
+            "opts": [
+              "1 моль Cl₂",
+              "2 моль Cl₂"
+            ],
+            "correct": 0,
+            "explain": "2NaCl → 2Na + Cl₂ (2:1)."
+          },
+          {
+            "q": "Хэвийн нөхцөлд (ХН: 0 °C, 1 атм) 1 моль аливаа хийн эзэлхүүн хэд вэ?",
+            "opts": [
+              "24.0 л",
+              "22.4 л"
+            ],
+            "correct": 1,
+            "explain": "ХН-д Vₘ = 22.4 л/моль."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "2. [10.4.2.1 • Бодлого] 204 г хөнгөнцагааны оксид (Al₂O₃)-ыг хайлуулж бүрэн электролиз хийхэд хэдэн грамм хөнгөнцагаан (Al) ба ХН-д хэдэн литр хүчилтөрөгч (O₂) үүсэх вэ? (M(Al)=27, M(O)=16)",
+        "options": [
+          "27 г Al  ба  22.4 л O₂",
+          "54 г Al  ба  33.6 л O₂",
+          "108 г Al  ба  44.8 л O₂",
+          "108 г Al  ба  67.2 л O₂"
+        ],
+        "correct": 3,
+        "explain": "M(Al₂O₃) = 2×27 + 3×16 = 102 г/моль. n(Al₂O₃) = 204 / 102 = 2 моль. 2Al₂O₃ → 4Al + 3O₂↑. Иймд n(Al) = 4 моль → m = 4×27 = 108 г. n(O₂) = 3 моль → V = 3×22.4 = 67.2 л.",
+        "inlineTheory": {
+          "title": "Al₂O₃ тооцооны загвар",
+          "content": "M(Al₂O₃) = 102 г/моль.<br>2Al₂O₃ → 4Al + 3O₂ (Молийн харьцаа <b>2 : 4 : 3</b>)."
+        },
+        "remediation": [
+          {
+            "q": "Al₂O₃-ийн молийн масс хэд вэ?",
+            "opts": [
+              "86 г/моль",
+              "102 г/моль"
+            ],
+            "correct": 1,
+            "explain": "54 + 48 = 102."
+          },
+          {
+            "q": "204 г Al₂O₃ хэдэн моль вэ?",
+            "opts": [
+              "2 моль",
+              "4 моль"
+            ],
+            "correct": 0,
+            "explain": "204 / 102 = 2."
+          },
+          {
+            "q": "3 моль O₂ хий ХН-д хэдэн литр эзлэхүйц вэ?",
+            "opts": [
+              "67.2 л",
+              "44.8 л"
+            ],
+            "correct": 0,
+            "explain": "3 × 22.4 = 67.2."
+          },
+          {
+            "q": "Хэрэв урвалын гарц 90% байсан бол 108 г-аас бодитоор хэдэн грамм Al гарах вэ?",
+            "opts": [
+              "108 г",
+              "97.2 г"
+            ],
+            "correct": 1,
+            "explain": "108 × 0.90 = 97.2 г."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "3. [10.4.2.1 • Бодлого] 135 г CuCl₂-ийн усан уусмалыг инерт электродоор бүрэн электролиз хийв. Бодлогын алхмуудыг нөхнө үү. (M(Cu)=64, M(Cl)=35.5)",
+        "segments": [
+          "1) M(CuCl₂) = 64 + 71 = 135 г/моль ⇒ n(CuCl₂) = ",
+          {
+            "blankId": 0,
+            "options": [
+              "0.5 моль",
+              "2 моль",
+              "1 моль"
+            ],
+            "correct": "1 моль"
+          },
+          ".<br>2) CuCl₂(уус) → Cu + Cl₂↑ тул катод дээр ",
+          {
+            "blankId": 1,
+            "options": [
+              "64 г зэс",
+              "32 г зэс",
+              "128 г зэс"
+            ],
+            "correct": "64 г зэс"
+          },
+          " сууж, анод дээр ХН-д ",
+          {
+            "blankId": 2,
+            "options": [
+              "22.4 л Cl₂",
+              "44.8 л Cl₂",
+              "11.2 л Cl₂"
+            ],
+            "correct": "22.4 л Cl₂"
+          },
+          " ялгарна."
+        ],
+        "explain": "n = 135/135 = 1 моль. 1:1:1 харьцаатай тул 1 моль Cu (64 г) ба 1 моль Cl₂ (22.4 л) үүснэ.",
+        "inlineTheory": {
+          "title": "CuCl₂ тооцоо",
+          "content": "CuCl₂ → Cu + Cl₂ (1 : 1 : 1)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв 27 г CuCl₂ (0.2 моль) байсан бол хэдэн грамм Cu суух вэ?",
+            "opts": [
+              "12.8 г (0.2 × 64)",
+              "6.4 г"
+            ],
+            "correct": 0,
+            "explain": "0.2 × 64 = 12.8 г."
+          },
+          {
+            "q": "0.2 моль Cl₂ хий ХН-д хэдэн литр болох вэ?",
+            "opts": [
+              "4.48 л",
+              "2.24 л"
+            ],
+            "correct": 0,
+            "explain": "0.2 × 22.4 = 4.48 л."
+          },
+          {
+            "q": "Уусмалын масс яг хэдэн граммаар багасах вэ? (135 г CuCl₂ задрахад)",
+            "opts": [
+              "64 г",
+              "135 г (64 г Cu + 71 г Cl₂ хоёулаа уусмалаас гарсан тул)"
+            ],
+            "correct": 1,
+            "explain": "Металл катодод сууж, хий агаарт дэгдэнэ."
+          },
+          {
+            "q": "1 моль CuCl₂-ийг задлахад хэдэн моль электрон гүйсэн бэ?",
+            "opts": [
+              "1 моль e⁻",
+              "2 моль e⁻"
+            ],
+            "correct": 1,
+            "explain": "Cu²⁺ + 2e⁻ → Cu."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "4. [10.4.2.1 • Бодлого] NaCl-ийн усан уусмалыг электролиз хийхэд ХН-д **11.2 л устөрөгч (H₂)** хий ялгарчээ. Уусмалд хэдэн грамм **NaOH** шүлт үүссэн бэ? (M(NaOH)=40)",
+        "options": [
+          "80 г NaOH",
+          "10 г NaOH",
+          "40 г NaOH",
+          "20 г NaOH"
+        ],
+        "correct": 2,
+        "explain": "n(H₂) = 11.2 / 22.4 = 0.5 моль. Тэгшитгэл: 2NaCl + 2H₂O → H₂↑ + Cl₂↑ + 2NaOH. Харьцаа H₂ : NaOH = 1 : 2 тул n(NaOH) = 2 × 0.5 = 1 моль ⇒ m(NaOH) = 1 × 40 = 40 г.",
+        "inlineTheory": {
+          "title": "NaCl уусмалын тооцоо",
+          "content": "1 моль H₂ үүсэх бүрд <b>2 моль NaOH</b> ба 1 моль Cl₂ үүснэ!"
+        },
+        "remediation": [
+          {
+            "q": "11.2 л H₂ нь ХН-д хэдэн моль болох вэ?",
+            "opts": [
+              "1 моль",
+              "0.5 моль"
+            ],
+            "correct": 1,
+            "explain": "11.2 / 22.4 = 0.5."
+          },
+          {
+            "q": "Мөн тэр үед анод дээр ХН-д хэдэн литр Cl₂ ялгарсан бэ?",
+            "opts": [
+              "11.2 л Cl₂ (0.5 моль)",
+              "22.4 л Cl₂"
+            ],
+            "correct": 0,
+            "explain": "H₂ : Cl₂ = 1 : 1."
+          },
+          {
+            "q": "Хэдэн моль NaCl урвалд орсон бэ?",
+            "opts": [
+              "0.5 моль",
+              "1 моль NaCl (58.5 г)"
+            ],
+            "correct": 1,
+            "explain": "2NaCl : 1H₂ = 2 : 1."
+          },
+          {
+            "q": "Хэрэв NaOH-ийг 500 мл уусмалд тооцвол 1 моль NaOH-ийн молийн концентраци хэд болох вэ?",
+            "opts": [
+              "0.5 М",
+              "2.0 М (1 моль / 0.5 л)"
+            ],
+            "correct": 1,
+            "explain": "C = n / V = 1 / 0.5 = 2 М."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "5. [10.4.2.1 • Бодлого] 190 г магнийн хлорид (MgCl₂)-ын хайлмалыг 80%-ийн гарцтайгаар электролиз хийвэл бодитоор хэдэн грамм магни (Mg) гарган авах вэ? (M(Mg)=24, M(Cl)=35.5)",
+        "options": [
+          "48.0 г Mg",
+          "19.2 г Mg",
+          "24.0 г Mg",
+          "38.4 г Mg"
+        ],
+        "correct": 3,
+        "explain": "M(MgCl₂) = 24 + 71 = 95 г/моль. n(MgCl₂) = 190 / 95 = 2 моль. Онолын Mg = 2 моль × 24 = 48 г. Бодит гарц 80%: m = 48 × 0.80 = 38.4 г.",
+        "inlineTheory": {
+          "title": "Гарцын (%) тооцоо",
+          "content": "<b>m(бодит) = m(онол) × (η / 100%)</b>."
+        },
+        "remediation": [
+          {
+            "q": "MgCl₂-ийн молийн масс хэд вэ?",
+            "opts": [
+              "59.5 г/моль",
+              "95 г/моль"
+            ],
+            "correct": 1,
+            "explain": "24 + 2×35.5 = 95."
+          },
+          {
+            "q": "100% гарцтай байсан бол 2 моль MgCl₂-аас хэдэн грамм Mg гарах байсан бэ?",
+            "opts": [
+              "48 г",
+              "24 г"
+            ],
+            "correct": 0,
+            "explain": "2 × 24 = 48."
+          },
+          {
+            "q": "48-ийн 80%-ийг олоход хэд гарах вэ?",
+            "opts": [
+              "40 г",
+              "38.4 г"
+            ],
+            "correct": 1,
+            "explain": "48 × 0.8 = 38.4."
+          },
+          {
+            "q": "Хэрэв анодоос 44.8 л Cl₂ (2 моль) гарсан бол онолын гарц хэдэн хувь байх вэ?",
+            "opts": [
+              "100%",
+              "50%"
+            ],
+            "correct": 0,
+            "explain": "2 моль MgCl₂ → 2 моль Cl₂."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "6. [10.4.2.1 • Бодлого] 73.4 г хар тугалга(II) бромид (PbBr₂) хайлмалыг электролиз хийхэд катод дээр 20.7 г Pb ялгарчээ. Уг процессийн анод дээр хэдэн грамм бром (Br₂) үүссэн бөгөөд анхны PbBr₂-ийн хэдэн хувь нь задарсан бэ? (M(Pb)=207, M(Br)=80)",
+        "options": [
+          "32.0 г Br₂ үүсэж, 100% задарсан",
+          "8.0 г Br₂ үүсэж, 25% задарсан",
+          "16.0 г Br₂ үүсэж, 100% задарсан",
+          "16.0 г Br₂ үүсэж, анхны давсны 50% задарсан"
+        ],
+        "correct": 3,
+        "explain": "M(PbBr₂) = 207 + 160 = 367 г/моль. Анхны n = 73.4 / 367 = 0.2 моль. Гарсан n(Pb) = 20.7 / 207 = 0.1 моль (0.2-ын 50%!). PbBr₂ → Pb + Br₂ тул n(Br₂) = 0.1 моль ⇒ m(Br₂) = 0.1 × 160 = 16.0 г.",
+        "inlineTheory": {
+          "title": "Хэсэгчилсэн электролиз",
+          "content": "Задарсан бодисын молийг үүссэн бүтээгдэхүүнээс (n(Pb)=0.1) буцааж бодно!"
+        },
+        "remediation": [
+          {
+            "q": "20.7 г Pb (M=207) хэдэн моль вэ?",
+            "opts": [
+              "0.2 моль",
+              "0.1 моль"
+            ],
+            "correct": 1,
+            "explain": "20.7 / 207 = 0.1."
+          },
+          {
+            "q": "Br₂ молекулын молийн масс (M) хэд вэ?",
+            "opts": [
+              "160 г/моль",
+              "80 г/моль"
+            ],
+            "correct": 0,
+            "explain": "2 × 80 = 160."
+          },
+          {
+            "q": "0.1 моль Br₂ хэдэн грамм болох вэ?",
+            "opts": [
+              "16 г",
+              "8 г"
+            ],
+            "correct": 0,
+            "explain": "0.1 × 160 = 16."
+          },
+          {
+            "q": "Анх 0.2 моль PbBr₂ байснаас 0.1 моль нь задарсан бол үлдсэн хайлмалд хэдэн моль PbBr₂ үлдсэн бэ?",
+            "opts": [
+              "0 моль",
+              "0.1 моль (36.7 г)"
+            ],
+            "correct": 1,
+            "explain": "0.2 − 0.1 = 0.1 моль."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "7. [10.4.2.1 • Бодлого] 166 г KI (M=166 г/моль)-ийн усан уусмалыг бүрэн электролиз хийх тооцоог гүйцээнэ үү. (M(I₂)=254, M(KOH)=56)",
+        "segments": [
+          "1) n(KI) = 166 / 166 = 1 моль. Тэгшитгэл: 2KI + 2H₂O → H₂↑ + I₂ + 2KOH.<br>2) Катод дээр ялгарах H₂-ийн ХН дахь эзэлхүүн: ",
+          {
+            "blankId": 0,
+            "options": [
+              "22.4 л (1 моль)",
+              "5.6 л",
+              "11.2 л (0.5 моль)"
+            ],
+            "correct": "11.2 л (0.5 моль)"
+          },
+          ".<br>3) Анод дээр үүсэх иодын (I₂) масс: ",
+          {
+            "blankId": 1,
+            "options": [
+              "127 г (0.5 моль)",
+              "63.5 г",
+              "254 г (1 моль)"
+            ],
+            "correct": "127 г (0.5 моль)"
+          },
+          ".<br>4) Уусмалд үүсэх KOH-ийн масс: ",
+          {
+            "blankId": 2,
+            "options": [
+              "28 г",
+              "112 г",
+              "56 г (1 моль)"
+            ],
+            "correct": "56 г (1 моль)"
+          },
+          "."
+        ],
+        "explain": "2KI → 1H₂ + 1I₂ + 2KOH тул 1 моль KI-аас 0.5 моль H₂ (11.2 л), 0.5 моль I₂ (127 г), 1 моль KOH (56 г) үүснэ.",
+        "inlineTheory": {
+          "title": "KI уусмалын стехиометр",
+          "content": "2 моль KI → 1 моль H₂ + 1 моль I₂ + 2 моль KOH."
+        },
+        "remediation": [
+          {
+            "q": "0.5 моль I₂ (M=254) хэдэн грамм болох вэ?",
+            "opts": [
+              "127 г",
+              "254 г"
+            ],
+            "correct": 0,
+            "explain": "0.5 × 254 = 127."
+          },
+          {
+            "q": "1 моль KI задрахад хэдэн моль ус (H₂O) урвалд орох вэ?",
+            "opts": [
+              "1 моль H₂O (18 г)",
+              "2 моль H₂O"
+            ],
+            "correct": 0,
+            "explain": "2KI : 2H₂O = 1:1."
+          },
+          {
+            "q": "Хэрэв 332 г KI (2 моль) байсан бол ХН-д хэдэн литр H₂ ялгарах байсан бэ?",
+            "opts": [
+              "22.4 л",
+              "11.2 л"
+            ],
+            "correct": 0,
+            "explain": "1 моль H₂."
+          },
+          {
+            "q": "Уг уусмалд нэмсэн электроны тоо хэдэн моль вэ? (1 моль KI-д)",
+            "opts": [
+              "2 моль e⁻",
+              "1 моль e⁻"
+            ],
+            "correct": 1,
+            "explain": "I⁻ → ½I₂ + e⁻."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "8. [10.4.2.1 • Бодлого] Na₂SO₄-ийн усан уусмалыг электролиз хийхэд **36 г ус** задарчээ. Катод ба Анод дээр нийт ХН-д хэдэн литр хий (H₂ ба O₂ нийлээд) ялгарсан бэ? (M(H₂O)=18)",
+        "options": [
+          "44.8 л",
+          "33.6 л",
+          "67.2 л (44.8 л H₂ + 22.4 л O₂)",
+          "22.4 л"
+        ],
+        "correct": 2,
+        "explain": "n(H₂O) = 36 / 18 = 2 моль. 2H₂O → 2H₂↑ + O₂↑. 2 моль H₂ (44.8 л) + 1 моль O₂ (22.4 л) = нийт 3 моль хий буюу 67.2 л.",
+        "inlineTheory": {
+          "title": "Усны задралын нийт хий",
+          "content": "2 моль H₂O (36 г) задрахад <b>нийт 3 моль хий</b> (2 H₂ + 1 O₂ = 67.2 л) ялгарна."
+        },
+        "remediation": [
+          {
+            "q": "36 г ус хэдэн моль болох вэ?",
+            "opts": [
+              "2 моль",
+              "1 моль"
+            ],
+            "correct": 0,
+            "explain": "36 / 18 = 2."
+          },
+          {
+            "q": "9 г ус задарвал нийт хэдэн моль хий ялгарах вэ?",
+            "opts": [
+              "1.5 моль",
+              "0.75 моль (0.5 H₂ + 0.25 O₂)"
+            ],
+            "correct": 1,
+            "explain": "0.5 моль H₂O → 0.5 + 0.25 = 0.75 моль хий."
+          },
+          {
+            "q": "Тэр 0.75 моль хий ХН-д хэдэн литр болох вэ?",
+            "opts": [
+              "22.4 л",
+              "16.8 л"
+            ],
+            "correct": 1,
+            "explain": "0.75 × 22.4 = 16.8 л."
+          },
+          {
+            "q": "Na₂SO₄-ийн анхны масс 14.2 г байсан бол 36 г ус задарсны дараа уусмал дахь Na₂SO₄-ийн масс яах вэ?",
+            "opts": [
+              "14.2 г хэвээр (давс задраагүй)",
+              "Багасна"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн ус задарна."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "9. [10.4.2.1 • Бодлого] 320 г 10%-ийн CuSO₄ уусмалыг (M=160) инерт электродоор бүрэн электролиз хийв. Катод дээр хэдэн грамм зэс, Анод дээр ХН-д хэдэн литр O₂ үүсэх вэ?",
+        "options": [
+          "25.6 г Cu  ба  4.48 л O₂",
+          "12.8 г Cu  ба  2.24 л O₂",
+          "6.4 г Cu  ба  1.12 л O₂",
+          "64 г Cu  ба  11.2 л O₂"
+        ],
+        "correct": 1,
+        "explain": "m(CuSO₄) = 320 × 0.10 = 32 г. n(CuSO₄) = 32 / 160 = 0.2 моль. 2CuSO₄ + 2H₂O → 2Cu + O₂↑ + 2H₂SO₄. Иймд n(Cu) = 0.2 моль → m(Cu) = 0.2×64 = 12.8 г. n(O₂) = 0.1 моль → V(O₂) = 0.1×22.4 = 2.24 л.",
+        "inlineTheory": {
+          "title": "Проценттой уусмалын тооцоо",
+          "content": "1) m(бодис) = m(уусмал) × ω.<br>2) n = m / M.<br>3) <b>2CuSO₄ → 2Cu + 1O₂ + 2H₂SO₄</b>."
+        },
+        "remediation": [
+          {
+            "q": "320 г 10%-ийн уусмалд хэдэн грамм цэвэр CuSO₄ байх вэ?",
+            "opts": [
+              "32 г",
+              "320 г"
+            ],
+            "correct": 0,
+            "explain": "320 × 10% = 32 г."
+          },
+          {
+            "q": "32 г CuSO₄ (M=160) хэдэн моль болох вэ?",
+            "opts": [
+              "0.2 моль",
+              "0.5 моль"
+            ],
+            "correct": 0,
+            "explain": "32 / 160 = 0.2."
+          },
+          {
+            "q": "0.2 моль CuSO₄ бүрэн задрахад хэдэн моль H₂SO₄ (M=98) үүсэх вэ?",
+            "opts": [
+              "0.1 моль",
+              "0.2 моль (19.6 г)"
+            ],
+            "correct": 1,
+            "explain": "2:2 = 1:1 харьцаатай."
+          },
+          {
+            "q": "Үлдсэн уусмалд CuSO₄ дууссаны дараа үргэлжлүүлэн тог өгвөл юу болох вэ?",
+            "opts": [
+              "Ус задарч H₂ ба O₂ гарна",
+              "Тэсэрнэ"
+            ],
+            "correct": 0,
+            "explain": "H₂SO₄ уусмалын электролиз."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "10. [10.4.2.1 • Бодлого] 26.7 г хөнгөнцагааны хлорид (AlCl₃, M=133.5)-ын хайлмалыг бүрэн электролиз хийхэд ялгарах хлор хийгээр (Cl₂) ХН-д хэдэн литр бөмбөлөг гарах вэ?",
+        "options": [
+          "6.72 л Cl₂",
+          "13.44 л Cl₂",
+          "4.48 л Cl₂",
+          "2.24 л Cl₂"
+        ],
+        "correct": 0,
+        "explain": "n(AlCl₃) = 26.7 / 133.5 = 0.2 моль. 2AlCl₃ → 2Al + 3Cl₂↑. Харьцаа AlCl₃ : Cl₂ = 2 : 3 ⇒ n(Cl₂) = 0.2 × 1.5 = 0.3 моль ⇒ V = 0.3 × 22.4 = 6.72 л.",
+        "inlineTheory": {
+          "title": "2 : 3 харьцааны анхаарамж",
+          "content": "2AlCl₃ → 2Al + <b>3Cl₂</b> (1 моль AlCl₃ тутамд <b>1.5 моль Cl₂</b> үүснэ)."
+        },
+        "remediation": [
+          {
+            "q": "26.7 г AlCl₃ (M=133.5) хэдэн моль вэ?",
+            "opts": [
+              "0.5 моль",
+              "0.2 моль"
+            ],
+            "correct": 1,
+            "explain": "26.7 / 133.5 = 0.2."
+          },
+          {
+            "q": "0.2 моль AlCl₃-аас хэдэн грамм Al (M=27) үүсэх вэ?",
+            "opts": [
+              "5.4 г (0.2 × 27)",
+              "2.7 г"
+            ],
+            "correct": 0,
+            "explain": "1:1 харьцаатай."
+          },
+          {
+            "q": "0.3 моль Cl₂ ХН-д хэдэн литр вэ?",
+            "opts": [
+              "3.36 л",
+              "6.72 л"
+            ],
+            "correct": 1,
+            "explain": "0.3 × 22.4 = 6.72."
+          },
+          {
+            "q": "0.2 моль Al гаргахад хэдэн моль электрон хэрэгтэй вэ?",
+            "opts": [
+              "0.2 моль e⁻",
+              "0.6 моль e⁻"
+            ],
+            "correct": 1,
+            "explain": "0.2 × 3 = 0.6."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "11. [10.4.2.1 • Бодлого] CaCl₂-ийн хайлмалын электролизоор анод дээр ХН-д **5.6 л Cl₂** хий ялгарав. Үүнтэй зэрэг катод дээр хэдэн грамм Ca үүссэн бэ? (M(Ca)=40)",
+        "options": [
+          "20.0 г Ca",
+          "40.0 г Ca",
+          "5.0 г Ca",
+          "10.0 г Ca"
+        ],
+        "correct": 3,
+        "explain": "n(Cl₂) = 5.6 / 22.4 = 0.25 моль. CaCl₂(ш) → Ca + Cl₂↑ тул n(Ca) = 0.25 моль ⇒ m(Ca) = 0.25 × 40 = 10.0 г.",
+        "inlineTheory": {
+          "title": "Эзэлхүүн → Масс бодлого",
+          "content": "n(Cl₂) = V / 22.4 → CaCl₂ : Ca = 1 : 1 → m(Ca) = n × 40."
+        },
+        "remediation": [
+          {
+            "q": "5.6 л хий ХН-д хэдэн моль болох вэ?",
+            "opts": [
+              "0.5 моль",
+              "0.25 моль"
+            ],
+            "correct": 1,
+            "explain": "5.6 / 22.4 = 0.25."
+          },
+          {
+            "q": "Хэрэв 5.6 л Cl₂-ыг NaCl хайлмалаас авсан бол хэдэн грамм Na (M=23) үүсэх вэ?",
+            "opts": [
+              "11.5 г (0.5 моль Na)",
+              "5.75 г"
+            ],
+            "correct": 0,
+            "explain": "2NaCl → 2Na + Cl₂ (0.25×2 = 0.5 моль Na)."
+          },
+          {
+            "q": "0.25 моль CaCl₂ хэдэн грамм болох вэ? (M=111)",
+            "opts": [
+              "55.5 г",
+              "27.75 г"
+            ],
+            "correct": 1,
+            "explain": "0.25 × 111 = 27.75."
+          },
+          {
+            "q": "0.25 моль Ca үүсэхэд хэдэн моль e⁻ шилжсэн бэ?",
+            "opts": [
+              "0.25 моль e⁻",
+              "0.5 моль e⁻"
+            ],
+            "correct": 1,
+            "explain": "0.25 × 2 = 0.5."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "12. [10.4.2.1 • Бодлого] 170 г 20%-ийн AgNO₃ (M=170) уусмалыг бүрэн электролиз хийвэл анод дээр ХН-д хэдэн литр O₂ хий ялгарч, катод дээр хэдэн грамм Ag суух вэ? (M(Ag)=108)",
+        "options": [
+          "4.48 л O₂  ба  43.2 г Ag",
+          "2.24 л O₂  ба  21.6 г Ag",
+          "1.12 л O₂  ба  21.6 г Ag",
+          "1.12 л O₂  ба  10.8 г Ag"
+        ],
+        "correct": 2,
+        "explain": "m(AgNO₃) = 170 × 0.20 = 34 г. n(AgNO₃) = 34 / 170 = 0.2 моль. 4AgNO₃ + 2H₂O → 4Ag + O₂↑ + 4HNO₃. Иймд n(Ag) = 0.2 моль (21.6 г), харин n(O₂) = 0.2 / 4 = 0.05 моль ⇒ V(O₂) = 0.05 × 22.4 = 1.12 л!",
+        "inlineTheory": {
+          "title": "4AgNO₃ → 4Ag + 1O₂",
+          "content": "Ag⁺ нь +1 цэнэгтэй тул <b>1 моль O₂ (4e⁻)</b> бүрд <b>4 моль Ag</b> сууна!"
+        },
+        "remediation": [
+          {
+            "q": "34 г AgNO₃ (M=170) хэдэн моль вэ?",
+            "opts": [
+              "0.2 моль",
+              "0.1 моль"
+            ],
+            "correct": 0,
+            "explain": "34 / 170 = 0.2."
+          },
+          {
+            "q": "4AgNO₃ + 2H₂O → 4Ag + O₂ + 4HNO₃ урвалд 0.2 моль Ag суухад хэдэн моль O₂ ялгарах вэ?",
+            "opts": [
+              "0.05 моль (0.2 / 4)",
+              "0.1 моль"
+            ],
+            "correct": 0,
+            "explain": "4:1 харьцаа."
+          },
+          {
+            "q": "0.05 × 22.4 хэд вэ?",
+            "opts": [
+              "1.12 л",
+              "2.24 л"
+            ],
+            "correct": 0,
+            "explain": "1.12 л."
+          },
+          {
+            "q": "Уусмалд үүссэн HNO₃ хэдэн моль байх вэ?",
+            "opts": [
+              "0.05 моль",
+              "0.2 моль"
+            ],
+            "correct": 1,
+            "explain": "4Ag : 4HNO₃ = 1:1."
+          }
+        ]
+      },
+      {
+        "id": "IV_13",
+        "criterion": "10.4.2.1",
+        "type": "fill",
+        "text": "13. [10.4.2.1 • Бодлого] 29.25 г NaCl агуулсан усан уусмалыг электролиз хийхэд явагдах тооцоог нөхнө үү. (M(NaCl)=58.5)",
+        "segments": [
+          "1) n(NaCl) = 29.25 / 58.5 = ",
+          {
+            "blankId": 0,
+            "options": [
+              "0.25 моль",
+              "1.0 моль",
+              "0.5 моль"
+            ],
+            "correct": "0.5 моль"
+          },
+          ".<br>2) 2NaCl + 2H₂O → H₂↑ + Cl₂↑ + 2NaOH тул ХН-д ялгарах нийт хий (H₂ + Cl₂) нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "5.6 л",
+              "22.4 л",
+              "11.2 л (5.6 л H₂ + 5.6 л Cl₂)"
+            ],
+            "correct": "11.2 л (5.6 л H₂ + 5.6 л Cl₂)"
+          },
+          " байна.<br>3) Уусмалд үүсэх NaOH-ийн масс: ",
+          {
+            "blankId": 2,
+            "options": [
+              "20 г",
+              "10 г",
+              "40 г"
+            ],
+            "correct": "20 г"
+          },
+          "."
+        ],
+        "explain": "0.5 моль NaCl-аас 0.25 моль H₂ (5.6 л) + 0.25 моль Cl₂ (5.6 л) = 11.2 л нийт хий ба 0.5 моль NaOH (20 г) үүснэ.",
+        "inlineTheory": {
+          "title": "Нийт хийн эзэлхүүн",
+          "content": "H₂ ба Cl₂ хоёрыг нийлүүлж асуусан бол заавал хоёуланг нь нэмнэ!"
+        },
+        "remediation": [
+          {
+            "q": "0.25 моль H₂ ХН-д хэдэн литр болох вэ?",
+            "opts": [
+              "11.2 л",
+              "5.6 л"
+            ],
+            "correct": 1,
+            "explain": "0.25 × 22.4 = 5.6."
+          },
+          {
+            "q": "0.5 моль NaOH (M=40) хэдэн грамм болох вэ?",
+            "opts": [
+              "20 г",
+              "40 г"
+            ],
+            "correct": 0,
+            "explain": "0.5 × 40 = 20."
+          },
+          {
+            "q": "Хэрэв 117 г NaCl (2 моль) байсан бол нийт хэдэн литр хий (H₂+Cl₂) гарах байсан бэ?",
+            "opts": [
+              "44.8 л (22.4 + 22.4)",
+              "22.4 л"
+            ],
+            "correct": 0,
+            "explain": "1 моль H₂ + 1 моль Cl₂ = 2 моль хий."
+          },
+          {
+            "q": "Уусмалаас 0.25 моль H₂ ба 0.25 моль Cl₂ гарч одвол уусмалын масс хэдэн граммаар багасах вэ?",
+            "opts": [
+              "20 г",
+              "18.25 г (0.5 г H₂ + 17.75 г Cl₂)"
+            ],
+            "correct": 1,
+            "explain": "0.25×2 + 0.25×71 = 0.5 + 17.75 = 18.25 г."
+          }
+        ]
+      },
+      {
+        "id": "IV_14",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "14. [10.4.2.1 • Бодлого] Цуваа холбосон 2 электролизерт (1) хайлмал NaCl ба (2) хайлмал MgCl₂ байв. 1-р савын катод дээр **4.6 г Na** ялгарсан бол 2-р савын катод дээр хэдэн грамм **Mg** ялгарсан бэ? (M(Na)=23, M(Mg)=24)",
+        "options": [
+          "2.4 г Mg",
+          "9.6 г Mg",
+          "1.2 г Mg",
+          "4.8 г Mg"
+        ],
+        "correct": 0,
+        "explain": "n(Na) = 4.6 / 23 = 0.2 моль ⇒ гүйсэн электрон n(e⁻) = 0.2 моль (Na⁺ + e⁻ → Na). 2-р саванд Mg²⁺ + 2e⁻ → Mg тул n(Mg) = 0.2 / 2 = 0.1 моль ⇒ m(Mg) = 0.1 × 24 = 2.4 г!",
+        "inlineTheory": {
+          "title": "Цуваа электролизын жингийн тооцоо",
+          "content": "n(e⁻) ижил ⇒ n(Na) = 0.2 моль → n(Mg) = 0.2 / 2 = 0.1 моль."
+        },
+        "remediation": [
+          {
+            "q": "4.6 г Na (M=23) хэдэн моль вэ?",
+            "opts": [
+              "0.2 моль",
+              "0.1 моль"
+            ],
+            "correct": 0,
+            "explain": "4.6 / 23 = 0.2."
+          },
+          {
+            "q": "Хэрэв 3-р саванд Al₂O₃ хайлмал цуваа залгасан бол 0.2 моль e⁻ гүйхэд хэдэн грамм Al (M=27) суух вэ?",
+            "opts": [
+              "1.8 г (0.2/3 × 27)",
+              "5.4 г"
+            ],
+            "correct": 0,
+            "explain": "n(Al) = 0.2 / 3 моль; m = 0.2 × 9 = 1.8 г."
+          },
+          {
+            "q": "2 савын аль алинд нь анод дээр хэдэн моль Cl₂ ялгарсан бэ?",
+            "opts": [
+              "Тус бүрд нь ижил 0.1 моль Cl₂ (2.24 л)",
+              "Ялгаатай"
+            ],
+            "correct": 0,
+            "explain": "0.2 моль e⁻ нь аль ч саванд 0.1 моль Cl₂ гаргана!"
+          },
+          {
+            "q": "Яагаад анодууд дээр ижил 2.24 л Cl₂ гарсан бэ?",
+            "opts": [
+              "Давсны масс ижил тул",
+              "2Cl⁻ → Cl₂ + 2e⁻ урвал хоёр саванд ижил явагдсан тул"
+            ],
+            "correct": 1,
+            "explain": "Ижил гүйдэл = ижил Cl₂."
+          }
+        ]
+      },
+      {
+        "id": "IV_15",
+        "criterion": "10.4.2.1",
+        "type": "mcq",
+        "text": "15. [10.4.2.1 • Бодлого] Үл мэдэгдэх хоёр валенттай металлын хлорид (MCl₂) хайлмалыг электролиз хийхэд катод дээр 13.0 г металл сууж, анод дээр ХН-д 4.48 л Cl₂ хий ялгарчээ. Энэ ямар металл (M) вэ? (M(Mg)=24, M(Ca)=40, M(Zn)=65, M(Cu)=64)",
+        "options": [
+          "Кальци (Ca, M = 40 г/моль)",
+          "Зэс (Cu, M = 64 г/моль)",
+          "Магни (Mg, M = 24 г/моль)",
+          "Цайр (Zn, M = 65 г/моль)"
+        ],
+        "correct": 3,
+        "explain": "n(Cl₂) = 4.48 / 22.4 = 0.2 моль. MCl₂ → M + Cl₂↑ тул n(M) = 0.2 моль. Иймд M(металл) = 13.0 / 0.2 = 65 г/моль → Цайр (Zn)!",
+        "inlineTheory": {
+          "title": "Үл мэдэгдэх металлыг олох",
+          "content": "1) n(Cl₂) = V / 22.4.<br>2) n(M) = n(Cl₂) (учир нь MCl₂).<br>3) <b>Aᵣ(M) = m / n</b> → Үелэх хүснэгтээс хай!"
+        },
+        "remediation": [
+          {
+            "q": "4.48 л Cl₂ ХН-д хэдэн моль болох вэ?",
+            "opts": [
+              "0.2 моль",
+              "0.4 моль"
+            ],
+            "correct": 0,
+            "explain": "4.48 / 22.4 = 0.2."
+          },
+          {
+            "q": "13.0 / 0.2 тооцоо хэд гарах вэ?",
+            "opts": [
+              "65 г/моль",
+              "32.5 г/моль"
+            ],
+            "correct": 0,
+            "explain": "13 / 0.2 = 65."
+          },
+          {
+            "q": "Хэрэв 12.8 г металл суусан байсан бол ямар металл байх байсан бэ? (n=0.2)",
+            "opts": [
+              "Зэс (Cu, 64)",
+              "Магни (24)"
+            ],
+            "correct": 0,
+            "explain": "12.8 / 0.2 = 64."
+          },
+          {
+            "q": "Хэрэв хлорид нь нэг валенттай MCl байсан бол 0.2 моль Cl₂-т хэдэн моль M үүсэх байсан бэ?",
+            "opts": [
+              "0.2 моль M",
+              "0.4 моль M (2MCl → 2M + Cl₂)"
+            ],
+            "correct": 1,
+            "explain": "2:1 харьцаатай."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "10-р анги: Хайлмал ба Уусмалын электролиз (10.4.2.1)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 60`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 60`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 60) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 15 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+
+
+
+
+
+const E103L1 = {
+  nacl: "<div class='font-extrabold text-sky-300'>NaCl: Хайлмал ба Уусмал ЯЛГААТАЙ</div><div>• <b>Хайлмал:</b> 2NaCl(ш) → <b>2Na</b>(катод) + <b>Cl₂↑</b>(анод)<br>• <b>Уусмал:</b> 2NaCl(уус) + 2H₂O → <b>H₂↑</b>(катод) + <b>Cl₂↑</b>(анод) + 2NaOH</div>",
+  cucl2: "<div class='font-extrabold text-emerald-300'>CuCl₂: Хайлмал ба Уусмал ИЖИЛ!</div><div>• <b>Хайлмал:</b> CuCl₂(ш) → <b>Cu</b>(катод) + <b>Cl₂↑</b>(анод)<br>• <b>Уусмал:</b> CuCl₂(уус) → <b>Cu</b>(катод) + <b>Cl₂↑</b>(анод) (Cu идэвхгүй тул ус оролцохгүй!)</div>",
+  kbr: "<div class='font-extrabold text-amber-300'>KBr: Хайлмал ба Уусмал ЯЛГААТАЙ</div><div>• <b>Хайлмал:</b> 2KBr(ш) → <b>2K</b> + <b>Br₂</b><br>• <b>Уусмал:</b> 2KBr + 2H₂O → <b>H₂↑</b> + <b>Br₂</b> + 2KOH</div>",
+  naf: "<div class='font-extrabold text-rose-300'>NaF: Хайлмалд Na+F₂, Уусмалд зөвхөн ус задарна!</div><div>• <b>Хайлмал:</b> 2NaF(ш) → <b>2Na</b> + <b>F₂↑</b><br>• <b>Уусмал:</b> 2H₂O → <b>2H₂↑</b>(катод) + <b>O₂↑</b>(анод) (F⁻ уснаас хэцүү исэлдэнэ!)</div>",
+  pbbr2: "<div class='font-extrabold text-purple-300'>PbBr₂(ш) — Сонгодог хайлмал (~373 °C)</div><div>• <b>Катод (−):</b> Pb²⁺ + 2e⁻ → <b>Pb</b> (мөнгөлөг саарал металл)<br>• <b>Анод (+):</b> 2Br⁻ → <b>Br₂↑</b> + 2e⁻ (улаан-хүрэн уур)</div>"
+};
+function runE103Lab1(k) {
+  document.querySelectorAll('.e103l1-btn').forEach(b => b.className = 'e103l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e103l1-' + k);
+  if (a) a.className = 'e103l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold';
+  document.getElementById('e103l1-out').innerHTML = E103L1[k] || '';
+}
+
+const E103L2 = {
+  ki_starch: "<div class='font-extrabold text-amber-300'>🟣 KI + Цардуул + Фенолфталеин</div><div>• <b>Катод (−):</b> H₂↑ + OH⁻ ⇒ <b>Бөөрөлзгөнө ЯГААН</b><br>• <b>Анод (+):</b> I₂ + цардуул ⇒ <b>Гүн ХӨХ</b></div>",
+  nacl_ff: "<div class='font-extrabold text-rose-300'>🩷 NaCl + Фенолфталеин</div><div>• <b>Катод (−):</b> H₂↑ (шүдэнзээр пүг хийнэ) + OH⁻ ⇒ <b>ЯГААН</b><br>• <b>Анод (+):</b> Cl₂↑ (шар-ногоон, чийгтэй лакмусыг улайлгаад цайруулна)</div>",
+  cuso4_lit: "<div class='font-extrabold text-sky-300'>🔵 CuSO₄ + Хөх лакмус (инерт)</div><div>• <b>Катод (−):</b> Улаан-хүрэн <b>Cu</b> бүрхүүл (уусмалын цэнхэр өнгө цайрна)<br>• <b>Анод (+):</b> O₂↑ (цогтой зомгол бадраана) + H⁺ ⇒ Лакмус <b>УЛААН</b></div>",
+  na2so4_uni: "<div class='font-extrabold text-emerald-300'>🌈 Na₂SO₄ + Универсал индикатор</div><div>• <b>Катод (−):</b> H₂↑ + OH⁻ ⇒ <b>Хөх/Нил ягаан</b><br>• <b>Анод (+):</b> O₂↑ + H⁺ ⇒ <b>Улаан</b> (хутгавал буцаад ногоон саармаг!)</div>"
+};
+function runE103Lab2(k) {
+  document.querySelectorAll('.e103l2-btn').forEach(b => b.className = 'e103l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e103l2-' + k);
+  if (a) a.className = 'e103l2-btn px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold';
+  document.getElementById('e103l2-out').innerHTML = E103L2[k] || '';
+}
+
+function runE103Lab3() {
+  const sub = document.getElementById('e103l3-sub').value;
+  const n = Number(document.getElementById('e103l3-mol').value);
+  let html = "";
+  if (sub === "nacl_m") {
+    const mNa = (n * 23).toFixed(1), vCl2 = (n * 0.5 * 22.4).toFixed(2);
+    html = `<div class='font-extrabold text-emerald-300'>${n} моль NaCl(ш) → ${n} моль Na + ${(n*0.5)} моль Cl₂</div><div>• <b>Катод (−):</b> <b>${mNa} г Na</b><br>• <b>Анод (+):</b> <b>${vCl2} л Cl₂ (ХН)</b></div>`;
+  } else if (sub === "cucl2_a") {
+    const mCu = (n * 64).toFixed(1), vCl2 = (n * 22.4).toFixed(2);
+    html = `<div class='font-extrabold text-emerald-300'>${n} моль CuCl₂(уус) → ${n} моль Cu + ${n} моль Cl₂</div><div>• <b>Катод (−):</b> <b>${mCu} г Cu</b><br>• <b>Анод (+):</b> <b>${vCl2} л Cl₂ (ХН)</b></div>`;
+  } else if (sub === "al2o3_m") {
+    const mAl = (n * 2 * 27).toFixed(1), vO2 = (n * 1.5 * 22.4).toFixed(2);
+    html = `<div class='font-extrabold text-emerald-300'>${n} моль Al₂O₃(ш) → ${n*2} моль Al + ${n*1.5} моль O₂</div><div>• <b>Катод (−):</b> <b>${mAl} г Al</b><br>• <b>Анод (+):</b> <b>${vO2} л O₂ (ХН)</b></div>`;
+  } else {
+    const vH2 = (n * 22.4).toFixed(2), vO2 = (n * 0.5 * 22.4).toFixed(2);
+    html = `<div class='font-extrabold text-emerald-300'>${n} моль H₂O → ${n} моль H₂ + ${n*0.5} моль O₂</div><div>• <b>Катод (−):</b> <b>${vH2} л H₂</b> &nbsp;|&nbsp; <b>Анод (+):</b> <b>${vO2} л O₂</b> (Нийт: ${(Number(vH2)+Number(vO2)).toFixed(2)} л)</div>`;
+  }
+  document.getElementById('e103l3-out').innerHTML = html;
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "10-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "10-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "10-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runE103Lab1('nacl'); runE103Lab2('ki_starch'); runE103Lab3(); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-р анги: Материалын өөрчлөлт (Химийн урвал ба үгэн тэгшитгэл)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .main-tab-btn.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .trans-btn.active {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -3px rgba(2, 132, 199, 0.4);
+    }
+    .sub-card.active {
+      border-color: #0284c7;
+      background-color: #f0f9ff;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.25);
+    }
+    @keyframes shakeScreen {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 4px); }
+      40% { transform: translate(6px, -4px); }
+      60% { transform: translate(-5px, -3px); }
+      80% { transform: translate(5px, 3px); }
+    }
+    .boom-shake {
+      animation: shakeScreen 0.45s ease-in-out;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- НЭВТРЭЭГҮЙ ҮЕД ХАРАГДАХ НҮҮР ХУУДАС РУУ ОЧИХ ХЭСЭГ -->
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mx-auto font-extrabold">
+        ⚗️
+      </div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+        Эхлээд нүүр хуудсаар бүртгүүлнэ үү
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж <b>Анги, Бүлэг, Нэр болон @moes.edu.mn</b> хаягаа оруулна уу.
+      </p>
+      <a href="../index.html" target="_top"
+        class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">
+        🏠 Нүүр хуудас руу очиж бүртгүүлэх →
+      </a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ БА СУРАГЧИЙН МЭДЭЭЛЭЛ -->
+  <div class="bg-gradient-to-r from-sky-900 via-sky-800 to-indigo-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>7-р анги • Хими</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 3: Материалын өөрчлөлт</span>
+          <span>•</span>
+          <span>СҮД: 7.3.1, 7.3.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Химийн ба физикийн үзэгдэл, Үгэн тэгшитгэл, Индикатор ба Коррози
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Онол судлах → 2. Ажлын хуудас (4 түвшин × 8 даалгавар) ажиллах → 3. Нэгдсэн дүнгээ хянах
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 32 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>📖</span>
+        <span>1. Онол</span>
+      </button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span>
+        <span>2. Ажлын хуудас</span>
+      </button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span>
+        <span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ (3 БҮЛЭГ ИНТЕРАКТИВ СИМУЛЯЦИ БА ОНОЛЫН ТАЙЛБАР)        -->
+    <!-- ===================================================================== -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- ОНОЛ 1: ФИЗИКИЙН БА ХИМИЙН ҮЗЭГДЭЛ, 5 ШИНЖ ТЭМДЭГ БА 6 НЭГДЛИЙН НЭРШИЛ / ҮГЭН ТЭГШИТГЭЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Физикийн ба Химийн үзэгдэл, Урвалын 5 шинж тэмдэг (СҮД 7.3.1.1)
+              </h2>
+              <p class="text-xs text-slate-500">Үзэгдэл болон шинж тэмдгийн товч дээр дарж жижиг хэсгийн түвшинд шинэ бодис үүсэх эсэхийг ажиглаарай</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="selectTransitionMode('physical')" id="tbtn-physical" class="trans-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-600 text-white transition">🧊 Физикийн үзэгдэл</button>
+            <button onclick="selectTransitionMode('chemical')" id="tbtn-chemical" class="trans-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">⚗️ Химийн урвал</button>
+            <button onclick="selectTransitionMode('combustion')" id="tbtn-combustion" class="trans-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pink-50 text-pink-800 border border-pink-200 hover:bg-pink-100 transition">🔥 Шатах ба Исэлдэх</button>
+          </div>
+        </div>
+
+        <!-- Химийн урвалын 5 шинж тэмдэг ба Физикийн өөрчлөлтийн 6 товч -->
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+          <div class="text-xs font-extrabold text-slate-700 flex items-center justify-between">
+            <span>🔬 Химийн урвалын 5 шинж тэмдэг ба Физикийн үзэгдэл (Товч дээр дарж жижиг хэсгийн өөрчлөлтийг харах):</span>
+            <span class="text-[11px] font-bold text-sky-700 hidden sm:inline">Шинэ бодис үүснэ / Үүсэхгүй</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            <button onclick="selectTransitionMode('color')" id="tbtn-color"
+              class="trans-btn p-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-left transition">
+              <div class="text-xs font-extrabold text-amber-950">🎨 Өнгө өөрчлөгдөх</div>
+              <div class="text-[10px] font-bold text-amber-700">Зэс харлах, алим борлох</div>
+            </button>
+            <button onclick="selectTransitionMode('gas')" id="tbtn-gas"
+              class="trans-btn p-2.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-left transition">
+              <div class="text-xs font-extrabold text-sky-950">🫧 Хий ялгарах</div>
+              <div class="text-[10px] font-bold text-sky-700">Сод + Хүчил → Хийн бөмбөлөг</div>
+            </button>
+            <button onclick="selectTransitionMode('precipitate')" id="tbtn-precipitate"
+              class="trans-btn p-2.5 rounded-xl border border-orange-300 bg-orange-50 hover:bg-orange-100 text-left transition">
+              <div class="text-xs font-extrabold text-orange-950">🧱 Тунадас буух</div>
+              <div class="text-[10px] font-bold text-orange-700">2 тунгалаг уусмал → Тунадас</div>
+            </button>
+            <button onclick="selectTransitionMode('heat')" id="tbtn-heat"
+              class="trans-btn p-2.5 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-left transition">
+              <div class="text-xs font-extrabold text-rose-950">🔥 Дулаан, гэрэл</div>
+              <div class="text-[10px] font-bold text-rose-700">Мод, магни шатах (+Q)</div>
+            </button>
+            <button onclick="selectTransitionMode('odor')" id="tbtn-odor"
+              class="trans-btn p-2.5 rounded-xl border border-purple-300 bg-purple-50 hover:bg-purple-100 text-left transition">
+              <div class="text-xs font-extrabold text-purple-950">👃 Үнэр гарах</div>
+              <div class="text-[10px] font-bold text-purple-700">Сүү гашлах, хүхэр шатах</div>
+            </button>
+            <button onclick="selectTransitionMode('physmix')" id="tbtn-physmix"
+              class="trans-btn p-2.5 rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 text-left transition">
+              <div class="text-xs font-extrabold text-teal-950">❄️ Физикийн үзэгдэл</div>
+              <div class="text-[10px] font-bold text-teal-700">Мөс хайлах, давс уусах</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Жижиг хэсгийн хөдөлгөөнт дэлгэц + Шинж чанарын тайлбар -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-700">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <canvas id="particle-canvas" width="290" height="175" class="rounded-xl bg-slate-950 border border-slate-700 shadow-inner w-full max-w-[290px]"></canvas>
+            <div id="trans-badge-bar" class="mt-2 text-[11px] font-extrabold text-amber-300 text-center">
+              Физикийн үзэгдэл: Жижиг хэсгийн бүтэц хэвээр, зөвхөн төлөв/хэлбэр өөрчлөгдөнө
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="trans-title" class="text-base sm:text-lg font-extrabold text-sky-300">
+                🧊 Физикийн үзэгдэл (Шинэ бодис үүсэхгүй)
+              </h3>
+              <span id="trans-energy-tag" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-extrabold">
+                Ангилал: Физикийн өөрчлөлт
+              </span>
+            </div>
+            <p id="trans-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Физикийн үзэгдлийн үед бодисын зөвхөн хэлбэр, хэмжээ эсвэл төлөв (хатуу, шингэн, хий) өөрчлөгдөх боловч <b>шинэ бодис үүсдэггүй</b>. Жишээ нь: мөс хайлах, шил хагарах, цаас урах, усанд давс уусах.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
+              <div class="bg-slate-800/90 rounded-xl p-2.5 border border-slate-700">
+                <div class="text-[10px] text-slate-400 font-bold">Шинэ бодис</div>
+                <div id="prop-dist" class="font-extrabold text-sky-300 mt-0.5">Үүсэхгүй</div>
+              </div>
+              <div class="bg-slate-800/90 rounded-xl p-2.5 border border-slate-700">
+                <div class="text-[10px] text-slate-400 font-bold">Атомын холбоо</div>
+                <div id="prop-force" class="font-extrabold text-emerald-300 mt-0.5">Өөрчлөгдөхгүй</div>
+              </div>
+              <div class="bg-slate-800/90 rounded-xl p-2.5 border border-slate-700">
+                <div class="text-[10px] text-slate-400 font-bold">Буцах эсэх</div>
+                <div id="prop-ke" class="font-extrabold text-amber-300 mt-0.5">Ихэвчлэн эргэнэ</div>
+              </div>
+              <div class="bg-slate-800/90 rounded-xl p-2.5 border border-slate-700">
+                <div class="text-[10px] text-slate-400 font-bold">Нийт масс</div>
+                <div class="font-extrabold text-pink-300 mt-0.5">Үргэлж хадгалагдана!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ДООД ХЭСЭГ: 6 АНГИЛЛЫН НЭГДЛИЙН НЭРШИЛ БА ҮГЭН ТЭГШИТГЭЛИЙН ЛАБОРАТОРИ (СҮД 7.3.1.2) -->
+        <div class="pt-3 border-t border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase">
+                📝 Нэгдэл нэрлэх ба Үгэн тэгшитгэлийн лаборатори (СҮД 7.3.1.2)
+              </span>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
+                6 төрлийн нэгдлийн карт дээр дарж нэрлэх дүрэм ба үгэн тэгшитгэлийн загварыг үзнэ үү
+              </h3>
+            </div>
+          </div>
+
+          <!-- 6 нэгдлийн ангиллын карт -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <button onclick="selectSubstance('oxide')" id="sub-btn-oxide"
+              class="sub-card active rounded-2xl border-2 border-slate-200 p-3 text-left transition hover:border-sky-400">
+              <div class="text-base font-extrabold text-slate-900">🫁 Оксид</div>
+              <div class="text-[11px] text-sky-700 font-bold mt-1">+ Хүчилтөрөгч</div>
+              <div class="text-[11px] text-rose-600 font-bold">Жишээ: <b>MgO</b></div>
+            </button>
+            <button onclick="selectSubstance('chloride')" id="sub-btn-chloride"
+              class="sub-card rounded-2xl border-2 border-slate-200 p-3 text-left transition hover:border-sky-400">
+              <div class="text-base font-extrabold text-slate-900">🧂 Хлорид</div>
+              <div class="text-[11px] text-sky-700 font-bold mt-1">+ Хлор / HCl</div>
+              <div class="text-[11px] text-rose-600 font-bold">Жишээ: <b>NaCl, ZnCl₂</b></div>
+            </button>
+            <button onclick="selectSubstance('fluoride')" id="sub-btn-fluoride"
+              class="sub-card rounded-2xl border-2 border-slate-200 p-3 text-left transition hover:border-sky-400">
+              <div class="text-base font-extrabold text-slate-900">⚡ Фторид</div>
+              <div class="text-[11px] text-sky-700 font-bold mt-1">+ Фтор</div>
+              <div class="text-[11px] text-rose-600 font-bold">Жишээ: <b>CaF₂</b></div>
+            </button>
+            <button onclick="selectSubstance('sulfide')" id="sub-btn-sulfide"
+              class="sub-card rounded-2xl border-2 border-slate-200 p-3 text-left transition hover:border-sky-400">
+              <div class="text-base font-extrabold text-slate-900">🟡 Сульфид</div>
+              <div class="text-[11px] text-sky-700 font-bold mt-1">+ Хүхэр</div>
+              <div class="text-[11px] text-rose-600 font-bold">Жишээ: <b>FeS</b></div>
+            </button>
+            <button onclick="selectSubstance('hydroxide')" id="sub-btn-hydroxide"
+              class="sub-card rounded-2xl border-2 border-slate-200 p-3 text-left transition hover:border-sky-400">
+              <div class="text-base font-extrabold text-slate-900">💧 Гидроксид</div>
+              <div class="text-[11px] text-sky-700 font-bold mt-1">+ Гидроксил (-OH)</div>
+              <div class="text-[11px] text-rose-600 font-bold">Жишээ: <b>Cu(OH)₂</b></div>
+            </button>
+            <button onclick="selectSubstance('sulfate')" id="sub-btn-sulfate"
+              class="sub-card rounded-2xl border-2 border-slate-200 p-3 text-left transition hover:border-sky-400">
+              <div class="text-base font-extrabold text-slate-900">🔋 Сульфат</div>
+              <div class="text-[11px] text-purple-700 font-bold mt-1">+ Хүхрийн хүчил</div>
+              <div class="text-[11px] text-rose-600 font-bold">Жишээ: <b>MgSO₄</b></div>
+            </button>
+          </div>
+
+          <!-- Сонгосон урвалын анимаци ба үгэн тэгшитгэлийн тайлбар -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <canvas id="sub-canvas" width="290" height="170" class="rounded-xl bg-slate-950 border border-slate-700 shadow-inner w-full max-w-[290px]"></canvas>
+              <div class="flex items-center gap-2 mt-2.5 w-full max-w-[290px]">
+                <button onclick="toggleSubPlay()" id="sub-play-btn"
+                  class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition shrink-0">
+                  ⏸ Зогсоох
+                </button>
+                <button onclick="restartSubHeat()"
+                  class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition shrink-0">
+                  🔄 Урвал давтах
+                </button>
+                <span id="sub-temp-readout" class="ml-auto text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                  Урвал: 0%
+                </span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 id="sub-title" class="text-sm sm:text-base font-extrabold text-slate-900">
+                  🫁 Оксид үүсэх урвал (Элемент + Хүчилтөрөгч → Элементийн оксид)
+                </h4>
+                <span id="sub-state-pill" class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">
+                  Төгсгөл: -ийн оксид
+                </span>
+              </div>
+
+              <!-- Урвалын явц гулсуур -->
+              <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1.5">
+                <div class="flex justify-between text-xs font-bold text-slate-600">
+                  <span>⚗️ Урвалын явцыг гараар удирдаж харах:</span>
+                  <span id="sub-range-label" class="text-sky-700 font-extrabold">Эх бодис → Бүтээгдэхүүн</span>
+                </div>
+                <input type="range" id="sub-temp-slider" min="0" max="100" value="0"
+                  oninput="manualSubTemp(this.value)"
+                  class="w-full accent-sky-600 cursor-pointer" />
+                <div class="flex justify-between text-[11px] font-bold text-slate-500">
+                  <span id="sub-mark-min">0% (Эх бодис)</span>
+                  <span id="sub-mark-mp" class="text-sky-700">Мөргөлдөх (50%)</span>
+                  <span id="sub-mark-bp" class="text-rose-600">Шинэ бодис (100%)</span>
+                </div>
+              </div>
+
+              <div id="sub-equation-box" class="bg-slate-900 text-amber-300 font-extrabold text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border border-slate-700">
+                Магни + Хүчилтөрөгч → Магнийн оксид
+              </div>
+
+              <p id="sub-explain" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Аливаа элемент хүчилтөрөгчтэй нэгдэхэд <b>оксид</b> үүснэ. Нэрлэхдээ: <i>Элементийн нэр (-ийн/-ын) + оксид</i> гэж нэрлэнэ. Жишээ нь: Төмөр → Төмрийн оксид, Нүүрстөрөгч → Нүүрстөрөгчийн диоксид.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ОНОЛ 2: ИНДИКАТОР БА УУСМАЛЫН ОРЧНЫ ӨӨРЧЛӨЛТИЙН ВИРТУАЛ ЛАБОРАТОРИ (СҮД 7.3.1.3) -->
+      <div id="gas-safety-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5 transition">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Индикатор ба Уусмалын орчны өөрчлөлтийн виртуал лаборатори (СҮД 7.3.1.3)
+              </h2>
+              <p class="text-xs text-slate-500">Индикатор сонгож, уусмалд хүчил эсвэл шүлт дусаан орчин өөрчлөгдөхийг өнгөөр нь нотолж туршаарай</p>
+            </div>
+          </div>
+          <button onclick="resetGasChamber()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition shrink-0">
+            🔄 Саармаг уусмал болгох (pH = 7)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Виртуал индикаторын стакан -->
+          <div class="lg:col-span-5 flex flex-col items-center bg-slate-900 rounded-2xl p-4 border border-slate-700">
+            <canvas id="gas-canvas" width="280" height="190" class="rounded-xl bg-slate-950 border border-slate-700 w-full max-w-[280px]"></canvas>
+            <div class="w-full max-w-[280px] mt-3 space-y-2.5">
+              <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="selectIndicatorType('litmus')" id="ind-btn-litmus"
+                  class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-sky-600 text-white transition">Лакмус</button>
+                <button onclick="selectIndicatorType('phenol')" id="ind-btn-phenol"
+                  class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Фенолфталеин</button>
+                <button onclick="selectIndicatorType('methyl')" id="ind-btn-methyl"
+                  class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Метил улбар</button>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-extrabold text-amber-300 mb-1">
+                  <span>🧪 Уусмалын орчин (pH):</span>
+                  <span id="gas-temp-val">pH = 7 (Саармаг)</span>
+                </div>
+                <input type="range" id="gas-temp-slider" min="1" max="14" value="7" oninput="updateGasControls()"
+                  class="w-full accent-amber-500 cursor-pointer" />
+                <div class="flex justify-between text-[10px] font-bold text-slate-400 mt-0.5">
+                  <span>1 (Хүчтэй хүчил)</span>
+                  <span>7 (Саармаг)</span>
+                  <span>14 (Хүчтэй шүлт)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Онолын тайлбар ба Индикаторын өнгөний хүснэгт -->
+          <div class="lg:col-span-7 space-y-3.5">
+            <div id="gas-status-box" class="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="gas-status-title" class="text-sm font-extrabold text-emerald-950">💧 Саармаг орчин (pH = 7)</span>
+                <span id="gas-collision-rate" class="px-2.5 py-0.5 rounded-lg bg-purple-200 text-purple-950 text-xs font-extrabold">Өнгө: Нил ягаан</span>
+              </div>
+              <p id="gas-status-desc" class="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+                Саармаг уусмалд (цэвэр ус, давсны уусмал) лакмус <b>нил ягаан</b> өнгөтэй байна. Хүчил эсвэл шүлт нэмж гулсуурыг хөдөлгөн өнгө хэрхэн хувирахыг ажиглаарай!
+              </p>
+            </div>
+
+            <!-- 3 индикаторын нэгдсэн лавлах хүснэгт -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+              <div class="font-extrabold text-slate-900 text-xs sm:text-sm">
+                📊 Түгээмэл 3 индикаторын өнгөний өөрчлөлтийн лавлах
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-slate-900 text-white">
+                      <th class="p-2 rounded-tl-lg">Индикатор</th>
+                      <th class="p-2">Хүчиллэг (pH &lt; 7)</th>
+                      <th class="p-2">Саармаг (pH = 7)</th>
+                      <th class="p-2 rounded-tr-lg">Шүлтлэг (pH &gt; 7)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white font-semibold">
+                    <tr>
+                      <td class="p-2 font-extrabold text-slate-900">Лакмус</td>
+                      <td class="p-2 text-rose-600 font-extrabold">Улаан</td>
+                      <td class="p-2 text-purple-700">Нил ягаан</td>
+                      <td class="p-2 text-sky-600 font-extrabold">Хөх (Цэнхэр)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-extrabold text-slate-900">Фенолфталеин</td>
+                      <td class="p-2 text-slate-500">Өнгөгүй</td>
+                      <td class="p-2 text-slate-500">Өнгөгүй</td>
+                      <td class="p-2 text-pink-600 font-extrabold">Бөөрөлзгөнийн ягаан</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 font-extrabold text-slate-900">Метил улбар шар</td>
+                      <td class="p-2 text-rose-600 font-extrabold">Улаан / Ягаан</td>
+                      <td class="p-2 text-orange-600">Улбар шар</td>
+                      <td class="p-2 text-amber-500 font-extrabold">Шар</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-[11px] font-bold text-slate-700 bg-amber-50 border border-amber-200 rounded-lg p-2">
+                💡 <b>Саармагжих урвал:</b> Хүчил + Шүлт → Давс + Ус (Жишээ: Давсны хүчил + Натрийн гидроксид → Натрийн хлорид + Ус). Урвал дуусахад уусмал саармагжиж индикатор анхны саармаг өнгөндөө орно.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ОНОЛ 3: ТӨМӨР ЗЭВРЭХ НӨХЦӨЛ БА КОРРОЗИОС ХАМГААЛАХ АРГУУД (СҮД 7.3.2.1, 7.3.2.2) -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Төмөр эдлэл зэврэх нөхцөл ба Коррозиос хамгаалах арга зам (СҮД 7.3.2.1, 7.3.2.2)
+              </h2>
+              <p class="text-xs text-slate-500">Төмөр зэврэхэд УС ба ХҮЧИЛТӨРӨГЧ хоёулаа зэрэг шаардлагатайг туршилтаар харьцуулан судлаарай</p>
+            </div>
+          </div>
+          <button onclick="restartDiffusionSim()"
+            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">
+            🔄 Туршилтыг дахин ажиглах
+          </button>
+        </div>
+
+        <!-- Интерактив коррозийн харьцуулалт (3 туршилтын горим) -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-800">🔬 Туршилтын хос хуруу шил сонгох:</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setDiffMode('water_air')" id="dbtn-water_air"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white transition">
+                1. Ус + Агаар vs Агааргүй ус
+              </button>
+              <button onclick="setDiffMode('dry_salt')" id="dbtn-dry_salt"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+                2. Давстай ус vs Хуурай агаар
+              </button>
+              <button onclick="setDiffMode('protect')" id="dbtn-protect"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+                3. Хамгаалалтгүй vs Будсан/Цайрдсан
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-900 rounded-2xl p-3.5 border border-slate-700 text-center space-y-2">
+              <div id="diff-left-label" class="text-xs font-extrabold text-rose-300">А. Энгийн ус + Агаар (Ус ба O₂ хоёулаа бий)</div>
+              <canvas id="diff-canvas-left" width="280" height="130" class="rounded-xl bg-slate-950 border border-slate-800 mx-auto w-full max-w-[280px]"></canvas>
+              <div id="diff-left-sub" class="text-[11px] text-amber-300 font-semibold">⚠️ Төмөр хадаас улаан хүрэн зэвэнд (Fe₂O₃·xH₂O) идэгдэнэ</div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3.5 border border-slate-700 text-center space-y-2">
+              <div id="diff-right-label" class="text-xs font-extrabold text-emerald-300">Б. Буцалгасан ус + Тосон давхарга (Агааргүй)</div>
+              <canvas id="diff-canvas-right" width="280" height="130" class="rounded-xl bg-slate-950 border border-slate-800 mx-auto w-full max-w-[280px]"></canvas>
+              <div id="diff-right-sub" class="text-[11px] text-emerald-300 font-semibold">✅ Хүчилтөрөгч байхгүй тул хадаас огт зэврэхгүй</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Зэврэлт ба хамгаалах 3 арга -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-rose-950">1️⃣ Зэврэх 2 зайлшгүй нөхцөл</div>
+            <p class="text-slate-700 leading-relaxed">
+              Төмөр зэврэхэд <b>УС (чийг)</b> ба <b>ХҮЧИЛТӨРӨГЧ (агаар)</b> хоёулаа зэрэг шаардлагатай. Давс ба хүчиллэг бороо зэврэлтийг хурдасгана.<br>
+              <b>Тэгшитгэл:</b> Төмөр + Хүчилтөрөгч + Ус → Төмрийн оксид (Зэв)
+            </p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-amber-950">2️⃣ Будах, Тослох, Бүрэх (Хаалт)</div>
+            <p class="text-slate-700 leading-relaxed">
+              Төмрийн гадаргууг ус ба агаараас тусгаарлахын тулд:<br>
+              • <b>Будах:</b> Гүүр, хашаа, машины их бие.<br>
+              • <b>Тослох:</b> Унадаг дугуйн гинж, хөдөлгүүрийн эд анги (үрэлт багасгах давхар ашигтай).
+            </p>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-sky-950">3️⃣ Цайрдах ба Зэвэрдэггүй ган</div>
+            <p class="text-slate-700 leading-relaxed">
+              • <b>Цайрдах (Гальванизаци):</b> Дээврийн төмөр, хувинг цайраар бүрэх (зурагдсан ч цайр нь түрүүлж исэлдэж төмрийг хамгаална).<br>
+              • <b>Зэвэрдэггүй ган:</b> Хром, никельтэй хайлш (гал тогооны халбага, мэс заслын багаж).
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end">
+          <button onclick="switchMainTab('worksheet')"
+            class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Онолтой бүрэн танилцлаа → Ажлын хуудас (I–IV түвшин × 8 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2-Р ХЭСЭГ: АЖЛЫН ХУУДАС (4 ТҮВШИН × 8 ДААЛГАВАР) -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Шинж тэмдэг ба Нэршил</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 8 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Ангилал ба Тэгшитгэл</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 8 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Хүчил, Давс ба Индикатор</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 8 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Шатах, Бичвэр ба Коррози</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 8 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 8 ДААЛГАВАР
+              </span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 8</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 8 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг Google Sheets рүү илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 32</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 32</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Түвшин тус бүрийн сүүлийн шинэчилсэн оноо
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            32 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  // =========================================================================
+  // 7-Р АНГИ: 2.2.3. ҮНЭЛГЭЭНИЙ НЭГЖ 3. МАТЕРИАЛЫН ӨӨРЧЛӨЛТ (4 ТҮВШИН × 8)
+  // =========================================================================
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Шинж тэмдэг ба Нэршил",
+      title: "Химийн/физикийн үзэгдлийн шинж тэмдэг ба Хоёртын нэгдлийн нэршил",
+      criteria: "Шалгуур (7.3.1.1-I, 7.3.1.2-I): Химийн болон физикийн үзэгдлийн үед илэрч буй шинж тэмдэг (өнгө, үнэр, хий, дулаан, тунадас)-ийг тоочих; элементийн хүчилтөрөгч, хлор, фтор, хүхэр зэрэг элементтэй үүсгэсэн нэгдлийг нэрлэх.",
+      questions: [
+        {
+          id: "I_1",
+          type: "mcq",
+          text: "1. [Сонгох] Доорх X, Y, Z гурван хуруу шилэнд явагдаж буй өөрчлөлтүүдээс химийн урвал явагдсаныг илтгэх шинж тэмдгүүдийн зөв бүлгийг олно уу.",
+          svg: `<svg viewBox="0 0 380 105" class="w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="35" y="22" width="56" height="68" rx="8" fill="rgba(56,189,248,0.18)" stroke="#94a3b8" stroke-width="2"/>
+                  <circle cx="55" cy="65" r="3" fill="#38bdf8"/><circle cx="68" cy="52" r="3.5" fill="#38bdf8"/><circle cx="60" cy="38" r="4" fill="#38bdf8"/>
+                  <text x="63" y="15" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">X: Хий ялгарах</text>
+
+                  <rect x="162" y="22" width="56" height="68" rx="8" fill="rgba(16,185,129,0.18)" stroke="#94a3b8" stroke-width="2"/>
+                  <rect x="164" y="72" width="52" height="16" rx="4" fill="#f59e0b"/>
+                  <text x="190" y="15" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">Y: Тунадас буух</text>
+
+                  <rect x="289" y="22" width="56" height="68" rx="8" fill="rgba(244,114,182,0.35)" stroke="#f472b6" stroke-width="2"/>
+                  <text x="317" y="15" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="bold">Z: Өнгө хувирах</text>
+                </svg>`,
+          options: [
+            "Өнгө өөрчлөгдөх, үнэр гарах, хий ялгарах, дулаан/гэрэл ялгарах, тунадас буух",
+            "Зөвхөн хэлбэр өөрчлөгдөх, цаас урагдах, мөс хайлах",
+            "Зөвхөн усанд давс уусах ба ус буцалж уур болох",
+            "Савны хэмжээ томрох ба хатуу биеийг нунтаглах"
+          ],
+          correct: 0,
+          explain: "Химийн урвал явагдсаныг илтгэх 5 үндсэн гадаад шинж тэмдэг нь: өнгө өөрчлөгдөх, үнэр гарах, хий ялгарах, дулаан/гэрэл ялгарах (эсвэл шингээгдэх), тунадас буух юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Химийн урвалын 5 шинж тэмдэг",
+            content: "Химийн урвал явагдаж шинэ бодис үүссэнийг дараах <b>5 шинж тэмдгээр</b> таньдаг:<br>1. <b>Өнгө өөрчлөгдөх</b><br>2. <b>Үнэр гарах</b><br>3. <b>Хийн бөмбөлөг ялгарах</b><br>4. <b>Дулаан, гэрэл ялгарах (эсвэл хөрөх)</b><br>5. <b>Уусдаггүй тунадас буух</b>"
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Уусмал дотор хийн бөмбөлөг ялгарах нь юуны шинж тэмдэг вэ?", options: ["Химийн урвалын шинж тэмдэг", "Зөвхөн хэлбэр өөрчлөгдөх"], correct: 0, explain: "Хий ялгарах нь химийн урвалын 5 шинж тэмдгийн нэг." },
+            { type: "mcq", text: "Нөхөх 2: Хоёр тунгалаг шингэнийг холиход ёроолд хатуу үртэс буухыг юу гэх вэ?", options: ["Тунадас буух", "Уурших"], correct: 0, explain: "Уусдаггүй хатуу бодис үүсэхийг тунадас буух гэнэ." },
+            { type: "mcq", text: "Нөхөх 3: Аль нь химийн урвалын шинж тэмдэг БИШ вэ?", options: ["Шилэн аяга хагарах", "Өнгө ба үнэр өөрчлөгдөх"], correct: 0, explain: "Аяга хагарах нь хэлбэр өөрчлөгдөх физикийн үзэгдэл." },
+            { type: "mcq", text: "Нөхөх 4: Магни шатахад хурц цагаан гэрэл, дулаан ялгарах нь ямар шинж вэ?", options: ["Дулаан ба гэрэл ялгарах шинж тэмдэг", "Тунадас буух"], correct: 0, explain: "Энерги дулаан ба гэрэл хэлбэрээр ялгарна." }
+          ]
+        },
+        {
+          id: "I_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Элементийн хүчилтөрөгч, хлор, фтор, хүхэртэй үүсгэх хоёртын нэгдлүүдийг зөв нэршилтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Кальци + Хүчилтөрөгч (CaO)", right: "Кальцийн оксид" },
+            { left: "Натри + Хлор (NaCl)", right: "Натрийн хлорид" },
+            { left: "Магни + Фтор (MgF₂)", right: "Магнийн фторид" },
+            { left: "Төмөр + Хүхэр (FeS)", right: "Төмрийн сульфид" }
+          ],
+          explain: "Хоёр элементээс тогтох нэгдлийг нэрлэхдээ эхний элементийн нэр дээр хоёр дахь элементийн латин язгуур + '-ид' төгсгөл залгана: оксид, хлорид, фторид, сульфид.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Оксид, Хлорид, Фторид, Сульфид нэрлэх дүрэм",
+            content: "• <b>Хүчилтөрөгчтэй</b> нэгдэл → <b>... оксид</b> (Кальцийн оксид)<br>• <b>Хлортой</b> нэгдэл → <b>... хлорид</b> (Натрийн хлорид)<br>• <b>Фтортой</b> нэгдэл → <b>... фторид</b> (Магнийн фторид)<br>• <b>Хүхэртэй</b> нэгдэл → <b>... сульфид</b> (Төмрийн сульфид)"
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Магни ба хүчилтөрөгчийн үүсгэх нэгдлийг юу гэж нэрлэх вэ?", options: ["Магнийн оксид", "Магнийн сульфид"], correct: 0, explain: "Хүчилтөрөгчийн нэгдлийг оксид гэнэ." },
+            { type: "mcq", text: "Нөхөх 2: Кали ба хлорын үүсгэх нэгдлийг юу гэж нэрлэх вэ?", options: ["Калийн хлорид", "Калийн фторид"], correct: 0, explain: "Хлорын нэгдлийг хлорид гэнэ." },
+            { type: "mcq", text: "Нөхөх 3: Цайр ба хүхрийн үүсгэх нэгдлийг юу гэж нэрлэх вэ?", options: ["Цайрын сульфид", "Цайрын оксид"], correct: 0, explain: "Хүхрийн хоёртын нэгдлийг сульфид гэнэ." },
+            { type: "mcq", text: "Нөхөх 4: Натри ба фторын үүсгэх нэгдлийг юу гэж нэрлэх вэ?", options: ["Натрийн фторид", "Натрийн хлорид"], correct: 0, explain: "Фторын нэгдлийг фторид гэнэ." }
+          ]
+        },
+        {
+          id: "I_3",
+          type: "fill",
+          text: "3. [Нөхөх] Хуруу шилтэй хүнсний сод (натрийн гидрокарбонат) дээр цууны хүчил дусаах туршилтын ажиглалтыг зөв үгээр нөхнө үү.",
+          svg: `<svg viewBox="0 0 340 100" class="w-full max-w-sm mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="145" y="18" width="50" height="72" rx="12" fill="rgba(56,189,248,0.18)" stroke="#cbd5e1" stroke-width="2"/>
+                  <rect x="147" y="74" width="46" height="14" rx="6" fill="#f8fafc"/>
+                  <circle cx="160" cy="60" r="3" fill="#38bdf8"/><circle cx="175" cy="48" r="4" fill="#38bdf8"/><circle cx="165" cy="34" r="4.5" fill="#38bdf8"/><circle cx="180" cy="25" r="3.5" fill="#38bdf8"/>
+                  <text x="68" y="55" fill="#7dd3fc" font-size="9.5" font-weight="bold">Хөөсрөн хий ялгарна</text>
+                  <text x="268" y="55" fill="#fbbf24" font-size="9.5" font-weight="bold">Шинэ бодис (CO₂)</text>
+                </svg>`,
+          segments: [
+            "Цагаан өнгийн сод дээр цууны хүчил нэмэхэд хөөсрөн ",
+            { blankId: 0, options: ["хийн бөмбөлөг", "мөсөн талст", "төмрийн үртэс"], correct: "хийн бөмбөлөг" },
+            " эрчимтэй ялгарч, хуруу шилний хананд хүрэхэд бага зэрэг ",
+            { blankId: 1, options: ["хүйтэн (температур өөрчлөгдөнө)", "хатуу төмөр", "гэрэлтэгч"], correct: "хүйтэн (температур өөрчлөгдөнө)" },
+            " болно. Энэ нь ",
+            { blankId: 2, options: ["химийн урвал", "физикийн үзэгдэл", "хайлах үзэгдэл"], correct: "химийн урвал" },
+            " явагдсаныг батална."
+          ],
+          explain: "Сод ба цууны хүчил урвалд ороход нүүрсхүчлийн хий (CO₂) ялгарч, орчноос дулаан шингээн хөрөх тул химийн үзэгдэл юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Сод + Цууны хүчлийн урвал",
+            content: "Сод ба хүчил харилцан үйлчлэхэд <b>хийн бөмбөлөг (CO₂)</b> ялгарч, температур өөрчлөгддөг тул энэ нь <b>химийн урвал</b> юм."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Сод ба цууны хүчил холиход ямар хий ялгардаг вэ?", options: ["Нүүрсхүчлийн хий (CO₂)", "Хүчилтөрөгч"], correct: 0, explain: "Хөөсрөн ялгарч буй хий нь нүүрсхүчлийн хий юм." },
+            { type: "mcq", text: "Нөхөх 2: Шинэ бодис үүссэн тул энэ нь ямар үзэгдэл вэ?", options: ["Химийн үзэгдэл (урвал)", "Физикийн үзэгдэл"], correct: 0, explain: "Шинэ бодис үүссэн тул химийн урвал." },
+            { type: "mcq", text: "Нөхөх 3: Урвалын үед дулаан ялгарах эсвэл шингээгдэх нь химийн урвалын шинж мөн үү?", options: ["Тийм, температурын өөрчлөлт нь химийн урвалын шинж", "Үгүй"], correct: 0, explain: "Температур өөрчлөгдөх нь урвалын чухал шинж тэмдэг." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв усанд зөвхөн давс уусгавал хий ялгарах уу?", options: ["Үгүй, давс уусах нь физикийн үзэгдэл", "Тийм"], correct: 0, explain: "Давс уусах үед шинэ бодис үүсэхгүй." }
+          ]
+        },
+        {
+          id: "I_4",
+          type: "mcq",
+          text: "4. [Сонгох] Зэсийн оксид (CuO), Хөнгөн цагааны хлорид (AlCl₃), Кальцийн фторид (CaF₂), Цайрын сульфид (ZnS) гэсэн 4 нэгдлийн нэршлийн төгсгөлүүд аль мөрөнд зөв дарааллаар байна вэ?",
+          options: [
+            "оксид, хлорид, фторид, сульфид",
+            "сульфид, оксид, хлорид, фторид",
+            "гидроксид, сульфат, карбонат, нитрат",
+            "хлорид, фторид, сульфид, оксид"
+          ],
+          correct: 0,
+          explain: "O → оксид, Cl → хлорид, F → фторид, S → сульфид гэж зөв дарааллаар нэрлэгдэнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: 4 элементийн хоёртын нэгдлийн төгсгөл",
+            content: "• <b>O</b> (Хүчилтөрөгч) → <b>оксид</b><br>• <b>Cl</b> (Хлор) → <b>хлорид</b><br>• <b>F</b> (Фтор) → <b>фторид</b><br>• <b>S</b> (Хүхэр) → <b>сульфид</b>"
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Зэсийн хүчилтөрөгчтэй үүсгэсэн нэгдлийг юу гэх вэ?", options: ["Зэсийн оксид", "Зэсийн сульфид"], correct: 0, explain: "Хүчилтөрөгчийн нэгдэл тул зэсийн оксид." },
+            { type: "mcq", text: "Нөхөх 2: Хөнгөн цагааны хлортой үүсгэсэн нэгдлийг юу гэх вэ?", options: ["Хөнгөн цагааны хлорид", "Хөнгөн цагааны фторид"], correct: 0, explain: "Хлорын нэгдэл тул хлорид." },
+            { type: "mcq", text: "Нөхөх 3: Кальцийн фтортой үүсгэсэн нэгдлийг юу гэх вэ?", options: ["Кальцийн фторид", "Кальцийн оксид"], correct: 0, explain: "Фторын нэгдэл тул фторид." },
+            { type: "mcq", text: "Нөхөх 4: Цайрын хүхэртэй үүсгэсэн нэгдлийг юу гэх вэ?", options: ["Цайрын сульфид", "Цайрын хлорид"], correct: 0, explain: "Хүхрийн нэгдэл тул сульфид." }
+          ]
+        },
+        {
+          id: "I_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Ахуй ба лабораторийн 4 үзэгдлийг илэрч буй гол шинж тэмдэгтэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Улаан зэс утсыг галын дөлөнд барихад хар болох", right: "Өнгө өөрчлөгдөх (Зэсийн оксид үүссэн)" },
+            { left: "Шинэ сүүг дулаан газар хонуулахад исгэлэн болох", right: "Үнэр ба амт өөрчлөгдөх" },
+            { left: "Цайрын үртсэн дээр давсны хүчил хийхэд хөөсрөх", right: "Хий (устөрөгч) ялгарах" },
+            { left: "Зууханд нүүрс шатахад өрөө дулаацаж гэрэлтэх", right: "Дулаан ба гэрэл ялгарах" }
+          ],
+          explain: "Үзэгдэл бүрд ямар шинж тэмдэг ажиглагдаж байгааг таних нь химийн урвалыг тодорхойлох эхний алхам юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Үзэгдэл ба Шинж тэмдгийг холбох",
+            content: "• Зэс харлах → <b>Өнгө өөрчлөгдөх</b>.<br>• Сүү гашлах → <b>Үнэр гарах</b>.<br>• Металл + Хүчил → <b>Хий ялгарах</b>.<br>• Нүүрс шатах → <b>Дулаан, гэрэл ялгарах</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Зэс утсыг халаахад гадаргуу нь хар болдог нь ямар шинж тэмдэг вэ?", options: ["Өнгө өөрчлөгдөх", "Хий ялгарах"], correct: 0, explain: "Улаан хүрэн зэс хар өнгийн зэсийн оксид болдог." },
+            { type: "mcq", text: "Нөхөх 2: Нүүрс шатахад ямар шинж тэмдэг илэрдэг вэ?", options: ["Дулаан ба гэрэл ялгарах", "Тунадас буух"], correct: 0, explain: "Шатах урвал дулаан, гэрэл ялгаруулна." },
+            { type: "mcq", text: "Нөхөх 3: Цайр дээр хүчил хийхэд ямар шинж тэмдэг ажиглагдах вэ?", options: ["Хийн бөмбөлөг ялгарах", "Хөлдөх"], correct: 0, explain: "Устөрөгчийн хийн бөмбөлөг ялгарна." },
+            { type: "mcq", text: "Нөхөх 4: Хүнс муудах, сүү гашлахад ямар шинж тэмдэг мэдрэгдэх вэ?", options: ["Эвгүй эсвэл исгэлэн үнэр гарах", "Гэрэл гарах"], correct: 0, explain: "Шинэ бодис үүссэнээр үнэр гарна." }
+          ]
+        },
+        {
+          id: "I_6",
+          type: "fill",
+          text: "6. [Нөхөх] Индикатор ба түүний үүргийн тухай тодорхойлолтыг зөв үгээр нөхнө үү.",
+          segments: [
+            "Уусмалын хүчиллэг, саармаг, шүлтлэг орчноос хамааран өөрийн ",
+            { blankId: 0, options: ["өнгийг", "массыг", "эзлэхүүнийг"], correct: "өнгийг" },
+            " хувиргадаг бодисыг ",
+            { blankId: 1, options: ["индикатор", "катализатор", "оксид"], correct: "индикатор" },
+            " гэнэ. Түгээмэл хэрэглэдэг индикаторт ",
+            { blankId: 2, options: ["лакмус ба фенолфталеин", "давс ба элс", "төмөр ба зэс"], correct: "лакмус ба фенолфталеин" },
+            " орно."
+          ],
+          explain: "Индикатор (илрүүлэгч) нь уусмалын орчноос хамаарч өнгөө өөрчилдөг тусгай бодис юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Индикатор гэж юу вэ?",
+            content: "Уусмалын хүчиллэг эсвэл шүлтлэг орчноос хамаарч <b>өнгөө өөрчилдөг</b> бодисыг <b>индикатор</b> гэнэ (лакмус, фенолфталеин, метил улбар шар, улаан байцааны шүүс)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Индикатор уусмалын орчноос хамаарч юугаа өөрчилдөг вэ?", options: ["Өнгөө өөрчилдөг", "Жингээ өөрчилдөг"], correct: 0, explain: "Индикатор өнгөөрөө орчныг заана." },
+            { type: "mcq", text: "Нөхөх 2: Аль нь химийн индикатор вэ?", options: ["Лакмус", "Хоолны давс"], correct: 0, explain: "Лакмус бол түгээмэл индикатор." },
+            { type: "mcq", text: "Нөхөх 3: Фенолфталеин ямар бодис вэ?", options: ["Индикатор", "Металл"], correct: 0, explain: "Фенолфталеин шүлтлэг орчинд ягаан өнгө өгдөг индикатор." },
+            { type: "mcq", text: "Нөхөх 4: Индикаторыг юунд ашигладаг вэ?", options: ["Уусмал хүчиллэг, саармаг, шүлтлэг эсэхийг танихад", "Ус буцалгахад"], correct: 0, explain: "Уусмалын орчныг тодорхойлоход хэрэглэнэ." }
+          ]
+        },
+        {
+          id: "I_7",
+          type: "mcq",
+          text: "7. [Сонгох] Төмөр эдлэл зэврэхэд зайлшгүй шаардлагатай ХОЁР хүчин зүйл аль нь вэ?",
+          svg: `<svg viewBox="0 0 340 80" class="w-full max-w-sm mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="30" y="25" width="75" height="34" rx="6" fill="#334155" stroke="#94a3b8"/><text x="67" y="46" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Төмөр</text>
+                  <text x="120" y="47" fill="#fbbf24" font-size="14" font-weight="bold">+</text>
+                  <rect x="135" y="25" width="85" height="34" rx="6" fill="#0369a1" stroke="#38bdf8"/><text x="177" y="46" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">? + ?</text>
+                  <text x="235" y="47" fill="#fbbf24" font-size="14" font-weight="bold">→</text>
+                  <rect x="252" y="25" width="65" height="34" rx="6" fill="#9a3412" stroke="#fb923c"/><text x="284" y="46" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Зэв</text>
+                </svg>`,
+          options: [
+            "Ус (чийг) ба Хүчилтөрөгч (агаар)",
+            "Зөвхөн хуурай агаар ба гэрэл",
+            "Зөвхөн тос ба будаг",
+            "Азот ба нүүрсхүчлийн хий"
+          ],
+          correct: 0,
+          explain: "Төмөр зэврэх буюу коррозид ороход ус (чийг) ба хүчилтөрөгч (агаар) хоёулаа зэрэг байх шаардлагатай.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Төмөр зэврэх 2 нөхцөл",
+            content: "Төмөр зэврэхэд <b>Ус (чийг)</b> ба <b>Хүчилтөрөгч (агаар)</b> хоёулаа зэрэг хэрэгтэй. Аль нэг нь байхгүй бол төмөр зэврэхгүй."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Хуурай цөлд төмөр эдлэл яагаад маш удаан зэвэрдэг вэ?", options: ["Ус (чийг) дутагдалтай тул", "Хүчилтөрөгч байхгүй тул"], correct: 0, explain: "Ус чийггүй хуурай орчинд төмөр зэврэхгүй." },
+            { type: "mcq", text: "Нөхөх 2: Хүчилтөрөгчийг нь зайлуулж буцалгасан усанд хадаас хийгээд дээр нь тос асгавал зэврэх үү?", options: ["Үгүй, хүчилтөрөгч байхгүй тул зэврэхгүй", "Тийм, хурдан зэвэрнэ"], correct: 0, explain: "Ус байсан ч хүчилтөрөгчгүй бол зэврэхгүй." },
+            { type: "mcq", text: "Нөхөх 3: Төмрийн зэв ямар өнгөтэй байдаг вэ?", options: ["Улаан хүрэн / улбар хүрэн", "Цагаан мөнгөлөг"], correct: 0, explain: "Зэв нь сэвсгэр улаан хүрэн өнгөтэй." },
+            { type: "mcq", text: "Нөхөх 4: Зэврэх үзэгдэл нь физикийн үү, химийн өөрчлөлт үү?", options: ["Химийн өөрчлөлт (шинэ бодис болох зэв үүссэн)", "Физикийн өөрчлөлт"], correct: 0, explain: "Төмрөөс өөр шинж чанартай шинэ бодис үүссэн тул химийн урвал." }
+          ]
+        },
+        {
+          id: "I_8",
+          type: "match",
+          text: "8. [Харгалзуулах] Дараах 4 элементийн нэгдлийн томьёог зөв нэртэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Хөнгөн цагааны оксид (Al₂O₃)", right: "Хөнгөн цагаан ба хүчилтөрөгчийн нэгдэл" },
+            { left: "Зэсийн хлорид (CuCl₂)", right: "Зэс ба хлорын нэгдэл" },
+            { left: "Натрийн фторид (NaF)", right: "Натри ба фторын нэгдэл (шүдний оонд ордог)" },
+            { left: "Мөнгөний сульфид (Ag₂S)", right: "Мөнгө ба хүхрийн нэгдэл (мөнгөн эдлэл харлах)" }
+          ],
+          explain: "Мөнгөн аяга, ээмэг агаар дахь хүхэрт нэгдэлтэй урвалд орж хар өнгийн мөнгөний сульфид (Ag₂S) үүсгэдэг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Ахуй дахь хоёртын нэгдлүүд",
+            content: "• Шүдний оонд шүдний паалан бэхжүүлэхээр <b>натрийн фторид</b> ордог.<br>• Мөнгөн эдлэл харлах нь гадаргуу дээр <b>мөнгөний сульфид</b> үүссэнтэй холбоотой."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Мөнгөн аяга харлахад гадаргуу дээр нь ямар нэгдэл үүсдэг вэ?", options: ["Мөнгөний сульфид", "Мөнгөний фторид"], correct: 0, explain: "Мөнгө хүхэртэй нэгдэж хар өнгийн сульфид үүсгэнэ." },
+            { type: "mcq", text: "Нөхөх 2: Шүдний оонд ордог фторын нэгдлийг юу гэх вэ?", options: ["Натрийн фторид", "Натрийн оксид"], correct: 0, explain: "Натрийн фторид шүд хорхойтохоос сэргийлдэг." },
+            { type: "mcq", text: "Нөхөх 3: Хөнгөн цагаан ба хүчилтөрөгчийн нэгдлийг юу гэх вэ?", options: ["Хөнгөн цагааны оксид", "Хөнгөн цагааны хлорид"], correct: 0, explain: "Хүчилтөрөгчийн нэгдэл тул оксид." },
+            { type: "mcq", text: "Нөхөх 4: Зэс ба хлорын нэгдлийг юу гэх вэ?", options: ["Зэсийн хлорид", "Зэсийн сульфид"], correct: 0, explain: "Хлорын нэгдэл тул хлорид." }
+          ]
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Ангилал ба Тэгшитгэл",
+      title: "Физик/химийн үзэгдлийн ангилал ба Нийлмэл нэгдэл, Үгэн тэгшитгэл",
+      criteria: "Шалгуур (7.3.1.1-II, 7.3.1.2-II): Химийн болон физикийн үзэгдлийг шинж тэмдэгт үндэслэн ангилах; металлын гидроксил бүлэг, давсны ба хүхрийн хүчлийн үлдэгдэлтэй үүсгэх нэгдлийг нэрлэх; оксид, хлорид, фторид, сульфид үүсгэх урвалыг үгэн тэгшитгэлээр илэрхийлэх.",
+      questions: [
+        {
+          id: "II_1",
+          type: "mcq",
+          text: "1. [Сонгох] Доорх 4 өөрчлөлтөөс зөвхөн ХИМИЙН ҮЗЭГДЛҮҮДИЙГ бүлэглэсэн мөрийг олно уу.",
+          options: [
+            "Төмөр зэврэх, мод шатах, сүү гашлах, алим зүсэхэд борлох",
+            "Мөс хайлах, ус буцлах, цаас хайчлах, усанд сахар уусах",
+            "Лааны тос хайлах, шил хагарах, төмөр зэврэх, алт давтах",
+            "Шүүс хөлдөх, сүрчиг уурших, мод хөрөөдөх, чулуу бутлах"
+          ],
+          correct: 0,
+          explain: "Төмөр зэврэх (зэв үүснэ), мод шатах (үнс, утаа үүснэ), сүү гашлах (сүүний хүчил үүснэ), алим борлох (исэлдэнэ) бүгд шинэ бодис үүсгэдэг химийн үзэгдэл юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Физикийн ба Химийн үзэгдлийг ялгах гол шалгуур",
+            content: "• <b>Физикийн үзэгдэл:</b> Хайлах, хөлдөх, уурших, уусах, хэрчих, нунтаглах (<b>шинэ бодис үүсэхгүй</b>).<br>• <b>Химийн үзэгдэл:</b> Шатах, зэврэх, исэх/гашлах, ялзрах, хүчил шүлт урвалд орох (<b>шинэ бодис үүснэ</b>)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Усанд сахар уусах нь ямар үзэгдэл вэ?", options: ["Физикийн үзэгдэл (усыг ширгээвэл сахар хэвээр үлдэнэ)", "Химийн үзэгдэл"], correct: 0, explain: "Шинэ бодис үүсэхгүй тул физикийн үзэгдэл." },
+            { type: "mcq", text: "Нөхөх 2: Зүссэн алим агаарт борлох нь ямар үзэгдэл вэ?", options: ["Химийн үзэгдэл (агаарын хүчилтөрөгчтэй урвалд орсон)", "Физикийн үзэгдэл"], correct: 0, explain: "Өнгө өөрчлөгдөж шинэ бодис үүссэн тул химийн үзэгдэл." },
+            { type: "mcq", text: "Нөхөх 3: Цаас хайчлах ба цаас шатаах хоёрын аль нь химийн үзэгдэл вэ?", options: ["Цаас шатаах", "Цаас хайчлах"], correct: 0, explain: "Шатаахад үнс ба утаа гэсэн шинэ бодис үүснэ." },
+            { type: "mcq", text: "Нөхөх 4: Мөс хайлах нь яагаад физикийн үзэгдэл вэ?", options: ["Зөвхөн төлөв өөрчлөгдсөн, усны молекул хэвээрээ тул", "Шинэ хий ялгарсан тул"], correct: 0, explain: "Төлвийн шилжилт бол физикийн үзэгдэл." }
+          ]
+        },
+        {
+          id: "II_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Металлын гидроксил бүлэг (-OH), давсны хүчлийн үлдэгдэл (-Cl), хүхрийн хүчлийн үлдэгдэл (-SO₄)-тэй үүсгэх нэгдлүүдийг зөв нэртэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Натри + Гидроксил бүлэг (NaOH)", right: "Натрийн гидроксид (идэмхий шүлт)" },
+            { left: "Зэс + Гидроксил бүлэг (Cu(OH)₂)", right: "Зэсийн гидроксид (цэнхэр тунадас)" },
+            { left: "Цайр + Давсны хүчлийн үлдэгдэл (ZnCl₂)", right: "Цайрын хлорид" },
+            { left: "Магни + Хүхрийн хүчлийн үлдэгдэл (MgSO₄)", right: "Магнийн сульфат" }
+          ],
+          explain: "-OH бүлэгтэй нэгдлийг 'гидроксид', -Cl үлдэгдэлтэй давсыг 'хлорид', -SO₄ үлдэгдэлтэй давсыг 'сульфат' гэж нэрлэнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Гидроксид, Хлорид, Сульфат нэрлэх дүрэм",
+            content: "• Металл + <b>гидроксил бүлэг (-OH)</b> → Металлын <b>гидроксид</b> (Натрийн гидроксид).<br>• Металл + <b>давсны хүчлийн үлдэгдэл (-Cl)</b> → Металлын <b>хлорид</b> (Цайрын хлорид).<br>• Металл + <b>хүхрийн хүчлийн үлдэгдэл (-SO₄)</b> → Металлын <b>сульфат</b> (Магнийн сульфат)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Кали металл гидроксил бүлэгтэй үүсгэх нэгдлийг юу гэх вэ?", options: ["Калийн гидроксид", "Калийн сульфат"], correct: 0, explain: "Гидроксил бүлэгтэй нэгдлийг гидроксид гэнэ." },
+            { type: "mcq", text: "Нөхөх 2: Төмөр металл хүхрийн хүчлийн үлдэгдэлтэй үүсгэх давсыг юу гэх вэ?", options: ["Төмрийн сульфат", "Төмрийн хлорид"], correct: 0, explain: "Хүхрийн хүчлийн үлдэгдэлтэй давсыг сульфат гэнэ." },
+            { type: "mcq", text: "Нөхөх 3: Магни металл давсны хүчлийн үлдэгдэлтэй үүсгэх давсыг юу гэх вэ?", options: ["Магнийн хлорид", "Магнийн гидроксид"], correct: 0, explain: "Давсны хүчлийн давсыг хлорид гэнэ." },
+            { type: "mcq", text: "Нөхөх 4: Зэсийн сульфат ямар хүчлийн давс вэ?", options: ["Хүхрийн хүчлийн", "Давсны хүчлийн"], correct: 0, explain: "Сульфат нь хүхрийн хүчлийн давс юм." }
+          ]
+        },
+        {
+          id: "II_3",
+          type: "fill",
+          text: "3. [Нөхөх] Энгийн бодисуудаас оксид, хлорид, фторид, сульфид үүсэх урвалын үгэн тэгшитгэлүүдийг нөхнө үү.",
+          segments: [
+            "1) Магни + Хүчилтөрөгч → ",
+            { blankId: 0, options: ["Магнийн оксид", "Магнийн сульфид", "Магнийн хлорид"], correct: "Магнийн оксид" },
+            "<br>2) Төмөр + Хүхэр → ",
+            { blankId: 1, options: ["Төмрийн сульфид", "Төмрийн оксид", "Төмрийн фторид"], correct: "Төмрийн сульфид" },
+            "<br>3) Кальци + Фтор → ",
+            { blankId: 2, options: ["Кальцийн фторид", "Кальцийн хлорид", "Кальцийн сульфат"], correct: "Кальцийн фторид" }
+          ],
+          explain: "Үгэн тэгшитгэлийн зүүн талд эх бодисуудыг '+' тэмдгээр холбож, '→' сумны баруун талд үүссэн бүтээгдэхүүн бодисыг бичнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Энгийн нэгдэл үүсэх үгэн тэгшитгэл",
+            content: "• Магни + Хүчилтөрөгч → <b>Магнийн оксид</b><br>• Төмөр + Хүхэр → <b>Төмрийн сульфид</b><br>• Кальци + Фтор → <b>Кальцийн фторид</b>"
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Үгэн тэгшитгэлд '→' сум ямар утга илэрхийлдэг вэ?", options: ["Хувирч үүснэ (урвалын чиглэл)", "Тэнцүү бус"], correct: 0, explain: "Эх бодис хувирч бүтээгдэхүүн үүсэхийг сум заана." },
+            { type: "mcq", text: "Нөхөх 2: Төмөр ба хүхрийн холимгийг халаахад ямар бодис үүсэх вэ?", options: ["Төмрийн сульфид", "Төмрийн оксид"], correct: 0, explain: "Төмөр + Хүхэр → Төмрийн сульфид." },
+            { type: "mcq", text: "Нөхөх 3: Натри + Хлор → ... хоосон зайд юу бичих вэ?", options: ["Натрийн хлорид", "Натрийн сульфид"], correct: 0, explain: "Натрийн хлорид (хоолны давс) үүснэ." },
+            { type: "mcq", text: "Нөхөх 4: Хүхэр + Хүчилтөрөгч → ... ямар хий үүсэх вэ?", options: ["Хүхрийн диоксид (оксид)", "Хүхрийн хлорид"], correct: 0, explain: "Хүхэр шатахад хүхрийн оксид үүснэ." }
+          ]
+        },
+        {
+          id: "II_4",
+          type: "mcq",
+          text: "4. [Сонгох] Үл мэдэгдэх А уусмалд лакмус дусаахад УЛААН өнгөтэй, Б уусмалд фенолфталеин дусаахад БӨӨРӨЛЗГӨНИЙН ЯГААН өнгөтэй болов. А ба Б уусмалын орчныг тодорхойлно уу.",
+          svg: `<svg viewBox="0 0 340 85" class="w-full max-w-sm mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="55" y="18" width="55" height="54" rx="8" fill="rgba(239,68,68,0.45)" stroke="#ef4444" stroke-width="2"/>
+                  <text x="82" y="48" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">А: Улаан</text>
+                  <text x="82" y="12" text-anchor="middle" fill="#fca5a5" font-size="8.5">+ Лакмус</text>
+
+                  <rect x="225" y="18" width="55" height="54" rx="8" fill="rgba(236,72,153,0.45)" stroke="#ec4899" stroke-width="2"/>
+                  <text x="252" y="48" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">Б: Ягаан</text>
+                  <text x="252" y="12" text-anchor="middle" fill="#f9a8d4" font-size="8.5">+ Фенолфталеин</text>
+                </svg>`,
+          options: [
+            "А уусмал хүчиллэг, Б уусмал шүлтлэг орчинтой",
+            "А уусмал шүлтлэг, Б уусмал хүчиллэг орчинтой",
+            "Хоёулаа саармаг цэвэр ус байна",
+            "Хоёулаа хүчиллэг орчинтой"
+          ],
+          correct: 0,
+          explain: "Лакмус хүчиллэг орчинд улаан болдог бол фенолфталеин зөвхөн шүлтлэг орчинд тод ягаан өнгөтэй болдог.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Лакмус ба Фенолфталеины өнгө",
+            content: "• <b>Лакмус:</b> Хүчилд = <b>Улаан</b>, Шүлтэд = <b>Хөх</b>.<br>• <b>Фенолфталеин:</b> Хүчил/Саармаг = <b>Өнгөгүй</b>, Шүлтэд = <b>Бөөрөлзгөнийн ягаан</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Лакмус ямар орчинд улаан өнгөтэй болдог вэ?", options: ["Хүчиллэг орчинд", "Шүлтлэг орчинд"], correct: 0, explain: "Хүчил лакмусыг улаан болгоно." },
+            { type: "mcq", text: "Нөхөх 2: Фенолфталеин ямар орчинд тод ягаан өнгөтэй болдог вэ?", options: ["Шүлтлэг орчинд", "Хүчиллэг орчинд"], correct: 0, explain: "Шүлт фенолфталеиныг ягаан болгоно." },
+            { type: "mcq", text: "Нөхөх 3: Хэрэв А уусмалд фенолфталеин хийвэл ямар өнгөтэй харагдах вэ?", options: ["Өнгөгүй хэвээр байна", "Ягаан болно"], correct: 0, explain: "Хүчиллэг орчинд фенолфталеин өнгөгүй байна." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв Б уусмалд лакмус хийвэл ямар өнгөтэй болох вэ?", options: ["Хөх (цэнхэр)", "Улаан"], correct: 0, explain: "Шүлтлэг орчинд лакмус хөх өнгөтэй болно." }
+          ]
+        },
+        {
+          id: "II_5",
+          type: "match",
+          text: "5. [Харгалзуулах] 4 өөр нөхцөлд хийсэн төмөр хадаасны туршилтын үр дүнг харгалзуулна уу.",
+          pairs: [
+            { left: "1-р шил: Энгийн крантны ус + Агаар", right: "Ус ба хүчилтөрөгч хоёулаа байгаа тул ХУРДАН ЗЭВЭРНЭ" },
+            { left: "2-р шил: Буцалгасан ус + Дээр нь ургамлын тос", right: "Хүчилтөрөгчгүй тул ЗЭВРЭХГҮЙ" },
+            { left: "3-р шил: Хуурай агаар + Ус шингээгч CaCl₂", right: "Ус (чийг) байхгүй тул ЗЭВРЭХГҮЙ" },
+            { left: "4-р шил: Давстай ус + Агаар", right: "Давс урвалыг хурдасгадаг тул МАШ ХУРДАН ЗЭВЭРНЭ" }
+          ],
+          explain: "Буцалгасан уснаас ууссан хүчилтөрөгч гарсан байдаг ба дээрх тосон давхарга агаараас шинэ хүчилтөрөгч орохыг хаадаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: 4 хуруу шилний сонгодог туршилт",
+            content: "• <b>Буцалгасан ус + тос:</b> Ус бий, O₂ байхгүй → <b>Зэврэхгүй</b>.<br>• <b>Хуурай агаар + CaCl₂:</b> O₂ бий, ус байхгүй → <b>Зэврэхгүй</b>.<br>• <b>Ус + агаар:</b> Хоёулаа бий → <b>Зэвэрнэ</b> (давс нэмбэл бүр хурдан)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 2-р шилний усыг яагаад эхлээд буцалгасан бэ?", options: ["Усанд ууссан хүчилтөрөгч хийг гаргахын тулд", "Усыг давстай болгохын тулд"], correct: 0, explain: "Буцалгахад ууссан хийнүүд гадагшилдаг." },
+            { type: "mcq", text: "Нөхөх 2: 2-р шилний усны дээгүүр яагаад тос асгасан бэ?", options: ["Агаараас хүчилтөрөгч дахин усанд орохыг хаахын тулд", "Төмрийг будахын тулд"], correct: 0, explain: "Тосон давхарга агаар нэвтрүүлэхгүй." },
+            { type: "mcq", text: "Нөхөх 3: 3-р шилэнд хийсэн кальцийн хлорид (CaCl₂) ямар үүрэгтэй вэ?", options: ["Агаарын чийгийг (усыг) өөртөө шингээж хуурай болгоно", "Хүчилтөрөгч ялгаруулна"], correct: 0, explain: "CaCl₂ нь чийг шингээгч бодис юм." },
+            { type: "mcq", text: "Нөхөх 4: Далайн эргийн машин, усан онгоц яагаад хурдан зэвэрдэг вэ?", options: ["Давстай ус зэврэлтийг хурдасгадаг тул", "Далайд агаар байхгүй тул"], correct: 0, explain: "Давс коррозийн хурдыг эрс нэмэгдүүлдэг." }
+          ]
+        },
+        {
+          id: "II_6",
+          type: "fill",
+          text: "6. [Нөхөх] Лаа асаах үед явагдах физикийн ба химийн үзэгдлийн ялгааг зөв үгээр нөхнө үү.",
+          segments: [
+            "Лаа асаахад эхлээд хатуу лааны тос (парафин) хайлж шингэн болоод, хөрөхдөө эргээд хатуурдаг нь ",
+            { blankId: 0, options: ["физикийн үзэгдэл", "химийн урвал", "зэврэх үзэгдэл"], correct: "физикийн үзэгдэл" },
+            " юм. Харин лааны голын утас ба парафины уур хүчилтөрөгчтэй урвалд орж гэрэл, дулаан, нүүрсхүчлийн хий үүсгэн шатах нь ",
+            { blankId: 1, options: ["химийн үзэгдэл", "хайлах үзэгдэл", "уусах үзэгдэл"], correct: "химийн үзэгдэл" },
+            " бөгөөд энэ үед ",
+            { blankId: 2, options: ["шинэ бодис", "зөвхөн мөс", "цэвэр алт"], correct: "шинэ бодис" },
+            " үүсдэг."
+          ],
+          explain: "Лаа асаах нь физикийн (хайлах, царцах) ба химийн (шатах) үзэгдэл зэрэгцэн явагддаг сонгодог жишээ юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Лаа асаах үеийн давхар үзэгдэл",
+            content: "• Лааны тос хайлах ба царцах → <b>Физикийн үзэгдэл</b>.<br>• Лаа шатаж CO₂, усны уур, гэрэл, дулаан гаргах → <b>Химийн үзэгдэл</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Лааны тос хайлж урсах нь ямар үзэгдэл вэ?", options: ["Физикийн үзэгдэл", "Химийн үзэгдэл"], correct: 0, explain: "Хайлах нь төлвийн шилжилт тул физикийн үзэгдэл." },
+            { type: "mcq", text: "Нөхөх 2: Лааны дөл асаж гэрэл, дулаан ялгаруулах нь ямар үзэгдэл вэ?", options: ["Химийн үзэгдэл (шатах урвал)", "Физикийн үзэгдэл"], correct: 0, explain: "Шатах нь шинэ бодис үүсгэдэг химийн урвал." },
+            { type: "mcq", text: "Нөхөх 3: Лаа шатахад агаарт ямар хий үүсдэг вэ?", options: ["Нүүрсхүчлийн хий ба усны уур", "Хүчилтөрөгч"], correct: 0, explain: "Органик бодис шатахад CO₂ ба усны уур үүснэ." },
+            { type: "mcq", text: "Нөхөх 4: Хайлсан лааны тосыг хөргөвөл эргээд хатуу лаа болох уу?", options: ["Тийм, учир нь физикийн өөрчлөлт", "Үгүй, үнс болно"], correct: 0, explain: "Физикийн өөрчлөлт эргэн сэргэх боломжтой." }
+          ]
+        },
+        {
+          id: "II_7",
+          type: "mcq",
+          text: "7. [Сонгох] Төмөр ба хүхрийн нунтгийг хольж халаахад соронзонд татагддаггүй, хар саарал өнгийн төмрийн сульфид (FeS) үүсжээ. Эндээс ямар дүгнэлт хийх вэ?",
+          options: [
+            "Химийн урвалаар үүссэн шинэ бодис нь эх бодисуудынхаа (төмрийн соронзон чанар, хүхрийн шар өнгө) шинж чанарыг хадгалдаггүй",
+            "Төмөр ба хүхэр зүгээр л холилдсон физикийн холимог байна",
+            "Төмрийн сульфидийг соронзоор салгаж болно",
+            "Энэ үзэгдлийн үед шинэ бодис үүсээгүй"
+          ],
+          correct: 0,
+          explain: "Химийн нэгдэл үүсэхэд түүнийг бүрдүүлэгч эх бодисуудын шинж чанар бүрэн өөрчлөгдөж, цоо шинэ шинж чанартай бодис бий болдог.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Холимог vs Химийн нэгдэл",
+            content: "• Зүгээр хольсон үед (<b>холимог</b>): Төмөр соронзонд татагдаж сална.<br>• Халааж урвалд оруулсан үед (<b>химийн нэгдэл FeS</b>): Соронзонд татагдахгүй шинэ бодис үүснэ."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Халаахаас өмнө төмөр ба хүхрийн холимгоос төмрийг соронзоор салгаж болох уу?", options: ["Тийм, холимог үед төмөр соронзон чанараа хадгална", "Үгүй"], correct: 0, explain: "Холимог үед бодисууд шинж чанараа хадгалдаг." },
+            { type: "mcq", text: "Нөхөх 2: Халаасны дараа үүссэн төмрийн сульфид соронзонд татагдах уу?", options: ["Үгүй, шинэ бодис үүссэн тул соронзонд татагдахгүй", "Тийм"], correct: 0, explain: "Химийн нэгдэл эх бодисын шинжийг хадгалахгүй." },
+            { type: "mcq", text: "Нөхөх 3: Энэ урвалын үгэн тэгшитгэл аль нь вэ?", options: ["Төмөр + Хүхэр → Төмрийн сульфид", "Төмөр + Хүхэр → Төмрийн оксид"], correct: 0, explain: "Төмөр + Хүхэр → Төмрийн сульфид." },
+            { type: "mcq", text: "Нөхөх 4: Хүхэр ямар өнгөтэй бодис вэ?", options: ["Шар өнгөтэй", "Цэнхэр өнгөтэй"], correct: 0, explain: "Хүхэр бол шар өнгийн металл биш элемент." }
+          ]
+        },
+        {
+          id: "II_8",
+          type: "match",
+          text: "8. [Харгалзуулах] Дараах 4 урвалын эх бодисуудыг үүсэх бүтээгдэхүүн бодистой нь харгалзуулна уу.",
+          pairs: [
+            { left: "Зэс + Хүчилтөрөгч →", right: "Зэсийн оксид" },
+            { left: "Хөнгөн цагаан + Хлор →", right: "Хөнгөн цагааны хлорид" },
+            { left: "Натри + Фтор →", right: "Натрийн фторид" },
+            { left: "Цайр + Хүхэр →", right: "Цайрын сульфид" }
+          ],
+          explain: "Металл + Металл биш элемент нэгдэх урвалаар хоёртын нэгдэл (оксид, хлорид, фторид, сульфид) үүсдэг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Хоёртын нэгдэл үүсэх 4 жишээ",
+            content: "• Зэс + Хүчилтөрөгч → <b>Зэсийн оксид</b><br>• Хөнгөн цагаан + Хлор → <b>Хөнгөн цагааны хлорид</b><br>• Натри + Фтор → <b>Натрийн фторид</b><br>• Цайр + Хүхэр → <b>Цайрын сульфид</b>"
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Зэс + Хүчилтөрөгч → ... юу үүсэх вэ?", options: ["Зэсийн оксид", "Зэсийн сульфид"], correct: 0, explain: "Зэсийн оксид үүснэ." },
+            { type: "mcq", text: "Нөхөх 2: Хөнгөн цагаан + Хлор → ... юу үүсэх вэ?", options: ["Хөнгөн цагааны хлорид", "Хөнгөн цагааны фторид"], correct: 0, explain: "Хөнгөн цагааны хлорид үүснэ." },
+            { type: "mcq", text: "Нөхөх 3: Натри + Фтор → ... юу үүсэх вэ?", options: ["Натрийн фторид", "Натрийн оксид"], correct: 0, explain: "Натрийн фторид үүснэ." },
+            { type: "mcq", text: "Нөхөх 4: Цайр + Хүхэр → ... юу үүсэх вэ?", options: ["Цайрын сульфид", "Цайрын хлорид"], correct: 0, explain: "Цайрын сульфид үүснэ." }
+          ]
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Хүчил, Давс ба Индикатор",
+      title: "Металл + Хүчил, Металлын давс + Гидроксид урвал ба Коррозиос хамгаалах",
+      criteria: "Шалгуур (7.3.1.1-III, 7.3.1.2-III, 7.3.1.3, 7.3.2.2): Химийн урвал ба физикийн үзэгдлийн жишээ гаргах; металл ба хүхрийн/давсны хүчилтэй, металлын давс ба натрийн гидроксидтой харилцан үйлчлэх урвалыг үгэн тэгшитгэлээр илэрхийлэх; индикатор ба коррозиос хамгаалах арга сонгох.",
+      questions: [
+        {
+          id: "III_1",
+          type: "mcq",
+          text: "1. [Сонгох] Цайр металлыг давсны хүчилтэй харилцан үйлчлүүлэх урвалын зөв үгэн тэгшитгэл аль нь вэ?",
+          svg: `<svg viewBox="0 0 360 80" class="w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <text x="180" y="34" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">Металл + Давсны хүчил → Металлын хлорид + ?</text>
+                  <text x="180" y="58" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="bold">Цайр + Давсны хүчил → ? + ?</text>
+                </svg>`,
+          options: [
+            "Цайр + Давсны хүчил → Цайрын хлорид + Устөрөгч",
+            "Цайр + Давсны хүчил → Цайрын сульфат + Хүчилтөрөгч",
+            "Цайр + Давсны хүчил → Цайрын оксид + Ус",
+            "Цайр + Давсны хүчил → Цайрын гидроксид + Нүүрсхүчлийн хий"
+          ],
+          correct: 0,
+          explain: "Идэвхтэй металл давсны хүчилтэй урвалд ороход металлын хлорид (давс) үүсч, устөрөгчийн хий (H₂) ялгардаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Металл + Давсны хүчил урвал",
+            content: "Ерөнхий томьёо: <b>Металл + Давсны хүчил → Металлын хлорид + Устөрөгч</b>.<br>Жишээ: <b>Цайр + Давсны хүчил → Цайрын хлорид + Устөрөгч</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Металл давсны хүчилтэй урвалд ороход ямар хий ялгардаг вэ?", options: ["Устөрөгч", "Хүчилтөрөгч"], correct: 0, explain: "Хүчлээс устөрөгчийн хий түрэгдэн ялгарна." },
+            { type: "mcq", text: "Нөхөх 2: Давсны хүчлийн давсыг юу гэж нэрлэдэг вэ?", options: ["Хлорид", "Сульфат"], correct: 0, explain: "Давсны хүчлийн давс нь хлорид байна." },
+            { type: "mcq", text: "Нөхөх 3: Магни + Давсны хүчил → ... ямар бүтээгдэхүүнүүд үүсэх вэ?", options: ["Магнийн хлорид + Устөрөгч", "Магнийн оксид + Ус"], correct: 0, explain: "Магнийн хлорид ба устөрөгч үүснэ." },
+            { type: "mcq", text: "Нөхөх 4: Ялгарсан устөрөгчийн хийнд асаасан шүдэнз ойртуулбал яах вэ?", options: ["Бага зэрэг 'пүг' хийсэн чимээ гарган шатна", "Шүдэнзийг унтраана"], correct: 0, explain: "Устөрөгч нь шатамхай хий тул 'пүг' хийн шатдаг." }
+          ]
+        },
+        {
+          id: "III_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Металл + хүхрийн хүчил болон металлын давс + натрийн гидроксидын урвалын үгэн тэгшитгэлүүдийг гүйцээн харгалзуулна уу.",
+          pairs: [
+            { left: "Магни + Хүхрийн хүчил →", right: "Магнийн сульфат + Устөрөгч" },
+            { left: "Төмөр + Хүхрийн хүчил →", right: "Төмрийн сульфат + Устөрөгч" },
+            { left: "Зэсийн сульфат + Натрийн гидроксид →", right: "Зэсийн гидроксид + Натрийн сульфат" },
+            { left: "Төмрийн хлорид + Натрийн гидроксид →", right: "Төмрийн гидроксид + Натрийн хлорид" }
+          ],
+          explain: "Солилцох урвалаар металлын давс ба натрийн гидроксид хоорондоо металлуудаа сольж, уусдаггүй металлын гидроксид (тунадас) + натрийн давс үүсгэнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Хүхрийн хүчил ба Натрийн гидроксидын урвалууд",
+            content: "1. <b>Металл + Хүхрийн хүчил → Металлын сульфат + Устөрөгч</b>.<br>2. <b>Металлын давс + Натрийн гидроксид → Металлын гидроксид↓ + Натрийн давс</b> (жишээ: Зэсийн сульфат + Натрийн гидроксид → Зэсийн гидроксид + Натрийн сульфат)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Магни + Хүхрийн хүчил урвалаар ямар давс үүсэх вэ?", options: ["Магнийн сульфат", "Магнийн хлорид"], correct: 0, explain: "Хүхрийн хүчлээс сульфат давс үүснэ." },
+            { type: "mcq", text: "Нөхөх 2: Зэсийн сульфат + Натрийн гидроксид урвалаар ямар тунадас үүсэх вэ?", options: ["Зэсийн гидроксид (цэнхэр тунадас)", "Натрийн оксид"], correct: 0, explain: "Зэс ба натри байраа сольж зэсийн гидроксид үүснэ." },
+            { type: "mcq", text: "Нөхөх 3: Төмрийн хлорид + Натрийн гидроксид урвалаар үүсэх хоёр дахь бүтээгдэхүүн аль нь вэ?", options: ["Төмрийн гидроксид + Натрийн хлорид", "Төмрийн сульфат + Устөрөгч"], correct: 0, explain: "Хлорид үлдэгдэл натритай нэгдэж натрийн хлорид болно." },
+            { type: "mcq", text: "Нөхөх 4: Хүхрийн хүчил металлтай урвалд ороход ямар хий ялгарах вэ?", options: ["Устөрөгч", "Хлор"], correct: 0, explain: "Устөрөгчийн хий ялгарна." }
+          ]
+        },
+        {
+          id: "III_3",
+          type: "fill",
+          text: "3. [Нөхөх] Саармагжих урвал явагдах үед уусмалын орчин өөрчлөгдөж буйг индикатороор нотлох туршилтыг нөхнө үү.",
+          segments: [
+            "Стакантай натрийн гидроксидын (шүлт) уусмалд 2 дусал фенолфталеин хийхэд уусмал тод ",
+            { blankId: 0, options: ["ягаан", "өнгөгүй", "ногоон"], correct: "ягаан" },
+            " өнгөтэй болно. Дээрээс нь давсны хүчлийг дусал дуслаар нэмж хутгахад ягаан өнгө аажмаар арилж ",
+            { blankId: 1, options: ["өнгөгүй", "хар", "цэнхэр"], correct: "өнгөгүй" },
+            " болдог нь хүчил ба шүлт харилцан үйлчилж уусмал ",
+            { blankId: 2, options: ["саармагжсаныг", "буцалсныг", "хөлдсөнийг"], correct: "саармагжсаныг" },
+            " нотолно."
+          ],
+          explain: "Хүчил + Шүлт → Давс + Ус урвалыг саармагжих урвал гэх ба индикаторын өнгө өөрчлөгдөх нь уусмалын орчин өөрчлөгдсөний баталгаа юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Индикатороор саармагжих урвалыг нотлох",
+            content: "Шүлтэд фенолфталеин <b>ягаан</b> байснаа, хүчил нэмж саармагжуулахад <b>өнгөгүй</b> болж хувирна. Энэ нь уусмалын орчин өөрчлөгдсөнийг батална."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Натрийн гидроксидын уусмалд фенолфталеин хийхэд ямар өнгөтэй болох вэ?", options: ["Бөөрөлзгөнийн ягаан", "Өнгөгүй"], correct: 0, explain: "Шүлтлэг орчинд фенолфталеин ягаан болно." },
+            { type: "mcq", text: "Нөхөх 2: Яагаад хүчил нэмэхэд ягаан өнгө алга болсон бэ?", options: ["Хүчил шүлтийг саармагжуулж орчин өөрчлөгдсөн тул", "Ус ууршсан тул"], correct: 0, explain: "Саармаг орчинд фенолфталеин өнгөгүй болдог." },
+            { type: "mcq", text: "Нөхөх 3: Давсны хүчил + Натрийн гидроксид → ... ямар давс үүсэх вэ?", options: ["Натрийн хлорид + Ус", "Натрийн сульфат + Устөрөгч"], correct: 0, explain: "Хоолны давс буюу натрийн хлорид ба ус үүснэ." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв хүчил илүүдлээр нэмбэл уусмал ямар орчинтой болох вэ?", options: ["Хүчиллэг орчинтой", "Шүлтлэг орчинтой"], correct: 0, explain: "Илүүдэл хүчил уусмалыг хүчиллэг болгоно." }
+          ]
+        },
+        {
+          id: "III_4",
+          type: "mcq",
+          text: "4. [Сонгох] Унадаг дугуйн гинж ба арааг зэврэлтээс хамгаалах хамгийн тохиромжтой арга аль нь вэ, яагаад?",
+          options: [
+            "Тослох — хөдөлгөөнт эд ангийг ус, агаараас тусгаарлахын зэрэгцээ үрэлтийг багасгадаг",
+            "Усан будгаар будах — хөдлөх үед будаг нь шууд хуурч унана",
+            "Давстай усаар угаах — зэврэлтийг хурдасгана",
+            "Цаасаар ороох — чийг татаж улам зэврүүлнэ"
+          ],
+          correct: 0,
+          explain: "Хөдөлгөөнтэй металл эд ангийг будахад будаг нь элэгдэж хуурдаг тул тослох нь ус чийгийг түлхэж, үрэлтийг багасгах хамгийн зөв арга юм.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Эдлэлийн зориулалтад тохирсон хамгаалалт",
+            content: "• <b>Хөдөлгөөнт эд анги (гинж, араа):</b> <b>Тослох</b> (ус түлхэнэ + үрэлт багасгана).<br>• <b>Том хийц (гүүр, хашаа):</b> <b>Будах</b>.<br>• <b>Дээвэр, хувин:</b> <b>Цайрдах</b>.<br>• <b>Халбага, мэс заслын багаж:</b> <b>Зэвэрдэггүй ган</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Унадаг дугуйн гинжийг яагаад буддаггүй вэ?", options: ["Араатай үрэлдэх үед будаг нь хуурч унадаг тул", "Будаг олдохгүй тул"], correct: 0, explain: "Хөдөлгөөнт эд ангид будаг тогтохгүй." },
+            { type: "mcq", text: "Нөхөх 2: Тослох нь зэврэлтээс гадна ямар ашигтай вэ?", options: ["Металл эд ангийн үрэлт ба элэгдлийг багасгана", "Төмрийг хайлуулна"], correct: 0, explain: "Тос тосолгоо үрэлтийг бууруулна." },
+            { type: "mcq", text: "Нөхөх 3: Гал тогооны халбага, сэрээг ямар материалаар хийвэл хамгийн тохиромжтой вэ?", options: ["Зэвэрдэггүй ган (хром, никельтэй хайлш)", "Тосолсон энгийн төмөр"], correct: 0, explain: "Хүнсний хэрэгсэлд зэвэрдэггүй ган ашиглана." },
+            { type: "mcq", text: "Нөхөх 4: Тос усанд уусдаг уу?", options: ["Үгүй, усыг түлхэж металлын гадаргууд хүргэхгүй", "Тийм, усанд уусна"], correct: 0, explain: "Тосон давхарга усыг тусгаарлана." }
+          ]
+        },
+        {
+          id: "III_5",
+          type: "match",
+          text: "5. [Харгалзуулах] Нэг бодис (жишээ нь ус эсвэл сахар)-тай холбоотой ФИЗИКИЙН ба ХИМИЙН үзэгдлийн жишээг харгалзуулна уу.",
+          pairs: [
+            { left: "Сахарыг бүлээн усанд хийж уусгах", right: "Физикийн үзэгдэл (амт нь хэвээр, шинэ бодис үүсээгүй)" },
+            { left: "Сахарыг халбаганд хийж гал дээр халаахад хар нүүрс болж үнэр гарах", right: "Химийн үзэгдэл (задарч шинэ бодис үүссэн)" },
+            { left: "Төмөр утсыг мушгиж цагираг хэлбэртэй болгох", right: "Физикийн үзэгдэл (зөвхөн хэлбэр өөрчлөгдсөн)" },
+            { left: "Төмөр утсыг чийгтэй агаарт орхиход улаан зэв болох", right: "Химийн үзэгдэл (исэлдэж шинэ бодис үүссэн)" }
+          ],
+          explain: "Нэг ижил бодис дээр явагдаж буй өөрчлөлтийг шинэ бодис үүссэн эсэхээр нь физикийн ба химийн гэж ялгана.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Нэг бодисын физик ба химийн өөрчлөлт",
+            content: "• Сахар уусах = <b>Физик</b>; Сахар түлэгдэж харлах = <b>Хими</b>.<br>• Төмөр мушгих = <b>Физик</b>; Төмөр зэврэх = <b>Хими</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Сахар түлэгдэж хар болоход эргүүлээд цагаан сахар болгож чадах уу?", options: ["Үгүй, химийн урвалаар задарч шинэ бодис үүссэн тул", "Тийм, хөргөвөл болно"], correct: 0, explain: "Сахар задарч нүүрс ба ус болсон тул буцахгүй." },
+            { type: "mcq", text: "Нөхөх 2: Төмөр утсыг нугалахад төмрийн атом өөрчлөгдөх үү?", options: ["Үгүй, зөвхөн хэлбэр өөрчлөгдсөн физикийн үзэгдэл", "Тийм, зэс болно"], correct: 0, explain: "Хэлбэр өөрчлөгдөх нь физикийн үзэгдэл." },
+            { type: "mcq", text: "Нөхөх 3: Төмөр зэврэх үед ямар шинж тэмдэг илэрдэг вэ?", options: ["Өнгө улаан хүрэн болж бутархай зэв үүснэ", "Төмөр хайлна"], correct: 0, explain: "Өнгө ба бүтэц өөрчлөгдөнө." },
+            { type: "mcq", text: "Нөхөх 4: Хоолны давсыг нунтаглах нь ямар үзэгдэл вэ?", options: ["Физикийн үзэгдэл", "Химийн үзэгдэл"], correct: 0, explain: "Жижиглэх нь физикийн үзэгдэл." }
+          ]
+        },
+        {
+          id: "III_6",
+          type: "fill",
+          text: "6. [Нөхөх] Цэнхэр өнгийн зэсийн сульфатын уусмал дээр өнгөгүй натрийн гидроксидын уусмал нэмэх урвалын тэгшитгэл ба шинж тэмдгийг нөхнө үү.",
+          svg: `<svg viewBox="0 0 340 85" class="w-full max-w-sm mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="140" y="14" width="60" height="62" rx="8" fill="rgba(56,189,248,0.18)" stroke="#cbd5e1" stroke-width="2"/>
+                  <ellipse cx="170" cy="64" rx="26" ry="8" fill="#0284c7"/>
+                  <text x="72" y="46" fill="#38bdf8" font-size="9.5" font-weight="bold">Цэлцэгнүүр цэнхэр</text>
+                  <text x="268" y="46" fill="#fbbf24" font-size="9.5" font-weight="bold">Тунадас бууна</text>
+                </svg>`,
+          segments: [
+            "Зэсийн сульфат + Натрийн гидроксид → ",
+            { blankId: 0, options: ["Зэсийн гидроксид", "Зэсийн оксид", "Натрийн оксид"], correct: "Зэсийн гидроксид" },
+            " + ",
+            { blankId: 1, options: ["Натрийн сульфат", "Натрийн хлорид", "Устөрөгч"], correct: "Натрийн сульфат" },
+            ". Энэ урвалын үед усанд уусдаггүй тод цэнхэр өнгийн ",
+            { blankId: 2, options: ["тунадас", "хий", "дөл"], correct: "тунадас" },
+            " үүсдэг."
+          ],
+          explain: "Зэсийн сульфат + Натрийн гидроксид → Зэсийн гидроксид (цэнхэр тунадас) + Натрийн сульфат.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Зэсийн сульфат ба Натрийн гидроксидын урвал",
+            content: "<b>Зэсийн сульфат + Натрийн гидроксид → Зэсийн гидроксид (тунадас) + Натрийн сульфат</b>.<br>Урвалын шинж тэмдэг: Цэлцэгнүүр цэнхэр өнгийн тунадас үүснэ."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Энэ урвалаар үүссэн цэнхэр тунадас ямар бодис вэ?", options: ["Зэсийн гидроксид", "Натрийн сульфат"], correct: 0, explain: "Зэсийн гидроксид усанд уусдаггүй цэнхэр тунадас." },
+            { type: "mcq", text: "Нөхөх 2: Уусмалд үлдэх өнгөгүй давс нь аль нь вэ?", options: ["Натрийн сульфат", "Зэсийн хлорид"], correct: 0, explain: "Натри ба сульфат үлдэгдэл нийлж натрийн сульфат болно." },
+            { type: "mcq", text: "Нөхөх 3: Энэ урвалын үед ямар шинж тэмдэг тод харагддаг вэ?", options: ["Цэнхэр тунадас буух", "Хийн бөмбөлөг гарах"], correct: 0, explain: "Тунадас буух шинж тэмдэг илэрнэ." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв төмрийн сульфат + натрийн гидроксид урвалд орвол ямар нэгдлүүд үүсэх вэ?", options: ["Төмрийн гидроксид + Натрийн сульфат", "Төмрийн оксид + Ус"], correct: 0, explain: "Металлууд байраа сольж төмрийн гидроксид ба натрийн сульфат үүснэ." }
+          ]
+        },
+        {
+          id: "III_7",
+          type: "mcq",
+          text: "7. [Сонгох] Дээврийн төмөр болон гадаа байрлуулдаг төмөр хувинг цайраар бүрж (цайрдах) хамгаалдаг. Гадаргуу нь бага зэрэг зурагдсан ч төмөр нь яагаад зэвэрдэггүй вэ?",
+          options: [
+            "Цайр нь төмрөөс илүү химийн идэвхтэй металл тул төмрийн өмнөөс түрүүлж агаар, устай урвалд орж хамгаалдаг",
+            "Цайр нь хуванцар материал тул устай урвалд ордоггүй",
+            "Зурагдсан хэсэг нь өөрөө эдгэж битүүрдэг",
+            "Цайр төмрийг хайлуулж хөнгөн цагаан болгодог"
+          ],
+          correct: 0,
+          explain: "Цайр (Zn) нь төмрөөс (Fe) идэвхтэй металл тул бүрхүүл зурагдсан ч цайр нь эхэлж исэлдэж, төмрийг коррозиос хамгаалсаар байдаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Цайрдах (Гальванизаци) аргын давуу тал",
+            content: "Энгийн будаг хуурвал төмөр доороосоо зэвэрдэг бол <b>цайр (Zn)</b> нь төмрөөс идэвхтэй тул зурагдсан ч <b>төмрийн өмнөөс түрүүлж исэлдэж</b> хамгаалдаг."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Цайр ба төмөр хоёрын аль нь илүү химийн идэвхтэй металл вэ?", options: ["Цайр", "Төмөр"], correct: 0, explain: "Цайр төмрөөс илүү идэвхтэй металл." },
+            { type: "mcq", text: "Нөхөх 2: Цайрдсан төмөр зурагдвал аль металл нь түрүүлж исэлдэх вэ?", options: ["Цайр түрүүлж исэлдэнэ", "Төмөр түрүүлж зэвэрнэ"], correct: 0, explain: "Идэвхтэй металл болох цайр түрүүлж урвалд орно." },
+            { type: "mcq", text: "Нөхөх 3: Цайрдах аргыг ихэвчлэн юунд хэрэглэдэг вэ?", options: ["Дээврийн төмөр, усны хувин, хашааны тор", "Хүнсний уут"], correct: 0, explain: "Гадаа чийгтэй орчинд байдаг ган эдлэлийг цайрддаг." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв төмрийг түүнээс ИДЭВХ МУУТАЙ цагаан тугалгаар бүрсэн лааз зурагдвал яах вэ?", options: ["Төмөр нь бүр хурдан зэвэрнэ", "Огт зэврэхгүй"], correct: 0, explain: "Цагаан тугалганы бүрхүүл зурагдвал идэвхтэй төмөр нь хурдан зэвэрдэг." }
+          ]
+        },
+        {
+          id: "III_8",
+          type: "match",
+          text: "8. [Харгалзуулах] Ахуйн 4 уусмалын орчин ба индикаторт үзүүлэх өнгийг харгалзуулна уу.",
+          pairs: [
+            { left: "Нимбэгийн шүүс (Хүчиллэг)", right: "Хөх лакмусыг улаан болгоно" },
+            { left: "Савангийн уусмал (Шүлтлэг)", right: "Фенолфталеиныг ягаан болгоно" },
+            { left: "Цэвэр нэрмэл ус (Саармаг)", right: "Лакмусыг нил ягаан хэвээр үлдээнэ" },
+            { left: "Ходоодны илүүдэл хүчил саармагжуулах эм", right: "Сул суурь (шүлтлэг) тул хүчлийг саармагжуулна" }
+          ],
+          explain: "Хүчил ба суурь (шүлт) харилцан үйлчилж бие биеэ саармагжуулдаг зарчмыг анагаах ухаан ба газар тариаланд өргөн ашигладаг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Ахуй дахь хүчил, шүлт ба саармагжуулалт",
+            content: "• Нимбэг, цуу → <b>Хүчиллэг</b>.<br>• Саван, сод, шохой → <b>Шүлтлэг</b>.<br>• Нэрмэл ус, давсны уусмал → <b>Саармаг</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Нимбэгийн шүүс ямар орчинтой вэ?", options: ["Хүчиллэг", "Шүлтлэг"], correct: 0, explain: "Нимбэгийн хүчил агуулдаг тул хүчиллэг." },
+            { type: "mcq", text: "Нөхөх 2: Савангийн уусмалд фенолфталеин дусаавал ямар өнгөтэй болох вэ?", options: ["Ягаан", "Улаан"], correct: 0, explain: "Саван шүлтлэг орчин үүсгэдэг." },
+            { type: "mcq", text: "Нөхөх 3: Цэвэр нэрмэл ус ямар орчинтой вэ?", options: ["Саармаг", "Хүчиллэг"], correct: 0, explain: "Цэвэр ус саармаг (pH=7) орчинтой." },
+            { type: "mcq", text: "Нөхөх 4: Хүчиллэг хөрсийг саармагжуулахын тулд тариаланчид юу цацдаг вэ?", options: ["Шохой (шүлтлэг бодис)", "Давсны хүчил"], correct: 0, explain: "Шүлтлэг шохой хөрсний илүүдэл хүчлийг саармагжуулдаг." }
+          ]
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Шатах, Бичвэр ба Коррози",
+      title: "Шатах ба исэлдэх урвал, Бичвэрээс үгэн тэгшитгэл бичих ба Задлан шинжилгээ",
+      criteria: "Шалгуур (7.3.1.1-IV, 7.3.1.2-IV, 7.3.1.3, 7.3.2): Шатах, исэлдэх урвалыг шинж тэмдэгт үндэслэн ялган таних; бичвэр хэлбэрээр өгсөн илэрхийлэлд тохирох үгэн тэгшитгэлийг бичих; туршилтын өгөгдөлд задлан шинжилгээ хийх.",
+      questions: [
+        {
+          id: "IV_1",
+          type: "mcq",
+          text: "1. [Сонгох] Мөнгөлөг саарал өнгийн магнийн туузыг агаарт шатаахад нүд гялбам хурц цагаан гэрэл, их дулаан ялгарч цагаан нунтаг үүсэв. Харин төмөр хадаас чийгтэй агаарт хэдэн долоо хоногийн турш удаан зэврэв. Хоёр урвалын нийтлэг ба ялгаатай тал аль нь вэ?",
+          svg: `<svg viewBox="0 0 360 85" class="w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <circle cx="95" cy="42" r="22" fill="#fef08a" opacity="0.85"/><circle cx="95" cy="42" r="10" fill="#ffffff"/>
+                  <text x="95" y="76" text-anchor="middle" fill="#fde047" font-size="9" font-weight="bold">Магни шатах (Хурдан + Гэрэл)</text>
+                  <line x1="180" y1="12" x2="180" y2="74" stroke="#475569"/>
+                  <rect x="235" y="34" width="60" height="12" rx="4" fill="#9a3412" stroke="#fb923c"/>
+                  <text x="265" y="76" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="bold">Төмөр зэврэх (Удаан исэлдэх)</text>
+                </svg>`,
+          options: [
+            "Хоёулаа хүчилтөрөгчтэй нэгдэх ИСЭЛДЭХ урвал боловч шатах нь дулаан, гэрэл ялгаруулж хурдан явагддаг, зэврэх нь гэрэл гаргахгүй удаан явагддаг",
+            "Магни шатах нь физикийн үзэгдэл, төмөр зэврэх нь химийн үзэгдэл",
+            "Төмөр зэврэхэд хүчилтөрөгч оролцдоггүй",
+            "Магни шатахад ямар ч шинэ бодис үүсдэггүй"
+          ],
+          correct: 0,
+          explain: "Бодис хүчилтөрөгчтэй нэгдэхийг исэлдэх урвал гэнэ. Дулаан, гэрэл ялгаруулж хурдан явагдах исэлдэлтийг шатах, харин гэрэл гаргахгүй удаан явагдахыг удаан исэлдэх (зэврэх, амьсгалах) гэнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Шатах ба Удаан исэлдэх урвалын ялгаа",
+            content: "• <b>Нийтлэг тал:</b> Хоёулаа агаарын <b>хүчилтөрөгчтэй</b> нэгдэх исэлдэх урвал.<br>• <b>Шатах:</b> Маш <b>хурдан</b> явагдаж <b>дулаан ба гэрэл (дөл)</b> ялгаруулна.<br>• <b>Удаан исэлдэх (зэврэх):</b> Гэрэл гаргахгүйгээр <b>удаан</b> явагдана."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Шатах ба зэврэх урвалд агаарын ямар хий заавал оролцдог вэ?", options: ["Хүчилтөрөгч", "Азот"], correct: 0, explain: "Хоёулаа хүчилтөрөгчтэй нэгдэх исэлдэх урвал." },
+            { type: "mcq", text: "Нөхөх 2: Шатах урвал удаан исэлдэлтээс ямар шинж тэмдгээрээ ялгарах вэ?", options: ["Дулаан ба гэрэл (дөл) ялгаруулж маш хурдан явагддаг", "Ус шаарддаг"], correct: 0, explain: "Гэрэл ба их дулаан ялгаруулах нь шатах урвалын онцлог." },
+            { type: "mcq", text: "Нөхөх 3: Магни шатахад үүссэн цагаан нунтаг ямар бодис вэ?", options: ["Магнийн оксид", "Магнийн хлорид"], correct: 0, explain: "Магни + Хүчилтөрөгч → Магнийн оксид." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв битүү шилэн саванд хүчилтөрөгчийг нь дуусгавал асаж буй лаа яах вэ?", options: ["Унтарна (шатах урвал зогсоно)", "Улам тод асна"], correct: 0, explain: "Хүчилтөрөгчгүйгээр шатах урвал явагдахгүй." }
+          ]
+        },
+        {
+          id: "IV_2",
+          type: "match",
+          text: "2. [Харгалзуулах] Бичвэр хэлбэрээр өгсөн химийн өөрчлөлтийн илэрхийлэл бүрд тохирох үгэн тэгшитгэлийг харгалзуулна уу.",
+          pairs: [
+            { left: "«Магни туузыг давсны хүчилд хийхэд магнийн хлоридын уусмал үүсч, устөрөгчийн хий ялгарна»", right: "Магни + Давсны хүчил → Магнийн хлорид + Устөрөгч" },
+            { left: "«Нүүрс агаар дахь хүчилтөрөгчид бүрэн шатаж нүүрсхүчлийн хий үүсгэнэ»", right: "Нүүрстөрөгч + Хүчилтөрөгч → Нүүрсхүчлийн хий" },
+            { left: "«Кальцийн карбонатыг халаахад задарч кальцийн оксид ба нүүрсхүчлийн хий үүснэ»", right: "Кальцийн карбонат → Кальцийн оксид + Нүүрсхүчлийн хий" },
+            { left: "«Төмрийн сульфатын уусмал дээр натрийн гидроксид нэмэхэд төмрийн гидроксид ба натрийн сульфат үүснэ»", right: "Төмрийн сульфат + Натрийн гидроксид → Төмрийн гидроксид + Натрийн сульфат" }
+          ],
+          explain: "Бичвэрээс 'юу юутай урвалд орсон бэ?' гэдгийг олж сумны зүүн талд (эх бодис), 'юу үүссэн бэ?' гэдгийг олж баруун талд (бүтээгдэхүүн) бичнэ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Бичвэрээс үгэн тэгшитгэл бичих 3 алхам",
+            content: "1. Урвалд орж буй <b>эх бодисуудыг</b> олж зүүн талд <b>+</b> тэмдгээр холбон бич.<br>2. Дунд нь <b>→</b> сум тавь (<b>=</b> тэмдэг тавихгүй!).<br>3. Урвалаар үүссэн <b>бүтээгдэхүүн бодисуудыг</b> олж баруун талд <b>+</b> тэмдгээр холбон бич."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: «Нүүрс хүчилтөрөгчид шатаж нүүрсхүчлийн хий үүсгэнэ» бичвэрийн эх бодисууд аль нь вэ?", options: ["Нүүрстөрөгч + Хүчилтөрөгч", "Нүүрсхүчлийн хий"], correct: 0, explain: "Урвалд орсон нүүрстөрөгч ба хүчилтөрөгч нь эх бодис." },
+            { type: "mcq", text: "Нөхөх 2: «Кальцийн карбонат халаахад задарч кальцийн оксид ба нүүрсхүчлийн хий үүснэ» урвалд хэдэн эх бодис байна вэ?", options: ["1 эх бодис (Кальцийн карбонат)", "2 эх бодис"], correct: 0, explain: "Задрах урвалд нэг бодис задарч олон бодис үүсгэдэг." },
+            { type: "mcq", text: "Нөхөх 3: Үгэн тэгшитгэлд эх бодис ба бүтээгдэхүүний хооронд ямар тэмдэг бичдэг вэ?", options: ["→ (сум)", "÷ (хуваах)"], correct: 0, explain: "Үгэн тэгшитгэлд заавал → сум бичнэ." },
+            { type: "mcq", text: "Нөхөх 4: «Цайр хүхрийн хүчилтэй урвалд орж цайрын сульфат ба устөрөгч үүсгэнэ» тэгшитгэлийн баруун талд юу бичих вэ?", options: ["Цайрын сульфат + Устөрөгч", "Цайр + Хүхрийн хүчил"], correct: 0, explain: "Үүссэн бүтээгдэхүүнийг баруун талд бичнэ." }
+          ]
+        },
+        {
+          id: "IV_3",
+          type: "fill",
+          text: "3. [Нөхөх] Битүү колбонд 10 г төмрийн үртсийг чийгтэй агаартай хамт жинлээд хэд хоногийн дараа бүрэн зэврүүлсний дараа дахин жинлэжээ. Масс хадгалагдах хуулиар дүгнэлтийг нөхнө үү.",
+          svg: `<svg viewBox="0 0 340 80" class="w-full max-w-sm mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700">
+                  <rect x="45" y="18" width="95" height="44" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="92" y="44" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">Битүү сав (Эхэнд)</text>
+                  <text x="170" y="45" text-anchor="middle" fill="#34d399" font-size="13" font-weight="bold">=</text>
+                  <rect x="200" y="18" width="95" height="44" rx="6" fill="#1e293b" stroke="#fb923c"/><text x="247" y="44" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">Битүү сав (Зэвэрсэн)</text>
+                </svg>`,
+          segments: [
+            "Битүү савны нийт масс урвалын өмнө ба дараа ",
+            { blankId: 0, options: ["яг тэнцүү хэвээр", "2 дахин бага", "тэг болж"], correct: "яг тэнцүү хэвээр" },
+            " байна. Харин зөвхөн хадаасны өөрийнх нь массыг салгаж жинлэвэл агаараас ",
+            { blankId: 1, options: ["хүчилтөрөгч ба ус", "азот ба алт", "нүүрс"], correct: "хүчилтөрөгч ба ус" },
+            " өөртөө нэгдүүлсэн тул зэвэрсэн хадаасны масс анхны төмрөөс ",
+            { blankId: 2, options: ["ихэссэн", "багассан", "ууршсан"], correct: "ихэссэн" },
+            " байдаг."
+          ],
+          explain: "Битүү системд нийт масс хадгалагдана; харин зөвхөн төмрийг дангаар нь хэмжвэл агаарын O₂ ба H₂O нэмэгдсэн тул жин нь нэмэгддэг.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Зэврэлт ба Массын өөрчлөлт",
+            content: "• <b>Битүү савны нийт масс:</b> Өөрчлөгдөхгүй (атомууд устдаггүй).<br>• <b>Зөвхөн хадаасны масс:</b> Агаараас O₂ ба ус нэгдсэн тул <b>хүндэрч ихэснэ</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Битүү тагласан колбонд химийн урвал явагдахад нийт масс өөрчлөгдөх үү?", options: ["Үгүй, нийт масс хадгалагдана", "Тийм, алга болно"], correct: 0, explain: "Битүү саванд бодис гадагшлахгүй тул масс хэвээр байна." },
+            { type: "mcq", text: "Нөхөх 2: Зэвэрсэн хадаасыг дангаар нь жинлэхэд яагаад анхны төмрөөс хүнд болсон бэ?", options: ["Агаарын хүчилтөрөгч ба устай нэгдсэн тул", "Төмөр хайлсан тул"], correct: 0, explain: "Нэгдсэн O₂ ба усны масс нэмэгдсэн." },
+            { type: "mcq", text: "Нөхөх 3: Задгай саванд мод шатаахад үлдсэн үнс яагаад модноос хөнгөн байдаг вэ?", options: ["Үүссэн CO₂ ба усны уур агаарт дэгдсэн тул", "Атомууд устсан тул"], correct: 0, explain: "Хийн бүтээгдэхүүн агаарт тархсан тул үлдэгдэл хөнгөн харагдана." },
+            { type: "mcq", text: "Нөхөх 4: Төмөр зэврэх үгэн тэгшитгэлийг гүйцээ: Төмөр + Хүчилтөрөгч + Ус → ...", options: ["Төмрийн оксид (Зэв)", "Төмрийн хлорид"], correct: 0, explain: "Устай төмрийн оксид буюу зэв үүснэ." }
+          ]
+        },
+        {
+          id: "IV_4",
+          type: "mcq",
+          text: "4. [Сонгох] Сурагч A, B, C гурван үл мэдэгдэх шингэнийг танихаар индикатороор шалгахад дараах үр дүн гарчээ. Аль дүгнэлт зөв бэ?\n• А шингэн: Лакмусыг улаан болгосон.\n• B шингэн: Фенолфталеиныг ягаан болгосон.\n• C шингэн: А ба B хоёрыг тэнцүү хольсны дараа лакмус нил ягаан болсон.",
+          options: [
+            "А нь хүчил, B нь шүлт бөгөөд тэдгээр нь харилцан үйлчилж саармаг давсны уусмал (C) үүсгэсэн",
+            "А нь шүлт, B нь хүчил, C нь хүчтэй хүчил байна",
+            "А, B, C гурав гурвуулаа цэвэр ус байна",
+            "А ба B холилдоход ямар ч урвал явагдаагүй"
+          ],
+          correct: 0,
+          explain: "А (хүчил) + B (шүлт) холилдоход саармагжих урвал явагдаж саармаг уусмал C үүссэн тул лакмус нил ягаан өнгөтэй болжээ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Индикаторын үр дүнгээс бодис таних",
+            content: "• Лакмус улаан → <b>Хүчил (А)</b>.<br>• Фенолфталеин ягаан → <b>Шүлт (B)</b>.<br>• Хүчил + Шүлт → <b>Саармаг уусмал (C)</b> (лакмус нил ягаан)."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: А шингэн лакмусыг улаан болгосон тул ямар бодис вэ?", options: ["Хүчил", "Шүлт"], correct: 0, explain: "Хүчил лакмусыг улаан болгоно." },
+            { type: "mcq", text: "Нөхөх 2: B шингэн фенолфталеиныг ягаан болгосон тул ямар бодис вэ?", options: ["Шүлт (суурь)", "Саармаг ус"], correct: 0, explain: "Шүлт фенолфталеиныг ягаан болгоно." },
+            { type: "mcq", text: "Нөхөх 3: C уусмалд фенолфталеин дусаавал ямар өнгөтэй байх вэ?", options: ["Өнгөгүй (саармаг тул)", "Ягаан"], correct: 0, explain: "Саармаг орчинд фенолфталеин өнгөгүй." },
+            { type: "mcq", text: "Нөхөх 4: Хүчил ба шүлтийн урвалыг юу гэж нэрлэдэг вэ?", options: ["Саармагжих урвал", "Шатах урвал"], correct: 0, explain: "Хүчил + Шүлт → Давс + Ус нь саармагжих урвал юм." }
+          ]
+        },
+        {
+          id: "IV_5",
+          type: "match",
+          text: "5. [Харгалзуулах] 4 өөр байгууламж, эдлэлийг коррозиос хамгаалах хамгийн оновчтой арга ба шалтгаантай нь харгалзуулна уу.",
+          pairs: [
+            { left: "Том төмөр гүүр, цахилгааны шон", right: "Зэвэрдэггүй будгаар будах (том талбайг хямд, найдвартай тусгаарлана)" },
+            { left: "Усан онгоцны ёроол хэсэг", right: "Идэвхтэй цайр/магни хавтан бэхлэх (далайн давстай усанд төмрийн өмнөөс исэлдэнэ)" },
+            { left: "Машины хөдөлгүүрийн поршень ба араа", right: "Тосолгооны тосоор тослох (өндөр хурдтай үрэлт ба чийгнээс хамгаална)" },
+            { left: "Мэс заслын багаж ба хүнсний сав", right: "Зэвэрдэггүй ган ашиглах (будаг, тос хоол/цусанд холилдохгүй цэвэр)" }
+          ],
+          explain: "Коррозиос хамгаалах аргыг сонгохдоо тухайн эдлэлийн хэмжээ, ажиллах орчин (давстай ус, хөдөлгөөн, хүнс/анагаах)-ыг харгалзана.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Практикт коррозийн хамгаалалт сонгох",
+            content: "• Гүүр/шон → <b>Будах</b>.<br>• Усан онгоц → <b>Цайр/магни хамгаалалт</b>.<br>• Хөдөлгүүрийн араа → <b>Тослох</b>.<br>• Мэс засал/хүнс → <b>Зэвэрдэггүй ган</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Том гүүрийг яагаад зэвэрдэггүй гангаар бүхэлд нь хийдэггүй вэ?", options: ["Зэвэрдэггүй ган маш үнэтэй тул будах нь эдийн засгийн хувьд хэмнэлттэй", "Гүүр усанд хөвдөг тул"], correct: 0, explain: "Том хийцийг будах нь хамгийн тохиромжтой." },
+            { type: "mcq", text: "Нөхөх 2: Мэс заслын хутгыг яагаад тосолж эсвэл будаж хамгаалдаггүй вэ?", options: ["Ариутгахад амар, будаг ховхрохгүй зэвэрдэггүй ган хэрэгтэй тул", "Хутга төмөр биш тул"], correct: 0, explain: "Эмнэлгийн багажид зэвэрдэггүй ган зайлшгүй." },
+            { type: "mcq", text: "Нөхөх 3: Усан онгоцны их биед яагаад цайрын хавтан бэхэлдэг вэ?", options: ["Цайр төмрөөс идэвхтэй тул түрүүлж исэлдэж онгоцыг хамгаална", "Онгоцыг хүндрүүлэхийн тулд"], correct: 0, explain: "Цайр золиослогдох анод болж төмрийг хамгаална." },
+            { type: "mcq", text: "Нөхөх 4: Хөдөлгүүрийн доторх арааг юугаар хамгаалдаг вэ?", options: ["Хөдөлгүүрийн тосоор тослох", "Усан будгаар будах"], correct: 0, explain: "Тос чийг ба үрэлтээс хамгаална." }
+          ]
+        },
+        {
+          id: "IV_6",
+          type: "fill",
+          text: "6. [Нөхөх] Төмөр зэврэх нөхцөлийг илрүүлэх хяналттай туршилтын дүгнэлтийг гүйцээж нөхнө үү.",
+          segments: [
+            "Зөвхөн усны нөлөөг шалгахын тулд 1-р хуруу шилэнд ус + агаар, 2-р хуруу шилэнд буцалгасан ус + тос хийсэн. Үр дүнд нь зөвхөн ",
+            { blankId: 0, options: ["1-р хуруу шилний", "2-р хуруу шилний", "аль нь ч биш"], correct: "1-р хуруу шилний" },
+            " хадаас зэвэрсэн нь төмөр зэврэхэд ",
+            { blankId: 1, options: ["хүчилтөрөгч (агаар)", "ургамлын тос", "нарны гэрэл"], correct: "хүчилтөрөгч (агаар)" },
+            " зайлшгүй шаардлагатайг батална. Мөн хуурай агаартай шилэнд хадаас зэврээгүй нь ",
+            { blankId: 2, options: ["ус (чийг)", "азот", "давс"], correct: "ус (чийг)" },
+            " мөн зайлшгүй хэрэгтэйг харуулна."
+          ],
+          explain: "Хоёр хүчин зүйл (ус ба хүчилтөрөгч)-ийн аль нэгийг нь хасахад зэврэлт зогсож байгаа нь хоёулаа зайлшгүй нөхцөл болохыг нотолно.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Хяналттай туршилтаар нөхцөл нотлох",
+            content: "• Агаар хаахад (буцалгасан ус + тос) зэврээгүй → <b>Хүчилтөрөгч хэрэгтэй</b>.<br>• Ус хаахад (хуурай агаар + CaCl₂) зэврээгүй → <b>Ус хэрэгтэй</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 1-р ба 2-р хуруу шилний ялгаа юу байсан бэ?", options: ["1-р шилэнд агаар (O₂) байсан, 2-р шилэнд байгаагүй", "1-р шилэнд хадаас байгаагүй"], correct: 0, explain: "Зөвхөн хүчилтөрөгчийн байгаа эсэхээр ялгаатай." },
+            { type: "mcq", text: "Нөхөх 2: Хуурай агаартай шилэнд хадаас зэврээгүй нь юуг баталсан бэ?", options: ["Ус (чийг) байхгүй бол зөвхөн агаарт төмөр зэврэхгүйг", "Агаарт хүчилтөрөгч байхгүйг"], correct: 0, explain: "Усгүйгээр зэврэлт явагдахгүй." },
+            { type: "mcq", text: "Нөхөх 3: Төмөр зэврэх урвалын эх бодисуудыг нэрлэнэ үү.", options: ["Төмөр + Хүчилтөрөгч + Ус", "Төмөр + Азот"], correct: 0, explain: "Төмөр, хүчилтөрөгч, ус гурав урвалд орно." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв 1-р шилэнд 1 халбага давс нэмбэл яах вэ?", options: ["Зэврэлт бүр хурдан явагдана", "Зэврэхээ болино"], correct: 0, explain: "Давс коррозийг хурдасгадаг." }
+          ]
+        },
+        {
+          id: "IV_7",
+          type: "mcq",
+          text: "7. [Сонгох] Бичвэр: «Лабораторид цайрын мөхлөг дээр шингэрүүлсэн хүхрийн хүчил хийхэд устөрөгчийн хий ялгарч, саванд цайрын сульфатын уусмал үүсэв.» Энэ бичвэрт тохирох үгэн тэгшитгэл аль нь вэ?",
+          options: [
+            "Цайр + Хүхрийн хүчил → Цайрын сульфат + Устөрөгч",
+            "Цайрын сульфат + Устөрөгч → Цайр + Хүхрийн хүчил",
+            "Цайр + Хүхэр → Цайрын сульфид",
+            "Цайр + Давсны хүчил → Цайрын хлорид + Устөрөгч"
+          ],
+          correct: 0,
+          explain: "Эх бодис: Цайр ба Хүхрийн хүчил; Бүтээгдэхүүн: Цайрын сульфат ба Устөрөгч.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Бичвэрийг тэгшитгэл болгох",
+            content: "Эх бодис: <b>Цайр + Хүхрийн хүчил</b> → Бүтээгдэхүүн: <b>Цайрын сульфат + Устөрөгч</b>."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Энэ урвалд ямар хүчил ашигласан бэ?", options: ["Хүхрийн хүчил", "Давсны хүчил"], correct: 0, explain: "Бичвэрт 'хүхрийн хүчил' гэж өгөгдсөн." },
+            { type: "mcq", text: "Нөхөх 2: Үүссэн давсны нэр аль нь вэ?", options: ["Цайрын сульфат", "Цайрын сульфид"], correct: 0, explain: "Хүхрийн хүчлийн давс тул цайрын сульфат." },
+            { type: "mcq", text: "Нөхөх 3: Ялгарсан хийн нэр аль нь вэ?", options: ["Устөрөгч", "Нүүрсхүчлийн хий"], correct: 0, explain: "Устөрөгчийн хий ялгарсан." },
+            { type: "mcq", text: "Нөхөх 4: Сумны зүүн талд юуг бичдэг вэ?", options: ["Эх бодисуудыг (Цайр + Хүхрийн хүчил)", "Бүтээгдэхүүн бодисуудыг"], correct: 0, explain: "Зүүн талд эх бодис, баруун талд бүтээгдэхүүнийг бичнэ." }
+          ]
+        },
+        {
+          id: "IV_8",
+          type: "match",
+          text: "8. [Харгалзуулах] 7-р ангийн «Материалын өөрчлөлт» нэгжийн 4 үндсэн агуулгыг нэгдсэн дүгнэлттэй нь харгалзуулна уу.",
+          pairs: [
+            { left: "Химийн урвалыг таних (7.3.1.1)", right: "Өнгө, үнэр, хий, дулаан/гэрэл, тунадас зэрэг шинж тэмдгээр шинэ бодис үүссэнийг нотлох" },
+            { left: "Үгэн тэгшитгэл бичих (7.3.1.2)", right: "Эх бодис → Бүтээгдэхүүн хэлбэрээр оксид, хлорид, фторид, сульфид, гидроксид, сульфатыг зөв нэрлэх" },
+            { left: "Индикатор хэрэглэх (7.3.1.3)", right: "Лакмус, фенолфталеинаар хүчиллэг, саармаг, шүлтлэг орчны өөрчлөлтийг харуулах" },
+            { left: "Коррозиос сэргийлэх (7.3.2)", right: "Ус ба хүчилтөрөгчөөс тусгаарлах будах, тослох, цайрдах, зэвэрдэггүй ган ашиглах" }
+          ],
+          explain: "Үнэлгээний нэгж 3-ийн 4 суралцахуйн үр дүнгийн шалгуурыг бүрэн нэгтгэн дүгнэлээ.",
+          inlineTheory: {
+            title: "Онолын сэргээлт: Материалын өөрчлөлт нэгжийн дүгнэлт",
+            content: "1. Шинж тэмдгээр урвалыг таних.<br>2. Нэгдлүүдийг нэрлэж үгэн тэгшитгэл бичих.<br>3. Индикатороор орчны өөрчлөлтийг батлах.<br>4. Зэврэлтийн нөхцөлийг мэдэж зөв хамгаалалт сонгох."
+          },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Химийн урвалыг физикийн үзэгдлээс ялгах хамгийн гол шинж юу вэ?", options: ["Шинэ бодис үүсэх", "Зөвхөн хэлбэр өөрчлөгдөх"], correct: 0, explain: "Химийн урвалаар заавал шинэ бодис үүснэ." },
+            { type: "mcq", text: "Нөхөх 2: Металл + Хүчил урвалаар ихэвчлэн ямар хий ялгардаг вэ?", options: ["Устөрөгч", "Хүчилтөрөгч"], correct: 0, explain: "Устөрөгч ялгарна." },
+            { type: "mcq", text: "Нөхөх 3: Фенолфталеин ямар орчинд ягаан өнгөтэй болдог вэ?", options: ["Шүлтлэг орчинд", "Хүчиллэг орчинд"], correct: 0, explain: "Шүлтлэг орчинд ягаан болно." },
+            { type: "mcq", text: "Нөхөх 4: Төмөр зэврэхэд ямар хоёр зүйл зэрэг хэрэгтэй вэ?", options: ["Ус ба Хүчилтөрөгч", "Гэрэл ба Азот"], correct: 0, explain: "Ус ба хүчилтөрөгч хоёулаа хэрэгтэй." }
+          ]
+        }
+      ]
+    }
+  };
+
+  let sessionData = {
+    angi: "",
+    ner: "",
+    email: "",
+    isTeacher: false,
+    daalgavar: "7-р анги: Материалын өөрчлөлт (Химийн урвал ба үгэн тэгшитгэл)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+
+  function round2(n) {
+    return Number((n || 0).toFixed(2));
+  }
+
+  function getLocalStateKey() {
+    const userPart = (sessionData.email || sessionData.ner || "guest").toLowerCase().trim();
+    return `khimi_7angi_material_uurchlult_${userPart}`;
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      if (raw) qStates = JSON.parse(raw) || {};
+    } catch (e) {
+      qStates = {};
+    }
+  }
+
+  function persistState() {
+    try {
+      qStates["_updatedAt"] = new Date().toLocaleString("mn-MN");
+      localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates));
+    } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = {
+        userAns: null,
+        checked: false,
+        initialScore: 0,
+        theoryRead: false,
+        recoveryScore: 0,
+        remAnswers: {},
+        remChecked: false
+      };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) {
+        btn.classList.add("active");
+        btn.classList.remove("text-slate-700", "hover:bg-slate-50");
+        sec.classList.remove("hidden");
+      } else {
+        btn.classList.remove("active");
+        btn.classList.add("text-slate-700", "hover:bg-slate-50");
+        sec.classList.add("hidden");
+      }
+    });
+
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) {
+    switchMainTab("worksheet");
+    switchLevel(lvl);
+  }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) {
+      switchLevel(order[idx + 1]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      switchMainTab("summary");
+    }
+  }
+
+  function resetLevelToRetake(lvl) {
+    if (!confirm(`${lvl} түвшний 8 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 8 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+
+    const hasCheckedInLevel = lvlData.questions.some(q => getQState(q.id).checked);
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) {
+      if (hasCheckedInLevel) retakeBtn.classList.remove("hidden");
+      else retakeBtn.classList.add("hidden");
+    }
+
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) {
+      nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    }
+
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML =
+      lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") bodyHtml = renderMCQBody(q, st);
+    else if (q.type === "fill") bodyHtml = renderFillBody(q, st);
+    else if (q.type === "match") bodyHtml = renderMatchBody(q, st);
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `
+          <div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">
+            🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/>
+            <span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span>
+          </div>
+        `;
+      } else {
+        const theoryTitle = (q.inlineTheory && q.inlineTheory.title) ? q.inlineTheory.title : "Онолын сэргээлт";
+        const theoryContent = (q.inlineTheory && q.inlineTheory.content) ? q.inlineTheory.content : q.explain;
+
+        postCheckHtml = `
+          <div class="mt-4 space-y-4">
+            <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span>
+                <span>📖 ${theoryTitle}</span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">
+                ${theoryContent}
+              </div>
+              ${!st.theoryRead ? `
+                <div class="flex justify-end pt-1">
+                  <button onclick="markTheoryStudied('${q.id}')"
+                    class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+                    📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)
+                  </button>
+                </div>
+              ` : `
+                <div class="text-xs font-extrabold text-emerald-700">
+                  ✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:
+                </div>
+              `}
+            </div>
+            ${st.theoryRead ? renderRemediationBox(q, st) : ""}
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div>
+          <div class="shrink-0">${statusBadge}</div>
+        </div>
+        ${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}
+        <div class="mt-3">${bodyHtml}</div>
+        ${!st.checked ? `
+          <div class="mt-4 flex justify-end">
+            <button onclick="checkMainQuestion('${q.id}')"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              ✅ Хариу шалгах
+            </button>
+          </div>
+        ` : ""}
+        ${postCheckHtml}
+      </div>
+    `;
+  }
+
+  function renderMCQBody(q, st) {
+    return `
+      <div class="grid grid-cols-1 gap-2.5">
+        ${q.options.map((opt, oIdx) => {
+          const isSelected = st.userAns === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400";
+          let tag = "";
+          if (st.checked) {
+            if (oIdx === q.correct) {
+              style = "border-emerald-500 bg-emerald-50 text-emerald-950";
+              tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`;
+            } else if (isSelected && oIdx !== q.correct) {
+              style = "border-rose-400 bg-rose-50 text-rose-950";
+              tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`;
+            } else {
+              style = "border-slate-200 bg-slate-50 opacity-70";
+            }
+          } else if (isSelected) {
+            style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+          }
+
+          return `
+            <label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}"
+              class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}">
+              <input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+              ${tag}
+            </label>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) {
+        selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      }
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const correctionHint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+
+      return `
+        <span class="inline-flex items-center my-1">
+          <select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""}
+            class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}">
+            <option value="">-- сонгох --</option>
+            ${opts}
+          </select>
+          ${correctionHint}
+        </span>
+      `;
+    }).join("");
+
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+
+    return `
+      <div class="space-y-2.5">
+        ${q.pairs.map((pair, pIdx) => {
+          const val = ansObj[pIdx] || "";
+          let rowStyle = "border-slate-200 bg-white";
+          let statusIcon = "";
+          if (st.checked) {
+            if (val === pair.right) {
+              rowStyle = "border-emerald-400 bg-emerald-50";
+              statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`;
+            } else {
+              rowStyle = "border-rose-400 bg-rose-50";
+              statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`;
+            }
+          }
+
+          return `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}">
+              <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span>
+                <span>${pair.left}</span>
+              </div>
+              <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+              <div class="md:col-span-6">
+                <select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""}
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600">
+                  <option value="">-- Тохирох тайлбарыг сонгоно уу --</option>
+                  ${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}
+                </select>
+                ${statusIcon}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `
+        <div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div>
+            <span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold";
+                else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950";
+              } else if (isSel) {
+                optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+              }
+              return `
+                <label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}"
+                  class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}">
+                  <input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <span>${opt}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+          ${st.remChecked ? `
+            <div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">
+              ${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-950">
+            🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)
+          </div>
+          ${st.remChecked ? `
+            <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">
+              Нөхөж авсан: +${st.recoveryScore} / 1 оноо
+            </span>
+          ` : ""}
+        </div>
+        <div class="space-y-3">${remHtml}</div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          ${!st.remChecked ? `
+            <button onclick="checkRemediation('${q.id}')"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">
+              ✅ Нөхөх 4 даалгаврыг шалгах
+            </button>
+          ` : (st.recoveryScore < 1 ? `
+            <button onclick="retryRemediation('${q.id}')"
+              class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">
+              ↻ Онолыг дахин харж нөхөх даалгаврыг давтах
+            </button>
+          ` : "")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+
+    document.getElementById("summary-student-meta").textContent =
+      `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+
+    let answeredTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      LEVELS_DATA[lvl].questions.forEach(q => {
+        if (getQState(q.id).checked) answeredTotal++;
+      });
+    });
+
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 32`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 32`;
+
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) {
+      if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)";
+      else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)";
+      else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)";
+      else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)";
+      else gradeLabel = "🔄 Дахин судлах (F)";
+    }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const lvlObj = LEVELS_DATA[lvl];
+      const hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+
+      return `
+        <tr class="bg-white hover:bg-slate-50">
+          <td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td>
+          <td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td>
+          <td class="p-3 font-bold text-slate-700">${sc.anh} / 8</td>
+          <td class="p-3 font-bold text-amber-600">+${sc.nokh}</td>
+          <td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 8</td>
+          <td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td>
+          <td class="p-3 text-right">
+            <button onclick="openLevelFromSummary('${lvl}')"
+              class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">
+              ${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600";
+        let pts = "—";
+        if (st.checked) {
+          const totalQ = round2(st.initialScore + st.recoveryScore);
+          pts = `${totalQ}`;
+          if (st.initialScore === 1) bg = "bg-emerald-500 text-white";
+          else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950";
+          else bg = "bg-rose-500 text-white";
+        }
+        return `
+          <div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}">
+            <div>#${idx + 1}</div>
+            <div>${pts}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+          <div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин (${LEVELS_DATA[lvl].shortTitle})</div>
+          <div class="grid grid-cols-8 gap-1">${pills}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    st.userAns = optIdx;
+    renderCurrentLevel();
+  }
+
+  function handleFillChange(qId, blankId, val) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    if (!st.userAns || typeof st.userAns !== "object") st.userAns = {};
+    st.userAns[blankId] = val;
+  }
+
+  function handleMatchChange(qId, pairIdx, val) {
+    const st = getQState(qId);
+    if (st.checked) return;
+    if (!st.userAns || typeof st.userAns !== "object") st.userAns = {};
+    st.userAns[pairIdx] = val;
+  }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    if (!q) return;
+    const st = getQState(qId);
+    if (st.checked) return;
+
+    let isCorrect = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; }
+      isCorrect = (st.userAns === q.correct);
+    } else if (q.type === "fill") {
+      const ansObj = st.userAns || {};
+      const blanks = q.segments.filter(s => typeof s === "object");
+      if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; }
+      isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct);
+    } else if (q.type === "match") {
+      const ansObj = st.userAns || {};
+      if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; }
+      isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right);
+    }
+
+    st.checked = true;
+    st.initialScore = isCorrect ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+  }
+
+  function markTheoryStudied(qId) {
+    const st = getQState(qId);
+    st.theoryRead = true;
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function handleRemSelect(qId, rIdx, oIdx) {
+    const st = getQState(qId);
+    if (st.remChecked) return;
+    st.remAnswers[rIdx] = oIdx;
+    renderCurrentLevel();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    if (!q) return;
+    const st = getQState(qId);
+
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) {
+        alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`);
+        return;
+      }
+    }
+
+    let correctCount = 0;
+    q.remediation.forEach((rq, idx) => {
+      if (st.remAnswers[idx] === rq.correct) correctCount++;
+    });
+
+    st.remChecked = true;
+    st.recoveryScore = round2(correctCount * 0.25);
+
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+  }
+
+  function retryRemediation(qId) {
+    const st = getQState(qId);
+    st.remChecked = false;
+    st.remAnswers = {};
+    renderCurrentLevel();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    const questions = LEVELS_DATA[lvl].questions;
+    let anh = 0, nokh = 0;
+    questions.forEach(q => {
+      const st = getQState(q.id);
+      anh += st.initialScore;
+      nokh += st.recoveryScore;
+    });
+    anh = round2(anh);
+    nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return {
+      anh, nokh, ets,
+      anhPct: Number(((anh / 8) * 100).toFixed(1)),
+      etsPct: Number(((ets / 8) * 100).toFixed(1))
+    };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    const allLevels = {};
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      grandTotal = round2(grandTotal + sc.ets);
+      allLevels[mapNames[lvl]] = `${sc.ets}/8 (${sc.etsPct}%)`;
+    });
+
+    const grandPct = Number(((grandTotal / 32) * 100).toFixed(1));
+    return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/32 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 8 оноо (${sc.etsPct}%)`;
+    });
+
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 8`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 8 (${cur.etsPct}%)`;
+
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = grand.totalText;
+  }
+
+  function buildSheetResultString() {
+    const grand = getGrandTotalBreakdown();
+    const parts = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `${lvl}:${sc.ets}/8(${sc.etsPct}%)`;
+    });
+    return `Нийт: ${grand.totalText} | ${parts.join(", ")}`;
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    const ind = document.getElementById("sheet-sync-indicator");
+    const insideIframe = (window.parent && window.parent !== window);
+    if (insideIframe) {
+      if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа";
+      return;
+    }
+    if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна...";
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600);
+  }
+
+  function manualSyncNow() {
+    notifyParentPlatform();
+    const insideIframe = (window.parent && window.parent !== window);
+    if (!insideIframe) {
+      sendToGoogleSheet();
+    }
+    alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн багшийн Google Sheets хүснэгтэд илгээгдлээ!");
+  }
+
+  function notifyParentPlatform() {
+    const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const sc = getLevelScoreBreakdown(currentLevel);
+    const grand = getGrandTotalBreakdown();
+
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        level: lvlMap[currentLevel],
+        tuvshin: lvlMap[currentLevel],
+        score: `${sc.ets}/8 (${sc.etsPct}%)`,
+        onoo: `${sc.ets}/8 (${sc.etsPct}%)`,
+        percent: `${sc.etsPct}%`,
+        allLevels: grand.allLevels,
+        totalText: grand.totalText,
+        totalScore: grand.grandTotal,
+        totalPercent: grand.grandPct,
+        result: buildSheetResultString(),
+        dun: grand.totalText
+      }, "*");
+    } catch (e) {}
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent && window.parent !== window) return;
+    if (!sessionData.sheetUrl) return;
+    if (!sessionData.ner || sessionData.ner === "Сурагч") return;
+    const s1 = getLevelScoreBreakdown("I");
+    const s2 = getLevelScoreBreakdown("II");
+    const s3 = getLevelScoreBreakdown("III");
+    const s4 = getLevelScoreBreakdown("IV");
+    const grand = getGrandTotalBreakdown();
+    const fullResult = buildSheetResultString();
+
+    const payload = {
+      angi: sessionData.angi || "",
+      ner: sessionData.ner || "",
+      email: sessionData.email || "",
+      daalgavar: sessionData.daalgavar || "7-р анги: Материалын өөрчлөлт (Химийн урвал ба үгэн тэгшитгэл)",
+      result: fullResult,
+      onoo: fullResult,
+      score: fullResult,
+      dun: grand.totalText,
+      niit: grand.totalText,
+      totalScore: grand.grandTotal,
+      percent: `${grand.grandPct}%`,
+      tuvshin1: `${s1.ets}/8 (${s1.etsPct}%)`,
+      tuvshin2: `${s2.ets}/8 (${s2.etsPct}%)`,
+      tuvshin3: `${s3.ets}/8 (${s3.etsPct}%)`,
+      tuvshin4: `${s4.ets}/8 (${s4.etsPct}%)`
+    };
+
+    fetch(sessionData.sheetUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д сүүлийн оноо хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  // =========================================================================
+  // ОНОЛЫН 1-Р ХЭСЭГ: ФИЗИКИЙН БА ХИМИЙН ҮЗЭГДЭЛ, 5 ШИНЖ ТЭМДГИЙН СИМУЛЯТОР
+  // =========================================================================
+  const TRANSITION_INFO = {
+    physical: {
+      title: "🧊 Физикийн үзэгдэл (Шинэ бодис үүсэхгүй)",
+      energy: "Ангилал: Физикийн өөрчлөлт",
+      badge: "Физикийн үзэгдэл: Жижиг хэсгийн бүтэц хэвээр, зөвхөн төлөв/хэлбэр өөрчлөгдөнө",
+      desc: "Физикийн үзэгдлийн үед бодисын зөвхөн хэлбэр, хэмжээ эсвэл төлөв (хатуу, шингэн, хий) өөрчлөгдөх боловч <b>шинэ бодис үүсдэггүй</b>. Жишээ нь: мөс хайлах, шил хагарах, цаас урах, усанд давс уусах.",
+      dist: "Үүсэхгүй",
+      force: "Өөрчлөгдөхгүй",
+      ke: "Ихэвчлэн эргэнэ"
+    },
+    chemical: {
+      title: "⚗️ Химийн үзэгдэл / Урвал (Шинэ бодис үүснэ)",
+      energy: "Ангилал: Химийн өөрчлөлт",
+      badge: "Химийн урвал: Атомууд дахин хуваарилагдаж ЦОО ШИНЭ бодис үүснэ",
+      desc: "Химийн урвалын үед эх бодисуудын жижиг хэсгүүдийн хоорондын холбоо тасарч, атомууд өөр хоорондоо шинээр холбогдон <b>шинэ шинж чанартай бодис</b> үүсгэнэ.",
+      dist: "Шинэ бодис үүснэ",
+      force: "Шинэ холбоо үүснэ",
+      ke: "Буцахад бэрх"
+    },
+    combustion: {
+      title: "🔥 Шатах ба Исэлдэх урвал (+ Хүчилтөрөгч)",
+      energy: "Хүчилтөрөгчтэй нэгдэх урвал",
+      badge: "Шатах: Хурдан исэлдэж дулаан+гэрэл гарна | Зэврэх: Удаан исэлдэнэ",
+      desc: "Бодис агаарын <b>хүчилтөрөгчтэй</b> нэгдэх урвалыг исэлдэх урвал гэнэ. Их дулаан, гэрэл ялгаруулж хурдан явагдвал <b>шатах</b>, гэрэл гаргахгүй удаан явагдвал <b>удаан исэлдэх (зэврэх)</b> гэнэ.",
+      dist: "Оксид / CO₂ үүснэ",
+      force: "O₂-тэй нэгдэнэ",
+      ke: "Дулаан ялгаруулна"
+    },
+    color: {
+      title: "🎨 1-р шинж тэмдэг: Өнгө өөрчлөгдөх",
+      energy: "Химийн урвалын шинж",
+      badge: "Өнгө хувирах: Зэс халаахад харлах, зүссэн алим борлох, индиго хувирах",
+      desc: "Шинэ өнгөтэй химийн нэгдэл үүссэн тул уусмал эсвэл гадаргуугийн өнгө өөрчлөгдөнө. Жишээ нь: улаан зэс халахад хар өнгийн зэсийн оксид үүснэ.",
+      dist: "Өнгөтэй нэгдэл",
+      force: "Шинэ холбоо үүснэ",
+      ke: "Нүдээр харагдана"
+    },
+    gas: {
+      title: "🫧 2-р шинж тэмдэг: Хий ялгарах (Хөөсрөх)",
+      energy: "Химийн урвалын шинж",
+      badge: "Хий ялгарах: Сод + Цууны хүчил (CO₂), Цайр + Давсны хүчил (H₂)",
+      desc: "Шингэн дотор хатуу эсвэл шингэн бодис урвалд орж хийн төлөвтэй шинэ бодис үүсэхэд хийн бөмбөлгүүд дээш хөөрч хөөсөрнө.",
+      dist: "Хийн бодис үүснэ",
+      force: "Хий дэгдэн гарна",
+      ke: "Бөмбөлөг үүснэ"
+    },
+    precipitate: {
+      title: "🧱 3-р шинж тэмдэг: Тунадас буух",
+      energy: "Химийн урвалын шинж",
+      badge: "Тунадас: 2 тунгалаг уусмалыг холиход уусдаггүй хатуу бодис үүснэ",
+      desc: "Хоёр уусмалыг холиход усанд уусдаггүй шинэ хатуу бодис үүсч савны ёроолд булингартан тунаж буухыг тунадас буух гэнэ.",
+      dist: "Уусдаггүй хатуу",
+      force: "Ёроолд тунана",
+      ke: "Булингартана"
+    },
+    heat: {
+      title: "🔥 4-р шинж тэмдэг: Дулаан, гэрэл ялгарах (эсвэл хөрөх)",
+      energy: "Энергийн өөрчлөлт",
+      badge: "Дулаан/гэрэл: Мод, магни шатах (+Q), сод+хүчил хөрөх (-Q)",
+      desc: "Химийн холбоо тасарч шинээр үүсэх үед энерги ялгарч сав халах, гэрэл гарах эсвэл орчноос дулаан шингээж хөрөх үзэгдэл ажиглагдана.",
+      dist: "Шинэ бодис + Энерги",
+      force: "Холбооны энерги",
+      ke: "Температур өөрчлөгдөнө"
+    },
+    odor: {
+      title: "👃 5-р шинж тэмдэг: Өвөрмөц үнэр гарах",
+      energy: "Химийн урвалын шинж",
+      badge: "Үнэр гарах: Сүү гашлах, хүхэр шатах (хурц үнэр), өндөг муудах",
+      desc: "Урвалаар дэгдэмхий шинж чанартай шинэ хий, уур үүссэнээр анх байгаагүй шинэ үнэр мэдрэгдэнэ.",
+      dist: "Дэгдэмхий нэгдэл",
+      force: "Шинэ молекул үүснэ",
+      ke: "Агаарт тархана"
+    },
+    physmix: {
+      title: "❄️ Физикийн үзэгдэл (Хайлах, Уусах, Жижиглэх)",
+      energy: "Шинэ бодис үүсэхгүй",
+      badge: "Мөс хайлах, усанд давс уусах, шил хагарах — зөвхөн жижиг хэсгийн байрлал солигдоно",
+      desc: "Усанд давс уусгахад давс ба усны жижиг хэсгүүд хоорондоо холилдох боловч тус бүрийнхээ химийн шинж чанарыг хадгалж үлдэнэ.",
+      dist: "Үүсэхгүй",
+      force: "Молекул хэвээр",
+      ke: "Ууршуулж ялгаж болно"
+    }
+  };
+
+  let curTransKey = "physical";
+  let transParticles = [];
+  let transTick = 0;
+  const pCanvas = document.getElementById("particle-canvas");
+  const pCtx = pCanvas.getContext("2d");
+
+  function buildTransParticles(key) {
+    transParticles = [];
+    transTick = 0;
+    for (let i = 0; i < 16; i++) {
+      transParticles.push({
+        x: 35 + Math.random() * 220,
+        y: 30 + Math.random() * 115,
+        vx: (Math.random() - 0.5) * 2.4,
+        vy: (Math.random() - 0.5) * 2.4,
+        type: i % 2
+      });
+    }
+  }
+
+  function selectTransitionMode(key) {
+    curTransKey = key;
+    buildTransParticles(key);
+
+    Object.keys(TRANSITION_INFO).forEach(k => {
+      const btn = document.getElementById(`tbtn-${k}`);
+      if (!btn) return;
+      if (k === key) btn.classList.add("ring-2", "ring-slate-900", "scale-[1.03]");
+      else btn.classList.remove("ring-2", "ring-slate-900", "scale-[1.03]");
+    });
+
+    const info = TRANSITION_INFO[key];
+    document.getElementById("trans-title").textContent = info.title;
+    document.getElementById("trans-energy-tag").textContent = info.energy;
+    document.getElementById("trans-badge-bar").textContent = info.badge;
+    document.getElementById("trans-desc").textContent = info.desc;
+    document.getElementById("prop-dist").textContent = info.dist;
+    document.getElementById("prop-force").textContent = info.force;
+    document.getElementById("prop-ke").textContent = info.ke;
+  }
+
+  function renderTransitionLoop() {
+    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+    transTick++;
+    const isPhys = (curTransKey === "physical" || curTransKey === "physmix");
+
+    // Тунадас буух дэвсгэр
+    if (curTransKey === "precipitate") {
+      pCtx.fillStyle = "rgba(245, 158, 11, 0.22)";
+      pCtx.fillRect(0, 132, pCanvas.width, 43);
+    }
+
+    transParticles.forEach((p, idx) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (curTransKey === "gas") {
+        p.y -= 0.7;
+        if (p.y < 14) p.y = 155;
+      } else if (curTransKey === "precipitate") {
+        p.y = Math.min(155, p.y + 0.45);
+      }
+      if (p.x < 16 || p.x > pCanvas.width - 16) p.vx *= -1;
+      if (p.y < 16 || p.y > pCanvas.height - 16) p.vy *= -1;
+
+      if (isPhys) {
+        // Физикийн үзэгдэл: Жижиг хэсгүүд тус тусдаа өөрчлөгдөхгүй хөдөлнө
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, 7.5, 0, Math.PI * 2);
+        pCtx.fillStyle = p.type === 0 ? "#38bdf8" : "#34d399";
+        pCtx.fill();
+        pCtx.strokeStyle = "#ffffff";
+        pCtx.lineWidth = 1;
+        pCtx.stroke();
+      } else {
+        // Химийн урвал: Хоёр өөр атом шинээр хослон шинэ молекул үүсгэнэ
+        const colA = curTransKey === "color" ? "#f472b6" : (curTransKey === "heat" || curTransKey === "combustion" ? "#fb923c" : "#fbbf24");
+        const colB = curTransKey === "gas" ? "#38bdf8" : (curTransKey === "odor" ? "#c084fc" : "#34d399");
+
+        pCtx.beginPath();
+        pCtx.arc(p.x - 5, p.y, 6.5, 0, Math.PI * 2);
+        pCtx.fillStyle = colA;
+        pCtx.fill();
+
+        pCtx.beginPath();
+        pCtx.arc(p.x + 5, p.y, 6.5, 0, Math.PI * 2);
+        pCtx.fillStyle = colB;
+        pCtx.fill();
+        pCtx.strokeStyle = "#ffffff";
+        pCtx.lineWidth = 1;
+        pCtx.stroke();
+      }
+    });
+
+    pCtx.fillStyle = "#e2e8f0";
+    pCtx.font = "bold 10px Inter, sans-serif";
+    pCtx.textAlign = "left";
+    pCtx.fillText(isPhys ? "Жижиг хэсэг хэвээр (Шинэ бодис үүсээгүй)" : "Шинэ холбоо үүссэн (Шинэ бодис бий болсон)", 10, 15);
+
+    requestAnimationFrame(renderTransitionLoop);
+  }
+
+  // =========================================================================
+  // ОНОЛЫН 1-Р ХЭСЭГ (ДООД): 6 ТӨРЛИЙН НЭГДЛИЙН НЭРШИЛ БА ҮГЭН ТЭГШИТГЭЛ
+  // =========================================================================
+  const SUBSTANCES_DB = {
+    oxide: {
+      name: "🫁 Оксид үүсэх урвал (+ Хүчилтөрөгч)",
+      pill: "Төгсгөл: -ийн оксид",
+      equation: "Магни + Хүчилтөрөгч → Магнийн оксид",
+      colA: "#94a3b8", colB: "#38bdf8", labelA: "Mg", labelB: "O",
+      explain: "Аливаа элемент хүчилтөрөгчтэй нэгдэхэд <b>оксид</b> үүснэ. Нэрлэхдээ: <i>Элементийн нэр (-ийн/-ын) + оксид</i>. Жишээ нь: Төмрийн оксид, Зэсийн оксид, Нүүрстөрөгчийн диоксид."
+    },
+    chloride: {
+      name: "🧂 Хлорид үүсэх урвал (+ Хлор эсвэл Давсны хүчил)",
+      pill: "Төгсгөл: -ийн хлорид",
+      equation: "Натри + Хлор → Натрийн хлорид  |  Цайр + Давсны хүчил → Цайрын хлорид + Устөрөгч",
+      colA: "#fbbf24", colB: "#34d399", labelA: "Na", labelB: "Cl",
+      explain: "Металл хлортой эсвэл давсны хүчилтэй урвалд ороход <b>хлорид</b> давс үүснэ. Жишээ нь: Натрийн хлорид (хоолны давс), Цайрын хлорид, Кальцийн хлорид."
+    },
+    fluoride: {
+      name: "⚡ Фторид үүсэх урвал (+ Фтор)",
+      pill: "Төгсгөл: -ийн фторид",
+      equation: "Кальци + Фтор → Кальцийн фторид",
+      colA: "#60a5fa", colB: "#fde047", labelA: "Ca", labelB: "F",
+      explain: "Элемент фтортой нэгдэхэд <b>фторид</b> үүснэ. Жишээ нь: Кальцийн фторид (жонш эрдэс), Натрийн фторид (шүдний ооны найрлагад ордог)."
+    },
+    sulfide: {
+      name: "🟡 Сульфид үүсэх урвал (+ Хүхэр)",
+      pill: "Төгсгөл: -ийн сульфид",
+      equation: "Төмөр + Хүхэр → Төмрийн сульфид",
+      colA: "#94a3b8", colB: "#facc15", labelA: "Fe", labelB: "S",
+      explain: "Металл хүхэртэй нэгдэхэд <b>сульфид</b> үүснэ. Жишээ нь: Төмрийн сульфид (хар саарал, соронзонд татагддаггүй), Цайрын сульфид, Мөнгөний сульфид."
+    },
+    hydroxide: {
+      name: "💧 Гидроксид үүсэх урвал (+ Гидроксил бүлэг -OH)",
+      pill: "Төгсгөл: -ийн гидроксид",
+      equation: "Зэсийн сульфат + Натрийн гидроксид → Зэсийн гидроксид↓ + Натрийн сульфат",
+      colA: "#38bdf8", colB: "#f472b6", labelA: "Cu", labelB: "OH",
+      explain: "Металл гидроксил бүлэгтэй (-OH) нэгдэхэд <b>гидроксид</b> (суурь) үүснэ. Усанд уусдаг суурийг шүлт гэнэ (Натрийн гидроксид), уусдаггүй нь тунадас болно (Зэсийн гидроксид — цэнхэр тунадас)."
+    },
+    sulfate: {
+      name: "🔋 Сульфат үүсэх урвал (+ Хүхрийн хүчил)",
+      pill: "Төгсгөл: -ийн сульфат",
+      equation: "Магни + Хүхрийн хүчил → Магнийн сульфат + Устөрөгч",
+      colA: "#c084fc", colB: "#fb923c", labelA: "Mg", labelB: "SO₄",
+      explain: "Металл хүхрийн хүчилтэй урвалд ороход <b>сульфат</b> давс ба устөрөгчийн хий үүснэ. Жишээ нь: Магнийн сульфат, Зэсийн сульфат (цэнхэр байван), Төмрийн сульфат."
+    }
+  };
+
+  let curSubKey = "oxide";
+  let curSubProgress = 0;
+  let subAutoHeating = true;
+  let subParticles = [];
+  const subCanvas = document.getElementById("sub-canvas");
+  const subCtx = subCanvas.getContext("2d");
+
+  function initSubParticles() {
+    subParticles = [];
+    for (let i = 0; i < 8; i++) {
+      subParticles.push({
+        baseX: 40 + (i % 4) * 58,
+        baseY: 45 + Math.floor(i / 4) * 65,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function selectSubstance(key) {
+    curSubKey = key;
+    const s = SUBSTANCES_DB[key];
+
+    Object.keys(SUBSTANCES_DB).forEach(k => {
+      const btn = document.getElementById(`sub-btn-${k}`);
+      if (btn) {
+        if (k === key) btn.classList.add("active");
+        else btn.classList.remove("active");
+      }
+    });
+
+    document.getElementById("sub-title").textContent = s.name;
+    document.getElementById("sub-state-pill").textContent = s.pill;
+    document.getElementById("sub-equation-box").textContent = s.equation;
+    document.getElementById("sub-explain").innerHTML = s.explain;
+
+    curSubProgress = 0;
+    document.getElementById("sub-temp-slider").value = 0;
+    subAutoHeating = true;
+    document.getElementById("sub-play-btn").textContent = "⏸ Зогсоох";
+    initSubParticles();
+    updateSubTempUI();
+  }
+
+  function toggleSubPlay() {
+    subAutoHeating = !subAutoHeating;
+    document.getElementById("sub-play-btn").textContent = subAutoHeating ? "⏸ Зогсоох" : "▶ Үргэлжлүүлэх";
+  }
+
+  function restartSubHeat() {
+    curSubProgress = 0;
+    subAutoHeating = true;
+    document.getElementById("sub-play-btn").textContent = "⏸ Зогсоох";
+    updateSubTempUI();
+  }
+
+  function manualSubTemp(val) {
+    subAutoHeating = false;
+    document.getElementById("sub-play-btn").textContent = "▶ Үргэлжлүүлэх";
+    curSubProgress = Number(val);
+    updateSubTempUI();
+  }
+
+  function updateSubTempUI() {
+    const pct = Math.round(curSubProgress);
+    document.getElementById("sub-temp-slider").value = pct;
+    document.getElementById("sub-temp-readout").textContent = `Урвал: ${pct}%`;
+
+    const pill = document.getElementById("sub-state-pill");
+    if (pct < 45) {
+      pill.textContent = "Үе шат: Эх бодисууд тусдаа байна";
+      pill.className = "px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold";
+    } else if (pct < 85) {
+      pill.textContent = "Үе шат: Мөргөлдөж шинэ холбоо үүсэж байна";
+      pill.className = "px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold";
+    } else {
+      pill.textContent = "Үе шат: Шинэ нэгдэл бүрэн үүслээ!";
+      pill.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold";
+    }
+  }
+
+  function renderSubLoop() {
+    const s = SUBSTANCES_DB[curSubKey];
+    if (subAutoHeating) {
+      curSubProgress += 0.45;
+      if (curSubProgress > 100) curSubProgress = 0;
+      updateSubTempUI();
+    }
+
+    subCtx.clearRect(0, 0, subCanvas.width, subCanvas.height);
+    const prog = curSubProgress / 100; // 0 -> тусдаа, 1 -> нэгдсэн
+
+    subParticles.forEach((p, idx) => {
+      p.phase += 0.06;
+      const sep = (1 - prog) * 18;
+      const wobbleX = Math.sin(p.phase) * 3;
+      const wobbleY = Math.cos(p.phase) * 3;
+      const cx = p.baseX + wobbleX;
+      const cy = p.baseY + wobbleY;
+
+      // Атом А
+      subCtx.beginPath();
+      subCtx.arc(cx - 7 - sep, cy, 9, 0, Math.PI * 2);
+      subCtx.fillStyle = s.colA;
+      subCtx.fill();
+      subCtx.fillStyle = "#0f172a";
+      subCtx.font = "bold 8px Inter, sans-serif";
+      subCtx.textAlign = "center";
+      subCtx.fillText(s.labelA, cx - 7 - sep, cy + 3);
+
+      // Атом Б
+      subCtx.beginPath();
+      subCtx.arc(cx + 7 + sep, cy, 9, 0, Math.PI * 2);
+      subCtx.fillStyle = s.colB;
+      subCtx.fill();
+      subCtx.fillStyle = "#0f172a";
+      subCtx.fillText(s.labelB, cx + 7 + sep, cy + 3);
+
+      // Шинэ холбоо үүссэн үед хүрээ татах
+      if (prog >= 0.7) {
+        subCtx.strokeStyle = "#fbbf24";
+        subCtx.lineWidth = 1.5;
+        subCtx.strokeRect(cx - 18, cy - 11, 36, 22);
+      }
+    });
+
+    subCtx.fillStyle = "#e2e8f0";
+    subCtx.font = "bold 10px Inter, sans-serif";
+    subCtx.textAlign = "left";
+    subCtx.fillText(
+      prog < 0.5 ? `Эх бодис: ${s.labelA} + ${s.labelB} (тусдаа)` : `Бүтээгдэхүүн: ${s.labelA}-${s.labelB} шинэ нэгдэл`,
+      10,
+      158
+    );
+
+    requestAnimationFrame(renderSubLoop);
+  }
+
+  // =========================================================================
+  // ОНОЛЫН 2-Р ХЭСЭГ: ИНДИКАТОР БА УУСМАЛЫН ОРЧНЫ ВИРТУАЛ ЛАБОРАТОРИ
+  // =========================================================================
+  const gasCanvas = document.getElementById("gas-canvas");
+  const gasCtx = gasCanvas.getContext("2d");
+  let currentIndicator = "litmus";
+  let currentPH = 7;
+  let gasDrops = [];
+
+  function initGasParticles() {
+    gasDrops = [];
+    for (let i = 0; i < 18; i++) {
+      gasDrops.push({
+        x: 75 + Math.random() * 130,
+        y: 65 + Math.random() * 100,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: (Math.random() - 0.5) * 1.2
+      });
+    }
+  }
+
+  function selectIndicatorType(ind) {
+    currentIndicator = ind;
+    ["litmus", "phenol", "methyl"].forEach(k => {
+      const btn = document.getElementById(`ind-btn-${k}`);
+      if (!btn) return;
+      if (k === ind) {
+        btn.className = "py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-sky-600 text-white transition";
+      } else {
+        btn.className = "py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-200 hover:bg-slate-700 transition";
+      }
+    });
+    updateGasControls();
+  }
+
+  function getIndicatorAppearance(ind, ph) {
+    if (ind === "litmus") {
+      if (ph < 7) return { fill: "rgba(239, 68, 68, 0.72)", label: "Улаан", badgeBg: "bg-rose-200 text-rose-950" };
+      if (ph === 7) return { fill: "rgba(147, 51, 234, 0.68)", label: "Нил ягаан", badgeBg: "bg-purple-200 text-purple-950" };
+      return { fill: "rgba(37, 99, 235, 0.72)", label: "Хөх (Цэнхэр)", badgeBg: "bg-sky-200 text-sky-950" };
+    } else if (ind === "phenol") {
+      if (ph < 7) return { fill: "rgba(226, 232, 240, 0.22)", label: "Өнгөгүй", badgeBg: "bg-slate-200 text-slate-900" };
+      if (ph === 7) return { fill: "rgba(226, 232, 240, 0.22)", label: "Өнгөгүй", badgeBg: "bg-slate-200 text-slate-900" };
+      return { fill: "rgba(236, 72, 153, 0.78)", label: "Бөөрөлзгөнийн ягаан", badgeBg: "bg-pink-200 text-pink-950" };
+    } else {
+      if (ph < 7) return { fill: "rgba(239, 68, 68, 0.72)", label: "Улаан / Ягаан", badgeBg: "bg-rose-200 text-rose-950" };
+      if (ph === 7) return { fill: "rgba(249, 115, 22, 0.72)", label: "Улбар шар", badgeBg: "bg-orange-200 text-orange-950" };
+      return { fill: "rgba(250, 204, 21, 0.75)", label: "Шар", badgeBg: "bg-amber-200 text-amber-950" };
+    }
+  }
+
+  function updateGasControls() {
+    currentPH = Number(document.getElementById("gas-temp-slider").value);
+    const app = getIndicatorAppearance(currentIndicator, currentPH);
+    const indNames = { litmus: "Лакмус", phenol: "Фенолфталеин", methyl: "Метил улбар шар" };
+
+    const envName = currentPH < 7 ? "Хүчиллэг орчин" : (currentPH === 7 ? "Саармаг орчин" : "Шүлтлэг орчин");
+    document.getElementById("gas-temp-val").textContent = `pH = ${currentPH} (${envName})`;
+
+    const box = document.getElementById("gas-status-box");
+    const title = document.getElementById("gas-status-title");
+    const desc = document.getElementById("gas-status-desc");
+    const colRate = document.getElementById("gas-collision-rate");
+
+    colRate.className = `px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${app.badgeBg}`;
+    colRate.textContent = `Өнгө: ${app.label}`;
+
+    if (currentPH < 7) {
+      box.className = "rounded-2xl bg-rose-50 border-2 border-rose-300 p-4 space-y-1.5";
+      title.className = "text-sm font-extrabold text-rose-950";
+      title.textContent = `🍋 Хүчиллэг орчин (pH = ${currentPH}) — Жишээ: Давсны хүчил, нимбэгийн шүүс`;
+      desc.className = "text-xs sm:text-sm text-rose-900 leading-relaxed";
+      desc.innerHTML = `Хүчиллэг уусмалд <b>${indNames[currentIndicator]}</b> индикатор <b>${app.label}</b> өнгө үзүүлнэ. Дээрээс нь шүлт (NaOH) нэмбэл саармагжих урвал явагдаж pH = 7 руу шилжинэ.`;
+    } else if (currentPH === 7) {
+      box.className = "rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 space-y-1.5";
+      title.className = "text-sm font-extrabold text-emerald-950";
+      title.textContent = "💧 Саармаг орчин (pH = 7) — Жишээ: Цэвэр ус, давсны уусмал";
+      desc.className = "text-xs sm:text-sm text-emerald-900 leading-relaxed";
+      desc.innerHTML = `Саармаг орчинд <b>${indNames[currentIndicator]}</b> индикатор <b>${app.label}</b> өнгөтэй байна. Хүчил эсвэл шүлт дусаан орчны өөрчлөлтийг шалгаарай.`;
+    } else {
+      box.className = "rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-1.5";
+      title.className = "text-sm font-extrabold text-sky-950";
+      title.textContent = `🧼 Шүлтлэг орчин (pH = ${currentPH}) — Жишээ: Натрийн гидроксид, савангийн уусмал`;
+      desc.className = "text-xs sm:text-sm text-sky-900 leading-relaxed";
+      desc.innerHTML = `Шүлтлэг уусмалд <b>${indNames[currentIndicator]}</b> индикатор <b>${app.label}</b> өнгө үзүүлнэ. Хүчил нэмж саармагжуулахад уусмалын өнгө эргэж хувирна.`;
+    }
+  }
+
+  function resetGasChamber() {
+    document.getElementById("gas-temp-slider").value = 7;
+    updateGasControls();
+  }
+
+  function renderGasLoop() {
+    gasCtx.clearRect(0, 0, gasCanvas.width, gasCanvas.height);
+    const app = getIndicatorAppearance(currentIndicator, currentPH);
+
+    // Стакан зурах
+    gasCtx.strokeStyle = "#94a3b8";
+    gasCtx.lineWidth = 3;
+    gasCtx.strokeRect(65, 35, 150, 140);
+
+    // Уусмалын өнгө дүүргэх
+    gasCtx.fillStyle = app.fill;
+    gasCtx.fillRect(67, 58, 146, 115);
+
+    // Ионуудын хөдөлгөөн
+    gasDrops.forEach(d => {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < 74 || d.x > 206) d.vx *= -1;
+      if (d.y < 64 || d.y > 166) d.vy *= -1;
+
+      gasCtx.beginPath();
+      gasCtx.arc(d.x, d.y, 4, 0, Math.PI * 2);
+      gasCtx.fillStyle = currentPH < 7 ? "#fecaca" : (currentPH > 7 ? "#bae6fd" : "#e2e8f0");
+      gasCtx.fill();
+    });
+
+    gasCtx.fillStyle = "#ffffff";
+    gasCtx.font = "bold 11px Inter, sans-serif";
+    gasCtx.textAlign = "center";
+    gasCtx.fillText(`${app.label} (pH = ${currentPH})`, 140, 22);
+
+    requestAnimationFrame(renderGasLoop);
+  }
+
+  // =========================================================================
+  // ОНОЛЫН 3-Р ХЭСЭГ: ТӨМӨР ЗЭВРЭХ НӨХЦӨЛ БА КОРРОЗИОС ХАМГААЛАХ ТУРШИЛТ
+  // =========================================================================
+  let diffMode = "water_air";
+  let rustTick = 0;
+
+  const dCanvasLeft = document.getElementById("diff-canvas-left");
+  const dCtxLeft = dCanvasLeft.getContext("2d");
+  const dCanvasRight = document.getElementById("diff-canvas-right");
+  const dCtxRight = dCanvasRight.getContext("2d");
+
+  function setDiffMode(mode) {
+    diffMode = mode;
+    ["water_air", "dry_salt", "protect"].forEach(m => {
+      const btn = document.getElementById(`dbtn-${m}`);
+      if (!btn) return;
+      if (m === mode) {
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white transition";
+      } else {
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+      }
+    });
+
+    if (mode === "water_air") {
+      document.getElementById("diff-left-label").textContent = "А. Энгийн ус + Агаар (Ус ба O₂ хоёулаа бий)";
+      document.getElementById("diff-left-sub").textContent = "⚠️ Төмөр хадаас улаан хүрэн зэвэнд идэгдэнэ";
+      document.getElementById("diff-right-label").textContent = "Б. Буцалгасан ус + Тосон давхарга (Агааргүй)";
+      document.getElementById("diff-right-sub").textContent = "✅ Хүчилтөрөгч байхгүй тул хадаас огт зэврэхгүй";
+    } else if (mode === "dry_salt") {
+      document.getElementById("diff-left-label").textContent = "А. Давстай ус + Агаар (Далайн усны орчин)";
+      document.getElementById("diff-left-sub").textContent = "🔥 Давс урвалыг хурдасгадаг тул МАШ ХУРДАН ЗЭВЭРНЭ";
+      document.getElementById("diff-right-label").textContent = "Б. Хуурай агаар + Ус шингээгч CaCl₂";
+      document.getElementById("diff-right-sub").textContent = "✅ Ус (чийг) байхгүй тул хадаас огт зэврэхгүй";
+    } else {
+      document.getElementById("diff-left-label").textContent = "А. Хамгаалалтгүй нүцгэн төмөр (Чийгтэй агаарт)";
+      document.getElementById("diff-left-sub").textContent = "⚠️ Гадаргуу нь зэвэрч хэврэгшин сүйрнэ";
+      document.getElementById("diff-right-label").textContent = "Б. Будсан / Тосолсон / Цайрдсан төмөр";
+      document.getElementById("diff-right-sub").textContent = "✅ Ус ба O₂-оос тусгаарлагдсан тул зэврэхгүй";
+    }
+    restartDiffusionSim();
+  }
+
+  function restartDiffusionSim() {
+    rustTick = 0;
+  }
+
+  function drawTestTubeRust(ctx, w, h, options) {
+    ctx.clearRect(0, 0, w, h);
+    const rustFactor = Math.min(1, rustTick / 180) * options.rustRate;
+
+    // Хуруу шил
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(105, 14, 70, 102);
+
+    // Доторх орчин (ус эсвэл хуурай агаар)
+    if (options.hasWater) {
+      ctx.fillStyle = options.salty ? "rgba(56, 189, 248, 0.36)" : "rgba(56, 189, 248, 0.24)";
+      ctx.fillRect(107, 45, 66, 69);
+    }
+
+    // Тосон давхарга
+    if (options.oilLayer) {
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(107, 40, 66, 6);
+    }
+
+    // CaCl2 чийг шингээгч
+    if (options.dryAgent) {
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(109, 98, 62, 14);
+    }
+
+    // Хадаас зурах
+    ctx.save();
+    ctx.translate(140, 72);
+    ctx.rotate(-0.35);
+    ctx.fillStyle = options.coated ? "#38bdf8" : "#94a3b8";
+    ctx.fillRect(-34, -4, 68, 8);
+    ctx.fillRect(-38, -8, 5, 16);
+
+    // Зэвний толбо үүсэх
+    if (rustFactor > 0.05) {
+      ctx.fillStyle = `rgba(180, 55, 12, ${rustFactor})`;
+      ctx.fillRect(-30, -5, 60, 10);
+    }
+    ctx.restore();
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "bold 9.5px Inter, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(options.tag, 10, 22);
+  }
+
+  function renderDiffusionLoop() {
+    rustTick++;
+    if (rustTick > 240) rustTick = 0;
+
+    if (diffMode === "water_air") {
+      drawTestTubeRust(dCtxLeft, dCanvasLeft.width, dCanvasLeft.height, { hasWater: true, rustRate: 0.95, tag: "Ус + O₂" });
+      drawTestTubeRust(dCtxRight, dCanvasRight.width, dCanvasRight.height, { hasWater: true, oilLayer: true, rustRate: 0, tag: "Тосон хаалт" });
+    } else if (diffMode === "dry_salt") {
+      drawTestTubeRust(dCtxLeft, dCanvasLeft.width, dCanvasLeft.height, { hasWater: true, salty: true, rustRate: 1.0, tag: "Давс + O₂" });
+      drawTestTubeRust(dCtxRight, dCanvasRight.width, dCanvasRight.height, { hasWater: false, dryAgent: true, rustRate: 0, tag: "CaCl₂ хуурай" });
+    } else {
+      drawTestTubeRust(dCtxLeft, dCanvasLeft.width, dCanvasLeft.height, { hasWater: true, rustRate: 0.95, tag: "Хамгаалалтгүй" });
+      drawTestTubeRust(dCtxRight, dCanvasRight.width, dCanvasRight.height, { hasWater: true, coated: true, rustRate: 0, tag: "Цайр/Будагтай" });
+    }
+
+    requestAnimationFrame(renderDiffusionLoop);
+  }
+
+  // =========================================================================
+  // НЭВТРЭЛТ БА ЭХЛҮҮЛЭЛТ
+  // =========================================================================
+  function getQueryParam(name) {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(name) || "";
+    } catch (e) { return ""; }
+  }
+
+  function updateStudentHeader() {
+    const label = document.getElementById("student-label");
+    if (label) {
+      label.textContent = sessionData.isTeacher
+        ? `Багш (${sessionData.ner})`
+        : `${sessionData.angi} • ${sessionData.ner}`;
+    }
+  }
+
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi");
+    const qNer = getQueryParam("ner");
+    const qEmail = getQueryParam("email");
+    const qRole = getQueryParam("role");
+
+    if (qRole === "teacher") {
+      sessionData.isTeacher = true;
+      sessionData.angi = qAngi || "Багш";
+      sessionData.ner = qNer || "Багш";
+      sessionData.email = qEmail || "teacher@moes.edu.mn";
+    } else if (qNer && qEmail) {
+      sessionData.angi = qAngi || "7-р анги";
+      sessionData.ner = qNer;
+      sessionData.email = qEmail;
+    } else {
+      try {
+        const saved = JSON.parse(localStorage.getItem("khimi_student_session_v1") || "null");
+        if (saved && saved.role === "teacher") {
+          sessionData.isTeacher = true;
+          sessionData.angi = saved.angi || "Багш";
+          sessionData.ner = saved.ner || "Багш";
+          sessionData.email = saved.email || "teacher@moes.edu.mn";
+        } else if (saved && saved.ner && saved.email) {
+          sessionData.angi = saved.angi || "7-р анги";
+          sessionData.ner = saved.ner;
+          sessionData.email = saved.email;
+        }
+      } catch (e) {}
+    }
+
+    if (!sessionData.ner && !sessionData.isTeacher) {
+      if (window.self !== window.top) {
+        document.getElementById("auth-guard-screen").classList.remove("hidden");
+        return;
+      }
+      sessionData.angi = "7-р анги";
+      sessionData.ner = "Сурагч (Туршилтын горим)";
+      sessionData.email = "student@moes.edu.mn";
+    }
+
+    updateStudentHeader();
+    loadSavedState();
+    updateScoresUI();
+    renderCurrentLevel();
+    renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const data = event.data;
+    if (!data || typeof data !== "object") return;
+    if (data.type === "INIT_STUDENT" || data.ner || data.email) {
+      sessionData.angi = data.angi || sessionData.angi;
+      sessionData.ner = data.ner || sessionData.ner;
+      sessionData.email = data.email || sessionData.email;
+      sessionData.daalgavar = data.daalgavar || sessionData.daalgavar;
+      sessionData.sheetUrl = data.sheetUrl || sessionData.sheetUrl;
+      updateStudentHeader();
+      loadSavedState();
+      updateScoresUI();
+      renderCurrentLevel();
+      renderSummaryTab();
+    }
+  });
+
+  // Симуляторуудыг эхлүүлэх
+  selectTransitionMode("physical");
+  renderTransitionLoop();
+
+  selectSubstance("oxide");
+  renderSubLoop();
+
+  initGasParticles();
+  updateGasControls();
+  renderGasLoop();
+
+  setDiffMode("water_air");
+  renderDiffusionLoop();
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "7-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      sessionData.daalgavar = p.daalgavar || sessionData.daalgavar;
+      sessionData.sheetUrl = p.sheetUrl || sessionData.sheetUrl;
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      const ag = document.getElementById("auth-guard-screen");
+      if (ag) ag.classList.add("hidden");
+      loadSavedState();
+      updateScoresUI();
+      renderCurrentLevel();
+      renderSummaryTab();
+    }
+  });
+
+  checkAuthAndInit();
+</script>
+</body>
+</html>

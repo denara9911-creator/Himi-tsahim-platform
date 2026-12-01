@@ -1,0 +1,3587 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9-р анги: Атомын эгэл хэсэг ба Үелэх хүснэгт (Үнэлгээний нэгж 2.1 • 48 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>9-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>4.2.2. Үнэлгээний нэгж 2 (Модуль 1): Атомын электронт бүтэц ба Үелэх хүснэгт</span>
+          <span>•</span>
+          <span>СҮДШ: 9.2.1.1, 9.2.1.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Атомын эгэл хэсэг, Изотоп, Электронт бүтэц ба Үелэх хүснэгт (Z = 1..20)
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 48 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>⚛️</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (48 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ ХҮСНЭГТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">⚛️ Атомын эгэл хэсэг ба Үелэх хүснэгтийн тулгуур хүснэгт (Хими 9)</h2>
+            <p class="text-xs text-slate-500">Үнэмлэхүй ба харьцангуй цэнэг, масс, изотоп, электрон давхраа (K, L, M, N) болон үе-бүлгийн хамаарал</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold">СҮДШ 9.2.1.1 &amp; 9.2.1.2</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-center border-collapse rounded-2xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-900 text-white font-extrabold">
+                <th class="p-2.5 text-left">Эгэл хэсэг</th>
+                <th class="p-2.5">Байрлал</th>
+                <th class="p-2.5">Үнэмлэхүй цэнэг (Кл)</th>
+                <th class="p-2.5">Харьцангуй цэнэг</th>
+                <th class="p-2.5">Үнэмлэхүй масс (кг)</th>
+                <th class="p-2.5">Харьцангуй масс</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-rose-50/40">
+                <td class="p-2.5 text-left font-extrabold text-rose-800">🔴 Протон (p⁺)</td>
+                <td class="p-2.5">Цөмд</td>
+                <td class="p-2.5 font-mono">+1.602 × 10⁻¹⁹</td>
+                <td class="p-2.5 font-extrabold text-rose-700">+1</td>
+                <td class="p-2.5 font-mono">1.673 × 10⁻²⁷</td>
+                <td class="p-2.5 font-extrabold">1</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 text-left font-extrabold text-slate-800">⚪ Нейтрон (n⁰)</td>
+                <td class="p-2.5">Цөмд</td>
+                <td class="p-2.5 font-mono">0</td>
+                <td class="p-2.5 font-extrabold">0</td>
+                <td class="p-2.5 font-mono">1.675 × 10⁻²⁷</td>
+                <td class="p-2.5 font-extrabold">1</td>
+              </tr>
+              <tr class="bg-sky-50/40">
+                <td class="p-2.5 text-left font-extrabold text-sky-800">🔵 Электрон (e⁻)</td>
+                <td class="p-2.5">Бүрхүүлд</td>
+                <td class="p-2.5 font-mono">-1.602 × 10⁻¹⁹</td>
+                <td class="p-2.5 font-extrabold text-sky-700">-1</td>
+                <td class="p-2.5 font-mono">9.109 × 10⁻³¹</td>
+                <td class="p-2.5 font-extrabold">1 / 1836 (≈ 0)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: АТОМ БА ИЗОТОП БҮТЭЭГЧ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Атом, Ион ба Изотоп бүтээгч (СҮДШ 9.2.1.1-I–III)</h2>
+            <p class="text-xs text-slate-500">Протон (p⁺), нейтрон (n⁰), электрон (e⁻)-ы тоог өөрчилж цэнэг, массын тоо, изотопыг шалгана уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between">
+            <span class="font-extrabold text-rose-900">🔴 Протон (p⁺): <b id="g92l1-p" class="text-base">6</b></span>
+            <div class="flex gap-1.5">
+              <button onclick="chgAtomPart('p',-1)" class="w-7 h-7 rounded-lg bg-white border border-rose-300 font-extrabold">-</button>
+              <button onclick="chgAtomPart('p',1)" class="w-7 h-7 rounded-lg bg-white border border-rose-300 font-extrabold">+</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-between">
+            <span class="font-extrabold text-slate-800">⚪ Нейтрон (n⁰): <b id="g92l1-n" class="text-base">6</b></span>
+            <div class="flex gap-1.5">
+              <button onclick="chgAtomPart('n',-1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-extrabold">-</button>
+              <button onclick="chgAtomPart('n',1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-extrabold">+</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-between">
+            <span class="font-extrabold text-sky-900">🔵 Электрон (e⁻): <b id="g92l1-e" class="text-base">6</b></span>
+            <div class="flex gap-1.5">
+              <button onclick="chgAtomPart('e',-1)" class="w-7 h-7 rounded-lg bg-white border border-sky-300 font-extrabold">-</button>
+              <button onclick="chgAtomPart('e',1)" class="w-7 h-7 rounded-lg bg-white border border-sky-300 font-extrabold">+</button>
+            </div>
+          </div>
+        </div>
+        <div id="g92l1-info" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-1"></div>
+      </div>
+
+      <!-- ЛАБ 2: БОРЫН ЗАГВАР (Z = 1..20) -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Электрон давхрааны SVG симулятор (Z = 1..20)</h2>
+              <p class="text-xs text-slate-500">Дэс дугаар Z-ийг гулсуулж K, L, M, N давхраа ба валентын электроныг харна уу</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold">Z =</span>
+            <input type="range" id="g92l2-z" min="1" max="20" value="11" oninput="renderG92Lab2()" class="w-28 accent-sky-600">
+            <span id="g92l2-zval" class="text-xs font-extrabold text-sky-700">11 (Na)</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <svg id="g92l2-svg" viewBox="0 0 240 240" class="w-56 h-56 mx-auto bg-slate-950 rounded-2xl border border-slate-800 p-1"></svg>
+          <div id="g92l2-desc" class="rounded-2xl bg-sky-50 border border-sky-200 p-4 text-xs sm:text-sm space-y-2 text-slate-800"></div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 3: ҮЕЛЭХ ХҮСНЭГТ БА ТӨСӨӨ/ЯЛГАА -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: 1–20-р элементийн үелэх хүснэгт (СҮДШ 9.2.1.2-II–IV)</h2>
+            <p class="text-xs text-slate-500">Элемент дээр дарж Үе = Давхраа, Бүлэг = Гадаад электрон ба үелэх хандлагыг шалгана уу</p>
+          </div>
+        </div>
+        <div id="g92l3-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5"></div>
+        <div id="g92l3-info" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-950 font-semibold"></div>
+      </div>
+
+      <!-- ЛАБ 4: ИЗОТОПЫН ДУНДАЖ A_r ТООЦООЛУУР -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Изотопын дундаж харьцангуй атом масс A_r тооцоолуур (СҮДШ 9.2.1.1-IV)</h2>
+            <p class="text-xs text-slate-500">Жишээ болон хувийн жинг өөрчилж A_r хэрхэн бодогддогийг шалгана уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setG92Lab4(35, 75, 37, 25, 'Хлор (Cl)')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">Cl: ³⁵Cl (75%) + ³⁷Cl (25%)</button>
+          <button onclick="setG92Lab4(10, 20, 11, 80, 'Бор (B)')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">B: ¹⁰B (20%) + ¹¹B (80%)</button>
+          <button onclick="setG92Lab4(63, 70, 65, 30, 'Зэс (Cu)')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Cu: ⁶³Cu (70%) + ⁶⁵Cu (30%)</button>
+          <button onclick="setG92Lab4(6, 6, 7, 94, 'Лити (Li)')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Li: ⁶Li (6%) + ⁷Li (94%)</button>
+        </div>
+        <div id="g92l4-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm font-mono"></div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (48 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Эгэл хэсэг ба Зураглал</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Үнэмлэхүй & Байрлал</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Изотоп ба Төсөө/Ялгаа</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">A_r Тооцоо ба Бүтээх</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Эгэл хэсэг ба Зураглал",
+    "title": "I түвшин: Атомын эгэл хэсгийн тоо ба Электрон хуваарилалтын зураглал",
+    "criteria": "Шалгуур (9.2.1.1-I, 9.2.1.2-I): Атомын протон, нейтрон, электроны тоог тогтоох; Электроны хуваарилалтыг зургаар дүрслэх.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "1. [9.2.1.1 • Сонгох] Зурагт үзүүлсэн атомын загварыг ажиглаад цөм дэх протон (улаан), нейтрон (саарал) болон бүрхүүл дэх электрон (цэнхэр)-ы тоог тогтооно уу.",
+        "svg": "<svg viewBox=\"0 0 220 120\" class=\"w-56 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <circle cx=\"110\" cy=\"60\" r=\"32\" fill=\"none\" stroke=\"#475569\" stroke-dasharray=\"3 2\"/>\n                  <circle cx=\"110\" cy=\"60\" r=\"50\" fill=\"none\" stroke=\"#475569\" stroke-dasharray=\"3 2\"/>\n                  <circle cx=\"105\" cy=\"56\" r=\"5\" fill=\"#ef4444\"/><circle cx=\"115\" cy=\"56\" r=\"5\" fill=\"#94a3b8\"/>\n                  <circle cx=\"105\" cy=\"65\" r=\"5\" fill=\"#94a3b8\"/><circle cx=\"115\" cy=\"65\" r=\"5\" fill=\"#ef4444\"/>\n                  <circle cx=\"110\" cy=\"50\" r=\"5\" fill=\"#ef4444\"/><circle cx=\"110\" cy=\"70\" r=\"5\" fill=\"#94a3b8\"/>\n                  <circle cx=\"110\" cy=\"28\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"110\" cy=\"92\" r=\"4\" fill=\"#38bdf8\"/>\n                  <circle cx=\"160\" cy=\"60\" r=\"4\" fill=\"#38bdf8\"/>\n                </svg>",
+        "options": [
+          "2 протон, 3 нейтрон, 3 электрон",
+          "3 протон, 3 нейтрон, 3 электрон (Лити, ⁶Li)",
+          "6 протон, 3 нейтрон, 2 электрон",
+          "3 протон, 6 нейтрон, 3 электрон"
+        ],
+        "correct": 1,
+        "explain": "Цөмд улаан 3 протон, саарал 3 нейтрон, бүрхүүлд цэнхэр 3 электрон (2 + 1) харагдаж байна.",
+        "inlineTheory": {
+          "title": "Атомын 3 эгэл хэсэг",
+          "content": "• <b>Протон (p⁺):</b> Цөмд оршино (+1)<br>• <b>Нейтрон (n⁰):</b> Цөмд оршино (0)<br>• <b>Электрон (e⁻):</b> Давхраанд оршино (-1). Саармаг атомд p⁺ = e⁻."
+        },
+        "remediation": [
+          {
+            "q": "Атомын цөм ямар хоёр эгэл хэсгээс тогтдог вэ?",
+            "opts": [
+              "Протон ба нейтрон",
+              "Протон ба электрон"
+            ],
+            "correct": 0,
+            "explain": "Цөмд p⁺ ба n⁰ оршино."
+          },
+          {
+            "q": "Саармаг атомд протоны тоо юутай тэнцүү байдаг вэ?",
+            "opts": [
+              "Электроны тоотой",
+              "Массын тоотой"
+            ],
+            "correct": 0,
+            "explain": "Эерэг, сөрөг цэнэг тэнцүү."
+          },
+          {
+            "q": "Зураг дээрх атомын дэс дугаар (Z) хэд вэ?",
+            "opts": [
+              "3 (Лити)",
+              "6 (Нүүрстөрөгч)"
+            ],
+            "correct": 0,
+            "explain": "Z = протоны тоо = 3."
+          },
+          {
+            "q": "Массын тоо (A = p + n) хэд вэ?",
+            "opts": [
+              "3",
+              "6"
+            ],
+            "correct": 1,
+            "explain": "3 + 3 = 6."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "9.2.1.1",
+        "type": "fill",
+        "text": "2. [9.2.1.1 • Нөхөх] ²³₁₁Na (Натри)-ийн саармаг атомын эгэл хэсгийн тоог нөхнө үү.",
+        "segments": [
+          "1) Протоны тоо (p⁺ = Z) = ",
+          {
+            "blankId": 0,
+            "options": [
+              "12",
+              "11",
+              "23"
+            ],
+            "correct": "11"
+          },
+          "<br>2) Электроны тоо (e⁻ = p⁺) = ",
+          {
+            "blankId": 1,
+            "options": [
+              "10",
+              "11",
+              "23"
+            ],
+            "correct": "11"
+          },
+          "<br>3) Нейтроны тоо (n⁰ = A - Z) = ",
+          {
+            "blankId": 2,
+            "options": [
+              "11",
+              "12",
+              "34"
+            ],
+            "correct": "12"
+          }
+        ],
+        "explain": "²³₁₁Na-д Z = 11 тул 11 p⁺, 11 e⁻; харин n⁰ = A - Z = 23 - 11 = 12 нейтрон байна.",
+        "inlineTheory": {
+          "title": "ᴬ_Z X тэмдэглэгээг унших",
+          "content": "• <b>Доод тоо (Z):</b> Протоны тоо (мөн саармаг атомд электрон).<br>• <b>Дээд тоо (A):</b> Массын тоо = p⁺ + n⁰.<br>• <b>Нейтрон:</b> n⁰ = A - Z."
+        },
+        "remediation": [
+          {
+            "q": "²³₁₁Na тэмдэглэгээний 11 гэсэн тоо юуг заадаг вэ?",
+            "opts": [
+              "Нейтроны тоо",
+              "Дэс дугаар буюу протоны тоо"
+            ],
+            "correct": 1,
+            "explain": "Доод тоо Z = p⁺."
+          },
+          {
+            "q": "23 гэсэн дээд тоо нь юу вэ?",
+            "opts": [
+              "Электроны тоо",
+              "Массын тоо (p + n)"
+            ],
+            "correct": 1,
+            "explain": "Дээд тоо A = p + n."
+          },
+          {
+            "q": "²⁷₁₃Al атомын нейтроны тоо хэд вэ?",
+            "opts": [
+              "14 (27 - 13)",
+              "13"
+            ],
+            "correct": 0,
+            "explain": "27 - 13 = 14."
+          },
+          {
+            "q": "¹⁹₉F саармаг атом хэдэн электронтой вэ?",
+            "opts": [
+              "9",
+              "10"
+            ],
+            "correct": 0,
+            "explain": "Саармаг атомд e⁻ = p⁺ = 9."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "3. [9.2.1.1 • Сонгох] ³¹₁₅P (Фосфор)-ын атомд хэдэн протон, нейтрон, электрон агуулагдах вэ?",
+        "options": [
+          "15 p⁺, 15 n⁰, 16 e⁻",
+          "15 p⁺, 31 n⁰, 15 e⁻",
+          "15 p⁺, 16 n⁰, 15 e⁻",
+          "16 p⁺, 15 n⁰, 15 e⁻"
+        ],
+        "correct": 2,
+        "explain": "Z = 15 (15 p⁺, 15 e⁻), n⁰ = 31 - 15 = 16.",
+        "inlineTheory": {
+          "title": "Эгэл хэсэг тооцох",
+          "content": "p⁺ = 15, e⁻ = 15, n⁰ = 31 - 15 = 16."
+        },
+        "remediation": [
+          {
+            "q": "Фосфорын дэс дугаар хэд вэ?",
+            "opts": [
+              "31",
+              "15"
+            ],
+            "correct": 1,
+            "explain": "Z = 15."
+          },
+          {
+            "q": "Нейтроны тоог олохдоо яах вэ?",
+            "opts": [
+              "Нэмнэ",
+              "Массын тооноос (31) протоны тоог (15) хасна"
+            ],
+            "correct": 1,
+            "explain": "31 - 15 = 16."
+          },
+          {
+            "q": "Саармаг фосфорын электроны тоо хэд вэ?",
+            "opts": [
+              "15",
+              "16"
+            ],
+            "correct": 0,
+            "explain": "p⁺ = e⁻ = 15."
+          },
+          {
+            "q": "Фосфорын цөмд хэдэн ширхэг эгэл хэсэг нийт орших вэ?",
+            "opts": [
+              "31 (15 протон + 16 нейтрон)",
+              "15"
+            ],
+            "correct": 0,
+            "explain": "Цөмийн нийт бөөм = A = 31."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "9.2.1.1",
+        "type": "match",
+        "text": "4. [9.2.1.1 • Харгалзуулах] 4 атомыг тэдгээрийн эгэл хэсгийн зөв тоотой харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "¹²₆C (Нүүрстөрөгч)",
+            "right": "6 p⁺, 6 n⁰, 6 e⁻"
+          },
+          {
+            "left": "¹⁶₈O (Хүчилтөрөгч)",
+            "right": "8 p⁺, 8 n⁰, 8 e⁻"
+          },
+          {
+            "left": "⁴₂He (Гели)",
+            "right": "2 p⁺, 2 n⁰, 2 e⁻"
+          },
+          {
+            "left": "⁴⁰₂₀Ca (Кальци)",
+            "right": "20 p⁺, 20 n⁰, 20 e⁻"
+          }
+        ],
+        "explain": "Эдгээр 4 элементэд A = 2Z тул протон, нейтрон, электроны тоо тэнцүү байна.",
+        "inlineTheory": {
+          "title": "Тэнцүү тоот атомууд",
+          "content": "⁴He, ¹²C, ¹⁶O, ⁴⁰Ca зэрэгт p⁺ = n⁰ = e⁻ байна."
+        },
+        "remediation": [
+          {
+            "q": "¹⁶₈O атомд хэдэн нейтрон байх вэ?",
+            "opts": [
+              "16",
+              "8 (16 - 8)"
+            ],
+            "correct": 1,
+            "explain": "16 - 8 = 8."
+          },
+          {
+            "q": "⁴⁰₂₀Ca атомд хэдэн протон байх вэ?",
+            "opts": [
+              "40",
+              "20"
+            ],
+            "correct": 1,
+            "explain": "Z = 20."
+          },
+          {
+            "q": "¹²₆C атомын электроны тоо хэд вэ?",
+            "opts": [
+              "12",
+              "6"
+            ],
+            "correct": 1,
+            "explain": "e⁻ = Z = 6."
+          },
+          {
+            "q": "⁴₂He атомын массын тоо хэд вэ?",
+            "opts": [
+              "2",
+              "4"
+            ],
+            "correct": 1,
+            "explain": "2 + 2 = 4."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "5. [9.2.1.1 • Сонгох] ²⁴₁₂Mg²⁺ катионд хэдэн протон, нейтрон, электрон байдаг вэ?",
+        "options": [
+          "10 p⁺, 12 n⁰, 12 e⁻",
+          "12 p⁺, 12 n⁰, 10 e⁻",
+          "12 p⁺, 24 n⁰, 12 e⁻",
+          "12 p⁺, 12 n⁰, 14 e⁻"
+        ],
+        "correct": 1,
+        "explain": "Протон ба нейтрон цөмд тул өөрчлөгдөхгүй (12 p⁺, 12 n⁰). +2 цэнэгтэй катион тул 2 электрон алдаж 12 - 2 = 10 e⁻ үлдэнэ.",
+        "inlineTheory": {
+          "title": "Ион дахь электроны тоо",
+          "content": "• <b>Катион (+q):</b> Электрон алдсан → e⁻ = Z - q<br>• <b>Анион (-q):</b> Электрон авсан → e⁻ = Z + q"
+        },
+        "remediation": [
+          {
+            "q": "Атом катион (+2) болоход аль эгэл хэсэг алдагддаг вэ?",
+            "opts": [
+              "Электрон (2 e⁻)",
+              "Протон"
+            ],
+            "correct": 0,
+            "explain": "Химийн урвалд зөвхөн электрон шилжинэ."
+          },
+          {
+            "q": "¹⁹₉F⁻ анионд хэдэн электрон байх вэ?",
+            "opts": [
+              "10 (9 + 1)",
+              "8"
+            ],
+            "correct": 0,
+            "explain": "-1 цэнэг нь 1 e⁻ нэмж авсныг заана."
+          },
+          {
+            "q": "Mg²⁺ ионы цөм дэх протон өөрчлөгдөх үү?",
+            "opts": [
+              "Үгүй, 12 хэвээр үлдэнэ",
+              "Тийм, 10 болно"
+            ],
+            "correct": 0,
+            "explain": "Протон өөрчлөгдвөл элемент солигдоно."
+          },
+          {
+            "q": "²⁴₁₂Mg²⁺-ийн нейтроны тоо хэд вэ?",
+            "opts": [
+              "10",
+              "12 (24 - 12)"
+            ],
+            "correct": 1,
+            "explain": "24 - 12 = 12."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "6. [9.2.1.1 • Сонгох] ³⁵₁₇Cl⁻ (хлорид ион)-д хэдэн электрон, хэдэн протон байдаг вэ?",
+        "options": [
+          "17 протон, 35 электрон",
+          "18 протон, 17 электрон",
+          "17 протон, 17 электрон",
+          "17 протон, 18 электрон"
+        ],
+        "correct": 3,
+        "explain": "Z = 17 протон; -1 цэнэгтэй анион тул 1 электрон нэмж авч 17 + 1 = 18 e⁻ болсон.",
+        "inlineTheory": {
+          "title": "Анионы бүтэц",
+          "content": "Cl (17 p⁺, 17 e⁻) + 1 e⁻ → Cl⁻ (17 p⁺, 18 e⁻)."
+        },
+        "remediation": [
+          {
+            "q": "³⁵₁₇Cl⁻ ионд хэдэн нейтрон байгаа вэ?",
+            "opts": [
+              "18 (35 - 17)",
+              "17"
+            ],
+            "correct": 0,
+            "explain": "35 - 17 = 18."
+          },
+          {
+            "q": "Яагаад Cl⁻ сөрөг цэнэгтэй вэ?",
+            "opts": [
+              "Электрон (18) нь протоноосоо (17) 1-ээр олон тул",
+              "Нейтрон их тул"
+            ],
+            "correct": 0,
+            "explain": "17 - 18 = -1."
+          },
+          {
+            "q": "S²⁻ ионд (Z=16) хэдэн электрон байх вэ?",
+            "opts": [
+              "14",
+              "18 (16 + 2)"
+            ],
+            "correct": 1,
+            "explain": "16 + 2 = 18."
+          },
+          {
+            "q": "K⁺ ионд (Z=19) хэдэн электрон байх вэ?",
+            "opts": [
+              "18 (19 - 1)",
+              "20"
+            ],
+            "correct": 0,
+            "explain": "19 - 1 = 18."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "7. [9.2.1.2 • Сонгох] Зураг дээрх Борын загвар (электрон давхрааны зураг) аль элементийн атомыг дүрсэлсэн бэ?",
+        "svg": "<svg viewBox=\"0 0 220 130\" class=\"w-56 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <circle cx=\"110\" cy=\"65\" r=\"14\" fill=\"#ef4444\"/><text x=\"110\" y=\"69\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"10\" font-weight=\"bold\">+8</text>\n                  <circle cx=\"110\" cy=\"65\" r=\"30\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"3 2\"/>\n                  <circle cx=\"110\" cy=\"65\" r=\"52\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"3 2\"/>\n                  <circle cx=\"110\" cy=\"35\" r=\"4\" fill=\"#fbbf24\"/><circle cx=\"110\" cy=\"95\" r=\"4\" fill=\"#fbbf24\"/>\n                  <circle cx=\"110\" cy=\"13\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"110\" cy=\"117\" r=\"4\" fill=\"#38bdf8\"/>\n                  <circle cx=\"58\" cy=\"65\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"162\" cy=\"65\" r=\"4\" fill=\"#38bdf8\"/>\n                  <circle cx=\"73\" cy=\"28\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"147\" cy=\"102\" r=\"4\" fill=\"#38bdf8\"/>\n                </svg>",
+        "options": [
+          "Хүхэр (Z = 16): (2, 8, 6)",
+          "Нүүрстөрөгч (Z = 6): (2, 4)",
+          "Неон (Z = 10): (2, 8)",
+          "Хүчилтөрөгч (Z = 8): 2 давхраа, (2, 6)"
+        ],
+        "correct": 3,
+        "explain": "Цөмийн цэнэг +8, дотор давхраанд 2 шар электрон, гадаад давхраанд 6 цэнхэр электрон байгаа тул (2, 6) — Хүчилтөрөгч юм.",
+        "inlineTheory": {
+          "title": "Электрон давхрааны багтаамж",
+          "content": "• 1-р давхраа (K): <b>хамгийн ихдээ 2 e⁻</b><br>• 2-р давхраа (L): <b>хамгийн ихдээ 8 e⁻</b><br>• 3-р давхраа (M): <b>8 e⁻ (Z≤20 үед)</b>"
+        },
+        "remediation": [
+          {
+            "q": "Зураг дээрх 1-р давхраанд хэдэн электрон байна вэ?",
+            "opts": [
+              "6",
+              "2"
+            ],
+            "correct": 1,
+            "explain": "Дотор тойрогт 2 шар электрон."
+          },
+          {
+            "q": "Гадаад буюу 2-р давхраанд хэдэн электрон байна вэ?",
+            "opts": [
+              "6",
+              "8"
+            ],
+            "correct": 0,
+            "explain": "Гадна тойрогт 6 цэнхэр электрон."
+          },
+          {
+            "q": "Энэ атом тогтвортой октет (8 e⁻) болохын тулд хэдэн электрон авах шаардлагатай вэ?",
+            "opts": [
+              "6 электрон",
+              "2 электрон"
+            ],
+            "correct": 1,
+            "explain": "8 - 6 = 2."
+          },
+          {
+            "q": "Нийт хэдэн электрон давхраа зурсан байна вэ?",
+            "opts": [
+              "2 давхраа (2-р үе)",
+              "3 давхраа"
+            ],
+            "correct": 0,
+            "explain": "Хоёр тойрог бий."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "9.2.1.2",
+        "type": "fill",
+        "text": "8. [9.2.1.2 • Нөхөх] Хөнгөнцагааны (Al, Z = 13) болон Хлорын (Cl, Z = 17) электрон давхрааны зургийн өгөгдлийг нөхнө үү.",
+        "segments": [
+          "1) Al (Z = 13) нь K, L, M гэсэн 3 давхраанд: ",
+          {
+            "blankId": 0,
+            "options": [
+              "2, 8, 2",
+              "2, 8, 3",
+              "2, 3, 8"
+            ],
+            "correct": "2, 8, 3"
+          },
+          " гэж хуваарилагдана.<br>2) Cl (Z = 17) нь 3 давхраанд: ",
+          {
+            "blankId": 1,
+            "options": [
+              "2, 7, 8",
+              "2, 8, 7",
+              "2, 8, 8"
+            ],
+            "correct": "2, 8, 7"
+          },
+          " гэж хуваарилагдана.<br>3) Хоёулаа 3 давхраатай тул үелэх хүснэгтийн ",
+          {
+            "blankId": 2,
+            "options": [
+              "2-р үед",
+              "3-р үед",
+              "4-р үед"
+            ],
+            "correct": "3-р үед"
+          },
+          " оршино."
+        ],
+        "explain": "13 = 2 + 8 + 3; 17 = 2 + 8 + 7. Хоёулаа 3 электрон давхраатай тул 3-р үед байрлана.",
+        "inlineTheory": {
+          "title": "Электрон хуваарилалт бичих",
+          "content": "Эхний давхраанаас эхлэн дүүргэнэ: эхлээд 2, дараа нь 8, үлдсэн нь дараагийн давхраанд."
+        },
+        "remediation": [
+          {
+            "q": "Натри (Z = 11)-ийн электрон хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 8, 1",
+              "2, 9"
+            ],
+            "correct": 0,
+            "explain": "2-р давхраа 8-аас илүү багтахгүй."
+          },
+          {
+            "q": "Хүхэр (Z = 16)-ийн гадаад давхраанд хэдэн электрон байх вэ?",
+            "opts": [
+              "8",
+              "6 (2, 8, 6)"
+            ],
+            "correct": 1,
+            "explain": "16 - 2 - 8 = 6."
+          },
+          {
+            "q": "Нүүрстөрөгч (Z = 6)-ийн хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 2, 2",
+              "2, 4"
+            ],
+            "correct": 1,
+            "explain": "6 = 2 + 4."
+          },
+          {
+            "q": "Хөнгөнцагаан (2, 8, 3)-ийн валентын электроны тоо хэд вэ?",
+            "opts": [
+              "13",
+              "3"
+            ],
+            "correct": 1,
+            "explain": "Гадаад давхраанд 3 e⁻."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "9. [9.2.1.2 • Сонгох] Кальцийн (Z = 20) атомын электрон хуваарилалтын зургийг зурахад аль нь ЗӨВ вэ?",
+        "options": [
+          "4 давхраатай: (2, 8, 9, 1)",
+          "3 давхраатай: (2, 8, 10)",
+          "2 давхраатай: (2, 18)",
+          "4 давхраатай: (2, 8, 8, 2)"
+        ],
+        "correct": 3,
+        "explain": "Z = 1..20 элементүүдэд 3-р давхраанд 8 электрон орсны дараа 19, 20-р электронууд 4-р давхраанд ордог: Ca (2, 8, 8, 2).",
+        "inlineTheory": {
+          "title": "Z = 19 ба 20 (K ба Ca)",
+          "content": "• <b>K (Z=19):</b> 2, 8, 8, 1<br>• <b>Ca (Z=20):</b> 2, 8, 8, 2 (4 давхраа = 4-р үе)."
+        },
+        "remediation": [
+          {
+            "q": "Кальци (Ca) яагаад 4 давхраатай вэ?",
+            "opts": [
+              "4-р үеийн элемент учраас",
+              "20-р үе учраас"
+            ],
+            "correct": 0,
+            "explain": "Үеийн дугаар = давхрааны тоо."
+          },
+          {
+            "q": "Кальцийн гадаад давхраанд хэдэн электрон байдаг вэ?",
+            "opts": [
+              "8",
+              "2 (IIA бүлэг)"
+            ],
+            "correct": 1,
+            "explain": "IIA бүлэг = гаднаа 2 e⁻."
+          },
+          {
+            "q": "Аргон (Z = 18)-ы электрон хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 8, 8",
+              "2, 8, 6, 2"
+            ],
+            "correct": 0,
+            "explain": "18 = 2 + 8 + 8."
+          },
+          {
+            "q": "Кали (Z = 19)-ийн гадаад давхраанд хэдэн электрон байх вэ?",
+            "opts": [
+              "9",
+              "1 (2, 8, 8, 1)"
+            ],
+            "correct": 1,
+            "explain": "19 = 2 + 8 + 8 + 1."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "9.2.1.2",
+        "type": "match",
+        "text": "10. [9.2.1.2 • Харгалзуулах] 4 элементийн электрон хуваарилалтын зургийн бүтцийг зөв харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Гели (He, Z = 2)",
+            "right": "1 давхраа: (2)"
+          },
+          {
+            "left": "Азот (N, Z = 7)",
+            "right": "2 давхраа: (2, 5)"
+          },
+          {
+            "left": "Цахиур (Si, Z = 14)",
+            "right": "3 давхраа: (2, 8, 4)"
+          },
+          {
+            "left": "Кали (K, Z = 19)",
+            "right": "4 давхраа: (2, 8, 8, 1)"
+          }
+        ],
+        "explain": "Давхраа бүрийн электроны нийлбэр тухайн элементийн дэс дугаар (Z)-тай тэнцүү байна.",
+        "inlineTheory": {
+          "title": "Нийлбэр шалгах арга",
+          "content": "Бүх давхрааны тоог нэмэхэд <b>Z</b> гарна: 2+8+4 = 14 (Si)."
+        },
+        "remediation": [
+          {
+            "q": "Цахиур (Si, 2, 8, 4) хэддүгээр үеийн элемент вэ?",
+            "opts": [
+              "3-р үе",
+              "4-р үе"
+            ],
+            "correct": 0,
+            "explain": "3 давхраатай тул 3-р үе."
+          },
+          {
+            "q": "Азот (2, 5) хэддүгээр бүлэгт байрлах вэ?",
+            "opts": [
+              "VA бүлэг",
+              "IIA бүлэг"
+            ],
+            "correct": 0,
+            "explain": "Гаднаа 5 e⁻ тул VA."
+          },
+          {
+            "q": "Гели (2) гаднаа 2 электронтой хэрнээ яагаад VIIIA (инерт) бүлэгт байдаг вэ?",
+            "opts": [
+              "Металл тул",
+              "1-р давхраа 2 электроноор бүрэн дүүрч тогтворжсон тул"
+            ],
+            "correct": 1,
+            "explain": "K давхрааны дээд багтаамж = 2."
+          },
+          {
+            "q": "Бор (Z = 5)-ын электрон хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 2, 1",
+              "2, 3"
+            ],
+            "correct": 1,
+            "explain": "5 = 2 + 3."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "11. [9.2.1.2 • Сонгох] Зурагт үзүүлсэн Na⁺ катионы электрон бүрхүүлийн зураг саармаг Na атомаас юугаараа ялгаатай вэ?",
+        "options": [
+          "Na⁺ нь 4 давхраатай болно",
+          "Огт ялгаагүй",
+          "Na (2, 8, 1) гадаад 1 электроноо алдсанаар Na⁺ (2, 8) болж 2 давхраатай, гаднаа 8 электронтой болно",
+          "Na⁺ нь цөмдөө 10 протонтой болно"
+        ],
+        "correct": 2,
+        "explain": "Натри 3-р давхрааны ганц электроноо алдахад 3-р давхраа хоосорч, (2, 8) буюу Неон шиг тогтвортой 2 давхраатай болдог.",
+        "inlineTheory": {
+          "title": "Ионы электрон зураглал",
+          "content": "Na (2, 8, 1) → 1 e⁻ алдана → Na⁺ (2, 8). Давхрааны тоо 3-аас 2 болж багасна!"
+        },
+        "remediation": [
+          {
+            "q": "Na⁺ ионы нийт электроны тоо хэд вэ?",
+            "opts": [
+              "11",
+              "10"
+            ],
+            "correct": 1,
+            "explain": "2 + 8 = 10."
+          },
+          {
+            "q": "F⁻ ионы (Z=9) электрон хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 7",
+              "2, 8"
+            ],
+            "correct": 1,
+            "explain": "9 + 1 = 10 → (2, 8)."
+          },
+          {
+            "q": "Mg²⁺ ионы (Z=12) электрон хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 8, 2",
+              "2, 8"
+            ],
+            "correct": 1,
+            "explain": "12 - 2 = 10 → (2, 8)."
+          },
+          {
+            "q": "Cl⁻ ионы (Z=17) электрон хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 8, 8",
+              "2, 8, 7"
+            ],
+            "correct": 0,
+            "explain": "17 + 1 = 18 → (2, 8, 8)."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "12. [9.2.1.2 • Сонгох] 2-р давхраандаа 4 электронтой, 1-р давхраандаа 2 электронтой атомын зургийг зурвал энэ нь аль элемент вэ?",
+        "options": [
+          "Цахиур (Si, Z = 14)",
+          "Нүүрстөрөгч (C, Z = 6)",
+          "Хүчилтөрөгч (O, Z = 8)",
+          "Берилли (Be, Z = 4)"
+        ],
+        "correct": 1,
+        "explain": "Нийт электрон = 2 + 4 = 6 → Z = 6 буюу Нүүрстөрөгч (C).",
+        "inlineTheory": {
+          "title": "Зургаас элемент таних",
+          "content": "Давхраа дахь бүх электроныг нэмээд саармаг атомын <b>Z</b>-ийг олно."
+        },
+        "remediation": [
+          {
+            "q": "Нүүрстөрөгч (2, 4) хэддүгээр бүлэгт байрлах вэ?",
+            "opts": [
+              "IVA бүлэг",
+              "IIA бүлэг"
+            ],
+            "correct": 0,
+            "explain": "Гаднаа 4 e⁻ тул IVA."
+          },
+          {
+            "q": "Хэрэв 3-р давхраанд 4 электрон байсан бол (2, 8, 4) аль элемент байх вэ?",
+            "opts": [
+              "Цахиур (Si, Z=14)",
+              "Нүүрстөрөгч"
+            ],
+            "correct": 0,
+            "explain": "2+8+4 = 14."
+          },
+          {
+            "q": "2 + 8 + 2 = 12 бол аль элемент вэ?",
+            "opts": [
+              "Кальци (Ca)",
+              "Магни (Mg)"
+            ],
+            "correct": 1,
+            "explain": "Z = 12 бол Магни."
+          },
+          {
+            "q": "2 + 7 = 9 бол аль элемент вэ?",
+            "opts": [
+              "Фтор (F)",
+              "Хлор (Cl)"
+            ],
+            "correct": 0,
+            "explain": "Z = 9 бол Фтор."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Үнэмлэхүй/Харьцангуй & Байрлал",
+    "title": "II түвшин: Үнэмлэхүй ба харьцангуй цэнэг, масс; Байрлалаар электрон зураглах",
+    "criteria": "Шалгуур (9.2.1.1-II, 9.2.1.2-II): Эгэл хэсгийн үнэмлэхүй цэнэг, массаас харьцангуй утгыг тодорхойлох; Үелэх хүснэгт дэх байрлалд үндэслэн электроны хуваарилалтыг дүрслэх.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "1. [9.2.1.1 • Сонгох] Хүснэгтэд эгэл хэсгүүдийн ҮНЭМЛЭХҮЙ масс ба цэнэгийг өгчээ. Яагаад химид үнэмлэхүй массын оронд ХАРЬЦАНГУЙ масс (1, 1, 1/1836) ашигладаг вэ?",
+        "svg": "<div class=\"overflow-x-auto\"><table class=\"w-full text-xs text-center border border-slate-300 rounded-lg bg-white\">\n                  <tr class=\"bg-slate-800 text-white\"><th class=\"p-1.5\">Хэсэг</th><th>Үнэмлэхүй масс (кг)</th><th>Үнэмлэхүй цэнэг (Кл)</th><th>Харьцангуй</th></tr>\n                  <tr><td class=\"p-1.5 font-bold\">Протон</td><td>1.673 × 10⁻²⁷</td><td>+1.602 × 10⁻¹⁹</td><td>масс 1, цэнэг +1</td></tr>\n                  <tr class=\"bg-slate-50\"><td class=\"p-1.5 font-bold\">Нейтрон</td><td>1.675 × 10⁻²⁷</td><td>0</td><td>масс 1, цэнэг 0</td></tr>\n                  <tr><td class=\"p-1.5 font-bold\">Электрон</td><td>9.109 × 10⁻³¹</td><td>-1.602 × 10⁻¹⁹</td><td>масс 1/1836, цэнэг -1</td></tr>\n                </table></div>",
+        "options": [
+          "Үнэмлэхүй тоонууд 10⁻²⁷ кг, 10⁻¹⁹ Кл гэх мэт хэт жижиг тул протоны масс, цэнэгийг жишиг (1) болгон харьцуулж тооцооллыг хялбаршуулдаг",
+          "Электрон протоноос 1836 дахин хүнд тул",
+          "Харьцангуй цэнэг ямар ч нэгжгүй тул буруу",
+          "Үнэмлэхүй масс байнга өөрчлөгддөг тул"
+        ],
+        "correct": 0,
+        "explain": "Атомын эгэл хэсгийн бодит масс ~10⁻²⁷ кг тул протоны массыг 1 гэж авч харьцуулснаар 1, 1, ~0 гэсэн энгийн бүхэл тоогоор илэрхийлдэг.",
+        "inlineTheory": {
+          "title": "Үнэмлэхүй vs Харьцангуй",
+          "content": "• Протоны масс (1.673×10⁻²⁷ кг) ÷ Протоны масс = <b>1</b><br>• Электроны масс (9.11×10⁻³¹ кг) ÷ Протоны масс ≈ <b>1/1836 (≈ 0)</b><br>• Цэнэг: ±1.602×10⁻¹⁹ Кл ÷ 1.602×10⁻¹⁹ Кл = <b>+1 ба -1</b>"
+        },
+        "remediation": [
+          {
+            "q": "Протоны үнэмлэхүй цэнэг +1.602×10⁻¹⁹ Кл бол электроных хэд вэ?",
+            "opts": [
+              "-1.602×10⁻¹⁹ Кл (хэмжээгээрээ тэнцүү, эсрэг тэмдэгтэй)",
+              "0 Кл"
+            ],
+            "correct": 0,
+            "explain": "Тэнцүү хэмжээтэй, эсрэг тэмдэгтэй."
+          },
+          {
+            "q": "Үнэмлэхүй массаараа протон ба электроны аль нь 1836 дахин хүнд вэ?",
+            "opts": [
+              "Протон",
+              "Электрон"
+            ],
+            "correct": 0,
+            "explain": "10⁻²⁷ нь 10⁻³¹-ээс ~1836 дахин их."
+          },
+          {
+            "q": "Нейтроны үнэмлэхүй масс протоноос ямар вэ?",
+            "opts": [
+              "Бараг тэнцүү (маш бага зөрүүгээр хүнд)",
+              "1000 дахин хөнгөн"
+            ],
+            "correct": 0,
+            "explain": "1.675 vs 1.673 → харьцангуй масс хоёулаа 1."
+          },
+          {
+            "q": "Атомын массыг тооцоход яагаад электроны массыг тоохгүй орхидог вэ?",
+            "opts": [
+              "Масс нь протоноос 1836 дахин бага (≈0) тул",
+              "Электрон цөмд байхгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Атомын массын 99.95%+ нь цөмд төвлөрнө."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "9.2.1.1",
+        "type": "fill",
+        "text": "2. [9.2.1.1 • Нөхөх] Үнэмлэхүй утгаас харьцангуй цэнэг ба массыг олох бодлогыг нөхнө үү.",
+        "segments": [
+          "1) Нэгэн жижиг хэсгийн үнэмлэхүй цэнэг нь <b>+3.204 × 10⁻¹⁹ Кл</b> бол харьцангуй цэнэг нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "+2",
+              "+1",
+              "-2"
+            ],
+            "correct": "+2"
+          },
+          " байна.<br>2) Хэрэв цөмийн нийт үнэмлэхүй цэнэг <b>+9.612 × 10⁻¹⁹ Кл</b> бол цөмд ",
+          {
+            "blankId": 1,
+            "options": [
+              "6 протон",
+              "12 протон",
+              "3 протон"
+            ],
+            "correct": "6 протон"
+          },
+          " байна.<br>3) Цөмийн үнэмлэхүй масс ~<b>2.01 × 10⁻²⁶ кг</b> бол массын тоо A ≈ ",
+          {
+            "blankId": 2,
+            "options": [
+              "24",
+              "6",
+              "12 (2.01×10⁻²⁶ / 1.673×10⁻²⁷)"
+            ],
+            "correct": "12 (2.01×10⁻²⁶ / 1.673×10⁻²⁷)"
+          },
+          " байна."
+        ],
+        "explain": "Нийт цэнэгийг нэг протоны цэнэгт (1.602×10⁻¹⁹ Кл), нийт массыг нэг протоны массад (1.673×10⁻²⁷ кг) хуваахад харьцангуй утга гарна.",
+        "inlineTheory": {
+          "title": "Харьцангуй утга олох томьёо",
+          "content": "• <b>Харьцангуй цэнэг</b> = q_нийт / (1.602×10⁻¹⁹)<br>• <b>Харьцангуй масс</b> = m_нийт / (1.673×10⁻²⁷)"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв ион -1.602×10⁻¹⁹ Кл цэнэгтэй бол харьцангуй цэнэг нь хэд вэ?",
+            "opts": [
+              "-1",
+              "+1"
+            ],
+            "correct": 0,
+            "explain": "Нэг электроны цэнэг = -1."
+          },
+          {
+            "q": "Нейтроны үнэмлэхүй цэнэг 0 Кл бол харьцангуй цэнэг хэд вэ?",
+            "opts": [
+              "0",
+              "+1"
+            ],
+            "correct": 0,
+            "explain": "0 / 1.602×10⁻¹⁹ = 0."
+          },
+          {
+            "q": "3.346 × 10⁻²⁷ кг масс нь хэдэн протоны масстай тэнцүү вэ?",
+            "opts": [
+              "2 (харьцангуй масс = 2)",
+              "1"
+            ],
+            "correct": 0,
+            "explain": "3.346 / 1.673 = 2."
+          },
+          {
+            "q": "Гелийн цөм +3.204×10⁻¹⁹ Кл цэнэгтэй бол хэдэн протонтой вэ?",
+            "opts": [
+              "2",
+              "4"
+            ],
+            "correct": 0,
+            "explain": "3.204 / 1.602 = 2."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "3. [9.2.1.1 • Сонгох] Үнэмлэхүй цэнэг нь +4.806 × 10⁻¹⁹ Кл бөгөөд үнэмлэхүй масс нь ойролцоогоор 1.171 × 10⁻²⁶ кг байх атомын цөм аль элементийн цөм вэ?",
+        "options": [
+          "Бор (¹¹₅B): 5 протон, 6 нейтрон",
+          "Лити (⁷₃Li): 3 протон, 4 нейтрон",
+          "Гели (⁴₂He): 2 протон, 2 нейтрон",
+          "Нүүрстөрөгч (¹²₆C): 6 протон, 6 нейтрон"
+        ],
+        "correct": 1,
+        "explain": "Z = 4.806×10⁻¹⁹ / 1.602×10⁻¹⁹ = 3 протон (Лити). A = 1.171×10⁻²⁶ / 1.673×10⁻²⁷ ≈ 7 → n = 7 - 3 = 4.",
+        "inlineTheory": {
+          "title": "Үнэмлэхүй өгөгдлөөс элемент олох",
+          "content": "4.806 / 1.602 = <b>3 (Li)</b>; 11.71 / 1.673 ≈ <b>7 (A=7)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Цөмд 3 протон байгаа нь аль элемент болохыг заадаг вэ?",
+            "opts": [
+              "Лити (Z=3)",
+              "Берилли (Z=4)"
+            ],
+            "correct": 0,
+            "explain": "Z=3 бол Лити."
+          },
+          {
+            "q": "Массын тоо A = 7, протоны тоо 3 бол нейтрон хэд вэ?",
+            "opts": [
+              "4",
+              "3"
+            ],
+            "correct": 0,
+            "explain": "7 - 3 = 4."
+          },
+          {
+            "q": "Атомын нийт массын хэд орчим хувь цөмд байдаг вэ?",
+            "opts": [
+              "99.95% орчим (бараг бүх масс)",
+              "50%"
+            ],
+            "correct": 0,
+            "explain": "Электроны масс өчүүхэн бага."
+          },
+          {
+            "q": "1.602 × 10⁻¹⁹ Кл-ыг физик-химид юу гэж нэрлэдэг вэ?",
+            "opts": [
+              "Эгэл цэнэг (e)",
+              "Авогадрын тоо"
+            ],
+            "correct": 0,
+            "explain": "Хамгийн бага чөлөөт цэнэг."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "9.2.1.1",
+        "type": "match",
+        "text": "4. [9.2.1.1 • Харгалзуулах] Жижиг хэсгийн харьцангуй масс ба харьцангуй цэнэгийг зөв утгатай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Устөрөгчийн цөм (1 p⁺)",
+            "right": "Харьцангуй масс = 1, харьцангуй цэнэг = +1"
+          },
+          {
+            "left": "Альфа-бөөм буюу Гелийн цөм (2 p⁺, 2 n⁰)",
+            "right": "Харьцангуй масс = 4, харьцангуй цэнэг = +2"
+          },
+          {
+            "left": "Нейтрон (1 n⁰)",
+            "right": "Харьцангуй масс = 1, харьцангуй цэнэг = 0"
+          },
+          {
+            "left": "Хүчилтөрөгчийн ион O²⁻ (8 p⁺, 8 n⁰, 10 e⁻)",
+            "right": "Харьцангуй масс ≈ 16, харьцангуй цэнэг = -2"
+          }
+        ],
+        "explain": "Альфа-бөөм нь 2 протон, 2 нейтроноос тогтох тул масс 4, цэнэг +2 байна.",
+        "inlineTheory": {
+          "title": "Нийлмэл бөөмийн харьцангуй утга",
+          "content": "Масс = p + n (электроныг тооцохгүй); Цэнэг = p - e."
+        },
+        "remediation": [
+          {
+            "q": "Альфа-бөөм (⁴₂He²⁺) хэдэн электронтой вэ?",
+            "opts": [
+              "0 (зөвхөн цөм)",
+              "2"
+            ],
+            "correct": 0,
+            "explain": "α-бөөм бол гелийн нүцгэн цөм."
+          },
+          {
+            "q": "Бета-бөөм буюу хурдан электроны харьцангуй цэнэг ба масс хэд вэ?",
+            "opts": [
+              "Цэнэг +1, масс 1",
+              "Цэнэг -1, масс ≈ 0 (1/1836)"
+            ],
+            "correct": 1,
+            "explain": "β-бөөм бол электрон."
+          },
+          {
+            "q": "O²⁻ ион O атомаас жингийн хувьд мэдэгдэхүйц хүнд болох уу?",
+            "opts": [
+              "Бараг үгүй (2 электрон нэмэгдсэн ч масс нь 1/918 өснө)",
+              "2 дахин хүнд"
+            ],
+            "correct": 0,
+            "explain": "Электроны масс маш өчүүхэн."
+          },
+          {
+            "q": "Дейтерийн цөмд (1 p⁺, 1 n⁰) харьцангуй масс ба цэнэг хэд вэ?",
+            "opts": [
+              "Масс 2, цэнэг +1",
+              "Масс 1, цэнэг +2"
+            ],
+            "correct": 0,
+            "explain": "1+1=2, цэнэг +1."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "5. [9.2.1.1 • Сонгох] Нэгэн саармаг атомын цөм нь нийт +11.214 × 10⁻¹⁹ Кл үнэмлэхүй цэнэгтэй бол уг атомын бүрхүүл дэх БҮХ ЭЛЕКТРОНЫ нийт үнэмлэхүй цэнэг хэд вэ?",
+        "options": [
+          "0 Кл",
+          "-11.214 × 10⁻¹⁹ Кл (нийт 7 электрон)",
+          "-1.602 × 10⁻¹⁹ Кл",
+          "+11.214 × 10⁻¹⁹ Кл"
+        ],
+        "correct": 1,
+        "explain": "Саармаг атомд электронуудын нийт цэнэг цөмийн эерэг цэнэгтэй хэмжээгээрээ тэнцүү, сөрөг тэмдэгтэй байна (Z = 7, Азот).",
+        "inlineTheory": {
+          "title": "Саармаг атомын цэнэгийн тэнцвэр",
+          "content": "<b>q(цөм) + q(бүрхүүл) = 0</b> → 7 протон (+11.214×10⁻¹⁹) ба 7 электрон (-11.214×10⁻¹⁹)."
+        },
+        "remediation": [
+          {
+            "q": "+11.214×10⁻¹⁹ Кл цэнэг нь хэдэн протон бэ?",
+            "opts": [
+              "7 протон (Азот)",
+              "11 протон"
+            ],
+            "correct": 0,
+            "explain": "11.214 / 1.602 = 7."
+          },
+          {
+            "q": "Саармаг атомын нийт цэнэг хэдтэй тэнцүү вэ?",
+            "opts": [
+              "0",
+              "+7"
+            ],
+            "correct": 0,
+            "explain": "Эерэг, сөрөг тэнцэнэ."
+          },
+          {
+            "q": "Хэрэв энэ атом 3 электрон нэмж авбал (N³⁻) нийт цэнэг хэд болох вэ?",
+            "opts": [
+              "+3",
+              "-3 (-4.806×10⁻¹⁹ Кл)"
+            ],
+            "correct": 1,
+            "explain": "3 илүү электрон = -3."
+          },
+          {
+            "q": "Яагаад электроныг цөмтэй адилхан масстай гэж үздэггүй вэ?",
+            "opts": [
+              "Цэнэггүй тул",
+              "Протоноос ~1836 дахин хөнгөн тул"
+            ],
+            "correct": 1,
+            "explain": "9.11×10⁻³¹ кг маш бага."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "6. [9.2.1.1 • Сонгох] Протон (p⁺), нейтрон (n⁰), электрон (e⁻) гурвын харьцангуй масс ба цэнэгийн талаарх аль дүгнэлт БУРУУ вэ?",
+        "options": [
+          "Протон ба электроны харьцангуй масс хоёулаа 1-тэй тэнцүү",
+          "Нейтроны харьцангуй цэнэг 0 байдаг",
+          "Протон ба нейтроны харьцангуй масс хоёулаа ~1-тэй тэнцүү",
+          "Протон ба электрон хэмжээгээрээ тэнцүү боловч эсрэг тэмдэгтэй цэнэгтэй"
+        ],
+        "correct": 0,
+        "explain": "Протоны харьцангуй масс 1 бол электроных ~1/1836 буюу бараг 0 байдаг. Тэнцүү биш!",
+        "inlineTheory": {
+          "title": "Түгээмэл алдааг анхаар!",
+          "content": "<b>Цэнэг</b> нь тэнцүү (+1 ба -1), харин <b>масс</b> нь огт тэнцүү биш (1 vs 1/1836)!"
+        },
+        "remediation": [
+          {
+            "q": "Протон ба нейтрон хоёрын аль нь масстай вэ?",
+            "opts": [
+              "Зөвхөн протон",
+              "Хоёулаа ~1 харьцангуй масстай"
+            ],
+            "correct": 1,
+            "explain": "Цөмийн 2 хэсэг хоёулаа масс ~1."
+          },
+          {
+            "q": "Аль эгэл хэсэг цэнэггүй вэ?",
+            "opts": [
+              "Нейтрон (n⁰)",
+              "Электрон"
+            ],
+            "correct": 0,
+            "explain": "Нейтраль буюу цэнэггүй."
+          },
+          {
+            "q": "Электроны масс 1 протоны массын хэдэн хувь орчим байдаг вэ?",
+            "opts": [
+              "50%",
+              "0.05% орчим (1/1836)"
+            ],
+            "correct": 1,
+            "explain": "Маш өчүүхэн."
+          },
+          {
+            "q": "Атомын нийт эзэлхүүний ихэнхийг аль хэсэг бүрдүүлдэг вэ?",
+            "opts": [
+              "Цөм",
+              "Электроны хөдөлж буй хоосон бүрхүүл"
+            ],
+            "correct": 1,
+            "explain": "Масс цөмд, эзэлхүүн электрон бүрхүүлд!"
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "7. [9.2.1.2 • Сонгох] Үелэх хүснэгтийн 3-р үе, VIA бүлэгт оршдог элементийн электрон хуваарилалт ба нэр аль нь вэ?",
+        "options": [
+          "(2, 8, 8, 6) — Селен",
+          "(2, 8, 6) — Хүхэр (S, Z = 16)",
+          "(2, 8, 3) — Хөнгөнцагаан (Al, Z = 13)",
+          "(2, 6) — Хүчилтөрөгч (O, Z = 8)"
+        ],
+        "correct": 1,
+        "explain": "3-р үе = 3 давхраа; VIA бүлэг = гадаад давхраандаа 6 электрон → (2, 8, 6) = 16 электрон буюу Хүхэр.",
+        "inlineTheory": {
+          "title": "Байрлал → Электрон хуваарилалт",
+          "content": "• <b>Үеийн дугаар</b> = Давхрааны тоо<br>• <b>А бүлгийн дугаар</b> = Гадаад давхрааны e⁻ тоо"
+        },
+        "remediation": [
+          {
+            "q": "3-р үеийн элемент хэдэн электрон давхраатай байх вэ?",
+            "opts": [
+              "3 давхраа",
+              "6 давхраа"
+            ],
+            "correct": 0,
+            "explain": "Үе = давхраа."
+          },
+          {
+            "q": "VIA бүлгийн элементийн гадаад давхраанд хэдэн электрон байх вэ?",
+            "opts": [
+              "3",
+              "6"
+            ],
+            "correct": 1,
+            "explain": "VI = 6."
+          },
+          {
+            "q": "1-р ба 2-р давхраа дүүрэн бол 2 + 8 + 6 = хэд болох вэ?",
+            "opts": [
+              "14",
+              "16 (Хүхэр)"
+            ],
+            "correct": 1,
+            "explain": "Z = 16."
+          },
+          {
+            "q": "2-р үе, VIA бүлэгт байрлах элемент аль нь вэ?",
+            "opts": [
+              "Хүчилтөрөгч (2, 6)",
+              "Хүхэр (2, 8, 6)"
+            ],
+            "correct": 0,
+            "explain": "2 давхраа, гаднаа 6 e⁻."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "9.2.1.2",
+        "type": "fill",
+        "text": "8. [9.2.1.2 • Нөхөх] Үелэх хүснэгт дэх байрлалд нь үндэслэн 3 элементийн электрон хуваарилалтыг нөхнө үү.",
+        "segments": [
+          "1) 2-р үе, VA бүлэг (Азот): ",
+          {
+            "blankId": 0,
+            "options": [
+              "2, 3",
+              "2, 8, 5",
+              "2, 5"
+            ],
+            "correct": "2, 5"
+          },
+          "<br>2) 3-р үе, IIA бүлэг (Магни): ",
+          {
+            "blankId": 1,
+            "options": [
+              "2, 2",
+              "2, 8, 3",
+              "2, 8, 2"
+            ],
+            "correct": "2, 8, 2"
+          },
+          "<br>3) 4-р үе, IA бүлэг (Кали): ",
+          {
+            "blankId": 2,
+            "options": [
+              "2, 8, 1",
+              "2, 8, 4",
+              "2, 8, 8, 1"
+            ],
+            "correct": "2, 8, 8, 1"
+          }
+        ],
+        "explain": "Үеийн тоогоор давхрааг, бүлгийн дугаараар гадаад электроныг тогтооход бүтэц шууд гарна.",
+        "inlineTheory": {
+          "title": "Хурдан бичих арга",
+          "content": "3-р үе, IIA бүлэг → 3 хоосон зай (_, _, _), сүүлд нь 2, урд тал нь дүүрэн (2, 8, 2)!"
+        },
+        "remediation": [
+          {
+            "q": "2-р үе, VIIA бүлгийн элементийн (Фтор) хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 8, 7",
+              "2, 7"
+            ],
+            "correct": 1,
+            "explain": "2 давхраа, гаднаа 7."
+          },
+          {
+            "q": "3-р үе, IVA бүлгийн элементийн (Цахиур) хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 8, 4",
+              "2, 4"
+            ],
+            "correct": 0,
+            "explain": "3 давхраа, гаднаа 4."
+          },
+          {
+            "q": "4-р үе, IIA бүлгийн элементийн (Кальци) хуваарилалт аль нь вэ?",
+            "opts": [
+              "2, 8, 2",
+              "2, 8, 8, 2"
+            ],
+            "correct": 1,
+            "explain": "4 давхраа, гаднаа 2."
+          },
+          {
+            "q": "3-р үе, VIIIA бүлгийн инертийн хий аль нь вэ?",
+            "opts": [
+              "Аргон (2, 8, 8)",
+              "Неон (2, 8)"
+            ],
+            "correct": 0,
+            "explain": "3 давхраа, гаднаа 8."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "9. [9.2.1.2 • Сонгох] Дор өгөгдсөн 4 Борын загвараас аль нь «2-р үе, VIIA бүлэг»-ийн элементийн (Фтор, Z = 9) зөв зураглал вэ?",
+        "options": [
+          "Цөмд +9; 1-р давхраанд 2, 2-р давхраанд 7 электрон",
+          "Цөмд +9; 1-р давхраанд 7, 2-р давхраанд 2 электрон",
+          "Цөмд +7; 1-р давхраанд 2, 2-р давхраанд 5 электрон",
+          "Цөмд +9; 3 давхраанд (2, 6, 1)"
+        ],
+        "correct": 0,
+        "explain": "2-р үе учраас 2 давхраа; VIIA бүлэг учраас гадаад давхраандаа 7, дотооддоо 2 электронтой (Z=9).",
+        "inlineTheory": {
+          "title": "Фторын загвар",
+          "content": "Дотоод K давхраа = 2, гадаад L давхраа = 7 → Нийт Z = 9."
+        },
+        "remediation": [
+          {
+            "q": "1-р давхраанд 7 электрон багтах боломжтой юу?",
+            "opts": [
+              "Үгүй, хамгийн ихдээ 2 электрон багтана",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "K давхраа = макс 2."
+          },
+          {
+            "q": "Фтор яагаад маш идэвхтэй металл биш вэ?",
+            "opts": [
+              "Октет (8) болоход ердөө 1 электрон дутуу тул хүчтэй татдаг",
+              "Гаднаа 1 электронтой тул"
+            ],
+            "correct": 0,
+            "explain": "7 → 8 болох эрмэлзэл өндөр."
+          },
+          {
+            "q": "Фтор ямар ион үүсгэдэг вэ?",
+            "opts": [
+              "F⁻ (2, 8)",
+              "F⁺"
+            ],
+            "correct": 0,
+            "explain": "1 электрон авч -1 цэнэгтэй болно."
+          },
+          {
+            "q": "Фтортой ижил бүлэгт (VIIA), 3-р үед ямар элемент байдаг вэ?",
+            "opts": [
+              "Азот (N)",
+              "Хлор (Cl, 2, 8, 7)"
+            ],
+            "correct": 1,
+            "explain": "3 давхраа, гаднаа 7 e⁻."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "9.2.1.2",
+        "type": "match",
+        "text": "10. [9.2.1.2 • Харгалзуулах] Үелэх хүснэгт дэх байрлалыг электрон хуваарилалттай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "2-р үе, IA бүлэг",
+            "right": "Лити (2, 1)"
+          },
+          {
+            "left": "2-р үе, VIIIA бүлэг",
+            "right": "Неон (2, 8)"
+          },
+          {
+            "left": "3-р үе, IIIA бүлэг",
+            "right": "Хөнгөнцагаан (2, 8, 3)"
+          },
+          {
+            "left": "3-р үе, IA бүлэг",
+            "right": "Натри (2, 8, 1)"
+          }
+        ],
+        "explain": "Үе нь давхрааны тоо, бүлэг нь гадаад электроны тоо тул байрлалаар электрон хуваарилалтыг яг тодорхойлно.",
+        "inlineTheory": {
+          "title": "Үе ба Бүлгийн солбицол",
+          "content": "Үелэх хүснэгтийн мөр (Үе) + багана (Бүлэг) = Элементийн яг хаяг!"
+        },
+        "remediation": [
+          {
+            "q": "Натри ба Лити хоёулаа ямар бүлэгт оршдог вэ?",
+            "opts": [
+              "IA бүлэг (гаднаа 1 e⁻)",
+              "IIA бүлэг"
+            ],
+            "correct": 0,
+            "explain": "Шүлтийн металлууд."
+          },
+          {
+            "q": "Неон (2, 8) ба Аргон (2, 8, 8) хоёулаа ямар шинжтэй вэ?",
+            "opts": [
+              "Идэвхтэй металл",
+              "Гадна давхраа 8 e⁻-оор дүүрсэн идэвхгүй инерт хий"
+            ],
+            "correct": 1,
+            "explain": "Октет дүүрсэн тул урвалд орохгүй."
+          },
+          {
+            "q": "Хөнгөнцагаан (2, 8, 3) ион болохдоо хэдэн электрон алдах вэ?",
+            "opts": [
+              "5",
+              "3 (Al³⁺)"
+            ],
+            "correct": 1,
+            "explain": "Гаднаа 3 e⁻ алдаж 2, 8 болно."
+          },
+          {
+            "q": "2-р үеийн нийт хэдэн элемент байдаг вэ?",
+            "opts": [
+              "8 (Li-ээс Ne хүртэл)",
+              "2"
+            ],
+            "correct": 0,
+            "explain": "2-р давхраа 8 электрон багтаана."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "11. [9.2.1.2 • Сонгох] Үелэх хүснэгтэд 1-р үе, IA бүлэгт байрлах Устөрөгч (H) ба VIIIA бүлэгт байрлах Гели (He)-г зургаар дүрслэхэд аль нь нийтлэг шинж вэ?",
+        "options": [
+          "Хоёулаа ганцхан (1) электрон давхраатай",
+          "Хоёулаа гаднаа 8 электронтой",
+          "Хоёулаа шүлтийн металл",
+          "Хоёулаа 2 давхраатай"
+        ],
+        "correct": 0,
+        "explain": "1-р үед байрладаг тул H (1) ба He (2) хоёулаа зөвхөн 1 электрон давхраатай (K).",
+        "inlineTheory": {
+          "title": "1-р үеийн онцлог",
+          "content": "1-р үед зөвхөн <b>H (1)</b> ба <b>He (2)</b> гэсэн 2 элемент л бий."
+        },
+        "remediation": [
+          {
+            "q": "Устөрөгчийн цөмд хэдэн протон ба нейтрон (¹₁H) байдаг вэ?",
+            "opts": [
+              "1 протон, 0 нейтрон",
+              "1 протон, 1 нейтрон"
+            ],
+            "correct": 0,
+            "explain": "Протий изотоп нейтронгүй цорын ганц атом!"
+          },
+          {
+            "q": "Гели яагаад урвалд ордоггүй вэ?",
+            "opts": [
+              "Протон их тул",
+              "1-р давхраа 2 электроноор бүрэн дүүрсэн тул"
+            ],
+            "correct": 1,
+            "explain": "Дуплет бүтэц тогтвортой."
+          },
+          {
+            "q": "Устөрөгч 1 электроноо алдвал (H⁺) юу үлдэх вэ?",
+            "opts": [
+              "Нүцгэн 1 протон",
+              "Нейтрон"
+            ],
+            "correct": 0,
+            "explain": "H⁺ = протон."
+          },
+          {
+            "q": "1-р давхраа дүүрсний дараа 3 дахь электрон (Li) хаана орох вэ?",
+            "opts": [
+              "1-р давхраанд",
+              "2-р давхраанд (2, 1)"
+            ],
+            "correct": 1,
+            "explain": "Шинэ үе эхэлнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "12. [9.2.1.2 • Сонгох] Үелэх хүснэгтийн 3-р үе, VA бүлэгт байрлах Фосфор (P)-ын атомын болон түүний ион P³⁻-ийн электрон хуваарилалт харгалзан ямар байх вэ?",
+        "options": [
+          "P: (2, 8, 5);  P³⁻: (2, 8, 8)",
+          "P: (2, 8, 3);  P³⁻: (2, 8, 6)",
+          "P: (2, 8, 5);  P³⁻: (2, 8, 2)",
+          "P: (2, 5);  P³⁻: (2, 8)"
+        ],
+        "correct": 0,
+        "explain": "3-р үе, VA бүлэг → (2, 8, 5). Фосфор 3 электрон авч октет бүрдүүлэхэд P³⁻ (2, 8, 8) болно.",
+        "inlineTheory": {
+          "title": "Атом ба Анионы харьцуулалт",
+          "content": "VA бүлгийн металл биш 3 электрон авч (-3 цэнэгтэй) <b>Аргон (2, 8, 8)</b> шиг тогтвортой бүтэцтэй болно."
+        },
+        "remediation": [
+          {
+            "q": "P (2, 8, 5)-аас P³⁻ болоход давхрааны тоо өөрчлөгдсөн үү?",
+            "opts": [
+              "Тийм, 4 болсон",
+              "Үгүй, 3 давхраа хэвээр"
+            ],
+            "correct": 1,
+            "explain": "Электрон 3-р давхраанд нэмэгдсэн."
+          },
+          {
+            "q": "P³⁻ ионд нийт хэдэн электрон байна вэ?",
+            "opts": [
+              "18",
+              "15"
+            ],
+            "correct": 0,
+            "explain": "15 + 3 = 18."
+          },
+          {
+            "q": "Аль инертийн хийтэй P³⁻ ижил электрон бүтэцтэй вэ?",
+            "opts": [
+              "Неон (Ne, Z=10)",
+              "Аргон (Ar, Z=18)"
+            ],
+            "correct": 1,
+            "explain": "Хоёулаа (2, 8, 8)."
+          },
+          {
+            "q": "Азот (2, 5) ямар ион үүсгэх вэ?",
+            "opts": [
+              "N³⁺",
+              "N³⁻ (2, 8)"
+            ],
+            "correct": 1,
+            "explain": "Нэг бүлэг тул ижилхэн 3 электрон авна."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Изотоп, Цэнэг ба Төсөөтэй/Ялгаа",
+    "title": "III түвшин: Изотопын цэнэг, массын тоо ба Электрон бүтцийн төсөөтэй/ялгаатай тал",
+    "criteria": "Шалгуур (9.2.1.1-III, 9.2.1.2-III): Элемент, түүний изотопын цэнэг, массын тоог тодорхойлох; Электрон хуваарилалтын төсөөтэй ба ялгаатай талуудыг илрүүлэх.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "1. [9.2.1.1 • Сонгох] Хүснэгтэд 4 жижиг хэсгийн эгэл хэсгийг өгчээ. Эдгээрийн АЛЬ ХОЁР нь НЭГ ЭЛЕМЕНТИЙН ИЗОТОП вэ?\n• Q: (6 p⁺, 6 n⁰, 6 e⁻)\n• R: (6 p⁺, 8 n⁰, 6 e⁻)\n• S: (7 p⁺, 7 n⁰, 7 e⁻)\n• T: (8 p⁺, 8 n⁰, 10 e⁻)",
+        "options": [
+          "Q ба T — изотопууд",
+          "Q (¹²₆C) ба R (¹⁴₆C) — протоны тоо ба цөмийн цэнэг (+6) ижил, массын тоо (12 ба 14) ялгаатай",
+          "S ба T — электроны тоо тэнцүү тул",
+          "R (¹⁴₆C) ба S (¹⁴₇N) — массын тоо 14 ижил тул"
+        ],
+        "correct": 1,
+        "explain": "Q ба R хоёулаа +6 цөмийн цэнэгтэй (6 протон = Нүүрстөрөгч), харин нейтроны тоо (6 vs 8) болон массын тоо (12 vs 14) өөр тул изотопууд юм.",
+        "inlineTheory": {
+          "title": "Изотопын алтан дүрэм",
+          "content": "• <b>Изотоп:</b> p⁺ ижил, n⁰ өөр (Массын тоо A өөр)<br>• <b>Изобар:</b> A ижил, p⁺ өөр (жишээ: ¹⁴C ба ¹⁴N)"
+        },
+        "remediation": [
+          {
+            "q": "T жижиг хэсэг (8 p⁺, 8 n⁰, 10 e⁻) ямар ион бэ?",
+            "opts": [
+              "Неон атом",
+              "¹⁶₈O²⁻ анион (массын тоо 16, цэнэг -2)"
+            ],
+            "correct": 1,
+            "explain": "8-10 = -2, 8+8 = 16."
+          },
+          {
+            "q": "Q ба R изотопуудын химийн шинж чанар ямар вэ?",
+            "opts": [
+              "Ижил (хоёулаа 6 электронтой тул)",
+              "Огт өөр"
+            ],
+            "correct": 0,
+            "explain": "Электрон бүтэц ижил."
+          },
+          {
+            "q": "S (7 p⁺, 7 n⁰) ямар элемент вэ?",
+            "opts": [
+              "Нүүрстөрөгч",
+              "Азот (¹⁴₇N)"
+            ],
+            "correct": 1,
+            "explain": "Z=7 бол Азот."
+          },
+          {
+            "q": "Яагаад R ба S изотоп биш вэ?",
+            "opts": [
+              "Протоны тоо (6 ба 7) өөр тул өөр элементүүд",
+              "Массын тоо ижил тул"
+            ],
+            "correct": 0,
+            "explain": "Изотоп заавал нэг элемент байна."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "9.2.1.1",
+        "type": "fill",
+        "text": "2. [9.2.1.1 • Нөхөх] Хлорын хоёр изотоп болох ³⁵₁₇Cl ба ³⁷₁₇Cl-ийн цөмийн цэнэг, массын тоо болон нийт цэнэгийг нөхнө үү.",
+        "segments": [
+          "1) Хоёр изотопын цөмийн харьцангуй цэнэг хоёулаа ",
+          {
+            "blankId": 0,
+            "options": [
+              "+18",
+              "+17",
+              "+35"
+            ],
+            "correct": "+17"
+          },
+          " байна.<br>2) ³⁵Cl-д 18 нейтрон байдаг бол ³⁷Cl-д ",
+          {
+            "blankId": 1,
+            "options": [
+              "37 нейтрон",
+              "18 нейтрон",
+              "20 нейтрон"
+            ],
+            "correct": "20 нейтрон"
+          },
+          " (массын тоо A = 37) байна.<br>3) Хэрэв ³⁷Cl нь 1 электрон авч ³⁷Cl⁻ болвол ионы нийт харьцангуй цэнэг нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "-1",
+              "0",
+              "+1"
+            ],
+            "correct": "-1"
+          },
+          " болно."
+        ],
+        "explain": "Изотопууд ижил цөмийн цэнэгтэй (+17), нейтрон нь 18 ба 20 гэж ялгаатай (A = 35 ба 37). 17 p⁺ ба 18 e⁻ үед нийт цэнэг -1.",
+        "inlineTheory": {
+          "title": "Цөмийн цэнэг vs Ионы цэнэг",
+          "content": "• <b>Цөмийн цэнэг</b> = +Z (протоны тоо)<br>• <b>Атом/ионы нийт цэнэг</b> = p⁺ - e⁻"
+        },
+        "remediation": [
+          {
+            "q": "³⁵Cl ба ³⁷Cl хоёрын массын тооны зөрүү хэд вэ?",
+            "opts": [
+              "2 (2 нейтроны зөрүү)",
+              "17"
+            ],
+            "correct": 0,
+            "explain": "37 - 35 = 2."
+          },
+          {
+            "q": "³⁷Cl⁻ ионы электроны тоо хэд вэ?",
+            "opts": [
+              "18",
+              "20"
+            ],
+            "correct": 0,
+            "explain": "17 + 1 = 18."
+          },
+          {
+            "q": "Хоёр изотопын электрон хуваарилалт хоёулаа ямар байх вэ?",
+            "opts": [
+              "(2, 8, 9)",
+              "(2, 8, 7)"
+            ],
+            "correct": 1,
+            "explain": "Саармаг үед хоёулаа 17 электронтой."
+          },
+          {
+            "q": "Аль изотоп нь илүү их нягттай (хүнд) байх вэ?",
+            "opts": [
+              "³⁷Cl",
+              "³⁵Cl"
+            ],
+            "correct": 0,
+            "explain": "37 > 35."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "3. [9.2.1.1 • Сонгох] Хэрэв X ион нь цөмдөө 20 протон, 22 нейтронтой бөгөөд бүрхүүлдээ 18 электронтой бол түүний зөв тэмдэглэгээ, массын тоо ба цэнэгийг олно уу.",
+        "options": [
+          "⁴²₁₈Ar (массын тоо 42, цэнэг 0)",
+          "⁴²₂₀Ca²⁺ (массын тоо 42, цэнэг +2)",
+          "⁴⁰₂₀Ca²⁺ (массын тоо 40, цэнэг +2)",
+          "⁴²₂₀Ca²⁻ (массын тоо 42, цэнэг -2)"
+        ],
+        "correct": 1,
+        "explain": "Z = 20 (Ca); A = p + n = 20 + 22 = 42 (Кальцийн изотоп); цэнэг = 20 - 18 = +2 → ⁴²₂₀Ca²⁺.",
+        "inlineTheory": {
+          "title": "Изотопын ион",
+          "content": "Z=20 бол Кальци, A=42 бол түүний изотоп, 20-18=+2 бол катион."
+        },
+        "remediation": [
+          {
+            "q": "Цөмд 20 протон байгаа бол ямар элемент вэ?",
+            "opts": [
+              "Аргон (Ar)",
+              "Кальци (Ca)"
+            ],
+            "correct": 1,
+            "explain": "Z=20 нь үргэлж Ca."
+          },
+          {
+            "q": "20 протон + 22 нейтрон = массын тоо хэд вэ?",
+            "opts": [
+              "38",
+              "42"
+            ],
+            "correct": 1,
+            "explain": "20 + 22 = 42."
+          },
+          {
+            "q": "20 протон, 18 электрон үед цэнэг хэд болох вэ?",
+            "opts": [
+              "+2",
+              "-2"
+            ],
+            "correct": 0,
+            "explain": "20 - 18 = +2."
+          },
+          {
+            "q": "⁴⁰₂₀Ca ба ⁴²₂₀Ca хоёр хоорондоо юу вэ?",
+            "opts": [
+              "Өөр элемент",
+              "Изотопууд"
+            ],
+            "correct": 1,
+            "explain": "Протон 20 ижил, нейтрон 20 ба 22."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "9.2.1.1",
+        "type": "match",
+        "text": "4. [9.2.1.1 • Харгалзуулах] 4 жижиг хэсгийн массын тоо ба цэнэгийг зөв тодорхойлолттой нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "¹⁴₆C (Радио-нүүрстөрөгч)",
+            "right": "Цөмийн цэнэг +6, A = 14, нейтрон = 8, цэнэг 0"
+          },
+          {
+            "left": "²⁶₁₂Mg²⁺",
+            "right": "Цөмийн цэнэг +12, A = 26, нейтрон = 14, цэнэг +2"
+          },
+          {
+            "left": "³⁴₁₆S²⁻",
+            "right": "Цөмийн цэнэг +16, A = 34, нейтрон = 18, цэнэг -2"
+          },
+          {
+            "left": "³₁H (Тритий)",
+            "right": "Цөмийн цэнэг +1, A = 3, нейтрон = 2, цэнэг 0"
+          }
+        ],
+        "explain": "Тооцооллын томьёо бүх изотоп ба ион дээр ижил үйлчилнэ: A = p + n, q = p - e.",
+        "inlineTheory": {
+          "title": "Изотопын тооцоо",
+          "content": "Аливаа изотоп дээр <b>Z = p</b>, <b>A = p + n</b>, <b>q = p - e</b> хэвээр байна."
+        },
+        "remediation": [
+          {
+            "q": "³₁H (Тритий) нь энгийн устөрөгчөөс (¹₁H) хэдэн нейтроноор илүү вэ?",
+            "opts": [
+              "2 нейтроноор илүү",
+              "1 нейтрон"
+            ],
+            "correct": 0,
+            "explain": "n = 3-1 = 2 vs 0."
+          },
+          {
+            "q": "²⁶₁₂Mg²⁺ ионд хэдэн электрон байна вэ?",
+            "opts": [
+              "10",
+              "12"
+            ],
+            "correct": 0,
+            "explain": "12 - 2 = 10."
+          },
+          {
+            "q": "³⁴₁₆S²⁻ ионд хэдэн электрон байна вэ?",
+            "opts": [
+              "18",
+              "16"
+            ],
+            "correct": 0,
+            "explain": "16 + 2 = 18."
+          },
+          {
+            "q": "¹⁴₆C-ийг практикт юунд ашигладаг вэ?",
+            "opts": [
+              "Ус буцалгахад",
+              "Эртний олдворын (археологийн) насыг тогтооход"
+            ],
+            "correct": 1,
+            "explain": "Радиокарбоны арга."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "5. [9.2.1.1 • Сонгох] ⁶⁰₂₇Co (Кобальт-60) цацраг идэвхт изотопын цөм дэх нейтрон ба протоны тооны зөрүү (n⁰ - p⁺) хэд вэ?",
+        "options": [
+          "27",
+          "6 (33 нейтрон - 27 протон)",
+          "0",
+          "33 (60 - 27)"
+        ],
+        "correct": 1,
+        "explain": "p⁺ = 27; n⁰ = 60 - 27 = 33. Зөрүү: n⁰ - p⁺ = 33 - 27 = 6.",
+        "inlineTheory": {
+          "title": "Хүнд цөмийн нейтроны илүүдэл",
+          "content": "Z > 20 том атомуудад цөм тогтвортой байхын тулд <b>нейтроны тоо протоноосоо олон</b> байдаг."
+        },
+        "remediation": [
+          {
+            "q": "Кобальтын протоны тоо хэд вэ?",
+            "opts": [
+              "27",
+              "60"
+            ],
+            "correct": 0,
+            "explain": "Z = 27."
+          },
+          {
+            "q": "⁶⁰₂₇Co дахь нейтроны тоо хэд вэ?",
+            "opts": [
+              "27",
+              "33"
+            ],
+            "correct": 1,
+            "explain": "60 - 27 = 33."
+          },
+          {
+            "q": "Анагаах ухаанд ⁶⁰Co изотопыг юунд ашигладаг вэ?",
+            "opts": [
+              "Хорт хавдрын туяа эмчилгээ ба багаж ариутгалд",
+              "Давс хийхэд"
+            ],
+            "correct": 0,
+            "explain": "Гамма цацрагаар эмчилдэг."
+          },
+          {
+            "q": "¹³¹₅₃I (Иод-131) изотопыг анагаах ухаанд ямар эрхтэн оношлоход ашигладаг вэ?",
+            "opts": [
+              "Шүд",
+              "Бамбай булчирхай"
+            ],
+            "correct": 1,
+            "explain": "Бамбай булчирхай иодыг шингээдэг."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "6. [9.2.1.1 • Сонгох] Хоёр атом ижил тооны нейтронтой (n⁰ = 20) боловч нэг нь ³⁹₁₉K, нөгөө нь ⁴⁰₂₀Ca юм. Эдгээрийн цөмийн цэнэг ба массын тоо ямар вэ?",
+        "options": [
+          "Изотопууд мөн",
+          "³⁹K: цөмийн цэнэг +19, A=39; ⁴⁰Ca: цөмийн цэнэг +20, A=40 (өөр элементүүд — изотоп биш!)",
+          "Электроны тоо нь тэнцүү",
+          "Хоёулаа ижил элемент"
+        ],
+        "correct": 1,
+        "explain": "Нейтроны тоо (20) ижил ч протоны тоо (19 vs 20) өөр тул цөмийн цэнэг ба массын тоо ялгаатай хоёр өөр элемент (изотон) юм.",
+        "inlineTheory": {
+          "title": "Протон vs Нейтрон",
+          "content": "Нейтрон ижил байх нь изотоп болгохгүй — зөвхөн <b>протон (Z) ижил</b> байвал л нэг элемент болно."
+        },
+        "remediation": [
+          {
+            "q": "³⁹₁₉K-д хэдэн нейтрон байх вэ?",
+            "opts": [
+              "19",
+              "20 (39 - 19)"
+            ],
+            "correct": 1,
+            "explain": "39 - 19 = 20."
+          },
+          {
+            "q": "⁴⁰₂₀Ca-д хэдэн нейтрон байх вэ?",
+            "opts": [
+              "20 (40 - 20)",
+              "40"
+            ],
+            "correct": 0,
+            "explain": "40 - 20 = 20."
+          },
+          {
+            "q": "Хэрэв ³⁹₁₉K нь K⁺ ион болбол ямар атомтай ижил электронтой болох вэ?",
+            "opts": [
+              "Кальци (Z=20)",
+              "Аргон (Z=18)"
+            ],
+            "correct": 1,
+            "explain": "19 - 1 = 18."
+          },
+          {
+            "q": "⁴⁰₂₀Ca нь Ca²⁺ ион болбол хэдэн электронтой болох вэ?",
+            "opts": [
+              "20",
+              "18"
+            ],
+            "correct": 1,
+            "explain": "20 - 2 = 18."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "7. [9.2.1.2 • Сонгох] Лити (2, 1), Натри (2, 8, 1), Кали (2, 8, 8, 1) гурван элементийн электрон хуваарилалтын ТӨСӨӨТЭЙ болон ЯЛГААТАЙ тал аль нь вэ?",
+        "options": [
+          "Ямар ч төсөөтэй тал байхгүй",
+          "Бүгд адилхан (2, 8, 1)",
+          "Төсөөтэй: Бүгд гадаад давхраандаа 1 электронтой (IA бүлэг); Ялгаатай: Давхрааны тоо нь 2, 3, 4 гэж нэмэгддэг",
+          "Төсөөтэй: Давхрааны тоо ижил; Ялгаатай: Гадаад электрон өөр"
+        ],
+        "correct": 2,
+        "explain": "Бүлгийн дагуу доошлоход гадаад (валентын) электроны тоо ижил (1) тул химийн шинж төстэй, харин давхрааны тоо нэмэгдэж атомын радиус томордог.",
+        "inlineTheory": {
+          "title": "Бүлгийн дагуух төсөө ба ялгаа",
+          "content": "• <b>Төсөөтэй:</b> Гадаад давхрааны e⁻ тоо ижил (химийн шинж төстэй).<br>• <b>Ялгаатай:</b> Нийт давхрааны тоо (атомын радиус) доошлох тусам өснө."
+        },
+        "remediation": [
+          {
+            "q": "Li, Na, K-ийн алинд нь атомын радиус хамгийн ТОМ бэ?",
+            "opts": [
+              "Лити (Li — 2 давхраатай)",
+              "Кали (K — 4 давхраатай)"
+            ],
+            "correct": 1,
+            "explain": "Давхраа олон байх тусам атом том."
+          },
+          {
+            "q": "Кали яагаад Литигээс усанд илүү идэвхтэй урвалд ордог вэ?",
+            "opts": [
+              "Гадаад 1 электрон цөмөөс хол тул амархан тасран алдагддаг",
+              "Лити 4 давхраатай тул"
+            ],
+            "correct": 0,
+            "explain": "Цөмийн таталцал хол зайнд сул."
+          },
+          {
+            "q": "Эдгээр 3 металл бүгд ямар цэнэгтэй ион үүсгэх вэ?",
+            "opts": [
+              "+1 (Li⁺, Na⁺, K⁺)",
+              "-1"
+            ],
+            "correct": 0,
+            "explain": "Бүгд 1 e⁻ алдана."
+          },
+          {
+            "q": "Атомын дугаар ихсэхэд бүлгийн дагуу доош давхрааны тоо яах вэ?",
+            "opts": [
+              "Нэгээр нэмэгдэнэ",
+              "Тогтмол байна"
+            ],
+            "correct": 0,
+            "explain": "Үе бүрд 1 давхраа нэмэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "9.2.1.2",
+        "type": "fill",
+        "text": "8. [9.2.1.2 • Нөхөх] 3-р үеийн Na (2, 8, 1), Mg (2, 8, 2), S (2, 8, 6), Cl (2, 8, 7) элементүүдийн ТӨСӨӨТЭЙ болон ЯЛГААТАЙ талыг нөхнө үү.",
+        "segments": [
+          "1) Төсөөтэй тал: Бүгд ",
+          {
+            "blankId": 0,
+            "options": [
+              "1 электрон давхраатай",
+              "3 электрон давхраатай",
+              "ижил масстай"
+            ],
+            "correct": "3 электрон давхраатай"
+          },
+          ".<br>2) Ялгаатай тал: Зүүнээс баруун тийш явахад ",
+          {
+            "blankId": 1,
+            "options": [
+              "давхрааны тоо өснө",
+              "гадаад давхрааны электрон 1-ээс 7 хүртэл өснө",
+              "протоны тоо буурна"
+            ],
+            "correct": "гадаад давхрааны электрон 1-ээс 7 хүртэл өснө"
+          },
+          ".<br>3) Цөмийн цэнэг өсөж гадаад электроныг илүү чанга татах тул атомын радиус ",
+          {
+            "blankId": 2,
+            "options": [
+              "өөрчлөгдөхгүй",
+              "багасна (жижгэрнэ)",
+              "томорно"
+            ],
+            "correct": "багасна (жижгэрнэ)"
+          },
+          "."
+        ],
+        "explain": "Нэг үеийн дагуу давхрааны тоо ижил боловч цөмийн цэнэг ба гадаад электроны тоо өсдөг тул радиус багасаж, металл шинж → металл биш шинж рүү шилждэг.",
+        "inlineTheory": {
+          "title": "Үеийн дагуух төсөө ба ялгаа",
+          "content": "• <b>Төсөөтэй:</b> Давхрааны тоо ижил (3).<br>• <b>Ялгаатай:</b> Цөмийн цэнэг & гадаад e⁻ өснө → <b>Радиус багасна</b>, металл биш шинж ихэснэ."
+        },
+        "remediation": [
+          {
+            "q": "Na, Mg, S, Cl-ийн алинд нь гадаад давхрааны электрон хамгийн ОЛОН бэ?",
+            "opts": [
+              "Хлор (7 e⁻)",
+              "Натри (1 e⁻)"
+            ],
+            "correct": 0,
+            "explain": "VIIA бүлэг = 7."
+          },
+          {
+            "q": "3-р үед Na-аас Cl рүү явахад металл шинж яах вэ?",
+            "opts": [
+              "Ихсэнэ",
+              "Суларч металл биш шинж давамгайлна"
+            ],
+            "correct": 1,
+            "explain": "Na(металл) → Si(хагас металл) → Cl(металл биш)."
+          },
+          {
+            "q": "Na ба Cl-ийн аль нь илүү жижиг радиустай вэ?",
+            "opts": [
+              "Хлор (Cl) — +17 цэнэг нь 3 давхрааг хүчтэй татдаг тул",
+              "Натри"
+            ],
+            "correct": 0,
+            "explain": "Үеийн дагуу баруун тийш радиус багасна."
+          },
+          {
+            "q": "Бүх 4 элемент адилхан хэдэн давхраатай вэ?",
+            "opts": [
+              "4 давхраатай",
+              "3 давхраатай"
+            ],
+            "correct": 1,
+            "explain": "3-р үе."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "9. [9.2.1.2 • Сонгох] Фтор (2, 7) болон Хлор (2, 8, 7) хоёрын электрон хуваарилалтаас ямар ялгаатай тал нь тэдгээрийн ИДЭВХИЙН ЯЛГААГ (F₂ > Cl₂) тайлбарлах вэ?",
+        "options": [
+          "Идэвх нь ижил",
+          "Фтор 2 давхраатай (жижиг радиус) тул гаднаас 1 электроныг цөм рүүгээ Хлороос (3 давхраа) илүү хүчтэй татдаг",
+          "Хлор 2 давхраатай тул илүү идэвхтэй",
+          "Фтор гаднаа 8 электронтой"
+        ],
+        "correct": 1,
+        "explain": "Металл биш элементүүд электрон авах чадвараараа ялгардаг. Фтор цөмдөө ойр (2 давхраа) тул электроныг хамгийн хүчтэй татдаг хамгийн идэвхтэй металл биш юм.",
+        "inlineTheory": {
+          "title": "Галогенуудын (VIIA) зүй тогтол",
+          "content": "VIIA бүлэгт дээрээс доошлоход давхраа нэмэгдэж цөмөөс холдох тул электрон татах чадвар (металл биш идэвх) <b>буурна (F > Cl > Br > I)</b>."
+        },
+        "remediation": [
+          {
+            "q": "IA (металл) ба VIIA (металл биш) бүлгийн доошлох идэвх ижил үү, эсрэг үү?",
+            "opts": [
+              "Яг ижил",
+              "Эсрэг: Металлын идэвх доош ӨСДӨГ (K > Na > Li); Металл бишийнх БУУРДАГ (F > Cl)"
+            ],
+            "correct": 1,
+            "explain": "Металл e⁻ алддаг, металл биш e⁻ авдаг!"
+          },
+          {
+            "q": "Фтор ба Хлорын ижил тал нь юу вэ?",
+            "opts": [
+              "Давхрааны тоо ижил",
+              "Хоёулаа гадаад давхраандаа 7 электронтой (-1 ион үүсгэнэ)"
+            ],
+            "correct": 1,
+            "explain": "VIIA бүлэг."
+          },
+          {
+            "q": "Бүх металл биш элементэд гадаад давхрааны электрон ихэвчлэн хэд байдаг вэ?",
+            "opts": [
+              "4–7 (эсвэл 8 инерт)",
+              "1–2"
+            ],
+            "correct": 0,
+            "explain": "Металлууд 1–3, металл биш 4–7."
+          },
+          {
+            "q": "Бром (Br, 4-р үе, VIIA) нь Хлороос идэвхтэй юу, идэвхгүй юу?",
+            "opts": [
+              "Идэвхгүй (4 давхраатай, цөмөөс хол)",
+              "Илүү идэвхтэй"
+            ],
+            "correct": 0,
+            "explain": "F > Cl > Br > I."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "9.2.1.2",
+        "type": "match",
+        "text": "10. [9.2.1.2 • Харгалзуулах] 4 хос элементийн электрон бүтцийн төсөөтэй ба ялгаатай шинжийг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "O (2, 6) ба S (2, 8, 6)",
+            "right": "Гадаад e⁻ ижил (6); давхраа өөр (2 vs 3) → Нэг VIA бүлэг"
+          },
+          {
+            "left": "C (2, 4) ба F (2, 7)",
+            "right": "Давхраа ижил (2); гадаад e⁻ өөр (4 vs 7) → Нэг 2-р үе"
+          },
+          {
+            "left": "Ne (2, 8) ба Na⁺ (2, 8)",
+            "right": "Электрон бүтэц (2, 8) яг ижил; цөмийн цэнэг өөр (+10 vs +11)"
+          },
+          {
+            "left": "Be (2, 2) ба He (2)",
+            "right": "Хоёулаа гаднаа 2 e⁻-той ч Be нь дутуу (металл), He нь дүүрсэн (инерт хий)"
+          }
+        ],
+        "explain": "Ижил 2 гадаад электронтой ч He-ийн 1-р давхраа дүүрэн тул (дуплет) инерт хий, Be-ийн 2-р давхраа 8 багтах тул дутуу (металл) байдаг онцлогтой.",
+        "inlineTheory": {
+          "title": "He vs Be онцгой ялгаа",
+          "content": "<b>He (2)</b>: 1-р давхраа 100% дүүрэн → VIIIA.<br><b>Be (2, 2)</b>: 2-р давхраанд 6 зай дутуу → IIA (металл)."
+        },
+        "remediation": [
+          {
+            "q": "O²⁻ ба Ne хоёр ямар тал дээрээ яг ижил вэ?",
+            "opts": [
+              "Электрон хуваарилалт (2, 8)",
+              "Цөмийн цэнэг"
+            ],
+            "correct": 0,
+            "explain": "Изоэлектронт."
+          },
+          {
+            "q": "Яагаад C ба F өөр химийн шинжтэй вэ?",
+            "opts": [
+              "Гадаад давхрааны электроны тоо (4 ба 7) ялгаатай тул",
+              "Давхрааны тоо өөр тул"
+            ],
+            "correct": 0,
+            "explain": "Валентын электрон шинжийг тодорхойлно."
+          },
+          {
+            "q": "Na⁺ ба Ne хоёрын радиусын аль нь жижиг вэ?",
+            "opts": [
+              "Na⁺ (+11 протон 10 электроныг илүү хүчтэй татдаг тул)",
+              "Ne"
+            ],
+            "correct": 0,
+            "explain": "Цөмийн цэнэг их тул илүү агшина."
+          },
+          {
+            "q": "Be (2, 2) ямар ион үүсгэх вэ?",
+            "opts": [
+              "Be²⁻",
+              "Be²⁺ (2)"
+            ],
+            "correct": 1,
+            "explain": "2 электрон алдаж He шиг болно."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "11. [9.2.1.2 • Сонгох] 1-ээс 20-р элемент хүртэл гадаад давхрааны электроны тоог Z-ээс хамааруулан зурахад ямар график гарах вэ?",
+        "options": [
+          "Зөвхөн дээшээ тасралтгүй өсдөг шулуун шугам",
+          "Доошоо тасралтгүй буурдаг шугам",
+          "Бүх элементэд 8 гэсэн хэвтээ шулуун",
+          "1→2 (1-р үе), дараа нь 1→8 (2-р үе), дахин 1→8 (3-р үе), 1→2 (4-р үе) гэж ҮЕЧЛЭН ДАВТАГДДАГ хөрөө шиг график"
+        ],
+        "correct": 3,
+        "explain": "Дэс дугаар өсөхөд гадаад электроны тоо үе бүрээр давтагддаг нь «Үелэх хууль»-ийн жинхэнэ мөн чанар юм.",
+        "inlineTheory": {
+          "title": "Үелэх давталтын учир",
+          "content": "1–2 (1-р үе) → <b>1–8 (2-р үе)</b> → <b>1–8 (3-р үе)</b> → 1–2... Ийнхүү гадаад электрон үечлэн давтагддаг учраас шинж чанар мөн давтагдана!"
+        },
+        "remediation": [
+          {
+            "q": "Гадаад электрон 8 хүрмэгц (Ne, Ar) ямар төрлийн элемент таардаг вэ?",
+            "opts": [
+              "Шүлтийн металл",
+              "Инертийн хий (VIIIA бүлэг)"
+            ],
+            "correct": 1,
+            "explain": "Үеийн төгсгөл бүрд инерт хий байна."
+          },
+          {
+            "q": "Инерт хийн дараагийн элемент (Li, Na, K) хэдэн гадаад электронтой эхлэх вэ?",
+            "opts": [
+              "7",
+              "1 гадаад электронтой (IA шүлтийн металл)"
+            ],
+            "correct": 1,
+            "explain": "Шинэ давхраа 1-ээс эхэлнэ."
+          },
+          {
+            "q": "Энэ үелэх давталтыг анх хэн системчилсэн бэ?",
+            "opts": [
+              "Р.Броун",
+              "Д.И.Менделеев (1869)"
+            ],
+            "correct": 1,
+            "explain": "Менделеевийн үелэх хүснэгт."
+          },
+          {
+            "q": "Z=3, 11, 19 элементүүдийн нийтлэг шинж юу вэ?",
+            "opts": [
+              "Гурвуулаа гаднаа 1 e⁻-той шүлтийн металлууд",
+              "Хийнүүд"
+            ],
+            "correct": 0,
+            "explain": "Li, Na, K."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "12. [9.2.1.2 • Сонгох] ²⁰Ne, ¹⁹F⁻, ²³Na⁺, ²⁴Mg²⁺ гэсэн 4 жижиг хэсгийн электрон хуваарилалтыг харьцуулаад ТӨСӨӨТЭЙ болон ЯЛГААТАЙ талыг олно уу.",
+        "options": [
+          "Бүгд 18 электронтой",
+          "Тэдгээрийн электроны тоо өөр",
+          "Бүгд (2, 8) гэсэн 10 электронт бүтэцтэй (төсөөтэй); харин цөмийн протон (+10, +9, +11, +12) ба нийт цэнэгээрээ ялгаатай",
+          "Бүгд ижил элементүүд"
+        ],
+        "correct": 2,
+        "explain": "Изоэлектронт жижиг хэсгүүд нь ижил (2, 8) электронт бүтэцтэй боловч цөмийн протон нь 9, 10, 11, 12 гэж ялгаатай.",
+        "inlineTheory": {
+          "title": "Изоэлектронт эгнээ",
+          "content": "F⁻ (9+1), Ne (10), Na⁺ (11-1), Mg²⁺ (12-2) бүгд <b>10 электронтой (2, 8)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Эдгээр 4 жижиг хэсгийн алинд нь цөмийн татах хүч хамгийн ХҮЧТЭЙ вэ?",
+            "opts": [
+              "F⁻ (+9 протонтой)",
+              "Mg²⁺ (+12 протонтой тул хамгийн жижиг радиустай)"
+            ],
+            "correct": 1,
+            "explain": "+12 нь 10 электроныг хамгийн чанга татна."
+          },
+          {
+            "q": "F⁻-ийн радиус яагаад эдгээр 4 дотор хамгийн ТОМ нь вэ?",
+            "opts": [
+              "Хамгийн их масстай тул",
+              "+9 протон нь 10 электроныг хамгийн сул татдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Цөмийн цэнэг бага + электрон олон."
+          },
+          {
+            "q": "Эдгээрийн дотор изотоп бий юу?",
+            "opts": [
+              "Үгүй, бүгд өөр элемент (F, Ne, Na, Mg)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Протоны тоо 9, 10, 11, 12 өөр."
+          },
+          {
+            "q": "Al³⁺ ион (Z=13) мөн энэ (2, 8) эгнээнд багтах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм (13 - 3 = 10 e⁻)"
+            ],
+            "correct": 1,
+            "explain": "Al³⁺ ч бас 10 электронтой."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "A_r Тооцоо ба Хүснэгт бүтээх",
+    "title": "IV түвшин: Харьцангуй атом масс (A_r) тодорхойлох ба Үелэх хүснэгт бүтээх",
+    "criteria": "Шалгуур (9.2.1.1-IV, 9.2.1.2-IV): Изотопын өгөгдлөөр цэнэг, харьцангуй массыг тодорхойлох; Электрон хуваарилалтын үелэх хандлагаас үелэх хүснэгтийг бүтээх.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "1. [9.2.1.1 • Сонгох] Байгаль дээр хлор нь ³⁵Cl (75%) ба ³⁷Cl (25%) хоёр изотопын холимог байдлаар оршдог. Хлорын харьцангуй атом масс (A_r) яагаад бүхэл биш 35.5 байдаг вэ?",
+        "options": [
+          "Хлор цөмдөө хагас протонтой тул",
+          "35 ба 37-ийн энгийн дундаж 35.5 байдаг тул",
+          "Хлор цөмдөө хагас нейтронтой тул",
+          "Байгалийн изотопуудын массыг тэдгээрийн эзлэх хувиар жигнэсэн дундаж: (35×75 + 37×25)/100 = 35.5 гардаг тул"
+        ],
+        "correct": 3,
+        "explain": "Протон, нейтрон бүхэл тоотой тул ганц атомын массын тоо бүхэл байна; харин байгалийн дээж нь 75% ³⁵Cl + 25% ³⁷Cl тул жигнэсэн дундаж нь 35.5 болно.",
+        "inlineTheory": {
+          "title": "Дундаж харьцангуй атом масс (A_r)",
+          "content": "<b>A_r = (A₁ × %₁ + A₂ × %₂ + ...) / 100</b>"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв ³⁵Cl ба ³⁷Cl хоёулаа яг 50% : 50% байсан бол A_r хэд байх байсан бэ?",
+            "opts": [
+              "36.0",
+              "35.5"
+            ],
+            "correct": 0,
+            "explain": "(35×50 + 37×50)/100 = 36.0."
+          },
+          {
+            "q": "Нэг ширхэг ³⁵Cl атом ба нэг ширхэг ³⁷Cl атомын аль нь байгальд 3 дахин их вэ?",
+            "opts": [
+              "³⁷Cl",
+              "³⁵Cl (75% vs 25%)"
+            ],
+            "correct": 1,
+            "explain": "75 / 25 = 3 дахин."
+          },
+          {
+            "q": "Гагцхүү ганц атомын цөмд 0.5 ширхэг нейтрон байх боломжтой юу?",
+            "opts": [
+              "Үгүй, эгэл хэсэг зөвхөн бүхэл тоогоор оршино",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс 35.5 бол холимгийн дундаж."
+          },
+          {
+            "q": "Масс спектрометр гэдэг багажаар юуг хэмждэг вэ?",
+            "opts": [
+              "Изотопуудын масс ба байгальд эзлэх хувийг",
+              "Усны буцлах цэгийг"
+            ],
+            "correct": 0,
+            "explain": "Изотопын шинжилгээний багаж."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "9.2.1.1",
+        "type": "fill",
+        "text": "2. [9.2.1.1 • Нөхөх] Магни (Mg) ба Бор (B)-ын харьцангуй атом массыг тооцоолно уу.",
+        "segments": [
+          "1) Бор нь ¹⁰B (20%) ба ¹¹B (80%)-аас тогтоно → A_r(B) = ",
+          {
+            "blankId": 0,
+            "options": [
+              "10.5",
+              "10.8",
+              "10.2"
+            ],
+            "correct": "10.8"
+          },
+          "<br>2) Зэс нь ⁶³Cu (70%) ба ⁶⁵Cu (30%)-аас тогтоно → A_r(Cu) = ",
+          {
+            "blankId": 1,
+            "options": [
+              "64.0",
+              "63.6",
+              "64.4"
+            ],
+            "correct": "63.6"
+          },
+          "<br>3) Лити нь A_r = 6.94 бөгөөд ⁶Li ба ⁷Li-оос тогтох бол байгальд ",
+          {
+            "blankId": 2,
+            "options": [
+              "хоёулаа 50%",
+              "⁶Li (~94%)",
+              "⁷Li (~94%)"
+            ],
+            "correct": "⁷Li (~94%)"
+          },
+          " илүү элбэг байна."
+        ],
+        "explain": "B: (10×20 + 11×80)/100 = 10.8; Cu: (63×70 + 65×30)/100 = 63.6; Li: 6.94 нь 7-д маш ойр тул ⁷Li давамгайлна.",
+        "inlineTheory": {
+          "title": "Хурдан шалгах арга",
+          "content": "Дундаж A_r нь аль изотопын тоонд ойр байна, <b>тэр изотоп байгальд илүү их хувьтай</b> байна!"
+        },
+        "remediation": [
+          {
+            "q": "(10×20 + 11×80)/100-ийг бодно уу.",
+            "opts": [
+              "10.2",
+              "10.8"
+            ],
+            "correct": 1,
+            "explain": "200 + 880 = 1080 / 100 = 10.8."
+          },
+          {
+            "q": "Бромын A_r = 79.9 бөгөөд ⁷⁹Br ба ⁸¹Br хоёр изотоптой. Аль нь арай их вэ?",
+            "opts": [
+              "⁷⁹Br (~55%), ⁸¹Br (~45%) — бараг тэнцүү ч ⁷⁹Br арай их",
+              "⁸¹Br 99%"
+            ],
+            "correct": 0,
+            "explain": "79.9 нь 80-аас багахан зүүн талд."
+          },
+          {
+            "q": "Хэрэв M элемент ²⁰M (90%) ба ²²M (10%)-аас тогтвол A_r хэд вэ?",
+            "opts": [
+              "20.2",
+              "21.0"
+            ],
+            "correct": 0,
+            "explain": "(20×90 + 22×10)/100 = 20.2."
+          },
+          {
+            "q": "Изотопуудын процентийн нийлбэр үргэлж хэд байх ёстой вэ?",
+            "opts": [
+              "100%",
+              "50%"
+            ],
+            "correct": 0,
+            "explain": "Бүхэл 100%."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "3. [9.2.1.1 • Сонгох] Галли (Ga)-ийн харьцангуй атом масс A_r = 69.72 бөгөөд байгальд ⁶⁹Ga ба ⁷¹Ga гэсэн хоёр изотоптой. ⁶⁹Ga изотопын байгальд эзлэх хувийг олно уу.",
+        "options": [
+          "50% : 50%",
+          "36% (⁶⁹Ga = 36%, ⁷¹Ga = 64%)",
+          "64% (⁶⁹Ga = 64%, ⁷¹Ga = 36%)",
+          "90% : 10%"
+        ],
+        "correct": 2,
+        "explain": "x хувь нь ⁶⁹Ga бол (69x + 71(100-x))/100 = 69.72 → 7100 - 2x = 6972 → 2x = 128 → x = 64%.",
+        "inlineTheory": {
+          "title": "Урвуу бодлого (Изотопын хувь олох)",
+          "content": "<b>69x + 71(100 - x) = 6972</b> → x = (7100 - 6972) / 2 = <b>64%</b>."
+        },
+        "remediation": [
+          {
+            "q": "69.72 нь 69 ба 71-ийн алинд нь илүү ойрхон байна вэ?",
+            "opts": [
+              "69-д ойрхон тул ⁶⁹Ga нь 50%-аас их байна",
+              "71-д ойр"
+            ],
+            "correct": 0,
+            "explain": "Шууд баримжаагаар ⁶⁹Ga давамгайлна."
+          },
+          {
+            "q": "⁷¹Ga хэдэн хувь байх вэ?",
+            "opts": [
+              "64%",
+              "36% (100 - 64)"
+            ],
+            "correct": 1,
+            "explain": "100 - 64 = 36%."
+          },
+          {
+            "q": "Хэрэв x=60% байсан бол A_r хэд гарах байсан бэ?",
+            "opts": [
+              "69.8",
+              "70.2"
+            ],
+            "correct": 0,
+            "explain": "(69×60 + 71×40)/100 = 69.8."
+          },
+          {
+            "q": "Энэ бодлогод электроны массыг тооцсон уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, 1/1836 тул тооцохгүй"
+            ],
+            "correct": 1,
+            "explain": "Массын тоонд зөвхөн p ба n орно."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "4. [9.2.1.1 • Сонгох] Нэгэн элемент M нь байгальд ²⁴M (79%), ²⁵M (10%), ²⁶M (11%) гэсэн 3 изотопоос тогтоно. M элементийн A_r ба үелэх хүснэгтийн нэрийг олно уу.",
+        "options": [
+          "A_r = 25.00 → Манган",
+          "A_r = 27.00 → Хөнгөнцагаан (Al)",
+          "A_r = 24.32 → Магни (Mg)",
+          "A_r = 23.00 → Натри (Na)"
+        ],
+        "correct": 2,
+        "explain": "A_r = (24×79 + 25×10 + 26×11) / 100 = (1896 + 250 + 286) / 100 = 2432 / 100 = 24.32 (Магни).",
+        "inlineTheory": {
+          "title": "3 изотоптой бодлого",
+          "content": "A_r = (A₁%₁ + A₂%₂ + A₃%₃) / 100 = (1896+250+286)/100 = <b>24.32</b>."
+        },
+        "remediation": [
+          {
+            "q": "24 × 79 хэд вэ?",
+            "opts": [
+              "1896",
+              "1796"
+            ],
+            "correct": 0,
+            "explain": "24×80 - 24 = 1920 - 24 = 1896."
+          },
+          {
+            "q": "Магни (Z=12)-ийн 3 изотопод тус бүр хэдэн нейтрон байдаг вэ?",
+            "opts": [
+              "10, 11, 12",
+              "12, 13, 14"
+            ],
+            "correct": 1,
+            "explain": "24-12=12, 25-12=13, 26-12=14."
+          },
+          {
+            "q": "Mg²⁺ ион болоход эдгээр 3 изотопын аль нь илүү хурдан электрон алдах вэ?",
+            "opts": [
+              "Химийн шинж ижил тул ижилхэн 2 e⁻ алдана",
+              "Зөвхөн ²⁶Mg"
+            ],
+            "correct": 0,
+            "explain": "Изотопуудын химийн шинж ижил."
+          },
+          {
+            "q": "Магни нь үелэх хүснэгтийн хаана байрладаг вэ?",
+            "opts": [
+              "3-р үе, IIA бүлэг",
+              "2-р үе, IIA бүлэг"
+            ],
+            "correct": 0,
+            "explain": "(2, 8, 2)."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "9.2.1.1",
+        "type": "match",
+        "text": "5. [9.2.1.1 • Харгалзуулах] Нарийн бодлогууд: Эгэл хэсгийн нийлбэр ба ионы өгөгдлөөс элемент ба массыг олно уу.",
+        "pairs": [
+          {
+            "left": "Саармаг атомд p + n + e = 28 бөгөөд p = 9",
+            "right": "¹⁹₉F (Массын тоо 19, нейтрон 10, цэнэг 0)"
+          },
+          {
+            "left": "X³⁺ ионд 10 e⁻ ба 14 n⁰ байна",
+            "right": "²⁷₁₃Al³⁺ (p = 13, A = 27, цэнэг +3)"
+          },
+          {
+            "left": "Y²⁻ ионд 18 e⁻ ба 16 n⁰ байна",
+            "right": "³²₁₆S²⁻ (p = 16, A = 32, цэнэг -2)"
+          },
+          {
+            "left": "Саармаг атомд p = 1, n = 1, e = 1",
+            "right": "²₁H (Дейтерий, A = 2, цэнэг 0)"
+          }
+        ],
+        "explain": "p + n + e болон ионы электроны тооноос урвуу бодож p, n, A, цэнэгийг яг олж болно.",
+        "inlineTheory": {
+          "title": "Урвуу тооцоолол",
+          "content": "• Саармаг атомд e = p тул: <b>2p + n = нийт тоо</b>.<br>• Ион (X^q): <b>p = e + q</b> (жишээ нь X³⁺: 10+3=13; Y²⁻: 18-2=16)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв p=9, саармаг атом бол p+e хэд вэ?",
+            "opts": [
+              "18 → n = 28 - 18 = 10",
+              "9"
+            ],
+            "correct": 0,
+            "explain": "9+9=18, A = 9+10 = 19."
+          },
+          {
+            "q": "X³⁺ ион 10 электронтой бол саармаг X хэдэн электронтой байсан бэ?",
+            "opts": [
+              "13 (10 + 3)",
+              "7"
+            ],
+            "correct": 0,
+            "explain": "3-ыг алдаад 10 үлдсэн."
+          },
+          {
+            "q": "Y²⁻ ион 18 электронтой бол Y-ийн протоны тоо хэд вэ?",
+            "opts": [
+              "20",
+              "16 (18 - 2)"
+            ],
+            "correct": 1,
+            "explain": "2-ыг авч 18 болсон тул анх 16 байсан."
+          },
+          {
+            "q": "²₁H ба ¹₁H хоёрын дундаж масс 1.008 байгаа нь аль нь их байгааг заах вэ?",
+            "opts": [
+              "²₁H",
+              "¹₁H (99.98%)"
+            ],
+            "correct": 1,
+            "explain": "1.008 нь 1-д маш ойр."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "9.2.1.1",
+        "type": "mcq",
+        "text": "6. [9.2.1.1 • Сонгох] 1 граммаар хэмжигдэх усанд ойролцоогоор 3.34 × 10²² ширхэг H₂O молекул байдаг. Харин химичид яагаад Нүүрстөрөгч-12 (¹²C) атомын массын 1/12-ийг «атомын массын нэгж (а.м.н)» болгон стандартчилсан бэ?",
+        "options": [
+          "¹²C тогтвортой бөгөөд элбэг тул түүний 1/12-ийг 1.000 гэж авснаар бүх элементийн харьцангуй атом масс (A_r) энгийн харьцуулагдах тоо болдог",
+          "Бусад элемент жингүй тул",
+          "¹²C-д огт нейтрон байхгүй тул",
+          "Нүүрстөрөгч хамгийн хөнгөн хий тул"
+        ],
+        "correct": 0,
+        "explain": "Олон улсын IUPAC стандартаар ¹²C атомын массын 1/12-ийг 1 а.м.н (~1.66×10⁻²⁷ кг) гэж авсан нь бүх элементийн массыг хэмжих суурь юм.",
+        "inlineTheory": {
+          "title": "Атомын массын стандарт (¹²C)",
+          "content": "<b>1 а.м.н = (¹²C атомын масс) / 12</b>. Тиймээс A_r(X) нь X атомын масс 1/12·m(¹²C)-аас хэд дахин хүнд болохыг харуулна."
+        },
+        "remediation": [
+          {
+            "q": "A_r(Mg) = 24 гэдэг нь магнийн атом ¹²C-ийн 1/12-ээс хэд дахин хүнд гэсэн үг вэ?",
+            "opts": [
+              "24 дахин хүнд (¹²C-аас 2 дахин хүнд)",
+              "24 кг"
+            ],
+            "correct": 0,
+            "explain": "24 / 12 = 2 дахин."
+          },
+          {
+            "q": "Харьцангуй атом масс (A_r) ямар нэгжтэй вэ?",
+            "opts": [
+              "Харьцуулалт учраас нэгжгүй (эсвэл а.м.н)",
+              "Килограмм"
+            ],
+            "correct": 0,
+            "explain": "Харьцаа тул нэгжгүй тоо."
+          },
+          {
+            "q": "Яагаад A_r(C) = 12.011 гэж бага зэрэг 12-оос их байдаг вэ?",
+            "opts": [
+              "Байгальд ~1.1% ¹³C изотоп холилддог тул",
+              "Алдаа тул"
+            ],
+            "correct": 0,
+            "explain": "¹²C (98.9%) + ¹³C (1.1%)."
+          },
+          {
+            "q": "H₂O молекулын харьцангуй молекул масс (M_r) хэд вэ? (H=1, O=16)",
+            "opts": [
+              "18",
+              "17"
+            ],
+            "correct": 0,
+            "explain": "2×1 + 16 = 18."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "7. [9.2.1.2 • Сонгох] Танд танигдаагүй 6 элементийн электрон хуваарилалт өгөгджээ: A(2,1), B(2,7), C(2,8,1), D(2,8,7), E(2,8,8), F(2,8,8,1). Эдгээрийг үелэх хүснэгтэд зөв байрлуулж БҮТЭЭНЭ үү.",
+        "options": [
+          "C, D, E өөр өөр үед байрлана",
+          "IA бүлэгт A, C, F (2, 3, 4-р үе); VIIA бүлэгт B, D (2, 3-р үе); VIIIA бүлэгт E (3-р үе)",
+          "IA бүлэгт B, D; VIIA бүлэгт A, C, F",
+          "Бүгд 2-р үед байрлана"
+        ],
+        "correct": 1,
+        "explain": "Давхрааны тоогоор үе (мөр)-ийг, гадаад электроноор бүлэг (багана)-ийг тодорхойлоход 3×3 үелэх сүлжээ шууд бүтээгдэнэ.",
+        "inlineTheory": {
+          "title": "Электрон бүтцээс Хүснэгт бүтээх",
+          "content": "• <b>Мөр (Үе):</b> Давхрааны тоогоор жагсаа.<br>• <b>Багана (Бүлэг):</b> Гадаад e⁻ тоогоор доош жагсаа."
+        },
+        "remediation": [
+          {
+            "q": "A, B хоёр яагаад нэг мөрөнд (2-р үе) орох вэ?",
+            "opts": [
+              "Гадаад электрон ижил тул",
+              "Хоёулаа 2 электрон давхраатай тул"
+            ],
+            "correct": 1,
+            "explain": "2 давхраа = 2-р үе."
+          },
+          {
+            "q": "C, D, E гурав аль мөрөнд байрлах вэ?",
+            "opts": [
+              "4-р үед",
+              "3-р үед (бүгд 3 давхраатай)"
+            ],
+            "correct": 1,
+            "explain": "3 давхраа = 3-р үе."
+          },
+          {
+            "q": "A, C, F гурав яагаад нэг баганад (IA) орох вэ?",
+            "opts": [
+              "Масс ижил тул",
+              "Бүгд гадаад давхраандаа 1 электронтой тул"
+            ],
+            "correct": 1,
+            "explain": "Гаднаа 1 e⁻."
+          },
+          {
+            "q": "Эдгээр 6 элементийн алинд нь металл шинж хамгийн ХҮЧТЭЙ вэ?",
+            "opts": [
+              "F (2, 8, 8, 1 — Кали)",
+              "A (Лити)"
+            ],
+            "correct": 0,
+            "explain": "4 давхраатай тул электроноо хамгийн амархан өгнө."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "9.2.1.2",
+        "type": "fill",
+        "text": "8. [9.2.1.2 • Нөхөх] Богино үелэх хүснэгтийн 1–3-р үеийг электрон хуваарилалтаар бүтээх дүрмийг нөхнө үү.",
+        "segments": [
+          "1) Эхний 2 элемент (Z=1, 2) 1-р давхрааг дүүргэдэг тул 1-р үед ",
+          {
+            "blankId": 0,
+            "options": [
+              "18 элемент",
+              "8 элемент",
+              "2 элемент"
+            ],
+            "correct": "2 элемент"
+          },
+          " оршино.<br>2) Дараагийн 8 элемент (Z=3..10) 2-р давхрааг 1-ээс 8 хүртэл дүүргэх тул 2-р үед ",
+          {
+            "blankId": 1,
+            "options": [
+              "2 элемент",
+              "8 элемент",
+              "10 элемент"
+            ],
+            "correct": "8 элемент"
+          },
+          " оршино.<br>3) Z=19 болох Кали нь 4-р давхраанд 1 электрон ордог тул ",
+          {
+            "blankId": 2,
+            "options": [
+              "3-р үед үлдэнэ",
+              "VIIIA бүлэгт орно",
+              "4-р үе, IA бүлгээс эхэлнэ"
+            ],
+            "correct": "4-р үе, IA бүлгээс эхэлнэ"
+          },
+          "."
+        ],
+        "explain": "Үелэх хүснэгтийн үе бүрийн урт (2, 8, 8...) нь электрон давхрааны дүүргэлтийн үелэх хандлагаас шууд үүссэн.",
+        "inlineTheory": {
+          "title": "Яагаад хүснэгт 2, 8, 8 мөртэй вэ?",
+          "content": "Учир нь давхрааны тогтвортой дүүргэлт нь <b>2 → 8 → 8</b> электроноор хязгаарлагддаг!"
+        },
+        "remediation": [
+          {
+            "q": "2-р үе ямар элементээр эхэлж ямар элементээр дуусдаг вэ?",
+            "opts": [
+              "Li (2, 1)-ээс Ne (2, 8) хүртэл",
+              "H-ээс He хүртэл"
+            ],
+            "correct": 0,
+            "explain": "Z=3-аас Z=10."
+          },
+          {
+            "q": "3-р үе ямар элементээр эхэлж ямар элементээр дуусдаг вэ?",
+            "opts": [
+              "Li-ээс Ne хүртэл",
+              "Na (2, 8, 1)-аас Ar (2, 8, 8) хүртэл"
+            ],
+            "correct": 1,
+            "explain": "Z=11-ээс Z=18."
+          },
+          {
+            "q": "Элемент бүр өмнөхөөсөө юугаараа яг +1-ээр нэмэгддэг вэ?",
+            "opts": [
+              "Цөмд 1 протон ба бүрхүүлд 1 электрон",
+              "10 нейтроноор"
+            ],
+            "correct": 0,
+            "explain": "Дараалсан Z ба электрон."
+          },
+          {
+            "q": "Хэрэв шинэ элемент (2, 8, 8, 2) нээгдвэл аль бүлэгт тавих вэ?",
+            "opts": [
+              "4-р үе, IIA бүлэг (Кальци)",
+              "3-р үе, IIA"
+            ],
+            "correct": 0,
+            "explain": "4 давхраа, гаднаа 2 e⁻."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "9. [9.2.1.2 • Сонгох] Үл мэдэгдэх G элемент нь: 1) Устай эрчимтэй урвалд орж GOH шүлт ба H₂ ялгаруулдаг; 2) Атомын радиус нь Натриас том боловч 4 давхраанаас ихгүй. G элемент хүснэгтийн аль нүдэнд байрлах вэ?",
+        "options": [
+          "2-р үе, IA бүлэг (Лити: 2, 1)",
+          "3-р үе, IIA бүлэг (Магни: 2, 8, 2)",
+          "4-р үе, VIIA бүлэг (Бром)",
+          "4-р үе, IA бүлэг (Кали: 2, 8, 8, 1)"
+        ],
+        "correct": 3,
+        "explain": "GOH шүлт үүсгэдэг нь +1 валенттай буюу IA бүлэг (гаднаа 1 e⁻); Натриас (3 давхраа) том, ≤4 давхраатай нь 4-р үе (2, 8, 8, 1) — Кали юм.",
+        "inlineTheory": {
+          "title": "Шинж чанар → Хүснэгтийн нүд",
+          "content": "GOH (1 валент) → <b>IA бүлэг</b>; Na-аас том радиус → <b>4-р үе</b> → <b>Кали (Z=19)</b>."
+        },
+        "remediation": [
+          {
+            "q": "GOH томьёоноос G-ийн ион ямар цэнэгтэй нь харагдах вэ?",
+            "opts": [
+              "+2",
+              "+1 (G⁺, учир нь OH⁻ нь -1 цэнэгтэй)"
+            ],
+            "correct": 1,
+            "explain": "IA бүлгийн металл +1."
+          },
+          {
+            "q": "Яагаад Лити (2, 1) биш вэ?",
+            "opts": [
+              "Лити нь Натриас (3 давхраа) жижиг радиустай тул",
+              "Лити шүлт үүсгэхгүй тул"
+            ],
+            "correct": 0,
+            "explain": "2 давхраа < 3 давхраа."
+          },
+          {
+            "q": "Хэрэв томьёо G(OH)₂ байсан бол аль бүлэг байх байсан бэ?",
+            "opts": [
+              "IA бүлэг",
+              "IIA бүлэг (жишээ нь Ca)"
+            ],
+            "correct": 1,
+            "explain": "2 валент = IIA."
+          },
+          {
+            "q": "Кали ба Натрийн аль нь устай хурдан урвалд ордог вэ?",
+            "opts": [
+              "Кали (4 давхраатай тул e⁻ амархан алдана)",
+              "Натри"
+            ],
+            "correct": 0,
+            "explain": "K > Na > Li."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "9.2.1.2",
+        "type": "match",
+        "text": "10. [9.2.1.2 • Харгалзуулах] Үелэх хандлагын 4 зүй тогтлыг зөв чиглэл ба шалтгаантай нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Үеийн дагуу (Зүүн → Баруун) атомын радиус",
+            "right": "Багасна — давхраа тогтмол ч цөмийн цэнэг өсөж электроныг чанга татна"
+          },
+          {
+            "left": "Бүлгийн дагуу (Дээр → Доош) атомын радиус",
+            "right": "Томорно — элемент бүрд шинэ электрон давхраа нэмэгдэнэ"
+          },
+          {
+            "left": "Үеийн дагуу (Зүүн → Баруун) металл шинж",
+            "right": "Буурна — гадаад e⁻ олширч алдах биш авах хандлагатай болно"
+          },
+          {
+            "left": "IA бүлгийн дагуу (Дээр → Доош) металлын идэвх",
+            "right": "Өснө — гадаад 1 e⁻ цөмөөс холдож амархан тасарна"
+          }
+        ],
+        "explain": "Үелэх хүснэгтийн бүх хандлага нь цөмийн цэнэг ба электрон давхрааны тоо гэсэн 2 хүчин зүйлээр тайлбарлагддаг.",
+        "inlineTheory": {
+          "title": "Үелэх хандлагын 2 гол хүчин зүйл",
+          "content": "1. <b>Цөмийн цэнэг (+Z):</b> Хүчтэй татах.<br>2. <b>Давхрааны тоо:</b> Зайг холдуулж, дотоод давхраа цөмийг халхлах."
+        },
+        "remediation": [
+          {
+            "q": "2-р үеийн Li, Be, B, C, N, O, F дотроос аль нь ХАМГИЙН ТОМ радиустай вэ?",
+            "opts": [
+              "Фтор (F)",
+              "Лити (Li — хамгийн зүүн талд)"
+            ],
+            "correct": 1,
+            "explain": "Зүүнээс баруун тийш жижигэрнэ."
+          },
+          {
+            "q": "Хамгийн жижиг радиустай галоген аль нь вэ?",
+            "opts": [
+              "Фтор (F — хамгийн дээр)",
+              "Иод (I)"
+            ],
+            "correct": 0,
+            "explain": "Дээрээс доош томорно."
+          },
+          {
+            "q": "3-р үеийн Mg, Al, S, Cl дотроос аль нь металл биш шинжээр хамгийн хүчтэй вэ?",
+            "opts": [
+              "Магни (Mg)",
+              "Хлор (Cl)"
+            ],
+            "correct": 1,
+            "explain": "Баруун тал руу металл биш шинж өснө."
+          },
+          {
+            "q": "Бүлгийн дагуу доошлоход гадаад электроны тоо өөрчлөгддөг үү?",
+            "opts": [
+              "Үгүй, үндсэн бүлэгт тогтмол байна",
+              "Өсдөг"
+            ],
+            "correct": 0,
+            "explain": "Бүлэг = гадаад e⁻ тоо."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "11. [9.2.1.2 • Сонгох] Хүснэгт бүтээх даалгаварт сурагч 18-р элемент Аргон (2, 8, 8)-ыг 4-р үеийн эхэнд, харин 19-р элемент Кали (2, 8, 8, 1)-г 3-р үеийн төгсгөлд байрлуулжээ. Түүний алдааг хэрхэн засах вэ?",
+        "options": [
+          "Зөв байрлуулсан байна, засах шаардлагагүй",
+          "Калийг VIIIA бүлэгт тавина",
+          "Аль алиныг нь 4-р үед зэрэг тавина",
+          "Аргон 3 давхраа, гаднаа 8 e⁻ тул 3-р үе, VIIIA-д; Кали 4 давхраа, гаднаа 1 e⁻ тул 4-р үе, IA-д байрлуулах ёстой"
+        ],
+        "correct": 3,
+        "explain": "Электрон хуваарилалтаар Ar (2, 8, 8) → 3-р үе, VIIIA; K (2, 8, 8, 1) → 4-р үе, IA. Ингэснээр Кали нь Na, Li-тэй нэг баганад орж шүлтийн металлын эгнээ үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Байрлал шалгах",
+          "content": "• 3 давхраа → 3-р үе (Ar)<br>• 4 давхраа → 4-р үе (K)"
+        },
+        "remediation": [
+          {
+            "q": "Кали химийн шинжээрээ Аргонтой төстэй юу, Натритай төстэй юу?",
+            "opts": [
+              "Аргонтой (инерт хий)",
+              "Натритай (IA шүлтийн металл)"
+            ],
+            "correct": 1,
+            "explain": "Хоёулаа гаднаа 1 e⁻-той."
+          },
+          {
+            "q": "Аргоны гадаад давхраа хэдэн электроноор дүүрсэн бэ?",
+            "opts": [
+              "8 (октет)",
+              "1"
+            ],
+            "correct": 0,
+            "explain": "Тогтвортой 8 e⁻."
+          },
+          {
+            "q": "Хэрэв K-ийн оронд Ca (Z=20) байсан бол хаана байрлах вэ?",
+            "opts": [
+              "4-р үе, IIA бүлэгт (Mg-ийн доор)",
+              "3-р үе, IIA"
+            ],
+            "correct": 0,
+            "explain": "(2, 8, 8, 2)."
+          },
+          {
+            "q": "Инерт хий (VIIIA) яагаад үе бүрийн хамгийн баруун төгсгөлд байдаг вэ?",
+            "opts": [
+              "Гадаад давхраа нь бүрэн дүүрч тухайн үеийг хаадаг тул",
+              "Хамгийн хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Шинэ үе эхлэхийн өмнөх цэг."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "9.2.1.2",
+        "type": "mcq",
+        "text": "12. [9.2.1.2 • Сонгох] Үнэлгээний нэгж 2 (Модуль 1: Атомын электронт бүтэц ба Үелэх хүснэгт)-ийн нэгдсэн дүгнэлт: Атомын бүтэц ба Үелэх хүснэгтийн холбоог ямар ганц өгүүлбэрээр оновчтой илэрхийлэх вэ?",
+        "options": [
+          "Нейтроны тоо элементийн бүлгийг, масс нь үеийг тодорхойлдог",
+          "Протоны тоо (Z) элементийн төрлийг, электроны давхрааны тоо үеийг, гадаад давхрааны электроны тоо бүлэг ба химийн шинж чанарыг тодорхойлдог",
+          "Бүх элементийн химийн шинж зөвхөн изотопоос хамаардаг",
+          "Үелэх хүснэгтэд электроны хуваарилалт ямар ч хамаагүй"
+        ],
+        "correct": 1,
+        "explain": "Z = p⁺ (элемент), Давхраа = Үе, Гадаад e⁻ = Бүлэг ба химийн шинж чанар — энэ бол орчин үеийн химийн үелэх хуулийн гол тулгуур юм.",
+        "inlineTheory": {
+          "title": "9.2.1 — Алтан гурвалжин",
+          "content": "• <b>p⁺ (Z)</b> → Элемент<br>• <b>Давхраа</b> → Үе<br>• <b>Гадаад e⁻</b> → Бүлэг ба Химийн шинж"
+        },
+        "remediation": [
+          {
+            "q": "Химийн шинж чанарыг ямар эгэл хэсэг голчлон тодорхойлдог вэ?",
+            "opts": [
+              "Гадаад давхрааны (валентын) электрон",
+              "Нейтрон"
+            ],
+            "correct": 0,
+            "explain": "Урвалд валентын электрон оролцоно."
+          },
+          {
+            "q": "Массын тоог (A) ямар эгэл хэсгүүд бүрдүүлдэг вэ?",
+            "opts": [
+              "Протон ба нейтрон (A = p + n)",
+              "Протон ба электрон"
+            ],
+            "correct": 0,
+            "explain": "Цөмийн бөөмс."
+          },
+          {
+            "q": "Изотопууд үелэх хүснэгтийн нэг нүдэнд байрладаг уу?",
+            "opts": [
+              "Тийм, учир нь протоны тоо (Z) ижил",
+              "Үгүй, өөр нүдэнд"
+            ],
+            "correct": 0,
+            "explain": "¹²C, ¹³C, ¹⁴C бүгд нэг 6-р нүдэнд оршино."
+          },
+          {
+            "q": "Дараагийн модульд (9.2.2) бид валентын электрон дээр үндэслэн юуг судлах вэ?",
+            "opts": [
+              "Химийн холбоо (ионы, ковалентын) ба бодисын шинж чанар",
+              "Зөвхөн цаг агаар"
+            ],
+            "correct": 0,
+            "explain": "9.2.2: Атомын бүтэц ба химийн холбоо."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "9-р анги: Атомын эгэл хэсэг ба Үелэх хүснэгт (Үнэлгээний нэгж 2.1)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 48`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 48) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+const EL20 = [
+  null,
+  {z:1,s:'H',n:'Устөрөгч',m:1,p:1,g:'IA',sh:[1]},{z:2,s:'He',n:'Гели',m:4,p:1,g:'VIIIA',sh:[2]},
+  {z:3,s:'Li',n:'Лити',m:7,p:2,g:'IA',sh:[2,1]},{z:4,s:'Be',n:'Берилли',m:9,p:2,g:'IIA',sh:[2,2]},
+  {z:5,s:'B',n:'Бор',m:11,p:2,g:'IIIA',sh:[2,3]},{z:6,s:'C',n:'Нүүрстөрөгч',m:12,p:2,g:'IVA',sh:[2,4]},
+  {z:7,s:'N',n:'Азот',m:14,p:2,g:'VA',sh:[2,5]},{z:8,s:'O',n:'Хүчилтөрөгч',m:16,p:2,g:'VIA',sh:[2,6]},
+  {z:9,s:'F',n:'Фтор',m:19,p:2,g:'VIIA',sh:[2,7]},{z:10,s:'Ne',n:'Неон',m:20,p:2,g:'VIIIA',sh:[2,8]},
+  {z:11,s:'Na',n:'Натри',m:23,p:3,g:'IA',sh:[2,8,1]},{z:12,s:'Mg',n:'Магни',m:24,p:3,g:'IIA',sh:[2,8,2]},
+  {z:13,s:'Al',n:'Хөнгөнцагаан',m:27,p:3,g:'IIIA',sh:[2,8,3]},{z:14,s:'Si',n:'Цахиур',m:28,p:3,g:'IVA',sh:[2,8,4]},
+  {z:15,s:'P',n:'Фосфор',m:31,p:3,g:'VA',sh:[2,8,5]},{z:16,s:'S',n:'Хүхэр',m:32,p:3,g:'VIA',sh:[2,8,6]},
+  {z:17,s:'Cl',n:'Хлор',m:35.5,p:3,g:'VIIA',sh:[2,8,7]},{z:18,s:'Ar',n:'Аргон',m:40,p:3,g:'VIIIA',sh:[2,8,8]},
+  {z:19,s:'K',n:'Кали',m:39,p:4,g:'IA',sh:[2,8,8,1]},{z:20,s:'Ca',n:'Кальци',m:40,p:4,g:'IIA',sh:[2,8,8,2]}
+];
+
+let g92P = 6, g92N = 6, g92E = 6;
+function chgAtomPart(type, d) {
+  if (type === 'p') g92P = Math.max(1, Math.min(20, g92P + d));
+  if (type === 'n') g92N = Math.max(0, Math.min(24, g92N + d));
+  if (type === 'e') g92E = Math.max(0, Math.min(20, g92E + d));
+  renderG92Lab1();
+}
+function renderG92Lab1() {
+  document.getElementById('g92l1-p').textContent = g92P;
+  document.getElementById('g92l1-n').textContent = g92N;
+  document.getElementById('g92l1-e').textContent = g92E;
+  const el = EL20[g92P];
+  const A = g92P + g92N;
+  const q = g92P - g92E;
+  const qStr = q === 0 ? 'Саармаг атом (0)' : (q > 0 ? `Катион (+${q})` : `Анион (${q})`);
+  const iso = g92N !== Math.round(el.m - el.z) ? ' ⚡ Изотоп хэлбэр!' : ' Үндсэн изотоп';
+  document.getElementById('g92l1-info').innerHTML = `
+    <div><b>Элемент:</b> ${el.n} (${el.s}), Цөмийн цэнэг Z = +${g92P} (+${(g92P*1.602).toFixed(3)}×10⁻¹⁹ Кл)</div>
+    <div><b>Массын тоо A = p + n:</b> ${A} → Тэмдэглэгээ: <sup>${A}</sup><sub>${g92P}</sub>${el.s}${q===0?'':(q>0?'⁺'+ (q>1?q:''):'⁻'+(Math.abs(q)>1?Math.abs(q):''))}</div>
+    <div><b>Төлөв:</b> ${qStr} • ${iso}</div>
+  `;
+}
+
+function renderG92Lab2() {
+  const z = Number(document.getElementById('g92l2-z').value);
+  const el = EL20[z];
+  document.getElementById('g92l2-zval').textContent = `${z} (${el.s})`;
+  const svg = document.getElementById('g92l2-svg');
+  let html = `<circle cx="120" cy="120" r="18" fill="#ef4444"/><text x="120" y="124" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">+${z}</text>`;
+  const radii = [38, 60, 82, 104];
+  el.sh.forEach((cnt, idx) => {
+    const r = radii[idx];
+    html += `<circle cx="120" cy="120" r="${r}" fill="none" stroke="#475569" stroke-dasharray="3 2" stroke-width="1.4"/>`;
+    for (let i = 0; i < cnt; i++) {
+      const a = (2 * Math.PI * i) / cnt - Math.PI / 2;
+      const x = 120 + r * Math.cos(a), y = 120 + r * Math.sin(a);
+      const col = idx === el.sh.length - 1 ? '#38bdf8' : '#fbbf24';
+      html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${col}"/>`;
+    }
+  });
+  svg.innerHTML = html;
+  document.getElementById('g92l2-desc').innerHTML = `
+    <div class="font-extrabold text-sky-950 text-base">${el.n} (${el.s}) — (${el.sh.join(', ')})</div>
+    <div>• <b>Давхрааны тоо:</b> ${el.sh.length} → <b>${el.p}-р үе</b></div>
+    <div>• <b>Гадаад электроны тоо:</b> ${el.sh[el.sh.length-1]} → <b>${el.g} бүлэг</b></div>
+  `;
+}
+
+function buildG92Lab3() {
+  const layout = [1,0,0,0,0,0,0,2, 3,4,5,6,7,8,9,10, 11,12,13,14,15,16,17,18, 19,20,0,0,0,0,0,0];
+  const grid = document.getElementById('g92l3-grid');
+  grid.innerHTML = layout.map(z => {
+    if (!z) return `<div class="hidden sm:block"></div>`;
+    const el = EL20[z];
+    return `<button onclick="selG92Pt(${z})" id="g92pt-${z}" class="g92pt-btn p-2 rounded-xl border border-slate-200 bg-slate-50 text-center hover:bg-emerald-50"><div class="text-[10px] text-slate-500 font-bold">${z}</div><div class="text-sm font-black text-slate-900">${el.s}</div><div class="text-[10px] text-emerald-700 font-bold">${el.sh.join(',')}</div></button>`;
+  }).join('');
+  selG92Pt(11);
+}
+function selG92Pt(z) {
+  document.querySelectorAll('.g92pt-btn').forEach(b => b.className = 'g92pt-btn p-2 rounded-xl border border-slate-200 bg-slate-50 text-center hover:bg-emerald-50');
+  const active = document.getElementById('g92pt-' + z);
+  if (active) active.className = 'g92pt-btn p-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-center shadow-sm';
+  const el = EL20[z];
+  document.getElementById('g92l3-info').innerHTML = `<b>${el.n} (${el.s}, Z=${z}):</b> Электрон хуваарилалт (${el.sh.join(', ')}) → ${el.sh.length} давхраа (${el.p}-р үе), гаднаа ${el.sh[el.sh.length-1]} электрон (${el.g} бүлэг).`;
+}
+
+function setG92Lab4(a1, p1, a2, p2, name) {
+  const ar = ((a1 * p1 + a2 * p2) / 100).toFixed(2);
+  document.getElementById('g92l4-out').innerHTML = `${name}: A_r = (${a1} × ${p1} + ${a2} × ${p2}) / 100 = <span class="text-amber-300 font-black text-base">${ar}</span>`;
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "9-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "9-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "9-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  renderG92Lab1(); renderG92Lab2(); buildG92Lab3(); setG92Lab4(35, 75, 37, 25, 'Хлор (Cl)'); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

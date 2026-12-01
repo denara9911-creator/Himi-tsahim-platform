@@ -1,0 +1,4118 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-р анги: Байгалийн болон Синтезийн Полимер (10.6.3.1–10.6.3.2 • 60 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>10-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>1.2.6. Үнэлгээний нэгж 6 (Модуль 4): Полимер</span>
+          <span>•</span>
+          <span>СҮДШ: 10.6.3.1, 10.6.3.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Байгалийн ба Синтезийн Полимер: Мономер, Полиамид/Полиэфир, Код 1–7 ба Эко-хэрэглээ
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 60 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 60 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🧬</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (60 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1. ОНОЛ & ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">СҮДШ 10.6.3.1–10.6.3.2 • 10-р анги</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Байгалийн ба Синтезийн Полимер: Бүтэц, Урвал, Тэмдэглэгээ ба Дахин боловсруулалт</h2>
+          </div>
+          <a href="https://econtent.edu.mn/book/10rangi" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">📖 10-р ангийн сурах бичиг</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+            <div class="font-extrabold text-sky-950">🧬 1. Полимержих (C=C → C–C)</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Үндсэн зарчим:</b> Давхар холбоо тасарч мономерууд шууд залгагдана (<b>0</b> дайвар бодис).</li>
+              <li><b>Жишээ:</b> PE (`CH₂=CH₂`), PP (`CH₂=CHCH₃`), PVC (`CH₂=CHCl`), PS, Тефлон (`CF₂=CF₂`).</li>
+              <li><b>Нуруу:</b> Зөвхөн C–C гинжтэй.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-amber-950">🔗 2. Поликонденсац (–CONH– / –COO–)</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Үндсэн зарчим:</b> 2 функц. бүлэг урвалдаж <b>H₂O/HCl</b> ялгаруулна.</li>
+              <li><b>Полиамид (–CO–NH–):</b> Найлон, Кевлар, Уураг.</li>
+              <li><b>Полиэфир (–CO–O–):</b> Терилен (PET), PLA.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="font-extrabold text-emerald-950">♻️ 3. Код 1–7 ба Зохистой хэрэглээ</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Хүнс:</b> #2 HDPE, #4 LDPE, <b>#5 PP (халуун!)</b>. #1 PET (1 удаа).</li>
+              <li><b>Болгоомжил:</b> #3 PVC (диоксин), #6 PS (халуунд муу).</li>
+              <li><b>4R:</b> Reduce → Reuse → Recycle → Recover.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: МОНОМЕР ↔ ПОЛИМЕР ХӨРВҮҮЛЭГЧ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Полимер, Мономер, Бүтцийн нэгж ба Холбооны төрөл</h2>
+            <p class="text-xs text-slate-500">Полимерийг сонгоод мономер, бүтцийн нэгж, урвалын төрөл ба хэрэглээг шалгана уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE110Lab1('pe')" id="e110l1-pe" class="e110l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">Полиэтилен (PE)</button>
+          <button onclick="runE110Lab1('pp')" id="e110l1-pp" class="e110l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Полипропилен (PP)</button>
+          <button onclick="runE110Lab1('pvc')" id="e110l1-pvc" class="e110l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">PVC</button>
+          <button onclick="runE110Lab1('nylon')" id="e110l1-nylon" class="e110l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Найлон-6,6 (Полиамид)</button>
+          <button onclick="runE110Lab1('pet')" id="e110l1-pet" class="e110l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Терилен / PET (Полиэфир)</button>
+        </div>
+        <div id="e110l1-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 2: ПОЛИМЕРЖИХ VS ПОЛИКОНДЕНСАЦ & ХОЛБОО ТАНИГЧ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Холбоо ба Урвалын төрөл танигч (Полиамид vs Полиэфир)</h2>
+            <p class="text-xs text-slate-500">Холбооны бүтцийг сонгож урвалын төрөл ба мономер сэргээх дүрмийг харна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE110Lab2('cc')" id="e110l2-cc" class="e110l2-btn px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">⛓️ Зөвхөн C–C нуруу</button>
+          <button onclick="runE110Lab2('amide')" id="e110l2-amide" class="e110l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🔵 Амид холбоо (–CO–NH–)</button>
+          <button onclick="runE110Lab2('ester')" id="e110l2-ester" class="e110l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🟢 Эфир холбоо (–CO–O–)</button>
+        </div>
+        <div id="e110l2-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 3: ХУВАНЦРЫН 7 ТЭМДЭГЛЭГЭЭ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Хуванцрын дахин боловсруулалтын тэмдэглэгээ (♻️ 1–7)</h2>
+            <p class="text-xs text-slate-500">Савны ёроолд байдаг кодуудыг дарж аюулгүй хэрэглээ ба дахин боловсруулалтыг шалгаарай</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE110Lab3('1')" id="e110l3-1" class="e110l3-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">♻️ 1 PET</button>
+          <button onclick="runE110Lab3('2')" id="e110l3-2" class="e110l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">♻️ 2 HDPE</button>
+          <button onclick="runE110Lab3('3')" id="e110l3-3" class="e110l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">♻️ 3 PVC</button>
+          <button onclick="runE110Lab3('4')" id="e110l3-4" class="e110l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">♻️ 4 LDPE</button>
+          <button onclick="runE110Lab3('5')" id="e110l3-5" class="e110l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">♻️ 5 PP</button>
+          <button onclick="runE110Lab3('6')" id="e110l3-6" class="e110l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">♻️ 6 PS</button>
+          <button onclick="runE110Lab3('7')" id="e110l3-7" class="e110l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">♻️ 7 OTHER</button>
+        </div>
+        <div id="e110l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 4: ХОГ ХАЯГДЛЫГ БУУРУУЛАХ 4R СТРАТЕГИ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Полимерийн хог хаягдлыг бууруулах зөв арга зам (4R)</h2>
+            <p class="text-xs text-slate-500">Тогтвортой хөгжлийн 4 үндсэн алхам</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <div class="font-extrabold text-emerald-950">1. Reduce (Багасгах)</div>
+            <p class="text-slate-700">Нэг удаагийн уут, соруул, аяганаас татгалзаж даавуун тор, термос хэрэглэх.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
+            <div class="font-extrabold text-sky-950">2. Reuse (Дахин ашиглах)</div>
+            <p class="text-slate-700">Шил болон бат бөх PP (#5) савыг угааж олон удаа давтан хэрэглэх.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-950">3. Recycle (Боловсруулах)</div>
+            <p class="text-slate-700">1, 2, 4, 5 кодоор цэвэрхэн ангилж механик ба химийн боловсруулалтад өгөх.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="font-extrabold text-rose-950">4. Bio / Recover (Эрчим хүч)</div>
+            <p class="text-slate-700">PLA биохуванцар хэрэглэх; боловсруулах боломжгүйг ил биш тусгай зууханд (1000+ °C) шатаах.</p>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (60 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Мономер, Полимер & Нэгж</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Найлон, Терилен & Холбоо</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Урвалын харьцуулалт & Код 1–7</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Танил бус полимер & 4R</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Мономер, Полимер, Бүтцийн нэгж & Түгээмэл хуванцар",
+    "title": "I түвшин: Полимер, Мономер, Бүтцийн нэгж ба Түгээмэл синтезийн полимерууд",
+    "criteria": "Шалгуур (10.6.3.1-I & 10.6.3.2-I): Полимер, мономер, бүтцийн нэгжийг ялган тогтоох; мономероос полимер үүсэх тэгшитгэл бичих; түгээмэл синтезийн полимерийг нэрлэх.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "1. [10.6.3.1 • Сонгох] Полиэтилен `–[CH₂–CH₂]ₙ–` гинжинд **Мономер**, **Полимер**, **Бүтцийн нэгж** гурвыг зөв ялган тодорхойлно уу.",
+        "options": [
+          "Мономер: –CH₂–CH₂–;  Бүтцийн нэгж: Этен;  Полимер: Этан",
+          "Мономер: Этан (C₂H₆);  Бүтцийн нэгж: –CH₃;  Полимер: Пропен",
+          "Мономер: Этен (CH₂=CH₂);  Бүтцийн нэгж: –CH₂–CH₂–;  Полимер: Полиэтилен",
+          "Мономер: Полиэтилен;  Бүтцийн нэгж: H₂O;  Полимер: Этен"
+        ],
+        "correct": 2,
+        "explain": "Мономер бол полимер үүсгэдэг жижиг молекул (CH₂=CH₂). Бүтцийн нэгж бол полимерийн гинжинд олон дахин давтагддаг хэсэг (–CH₂–CH₂–). n нь полимержилтийн зэрэг.",
+        "inlineTheory": {
+          "title": "3 үндсэн нэр томьёо",
+          "content": "• <b>Мономер:</b> Эхний жижиг молекул (ж: CH₂=CH₂).<br>• <b>Бүтцийн нэгж:</b> Давтагдах хэсэг (ж: –CH₂–CH₂–).<br>• <b>Полимер:</b> Олон нэгжээс тогтсон аварга молекул (макромолекул)."
+        },
+        "remediation": [
+          {
+            "q": "«Поли-» болон «Моно-» гэсэн угтварууд ямар утгатай вэ?",
+            "opts": [
+              "Моно = олон, Поли = нэг",
+              "Моно = нэг, Поли = олон"
+            ],
+            "correct": 1,
+            "explain": "Грек үгнээс гаралтай."
+          },
+          {
+            "q": "Бүтцийн нэгжийн хоёр талд тавьдаг `–` зураас ба `[...]ₙ` хаалт юуг илэрхийлэх вэ?",
+            "opts": [
+              "Зөвхөн 1 молекулыг",
+              "Хоёр тал руугаа n удаа үргэлжилж холбогдохыг"
+            ],
+            "correct": 1,
+            "explain": "Урт гинжийг товчилж бичих хэлбэр."
+          },
+          {
+            "q": "Хэрэв мономер нь пропен (CH₂=CH–CH₃) бол үүсэх полимерийн нэр юу вэ?",
+            "opts": [
+              "Полиэтилен",
+              "Полипропилен (полипропен)"
+            ],
+            "correct": 1,
+            "explain": "Поли + [мономерийн нэр]."
+          },
+          {
+            "q": "n = 1000 бол нэг полиэтилений молекул хэдэн ширхэг этений молекулаас тогтох вэ?",
+            "opts": [
+              "2 ширхэг",
+              "1000 ширхэг"
+            ],
+            "correct": 1,
+            "explain": "n нь полимержилтийн зэрэг."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "2. [10.6.3.1 • Сонгох] **Этенээс полиэтилен үүсэх полимержих урвалын** зөв тэгшитгэл аль нь вэ?",
+        "options": [
+          "n CH₂=CH₂ → –[CH₂–CH₂]ₙ– + n H₂O",
+          "n CH₃–CH₃ → –[CH₂–CH₂]ₙ– + n H₂",
+          "n CH₂=CH₂ —(t°, P, кат)→ –[CH₂–CH₂]ₙ–",
+          "CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br"
+        ],
+        "correct": 2,
+        "explain": "Полимержих урвалд давхар холбооны π-холбоо тасарч мономерууд шууд залгагдана (ямар ч жижиг молекул H₂O ялгарахгүй!).",
+        "inlineTheory": {
+          "title": "Полимержих урвал",
+          "content": "n (CH₂=CHX) → –[CH₂–CHX]ₙ–. Атом алдагдахгүй (100% атомын хэмнэлт)!"
+        },
+        "remediation": [
+          {
+            "q": "Полиэтилен үүсэхэд этений давхар холбооны аль хэсэг тасардаг вэ?",
+            "opts": [
+              "C–H холбоо",
+              "Сул π-холбоо тасарч, хөрш молекулуудтай σ-холбоо үүсгэнэ"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс мономер заавал C=C-тэй байна."
+          },
+          {
+            "q": "Полиэтилен бромын усыг өнгөгүй болгох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй! Давхар холбоонууд бүгд дан холбоо болсон тул"
+            ],
+            "correct": 1,
+            "explain": "Полимер дотор дан C–C холбоонууд л үлдэнэ."
+          },
+          {
+            "q": "Этан (CH₃–CH₃) полимержих урвалд орж чадах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, давхар холбоо байхгүй тул"
+            ],
+            "correct": 1,
+            "explain": "Ханасан алкан полимержихгүй."
+          },
+          {
+            "q": "100 г этен бүрэн полимерживэл хэдэн грамм полиэтилен үүсэх вэ?",
+            "opts": [
+              "100 г (масс хадгалагдана, дайвар бодис үгүй)",
+              "50 г"
+            ],
+            "correct": 0,
+            "explain": "Гаж бүтээгдэхүүн үүсэхгүй."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "10.6.3.2",
+        "type": "match",
+        "text": "3. [10.6.3.2 • Харгалзуулах] Түгээмэл хэрэглэгддэг **синтезийн полимеруудыг** гол хэрэглээтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Полиэтилен (PE)",
+            "right": "Гялгар уут, хүнсний хальс, сав баглаа боодол"
+          },
+          {
+            "left": "Поливинилхлорид (PVC)",
+            "right": "Сантехникийн хоолой, цонхны хүрээ, кабелийн бүрээс"
+          },
+          {
+            "left": "Найлон / Капрон (Полиамид)",
+            "right": "Трико, олс, шүдний сойзны үс, шүхэр"
+          },
+          {
+            "left": "Тефлон (PTFE)",
+            "right": "Наалддаггүй хайруулын тавагны бүрээс"
+          }
+        ],
+        "explain": "Синтезийн полимер бүр өөрийн бат бөх, уян хатан, халуунд тэсвэртэй шинж чанараар тодорхой хэрэглээтэй.",
+        "inlineTheory": {
+          "title": "Түгээмэл синтезийн полимер",
+          "content": "PE (уут), PP (таглаа/сав), PVC (хоолой/цонх), PS (хөөсөнцөр), PTFE (тефлон), Найлон (утас), Терилен/PET (ундааны сав/даавуу)."
+        },
+        "remediation": [
+          {
+            "q": "Хөөсөнцөр аяга, барилгын дулаалгын хөөсөнцөр ямар полимер вэ?",
+            "opts": [
+              "Полистирол (PS)",
+              "Тефлон"
+            ],
+            "correct": 0,
+            "explain": "Polystyrene = PS."
+          },
+          {
+            "q": "Хуванцар цонхны рам (вакум цонх) ба усны хоолой юугаар хийгддэг вэ?",
+            "opts": [
+              "Полиэтилен",
+              "Поливинилхлорид (PVC)"
+            ],
+            "correct": 1,
+            "explain": "Хатуу PVC (uPVC)."
+          },
+          {
+            "q": "Усны сав, ундааны тунгалаг лонх ихэвчлэн ямар полимер байдаг вэ?",
+            "opts": [
+              "Тефлон",
+              "Полиэтилентерефталат (PET / Терилен)"
+            ],
+            "correct": 1,
+            "explain": "PET = полиэфир."
+          },
+          {
+            "q": "Мод, даавуу (целлюлоз), ноос, ДНХ нь синтезийн үү эсвэл байгалийн полимер үү?",
+            "opts": [
+              "Синтезийн полимер",
+              "Байгалийн полимер (биополимер)"
+            ],
+            "correct": 1,
+            "explain": "Байгальд үүсдэг."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "4. [10.6.3.1 • Сонгох] **Пропенээс (CH₂=CH–CH₃)** полипропилен үүсэх тэгшитгэл аль нь вэ?",
+        "options": [
+          "n CH₂=CH(CH₃) → –[CH₂–CH(CH₃)]ₙ–",
+          "n CH₃–CH₂–CH₃ → –[CH₂–CH(CH₃)]ₙ–",
+          "n CH₂=CH–CH₃ → –[CH₂–CH₂–CH₂]ₙ–",
+          "n CH₂=CH–CH₃ → –[CH–CH–CH]ₙ– + n H₂"
+        ],
+        "correct": 0,
+        "explain": "Алкений зөвхөн C=C хэсэг нь гинжинд орж, харин –CH₃ бүлэг нь хажуугийн салбар хэлбэрээр үлдэнэ! (–CH₂–CH₂–CH₂– гэж бичвэл буруу).",
+        "inlineTheory": {
+          "title": "Хэлбэр барих алтан дүрэм",
+          "content": "Үндсэн гинжинд зөвхөн давхар холбоотой <b>2 C атом</b> орно; бусад бүлэг дээш/доош салбарлана!"
+        },
+        "remediation": [
+          {
+            "q": "Полипропилений бүтцийн нэгжийн үндсэн гинжинд (шууд холбогдсон) хэдэн C атом байдаг вэ?",
+            "opts": [
+              "3 C атом",
+              "2 C атом (–CH₂–CH(CH₃)–)"
+            ],
+            "correct": 1,
+            "explain": "Нэг нь хажуугийн –CH₃ салбар."
+          },
+          {
+            "q": "Винилхлоридоос (CH₂=CHCl) үүсэх PVC-ийн бүтцийн нэгж аль нь вэ?",
+            "opts": [
+              "–CH₂–CHCl–",
+              "–CH₂–CH₂–Cl–"
+            ],
+            "correct": 0,
+            "explain": "Cl хажуу талд үлдэнэ."
+          },
+          {
+            "q": "Тетрафторэтен (CF₂=CF₂)-ээс тефлон үүсэхэд бүтцийн нэгж юу болох вэ?",
+            "opts": [
+              "–CH₂–CF₂–",
+              "–CF₂–CF₂–"
+            ],
+            "correct": 1,
+            "explain": "Бүх 4 H нь F-оор солигдсон."
+          },
+          {
+            "q": "Полипропилен нь сав, таглаа, тариур хийхэд тохиромжтой юу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, халуунд (100 °C+) тэсвэртэй ба бат бөх"
+            ],
+            "correct": 1,
+            "explain": "Хүнс болон эмнэлгийн сав."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "10.6.3.1",
+        "type": "fill",
+        "text": "5. [10.6.3.1 • Нөхөх] Полимерийн үндсэн ойлголтуудыг нөхнө үү.",
+        "segments": [
+          "1) Олон мянган жижиг молекулууд хоорондоо холбогдож үүсгэсэн том молекулыг ",
+          {
+            "blankId": 0,
+            "options": [
+              "полимер (макромолекул)",
+              "изомер",
+              "мономер"
+            ],
+            "correct": "полимер (макромолекул)"
+          },
+          " гэнэ.<br>2) Хэрэв полимерийн томьёо `–[CF₂–CF₂]ₙ–` бол түүний мономер нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "CF₂=CF₂ (тетрафторэтен)",
+              "CF₃–CF₃",
+              "CH₂=CH₂"
+            ],
+            "correct": "CF₂=CF₂ (тетрафторэтен)"
+          },
+          " юм.<br>3) Ноос, торго, цардуул, уураг нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "синтезийн полимер",
+              "байгалийн полимер"
+            ],
+            "correct": "байгалийн полимер"
+          },
+          " юм."
+        ],
+        "explain": "Полимер = макромолекул. –[CF₂–CF₂]ₙ– нь CF₂=CF₂ мономероос үүссэн тефлон. Ноос, торго, цардуул, уураг бол байгалийн полимер.",
+        "inlineTheory": {
+          "title": "Байгалийн vs Синтезийн",
+          "content": "• <b>Байгалийн:</b> Цардуул, целлюлоз, уураг, ДНХ, каучук.<br>• <b>Синтезийн (хүн бүтээсэн):</b> PE, PP, PVC, PS, Найлон, Терилен."
+        },
+        "remediation": [
+          {
+            "q": "Уургийн мономер юу вэ?",
+            "opts": [
+              "Аминхүчил",
+              "Этен"
+            ],
+            "correct": 0,
+            "explain": "Олон аминхүчил холбогдож уураг болно."
+          },
+          {
+            "q": "Цардуул ба Целлюлозын мономер аль нь вэ?",
+            "opts": [
+              "Пропен",
+              "Глюкоз (C₆H₁₂O₆)"
+            ],
+            "correct": 1,
+            "explain": "Полисахаридууд."
+          },
+          {
+            "q": "Синтезийн полимерийг ихэвчлэн ямар түүхий эдээс гарган авдаг вэ?",
+            "opts": [
+              "Модноос",
+              "Нефть, байгалийн хийн бүтээгдэхүүнээс"
+            ],
+            "correct": 1,
+            "explain": "Нефть-химийн синтез."
+          },
+          {
+            "q": "Полистирол (PS)-ын мономер стиролын бүтэц ямар вэ?",
+            "opts": [
+              "CH₂=CH(C₆H₅)",
+              "CH₂=CH₂"
+            ],
+            "correct": 0,
+            "explain": "Бензолын цагирагтай этен."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "6. [10.6.3.2 • Сонгох] Дараах жагсаалтаас **бүгд СИНТЕЗИЙН (хиймэл гарган авсан) полимер** байгаа мөрийг сонгоно уу.",
+        "options": [
+          "Полиэтилен, Поливинилхлорид (PVC), Найлон, Терилен",
+          "Уураг, Торго, Ноос, ДНХ",
+          "Байгалийн каучук, Цардуул, Найлон",
+          "Цардуул, Целлюлоз, Полиэтилен"
+        ],
+        "correct": 0,
+        "explain": "PE, PVC, Найлон, Терилен дөрөв бүгд химийн үйлдвэрт синтезлэж гарган авдаг полимерууд.",
+        "inlineTheory": {
+          "title": "Синтезийн полимерууд",
+          "content": "PE, PP, PVC, PS, PTFE (Тефлон), Найлон, Терилен (PET)."
+        },
+        "remediation": [
+          {
+            "q": "«Түгээмэл синтезийн утас»-анд аль нь орох вэ?",
+            "opts": [
+              "Хөвөн ба ноос",
+              "Найлон (капрон) ба Терилен (лавсан/полиэстер)"
+            ],
+            "correct": 1,
+            "explain": "Хөвөн, ноос бол байгалийн ширхэг."
+          },
+          {
+            "q": "Хүнсний гялгар уутанд аль синтезийн полимерийг хамгийн их ашигладаг вэ?",
+            "opts": [
+              "Полиэтилен (LDPE / HDPE)",
+              "Тефлон"
+            ],
+            "correct": 0,
+            "explain": "Хямд, уян хатан, ус нэвтрүүлэхгүй."
+          },
+          {
+            "q": "Автомашины дугуй хийхэд резин (вулканжуулсан каучук) ашигладаг. Синтезийн каучук юунаас гардаг вэ?",
+            "opts": [
+              "Нефть-химийн мономер (бутадиен, изопрен, стирол)",
+              "Модны шүүс"
+            ],
+            "correct": 0,
+            "explain": "Гевея модноос байгалийн каучук, нефтээс синтезийн каучук авна."
+          },
+          {
+            "q": "Бүх синтезийн полимерууд «хуванцар» мөн үү?",
+            "opts": [
+              "Тийм",
+              "Үгүй, зарим нь ширхэг/утас (найлон), зарим нь резин (эластомер) байдаг"
+            ],
+            "correct": 1,
+            "explain": "Хуванцар, ширхэг, резин гэж 3 ангилна."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "7. [10.6.3.1 • Сонгох] Хэрэв **винилхлорид (CH₂=CHCl)** полимержих урвалд орвол үүсэх полимерийн тэгшитгэл ба нэр аль нь вэ?",
+        "options": [
+          "n CH₂=CHCl → –[CH₂–CH₂]ₙ– + n Cl₂",
+          "n CH₂=CHCl → –[CH₂–CHCl]ₙ– (Поливинилхлорид / PVC)",
+          "n CH₂=CHCl → –[CH₂–CHCl]ₙ– + n H₂O",
+          "n CH₂=CHCl → –[CH=CH]ₙ– + n HCl"
+        ],
+        "correct": 1,
+        "explain": "Винилхлорид дахь C=C давхар холбоо тасарч –[CH₂–CHCl]ₙ– буюу поливинилхлорид (PVC) үүснэ.",
+        "inlineTheory": {
+          "title": "PVC үүсэх",
+          "content": "n CH₂=CHCl → –[CH₂–CHCl]ₙ–."
+        },
+        "remediation": [
+          {
+            "q": "PVC гэдэг товчлол ямар үгийн товчлол вэ?",
+            "opts": [
+              "PolyVinylChloride (Поливинилхлорид)",
+              "PolyEthylene"
+            ],
+            "correct": 0,
+            "explain": "P-V-C."
+          },
+          {
+            "q": "PVC шатахад ямар хортой хий ялгардаг тул ил галд шатааж БОЛОХГҮЙ вэ?",
+            "opts": [
+              "Хлорустөрөгч (HCl) болон диоксин",
+              "Цэвэр O₂"
+            ],
+            "correct": 0,
+            "explain": "Cl агуулсан тул маш хортой утаа гаргана!"
+          },
+          {
+            "q": "Цэвэр PVC нь хатуу (хоолой, цонх) байдаг. Түүнийг зөөлрүүлж кабель, хиймэл арьс хийхийн тулд юу нэмдэг вэ?",
+            "opts": [
+              "Ус",
+              "Пластификатор (зөөлрүүлэгч)"
+            ],
+            "correct": 1,
+            "explain": "Гинжний хоорондын хүчийг сулруулна."
+          },
+          {
+            "q": "Винилхлорид дотор хэдэн C, H, Cl атом байна вэ?",
+            "opts": [
+              "C₂H₄Cl₂",
+              "C₂H₃Cl"
+            ],
+            "correct": 1,
+            "explain": "CH₂=CHCl."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "8. [10.6.3.1 • Сонгох] Зураг дээрх **полимерийн бүтцийн хэсэг** өгөгджээ. Үүний **бүтцийн нэгж** ба **мономер** аль нь вэ?",
+        "svg": "<svg viewBox=\"0 0 280 85\" class=\"w-72 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"15\" y=\"45\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"bold\">···</text>\n                  <text x=\"35\" y=\"45\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"bold\">–CH₂–CH–CH₂–CH–CH₂–CH–</text>\n                  <text x=\"242\" y=\"45\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"bold\">···</text>\n                  <line x1=\"87\" y1=\"49\" x2=\"87\" y2=\"62\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"76\" y=\"75\" fill=\"#38bdf8\" font-size=\"12\" font-weight=\"bold\">CN</text>\n                  <line x1=\"150\" y1=\"49\" x2=\"150\" y2=\"62\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"139\" y=\"75\" fill=\"#38bdf8\" font-size=\"12\" font-weight=\"bold\">CN</text>\n                  <line x1=\"213\" y1=\"49\" x2=\"213\" y2=\"62\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"202\" y=\"75\" fill=\"#38bdf8\" font-size=\"12\" font-weight=\"bold\">CN</text>\n                </svg>",
+        "options": [
+          "Бүтцийн нэгж: –CH₂–CH₂– ;  Мономер: CH₂=CH₂",
+          "Бүтцийн нэгж: –CH₂–CH(CN)–CH₂– ;  Мономер: C₃H₅CN",
+          "Бүтцийн нэгж: –CH₂–CH(CN)– ;  Мономер: CH₂=CH–CN (акрилонитрил)",
+          "Бүтцийн нэгж: –CH(CN)– ;  Мономер: CH≡C–CN"
+        ],
+        "correct": 2,
+        "explain": "Гинжин дээр 2 C тутамд яг ижилхэн –CH₂–CH(CN)– хэсэг давтагдаж байна! Хоёр C-ийн хооронд давхар холбоо буцааж тавьбал мономер CH₂=CH–CN (нийлэг ноолуур буюу акрил утасны түүхий эд) гарна.",
+        "inlineTheory": {
+          "title": "Полимер → Мономер олох арга",
+          "content": "1) Хамгийн богино давтагдах 2 C-тэй хэсгийг тасал: `–CH₂–CH(X)–`.<br>2) Хоёр талын гадаад зураасыг дотогш эвхэж давхар холбоо болго: `CH₂=CHX`."
+        },
+        "remediation": [
+          {
+            "q": "Зураг дээрх полимерт –CH₂–CH(CN)– нэгж хэдэн удаа давтагдсан харагдаж байна вэ?",
+            "opts": [
+              "6 удаа",
+              "3 удаа"
+            ],
+            "correct": 1,
+            "explain": "3 ширхэг CN бүлэг байна."
+          },
+          {
+            "q": "Полиакрилонитрил (PAN)-ийг өдөр тутмын амьдралд юунд ашигладаг вэ?",
+            "opts": [
+              "Нийлэг ноосон цамц, хивс, сүлжмэл хувцас (акрил утас)",
+              "Шилэн аяга"
+            ],
+            "correct": 0,
+            "explain": "Зөөлөн дулаан синтетик утас."
+          },
+          {
+            "q": "Хэрэв CN-ийн оронд F (фтор) байсан бол мономер нь юу болох вэ?",
+            "opts": [
+              "CH₂=CHF (винилфторид)",
+              "CF₂=CF₂"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн 1 F-тэй."
+          },
+          {
+            "q": "Бүтцийн нэгж нь 3 C биш заавал 2 C үндсэн гинжтэй байдгийн учир юу вэ?",
+            "opts": [
+              "3 C байж болохгүй",
+              "C=C давхар холбоо 2 C-ийн хооронд байдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Давтагдах хамгийн бага нэгж."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "9. [10.6.3.1 • Сонгох] Молекулын молийн масс $M(\text{полиэтилен}) = 28\\,000\text{ г/моль}$ бол түүний полимержилтийн зэрэг ($n$) хэд вэ? *(Мономер этений $M = 28\text{ г/моль}$)*",
+        "options": [
+          "n = 10 000",
+          "n = 100",
+          "n = 1000",
+          "n = 280"
+        ],
+        "correct": 2,
+        "explain": "n = M(полимер) / M(бүтцийн нэгж) = 28 000 / 28 = 1000.",
+        "inlineTheory": {
+          "title": "Полимержилтийн зэрэг (n)",
+          "content": "<b>n = M_полимер / M_нэгж</b>."
+        },
+        "remediation": [
+          {
+            "q": "Этений (C₂H₄) молийн масс яагаад 28 г/моль вэ?",
+            "opts": [
+              "2×12 + 4×1 = 28",
+              "12 + 4 = 16"
+            ],
+            "correct": 0,
+            "explain": "C=12, H=1."
+          },
+          {
+            "q": "Бүтцийн нэгж –CH₂–CH₂–-ийн молийн масс мөн 28 мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, 2 C + 4 H = 28"
+            ],
+            "correct": 1,
+            "explain": "Атомын тоо өөрчлөгдөөгүй."
+          },
+          {
+            "q": "Хэрэв полипропилений (M_нэгж = 42 г/моль) полимержилтийн зэрэг n = 500 бол M(полимер) хэд вэ?",
+            "opts": [
+              "21 000 г/моль",
+              "4200 г/моль"
+            ],
+            "correct": 0,
+            "explain": "500 × 42 = 21 000."
+          },
+          {
+            "q": "Бүх полиэтилений молекул яг ижилхэн n = 1000 урттай байдаг уу?",
+            "opts": [
+              "Үгүй, урт нь янз бүр тул дундаж молийн масс авдаг",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Полимер нь өөр өөр урттай гинжүүдийн холимог."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "10. [10.6.3.2 • Сонгох] Синтезийн полимерууд (хуванцар) яагаад орчин үеийн амьдралд мод, төмөр, шилийг орлож ийм өргөн хэрэглэгдэх болсон бэ?",
+        "options": [
+          "Цахилгаан маш сайн дамжуулдаг тул",
+          "Хөнгөн, зэврэхгүй, ус/цахилгаан тусгаарлагч, хүссэн хэлбэрт цутгахад хялбар, хямд ба бат бөх тул",
+          "Гангаас илүү өндөр температурт (2000 °C) хайлдаг тул",
+          "Байгальд 1 өдрийн дотор бүрэн уусдаг тул"
+        ],
+        "correct": 1,
+        "explain": "Хуванцрын гол давуу тал: хөнгөн жин, зэврэлтгүй, хэлбэржүүлэхэд хялбар, дулаан/цахилгаан тусгаарлагч, химийн тэсвэртэй.",
+        "inlineTheory": {
+          "title": "Синтезийн полимерийн давуу тал",
+          "content": "Хөнгөн + Бат бөх + Зэврэхгүй + Тусгаарлагч + Хямд + Хэлбэржих чадвар сайтай."
+        },
+        "remediation": [
+          {
+            "q": "Цахилгааны утасны гадна бүрээсийг яагаад зэсээр биш PVC хуванцраар хийдэг вэ?",
+            "opts": [
+              "PVC нь сайн цахилгаан тусгаарлагч ба уян хатан тул",
+              "PVC цахилгаан дамжуулдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Тусгаарлагч материал."
+          },
+          {
+            "q": "Төмөр хоолойг PVC хоолойгоор солихын давуу тал юу вэ?",
+            "opts": [
+              "Илүү хүнд",
+              "Зэврэхгүй, хөнгөн, угсрахад хялбар"
+            ],
+            "correct": 1,
+            "explain": "Зэврэлтгүй ба удаан эдэлгээтэй."
+          },
+          {
+            "q": "Синтезийн полимерийн хамгийн том сөрөг тал юу вэ?",
+            "opts": [
+              "Маш хурдан ялзардаг",
+              "Байгальд задрахгүй (хэдэн зуун жил хадгалагдаж орчин бохирдуулдаг)"
+            ],
+            "correct": 1,
+            "explain": "Биозадрал муутай."
+          },
+          {
+            "q": "Хуванцар галд шатахад ямар эрсдэлтэй вэ?",
+            "opts": [
+              "Огт шатдаггүй",
+              "Хортой хий (CO, HCl, HCN) ялгаруулж хайлж дусдаг"
+            ],
+            "correct": 1,
+            "explain": "Галын аюултай."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "11. [10.6.3.1 • Сонгох] **Полимерийн бүтцийн нэгж ба Мономер** нь хоёулаа **яг ижил атомын бүрэлдэхүүнтэй** байх урвал аль нь вэ?",
+        "options": [
+          "Поликонденсацийн урвал (жишээ нь Найлон, Терилен)",
+          "Эфиржилтийн урвал",
+          "Полимержих урвал (жишээ нь Этен → Полиэтилен)",
+          "Саармагжих урвал"
+        ],
+        "correct": 2,
+        "explain": "Полимержих урвалд мономер доторх ямар ч атом гадагш салдаггүй тул полимерийн бүтцийн нэгжийн томьёо мономерийнхтэй тэнцүү (C₂H₄) байна.",
+        "inlineTheory": {
+          "title": "Адил найрлага",
+          "content": "Полимержих: M(бүтцийн нэгж) = M(мономер).<br>Поликонденсац: H₂O эсвэл HCl салдаг тул M(нэгж) < M(мономерууд)."
+        },
+        "remediation": [
+          {
+            "q": "Поликонденсацийн урвалын үед гол полимерээс гадна ихэвчлэн ямар жижиг молекул ялгардаг вэ?",
+            "opts": [
+              "O₂",
+              "Ус (H₂O) эсвэл HCl"
+            ],
+            "correct": 1,
+            "explain": "Конденсац = жижиг молекул ялгаран нэгдэх."
+          },
+          {
+            "q": "Уураг ба Цардуул нь байгальд ямар төрлийн урвалаар үүсдэг вэ?",
+            "opts": [
+              "Поликонденсацийн урвалаар (ус ялгаруулж)",
+              "Полимержих"
+            ],
+            "correct": 0,
+            "explain": "Биополиконденсац."
+          },
+          {
+            "q": "Полистирол үүсэх нь полимержих үү, поликонденсац уу?",
+            "opts": [
+              "Полимержих (стирол нь C=C холбоотой)",
+              "Поликонденсац"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн C=C нээгдэнэ."
+          },
+          {
+            "q": "Найлон-6,6 үүсэхэд H₂O ялгардаг бол тэр ямар урвал вэ?",
+            "opts": [
+              "Поликонденсац",
+              "Полимержих"
+            ],
+            "correct": 0,
+            "explain": "Жижиг молекул салсан."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "10.6.3.1",
+        "type": "fill",
+        "text": "12. [10.6.3.1 • Нөхөх] **Стирол (CH₂=CH–C₆H₅)** ба **Тетрафторэтен (CF₂=CF₂)**-ий полимержих урвалыг нөхнө үү.",
+        "segments": [
+          "1) n CH₂=CH(C₆H₅) → ",
+          {
+            "blankId": 0,
+            "options": [
+              "–[CH=CH(C₆H₅)]ₙ–",
+              "–[CH₂–CH(C₆H₅)]ₙ–",
+              "–[CH₂–CH₂]ₙ–"
+            ],
+            "correct": "–[CH₂–CH(C₆H₅)]ₙ–"
+          },
+          " (Полистирол)<br>2) n CF₂=CF₂ → –[CF₂–CF₂]ₙ– (",
+          {
+            "blankId": 1,
+            "options": [
+              "Найлон",
+              "Тефлон / Политетрафторэтен",
+              "PVC"
+            ],
+            "correct": "Тефлон / Политетрафторэтен"
+          },
+          ")"
+        ],
+        "explain": "Стирол → Полистирол; Тетрафторэтен → Политетрафторэтен (Тефлон).",
+        "inlineTheory": {
+          "title": "Хурдан бичих дүрэм",
+          "content": "CH₂=CH–R → –[CH₂–CH(R)]ₙ–."
+        },
+        "remediation": [
+          {
+            "q": "Полистиролыг хөөсрүүлэхэд ямар хий ашиглаж дулаалгын хөөсөнцөр хийдэг вэ?",
+            "opts": [
+              "Хлор",
+              "Пентан эсвэл CO₂"
+            ],
+            "correct": 1,
+            "explain": "Expanded polystyrene (EPS)."
+          },
+          {
+            "q": "Тефлоны гадаргуу яагаад юу ч наалддаггүй, химийн бодист тэсвэртэй байдаг вэ?",
+            "opts": [
+              "C–F холбоо асар бат бөх, гадаргуу маш гөлгөр тул",
+              "Ус шингээдэг тул"
+            ],
+            "correct": 0,
+            "explain": "Хамгийн бат бөх холбооны нэг."
+          },
+          {
+            "q": "Полистиролын бүтцийн нэгжид –C₆H₅ гэж ямар бүлгийг тэмдэглэсэн бэ?",
+            "opts": [
+              "Метил",
+              "Фенил (бензолын цагираг)"
+            ],
+            "correct": 1,
+            "explain": "Бензол C₆H₆-аас 1 H салсан бүлэг."
+          },
+          {
+            "q": "Тефлон хэдэн градус хүртэл халуунд тэсвэртэй вэ?",
+            "opts": [
+              "~260–300 °C хүртэл",
+              "50 °C"
+            ],
+            "correct": 0,
+            "explain": "Хайруулын тавагт тохирно."
+          }
+        ]
+      },
+      {
+        "id": "I_13",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "13. [10.6.3.2 • Сонгох] Хүний биед хортой биш, **халуун ус болон богино долгионы зууханд (microwave)** хамгийн тэсвэртэй түгээмэл хуванцар аль нь вэ?",
+        "options": [
+          "Полистирол (PS, №6)",
+          "Поливинилхлорид (PVC, №3)",
+          "Полиэтилентерефталат (PET, №1)",
+          "Полипропилен (PP, №5)"
+        ],
+        "correct": 3,
+        "explain": "Полипропилен (PP, №5) нь ~160 °C хайлдаг тул халуун хоолны сав, хүүхдийн угж, богино долгионы сав хийхэд ашиглагддаг.",
+        "inlineTheory": {
+          "title": "Хүнсэнд аюулгүй PP (#5)",
+          "content": "№5 PP (160 °C) ба №2 HDPE (130 °C) нь хүнсэнд хамгийн аюулгүй; харин №1 PET, №3 PVC, №6 PS-д халуун зүйл хийж болохгүй!"
+        },
+        "remediation": [
+          {
+            "q": "Нэг удаагийн цэвэр усны савыг (№1 PET) яагаад олон дахин халуун цай хийж хэрэглэж болохгүй вэ?",
+            "opts": [
+              "Хөлддөг тул",
+              "Халуунд зөөлөрч, сурьма/фталат зэрэг хортой бодис ус руу ялгаруулж болзошгүй тул"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн 1 удаа, хүйтэн усанд зориулсан."
+          },
+          {
+            "q": "Хүүхдийн угж болон эмнэлгийн тариурыг буцалгаж ариутгахад ямар полимер ашигладаг вэ?",
+            "opts": [
+              "LDPE",
+              "Полипропилен (PP)"
+            ],
+            "correct": 1,
+            "explain": "100 °C усанд хэлбэрээ алдахгүй."
+          },
+          {
+            "q": "Хөөсөнцөр нэг удаагийн аяганд (№6 PS) буцалсан халуун шөл/кофе хийхэд аюултай юу?",
+            "opts": [
+              "Аюулгүй",
+              "Тийм, халуунд стирол зэрэг хортой мономер ялгарах эрсдэлтэй"
+            ],
+            "correct": 1,
+            "explain": "PS халуун хоолонд тохиромжгүй."
+          },
+          {
+            "q": "PVC (#3) нь хүнсний сав баглаа боодолд тохиромжтой юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, ихэвчлэн барилгын хоолой, цонхонд хэрэглэдэг"
+            ],
+            "correct": 1,
+            "explain": "Хортой пластификатор агуулж болно."
+          }
+        ]
+      },
+      {
+        "id": "I_14",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "14. [10.6.3.1 • Сонгох] Байгалийн полимер болох **цардуулын** мономер нь юу вэ?",
+        "options": [
+          "Этен",
+          "Глюкоз (C₆H₁₂O₆)",
+          "Нуклеотид",
+          "Аминхүчил"
+        ],
+        "correct": 1,
+        "explain": "Цардуул ба целлюлоз нь аль аль нь глюкозын үлдэгдлээс тогтсон байгалийн полимер (полисахарид) юм.",
+        "inlineTheory": {
+          "title": "4 байгалийн полимер",
+          "content": "• Цардуул/Целлюлоз ← Глюкоз<br>• Уураг ← Аминхүчил<br>• ДНХ ← Нуклеотид<br>• Каучук ← Изопрен"
+        },
+        "remediation": [
+          {
+            "q": "Хүний арьс, үс, булчинг бүрдүүлэгч уургийн мономер юу вэ?",
+            "opts": [
+              "Аминхүчил",
+              "Глюкоз"
+            ],
+            "correct": 0,
+            "explain": "20 төрлийн аминхүчил."
+          },
+          {
+            "q": "ДНХ ба РНХ-ийн мономер юу вэ?",
+            "opts": [
+              "Этен",
+              "Нуклеотид"
+            ],
+            "correct": 1,
+            "explain": "Удамшлын полимер."
+          },
+          {
+            "q": "Байгалийн полимерууд байгальд хурдан задардаг уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, бактери ба ферментээр биозадралд ордог"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс хөрс бохирдуулахгүй."
+          },
+          {
+            "q": "Уураг дахь аминхүчлүүдийг холбодог –CO–NH– холбоо нь синтезийн ямар полимертэй ижил вэ?",
+            "opts": [
+              "Найлон (полиамид)",
+              "Полиэтилен"
+            ],
+            "correct": 0,
+            "explain": "Пептид холбоо = амидын холбоо!"
+          }
+        ]
+      },
+      {
+        "id": "I_15",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "15. [10.6.3.1 • Сонгох] Хоёр төрлийн полиэтилен байдаг: **LDPE (бага нягттай, уян)** ба **HDPE (өндөр нягттай, хатуу)**. Эдгээрийн мономер нь ялгаатай юу?",
+        "options": [
+          "HDPE нь модоор хийгддэг",
+          "Үгүй, хоёулаа яг ижил ЭТЕН (CH₂=CH₂) мономероос үүсдэг; гагцхүү LDPE нь салбарласан гинжтэй, HDPE нь шулуун нягт гинжтэй тул шинж чанар нь өөр",
+          "LDPE нь поликонденсациар үүснэ",
+          "Тийм, HDPE пропенээс үүснэ"
+        ],
+        "correct": 1,
+        "explain": "LDPE (#4) гинж нь салбарласан тул нягт муутай, зөөлөн гялгар уут болдог. HDPE (#2) нь шулуун, нягт савлагдсан тул хатуу сав, шампунийн сав болдог.",
+        "inlineTheory": {
+          "title": "LDPE vs HDPE",
+          "content": "Хоёулаа <b>Этен</b>! Салбарласан гинж = LDPE (уян уут) | Шулуун гинж = HDPE (хатуу сав)."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад шулуун гинжтэй HDPE нь салбарласан LDPE-ээс илүү хатуу ба өндөр хайлах цэгтэй (130 > 110 °C) байдаг вэ?",
+            "opts": [
+              "Гинжүүд хоорондоо нягт зэрэгцэж Ван-дер-Ваальсын хүч хүчтэй болдог тул",
+              "C тоо өөр тул"
+            ],
+            "correct": 0,
+            "explain": "Салбарлалтгүй бол нягт савлагдана."
+          },
+          {
+            "q": "Супермаркетын зөөлөн гялгар уут ихэвчлэн аль нь байдаг вэ?",
+            "opts": [
+              "LDPE (#4)",
+              "PVC (#3)"
+            ],
+            "correct": 0,
+            "explain": "Уян зөөлөн."
+          },
+          {
+            "q": "Угаалгын нунтаг, сүүний хатуу хуванцар сав аль нь вэ?",
+            "opts": [
+              "HDPE (#2)",
+              "PS (#6)"
+            ],
+            "correct": 0,
+            "explain": "Хатуу, химийн тэсвэртэй."
+          },
+          {
+            "q": "LDPE ба HDPE хоёулаа дахин боловсруулагддаг уу?",
+            "opts": [
+              "Тийм, термопластик тул хайлуулж дахин хэвлэж болно",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Төрлөөр нь ялгаж боловсруулна."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Найлон, Терилен, Амид/Эфир холбоо & Онцлог",
+    "title": "II түвшин: Полимерээс мономер олох, Полиамид ба Полиэфирийн холбоо таних",
+    "criteria": "Шалгуур (10.6.3.1-II & 10.6.3.2-II): Хуванцар, найлон, терилений бүтцээс мономер, бүтцийн нэгжийг бичих; полиэфирийн болон полиамидын холбоог ялган таних; полимерийн онцлог, хэрэглээг тодорхойлох.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "1. [10.6.3.1 • Сонгох] Зураг дээрх **Найлон-6,6**-ийн бүтцийн хэсгээс түүний **функциональ холбоо** болон **2 мономерыг** зөв тодорхойлно уу.",
+        "svg": "<svg viewBox=\"0 0 280 85\" class=\"w-72 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"14\" y=\"46\" fill=\"#f8fafc\" font-size=\"11.5\" font-weight=\"bold\">–NH–(CH₂)₆–NH–</text>\n                  <rect x=\"114\" y=\"27\" width=\"60\" height=\"28\" rx=\"5\" fill=\"#1e3a8a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/>\n                  <text x=\"120\" y=\"46\" fill=\"#fde047\" font-size=\"12\" font-weight=\"bold\">CO–NH</text>\n                  <text x=\"178\" y=\"46\" fill=\"#f8fafc\" font-size=\"11.5\" font-weight=\"bold\">–(CH₂)₄–CO–</text>\n                  <text x=\"144\" y=\"72\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"9\">Тусгаарлагдсан холбоо (–CO–NH–)</text>\n                </svg>",
+        "options": [
+          "Полиамидын (амид) холбоо –CO–NH–; Мономерууд: Диамин H₂N–(CH₂)₆–NH₂ ба Дикарбон хүчил HOOC–(CH₂)₄–COOH",
+          "Устөрөгчийн холбоо; Мономер: Пропен",
+          "Зөвхөн C–C дан холбоо; Мономер: Этен",
+          "Полиэфирийн холбоо –CO–O–; Мономерууд: Диол ба Дихүчил"
+        ],
+        "correct": 0,
+        "explain": "Цэнхэр хайрцаг дахь –CO–NH– (эсвэл –C(=O)–NH–) бол АМИДЫН (полиамид) холбоо! Үүнийг голд нь таслаад зүүнд –OH, баруунд –H нэмбэл HOOC–(CH₂)₄–COOH ба H₂N–(CH₂)₆–NH₂ гарна.",
+        "inlineTheory": {
+          "title": "Полиамид таних & таслах",
+          "content": "<b>–CO–NH–</b> = Амидын холбоо (Найлон, Уураг).<br>Усаар таслахад: –CO<b>OH</b> + <b>H</b>NH– (Дихүчил + Диамин)."
+        },
+        "remediation": [
+          {
+            "q": "Найлон-6,6-ийн нэрэн дэх «6,6» гэдэг нь юуг заадаг вэ?",
+            "opts": [
+              "66 градуст хайлдгийг",
+              "Диамин (6 C) ба дикарбон хүчил (6 C) тус бүр 6 нүүрстөрөгчтэйг"
+            ],
+            "correct": 1,
+            "explain": "6 + 6 нүүрстөрөгч."
+          },
+          {
+            "q": "Найлон-6,6 үүсэхэд нэг амидын холбоо бүрд ямар жижиг молекул салах вэ?",
+            "opts": [
+              "H₂",
+              "H₂O (–COOH-ийн –OH ба –NH₂-ийн –H)"
+            ],
+            "correct": 1,
+            "explain": "Поликонденсац!"
+          },
+          {
+            "q": "Дараах холбооны аль нь полиамидын холбоо вэ?",
+            "opts": [
+              "–CO–O–",
+              "–CO–NH–"
+            ],
+            "correct": 1,
+            "explain": "Азот (N) агуулсан амид холбоо."
+          },
+          {
+            "q": "Байгалийн ямар полимер яг адилхан –CO–NH– (пептид) холбоотой вэ?",
+            "opts": [
+              "Полиэтилен",
+              "Уураг (торго, ноос)"
+            ],
+            "correct": 1,
+            "explain": "Уураг = байгалийн полиамид."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "2. [10.6.3.1 • Сонгох] Зураг дээрх **Терилен (PET)**-ий бүтцээс түүний **функциональ холбоо** болон **2 мономерыг** зөв тодорхойлно уу.",
+        "svg": "<svg viewBox=\"0 0 280 80\" class=\"w-72 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"12\" y=\"45\" fill=\"#f8fafc\" font-size=\"11\" font-weight=\"bold\">–O–CH₂–CH₂–O–</text>\n                  <rect x=\"115\" y=\"25\" width=\"48\" height=\"28\" rx=\"5\" fill=\"#064e3b\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n                  <text x=\"121\" y=\"44\" fill=\"#fde047\" font-size=\"12\" font-weight=\"bold\">CO–O</text>\n                  <text x=\"167\" y=\"45\" fill=\"#f8fafc\" font-size=\"11\" font-weight=\"bold\">–[Бензол]–CO–</text>\n                  <text x=\"140\" y=\"70\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"9\">Хүчилтөрөгчтэй холбоо (–CO–O–)</text>\n                </svg>",
+        "options": [
+          "Полиэфирийн (нийлмэл эфирийн) холбоо –CO–O–; Мономерууд: Диол HO–CH₂–CH₂–OH ба Дикарбон хүчил HOOC–[Бензол]–COOH",
+          "Зөвхөн C=C давхар холбоо",
+          "Спиртийн –OH бүлэг",
+          "Полиамидын холбоо –CO–NH–; Мономерууд: Диамин ба Дихүчил"
+        ],
+        "correct": 0,
+        "explain": "Ногоон хайрцаг дахь –CO–O– (–C(=O)–O–) бол НИЙЛМЭЛ ЭФИРИЙН холбоо тул полимер нь ПОЛИЭФИР (Терилен/PET) юм. Мономерууд нь этан-1,2-диол + терефталийн хүчил.",
+        "inlineTheory": {
+          "title": "Полиэфир таних & таслах",
+          "content": "<b>–CO–O–</b> = Нийлмэл эфирийн холбоо (Терилен/PET).<br>Усаар таслахад: –CO<b>OH</b> + <b>H</b>O– (Дихүчил + Диол)."
+        },
+        "remediation": [
+          {
+            "q": "Полиэфир (Терилен)-д азот (N) атом агуулагддаг уу?",
+            "opts": [
+              "Тийм, N агуулна",
+              "Үгүй, зөвхөн C, H, O байдаг"
+            ],
+            "correct": 1,
+            "explain": "Азот нь полиамидад (найлон) бий."
+          },
+          {
+            "q": "HO–CH₂–CH₂–OH гэдэг мономерийн ИЮПАК нэр юу вэ?",
+            "opts": [
+              "Этан-1,2-диол (этиленгликоль)",
+              "Этанол"
+            ],
+            "correct": 0,
+            "explain": "Хоёр –OH бүлэгтэй тул диол."
+          },
+          {
+            "q": "Терилен (полиэстер)-ийг хувцас ба сав баглаа боодолд яагаад их ашигладаг вэ?",
+            "opts": [
+              "Үрчийдэггүй, бат бөх утас болдог мөн тунгалаг бат бөх сав (PET) болдог",
+              "Усанд уусдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Полиэстер хувцас + PET лонх."
+          },
+          {
+            "q": "Полиэфир үүсэх үед ямар жижиг молекул салдаг вэ?",
+            "opts": [
+              "Ус (H₂O)",
+              "H₂"
+            ],
+            "correct": 0,
+            "explain": "Эфиржилтийн поликонденсац."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "10.6.3.1",
+        "type": "match",
+        "text": "3. [10.6.3.1 • Харгалзуулах] Полимерийн бүтцийн нэгжийг харгалзах **мономертой** нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "–[CH₂–CH(CH₃)]ₙ– (Полипропилен)",
+            "right": "CH₂=CH–CH₃ (Пропен)"
+          },
+          {
+            "left": "–[CH₂–CHCl]ₙ– (PVC)",
+            "right": "CH₂=CHCl (Винилхлорид)"
+          },
+          {
+            "left": "–[NH–(CH₂)₆–NH–CO–(CH₂)₄–CO]ₙ– (Найлон)",
+            "right": "H₂N(CH₂)₆NH₂ + HOOC(CH₂)₄COOH"
+          },
+          {
+            "left": "–[O–CH₂–CH₂–O–CO–C₆H₄–CO]ₙ– (Терилен)",
+            "right": "HO–CH₂–CH₂–OH + HOOC–C₆H₄–COOH"
+          }
+        ],
+        "explain": "Нэмэгдэх полимерт ганц алкен мономер, харин полиамид/полиэфирт ихэвчлэн 2 төрлийн хоёр-функциональ бүлэгтэй мономер байна.",
+        "inlineTheory": {
+          "title": "Мономер сэргээх",
+          "content": "C–C гинж → 1 алкен • –CO–NH– → диамин+дихүчил • –CO–O– → диол+дихүчил."
+        },
+        "remediation": [
+          {
+            "q": "–[CH₂–C(CH₃)₂]ₙ– (полиизобутилен)-ий мономер аль нь вэ?",
+            "opts": [
+              "CH₂=C(CH₃)₂ (2-метилпропен)",
+              "CH₂=CH–CH₃"
+            ],
+            "correct": 0,
+            "explain": "2 метилтэй алкен."
+          },
+          {
+            "q": "–[CH(CH₃)–CH(CH₃)]ₙ– гэдэг бүтцийн нэгжийн мономер юу вэ?",
+            "opts": [
+              "CH₃–CH=CH–CH₃ (бут-2-ен)",
+              "Бут-1-ен"
+            ],
+            "correct": 0,
+            "explain": "Хоёр C тус бүр нэг CH₃-тай."
+          },
+          {
+            "q": "Хэрэв бүтцийн нэгж дотор –CO–O– харагдвал ямар ангийн полимер вэ?",
+            "opts": [
+              "Полиэфир",
+              "Полиамид"
+            ],
+            "correct": 0,
+            "explain": "Эфирийн холбоо."
+          },
+          {
+            "q": "Хэрэв бүтцийн нэгж дотор –CO–NH– харагдвал ямар ангийн полимер вэ?",
+            "opts": [
+              "Полиэфир",
+              "Полиамид"
+            ],
+            "correct": 1,
+            "explain": "Амидын холбоо."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "4. [10.6.3.2 • Сонгох] **Термопластик** (жишээ нь PE, PP, PVC) ба **Термореактив / Дулаанд хатуурдаг** (жишээ нь бакелит, эпоксид) полимерийн гол ялгаа юу вэ?",
+        "options": [
+          "Термопластик огт хайлдаггүй",
+          "Аль аль нь шингэн",
+          "Термопластик нь шугаман гинжтэй тул халаахад хайлж олон дахин хэлбэржүүлж (дахин боловсруулж) болно; Термореактив нь 3D хөндлөн холбоостой тул хайлахгүй, хэт халаавал түлэгдэж нүүрсжинэ",
+          "Термореактив усанд уусдаг"
+        ],
+        "correct": 2,
+        "explain": "Шугаман гинжүүдийн хооронд сул Ван-дер-Ваальсын хүч байх тул халаахад гулсаж хайлдаг (термопластик). Харин хөндлөн ковалент холбоотой 3D тор (термореактив) нь хайлахгүй.",
+        "inlineTheory": {
+          "title": "Термопластик vs Термореактив",
+          "content": "• <b>Термопластик:</b> Шугаман гинж → Хайлдаг ✅ → Дахин боловсруулах ✅.<br>• <b>Термореактив:</b> 3D сүлжээ → Хайлахгүй ❌ (гал тогооны бариул, залгуур)."
+        },
+        "remediation": [
+          {
+            "q": "Цахилгааны ханын розетка, залгуур болон тогооны бариулыг яагаад термореактив хуванцраар (бакелит) хийдэг вэ?",
+            "opts": [
+              "Халахад хайлж урсахгүй, хатуу хэвээрээ үлддэг тул",
+              "Зөөлөн уян тул"
+            ],
+            "correct": 0,
+            "explain": "Аюулгүй, халуунд тэсвэртэй."
+          },
+          {
+            "q": "Гялгар уут (PE) ба Ундааны сав (PET) нь ямар төрөлд орох вэ?",
+            "opts": [
+              "Термореактив",
+              "Термопластик (хайлуулж дахин боловсруулна)"
+            ],
+            "correct": 1,
+            "explain": "Шугаман полимер."
+          },
+          {
+            "q": "Термореактив хуванцар яагаад халаахад хайлдаггүй вэ?",
+            "opts": [
+              "Сул хүчтэй тул",
+              "Гинжүүдийг бат бөх ковалент хөндлөн гүүрээр холбосон тул"
+            ],
+            "correct": 1,
+            "explain": "Ковалент холбоо тасрахад задарна."
+          },
+          {
+            "q": "Автомашины дугуй (вулканжуулсан резин) хөндлөн S–S холбоостой юу?",
+            "opts": [
+              "Тийм, хүхрээр хөндлөн холбосон эластомер тул хайлдаггүй",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Вулканжуулалт."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "5. [10.6.3.1 • Сонгох] **Кевлар** (сум нэвтэрдэггүй хантаазны ширхэг) нь `–[NH–C₆H₄–NH–CO–C₆H₄–CO]ₙ–` бүтэцтэй. Түүний функциональ холбоо ба төрөл аль нь вэ?",
+        "options": [
+          "–CO–O– холбоотой тул Полиэфир",
+          "Байгалийн целлюлоз",
+          "–CH₂–CH₂– холбоотой тул Полиолефин",
+          "–CO–NH– холбоотой тул Полиамид (арамид)"
+        ],
+        "correct": 3,
+        "explain": "–NH– ба –CO– бүлэг нийлж –CO–NH– амидын холбоо үүсгэсэн тул Кевлар нь бензолын цагираг агуулсан маш бат бөх полиамид юм.",
+        "inlineTheory": {
+          "title": "Бүтцээр ангилах",
+          "content": "Амид (–CO–NH–) харагдвал үргэлж <b>Полиамид</b>!"
+        },
+        "remediation": [
+          {
+            "q": "Кевларын хоёр мономер юу вэ?",
+            "opts": [
+              "H₂N–C₆H₄–NH₂ (диамин) ба HOOC–C₆H₄–COOH (дихүчил)",
+              "Этен ба пропен"
+            ],
+            "correct": 0,
+            "explain": "Ароматик диамин ба дихүчил."
+          },
+          {
+            "q": "Кевлар гангаас хэд дахин бат бөх вэ (ижил жинд)?",
+            "opts": [
+              "5 дахин сул",
+              "~5 дахин бат бөх"
+            ],
+            "correct": 1,
+            "explain": "Хүчтэй устөрөгчийн холбоо + хатуу цагираг."
+          },
+          {
+            "q": "Полиамидын гинжүүдийн хооронд ямар хүч үүсэж ширхгийг бэхжүүлдэг вэ?",
+            "opts": [
+              "Устөрөгчийн холбоо (N–H ба C=O хооронд)",
+              "Ионы холбоо"
+            ],
+            "correct": 0,
+            "explain": "Найлон ба Кевларын бат бөхийн нууц."
+          },
+          {
+            "q": "Кевлар үүсэх урвал нь полимержих үү, поликонденсац уу?",
+            "opts": [
+              "Полимержих",
+              "Поликонденсац (H₂O эсвэл HCl ялгарна)"
+            ],
+            "correct": 1,
+            "explain": "Ди-мономерууд нэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "10.6.3.1",
+        "type": "fill",
+        "text": "6. [10.6.3.1 • Нөхөх] Полиэфир ба Полиамидын холбоог ялган нөхнө үү.",
+        "segments": [
+          "1) Полиамид (Найлон, Уураг) дахь холбоо: ",
+          {
+            "blankId": 0,
+            "options": [
+              "–CO–O–",
+              "–C–C–",
+              "–CO–NH–"
+            ],
+            "correct": "–CO–NH–"
+          },
+          "<br>2) Полиэфир (Терилен, PET) дахь холбоо: ",
+          {
+            "blankId": 1,
+            "options": [
+              "–CO–NH–",
+              "–CH=CH–",
+              "–CO–O–"
+            ],
+            "correct": "–CO–O–"
+          },
+          "<br>3) Хоёулаа ",
+          {
+            "blankId": 2,
+            "options": [
+              "полимержих",
+              "поликонденсацийн"
+            ],
+            "correct": "поликонденсацийн"
+          },
+          " урвалаар үүсдэг."
+        ],
+        "explain": "Амид = –CO–NH–, Эфир = –CO–O–, хоёулаа жижиг молекул (H₂O) ялгаруулдаг поликонденсац.",
+        "inlineTheory": {
+          "title": "2 гол холбоо",
+          "content": "Амид (–CONH–) vs Эфир (–COO–)."
+        },
+        "remediation": [
+          {
+            "q": "Биозадардаг хуванцар (PLA — полилактийн хүчил) нь `–[O–CH(CH₃)–CO]ₙ–` бүтэцтэй бол ямар холбоотой вэ?",
+            "opts": [
+              "Полиамид",
+              "Полиэфир (–CO–O–)"
+            ],
+            "correct": 1,
+            "explain": "–CO–O– холбоотой био-полиэфир!"
+          },
+          {
+            "q": "Уураг ба Найлон хоёрын аль нь байгальд хурдан задардаг вэ?",
+            "opts": [
+              "Найлон",
+              "Уураг (ферментээр)"
+            ],
+            "correct": 1,
+            "explain": "Байгалийн фермент зөвхөн байгалийн L-аминхүчлийн уургийг таньдаг."
+          },
+          {
+            "q": "Амид холбоог заримдаа биологид юу гэж нэрлэдэг вэ?",
+            "opts": [
+              "Пептид холбоо",
+              "Гликозид холбоо"
+            ],
+            "correct": 0,
+            "explain": "Уурагт пептид холбоо гэнэ."
+          },
+          {
+            "q": "Терилен үүсэхэд ямар 2 функциональ бүлэг урвалд ордог вэ?",
+            "opts": [
+              "–COOH ба –OH",
+              "–COOH ба –NH₂"
+            ],
+            "correct": 0,
+            "explain": "Хүчил + Спирт → Эфир."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "7. [10.6.3.2 • Сонгох] Синтезийн полимерууд **цахилгаан ба дулааныг муу дамжуулдаг** ба **хүчил шүлтэд тэсвэртэй** байдаг нь тэдгээрийн бүтцийн ямар онцлогтой холбоотой вэ?",
+        "options": [
+          "Дотор нь ус агуулдаг тул",
+          "Бүгд металл холбоотой тул",
+          "Молекул доторх бүх электронууд бат бөх ковалент σ-холбоонд бэхлэгдсэн (чөлөөт электрон эсвэл ион байхгүй) тул",
+          "Маш богино молекултай тул"
+        ],
+        "correct": 2,
+        "explain": "Чөлөөт цэнэг зөөгч (электрон эсвэл ион) байхгүй, мөн C–C ба C–H холбоонууд туйлгүй бөгөөд бат бөх тул химийн бодист тэсвэртэй тусгаарлагч болдог.",
+        "inlineTheory": {
+          "title": "Шинж чанарын шалтгаан",
+          "content": "Чөлөөт e⁻ байхгүй → Тусгаарлагч • Бат бөх C–C σ-холбоо → Хүчил/шүлтэд тэсвэртэй."
+        },
+        "remediation": [
+          {
+            "q": "Шилэн лонхтой хүхрийн хүчлийг хадгалахаас гадна ямар хуванцар саванд хүчтэй хүчил (жишээ нь HF, HCl) хадгалдаг вэ?",
+            "opts": [
+              "Төмөр сав",
+              "Полиэтилен (HDPE) эсвэл Тефлон"
+            ],
+            "correct": 1,
+            "explain": "Төмрийг хүчил иднэ, HF шилийг ч иддэг харин HDPE/PTFE-ийг идэхгүй!"
+          },
+          {
+            "q": "Халаахад хайлдаггүй термореактив хуванцар ба термопластик хоёрын аль нь сав суулга хийхэд амархан бэ?",
+            "opts": [
+              "Термореактив",
+              "Термопластик (хайлуулж хэвэнд цутгана)"
+            ],
+            "correct": 1,
+            "explain": "Олон дахин хэлбэржинэ."
+          },
+          {
+            "q": "Хуванцрын нягт (~0.9–1.4 г/см³) төмөр (7.8 г/см³)-өөс хэд дахин хөнгөн бэ?",
+            "opts": [
+              "~6–8 дахин хөнгөн",
+              "2 дахин хүнд"
+            ],
+            "correct": 0,
+            "explain": "Автомашин, онгоцонд жин хэмнэх гол материал."
+          },
+          {
+            "q": "Полиэтилен хөрсөнд булагдсанаас хойш 10 жилд ялзарч алга болох уу?",
+            "opts": [
+              "Үгүй, 100–500 жил хүртэл задрахгүй",
+              "Тийм, 1 жилд ялзарна"
+            ],
+            "correct": 0,
+            "explain": "Бактерийн фермент C–C гинжийг задалж чадахгүй."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "8. [10.6.3.1 • Сонгох] Хэрэв **Найлон-6** нь ганц төрлийн мономер болох `H₂N–(CH₂)₅–COOH` (6-аминогексаны хүчил)-ээс үүсдэг бол түүний **бүтцийн нэгж** аль нь вэ?",
+        "options": [
+          "–[CH₂–(CH₂)₅–CH₂]ₙ–",
+          "–[O–(CH₂)₅–CO]ₙ–",
+          "–[NH₂–(CH₂)₅–COOH]ₙ–",
+          "–[NH–(CH₂)₅–CO]ₙ–"
+        ],
+        "correct": 3,
+        "explain": "Нэг үзүүрийн –NH₂-оос H, нөгөө үзүүрийн –COOH-оос OH салж ус үүсгээд –[NH–(CH₂)₅–CO]ₙ– гэсэн полиамид болно.",
+        "inlineTheory": {
+          "title": "Ганц мономерийн поликонденсац",
+          "content": "H₂N–R–COOH → –[NH–R–CO]ₙ– + n H₂O (Аминхүчлийн поликонденсац)."
+        },
+        "remediation": [
+          {
+            "q": "Найлон-6 дээр яагаад зөвхөн ганц «6» тоо байдаг вэ?",
+            "opts": [
+              "6 давхар холбоотой тул",
+              "6 C-тэй ганцхан төрлийн мономер ашигладаг тул"
+            ],
+            "correct": 1,
+            "explain": "6-аминогексаны хүчил."
+          },
+          {
+            "q": "Энэ урвалд полимер үүсэхэд H₂O ялгарах уу?",
+            "opts": [
+              "Тийм, n ширхэг H₂O ялгарна",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Поликонденсац."
+          },
+          {
+            "q": "Найлон-6-д ямар функциональ холбоо үүссэн бэ?",
+            "opts": [
+              "–CO–O–",
+              "–CO–NH– (амидын холбоо)"
+            ],
+            "correct": 1,
+            "explain": "Хөрш нэгжүүд –CO ба –NH-аар холбогдоно."
+          },
+          {
+            "q": "Байгалийн уураг бас үүнтэй адилаар нэгэн зэрэг –NH₂ ба –COOH бүлэгтэй аминхүчлээс үүсдэг үү?",
+            "opts": [
+              "Тийм!",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Байгаль яг энэ зарчмаар уураг бүтээдэг."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "9. [10.6.3.1 • Сонгох] Зураг дээрх **полимерийн бүтцийн нэгж** нь ямар мономероос үүссэн бэ?",
+        "svg": "<svg viewBox=\"0 0 260 85\" class=\"w-68 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"20\" y=\"42\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"bold\">–[</text>\n                  <text x=\"42\" y=\"42\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">CH₂ – C</text>\n                  <text x=\"148\" y=\"42\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"bold\">]ₙ–</text>\n                  <line x1=\"115\" y1=\"26\" x2=\"115\" y2=\"12\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"103\" y=\"12\" fill=\"#38bdf8\" font-size=\"11\" font-weight=\"bold\">CH₃</text>\n                  <line x1=\"115\" y1=\"48\" x2=\"115\" y2=\"64\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n                  <text x=\"85\" y=\"76\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">COOCH₃</text>\n                </svg>",
+        "options": [
+          "HO–CH₂–CH₂–OH",
+          "CH₂=C(CH₃)–COOCH₃ (Метилметакрилат — органик шилний мономер)",
+          "CH₃–CH(CH₃)–COOCH₃",
+          "CH₂=CH–COOCH₃"
+        ],
+        "correct": 1,
+        "explain": "Хоёр үндсэн C (CH₂ ба C)-ийн хооронд давхар холбоо тавивал CH₂=C(CH₃)–COOCH₃ (метилметакрилат) гарна. Энэ полимер нь тунгалаг «органик шил / плексиглас» (PMMA) юм!",
+        "inlineTheory": {
+          "title": "Органик шил (PMMA)",
+          "content": "–[CH₂–C(CH₃)(COOCH₃)]ₙ– ← CH₂=C(CH₃)COOCH₃."
+        },
+        "remediation": [
+          {
+            "q": "Зураг дээрх 2-р C дээр ямар 2 бүлэг салаалсан байна вэ?",
+            "opts": [
+              "2 ширхэг H",
+              "–CH₃ (метил) ба –COOCH₃ (эфирийн бүлэг)"
+            ],
+            "correct": 1,
+            "explain": "Дээр нь CH₃, доор нь COOCH₃."
+          },
+          {
+            "q": "Мономер сэргээхэд яагаад C1 ба C2-ийн хооронд давхар холбоо (=) тавьдаг вэ?",
+            "opts": [
+              "Тэгш хэмтэй байх гэж",
+              "Полимержих үед яг тэр давхар холбооны π-холбоо тасарсан тул"
+            ],
+            "correct": 1,
+            "explain": "Үндсэн гинжний хоёр C-ийн хооронд."
+          },
+          {
+            "q": "Полиметилметакрилат (органик шил)-ыг юунд ашигладаг вэ?",
+            "opts": [
+              "Онгоцны цонх, нүдний шил, аквариум, гэрлийн бүрхүүл",
+              "Хар гутал"
+            ],
+            "correct": 0,
+            "explain": "Тунгалаг, шилнээс хөнгөн ба хагарахгүй."
+          },
+          {
+            "q": "Энэ нь полимержих урвал мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, C=C холбоотой ганц мономер нэмэгдсэн"
+            ],
+            "correct": 1,
+            "explain": "Нэмэгдэх полимер."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "10. [10.6.3.2 • Сонгох] **Найлон** ба **Терилен (Полиэстер)** хоёр хоёулаа хувцасны ширхэг (утас) хийдэг ч тэдгээрийн онцлог ба байгалийн **хөвөн (целлюлоз)**-өөс ялгарах тал юу вэ?",
+        "options": [
+          "Терилен зөвхөн төмрөөр хийгддэг",
+          "Синтезийн утас (найлон/полиэстер) нь бат бөх, үрчийдэггүй, хурдан хатдаг ч агаар/чийг муу нэвтрүүлдэг (хөлөргөдөг); хөвөн амьсгалдаг ч үрчийж сунадаг тул хольж (жишээ нь 65% полиэстер + 35% хөвөн) оёдог",
+          "Найлон усанд уусдаг",
+          "Хөвөн хайлдаг"
+        ],
+        "correct": 1,
+        "explain": "Байгалийн хөвөн –OH бүлэг ихтэй тул хөлс/чийг сайн шингээдэг, харин синтезийн утас бат бөх, үрчихгүй тул хослуулж хэрэглэдэг.",
+        "inlineTheory": {
+          "title": "Синтетик vs Байгалийн ширхэг",
+          "content": "Синтетик: Бат бөх, үрчихгүй ✅ | Чийг муу шингээнэ ❌.<br>Байгалийн: Чийг сайн шингээнэ ✅ | Үрчийнэ ❌."
+        },
+        "remediation": [
+          {
+            "q": "Хөвөн ба ноосон хувцас яагаад усыг сайн шингээж арьс амьсгалуулдаг вэ?",
+            "opts": [
+              "Нүхгүй тул",
+              "Целлюлозд –OH, ноосонд –CONH– туйлт бүлэг олон тул устай устөрөгчийн холбоо үүсгэнэ"
+            ],
+            "correct": 1,
+            "explain": "Гидрофиль шинж чанар."
+          },
+          {
+            "q": "Синтезийн спортын хувцас яагаад угаасны дараа хурдан хатдаг вэ?",
+            "opts": [
+              "Халдаг тул",
+              "Ус шингээдэггүй (гидрофоб) тул зөвхөн гадаргуугаас ууршина"
+            ],
+            "correct": 1,
+            "explain": "Полиэстер ус татахгүй."
+          },
+          {
+            "q": "Найлон утсыг индүүдэхэд хэт халуун индүү тавибал яах вэ?",
+            "opts": [
+              "Термопластик тул хайлж наалдана",
+              "Төмөр болно"
+            ],
+            "correct": 0,
+            "explain": "Бага температурт индүүднэ."
+          },
+          {
+            "q": "Уулын авиралтын олс, шүхэр хийхэд яагаад хөвөн биш Найлон ашигладаг вэ?",
+            "opts": [
+              "Асар бат бөх, урагдахгүй, усанд ялзрахгүй тул",
+              "Хямд тул"
+            ],
+            "correct": 0,
+            "explain": "Механик бат бөх чанар."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "11. [10.6.3.1 • Сонгох] **Цардуул (полисахарид)** ба **Уураг (полипептид)**-ийн молекулууд доторх холбоо нь синтезийн аль полимертэй төстэй вэ?",
+        "options": [
+          "Огт холбоогүй",
+          "Хоёулаа полиэтилентэй ижил C–C холбоотой",
+          "Уураг нь Найлонтой ижил амид (пептид) холбоотой; Цардуул нь хүчилтөрөгчийн гүүр (эфир/гликозид) холбоотой",
+          "Уураг нь тефлонтой ижил C–F холбоотой"
+        ],
+        "correct": 2,
+        "explain": "Аминхүчил + Аминхүчил → –CO–NH– (пептид/амид холбоо) = Найлонтой ижил зарчим!",
+        "inlineTheory": {
+          "title": "Байгаль ба Синтезийн холбоо",
+          "content": "Уураг ↔ Найлон (–CO–NH–).<br>Өөх тос/Биополиэстер ↔ Терилен (–CO–O–)."
+        },
+        "remediation": [
+          {
+            "q": "Хүний ходоод гэдсэнд уураг ба цардуул ямар урвалаар задардаг вэ?",
+            "opts": [
+              "Усаар задрах (гидролиз) урвалаар",
+              "Полимержих урвалаар"
+            ],
+            "correct": 0,
+            "explain": "Ус нэмж мономер болгоно."
+          },
+          {
+            "q": "Яагаад хүний бие полиэтиленийг шингээж чаддаггүй вэ?",
+            "opts": [
+              "Хэт амттай тул",
+              "C–C гинжийг задлах фермент байхгүй ба ус нэвчдэггүй тул"
+            ],
+            "correct": 1,
+            "explain": "Гидролизод орохгүй."
+          },
+          {
+            "q": "Найлон ч мөн хүчтэй хүчил/шүлттэй удаан буцалгавал амид холбоогоороо гидролиз болох уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, полиамид ба полиэфир нь хүчил, шүлтэд гидролизод орж гэмтдэг"
+            ],
+            "correct": 1,
+            "explain": "PE/PP-ээс ялгаатай нь хүчил шүлтэд эмзэг."
+          },
+          {
+            "q": "Хөвөн даавуу дээр батерейны хүчил (H₂SO₄) дусвал яагаад цоордог вэ?",
+            "opts": [
+              "Ууршдаг тул",
+              "Хүчил целлюлозын гинжийг гидролизоор тасалдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Полисахаридын гидролиз."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "12. [10.6.3.2 • Сонгох] Шилэн лонхтой харьцуулахад **PET (#1)** хуванцар лонхны **давуу болон сул тал** аль нь вэ?",
+        "options": [
+          "Сул: Шилнээс 10 дахин хүнд",
+          "Давуу: 1000 °C тэсвэртэй",
+          "Байгальд 2 долоо хоногт ялгардаг",
+          "Давуу: Маш хөнгөн (тээврийн түлш хэмнэнэ), унахад хагарахгүй.  Сул: Хэдэн зуун жил задрахгүй, олон дахин халуун зүйлд хэрэглэхэд тохиромжгүй"
+        ],
+        "correct": 3,
+        "explain": "PET нь тунгалаг, хөнгөн, хагарахгүй ч байгальд задрахгүй тул заавал цуглуулж дахин боловсруулах шаардлагатай.",
+        "inlineTheory": {
+          "title": "PET vs Шил",
+          "content": "Хөнгөн + Хагарахгүй ✅ | Задрахгүй ❌ (Тиймээс ♳ 1 дахин боловсруулалт маш чухал!)."
+        },
+        "remediation": [
+          {
+            "q": "Дахин боловсруулсан PET лонхноос юу үйлдвэрлэдэг вэ?",
+            "opts": [
+              "Талх",
+              "Спортын хувцасны полиэстер утас (fleece), хивс, шинэ сав"
+            ],
+            "correct": 1,
+            "explain": "10–12 ширхэг PET лонх = 1 флис цамц!"
+          },
+          {
+            "q": "Хөнгөн хуванцар саваар ус зөөх нь шилэн савнаас машины шатахуунд яаж нөлөөлөх вэ?",
+            "opts": [
+              "Ачаа хөнгөн тул тээврийн түлш ба CO₂ ялгаралтыг бууруулна",
+              "Түлш ихэсгэнэ"
+            ],
+            "correct": 0,
+            "explain": "Амьдралын мөчлөгийн үнэлгээ."
+          },
+          {
+            "q": "PET лонхыг буталж хайлуулахын өмнө яагаад бөглөөг нь (PP #5) салгаж угаадаг вэ?",
+            "opts": [
+              "Өөр төрлийн хуванцар холилдвол дахин боловсруулсан түүхий эдийн чанар мууддаг тул",
+              "Бөглөө алт тул"
+            ],
+            "correct": 0,
+            "explain": "Төрлөөр нь ялгах шаардлага."
+          },
+          {
+            "q": "PET-ийн химийн бүтэн нэр юу вэ?",
+            "opts": [
+              "Полиэтилентерефталат",
+              "Полипропилен"
+            ],
+            "correct": 0,
+            "explain": "P-E-T."
+          }
+        ]
+      },
+      {
+        "id": "II_13",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "13. [10.6.3.1 • Сонгох] Хоёр өөр полимерийн бүтцийн нэгжийг өгөв: **А: `–[CH₂–CH₂]ₙ–`** ба **Б: `–[O–CH₂–CO]ₙ–`**. Эдгээрийн аль нь **полиэфир** бэ?",
+        "options": [
+          "Аль нь ч биш",
+          "Зөвхөн А",
+          "Зөвхөн Б (хөрш нэгжтэйгээ –CO–O– эфирийн холбоогоор холбогдсон)",
+          "А ба Б хоёулаа"
+        ],
+        "correct": 2,
+        "explain": "Б-г хоёр удаа дараалан бичвэл `–O–CH₂–[CO–O]–CH₂–CO–` буюу дунд нь яг –CO–O– нийлмэл эфирийн холбоо харагдана!",
+        "inlineTheory": {
+          "title": "Залгамж холбоог шалгах",
+          "content": "Нэгжийг 2 удаа давтаж бичээд дундах холбоог хар: `–O–CH₂–`<b>`CO–O`</b>`–CH₂–CO–`."
+        },
+        "remediation": [
+          {
+            "q": "А полимер (`–[CH₂–CH₂]ₙ–`) ямар аргаар үүсэх вэ?",
+            "opts": [
+              "Полимержих урвалаар",
+              "Поликонденсацаар"
+            ],
+            "correct": 0,
+            "explain": "Этений полимержилт."
+          },
+          {
+            "q": "Б полимер (`–[O–CH₂–CO]ₙ–`) ямар мономероос үүссэн бэ?",
+            "opts": [
+              "HO–CH₂–COOH (гликолийн хүчил — 2-гидроксиэтаны хүчил)",
+              "Этен"
+            ],
+            "correct": 0,
+            "explain": "Нэг үзүүрт –OH, нөгөөд –COOH."
+          },
+          {
+            "q": "Б полимер нь хөрсөнд байгалийн биозадралд орох уу?",
+            "opts": [
+              "Тийм, полиэфирийн холбоо усаар задардаг (PGA — мэс заслын уусдаг утас!)",
+              "Огт үгүй"
+            ],
+            "correct": 0,
+            "explain": "Анагаах ухаанд өөрөө уусдаг оёдлын утас."
+          },
+          {
+            "q": "Хэрэв Б-д O-ийн оронд NH байсан бол ямар холбоо болох вэ?",
+            "opts": [
+              "Полиамид (–CO–NH–)",
+              "Полиэтилен"
+            ],
+            "correct": 0,
+            "explain": "Глициний полипептид."
+          }
+        ]
+      },
+      {
+        "id": "II_14",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "14. [10.6.3.2 • Сонгох] **Цахилгаан болон дулааныг тэсвэрлэх** шаардлагатай гал тогооны хайруулын тавганд **Тефлон** ба **Бакелит** ашигладгийн учир юу вэ?",
+        "options": [
+          "Тефлон (C–F холбоо бат бөх) ~260 °C хүртэл хайлахгүй бөгөөд хоол наалдахгүй; Бакелит нь термореактив тул бариул нь халсан ч хайлахгүй, дулаан дамжуулахгүй",
+          "Бакелит усанд уусдаг тул",
+          "Хоёулаа металл тул",
+          "Тефлон хямд гялгар уут тул"
+        ],
+        "correct": 0,
+        "explain": "Шинж чанар нь хэрэглээг тодорхойлно: Тефлоны гөлгөр, химийн инерт гадаргуу + Бакелитийн дулаан тусгаарлагч, хайлдаггүй 3D бүтэц.",
+        "inlineTheory": {
+          "title": "Хэрэглээ ↔ Шинж чанар",
+          "content": "Тавагны дотор = Тефлон (наалдахгүй) • Бариул = Бакелит (хайлахгүй, халахгүй)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв тавагны бариулыг LDPE хуванцраар хийвэл зуухан дээр яах вэ?",
+            "opts": [
+              "Хайлж урсана (110 °C)",
+              "Улам хатуурна"
+            ],
+            "correct": 0,
+            "explain": "LDPE халуунд тэсвэргүй."
+          },
+          {
+            "q": "Тефлонтой таваг дээр төмөр хутгуур үрэхгүйгээр модон эсвэл силикон хутгуур хэрэглэдгийн учир юу вэ?",
+            "opts": [
+              "Зөөлөн бүрхүүл зурагдаж ховхрохоос сэргийлэх",
+              "Төмөр хайлдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Механик зуралтаас хамгаалах."
+          },
+          {
+            "q": "Тефлон хэт өндөр (>350 °C) хоосон халаахад задарч хортой фтортой уур гаргадаг уу?",
+            "opts": [
+              "Тийм, тиймээс хоосон тавгийг хэт улайсгаж болохгүй",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Зохистой хэрэглээний дүрэм."
+          },
+          {
+            "q": "Тефлон нь ямар аргаар үүссэн полимер вэ?",
+            "opts": [
+              "Поликонденсац",
+              "Полимержих (CF₂=CF₂)"
+            ],
+            "correct": 1,
+            "explain": "Нэмэгдэх полимер."
+          }
+        ]
+      },
+      {
+        "id": "II_15",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "15. [10.6.3.1 • Сонгох] Синтезийн полимерууд **молекулын масс маш их** (хэдэн арван мянгаас сая хүртэл) байдаг нь физик шинжид яаж нөлөөлдөг вэ?",
+        "options": [
+          "Гинжүүд урт учраас молекул хоорондын Ван-дер-Ваальсын хүч маш их хуримтлагдаж, хий/шингэн биш харин ХАТУУ, бат бөх, уян хатан бодис болдог",
+          "Усанд амархан ууршдаг",
+          "Хайлах цэг нь -200 °C болдог",
+          "Бүгд хийн төлөвт оршдог"
+        ],
+        "correct": 0,
+        "explain": "Мономер этен (-104 °C, хий) нь маш сул таталцалтай, харин 1000 дахин уртассан полиэтилен (+120 °C, хатуу) нь гинжний дагуух асар их Ван-дер-Ваальсын хүчтэй!",
+        "inlineTheory": {
+          "title": "Мономер (Хий) → Полимер (Хатуу)",
+          "content": "Этен (28 г/моль, -104 °C) → Полиэтилен (28 000+ г/моль, хатуу)."
+        },
+        "remediation": [
+          {
+            "q": "Этен ба Полиэтилений аль нь өрөөний температурт хатуу вэ?",
+            "opts": [
+              "Полиэтилен",
+              "Этен (хий)"
+            ],
+            "correct": 0,
+            "explain": "Гинж уртсах тусам хайлах цэг өснө."
+          },
+          {
+            "q": "Полимерийн гинж урт байх тусам түүний бат бөх чанар яах вэ?",
+            "opts": [
+              "Нэмэгдэнэ (орооцолдож таталцана)",
+              "Буурна"
+            ],
+            "correct": 0,
+            "explain": "Урт гинж = их таталцал."
+          },
+          {
+            "q": "Полиэтилений молекулууд хоорондоо ковалент холбоогоор холбогдсон уу эсвэл Ван-дер-Ваальсын хүчээр үү?",
+            "opts": [
+              "Өөр өөр гинжний хооронд Ван-дер-Ваальсын хүч (гинж дотор ковалент)",
+              "Гинж хооронд ионы холбоо"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс халаахад хайлдаг."
+          },
+          {
+            "q": "Усанд полиэтилен уусах уу?",
+            "opts": [
+              "Үгүй, туйлгүй бөгөөд аварга том тул огт уусахгүй",
+              "Сайн уусна"
+            ],
+            "correct": 0,
+            "explain": "Ус нэвтрүүлэхгүй."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Полимер vs Поликонденсац & Хуванцрын тэмдэглэгээ",
+    "title": "III түвшин: Томьёо бичих, Полимержих vs Поликонденсац ба Хуванцрын тэмдэглэгээ (1–7)",
+    "criteria": "Шалгуур (10.6.3.1-III & 10.6.3.2-III): Мономер/бүтцийн нэгжээр полимерийн томьёо бичих; полимержих ба поликонденсац урвалын ижил ба ялгаатай талыг тодорхойлох; хуванцрын тэмдэглэгээгээр зориулалтыг тогтоож зохистой хэрэглэх.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "1. [10.6.3.1 • Сонгох] **Полимержих** болон **Поликонденсацийн** урвалын **ИЖИЛ БА ЯЛГААТАЙ ТАЛЫГ** зөв тодорхойлсон дүгнэлт аль нь вэ?",
+        "options": [
+          "Ямар ч ялгаагүй",
+          "Ижил: Хоёулаа жижиг мономероос урт макромолекул үүсгэнэ.  Ялгаа: Полимержихэд давхар холбоо (C=C) тасарч дайвар бодис ГАРАХГҮЙ; Поликонденсацад 2 функц. бүлэг урвалд орж H₂O/HCl зэрэг жижиг молекул ЯЛГАРНА",
+          "Поликонденсац зөвхөн C=C мономер шаардана",
+          "Полимержихэд ус ялгарна, поликонденсацад ялгарахгүй"
+        ],
+        "correct": 1,
+        "explain": "Ижил тал: Мономер → Полимер. Ялгаа: (1) Мономер (C=C vs хоёр –OH/–COOH/–NH₂), (2) Дайвар жижиг молекул (0 vs H₂O/HCl), (3) Найрлага (ижил vs өөр).",
+        "inlineTheory": {
+          "title": "Полимержих vs Поликонденсац",
+          "content": "• <b>Ижил:</b> Олон мономер → Макромолекул.<br>• <b>Полимержих:</b> C=C, <b>0</b> дайвар бодис.<br>• <b>Поликонденсац:</b> 2 функц. бүлэг, <b>H₂O/HCl</b> ялгарна."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв урвалын дараа үүссэн полимерийн масс анхны мономеруудын нийлбэр массаас БАГА байвал аль урвал явагдсан бэ?",
+            "opts": [
+              "Поликонденсац (ус ууршиж гарсан тул)",
+              "Полимержих"
+            ],
+            "correct": 0,
+            "explain": "Жижиг молекул салсан."
+          },
+          {
+            "q": "Зөвхөн ганц төрлийн мономер (ж: пропен) оролцож полимер болох нь ихэвчлэн аль урвал вэ?",
+            "opts": [
+              "Поликонденсац",
+              "Полимержих"
+            ],
+            "correct": 1,
+            "explain": "Гомополимержих."
+          },
+          {
+            "q": "Дайвар бүтээгдэхүүн гарахгүй байх нь «атомын хэмнэлт»-ийн хувьд ямар давуу талтай вэ?",
+            "opts": [
+              "0% хэмнэлт",
+              "100% атомын хэмнэлт — хаягдалгүй"
+            ],
+            "correct": 1,
+            "explain": "Бүх атом полимерт орно."
+          },
+          {
+            "q": "Поликонденсацаар үүсдэг байгалийн 2 полимер нэрлэнэ үү.",
+            "opts": [
+              "Полиэтилен ба PVC",
+              "Уураг ба Цардуул"
+            ],
+            "correct": 1,
+            "explain": "Биополимер."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "2. [10.6.3.2 • Сонгох] Хүнсний савны ёроолд дараах **гурвалжин тэмдэглэгээнүүд** байна. Тэдгээрийн зориулалт ба зөв хэрэглээг танина уу.",
+        "svg": "<svg viewBox=\"0 0 280 75\" class=\"w-72 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <polygon points=\"45,12 22,52 68,52\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n                  <text x=\"45\" y=\"46\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">1</text>\n                  <text x=\"45\" y=\"68\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"10\" font-weight=\"bold\">PET</text>\n                  <polygon points=\"140,12 117,52 163,52\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n                  <text x=\"140\" y=\"46\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">5</text>\n                  <text x=\"140\" y=\"68\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"10\" font-weight=\"bold\">PP</text>\n                  <polygon points=\"235,12 212,52 258,52\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2.5\"/>\n                  <text x=\"235\" y=\"46\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">3</text>\n                  <text x=\"235\" y=\"68\" text-anchor=\"middle\" fill=\"#fda4af\" font-size=\"10\" font-weight=\"bold\">PVC</text>\n                </svg>",
+        "options": [
+          "3 (PVC): Халуун цай хийх аяга;  5 (PP): Зөвхөн хоолой",
+          "1 (PET): Нэг удаагийн хүйтэн ус/ундаа;  5 (PP): Халуун хоол, богино долгионы зууханд аюулгүй;  3 (PVC): Барилгын хоолой/цонх (хүнсэнд хэрэглэхгүй!)",
+          "Бүгд адилхан, ямар ч ялгаагүй",
+          "1 (PET): Буцалсан ус хийж олон жил хэрэглэх"
+        ],
+        "correct": 1,
+        "explain": "Гурвалжин доторх тоо нь хуванцрын төрлийг заана: #1 PET (хүйтэн, 1 удаа), #5 PP (халуун хүнс, олон удаа аюулгүй), #3 PVC (хүнсний бус, хортой нэмэлттэй байж болно).",
+        "inlineTheory": {
+          "title": "Хуванцрын 7 кодын түлхүүр",
+          "content": "• <b>Аюулгүй хүнс:</b> 2 (HDPE), 4 (LDPE), <b>5 (PP — халуун!)</b>.<br>• <b>Нэг удаа/хүйтэн:</b> 1 (PET).<br>• <b>Хүнсэнд болгоомжил:</b> 3 (PVC), 6 (PS), 7 (бусад/PC)."
+        },
+        "remediation": [
+          {
+            "q": "Хүүхдийн хоолны сав эсвэл халуун шөл хийх контейнер авахдаа ямар тоог хайх ёстой вэ?",
+            "opts": [
+              "5 (PP)",
+              "3 (PVC)"
+            ],
+            "correct": 0,
+            "explain": "PP нь 160 °C тэсвэртэй, BPA-гүй."
+          },
+          {
+            "q": "Гурвалжин доторх 2 (HDPE) тэмдэглэгээтэй сав юунд ашиглагддаг вэ?",
+            "opts": [
+              "Хөөсөнцөр",
+              "Сүүний сав, шампунь, угаалгын бодисын хатуу сав"
+            ],
+            "correct": 1,
+            "explain": "Өндөр нягттай полиэтилен."
+          },
+          {
+            "q": "6 (PS) тэмдэглэгээтэй хөөсөнцөр хайрцагт халуун хуушуур эсвэл шөл хийж болох уу?",
+            "opts": [
+              "Маш сайн",
+              "Зохимжгүй (халуунд стирол ялгарна)"
+            ],
+            "correct": 1,
+            "explain": "Халуунд тогтворгүй."
+          },
+          {
+            "q": "Энэ 1–7 тэмдэглэгээний анхны гол зорилго нь юу байсан бэ?",
+            "opts": [
+              "Дахин боловсруулалтын үед хуванцрыг төрлөөр нь ялгах (Resin Identification Code)",
+              "Үнийг заах"
+            ],
+            "correct": 0,
+            "explain": "Ангилан ялгалт ба аюулгүй хэрэглээ."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "3. [10.6.3.1 • Сонгох] Мономер: **Бут-2-ен (`CH₃–CH=CH–CH₃`)** өгөгдөв. Үүнээс үүсэх полимерийн **бүтцийн нэгж** ба **байгууллын томьёо** аль нь вэ?",
+        "options": [
+          "–[C(CH₃)₂–CH₂]ₙ–",
+          "–[CH₂–CH₂–CH₂–CH₂]ₙ–",
+          "–[CH(CH₃)–CH(CH₃)]ₙ–",
+          "–[CH₂–CH(C₂H₅)]ₙ–"
+        ],
+        "correct": 2,
+        "explain": "Давхар холбоотой хоёр нүүрстөрөгчийн атом (–CH=CH–) нь тус бүр нэг –CH₃ бүлэгтэй тул полимержихэд –[CH(CH₃)–CH(CH₃)]ₙ– үүснэ! Харин –[CH₂–CH(C₂H₅)]ₙ– бол бут-1-ений полимер юм.",
+        "inlineTheory": {
+          "title": "Бут-1-ен vs Бут-2-ений полимер",
+          "content": "• Бут-1-ен (`CH₂=CH–C₂H₅`) → `–[CH₂–CH(C₂H₅)]ₙ–`<br>• Бут-2-ен (`CH₃–CH=CH–CH₃`) → `–[CH(CH₃)–CH(CH₃)]ₙ–`."
+        },
+        "remediation": [
+          {
+            "q": "Бут-1-ен ба Бут-2-ен хоёр ижилхэн C₄H₈ боловч үүсгэх полимерийн бүтэц нь ямар байх вэ?",
+            "opts": [
+              "Яг ижил",
+              "Ялгаатай (нэг нь этил салбартай, нөгөө нь 2 метил салбартай)"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбооны байрлалаас хамаарна."
+          },
+          {
+            "q": "2-метилпропен (`CH₂=C(CH₃)₂`)-ээс үүсэх полимерийн бүтцийн нэгж юу вэ?",
+            "opts": [
+              "–[CH(CH₃)–CH(CH₃)]ₙ–",
+              "–[CH₂–C(CH₃)₂]ₙ–"
+            ],
+            "correct": 1,
+            "explain": "Хоёр метил нэг C дээрээ."
+          },
+          {
+            "q": "Энэ бүх тохиолдолд полимерийн үндсэн гинжний давтагдах урт хэдэн C вэ?",
+            "opts": [
+              "4 C атом",
+              "2 C атом"
+            ],
+            "correct": 1,
+            "explain": "Давхар холбооны 2 C."
+          },
+          {
+            "q": "Бүтцийн нэгжийн хоёр талын холбооны зураасыг заавал хаалтны гадуур гаргаж бичих ёстой юу?",
+            "opts": [
+              "Тийм, гинж үргэлжлэхийг заана",
+              "Шаардлагагүй"
+            ],
+            "correct": 0,
+            "explain": "Химийн стандарт бичиглэл."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "4. [10.6.3.1 • Сонгох] Хоёр мономер өгөгдөв: **Этан-1,2-диол (`HO–CH₂–CH₂–OH`)** ба **Гександионы хүчил (`HOOC–(CH₂)₄–COOH`)**. Тэдгээрийн хооронд явагдах урвалаар үүсэх полимерийн томьёо ба дайвар бүтээгдэхүүн аль нь вэ?",
+        "options": [
+          "–[NH–CH₂–CH₂–NH–CO–(CH₂)₄–CO]ₙ–",
+          "–[O–CH₂–CH₂–O–CO–(CH₂)₄–CO]ₙ– + 2n H₂O (Полиэфир)",
+          "–[CH₂–CH₂–(CH₂)₄]ₙ–",
+          "–[O–CH₂–O]ₙ– + H₂"
+        ],
+        "correct": 1,
+        "explain": "Диолоос 2 H, дихүчлээс 2 OH салж 2n H₂O үүсгээд –CO–O– эфирийн холбоотой полиэфир үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Диол + Дихүчил",
+          "content": "n HO–R₁–OH + n HOOC–R₂–COOH → –[O–R₁–O–CO–R₂–CO]ₙ– + 2n H₂O."
+        },
+        "remediation": [
+          {
+            "q": "1 моль диол + 1 моль дихүчил гинжинд ороход хэдэн моль H₂O үүсэх вэ?",
+            "opts": [
+              "0 моль",
+              "~2 моль H₂O (2n H₂O)"
+            ],
+            "correct": 1,
+            "explain": "Хоёр үзүүр хоёулаа урвалд орно."
+          },
+          {
+            "q": "Үүссэн полимерт ямар функциональ холбоо үүссэн бэ?",
+            "opts": [
+              "–CO–O– (нийлмэл эфирийн холбоо)",
+              "–CO–NH–"
+            ],
+            "correct": 0,
+            "explain": "Спирт + Хүчил = Эфир."
+          },
+          {
+            "q": "Энэ урвал полимержих уу, поликонденсац уу?",
+            "opts": [
+              "Поликонденсац",
+              "Полимержих"
+            ],
+            "correct": 0,
+            "explain": "Ус ялгарсан."
+          },
+          {
+            "q": "Хэрэв диолын оронд диамин (H₂N–CH₂–CH₂–NH₂) авбал ямар полимер үүсэх байсан бэ?",
+            "opts": [
+              "Полиэтилен",
+              "Полиамид"
+            ],
+            "correct": 1,
+            "explain": "Амины бүлэгтэй тул."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "10.6.3.2",
+        "type": "match",
+        "text": "5. [10.6.3.2 • Харгалзуулах] Хуванцрын тэмдэглэгээний кодыг нэр болон зориулалттай нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "♳ 1 PET / PETE",
+            "right": "Ус, ундааны тунгалаг лонх (1 удаа хэрэглэнэ)"
+          },
+          {
+            "left": "♴ 2 HDPE",
+            "right": "Сүү, шампунийн хатуу сав (хүнсэнд аюулгүй)"
+          },
+          {
+            "left": "♷ 5 PP",
+            "right": "Тарагны сав, халуун хоолны контейнер (160 °C)"
+          },
+          {
+            "left": "♸ 6 PS",
+            "right": "Хөөсөнцөр хайрцаг, дулаалга (халуун хоолонд муу)"
+          }
+        ],
+        "explain": "Код 1–6-г таних нь өдөр тутмын эрүүл мэнд ба ангилан ялгалтад маш чухал.",
+        "inlineTheory": {
+          "title": "Хурдан санамж",
+          "content": "1=PET (ундах/ус) • 2=HDPE (сүү/шампунь) • 4=LDPE (уут) • 5=PP (халуун хүнс) • 6=PS (хөөс)."
+        },
+        "remediation": [
+          {
+            "q": "4 (LDPE) тэмдэглэгээ ихэвчлэн юун дээр байдаг вэ?",
+            "opts": [
+              "Цонхны рам",
+              "Зөөлөн гялгар уут, хүнсний ороох хальс"
+            ],
+            "correct": 1,
+            "explain": "Бага нягттай полиэтилен."
+          },
+          {
+            "q": "7 (OTHER / PC) тэмдэглэгээтэй зарим хуучин хатуу саванд BPA (бисфенол А) агуулагдаж болдог уу?",
+            "opts": [
+              "Тийм (поликарбонат), тиймээс «BPA-Free» бичигтэй эсвэл #5 PP сонгох нь дээр",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Эрүүл мэндийн зөвлөмж."
+          },
+          {
+            "q": "Тараг болон зайрмагны аягыг угаагаад цэцгийн сав болгох нь ямар ангилалд орох вэ?",
+            "opts": [
+              "Шатаах",
+              "Дахин ашиглах (Reuse)"
+            ],
+            "correct": 1,
+            "explain": "Хог хаягдал бууруулах."
+          },
+          {
+            "q": "Эдгээр кодууд бүгд термопластик уу?",
+            "opts": [
+              "Үгүй",
+              "1–6 бүгд термопластик тул дахин боловсруулах боломжтой"
+            ],
+            "correct": 1,
+            "explain": "Хайлуулж хэвлэнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "10.6.3.1",
+        "type": "fill",
+        "text": "6. [10.6.3.1 • Нөхөх] **Гександиамин (`H₂N–(CH₂)₆–NH₂`)** ба **Себацины хүчил (`HOOC–(CH₂)₈–COOH`)**-аас Найлон-6,10 үүсэх урвалыг нөхнө үү.",
+        "segments": [
+          "1) Үүсэх полимерийн бүтцийн нэгж: `–[NH–(CH₂)₆–NH–`",
+          {
+            "blankId": 0,
+            "options": [
+              "CO–(CH₂)₈–CO",
+              "O–(CH₂)₈–O",
+              "CH₂–(CH₂)₈–CH₂"
+            ],
+            "correct": "CO–(CH₂)₈–CO"
+          },
+          "`]ₙ–`<br>2) Ялгарах жижиг молекул: ",
+          {
+            "blankId": 1,
+            "options": [
+              "2n H₂O",
+              "2n H₂",
+              "байхгүй"
+            ],
+            "correct": "2n H₂O"
+          },
+          "<br>3) Холбооны төрөл: ",
+          {
+            "blankId": 2,
+            "options": [
+              "полиэфир",
+              "полиамид"
+            ],
+            "correct": "полиамид"
+          }
+        ],
+        "explain": "8 CH₂-тай дикарбон хүчил тул CO–(CH₂)₈–CO болно; 2n H₂O ялгарна; –CO–NH– тул полиамид (Найлон-6,10).",
+        "inlineTheory": {
+          "title": "Найлон-6,10",
+          "content": "6 C (диамин) + 10 C (дихүчил = CO + 8 CH₂ + CO) → Полиамид + 2n H₂O."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад HOOC–(CH₂)₈–COOH нь нийт 10 C атомтай вэ?",
+            "opts": [
+              "8 C",
+              "8 ширхэг CH₂ + 2 ширхэг COOH = 10 C"
+            ],
+            "correct": 1,
+            "explain": "Найлон-6,10 гэхийн учир!"
+          },
+          {
+            "q": "Хэрэв хүчлийн оронд хлорангидрид ClOC–(CH₂)₈–COCl авбал усны оронд юу ялгарах вэ?",
+            "opts": [
+              "H₂O",
+              "HCl (хлорустөрөгч)"
+            ],
+            "correct": 1,
+            "explain": "Лабораторид Найлон утас татах туршилт!"
+          },
+          {
+            "q": "Найлон-6,10 ба Найлон-6,6 хоёулаа полиамид мөн үү?",
+            "opts": [
+              "Тийм, хоёулаа –CO–NH– холбоотой",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Амидын анги."
+          },
+          {
+            "q": "Энэ урвалд полимержих урвал шиг C=C давхар холбоо задрах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, функциональ бүлгүүд (–NH₂ ба –COOH) урвалд орно"
+            ],
+            "correct": 1,
+            "explain": "Поликонденсац."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "7. [10.6.3.2 • Сонгох] Зарим ресторанд нэг удаагийн гялгар уут, хуванцар халбаганы оронд **эрдэнэ шишийн цардуул эсвэл PLA-аар хийсэн сав** хэрэглэх болсон. Үүний гол ашиг юу вэ?",
+        "options": [
+          "Төмрөөс хүнд",
+          "Огт шатахгүй",
+          "Биозадардаг (хөрсөнд бичил биетнээр задарч CO₂, H₂O болдог) ба сэргээгдэх ургамлаас гаргадаг",
+          "Хэзээ ч задрахгүй 1000 жил болно"
+        ],
+        "correct": 2,
+        "explain": "PLA (полилактийн хүчил) болон цардуулын биохуванцар нь микроорганизмаар задарч байгальд хуримтлагддаггүй.",
+        "inlineTheory": {
+          "title": "Биозадардаг полимер",
+          "content": "Эрдэнэ шиш → Сүүн хүчил → PLA (полиэфир) → Компост орчинд задарна ✅."
+        },
+        "remediation": [
+          {
+            "q": "«Оксо-задардаг» (жижиг үйрмэг болдог ч задардаггүй PE) ба «Био-задардаг» (бүрэн CO₂+H₂O болдог) хоёрын аль нь байгальд жинхэнэ ээлтэй вэ?",
+            "opts": [
+              "Оксо-задардаг",
+              "Био-задардаг (жижиг микропластик үлдээдэггүй)"
+            ],
+            "correct": 1,
+            "explain": "Микропластик аюултай!"
+          },
+          {
+            "q": "Микропластик (<5 мм хуванцар үртэс) яагаад аюултай вэ?",
+            "opts": [
+              "Далай, хөрс, загас ба хүний хоол хүнсэнд хуримтлагддаг тул",
+              "Хурдан уусдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Экологийн ноцтой асуудал."
+          },
+          {
+            "q": "PLA савыг энгийн PET (#1) лонхтой хольж дахин боловсруулж болох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, тусад нь компост (ялзмаг) болгох ёстой — холивол PET-ийг гэмтээнэ"
+            ],
+            "correct": 1,
+            "explain": "Ангилан ялгах чухал."
+          },
+          {
+            "q": "Биохуванцар ашигласан ч хамгийн сайн арга бол юу вэ?",
+            "opts": [
+              "Нэг удаагийн хэрэглээг багасгаж олон удаагийн даавуун тор, аяга хэрэглэх",
+              "Ихээр хаях"
+            ],
+            "correct": 0,
+            "explain": "Reduce = Эхний алхам."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "8. [10.6.3.1 • Сонгох] Мономер: **1,2-дихлорэтен (`CHCl=CHCl`)** полимержихэд үүсэх полимерийн бүтцийн нэгж аль нь вэ?",
+        "options": [
+          "–[CH₂–CHCl]ₙ–",
+          "–[CCl₂–CCl₂]ₙ–",
+          "–[CH₂–CCl₂]ₙ–",
+          "–[CHCl–CHCl]ₙ–"
+        ],
+        "correct": 3,
+        "explain": "Хоёр C тус бүр нэг H ба нэг Cl-тай тул –[CHCl–CHCl]ₙ– үүснэ. Харин CH₂=CCl₂-оос –[CH₂–CCl₂]ₙ– (PVDC) үүснэ.",
+        "inlineTheory": {
+          "title": "Атомуудын байрлалыг хадгалах",
+          "content": "Зүүн C дээрх бүлэг зүүн C-д, баруун C дээрх бүлэг баруун C-д үлдэнэ!"
+        },
+        "remediation": [
+          {
+            "q": "CH₂=CCl₂ мономероос үүсэх бүтцийн нэгж юу вэ?",
+            "opts": [
+              "–[CHCl–CHCl]ₙ–",
+              "–[CH₂–CCl₂]ₙ–"
+            ],
+            "correct": 1,
+            "explain": "Хоёр Cl нэг C дээр."
+          },
+          {
+            "q": "Энэ хоёр полимерийн аль нь PVC-тэй (–CH₂–CHCl–) яг ижилхэн 1 хлортой вэ?",
+            "opts": [
+              "Хоёулаа",
+              "Аль нь ч биш (хоёулаа нэгж бүрдээ 2 Cl-тай)"
+            ],
+            "correct": 1,
+            "explain": "PVC 1 Cl, эдгээр нь 2 Cl."
+          },
+          {
+            "q": "1,2-дихлорэтений полимержилтэд дайвар HCl ялгарах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, полимержих урвал тул"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн π-холбоо тасарна."
+          },
+          {
+            "q": "Бүтцийн нэгж –CHCl–CHCl–-ийн молийн масс (C=12, H=1, Cl=35.5) хэд вэ?",
+            "opts": [
+              "62.5 г/моль",
+              "97 г/моль"
+            ],
+            "correct": 1,
+            "explain": "24 + 2 + 71 = 97."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "9. [10.6.3.1 • Сонгох] Дараах 4 урвалаас АЛЬ нь **поликонденсацийн урвал** мөн бэ?",
+        "options": [
+          "n CH₂=CH–CH₃ → Полипропилен",
+          "n CH₂=CH₂ → Полиэтилен",
+          "n CF₂=CF₂ → Тефлон",
+          "n HOOC–C₆H₄–COOH + n HO–CH₂–CH₂–OH → Терилен + 2n H₂O"
+        ],
+        "correct": 3,
+        "explain": "Сүүлийн 3 нь бүгд C=C давхар холбоотой алкен/фторалкены полимержих урвал. Эхнийх нь дихүчил + диол → полиэфир + ус (поликонденсац).",
+        "inlineTheory": {
+          "title": "Шалгах 2 асуулт",
+          "content": "1) Мономер C=C-тэй юу? → Полимержих.<br>2) Жижиг молекул (H₂O/HCl) гарсан уу? → Поликонденсац."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв 100 г терилен үүсэх үед 18 г ус ялгарсан бол эхний мономеруудын нийт масс хэд байсан бэ?",
+            "opts": [
+              "82 г",
+              "118 г (100 + 18)"
+            ],
+            "correct": 1,
+            "explain": "Масс хадгалагдах хууль."
+          },
+          {
+            "q": "Полимержих урвалд үүссэн полимерийн масс ба мономерийн масс ямар байдаг вэ?",
+            "opts": [
+              "Өөр",
+              "Тэнцүү"
+            ],
+            "correct": 1,
+            "explain": "Дайвар бодис үгүй."
+          },
+          {
+            "q": "Полиамид ба Полиэфирийн аль нь урвалаас гадна амид холбоо үүсгэдэг вэ?",
+            "opts": [
+              "Полиэфир",
+              "Полиамид"
+            ],
+            "correct": 1,
+            "explain": "–CO–NH–."
+          },
+          {
+            "q": "Терилен ширхгийг мөн ямар нэрээр мэддэг вэ?",
+            "opts": [
+              "Капрон",
+              "Полиэстер (лавсан, PET)"
+            ],
+            "correct": 1,
+            "explain": "Дэлхий даяар полиэстер гэнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "10. [10.6.3.2 • Сонгох] Хүний эрүүл мэнд ба хүрээлэн буй орчинд **ХАМГИЙН АЮУЛТАЙ** буруу зуршил аль нь вэ?",
+        "options": [
+          "Хуванцар лонхыг цэвэрлээд дахин боловсруулах саванд хийх",
+          "PP (#5) саванд халуун хоол халаах",
+          "Гэрийн зуух болон ил задгай хогийн цэг дээр хуванцар (ялангуяа PVC, PS, дугуй) шатаах",
+          "Дэлгүүрт олон удаагийн даавуун тор авч явах"
+        ],
+        "correct": 2,
+        "explain": "Хуванцар (ялангуяа PVC) бага температурт ил шатахад хорт хавдар үүсгэгч ДИОКСИН, HCl, CO болон нарийн тоосонцор агаарт цацагдана!",
+        "inlineTheory": {
+          "title": "Хуванцар шатаахын аюул",
+          "content": "Ил гал/зуух (бага T) → <b>Диоксин + HCl + Хөө</b> (маш хортой!)."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад PVC шатахад диоксин гэх маш хортой бодис үүсдэг вэ?",
+            "opts": [
+              "Ус ихтэй тул",
+              "Хлор (Cl) ба нүүрстөрөгч хамт дутуу шатдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Хлор агуулсан диоксин."
+          },
+          {
+            "q": "Улаанбаатарт өвөл гэр хорооллын зууханд гялгар уут, хуучин дугуй түлэхийг яагаад хориглодог вэ?",
+            "opts": [
+              "Зуух хөргөдөг тул",
+              "Агаарыг хортой химийн хий ба PM2.5-аар бохирдуулдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Эрүүл мэндийн ноцтой эрсдэл."
+          },
+          {
+            "q": "Үйлдвэрийн тусгай хог шатаах станцад (1000+ °C, шүүлтүүртэй) эрчим хүч гаргах нь ил шатаахаас юугаараа ялгаатай вэ?",
+            "opts": [
+              "Ялгаагүй",
+              "Маш өндөр температурт диоксин бүрэн задарч, хийг шүүдэг"
+            ],
+            "correct": 1,
+            "explain": "Энэ нь «Эрчим хүч болгон сэргээх» (Recover) арга."
+          },
+          {
+            "q": "Гэхдээ эрчим хүч болгож шатаахаас өмнө ямар аргыг тэргүүнд тавих ёстой вэ?",
+            "opts": [
+              "Багасгах (Reduce) → Дахин ашиглах (Reuse) → Дахин боловсруулах (Recycle)",
+              "Шууд шатаах"
+            ],
+            "correct": 0,
+            "explain": "Хог хаягдлын шатлал."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "11. [10.6.3.1 • Сонгох] `HO–CH₂–CH₂–OH` ба `HOOC–CH₂–COOH` хоёроос үүссэн полиэфирийн **бүтцийн нэгж** аль нь вэ?",
+        "options": [
+          "–[CH₂–CH₂–CH₂]ₙ–",
+          "–[O–CH₂–CH₂–O–CO–CH₂–CO]ₙ–",
+          "–[NH–CH₂–CH₂–NH–CO–CH₂–CO]ₙ–",
+          "–[O–CH₂–O–CO–CO]ₙ–"
+        ],
+        "correct": 1,
+        "explain": "Диолоос 2 H, дихүчлээс 2 OH хасахад `–O–CH₂–CH₂–O–` ба `–CO–CH₂–CO–` нийлнэ.",
+        "inlineTheory": {
+          "title": "Эфирийн нэгж угсрах",
+          "content": "HO–[A]–OH + HOOC–[B]–COOH → –[O–A–O–CO–B–CO]ₙ–."
+        },
+        "remediation": [
+          {
+            "q": "Бүтцийн нэгжийн дунд байгаа `–O–CO–` эсвэл `–CO–O–` бүлгийг юу гэдэг вэ?",
+            "opts": [
+              "Амидын холбоо",
+              "Нийлмэл эфирийн холбоо"
+            ],
+            "correct": 1,
+            "explain": "Эфирийн гүүр."
+          },
+          {
+            "q": "Энэ урвалд 1 бүтцийн нэгж үүсэхэд хэдэн H₂O молекул ялгардаг вэ?",
+            "opts": [
+              "0 молекул",
+              "2 молекул H₂O"
+            ],
+            "correct": 1,
+            "explain": "Хоёр үзүүрээс ус гарна."
+          },
+          {
+            "q": "Хэрэв `HOOC–CH₂–COOH`-ийн оронд `HOOC–(CH₂)₂–COOH` авбал бүтцийн нэгжид юу өөрчлөгдөх вэ?",
+            "opts": [
+              "Юу ч өөрчлөгдөхгүй",
+              "–CO–(CH₂)₂–CO– болно"
+            ],
+            "correct": 1,
+            "explain": "CH₂-ийн тоо 2 болно."
+          },
+          {
+            "q": "Байгалийн өөх тос ба полиэфир хоёр ижил эфирийн холбоотой юу?",
+            "opts": [
+              "Тийм, хоёулаа –CO–O– холбоотой",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Эфирийн бүлэг."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "12. [10.6.3.2 • Сонгох] **7 (OTHER)** гэсэн хуванцрын тэмдэглэгээ ямар утгатай вэ?",
+        "options": [
+          "Хамгийн аюулгүй хүнсний сав гэсэн баталгаа",
+          "Зөвхөн цаасан сав",
+          "1–6 ангилалд ороогүй бусад бүх хуванцар (поликарбонат, нейлон, акрил, биохуванцар PLA гэх мэт) буюу олон давхаргат холимог сав",
+          "Дахин боловсруулах шаардлагагүй"
+        ],
+        "correct": 2,
+        "explain": "Код #7 нь бусад бүх полимер ба олон давхаргат савлагаа тул дахин боловсруулахад хамгийн хэцүү ангилал юм.",
+        "inlineTheory": {
+          "title": "Код #7 (OTHER)",
+          "content": "Поликарбонат (PC), PLA, олон давхаргат уут (чипс, тетрапак) орно."
+        },
+        "remediation": [
+          {
+            "q": "Чипсний гялгар уут (дотор нь мөнгөлөг хөнгөнцагаан + гадна нь PP/PE давхаргатай) яагаад дахин боловсруулахад хэцүү байдаг вэ?",
+            "opts": [
+              "Хэт хүнд тул",
+              "Ялгаатай материалууд наагдсан тул салгаж хайлуулах боломжгүй"
+            ],
+            "correct": 1,
+            "explain": "Олон давхаргат холимог."
+          },
+          {
+            "q": "Хэрэв #7 доор «PLA» гэж бичсэн байвал тэр ямар хуванцар вэ?",
+            "opts": [
+              "Биозадардаг ургамлын гаралтай хуванцар",
+              "PVC"
+            ],
+            "correct": 0,
+            "explain": "Тусад нь компост хийнэ."
+          },
+          {
+            "q": "Дахин боловсруулахад хамгийн өндөр эрэлттэй, амархан 2 хуванцар аль нь вэ?",
+            "opts": [
+              "3 (PVC) ба 7 (OTHER)",
+              "1 (PET) ба 2 (HDPE) (+ 5 PP)"
+            ],
+            "correct": 1,
+            "explain": "Ундааны сав ба сүүний сав."
+          },
+          {
+            "q": "Спортын усны сав авахдаа «BPA-Free» гэж бичсэнийг сонгох нь юунаас хамгаалах вэ?",
+            "opts": [
+              "Поликарбонатаас ялгарч болох дааварт нөлөөлөгч Бисфенол-А бодисоос",
+              "Ус гоожихоос"
+            ],
+            "correct": 0,
+            "explain": "Эрүүл мэндийн аюулгүй байдал."
+          }
+        ]
+      },
+      {
+        "id": "III_13",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "13. [10.6.3.1 • Сонгох] `n CH₂=CH(C₂H₅) → ?` (Бут-1-ен полимержих) урвалын бүтээгдэхүүн ба нэршил аль нь вэ?",
+        "options": [
+          "–[CH₂–CH₂–CH₂–CH₂]ₙ–",
+          "–[CH₂–CH(C₂H₅)]ₙ– + n H₂O",
+          "–[CH₂–CH(C₂H₅)]ₙ– (Полибут-1-ен)",
+          "–[CH(C₂H₅)–CH(C₂H₅)]ₙ–"
+        ],
+        "correct": 2,
+        "explain": "Давхар холбоотой 2 C үндсэн гинжинд орж, –C₂H₅ (этил) салбар хэвээр үлдэнэ.",
+        "inlineTheory": {
+          "title": "Салбартай алкены полимержилт",
+          "content": "CH₂=CH–R → –[CH₂–CH(R)]ₙ–."
+        },
+        "remediation": [
+          {
+            "q": "Полибут-1-ений молийн масс 56 000 г/моль бол n хэд вэ? (M(C₄H₈) = 56)",
+            "opts": [
+              "n = 100",
+              "n = 1000"
+            ],
+            "correct": 1,
+            "explain": "56 000 / 56 = 1000."
+          },
+          {
+            "q": "Полибут-1-ен ба Полиэтилен хоёрын аль нь илүү урт хажуугийн салбартай вэ?",
+            "opts": [
+              "Полибут-1-ен (–C₂H₅ салбартай)",
+              "Полиэтилен"
+            ],
+            "correct": 0,
+            "explain": "Полиэтилен H-тэй."
+          },
+          {
+            "q": "Бут-1-ен полимержихэд H₂ ялгарах уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй"
+            ],
+            "correct": 1,
+            "explain": "Полимержих урвал."
+          },
+          {
+            "q": "Мономерт байсан давхар холбоо полимерт үлдэх үү?",
+            "opts": [
+              "Үлдэнэ",
+              "Үгүй, дан холбоо болно"
+            ],
+            "correct": 1,
+            "explain": "π-холбоо тасарна."
+          }
+        ]
+      },
+      {
+        "id": "III_14",
+        "criterion": "10.6.3.1",
+        "type": "fill",
+        "text": "14. [10.6.3.1 • Нөхөх] Полимержих ба Поликонденсацийн харьцуулалтыг нөхнө үү.",
+        "segments": [
+          "1) Хоёр урвал хоёулаа олон ",
+          {
+            "blankId": 0,
+            "options": [
+              "давс",
+              "мономер",
+              "металл"
+            ],
+            "correct": "мономер"
+          },
+          "-оос макромолекул үүсгэдэг нь ижил тал.<br>2) Полимержих урвалд ",
+          {
+            "blankId": 1,
+            "options": [
+              "зөвхөн полимер",
+              "полимер + H₂O"
+            ],
+            "correct": "зөвхөн полимер"
+          },
+          " үүсдэг бол поликонденсацад ",
+          {
+            "blankId": 2,
+            "options": [
+              "хүчилтөрөгч",
+              "жижиг молекул (H₂O/HCl)"
+            ],
+            "correct": "жижиг молекул (H₂O/HCl)"
+          },
+          " зэрэгцэн ялгардаг."
+        ],
+        "explain": "Ижил ба ялгаатай талуудын цэгцтэй хураангуй.",
+        "inlineTheory": {
+          "title": "Харьцуулах дүрэм",
+          "content": "Ижил: Мономер → Полимер • Ялгаа: Дайвар жижиг молекул."
+        },
+        "remediation": [
+          {
+            "q": "Полистирол аль урвалаар үүсэх вэ?",
+            "opts": [
+              "Полимержих",
+              "Поликонденсац"
+            ],
+            "correct": 0,
+            "explain": "Стирол C=C-тэй."
+          },
+          {
+            "q": "Терилен аль урвалаар үүсэх вэ?",
+            "opts": [
+              "Полимержих",
+              "Поликонденсац"
+            ],
+            "correct": 1,
+            "explain": "H₂O ялгарна."
+          },
+          {
+            "q": "Полимержих урвалын мономер ямар холбоо заавал агуулдаг вэ?",
+            "opts": [
+              "Давхар эсвэл гурвалсан ханаагүй холбоо (C=C)",
+              "Зөвхөн дан холбоо"
+            ],
+            "correct": 0,
+            "explain": "π-холбоо тасарч залгана."
+          },
+          {
+            "q": "Поликонденсацийн мономер дор хаяж хэдэн функциональ бүлэгтэй байх ёстой вэ?",
+            "opts": [
+              "0",
+              "2 ба түүнээс дээш (ж: диол, дихүчил)"
+            ],
+            "correct": 1,
+            "explain": "Хоёр тийшээ ургахын тулд."
+          }
+        ]
+      },
+      {
+        "id": "III_15",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "15. [10.6.3.2 • Сонгох] Дэлгүүрээс хүнс авахдаа **нимгэн гялгар уутыг (LDPE)** зохистой хэрэглэх хамгийн зөв хандлага аль нь вэ?",
+        "options": [
+          "Хэрэглэсний дараа зууханд шатаах",
+          "Газар булж орхих",
+          "Өдөр бүр шинэ уут авч гудамжинд хаях",
+          "Нэг удаагийн уутыг аль болох татгалзаж олон удаагийн даавуун тор хэрэглэх; авсан цэвэр уутаа олон удаа давтан ашиглаад эцэст нь дахин боловсруулах цэгт тушаах"
+        ],
+        "correct": 3,
+        "explain": "Зохистой хэрэглээ: Багасгах (Reduce) → Дахин ашиглах (Reuse) → Дахин боловсруулах (Recycle).",
+        "inlineTheory": {
+          "title": "3R зарчим",
+          "content": "Reduce (Татгалзах/багасгах) → Reuse (Давтан хэрэглэх) → Recycle (Боловсруулах)."
+        },
+        "remediation": [
+          {
+            "q": "1 ширхэг даавуун тор жилд хэдэн зуун гялгар уутыг орлож чадах вэ?",
+            "opts": [
+              "1 уут",
+              "200–500 уутыг орлоно"
+            ],
+            "correct": 1,
+            "explain": "Багасгах хүч."
+          },
+          {
+            "q": "Хэрэв даавуун тор мартсан бол гялгар уутаа яах нь зөв бэ?",
+            "opts": [
+              "Шууд хаях",
+              "Цэвэрхэн эвхэж дараагийн удаа дахин ашиглах"
+            ],
+            "correct": 1,
+            "explain": "Reuse."
+          },
+          {
+            "q": "Хуванцар хогийг гол горхи, гудамжинд хаявал яах вэ?",
+            "opts": [
+              "Бордоо болно",
+              "Ус, хөрс бохирдуулж, мал амьтан идэж үхэх аюултай"
+            ],
+            "correct": 1,
+            "explain": "Задрахгүй тул аюултай."
+          },
+          {
+            "q": "Монголд хуванцар лонх (PET) дахин боловсруулах үйлдвэрүүд байдаг уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, буталж түүхий эд эсвэл сав, утас хийдэг үйлдвэрүүд бий"
+            ],
+            "correct": 1,
+            "explain": "Ангилж тушаах нь чухал."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Танил бус полимер, Арга таамаглах & Дахин боловсруулалт",
+    "title": "IV түвшин: Танил бус полимер/мономер хөрвүүлэх, Гарган авах аргыг таамаглах ба Хог хаягдлын менежмент",
+    "criteria": "Шалгуур (10.6.3.1-IV & 10.6.3.2-IV): Танил бус полимерийн бүтцээс мономер/нэгж, мономероос полимер бичих; бүтцээс гарган авах аргыг урьдчилан хэлэх; дахин боловсруулах, хог хаягдал бууруулах зөв арга замыг сонгох.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "1. [10.6.3.1 • Сонгох] Танд танил бус дараах полимерийн бүтэц өгөгдөв: **`–[NH–CH(CH₃)–CO–NH–CH₂–CO]ₙ–`**. Энэ полимерийн **мономерууд** ба **гарган авах арга**-ыг урьдчилан хэлнэ үү.",
+        "options": [
+          "Мономерууд: H₂N–CH(CH₃)–COOH (аланин) ба H₂N–CH₂–COOH (глицин);  Арга: Поликонденсацийн урвал (H₂O ялгаруулж амид холбоо үүсгэнэ)",
+          "Мономер: CH₂=CH–CH₃;  Арга: Полимержих",
+          "Мономерууд: HO–CH₂–OH ба CO₂;  Арга: Крекинг",
+          "Мономер: Этен;  Арга: Дегидратаци"
+        ],
+        "correct": 0,
+        "explain": "Гинжин дээр хоёр –CO–NH– амид холбоо байна! Амид холбоо бүрийн C–N хоорондуур таслаад C дээр –OH, N дээр –H нэмбэл хоёр аминхүчил (аланин ба глицин) гарна. Иймд арга нь заавал ПОЛИКОНДЕНСАЦ!",
+        "inlineTheory": {
+          "title": "Танил бус полимер шинжлэх 3 алхам",
+          "content": "1) –CO–NH– эсвэл –CO–O– байгаа эсэхийг хар → байвал <b>Поликонденсац</b>.<br>2) Тэр холбоог тасалж H₂O нэм (+OH, +H) → Мономер гарна!"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв танил бус полимерийн гинжинд зөвхөн –C–C– дан холбоо байвал ямар аргаар гарган авсан бэ?",
+            "opts": [
+              "Полимержих урвалаар",
+              "Поликонденсацаар"
+            ],
+            "correct": 0,
+            "explain": "Үндсэн гинжинд O, N байхгүй бол полимержих!"
+          },
+          {
+            "q": "Полиамидын –CO–NH– холбоог таслахад аль талд нь –OH, аль талд нь –H очих вэ?",
+            "opts": [
+              "–CO дээр –OH (–COOH болно), –NH дээр –H (–NH₂ болно)",
+              "–CO дээр –H"
+            ],
+            "correct": 0,
+            "explain": "Усны H₂O-ийн OH ба H."
+          },
+          {
+            "q": "Яагаад энэ полимер (аланин + глицин) нь байгальд биозадардаг байх магадлалтай вэ?",
+            "opts": [
+              "Байгалийн аминхүчлүүдээс тогтсон пептид холбоотой тул",
+              "C–F холбоотой тул"
+            ],
+            "correct": 0,
+            "explain": "Уургийн бүтэцтэй төстэй."
+          },
+          {
+            "q": "1 нэгж `–NH–CH(CH₃)–CO–NH–CH₂–CO–` үүсэхэд хэдэн H₂O ялгарсан бэ?",
+            "opts": [
+              "0 H₂O",
+              "2 H₂O (хоёр амид холбоо үүссэн тул)"
+            ],
+            "correct": 1,
+            "explain": "Хоёр мономер → 2n H₂O."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "2. [10.6.3.1 • Сонгох] Танил бус полимер: **`–[CH₂–C(Cl)=CH–CH₂]ₙ–`** (Неопрен — усны хувцасны синтетик резин). Түүний **мономер** ба **гарган авах урвал** аль нь вэ?",
+        "options": [
+          "Мономер: HO–CH₂–CH₂–OH;  Арга: Эфиржилт",
+          "Мономер: CH₃–CHCl–CH₂–CH₃;  Арга: Поликонденсац",
+          "Мономер: CH₂=CHCl;  Арга: Полимержих",
+          "Мономер: CH₂=C(Cl)–CH=CH₂ (2-хлорбута-1,3-диен);  Арга: Полимержих урвал"
+        ],
+        "correct": 3,
+        "explain": "Гинжин дотор 4 C-тэй хэсгийн дунд C=C үлдсэн байна (диен полимержилт)! Хоёр талын гадаад холбоог дотогш эвхэж, дундах давхар холбоог 2 зах руу нь шилжүүлбэл CH₂=C(Cl)–CH=CH₂ (хлоропрен) мономер гарна. Дайвар бодис үгүй тул полимержих урвал.",
+        "inlineTheory": {
+          "title": "Диений полимержилт (Каучук)",
+          "content": "n CH₂=C(X)–CH=CH₂ → –[CH₂–C(X)=CH–CH₂]ₙ– (4 C-ийн дунд давхар холбоо үлдэнэ!)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв Cl-ийн оронд –CH₃ байвал `–[CH₂–C(CH₃)=CH–CH₂]ₙ–` нь байгалийн каучук болно. Түүний мономер юу вэ?",
+            "opts": [
+              "Этен",
+              "CH₂=C(CH₃)–CH=CH₂ (изопрен / 2-метилбута-1,3-диен)"
+            ],
+            "correct": 1,
+            "explain": "Изопрен = байгалийн каучукийн мономер."
+          },
+          {
+            "q": "Яагаад неопрен (–[CH₂–CCl=CH–CH₂]ₙ–) бромын устай урвалд орж чадах вэ?",
+            "opts": [
+              "Хлортой тул",
+              "Гинжиндээ C=C давхар холбоотой хэвээр байгаа тул"
+            ],
+            "correct": 1,
+            "explain": "Ханаагүй полимер!"
+          },
+          {
+            "q": "Неопрен үүсэх урвалд HCl эсвэл H₂O ялгарах уу?",
+            "opts": [
+              "Үгүй, бүх атом үлдэх тул полимержих урвал",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "100% нэмэгдэх полимержилт."
+          },
+          {
+            "q": "Яагаад усны хувцас (wetsuit) ба резин бээлийг полиэтиленээр биш неопренээр хийдэг вэ?",
+            "opts": [
+              "Хатуу тул",
+              "Маш уян хатан (эластомер), ус/тосонд тэсвэртэй, дулаан сайн хадгалдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Синтетик резин."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "3. [10.6.3.1 • Сонгох] Танд танил бус мономер өгөгдөв: **Сүүн хүчил (`CH₃–CH(OH)–COOH`)**. Үүнээс үүсэх полимерийн (PLA) **бүтцийн нэгж** ба **гарган авах арга** аль нь вэ?",
+        "options": [
+          "–[O–CH₂–CH₂–CO]ₙ–;  Поликонденсац",
+          "–[CH₂–CH(COOH)]ₙ–;  Полимержих",
+          "–[NH–CH(CH₃)–CO]ₙ–;  Полиамид",
+          "–[O–CH(CH₃)–CO]ₙ– + n H₂O;  Поликонденсац (Полиэфир)"
+        ],
+        "correct": 3,
+        "explain": "Сүүн хүчил нь C=C давхар холбоогүй, харин нэг үзүүрт –OH, нөгөөд –COOH бүлэгтэй тул хоорондоо поликонденсацад орж ус ялгаруулан –[O–CH(CH₃)–CO]ₙ– (полиэфир PLA) үүсгэнэ!",
+        "inlineTheory": {
+          "title": "Мономероос арга таамаглах",
+          "content": "C=C байхгүй, –OH + –COOH байна ⇒ <b>Поликонденсац (Полиэфир)</b>!"
+        },
+        "remediation": [
+          {
+            "q": "Яагаад сүүн хүчлээс полимержих урвалаар полимер үүсэх боломжгүй вэ?",
+            "opts": [
+              "Молекулд C=C давхар холбоо байхгүй тул",
+              "Хэт хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн функциональ бүлгээр конденсац хийнэ."
+          },
+          {
+            "q": "PLA (полилактийн хүчил) нь ямар холбоотой вэ?",
+            "opts": [
+              "–CO–NH–",
+              "–CO–O– (нийлмэл эфирийн холбоо)"
+            ],
+            "correct": 1,
+            "explain": "Спирт + Хүчил → Эфир."
+          },
+          {
+            "q": "PLA-г ихэвчлэн юунаас гарган авдаг ба давуу тал нь юу вэ?",
+            "opts": [
+              "Нефтээс",
+              "Эрдэнэ шиш/чихрийн нишингээс ферментациар сүүн хүчил гаргаж авдаг, биозадардаг"
+            ],
+            "correct": 1,
+            "explain": "3D принтерийн утас ба био-аяга."
+          },
+          {
+            "q": "Сүүн хүчил дэх –CH₃ бүлэг полимерийн хаана үлдэх вэ?",
+            "opts": [
+              "Устай хамт сална",
+              "Нүүрстөрөгчийн хажуугийн салбар хэлбэрээр –CH(CH₃)–"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн –OH-ийн H ба –COOH-ийн OH сална."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "4. [10.6.3.2 • Сонгох] Хуванцрын хог хаягдлыг бууруулах **2 өөр дахин боловсруулах аргыг** харьцуулъя: **(А) Механик дахин боловсруулалт** (угаах → жижиглэх → хайлуулах) ба **(Б) Химийн (түүхий эдийн) дахин боловсруулалт** (пиролиз эсвэл гидролизоор мономер болгох). Зөв үнэлгээ аль нь вэ?",
+        "options": [
+          "(А) нь бага энерги зарцуулдаг хямд арга ч хэдэн удаа хайлуулахад полимерийн чанар мууддаг;  (Б) нь бохир/холимог хуванцрыг цэвэр мономер эсвэл түлш болгон буцаадаг ч их энерги ба зардал шаардана",
+          "Аль нь ч боломжгүй",
+          "(А) нь хуванцрыг мономер болгож задалдаг",
+          "(Б) нь зөвхөн угааж буталдаг"
+        ],
+        "correct": 0,
+        "explain": "Механик боловсруулалт (PET → флис) хямд, гэхдээ 3–4 мөчлөгийн дараа гинж богиносдог (downcycling). Химийн боловсруулалт (жишээ нь PET-ийг мономер болгох эсвэл PE-ийг пиролизоор тос/хий болгох) анхны цэвэр чанарыг сэргээнэ.",
+        "inlineTheory": {
+          "title": "Механик vs Химийн боловсруулалт",
+          "content": "• <b>Механик:</b> Хайлуулах (хямд, энерги бага ✅ | чанар буурна ❌).<br>• <b>Химийн:</b> Деполимержилт/пиролиз (анхны цэвэр мономер ✅ | энерги их ❌)."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад механик дахин боловсруулалтын үед полимерийн гинж аажмаар богиносдог вэ?",
+            "opts": [
+              "Хайлуулах халуунд зарим C–C холбоо тасарч бохирдол ордог тул",
+              "Атомууд алга болдог тул"
+            ],
+            "correct": 0,
+            "explain": "Термо-механик задрал."
+          },
+          {
+            "q": "Аль төрлийн полимерийг (полиэфир/полиамид vs полиэтилен) гидролизоор буцааж мономер болгох химийн боловсруулалт хийхэд илүү хялбар вэ?",
+            "opts": [
+              "Полиэтилен",
+              "Полиэфир (PET) ба Полиамид (Найлон) — –CO–O– ба –CO–NH– холбоо нь амархан тасардаг"
+            ],
+            "correct": 1,
+            "explain": "Конденсацын полимер буцаж задарна."
+          },
+          {
+            "q": "Термореактив хуванцрыг механик аргаар хайлуулж дахин хэвлэж болох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, хайлдаггүй тул (зөвхөн нунтаглаж дүүргэгч болгох эсвэл пиролиз хийнэ)"
+            ],
+            "correct": 1,
+            "explain": "3D сүлжээ хайлахгүй."
+          },
+          {
+            "q": "Дахин боловсруулах үйлдвэрийн өмнө хэрэглэгч бидний хийх хамгийн чухал алхам юу вэ?",
+            "opts": [
+              "Хоолны үлдэгдэлгүй цэвэрлээд хуванцрыг цаас/шил/органик хогноос тусад нь ангилах",
+              "Бүгдийг хольж шидэх"
+            ],
+            "correct": 0,
+            "explain": "Ангилан ялгалт = амжилтын 80%."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "5. [10.6.3.1 • Сонгох] Зураг дээрх **танил бус полимерийн бүтцээс** түүний **мономерууд** ба **үүсэх урвалын төрлийг** тодорхойлно уу.",
+        "svg": "<svg viewBox=\"0 0 280 80\" class=\"w-72 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"14\" y=\"45\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"bold\">–[O–CH₂–CH₂–CH₂–O–CO–CO]ₙ–</text>\n                  <text x=\"140\" y=\"68\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"9.5\">Полиэфирийн бүтцийн нэгж</text>\n                </svg>",
+        "options": [
+          "Мономер: Пропан;  Арга: Крекинг",
+          "Мономерууд: HO–CH₂–CH₂–CH₂–OH (пропан-1,3-диол) ба HOOC–COOH (оксалийн/этандионы хүчил);  Арга: Поликонденсац",
+          "Мономер: CH₂=CH–CH₂–OH;  Арга: Полимержих",
+          "Мономерууд: H₂N–(CH₂)₃–NH₂ ба HOOC–COOH;  Арга: Полиамид"
+        ],
+        "correct": 1,
+        "explain": "–O–CO– эфирийн холбоогоор таславал: зүүн хэсэг нь HO–CH₂–CH₂–CH₂–OH (3 C-тэй диол), баруун хэсэг нь HOOC–COOH (2 C-тэй дикарбон хүчил) болно. Арга нь поликонденсац.",
+        "inlineTheory": {
+          "title": "Эфир таслах",
+          "content": "–O–[R₁]–O– | –CO–[R₂]–CO– ⇒ HO–R₁–OH + HOOC–R₂–COOH."
+        },
+        "remediation": [
+          {
+            "q": "HOOC–COOH гэдэг дикарбон хүчилд дундаа ямар ч CH₂ бүлэг байхгүй — нийт хэдэн C-тэй вэ?",
+            "opts": [
+              "2 C (этандионы / хурган чихний хүчил)",
+              "4 C"
+            ],
+            "correct": 0,
+            "explain": "HOOC + COOH = 2 C."
+          },
+          {
+            "q": "HO–CH₂–CH₂–CH₂–OH-ийн ИЮПАК нэр юу вэ?",
+            "opts": [
+              "Пропанол",
+              "Пропан-1,3-диол"
+            ],
+            "correct": 1,
+            "explain": "1 ба 3-р C дээр –OH."
+          },
+          {
+            "q": "Энэ урвалд 1 моль нэгж үүсэхэд хэдэн моль H₂O ялгарах вэ?",
+            "opts": [
+              "2 моль H₂O",
+              "1 моль H₂O"
+            ],
+            "correct": 0,
+            "explain": "2 эфирийн холбоо тул 2 H₂O."
+          },
+          {
+            "q": "Энэ полимер ямар ангид хамаарах вэ?",
+            "opts": [
+              "Полиамид",
+              "Полиэфир"
+            ],
+            "correct": 1,
+            "explain": "–CO–O– холбоотой."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "6. [10.6.3.1 • Сонгох] Мономер: **Метакрилын хүчил (`CH₂=C(CH₃)–COOH`)** өгөгдөв. Хэрэв үүнийг санаачлан **C=C давхар холбоогоор нь полимержүүлбэл** үүсэх полимерийн бүтцийн нэгж аль нь вэ?",
+        "options": [
+          "–[O–CH₂–C(CH₃)–CO]ₙ–",
+          "–[CH(CH₃)–CH(COOH)]ₙ–",
+          "–[CH₂–CH(COOH)]ₙ–",
+          "–[CH₂–C(CH₃)(COOH)]ₙ–"
+        ],
+        "correct": 3,
+        "explain": "Мономерт C=C давхар холбоо байгаа тул полимержих урвал явагдаж, CH₃ болон COOH бүлгүүд хоёулаа 2-р C дээр салбар хэлбэрээр үлдэнэ!",
+        "inlineTheory": {
+          "title": "Карбоксил бүлэгтэй полимержих",
+          "content": "C=C байгаа үед –COOH урвалд орохгүйгээр хажуугийн бүлэг болж үлдэж чадна (усанд сайн шингэдэг гидрогель!)."
+        },
+        "remediation": [
+          {
+            "q": "Полиметакрилын хүчил нь –COOH бүлэг олонтой тул устай яаж харилцан үйлчлэх вэ?",
+            "opts": [
+              "Уснаас зугтана",
+              "Устай устөрөгчийн холбоо үүсгэж ус сайн шингээнэ (живхний гель, контакт линз)"
+            ],
+            "correct": 1,
+            "explain": "Супер шингээгч полимер!"
+          },
+          {
+            "q": "Хэрэв CH₂=CH–COOH (акрилын хүчил) полимержвэл бүтцийн нэгж юу болох вэ?",
+            "opts": [
+              "–[CH₂–CH(COOH)]ₙ–",
+              "–[CH₂–C(CH₃)(COOH)]ₙ–"
+            ],
+            "correct": 0,
+            "explain": "Метил байхгүй."
+          },
+          {
+            "q": "Энэ урвалд H₂O ялгарах уу?",
+            "opts": [
+              "Үгүй, C=C нэмэгдэх полимержилт",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Дайвар бодис үгүй."
+          },
+          {
+            "q": "Энэ полимерийг NaOH-аар саармагжуулбал сөрөг цэнэгтэй COO⁻ ионууд үүсэж усыг хэдэн зуу дахин их шингээх вэ?",
+            "opts": [
+              "Үгүй",
+              "Тийм (хүүхдийн живхний натрийн полиакрилат!)"
+            ],
+            "correct": 1,
+            "explain": "Өдөр тутмын гайхалтай хэрэглээ."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "7. [10.6.3.2 • Сонгох] Хотын захиргаа **хуванцар хог хаягдлыг бууруулах** 4 бодлого хэлэлцэж байна. Аль нь **хог хаягдлын шатлалын (Waste Hierarchy)** дагуу ХАМГИЙН ҮР ДҮНТЭЙ дараалал вэ?",
+        "options": [
+          "1) Бүгдийг газар булах → 2) Ил задгай шатаах",
+          "1) Нэг удаагийн хуванцар уут/соруул хориглох (Reduce) → 2) Буцаадаг шил/олон удаагийн сав нэвтрүүлэх (Reuse) → 3) Ангилан ялгаж дахин боловсруулах (Recycle) → 4) Үлдсэнийг эрчим хүч болгох (Recover)",
+          "1) Зөвхөн хогийн савыг томсгох",
+          "1) Ил шатаах → 2) Дахин боловсруулах"
+        ],
+        "correct": 1,
+        "explain": "Хог үүсгэхгүй байх (Reduce) нь хамгийн хямд бөгөөд үр дүнтэй! Дараа нь дахин ашиглах, дахин боловсруулах, эрчим хүч авах, хамгийн сүүлд булшлах орно.",
+        "inlineTheory": {
+          "title": "Хог хаягдлын пирамид",
+          "content": "1. Reduce (Хамгийн сайн) → 2. Reuse → 3. Recycle → 4. Recover → 5. Landfill (Хамгийн муу)."
+        },
+        "remediation": [
+          {
+            "q": "Хүнсний дэлгүүрт нимгэн гялгар уутыг төлбөртэй болгоход хэрэглээ хэдэн хувиар буурдаг вэ?",
+            "opts": [
+              "Өсдөг",
+              "~70–90% огцом буурдаг (хүмүүс даавуун тор авч явдаг)"
+            ],
+            "correct": 1,
+            "explain": "Дэлхийн олон орны амжилттай туршлага."
+          },
+          {
+            "q": "Яагаад «булшлах» (Landfill) нь хамгийн муу арга вэ?",
+            "opts": [
+              "Үнэт түүхий эд алдагдаж, газар эзэлж, хөрс ус микропластикаар бохирдоно",
+              "Хэт ашигтай тул"
+            ],
+            "correct": 0,
+            "explain": "Байгальд 500 жил үлдэнэ."
+          },
+          {
+            "q": "Сургууль дээр хуванцар лонх тушаадаг машин (RVM) эсвэл 3 өнгийн сав тавих нь аль шат вэ?",
+            "opts": [
+              "Дахин боловсруулах (Recycle) ангилан ялгалт",
+              "Шатаах"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр түүхий эд цуглуулах."
+          },
+          {
+            "q": "Ундааны шилэн лонхыг угаагаад дахин дүүргэх (Deposit-return) нь аль шат вэ?",
+            "opts": [
+              "Дахин ашиглах (Reuse)",
+              "Булшлах"
+            ],
+            "correct": 0,
+            "explain": "Хайлуулах шаардлагагүй тул энерги хэмнэнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "10.6.3.1",
+        "type": "match",
+        "text": "8. [10.6.3.1 • Харгалзуулах] Танил бус 4 полимерийн бүтцийг хараад **гарган авах аргыг** урьдчилан хэлнэ үү.",
+        "pairs": [
+          {
+            "left": "–[CH₂–CH(OCOCH₃)]ₙ– (Поливинилацетат / PVA цавуу)",
+            "right": "Полимержих (үндсэн гинж зөвхөн C–C)"
+          },
+          {
+            "left": "–[NH–C₆H₄–CO]ₙ– (Арамид)",
+            "right": "Поликонденсац (амид холбоо –CO–NH–)"
+          },
+          {
+            "left": "–[O–CH(CH₃)–CO]ₙ– (PLA биохуванцар)",
+            "right": "Поликонденсац (эфир холбоо –CO–O–)"
+          },
+          {
+            "left": "–[CH₂–C(CH₃)(CN)]ₙ– (Супер цавууны полимер)",
+            "right": "Полимержих (үндсэн гинж зөвхөн C–C)"
+          }
+        ],
+        "explain": "Маш энгийн шалгуур: Хэрэв үндсэн гинж (шугаман нуруу) дотор зөвхөн C–C байвал ПОЛИМЕРЖИХ; хэрэв нуруунд нь O эсвэл N (–CO–O–, –CO–NH–) орсон бол ПОЛИКОНДЕНСАЦ!",
+        "inlineTheory": {
+          "title": "Нурууны атом (Backbone) шалгуур",
+          "content": "• Зөвхөн C–C нуруу → <b>Полимержих</b>.<br>• Нуруунд O эсвэл N орсон (–COO–, –CONH–) → <b>Поликонденсац</b>."
+        },
+        "remediation": [
+          {
+            "q": "Поливинилацетат (цагаан цавуу)-ын бүтцийн нэгжид –OCOCH₃ эфир хажуугийн салбарт байна. Тэгвэл яагаад полимержих гэдэг вэ?",
+            "opts": [
+              "Эфирийн бүлэг нуруунд биш хажуугийн салбарт байгаа, нуруу нь зөвхөн –CH₂–CH– тул",
+              "Ус ялгарсан тул"
+            ],
+            "correct": 0,
+            "explain": "Маш чухал ялгаа! Мономер нь CH₂=CH–OCOCH₃."
+          },
+          {
+            "q": "Супер цавуу (цианоакрилат)-ын мономер аль нь вэ?",
+            "opts": [
+              "CH₂=C(CN)–COOCH₃",
+              "Этен"
+            ],
+            "correct": 0,
+            "explain": "Агаарын чийгээр агшин зуур полимержинэ."
+          },
+          {
+            "q": "Арамид (–[NH–C₆H₄–CO]ₙ–)-ын ганц мономер нь юу вэ?",
+            "opts": [
+              "Этен",
+              "H₂N–C₆H₄–COOH"
+            ],
+            "correct": 1,
+            "explain": "Аминобензойны хүчил."
+          },
+          {
+            "q": "Нуруунд нь O ба N байх нь ямар давуу талтай вэ?",
+            "opts": [
+              "Огт задрахгүй",
+              "Гидролиз ба химийн дахин боловсруулалтад амархан задарна"
+            ],
+            "correct": 1,
+            "explain": "Байгальд ээлтэй боломж."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "9. [10.6.3.1 • Сонгох] Үл мэдэгдэх полимер **X** нь 2 мономер: `H₂N–(CH₂)₂–NH₂` ба `HOOC–CH=CH–COOH`-аас үүссэн. **X**-ийн зөв томьёо аль нь вэ?",
+        "options": [
+          "–[NH–(CH₂)₂–CO–CH₂–CH₂–CO]ₙ–",
+          "–[O–(CH₂)₂–O–CO–CH=CH–CO]ₙ–",
+          "–[CH₂–CH(COOH)]ₙ–",
+          "–[NH–(CH₂)₂–NH–CO–CH=CH–CO]ₙ– (+ 2n H₂O)"
+        ],
+        "correct": 3,
+        "explain": "Диамин (–NH₂) + Дикарбон хүчил (–COOH) → Полиамид `–[NH–(CH₂)₂–NH–CO–CH=CH–CO]ₙ–` + 2n H₂O.",
+        "inlineTheory": {
+          "title": "Ханаагүй дихүчлийн поликонденсац",
+          "content": "Энд –NH₂ ба –COOH илүү хурдан урвалдаж амид үүсгэнэ; –CH=CH– хэвээр үлдэнэ."
+        },
+        "remediation": [
+          {
+            "q": "Энэ урвалаар үүссэн полимер ямар ангийн полимер вэ?",
+            "opts": [
+              "Полиамид",
+              "Полиэфир"
+            ],
+            "correct": 0,
+            "explain": "–CO–NH– холбоотой."
+          },
+          {
+            "q": "Үүссэн полимер гинжиндээ C=C давхар холбоотой тул бромын усыг өнгөгүй болгох уу?",
+            "opts": [
+              "Тийм, –CH=CH– хэсэг нь Br₂-той нэгдэнэ",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоо хадгалагдсан."
+          },
+          {
+            "q": "Хэрэв HOOC–CH=CH–COOH-ийн оронд HOOC–(CH₂)₂–COOH авбал үүсэх полимер бромын устай урвалд орох уу?",
+            "opts": [
+              "Үгүй, бүх холбоо дан болно",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Давхар холбоогүй тул."
+          },
+          {
+            "q": "Энэ урвалд хэдэн төрлийн мономер оролцсон бэ?",
+            "opts": [
+              "2 төрлийн (диамин + дихүчил)",
+              "1 төрлийн"
+            ],
+            "correct": 0,
+            "explain": "Сополиконденсац."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "10. [10.6.3.2 • Сонгох] Хуванцар хог хаягдлыг **дахин боловсруулахад учирдаг хамгийн том 3 саад бэрхшээл** ба түүний шийдэл аль нь вэ?",
+        "options": [
+          "Хуванцар огт хайлдаггүй тул шийдэлгүй",
+          "1) Өөр өөр кодууд (PET, PVC, PP) холилдох; 2) Хоол/тосоор бохирдох; 3) Цуглуулах/тээвэрлэх зардал. Шийдэл: Эх үүсвэр дээр нь угааж ангилах + стандарт 1–7 тэмдэглэгээг мөрдөх",
+          "Ангилах шаардлагагүй, бүгдийг хамт хайлуулбал бүр сайн болно",
+          "Хуванцрыг бүгдийг нь гол руу хаях"
+        ],
+        "correct": 1,
+        "explain": "Жишээ нь 1 тонн PET дотор ердөө хэдхэн грамм PVC холилдвол халаахад PVC задарч HCl гарган бүх PET-ийг харлуулж хаягдал болгодог! Тиймээс ангилан ялгах нь амин чухал.",
+        "inlineTheory": {
+          "title": "Яагаад ангилах ёстой вэ?",
+          "content": "Өөр хуванцрууд хоорондоо холилддоггүй (ус тос шиг үелэнэ) бөгөөд PVC нь бусдыгаа шатааж гэмтээдэг!"
+        },
+        "remediation": [
+          {
+            "q": "PET лонхыг тушаахын өмнө доторх ундааг асгаж зайлах нь ямар ашигтай вэ?",
+            "opts": [
+              "Үнэр муудаж хөгцрөхгүй, боловсруулах үйлдвэрийн ус/зардлыг хэмнэнэ",
+              "Жин нэмнэ"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр түүхий эд."
+          },
+          {
+            "q": "Лонхыг няцлаад (шахаад) хаях нь яагаад зөв бэ?",
+            "opts": [
+              "Эзэлхүүнийг 4–5 дахин багасгаж тээврийн шатахуун, зай хэмнэдэг тул",
+              "Жин бууруулна"
+            ],
+            "correct": 0,
+            "explain": "Логистикийн хэмнэлт."
+          },
+          {
+            "q": "Хар өнгийн хуванцар савыг үйлдвэрийн оптик сканнер таньж ялгахад хэцүү байдаг уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хар будаг гэрэл шингээдэг тул тунгалаг/цагаан PET илүү үнэ цэнтэй"
+            ],
+            "correct": 1,
+            "explain": "Эко-дизайн (тунгалаг сав үйлдвэрлэх)."
+          },
+          {
+            "q": "Тосон будгийн сав эсвэл пестицидийн савыг жирийн хүнсний хуванцартай хольж болох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, химийн хортой үлдэгдэлтэй тул тусгай аюултай хог"
+            ],
+            "correct": 1,
+            "explain": "Аюулгүй байдал."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "11. [10.6.3.1 • Сонгох] `500` ширхэг **адипины хүчил (`M = 146`)** ба `500` ширхэг **гександиамин (`M = 116`)** урвалд орж Найлон-6,6 үүсгэхэд **998 ширхэг H₂O (`M = 18`)** ялгарчээ. Үүссэн полимер гинжний масс (1 моль хэмжээгээр) хэд вэ?",
+        "options": [
+          "262 г/моль",
+          "18 000 г/моль",
+          "113 036 г/моль  (500×146 + 500×116 − 998×18)",
+          "131 000 г/моль"
+        ],
+        "correct": 2,
+        "explain": "Нийт мономер = 500×146 + 500×116 = 73 000 + 58 000 = 131 000. Ялгарсан ус = 998×18 = 17 964. Полимерийн масс = 131 000 − 17 964 = 113 036!",
+        "inlineTheory": {
+          "title": "Поликонденсацийн масс баланс",
+          "content": "M(полимер) = ΣM(мономерууд) − ΣM(ялгарсан H₂O)."
+        },
+        "remediation": [
+          {
+            "q": "500 + 500 = 1000 ширхэг мономер нэгдэхэд яагаад яг 1000 биш 998 ус ялгарсан бэ?",
+            "opts": [
+              "2 ус ууссан тул",
+              "Гинжний хоёр захын үзүүр чөлөөтэй үлддэг тул 1000 − 1 = 999 (эсвэл 998) холбоо үүснэ"
+            ],
+            "correct": 1,
+            "explain": "Шугаман гинжний 2 төгсгөл чөлөөтэй!"
+          },
+          {
+            "q": "Хэрэв 1000 моль этен полимерживэл нийт масс яагаад 1000 × 28 = 28 000 болдог вэ?",
+            "opts": [
+              "Ус нэмэгддэг тул",
+              "Ямар ч ус ялгарахгүй тул"
+            ],
+            "correct": 1,
+            "explain": "Полимержилтэд хасагдах зүйл үгүй."
+          },
+          {
+            "q": "Найлон-6,6 дахь нэг бүтцийн нэгжийн (`–NH(CH₂)₆NHCO(CH₂)₄CO–`) масс хэд вэ?",
+            "opts": [
+              "226 г/моль (146 + 116 − 36)",
+              "262 г/моль"
+            ],
+            "correct": 0,
+            "explain": "146 + 116 − 2×18 = 226."
+          },
+          {
+            "q": "Энэ тооцоо нь масс хадгалагдах хууль дээр үндэслэсэн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, 100% үндэслэсэн"
+            ],
+            "correct": 1,
+            "explain": "Химийн үндсэн хууль."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "10.6.3.1",
+        "type": "fill",
+        "text": "12. [10.6.3.1 • Нөхөх] Танил бус полимер ба урвалын төрлийг таамаглах дүгнэлтийг гүйцээнэ үү.",
+        "segments": [
+          "1) Хэрэв мономер `CH₂=C(F)–CN` байвал үүсэх полимер нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "–[CH₂–CF(CN)]ₙ–",
+              "–[CF=CN]ₙ–",
+              "–[CH₂–CH₂]ₙ–"
+            ],
+            "correct": "–[CH₂–CF(CN)]ₙ–"
+          },
+          " бөгөөд арга нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "поликонденсац",
+              "полимержих"
+            ],
+            "correct": "полимержих"
+          },
+          " байна.<br>2) Хэрэв полимер `–[O–(CH₂)₅–CO]ₙ–` (поликапролактон) байвал мономер нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "HO–(CH₂)₅–COOH",
+              "CH₂=CH–(CH₂)₃–OH"
+            ],
+            "correct": "HO–(CH₂)₅–COOH"
+          },
+          " (полиэфир) юм."
+        ],
+        "explain": "1) C=C-тэй тул полимержих. 2) –O– ба –CO– нь –CO–O– эфирийн холбоо үүсгэх тул HO–(CH₂)₅–COOH мономероос гарсан полиэфир.",
+        "inlineTheory": {
+          "title": "2 жишээний дүгнэлт",
+          "content": "1) `CH₂=C(F)CN` → C=C тул Полимержих.<br>2) `–[O–(CH₂)₅–CO]ₙ–` → –COO– тул Полиэфир."
+        },
+        "remediation": [
+          {
+            "q": "Поликапролактон (–[O–(CH₂)₅–CO]ₙ–) нь ямар холбоотой вэ?",
+            "opts": [
+              "Амидын холбоо",
+              "Нийлмэл эфирийн холбоо (–CO–O–)"
+            ],
+            "correct": 1,
+            "explain": "Хөрш нэгжүүд –CO ба –O– холбогдоно."
+          },
+          {
+            "q": "Энэ полиэфир нь биозадардаг байж чадах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, анагаах ухаан ба 3D хэвлэлд ашигладаг биозадардаг полиэфир"
+            ],
+            "correct": 1,
+            "explain": "PCL (Polycaprolactone)."
+          },
+          {
+            "q": "CH₂=C(F)–CN мономер нь нийт хэдэн C атомтай вэ?",
+            "opts": [
+              "3 C атом (C1, C2 ба CN-ийн C)",
+              "2 C атом"
+            ],
+            "correct": 0,
+            "explain": "1+1+1 = 3."
+          },
+          {
+            "q": "–[CH₂–CF(CN)]ₙ– үүсэхэд ямар ч дайвар бодис ялгарахгүй нь үнэн үү?",
+            "opts": [
+              "Үнэн",
+              "Худал"
+            ],
+            "correct": 0,
+            "explain": "Полимержих урвал."
+          }
+        ]
+      },
+      {
+        "id": "IV_13",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "13. [10.6.3.2 • Сонгох] Хүний бие доторх **мэс заслын утас** болон **эмийн бүрээс** хийхэд ямар төрлийн полимер хамгийн тохиромжтой вэ?",
+        "options": [
+          "Хортой стирол ялгаруулдаг PS",
+          "Төмөр утас",
+          "Байгальд 500 жил задрахгүй PVC",
+          "Өөрөө биед уусаж хоргүй мономер (сүүн хүчил, гликолийн хүчил) болж задардаг биозадардаг полиэфир (PLA, PGA)"
+        ],
+        "correct": 3,
+        "explain": "Мэс заслын дараа утсыг авах шаардлагагүйгээр биед аяндаа уусаж задардаг биополиэфир (PLA/PGA) хэрэглэдэг — учир нь задралын бүтээгдэхүүн болох сүүн хүчил биед хоргүй!",
+        "inlineTheory": {
+          "title": "Анагаах ухааны полимер",
+          "content": "PLA / PGA (–CO–O–) → Усаар аажмаар задарна → Сүүн хүчил (хоргүй) → Дахин хагалгаа шаардлагагүй!"
+        },
+        "remediation": [
+          {
+            "q": "Бие дотор –CO–O– холбоо ямар бодисын нөлөөгөөр аажмаар задардаг вэ?",
+            "opts": [
+              "Нарны гэрэл",
+              "Биеийн ус ба фермент (гидролиз)"
+            ],
+            "correct": 1,
+            "explain": "Биогидролиз."
+          },
+          {
+            "q": "Яагаад ижил үүргээр полиэтилен утас хийвэл биед уусахгүй үлдэх вэ?",
+            "opts": [
+              "C–C холбоо усаар задардаггүй тул",
+              "Хэт хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Уусахгүй полимер."
+          },
+          {
+            "q": "Энэ утасны шинж чанар нь полимерийн ямар бүтэцтэй холбоотой вэ?",
+            "opts": [
+              "Эфирийн холбоо (–CO–O–) агуулсантай",
+              "C–F холбоотойтой"
+            ],
+            "correct": 0,
+            "explain": "Бүтэц → Шинж чанар → Хэрэглээ."
+          },
+          {
+            "q": "Эмийн удаан үйлчилгээтэй капсулд полимер ямар үүрэг гүйцэтгэдэг вэ?",
+            "opts": [
+              "Уусах хурдаар эмийн ялгаралтыг аажмаар тохируулна",
+              "Эмийг устгана"
+            ],
+            "correct": 0,
+            "explain": "Зохицуулалттай ялгаралт."
+          }
+        ]
+      },
+      {
+        "id": "IV_14",
+        "criterion": "10.6.3.2",
+        "type": "mcq",
+        "text": "14. [10.6.3.2 • Сонгох] Үйлдвэр **PE уутны оронд зузаан цаасан уут** хэрэглэж эхлэв. Эко-үнэлгээгээр цаасан уутыг жинхэнэ ашигтай болгохын тулд хэдэн удаа ашиглах ёстой ба яагаад вэ?",
+        "options": [
+          "Цаас огт ус ба мод шаардахгүй",
+          "Цаасан уут үйлдвэрлэхэд мод огтолж, их ус ба цахилгаан зарцуулдаг тул дор хаяж 3–4 удаа дахин ашиглах ёстой; харин даавуун торыг 50–100+ удаа ашиглах нь хамгийн ашигтай",
+          "Гялгар уутыг өдөрт 10 удаа хаях нь илүү ашигтай",
+          "Даавуун торыг 1 удаа хэрэглээд хаяна"
+        ],
+        "correct": 1,
+        "explain": "Амьдралын мөчлөгийн үнэлгээ (LCA): Ямар ч материалыг (цаас, даавуу, зузаан хуванцар) нэг удаа хэрэглээд хаявал байгальд ачаалал өгдөг; гол нь ОЛОН УДАА дахин ашиглах (Reuse) юм!",
+        "inlineTheory": {
+          "title": "Эко-сэтгэлгээ (LCA)",
+          "content": "Нэг удаагийн цаас ч гэсэн мод+ус их иддэг. Хамгийн шилдэг шийдэл = <b>Олон удаа хэрэглэх!</b>"
+        },
+        "remediation": [
+          {
+            "q": "Цаас ямар байгалийн полимерээс тогтдог вэ?",
+            "opts": [
+              "Полиэтилен",
+              "Целлюлоз"
+            ],
+            "correct": 1,
+            "explain": "Модны ширхэг."
+          },
+          {
+            "q": "Цаасан уут далайн бохирдлын хувьд гялгар уутнаас ямар давуу талтай вэ?",
+            "opts": [
+              "Усанд хурдан задарч, загас амьтныг боомилохгүй",
+              "Огт задрахгүй"
+            ],
+            "correct": 0,
+            "explain": "Биозадрал хурдан."
+          },
+          {
+            "q": "Зузаан даавуун тор (хөвөн) 1 удаагийн уутнаас илүү байхын тулд яах ёстой вэ?",
+            "opts": [
+              "Хэдэн арван удаа угааж олон жил хэрэглэх",
+              "1 удаа ашиглаад хаях"
+            ],
+            "correct": 0,
+            "explain": "Давтамж нь чухал."
+          },
+          {
+            "q": "Хог хаягдлыг бууруулах хамгийн энгийн өдөр тутмын алхам юу вэ?",
+            "opts": [
+              "Өдөр бүр 3 ширхэг PET ус авах",
+              "Өөрийн усны сав (термос), даавуун тор авч явах"
+            ],
+            "correct": 1,
+            "explain": "Хувь хүний зөв дадал."
+          }
+        ]
+      },
+      {
+        "id": "IV_15",
+        "criterion": "10.6.3.1",
+        "type": "mcq",
+        "text": "15. [10.6.3.1 • Сонгох] 10-р ангийн 6-р бүлгийн **Полимерийн сэдвийн нэгдсэн дүгнэлт**: Дараах 4 мөрөөс БҮГД ҮНЭН хослол аль нь вэ?",
+        "options": [
+          "Терилен (полиамид, термореактив)",
+          "Полиэтилен (поликонденсац, №3 PVC)",
+          "Полиэтилен (C=C полимержих, №2/№4, термопластик);  Найлон (–CO–NH– поликонденсац, полиамид);  Терилен/PET (–CO–O– поликонденсац, №1 полиэфир);  Бакелит (3D термореактив)",
+          "Найлон (полиэфир, C=C полимержих)"
+        ],
+        "correct": 2,
+        "explain": "Бүх ангилал яг зөв: PE (нэмэгдэх, #2/#4, термопластик), Найлон (полиамид, конденсац), Терилен/PET (полиэфир, конденсац, #1), Бакелит (3D термореактив).",
+        "inlineTheory": {
+          "title": "Полимерийн нэгдсэн зураглал",
+          "content": "• <b>Полимержих:</b> PE (#2,#4), PP (#5), PVC (#3), PS (#6), PTFE.<br>• <b>Поликонденсац:</b> Найлон (–CONH–), Терилен/PET (#1, –COO–), PLA."
+        },
+        "remediation": [
+          {
+            "q": "Термопластик ба Термореактивийн аль нь дахин хайлуулж боловсруулагддаг вэ?",
+            "opts": [
+              "Термопластик",
+              "Термореактив"
+            ],
+            "correct": 0,
+            "explain": "Шугаман гинжтэй."
+          },
+          {
+            "q": "Хүнсний халуун шөлөнд #5 PP сав ашиглах нь зөв үү?",
+            "opts": [
+              "Тийм, 160 °C хүртэл тэсвэртэй ба BPA-гүй",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Хамгийн аюулгүй хүнсний код."
+          },
+          {
+            "q": "Амид холбоо ба Эфирийн холбооны аль нь азот (N) агуулдаг вэ?",
+            "opts": [
+              "Амид холбоо (–CO–NH–)",
+              "Эфирийн холбоо (–CO–O–)"
+            ],
+            "correct": 0,
+            "explain": "NH бүлэгтэй."
+          },
+          {
+            "q": "Полимерийн хог хаягдлыг бууруулах шилдэг дараалал юу вэ?",
+            "opts": [
+              "Reduce → Reuse → Recycle → Recover",
+              "Landfill → Burn"
+            ],
+            "correct": 0,
+            "explain": "Тогтвортой хөгжлийн зарчим."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "10-р анги: Байгалийн ба Синтезийн Полимер (Үнэлгээний нэгж 6 • 10.6.3)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 60`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 60`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 60) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 15 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const E110L1 = {
+  pe: `<div class="font-extrabold text-sky-300 text-base">Полиэтилен (PE): –[CH₂–CH₂]ₙ–</div>
+       <div>• <b>Мономер:</b> Этен (CH₂=CH₂) &nbsp;|&nbsp; <b>Урвал:</b> Полимержих (дайвар бодисгүй)</div>
+       <div class="text-slate-300">Хэрэглээ: Гялгар уут (LDPE #4), сүү/шампунийн хатуу сав (HDPE #2).</div>`,
+  pp: `<div class="font-extrabold text-sky-300 text-base">Полипропилен (PP): –[CH₂–CH(CH₃)]ₙ–</div>
+       <div>• <b>Мономер:</b> Пропен (CH₂=CH–CH₃) &nbsp;|&nbsp; <b>Урвал:</b> Полимержих</div>
+       <div class="text-slate-300">Хэрэглээ: Халуун хоолны сав, богино долгионы сав, тариур, таглаа (#5 PP, ~160 °C).</div>`,
+  pvc: `<div class="font-extrabold text-sky-300 text-base">Поливинилхлорид (PVC): –[CH₂–CHCl]ₙ–</div>
+       <div>• <b>Мономер:</b> Винилхлорид (CH₂=CHCl) &nbsp;|&nbsp; <b>Урвал:</b> Полимержих</div>
+       <div class="text-slate-300">Хэрэглээ: Усны хоолой, вакум цонх, кабелийн бүрээс (#3 PVC). Шатааж БОЛОХГҮЙ (диоксин/HCl)!</div>`,
+  nylon: `<div class="font-extrabold text-amber-300 text-base">Найлон-6,6 (Полиамид): –[NH–(CH₂)₆–NH–CO–(CH₂)₄–CO]ₙ–</div>
+       <div>• <b>Мономер:</b> H₂N(CH₂)₆NH₂ + HOOC(CH₂)₄COOH &nbsp;|&nbsp; <b>Урвал:</b> Поликонденсац (+ 2n H₂O)</div>
+       <div class="text-slate-300">Холбоо: –CO–NH– (амид). Хэрэглээ: Бат бөх утас, олс, шүхэр, хувцас.</div>`,
+  pet: `<div class="font-extrabold text-emerald-300 text-base">Терилен / PET (Полиэфир): –[O–CH₂–CH₂–O–CO–C₆H₄–CO]ₙ–</div>
+       <div>• <b>Мономер:</b> HO–CH₂–CH₂–OH + HOOC–C₆H₄–COOH &nbsp;|&nbsp; <b>Урвал:</b> Поликонденсац (+ 2n H₂O)</div>
+       <div class="text-slate-300">Холбоо: –CO–O– (эфир). Хэрэглээ: Ус ундааны лонх (#1 PET), полиэстер даавуу.</div>`
+};
+function runE110Lab1(k) {
+  document.querySelectorAll('.e110l1-btn').forEach(b => b.className = 'e110l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e110l1-' + k);
+  if (a) a.className = 'e110l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold';
+  document.getElementById('e110l1-out').innerHTML = E110L1[k] || '';
+}
+
+const E110L2 = {
+  cc: "<div class='font-extrabold text-amber-300 text-base'>⛓️ Зөвхөн C–C нуруу → ПОЛИМЕРЖИХ УРВАЛ</div><div>Дайвар бодис ялгарахгүй! Мономер сэргээхдээ үндсэн 2 C-ийн хооронд <b>C=C</b> давхар холбоо тавина (Ж: –CH₂–CHCl– → CH₂=CHCl).</div>",
+  amide: "<div class='font-extrabold text-sky-300 text-base'>🔵 –CO–NH– Амид холбоо → ПОЛИАМИД (Поликонденсац)</div><div>Ус (H₂O) эсвэл HCl ялгарна! Таслахдаа –CO дээр <b>–OH</b>, –NH дээр <b>–H</b> нэмж Дихүчил + Диамин гаргана (Ж: Найлон, Кевлар, Уураг).</div>",
+  ester: "<div class='font-extrabold text-emerald-300 text-base'>🟢 –CO–O– Нийлмэл эфирийн холбоо → ПОЛИЭФИР (Поликонденсац)</div><div>Ус (H₂O) ялгарна! Таслахдаа –CO дээр <b>–OH</b>, –O дээр <b>–H</b> нэмж Дихүчил + Диол гаргана (Ж: Терилен/PET, PLA).</div>"
+};
+function runE110Lab2(k) {
+  document.querySelectorAll('.e110l2-btn').forEach(b => b.className = 'e110l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e110l2-' + k);
+  if (a) a.className = 'e110l2-btn px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold';
+  document.getElementById('e110l2-out').innerHTML = E110L2[k] || '';
+}
+
+const E110L3 = {
+  "1": "<div class='font-extrabold text-sky-300 text-base'>♻️ Код 1: PET / PETE (Полиэтилентерефталат)</div><div><b>Зориулалт:</b> Цэвэр ус, ундааны тунгалаг лонх. <b>Анхаар:</b> Зөвхөн 1 удаа хүйтэн шингэнд хэрэглэнэ! Дахин боловсруулалтаар полиэстер утас (флис) болно.</div>",
+  "2": "<div class='font-extrabold text-emerald-300 text-base'>♻️ Код 2: HDPE (Өндөр нягттай полиэтилен)</div><div><b>Зориулалт:</b> Сүүний сав, шампунь, угаалгын бодис, хоолой. Хүнсэнд аюулгүй, бат бөх, дахин боловсруулахад хамгийн тохиромжтой!</div>",
+  "3": "<div class='font-extrabold text-rose-300 text-base'>♻️ Код 3: PVC (Поливинилхлорид)</div><div><b>Зориулалт:</b> Сантехникийн хоолой, цонхны рам, кабель. Хүнсэнд хэрэглэхгүй; шатаавал диоксин + HCl ялгарна!</div>",
+  "4": "<div class='font-extrabold text-sky-300 text-base'>♻️ Код 4: LDPE (Бага нягттай полиэтилен)</div><div><b>Зориулалт:</b> Нимгэн гялгар уут, хүнсний ороох хальс. Салбарласан гинжтэй тул уян зөөлөн, хүнсэнд аюулгүй.</div>",
+  "5": "<div class='font-extrabold text-emerald-300 text-base'>♻️ Код 5: PP (Полипропилен)</div><div><b>Зориулалт:</b> Тарагны сав, халуун хоолны сав, хүүхдийн угж, таглаа. ~160 °C хайлдаг тул халуун зүйл ба богино долгионы зууханд ХАМГИЙН АЮУЛГҮЙ!</div>",
+  "6": "<div class='font-extrabold text-amber-300 text-base'>♻️ Код 6: PS (Полистирол)</div><div><b>Зориулалт:</b> Хөөсөнцөр хайрцаг, нэг удаагийн аяга, дулаалга. Халуун хоол, тосонд стирол ялгарах тул болгоомжил!</div>",
+  "7": "<div class='font-extrabold text-slate-300 text-base'>♻️ Код 7: OTHER (Бусад бүх хуванцар)</div><div><b>Зориулалт:</b> Поликарбонат (PC), PLA биохуванцар, олон давхаргат уут. Дахин боловсруулахад хүндрэлтэй; PLA-г тусад нь компост хийнэ.</div>"
+};
+function runE110Lab3(k) {
+  document.querySelectorAll('.e110l3-btn').forEach(b => b.className = 'e110l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e110l3-' + k);
+  if (a) a.className = 'e110l3-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold';
+  document.getElementById('e110l3-out').innerHTML = E110L3[k] || '';
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "10-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "10-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "10-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runE110Lab1('pe'); runE110Lab2('cc'); runE110Lab3('1'); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

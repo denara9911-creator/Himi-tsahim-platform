@@ -1,0 +1,4143 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-р анги: Спирт ба Карбон хүчил — Шинж чанар, Исэлдэлт, Эфиржилт (10.6.2.2–10.6.2.3 • 60 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>10-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>1.2.6. Үнэлгээний нэгж 6 (Модуль 3): Спирт ба Карбон хүчил</span>
+          <span>•</span>
+          <span>СҮДШ: 10.6.2.2, 10.6.2.3</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Спирт ба Карбон хүчил: Биоэтанол, Исэлдэлт, Гидратаци, Эфиржилт & Сул хүчил
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 60 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 60 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🧬</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (60 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1. ОНОЛ & ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">СҮДШ 10.6.2.2–10.6.2.3 • 10-р анги</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Спирт ба Карбон хүчил: Бүтэц, Устөрөгчийн холбоо, Исэлдэлт ба Эфиржилт</h2>
+          </div>
+          <a href="https://econtent.edu.mn/book/10rangi" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">📖 10-р ангийн сурах бичиг</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+            <div class="font-extrabold text-sky-950">💧 1. Спирт (–OH) &amp; Устөрөгчийн холбоо</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Ижил масс:</b> Пропан (-42 °C) ≪ Этанол (+78 °C) &lt; Метаны хүчил (+101 °C).</li>
+              <li><b>Зүй тогтол:</b> C₁–C₃ усанд бүрэн уусна; C тоо ↑ → T_буц ↑, Уусалт ↓.</li>
+              <li><b>Биоэтанол:</b> 30 кДж/г, сэргээгдэх, цэвэр шатна.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-amber-950">⚗️ 2. Гидратаци vs Ферментаци &amp; Исэлдэлт</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Гидратаци:</b> C₂H₄ + H₂O ⇌ C₂H₅OH (300 °C, 60–70 атм, H₃PO₄, ΔH &lt; 0).</li>
+              <li><b>Ферментаци:</b> C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (30–37 °C, дрожжи).</li>
+              <li><b>Исэлдэлт:</b> K₂Cr₂O₇/H⁺ (улбар шар) → <b>ногоон (Cr³⁺)</b>; нэрвэл альдегид, буцалгавал хүчил!</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="font-extrabold text-emerald-950">🍋 3. Карбон хүчил (–COOH) &amp; Эфиржилт</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>Сул хүчил:</b> CH₃COOH ⇌ CH₃COO⁻ + H⁺ (pH ~3, Mg-тай удаан H₂↑, Na₂CO₃-тай CO₂↑).</li>
+              <li><b>Эфиржилт:</b> Хүчил + Спирт ⇌ Эфир + H₂O (конц. H₂SO₄, жимсний үнэр).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: СПИРТ & КАРБОН ХҮЧИЛ ХАРЬЦУУЛАГЧ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Эхний 5 гишүүн, H-холбоо ба Алкан/Алкентай харьцуулах</h2>
+            <p class="text-xs text-slate-500">Төрөл бүрийн ангийг сонгож буцлах температур, усанд уусалт ба бүтцийн зүй тогтлыг шалгана уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE109Lab1('m46')" id="e109l1-m46" class="e109l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">⚖️ M ≈ 46: Пропан vs Этанол vs Метаны хүчил</button>
+          <button onclick="runE109Lab1('alc5')" id="e109l1-alc5" class="e109l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">💧 Спиртийн C₁–C₅ эгнээ</button>
+          <button onclick="runE109Lab1('acid5')" id="e109l1-acid5" class="e109l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🍋 Карбон хүчлийн C₁–C₅ эгнээ</button>
+        </div>
+        <div id="e109l1-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 2: ГИДРАТАЦИЙН ЛЕ-ШАТАЛЬЕ БА ФЕРМЕНТАЦИ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Этений гидратаци (Ле-Шаталье) vs Ферментаци</h2>
+            <p class="text-xs text-slate-500">Даралт ба Температурыг өөрчилж C₂H₄ + H₂O ⇌ C₂H₅OH (ΔH = -45 кДж) урвалын гарц ба хурдыг туршина уу</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Температур (T)</label>
+            <select id="e109l2-t" onchange="runE109Lab2()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="low">25 °C (Хэт хүйтэн)</option>
+              <option value="opt" selected>300 °C + H₃PO₄ катализатор (Зохистой)</option>
+              <option value="high">600 °C (Хэт халуун)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Даралт (P)</label>
+            <select id="e109l2-p" onchange="runE109Lab2()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="low">1 атм (Нам даралт)</option>
+              <option value="high" selected>65 атм (Өндөр даралт)</option>
+            </select>
+          </div>
+        </div>
+        <div id="e109l2-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 3: СПИРТИЙН ИСЭЛДЭЛТ & ЭФИРЖИЛТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Дихромат исэлдэлт (K₂Cr₂O₇/H⁺) ба Эфиржилт</h2>
+            <p class="text-xs text-slate-500">Нөхцөлийг сонгож өнгөний өөрчлөлт ба үүсэх бүтээгдэхүүнийг харна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE109Lab3('distill')" id="e109l3-distill" class="e109l3-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🧪 Этанол + K₂Cr₂O₇/H⁺ (Шууд нэрэх)</button>
+          <button onclick="runE109Lab3('reflux')" id="e109l3-reflux" class="e109l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🔥 Этанол + Илүүдэл K₂Cr₂O₇/H⁺ (Reflux)</button>
+          <button onclick="runE109Lab3('tert')" id="e109l3-tert" class="e109l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🚫 2-метилпропан-2-ол (Гуравдагч)</button>
+          <button onclick="runE109Lab3('ester')" id="e109l3-ester" class="e109l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🍐 Эфиржилт (Хүчил + Спирт)</button>
+        </div>
+        <div id="e109l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 4: ЭТАНЫ ХҮЧЛИЙН СУЛ ХҮЧИЛЛЭГ ШИНЖ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: 0.1 М Этаны хүчил (CH₃COOH) vs 0.1 М HCl сорил</h2>
+            <p class="text-xs text-slate-500">Туршилтын урвалжийг сонгож хүчтэй ба сул хүчлийн ялгааг харьцуулаарай</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE109Lab4('ind')" id="e109l4-ind" class="e109l4-btn px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">🎨 Универсаль индикатор (pH)</button>
+          <button onclick="runE109Lab4('mg')" id="e109l4-mg" class="e109l4-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">⚡ Магни (Mg) тууз</button>
+          <button onclick="runE109Lab4('carb')" id="e109l4-carb" class="e109l4-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🫧 Карбонат (Na₂CO₃ / CaCO₃)</button>
+        </div>
+        <div id="e109l4-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (60 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Нэршил, Изомери & Биотүлш</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Физик шинж, Дихромат & Биотүлш</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Зүй тогтол, Эфиржилт & Ле-Шаталье</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Харьцуулалт, Исэлдэлт & Сул хүчил</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Спирт, Карбон хүчлийн нэршил & Үндсэн урвал",
+    "title": "I түвшин: Эхний 5 гишүүний изомери, ИЮПАК нэршил, Биотүлш ба Спирт гарган авах",
+    "criteria": "Шалгуур (10.6.2.2-I & 10.6.2.3-I): Спирт ба карбон хүчлийн эхний 5 гишүүний изомерийн бүтцийг бичиж нэрлэх; биотүлш, шатах дулаан, гидратаци ба ферментацийн урвалын тэгшитгэл, нөхцөлийг тодорхойлох.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "1. [10.6.2.2 • Сонгох] **CH₃–CH(OH)–CH₃** гэсэн хураангуй томьёотой спиртийн ИЮПАК зөв нэршил аль нь вэ?",
+        "options": [
+          "Пропан-2-ол",
+          "Пропанол",
+          "Пропан-1-ол",
+          "2-метилэтанол"
+        ],
+        "correct": 0,
+        "explain": "Хамгийн урт C гинж 3 атомтай (пропан). Гидроксил (–OH) бүлэг 2-р C дээр байгаа тул пропан-2-ол гэнэ (пропан-1-олтой байрлалын изомер).",
+        "inlineTheory": {
+          "title": "Спиртийн ИЮПАК нэршил",
+          "content": "Алканы нэр + <b>(–OH байрлал)-ол</b>.<br>• CH₃CH₂CH₂OH = пропан-1-ол<br>• CH₃CH(OH)CH₃ = пропан-2-ол"
+        },
+        "remediation": [
+          {
+            "q": "Спиртийн ангийг тодорхойлдог функциональ бүлэг аль нь вэ?",
+            "opts": [
+              "–OH (гидроксил бүлэг)",
+              "–COOH (карбоксил бүлэг)"
+            ],
+            "correct": 0,
+            "explain": "Спирт = R–OH."
+          },
+          {
+            "q": "Спиртийн нэршлийн төгсгөл юу байдаг вэ?",
+            "opts": [
+              "-ол",
+              "-ы хүчил"
+            ],
+            "correct": 0,
+            "explain": "Метанол, этанол, пропанол."
+          },
+          {
+            "q": "C₃H₇OH молекул томьёотой спирт хэдэн байрлалын изомертэй вэ?",
+            "opts": [
+              "1",
+              "2 (пропан-1-ол ба пропан-2-ол)"
+            ],
+            "correct": 1,
+            "explain": "–OH нь 1 эсвэл 2-р C дээр байж болно."
+          },
+          {
+            "q": "Ханасан нэг атомт спиртийн ерөнхий томьёо аль нь вэ?",
+            "opts": [
+              "CₙH₂ₙO₂",
+              "CₙH₂ₙ₊₁OH"
+            ],
+            "correct": 1,
+            "explain": "Ж: C₂H₅OH."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "10.6.2.2",
+        "type": "match",
+        "text": "2. [10.6.2.2 • Харгалзуулах] C₄H₉OH (бутанол)-ын 4 изомерийн томьёог ИЮПАК нэртэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "CH₃–CH₂–CH₂–CH₂–OH",
+            "right": "Бутан-1-ол"
+          },
+          {
+            "left": "CH₃–CH₂–CH(OH)–CH₃",
+            "right": "Бутан-2-ол"
+          },
+          {
+            "left": "CH₃–CH(CH₃)–CH₂–OH",
+            "right": "2-метилпропан-1-ол"
+          },
+          {
+            "left": "(CH₃)₃C–OH",
+            "right": "2-метилпропан-2-ол"
+          }
+        ],
+        "explain": "–OH бүлэг орсон хамгийн урт гинжийг –OH-д ойр талаас дугаарлана. (CH₃)₃C–OH-д үндсэн гинж 3 C (пропан) бөгөөд 2-р C дээр метил ба –OH хоёулаа байна.",
+        "inlineTheory": {
+          "title": "Бутанолын 4 изомер",
+          "content": "1) Бутан-1-ол • 2) Бутан-2-ол • 3) 2-метилпропан-1-ол • 4) 2-метилпропан-2-ол."
+        },
+        "remediation": [
+          {
+            "q": "CH₃–CH₂–CH(OH)–CH₃-ийг яагаад бутан-3-ол гэж нэрлэдэггүй вэ?",
+            "opts": [
+              "–OH-д ойр баруун талаас дугаарлахад 2-р C болдог тул",
+              "3 C-тэй тул"
+            ],
+            "correct": 0,
+            "explain": "Функциональ бүлэг хамгийн бага дугаар авна."
+          },
+          {
+            "q": "Метанол (CH₃OH) ба Этанол (C₂H₅OH)-д бүтцийн изомер байдаг уу?",
+            "opts": [
+              "Үгүй (тухайн анги дотроо ганц л бүтэцтэй)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Спиртийн изомери C₃-аас эхэлнэ."
+          },
+          {
+            "q": "Пентан-1-ол нь хэдэн C атом агуулдаг вэ?",
+            "opts": [
+              "4 атом C",
+              "5 атом C (C₅H₁₁OH)"
+            ],
+            "correct": 1,
+            "explain": "Пента = 5."
+          },
+          {
+            "q": "2-метилпропан-2-ол нь анхдагч уу, хоёрдогч уу, гуравдагч спирт үү?",
+            "opts": [
+              "Анхдагч",
+              "Гуравдагч спирт (–OH бүхий C нь 3 өөр C-тэй холбогдсон)"
+            ],
+            "correct": 1,
+            "explain": "3 метилтэй холбогдсон C."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "3. [10.6.2.3 • Сонгох] **CH₃–CH₂–CH₂–COOH** болон **CH₃–CH(CH₃)–COOH** гэсэн карбон хүчлүүдийг ИЮПАК нэршлээр зөв нэрлэнэ үү.",
+        "options": [
+          "Пропаны хүчил ба 2-метилбутаны хүчил",
+          "Бутан-1-ол ба этаны хүчил",
+          "Бутаны хүчил ба 2-метилпропаны хүчил",
+          "Пентаны хүчил ба бутаны хүчил"
+        ],
+        "correct": 2,
+        "explain": "Карбоксил (–COOH) бүлгийн C атомыг заавал 1-р дугаарт тоолно! Иймд CH₃CH₂CH₂COOH нь 4 C-тэй бутаны хүчил; CH₃CH(CH₃)COOH нь 3 C үндсэн гинж + 2-р байранд метилтэй 2-метилпропаны хүчил юм.",
+        "inlineTheory": {
+          "title": "Карбон хүчлийн эхний 5 гишүүн",
+          "content": "1. HCOOH (Метаны) • 2. CH₃COOH (Этаны) • 3. C₂H₅COOH (Пропаны) • 4. C₃H₇COOH (Бутаны) • 5. C₄H₉COOH (Пентаны). <b>–COOH-ийн C үргэлж №1!</b>"
+        },
+        "remediation": [
+          {
+            "q": "Этаны хүчлийн (цууны хүчлийн) томьёо аль нь вэ?",
+            "opts": [
+              "CH₃COOH",
+              "HCOOH"
+            ],
+            "correct": 0,
+            "explain": "2 C атомтай: CH₃ + COOH."
+          },
+          {
+            "q": "Метаны хүчлийн (шоргоолжны хүчил) томьёо юу вэ?",
+            "opts": [
+              "CH₃COOH",
+              "HCOOH"
+            ],
+            "correct": 1,
+            "explain": "Ганц 1 C атомтай карбон хүчил."
+          },
+          {
+            "q": "Пропаны хүчлийн молекул томьёо ба C-ийн тоо хэд вэ?",
+            "opts": [
+              "CH₃CH₂CH₂COOH (4 C)",
+              "CH₃CH₂COOH (3 атом C)"
+            ],
+            "correct": 1,
+            "explain": "–COOH-ийн C орно!"
+          },
+          {
+            "q": "Пентаны хүчил (C₄H₉COOH) ба 2-метилбутаны хүчил хоёр изомер мөн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хоёулаа C₅H₁₀O₂ томьёотой"
+            ],
+            "correct": 1,
+            "explain": "5 C-тэй карбон хүчлийн изомерууд."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "10.6.2.2",
+        "type": "fill",
+        "text": "4. [10.6.2.2 • Нөхөх] Этанолыг **ферментаци** болон **этений гидратаци** хоёр аргаар гарган авах урвалын тэгшитгэлийг гүйцээнэ үү.",
+        "segments": [
+          "1) Ферментаци (дрожжи, 30–37 °C, агааргүй): C₆H₁₂O₆ → 2C₂H₅OH + ",
+          {
+            "blankId": 0,
+            "options": [
+              "2H₂O",
+              "2H₂",
+              "2CO₂↑"
+            ],
+            "correct": "2CO₂↑"
+          },
+          "<br>2) Гидратаци (H₃PO₄, 300 °C, 60–70 атм): CH₂=CH₂ + ",
+          {
+            "blankId": 1,
+            "options": [
+              "O₂",
+              "H₂",
+              "H₂O (уур)"
+            ],
+            "correct": "H₂O (уур)"
+          },
+          " ⇌ ",
+          {
+            "blankId": 2,
+            "options": [
+              "C₂H₅OH",
+              "CH₃COOH",
+              "C₂H₆"
+            ],
+            "correct": "C₂H₅OH"
+          }
+        ],
+        "explain": "Глюкоз (C₆H₁₂O₆) исэхэд этанол + CO₂ үүснэ. Этен усны ууртай нэгдэх (гидратаци) урвалаар этанол үүснэ.",
+        "inlineTheory": {
+          "title": "Этанол гаргах 2 үндсэн арга",
+          "content": "• <b>Ферментаци:</b> Сахар/цардуул, 30–37 °C, дрожжи (хөрөнгө).<br>• <b>Гидратаци:</b> Этен + H₂O(уур), H₃PO₄/SiO₂, 300 °C, 60–70 атм."
+        },
+        "remediation": [
+          {
+            "q": "Ферментацийн үед яагаад температурыг 45 °C-аас дээш халаадаггүй вэ?",
+            "opts": [
+              "Хөрөнгийн мөөгөнцөр (фермент) өндөр халуунд үхэж идэвхгүй болдог тул",
+              "Этанол хөлддөг тул"
+            ],
+            "correct": 0,
+            "explain": "Фермент 30–37 °C-т хамгийн сайн ажиллана."
+          },
+          {
+            "q": "Яагаад ферментаци агааргүй (анаэроб) орчинд явагдах ёстой вэ?",
+            "opts": [
+              "CO₂ гарахгүй тул",
+              "Хүчилтөрөгч орвол этанол исэлдэж этаны хүчил (цуу) болчихдог тул"
+            ],
+            "correct": 1,
+            "explain": "Агаарт дарс исэж цуу болдог!"
+          },
+          {
+            "q": "Этений гидратацид ямар катализатор ашигладаг вэ?",
+            "opts": [
+              "Төмөр (Fe)",
+              "Фосфорын хүчил (H₃PO₄)"
+            ],
+            "correct": 1,
+            "explain": "H₃PO₄ шингээсэн силикагель."
+          },
+          {
+            "q": "Гидратаци гэдэг нь ямар урвалын төрөл вэ?",
+            "opts": [
+              "Ус нэгдэх урвал",
+              "Ус салах урвал"
+            ],
+            "correct": 0,
+            "explain": "Гидра- = ус."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "5. [10.6.2.2 • Сонгох] **Биотүлш** гэж юуг хэлэх ба **биоэтанол**-ыг ямар түүхий эдээс гарган авдаг вэ?",
+        "options": [
+          "Амьд ургамал, биомассаас (чихрийн нишингэ, эрдэнэ шиш, улаан буудай, модны целлюлоз) гарган авдаг сэргээгдэх түлш",
+          "Сая сая жилийн өмнө үүссэн нефть, чулуун нүүрс",
+          "Зөвхөн уснаас электролизоор гаргасан хий",
+          "Шохойн чулуунаас гаргадаг хатуу түлш"
+        ],
+        "correct": 0,
+        "explain": "Биотүлш нь орчин үеийн ургамал/биомассаас гаргадаг тул нөхөн сэргээгддэг (биоэтанол, биодизель, биогаз).",
+        "inlineTheory": {
+          "title": "Биотүлшний түүхий эд",
+          "content": "Чихрийн нишингэ (сахароз), эрдэнэ шиш/буудай/төмс (цардуул) → ферментаци → <b>Биоэтанол</b>."
+        },
+        "remediation": [
+          {
+            "q": "Дараах түлшнүүдээс аль нь биотүлшинд ХАМААРАХГҮЙ вэ?",
+            "opts": [
+              "Биоэтанол",
+              "Бензин (нефтийн гаралтай)"
+            ],
+            "correct": 1,
+            "explain": "Бензин нь чулуужсан сэргээгдэхгүй түлш."
+          },
+          {
+            "q": "Малын баас, хүнсний хаягдлыг агааргүй ялзруулж гаргадаг CH₄-ийг юу гэдэг вэ?",
+            "opts": [
+              "Биогаз (биохийн түлш)",
+              "Керосин"
+            ],
+            "correct": 0,
+            "explain": "Биомассаас гарах хий."
+          },
+          {
+            "q": "Ургамлын тосноос гарган авдаг биотүлшийг юу гэдэг вэ?",
+            "opts": [
+              "Мазут",
+              "Биодизель"
+            ],
+            "correct": 1,
+            "explain": "Ургамлын тос + метанол → биодизель."
+          },
+          {
+            "q": "Биотүлшний гол онцлог шинж юу вэ?",
+            "opts": [
+              "Нөхөн сэргээгдэх эх үүсвэртэй, нүүрстөрөгчийн эргэлтэд ойрхон",
+              "Огт шатдаггүй"
+            ],
+            "correct": 0,
+            "explain": "Ургамал ургахдаа CO₂ шингээдэг."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "6. [10.6.2.2 • Сонгох] **Этанолын агаарт бүрэн шатах** урвалын тэгшитгэл ба 1 г-д ялгаруулах дулааныг (30 кДж/г) бусад түлштэй харьцуулсан зөв дүгнэлт аль нь вэ?",
+        "options": [
+          "C₂H₅OH + 2O₂ → 2CO₂ + 3H₂O; Октанаас их дулаан өгнө",
+          "Этанол агаарт огт шатдаггүй",
+          "C₂H₅OH + O₂ → 2C + 3H₂O",
+          "C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O;  Илчлэг нь октан (48 кДж/г) ба метанаас (55.5 кДж/г) бага боловч хөөгүй цэвэр цэнхэр дөлөөр шатдаг"
+        ],
+        "correct": 3,
+        "explain": "Тэнцүүлбэл: 2 C → 2CO₂ (4 O), 6 H → 3H₂O (3 O) → нийт 7 O. Этанолд өөрт нь 1 O байгаа тул зөвхөн 6 O буюу 3O₂ хэрэгтэй! Дулаан нь 30 кДж/г (< октан 48 кДж/г).",
+        "inlineTheory": {
+          "title": "Этанолын шаталт",
+          "content": "C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O (ΔH = -1367 кДж/моль ≈ <b>30 кДж/г</b>)."
+        },
+        "remediation": [
+          {
+            "q": "Этанолын шатах урвалд яагаад O₂-ийн өмнө 3.5 биш 3 тавигддаг вэ?",
+            "opts": [
+              "Этанолын молекулд өөрт нь 1 ширхэг O атом байдаг тул",
+              "H байхгүй тул"
+            ],
+            "correct": 0,
+            "explain": "1 + 3×2 = 7 O."
+          },
+          {
+            "q": "1 г этанол (30 кДж) ба 1 г мод (16 кДж) хоёрын аль нь илүү дулаан гаргах вэ?",
+            "opts": [
+              "Мод",
+              "Этанол"
+            ],
+            "correct": 1,
+            "explain": "30 > 16."
+          },
+          {
+            "q": "Этанол ба Метанолын аль нь шатахад 1 молиос илүү их дулаан ялгаруулах вэ?",
+            "opts": [
+              "Этанол (2 C-тэй тул ~1367 > ~726 кДж/моль)",
+              "Метанол"
+            ],
+            "correct": 0,
+            "explain": "Илүү олон C–H холбоо шатна."
+          },
+          {
+            "q": "Лабораторид ширээний жижиг «спиртэн дэн»-д ямар спирт хийдэг вэ?",
+            "opts": [
+              "Этанол (цэвэр дөлтэй, хөө гаргахгүй тул)",
+              "Мазут"
+            ],
+            "correct": 0,
+            "explain": "Спиртэн дэн."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "7. [10.6.2.3 • Сонгох] **C₄H₈O₂** молекул томьёотой карбон хүчил хэдэн бүтцийн изомертэй вэ?",
+        "options": [
+          "2 изомер: Бутаны хүчил ба 2-метилпропаны хүчил",
+          "4 изомер",
+          "1 изомер",
+          "3 изомер"
+        ],
+        "correct": 0,
+        "explain": "–COOH бүлэг 1 C эзэлдэг тул үлдсэн 3 C (пропил) нь 2 янзаар байрлана: шугаман (бутаны хүчил) ба салбарласан (2-метилпропаны хүчил).",
+        "inlineTheory": {
+          "title": "Карбон хүчлийн изомери",
+          "content": "1–3 C: тус бүр 1 • <b>4 C: 2 изомер</b> • 5 C (C₄H₉COOH): 4 изомер!"
+        },
+        "remediation": [
+          {
+            "q": "Хамгийн энгийн карбон хүчил аль нь вэ?",
+            "opts": [
+              "Метаны хүчил (HCOOH)",
+              "Этаны хүчил"
+            ],
+            "correct": 0,
+            "explain": "n=1: HCOOH."
+          },
+          {
+            "q": "2-метилпропаны хүчлийн хураангуй томьёо аль нь вэ?",
+            "opts": [
+              "CH₃–CH(CH₃)–COOH",
+              "CH₃–CH₂–CH₂–COOH"
+            ],
+            "correct": 0,
+            "explain": "2-р C дээр метилтэй."
+          },
+          {
+            "q": "Яагаад карбоксил бүлэг (–COOH) гинжний дунд байж чаддаггүй вэ?",
+            "opts": [
+              "Ус татдаг тул",
+              "C атом нь =O ба –OH-той 3 холбоо үүсгэсэн тул зөвхөн 1 чөлөөт холбоотой (үзүүрт л байна)"
+            ],
+            "correct": 1,
+            "explain": "Үргэлж төгсгөлийн №1 атом."
+          },
+          {
+            "q": "Пентаны хүчлийн изомер болох 2,2-диметилпропаны хүчлийн томьёо юу вэ?",
+            "opts": [
+              "CH₃(CH₂)₃COOH",
+              "(CH₃)₃C–COOH"
+            ],
+            "correct": 1,
+            "explain": "2-р C дээр хоёр –CH₃."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "8. [10.6.2.2 • Сонгох] Зураг дээрх **дэлгэрэнгүй байгууллын томьёо** ямар бодисыг илэрхийлж байна вэ?",
+        "svg": "<svg viewBox=\"0 0 260 105\" class=\"w-64 mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <text x=\"45\" y=\"58\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">C</text>\n                  <text x=\"100\" y=\"58\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">C</text>\n                  <text x=\"155\" y=\"58\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">C</text>\n                  <text x=\"208\" y=\"58\" fill=\"#38bdf8\" font-size=\"14\" font-weight=\"bold\">O–H</text>\n                  <line x1=\"58\" y1=\"53\" x2=\"96\" y2=\"53\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/>\n                  <line x1=\"113\" y1=\"53\" x2=\"151\" y2=\"53\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/>\n                  <line x1=\"168\" y1=\"53\" x2=\"203\" y2=\"53\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n                  <line x1=\"50\" y1=\"42\" x2=\"50\" y2=\"23\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"45\" y=\"19\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"50\" y1=\"64\" x2=\"50\" y2=\"83\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"45\" y=\"95\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"40\" y1=\"53\" x2=\"22\" y2=\"53\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"10\" y=\"57\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"105\" y1=\"42\" x2=\"105\" y2=\"23\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"19\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"105\" y1=\"64\" x2=\"105\" y2=\"83\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"95\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"160\" y1=\"42\" x2=\"160\" y2=\"23\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"155\" y=\"19\" fill=\"#fde047\" font-size=\"12\">H</text>\n                  <line x1=\"160\" y1=\"64\" x2=\"160\" y2=\"83\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"155\" y=\"95\" fill=\"#fde047\" font-size=\"12\">H</text>\n                </svg>",
+        "options": [
+          "Пропан-2-ол",
+          "Пропаны хүчил",
+          "Этанол",
+          "Пропан-1-ол"
+        ],
+        "correct": 3,
+        "explain": "3 C атомтай гинжний 1-р (захын) C дээр –OH бүлэг холбогдсон тул Пропан-1-ол (CH₃–CH₂–CH₂–OH).",
+        "inlineTheory": {
+          "title": "Бүтэц унших",
+          "content": "3 C + үзүүрийн –OH = Пропан-1-ол."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв –OH бүлэг дунд талын 2-р C дээр байсан бол юу болох вэ?",
+            "opts": [
+              "Бутан-2-ол",
+              "Пропан-2-ол"
+            ],
+            "correct": 1,
+            "explain": "CH₃–CH(OH)–CH₃."
+          },
+          {
+            "q": "Хэрэв хамгийн баруун C дээр =O ба –OH хоёулаа байсан бол ямар бодис болох вэ?",
+            "opts": [
+              "Пропан-1-ол",
+              "Пропаны хүчил (CH₃CH₂COOH)"
+            ],
+            "correct": 1,
+            "explain": "–COOH бүлэг болно."
+          },
+          {
+            "q": "Пропан-1-олын молекул томьёо юу вэ?",
+            "opts": [
+              "C₃H₇OH (эсвэл C₃H₈O)",
+              "C₃H₆O₂"
+            ],
+            "correct": 0,
+            "explain": "3 C, 8 H, 1 O."
+          },
+          {
+            "q": "Энэ бодис усанд уусах уу?",
+            "opts": [
+              "Огт уусахгүй",
+              "Тийм, бүрэн холилдоно"
+            ],
+            "correct": 1,
+            "explain": "C₁–C₃ спирт усанд хязгааргүй уусна."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "10.6.2.3",
+        "type": "match",
+        "text": "9. [10.6.2.3 • Харгалзуулах] Карбон хүчлийн ангийн эхний 5 гишүүнийг томьёотой нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Метаны хүчил",
+            "right": "HCOOH"
+          },
+          {
+            "left": "Этаны хүчил",
+            "right": "CH₃COOH"
+          },
+          {
+            "left": "Пропаны хүчил",
+            "right": "CH₃CH₂COOH"
+          },
+          {
+            "left": "Бутаны хүчил",
+            "right": "CH₃CH₂CH₂COOH"
+          }
+        ],
+        "explain": "Метаны (1 C), Этаны (2 C), Пропаны (3 C), Бутаны (4 C), Пентаны (5 C: CH₃(CH₂)₃COOH).",
+        "inlineTheory": {
+          "title": "Карбон хүчлийн эхний гишүүд",
+          "content": "Функциональ бүлэг –COOH доторх 1 C-ийг хамт тоолно!"
+        },
+        "remediation": [
+          {
+            "q": "Пентаны хүчилд хэдэн C ба H атом байх вэ?",
+            "opts": [
+              "C₅H₁₀O₂ (CH₃CH₂CH₂CH₂COOH)",
+              "C₆H₁₂O₂"
+            ],
+            "correct": 0,
+            "explain": "5 C, 10 H, 2 O."
+          },
+          {
+            "q": "Ахуйн хүнсний «цууны хүчил» (vinegar) нь эдгээрийн аль нь вэ?",
+            "opts": [
+              "Этаны хүчлийн 3–9%-ийн усан уусмал",
+              "Метаны хүчил"
+            ],
+            "correct": 0,
+            "explain": "CH₃COOH."
+          },
+          {
+            "q": "Шоргоолж болон халгайны өргөсөнд ямар хүчил агуулагддаг вэ?",
+            "opts": [
+              "Метаны хүчил (HCOOH)",
+              "Бутаны хүчил"
+            ],
+            "correct": 0,
+            "explain": "Шоргоолжны хүчил."
+          },
+          {
+            "q": "Ялзарсан цөцгийн тос ба хөлсөнд эвгүй үнэр өгдөг нь аль хүчил вэ?",
+            "opts": [
+              "Бутаны хүчил (тосны хүчил)",
+              "Этаны хүчил"
+            ],
+            "correct": 0,
+            "explain": "Butyrum = цөцгийн тос."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "10. [10.6.2.2 • Сонгох] 5 C атомтай **Пентан-1-ол**-ын салбарласан изомеруудын нэгийг сонгоно уу.",
+        "options": [
+          "3-метилпентан-1-ол",
+          "Бутан-1-ол",
+          "3-метилбутан-1-ол (CH₃–CH(CH₃)–CH₂–CH₂–OH)",
+          "Пропан-2-ол"
+        ],
+        "correct": 2,
+        "explain": "3-метилбутан-1-ол нь 4 + 1 = 5 C атомтай (C₅H₁₁OH) тул пентан-1-олын изомер мөн. 3-метилпентан-1-ол нь 6 C-тэй.",
+        "inlineTheory": {
+          "title": "C₅H₁₁OH изомерууд",
+          "content": "Пентан-1-ол, Пентан-2-ол, Пентан-3-ол, 2-метилбутан-1-ол, 3-метилбутан-1-ол, 2,2-диметилпропан-1-ол г.м. (нийт 8 изомер!)."
+        },
+        "remediation": [
+          {
+            "q": "3-метилбутан-1-ол дээр яагаад баруун талаас дугаарласан бэ?",
+            "opts": [
+              "–OH бүлэг баруун үзүүрт хамгийн ойр тул",
+              "Метил баруун талд тул"
+            ],
+            "correct": 0,
+            "explain": "–OH тэргүүлэх эрхтэй."
+          },
+          {
+            "q": "Пентан-3-ол томьёо аль нь вэ?",
+            "opts": [
+              "CH₃–CH₂–CH(OH)–CH₂–CH₃",
+              "CH₃–CH(OH)–CH₂–CH₂–CH₃"
+            ],
+            "correct": 0,
+            "explain": "–OH яг голын 3-р C дээр."
+          },
+          {
+            "q": "2,2-диметилпропан-1-олын томьёонд хэдэн C атом бий вэ?",
+            "opts": [
+              "5 C (пропан 3 + 2 метил = 5)",
+              "4 C"
+            ],
+            "correct": 0,
+            "explain": "C₅H₁₁OH."
+          },
+          {
+            "q": "Спиртийн бүх изомерт –OH бүлэг байх уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, –OH бүлэг нь спиртийн үндсэн бүлэг"
+            ],
+            "correct": 1,
+            "explain": "Спирт = гидроксил бүлэгтэй."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "11. [10.6.2.2 • Сонгох] Этений гидратациар этанол гарган авах урвалд **даралт 60–70 атм** ба **катализатор H₃PO₄** хэрэглэдэг. Энэ урвал яагаад эргэдэг ($\rightleftharpoons$) урвал вэ?",
+        "options": [
+          "Нэг чиглэлтэй тунадас буух урвал",
+          "Зөвхөн этанол задрах урвал",
+          "Хүчилтөрөгчтэй шатах урвал",
+          "Урвал хоёр чиглэлд явагддаг (этен + ус ⇌ этанол); өндөр даралт ба H₃PO₄ катализатор этанолын үүсэлтийг дэмжинэ"
+        ],
+        "correct": 3,
+        "explain": "Өндөр температурт этанол эргээд этен + ус болж задардаг (дегидратаци) тул гидратаци нь буцах (эргэдэг) тэнцвэрийн урвал юм.",
+        "inlineTheory": {
+          "title": "Гидратацийн нөхцөл",
+          "content": "CH₂=CH₂(х) + H₂O(х) ⇌ C₂H₅OH(х). 300 °C, 60–70 атм, H₃PO₄."
+        },
+        "remediation": [
+          {
+            "q": "Гидратацийн урвалд ус ямар төлөвт ордог вэ (300 °C)?",
+            "opts": [
+              "Усны уур (хий)",
+              "Шингэн ус"
+            ],
+            "correct": 0,
+            "explain": "300 °C > 100 °C тул хий."
+          },
+          {
+            "q": "Өрөөний температурт этен устай шууд урвалд орох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, катализатор ба халаалт шаардлагатай"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс этаныг эсвэл этенийг усаар түрж хурааж болдог!"
+          },
+          {
+            "q": "Ферментаци ба Гидратацийн аль нь сэргээгдэх ургамлаас гаргадаг арга вэ?",
+            "opts": [
+              "Гидратаци (нефтийн этен)",
+              "Ферментаци"
+            ],
+            "correct": 1,
+            "explain": "Ферментаци = био-арга."
+          },
+          {
+            "q": "Нэг моль этен устай урвалд ороход хэдэн моль этанол үүсэх вэ?",
+            "opts": [
+              "1 моль",
+              "2 моль"
+            ],
+            "correct": 0,
+            "explain": "1 : 1 харьцаа."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "12. [10.6.2.2 • Сонгох] Автомашинд **E10 түлш** (10% биоэтанол + 90% бензин) хэрэглэх нь цэвэр бензинээс ямар ялгаатай вэ?",
+        "options": [
+          "Илчлэг нь 2 дахин өснө",
+          "Нэг литр тутмын илчлэг арай бага (этанол 30 < октан 48 кДж/г) ч утаа/хөө багасгаж, нефть хэмнэнэ",
+          "Хөдөлгүүрт шатахгүй",
+          "Огт CO₂ ялгаруулахгүй"
+        ],
+        "correct": 1,
+        "explain": "Этанолын илчлэг бензинээс бага боловч хүчилтөрөгчтэй тул бүрэн шаталтыг сайжруулж, нефтийн хэрэглээг бууруулдаг.",
+        "inlineTheory": {
+          "title": "Этанолын түлшний шинж",
+          "content": "30 кДж/г < 48 кДж/г (октан) ба < 55.5 кДж/г (метан), гэхдээ сэргээгдэх ба цэвэр шатдаг."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад этанолын хувийн илчлэг (30 кДж/г) метанол (22.7 кДж/г)-оос их вэ?",
+            "opts": [
+              "Этанолд нүүрсустөрөгчийн хэсэг (–C₂H₅) илүү их, O-ийн хувь бага тул",
+              "Этанол хөнгөн тул"
+            ],
+            "correct": 0,
+            "explain": "O-ийн хувь 35% < 50%."
+          },
+          {
+            "q": "Этанол шатахдаа хөө (хар утаа) гаргадаг уу?",
+            "opts": [
+              "Их хөө гаргана",
+              "Бараг гаргахгүй, цэвэр шатна"
+            ],
+            "correct": 1,
+            "explain": "Молекулд нь O атом бий."
+          },
+          {
+            "q": "E85 түлш гэдэг нь юу вэ?",
+            "opts": [
+              "85% биоэтанол + 15% бензин",
+              "85% бензин"
+            ],
+            "correct": 0,
+            "explain": "E = Ethanol."
+          },
+          {
+            "q": "Этанол агаарт шатахад ямар 2 бодис үүсэх вэ?",
+            "opts": [
+              "CO₂ ба H₂O",
+              "CO ба H₂"
+            ],
+            "correct": 0,
+            "explain": "Бүрэн шаталтын бүтээгдэхүүн."
+          }
+        ]
+      },
+      {
+        "id": "I_13",
+        "criterion": "10.6.2.3",
+        "type": "fill",
+        "text": "13. [10.6.2.3 • Нөхөх] **Карбон хүчил** ба **Спирт**-ийн үндсэн ялгааг нөхнө үү.",
+        "segments": [
+          "1) Спирт нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "–COOH (карбоксил)",
+              "–OH (гидроксил)",
+              "–CHO"
+            ],
+            "correct": "–OH (гидроксил)"
+          },
+          " бүлэгтэй бөгөөд усан уусмал нь ",
+          {
+            "blankId": 1,
+            "options": [
+              "хүчтэй хүчиллэг",
+              "саармаг (pH ≈ 7)",
+              "хүчтэй шүлтлэг"
+            ],
+            "correct": "саармаг (pH ≈ 7)"
+          },
+          " байна.<br>2) Карбон хүчил нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "–COOH (карбоксил)",
+              "–NH₂",
+              "–OH"
+            ],
+            "correct": "–COOH (карбоксил)"
+          },
+          " бүлэгтэй бөгөөд сул хүчиллэг шинжтэй."
+        ],
+        "explain": "Этанол (C₂H₅OH) H⁺ ион үүсгэж диссоциацилагддаггүй тул саармаг (pH 7). Этаны хүчил (CH₃COOH) хэсэгчлэн H⁺ ялгаруулдаг сул хүчил.",
+        "inlineTheory": {
+          "title": "pH ба Функциональ бүлэг",
+          "content": "• R–OH → саармаг (pH = 7).<br>• R–COOH → сул хүчил (pH ≈ 2.5–3.5)."
+        },
+        "remediation": [
+          {
+            "q": "Этанолын усан уусмалд хөх лакмусын цаас хийвэл өнгө нь өөрчлөгдөх үү?",
+            "opts": [
+              "Улаан болно",
+              "Үгүй, саармаг тул өөрчлөгдөхгүй"
+            ],
+            "correct": 1,
+            "explain": "Спирт хүчил биш!"
+          },
+          {
+            "q": "Этаны хүчлийн усан уусмалд хөх лакмус ямар өнгөтэй болох вэ?",
+            "opts": [
+              "Улаан (хүчил тул)",
+              "Цэнхэр"
+            ],
+            "correct": 0,
+            "explain": "H⁺ ион үүсгэнэ."
+          },
+          {
+            "q": "CH₃COOH усанд диссоциацид ороход ямар ионууд үүсэх вэ?",
+            "opts": [
+              "CH₃⁺ ба OH⁻",
+              "CH₃COO⁻ ба H⁺"
+            ],
+            "correct": 1,
+            "explain": "Этаноат ион + устөрөгчийн ион."
+          },
+          {
+            "q": "Карбон хүчлийн нэршилд ямар төгсгөл авдаг вэ?",
+            "opts": [
+              "-ы хүчил (этаны хүчил)",
+              "-ол"
+            ],
+            "correct": 0,
+            "explain": "Метаны, этаны, пропаны хүчил."
+          }
+        ]
+      },
+      {
+        "id": "I_14",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "14. [10.6.2.2 • Сонгох] Метанол (CH₃OH)-оос бусад эхний 5 гишүүний дотор **нэгэн зэрэг салбарлаагүй гинжтэй бөгөөд –OH бүлэг нь төгсгөлийн C дээр биш** спирт аль нь вэ?",
+        "options": [
+          "2-метилпропан-1-ол",
+          "Пропан-2-ол эсвэл Бутан-2-ол",
+          "Этанол",
+          "Метанол"
+        ],
+        "correct": 1,
+        "explain": "Пропан-2-ол (CH₃–CH(OH)–CH₃) ба Бутан-2-ол (CH₃–CH₂–CH(OH)–CH₃) нь шулуун (салбарлаагүй) C гинжтэй боловч –OH бүлэг нь дотоод C дээр байрладаг.",
+        "inlineTheory": {
+          "title": "Спиртийн изомерийн төрлүүд",
+          "content": "• <b>Байрлалын изомери:</b> –OH-ийн дугаар өөр (бутан-1-ол vs бутан-2-ол).<br>• <b>Гинжний изомери:</b> C-ийн хэлхээ салбарласан (2-метилпропан-1-ол)."
+        },
+        "remediation": [
+          {
+            "q": "Пентан-2-ол ба Пентан-3-ол хоёр ямар төрлийн изомер вэ?",
+            "opts": [
+              "Байрлалын изомер (–OH байрлал өөр)",
+              "Функциональ бүлгийн"
+            ],
+            "correct": 0,
+            "explain": "2 ба 3 байрлал."
+          },
+          {
+            "q": "Этанол (C₂H₅OH) нь ямар ч C-тэй нь –OH холбосон 1-р байрлал болдог нь ямар учиртай вэ?",
+            "opts": [
+              "Давхар холбоотой тул",
+              "Зөвхөн 2 C-тэй тул аль нь ч үзүүр болно"
+            ],
+            "correct": 1,
+            "explain": "Хоёр C ижилхэн төгсгөл."
+          },
+          {
+            "q": "Спиртийн молекул масс C=1-ээс C=5 хүртэл яаж өөрчлөгддөг вэ?",
+            "opts": [
+              "Нэг CH₂ нэмэгдэх бүрд +14 г/моль-оор өснө",
+              "Буурна"
+            ],
+            "correct": 0,
+            "explain": "CH₂ = 12 + 2 = 14."
+          },
+          {
+            "q": "Бутан-1-олын молийн масс (C₄H₉OH) хэд вэ?",
+            "opts": [
+              "74 г/моль",
+              "58 г/моль"
+            ],
+            "correct": 0,
+            "explain": "4×12 + 10 + 16 = 74."
+          }
+        ]
+      },
+      {
+        "id": "I_15",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "15. [10.6.2.2 • Сонгох] Монгол оронд биоэтанолыг улаан буудай болон төмснөөс гарган авах боломжтой юу?",
+        "options": [
+          "Үгүй, зөвхөн нефтээс гардаг",
+          "Тийм, буудай ба төмс цардуул их агуулдаг тул эхлээд глюкоз болгон задлаад дараа нь ферментациар этанол гаргаж болно",
+          "Тийм, шууд гидратаци хийнэ",
+          "Үгүй, улаан буудай шатдаггүй"
+        ],
+        "correct": 1,
+        "explain": "Цардуул (полисахарид) → ферментээр глюкоз (C₆H₁₂O₆) → дрожжиор ферментаци → этанол (C₂H₅OH).",
+        "inlineTheory": {
+          "title": "Цардуул → Биоэтанол",
+          "content": "Улаан буудай / Төмс / Эрдэнэ шиш (цардуул) → Сахар → Ферментаци → Биоэтанол."
+        },
+        "remediation": [
+          {
+            "q": "Чихрийн нишингэ ба чихрийн манжингийн давуу тал нь юу вэ?",
+            "opts": [
+              "Цардуултай",
+              "Шууд уусдаг сахар (сахароз) агуулдаг тул боловсруулах шат цөөн"
+            ],
+            "correct": 1,
+            "explain": "Бразилд чихрийн нишингэ их ашигладаг."
+          },
+          {
+            "q": "Ферментацийн үед ямар хий ялгаран гарч бөмбөлөг үүсгэдэг вэ?",
+            "opts": [
+              "Нүүрсхүчлийн хий (CO₂)",
+              "Устөрөгч (H₂)"
+            ],
+            "correct": 0,
+            "explain": "Шохойн усыг булингартуулна."
+          },
+          {
+            "q": "Ферментациар шууд 100% цэвэр спирт гардаг уу?",
+            "opts": [
+              "Үгүй, 12–15%-ийн усан уусмал гардаг (хэт их спиртэд дрожжи үхдэг!)",
+              "Тийм, 100%"
+            ],
+            "correct": 0,
+            "explain": "Дараа нь нэрлэгээр цэвэршүүлнэ."
+          },
+          {
+            "q": "Этанолын уусмалыг өтгөрүүлж цэвэршүүлэхийн тулд ямар физик арга ашигладаг вэ?",
+            "opts": [
+              "Хэсэгчилсэн нэрлэг (78 °C ба 100 °C буцлах цэгийн ялгаагаар)",
+              "Шүүх арга"
+            ],
+            "correct": 0,
+            "explain": "Спирт 78.4 °C-т түрүүлж ууршина."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Физик шинж, Биотүлш & Дихромат исэлдэлт",
+    "title": "II түвшин: Физикийн шинж чанар, Биотүлшний харьцуулалт, Исэлдэх урвал ба Арга зүйн харьцуулалт",
+    "criteria": "Шалгуур (10.6.2.2-II & 10.6.2.3-II): Спирт, карбон хүчлийн физикийн шинж чанарыг тодорхойлох; биотүлшийг ердийн түлштэй харьцуулах; K₂Cr₂O₇/H⁺-аар исэлдэх тэгшитгэл бичих; гидратаци ба ферментацийн давуу сул талыг хэлэлцэх.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "1. [10.6.2.2 • Сонгох] Спиртийн гомологийн эхний 5 гишүүний (метанол → пентанол) **физикийн шинж чанар**-ыг зөв тодорхойлсон мөр аль нь вэ?",
+        "options": [
+          "Бүгд өрөөний температурт өнгөгүй, өвөрмөц үнэртэй ШИНГЭН; C₁–C₃ нь усанд хязгааргүй уусна, буцлах цэг нь 65 °C-аас 138 °C хүртэл өсдөг",
+          "C₁–C₄ нь хий төлөвтэй",
+          "Бүгд усанд огт уусахгүй",
+          "Бүгд хатуу талст бодис"
+        ],
+        "correct": 0,
+        "explain": "Алканаас ялгаатай нь C₁ (метанол 65 °C) хүртэл өрөөний температурт шингэн! Эхний 3 гишүүн усанд бүрэн уусна, бутан-1-ол ~8 г/100 г уусна.",
+        "inlineTheory": {
+          "title": "Эхний 5 спиртийн буцлах цэг",
+          "content": "CH₃OH (65 °C) → C₂H₅OH (78 °C) → C₃H₇OH (97 °C) → C₄H₉OH (118 °C) → C₅H₁₁OH (138 °C). Бүгд <b>шингэн</b>!"
+        },
+        "remediation": [
+          {
+            "q": "Этанол хэдэн градуст буцалдаг вэ?",
+            "opts": [
+              "-89 °C",
+              "78.4 °C"
+            ],
+            "correct": 1,
+            "explain": "Уснаас бага (78.4 < 100 °C)."
+          },
+          {
+            "q": "Хэрэв метанол (65 °C) ба ус (100 °C) холилдсон байвал аль нь түрүүлж нэрэгдэх вэ?",
+            "opts": [
+              "Ус",
+              "Метанол"
+            ],
+            "correct": 1,
+            "explain": "Буцлах цэг бага нь түрүүлж гарна."
+          },
+          {
+            "q": "Метанол ба Этанол усанд уусахаараа давхар үе үүсгэх үү?",
+            "opts": [
+              "Үгүй, нэгэн төрлийн тунгалаг уусмал болно",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Устөрөгчийн холбоогоор бүрэн холилдоно."
+          },
+          {
+            "q": "Метанол хүний биед ямар аюултай вэ?",
+            "opts": [
+              "Маш хортой! Бага тун ч хараагүй болгож үхэлд хүргэнэ",
+              "Хоргүй"
+            ],
+            "correct": 0,
+            "explain": "Метанол бол хүчтэй хор."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "2. [10.6.2.3 • Сонгох] **Карбон хүчлүүдийн (метаны → пентаны хүчил)** физикийн шинж чанарыг зөв тодорхойлно уу.",
+        "options": [
+          "Карбон хүчлүүд хийн төлөвтэй, усанд уусдаггүй",
+          "Бүгд амтгүй хатуу бодис",
+          "Эхний гишүүд нь хурц үнэртэй өнгөгүй шингэн; буцлах цэг нь спиртээс ч өндөр (этаны хүчил 118 °C, цэвэр нь +16.7 °C-т хөлдөн мөс шиг болдог тул «мөсөн цуу» гэнэ); C₁–C₄ усанд сайн уусна",
+          "Этаны хүчлийн буцлах цэг 30 °C"
+        ],
+        "correct": 2,
+        "explain": "Этаны хүчил (CH₃COOH) нь +16.7 °C-т хайлж, 118 °C-т буцална (уснаас ч өндөр!). C₁–C₄ усанд сайн уусах ба C тоо ихсэхэд уусах чанар буурч тосорхог болно.",
+        "inlineTheory": {
+          "title": "Карбон хүчлийн физик шинж",
+          "content": "• Метаны хүчил: T_буц 101 °C, T_хайл +8 °C.<br>• Этаны хүчил: T_буц 118 °C, T_хайл +16.7 °C («мөсөн цуу»).<br>• Бутаны хүчил: 164 °C."
+        },
+        "remediation": [
+          {
+            "q": "Цэвэр этаны хүчлийг яагаад «мөсөн цууны хүчил» гэж нэрлэдэг вэ?",
+            "opts": [
+              "+16.7 °C-аас доош сэрүүн өрөөнд мөс шиг цагаан талст болон хөлддөг тул",
+              "Устай хольсон тул"
+            ],
+            "correct": 0,
+            "explain": "Хайлах цэг 16.7 °C."
+          },
+          {
+            "q": "Этаны хүчил (118 °C) ба Этанол (78 °C) хоёрын аль нь өндөр температурт буцлах вэ?",
+            "opts": [
+              "Этаны хүчил (димер үүсгэж давхар устөрөгчийн холбоогоор холбогддог)",
+              "Этанол"
+            ],
+            "correct": 0,
+            "explain": "Карбон хүчил 2 молекул хоорондоо 2 устөрөгчийн холбоо үүсгэнэ."
+          },
+          {
+            "q": "Пентаны хүчил (C₄H₉COOH) ба Метаны хүчил (HCOOH) хоёрын аль нь усанд илүү сайн уусах вэ?",
+            "opts": [
+              "Метаны хүчил (бүрэн уусна)",
+              "Пентаны хүчил"
+            ],
+            "correct": 0,
+            "explain": "Урт гинж уусалтыг бууруулна."
+          },
+          {
+            "q": "10–12 °C сэрүүн лабораторид цэвэр этаны хүчил ямар төлөвт харагдах вэ?",
+            "opts": [
+              "Хий",
+              "Хатуу талст"
+            ],
+            "correct": 1,
+            "explain": "12 °C < 16.7 °C тул хөлдсөн байна."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "3. [10.6.2.2 • Сонгох] **Этанолыг хүчтэй исэлдүүлэгч — хүчиллэгжүүлсэн калийн дихромат (K₂Cr₂O₇ / H₂SO₄)**-аар буцалгах нөхцөлд бүрэн исэлдүүлэх урвалын зөв тэгшитгэл ба өнгөний өөрчлөлт аль нь вэ?",
+        "options": [
+          "C₂H₅OH + H₂ → C₂H₆ + H₂O",
+          "C₂H₅OH + 2[O] —(K₂Cr₂O₇/H⁺, t°)→ CH₃COOH + H₂O;  Уусмалын улбар шар өнгө НОГООН болно",
+          "CH₃COOH + [O] → C₂H₅OH;  Өнгөгүй болно",
+          "C₂H₅OH + 2[O] → C₂H₆ + H₂O;  Хөх өнгө улаан болно"
+        ],
+        "correct": 1,
+        "explain": "Хүчиллэг орчинд Cr₂O₇²⁻ (улбар шар, Cr⁺⁶) нь этанолыг этаны хүчил (CH₃COOH) болгон исэлдүүлээд өөрөө Cr³⁺ (ногоон) болон ангижирна!",
+        "inlineTheory": {
+          "title": "Спиртийн исэлдэлтийн тэмдэг",
+          "content": "<b>Улбар шар (Cr₂O₇²⁻) → Ногоон (Cr³⁺)</b>.<br>Анхдагч спирт + 2[O] → Карбон хүчил + H₂O."
+        },
+        "remediation": [
+          {
+            "q": "Калийн дихромат (K₂Cr₂O₇)-ын уусмал анх ямар өнгөтэй байдаг вэ?",
+            "opts": [
+              "Тод улбар шар",
+              "Ногоон"
+            ],
+            "correct": 0,
+            "explain": "Cr(+6) улбар шар өнгөтэй."
+          },
+          {
+            "q": "Урвалын дараа үүсэх хром(III)-ийн ион (Cr³⁺) ямар өнгөтэй вэ?",
+            "opts": [
+              "Ногоон",
+              "Ягаан"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс согтууруулах ундаа шалгагч (алкотестер) улбар шараас ногоон болдог!"
+          },
+          {
+            "q": "Пропан-1-олыг (C₃H₇OH) K₂Cr₂O₇/H⁺-аар бүрэн исэлдүүлбэл ямар хүчил үүсэх вэ?",
+            "opts": [
+              "Этаны хүчил",
+              "Пропаны хүчил (C₂H₅COOH)"
+            ],
+            "correct": 1,
+            "explain": "3 C-тэй спиртээс 3 C-тэй хүчил."
+          },
+          {
+            "q": "Хэрэв исэлдүүлэгчээр KMnO₄/H⁺ (ягаан) авбал уусмал ямар болох вэ?",
+            "opts": [
+              "Өнгөгүй болно (Mn²⁺)",
+              "Хар болно"
+            ],
+            "correct": 0,
+            "explain": "Ягаан өнгө арилна."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "10.6.2.2",
+        "type": "match",
+        "text": "4. [10.6.2.2 • Харгалзуулах] **Биотүлш (биоэтанол, биодизель)** ба **Ердийн чулуужсан түлш (бензин, дизель)**-ний шинж чанарыг харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Эх үүсвэрийн нөөц",
+            "right": "Биотүлш: Сэргээгдэх ургамал | Ердийн: Шавхагдах нефть"
+          },
+          {
+            "left": "Нүүрсхүчлийн хийн (CO₂) тэнцэл",
+            "right": "Биотүлш: Ургамал CO₂ шингээдэг (тэнцвэрт ойр) | Ердийн: Шинэ CO₂ нэмнэ"
+          },
+          {
+            "left": "Хувийн илчлэг (кДж/г)",
+            "right": "Биоэтанол (30 кДж/г) < Бензин (48 кДж/г)"
+          },
+          {
+            "left": "Хөдөлгүүрийн шаталтын цэвэршил",
+            "right": "Биоэтанол: O агуулсан тул утаа/хөө багатай"
+          }
+        ],
+        "explain": "Биотүлш нь сэргээгдэх, цэвэр шатдаг давуу талтай ч бензинээс бага илчлэгтэй.",
+        "inlineTheory": {
+          "title": "Биотүлш vs Ердийн түлш",
+          "content": "Сэргээгдэх & CO₂ эргэлт ✅ vs Илчлэг арай бага ❌."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад биоэтанолыг «нүүрстөрөгчийн хувьд төвийг сахисан» (carbon neutral)-д ойр гэдэг вэ?",
+            "opts": [
+              "Шатахад гарсан CO₂-ыг дараагийн ургац ургахдаа фотосинтезээр буцааж шингээдэг тул",
+              "Огт CO₂ гардаггүй тул"
+            ],
+            "correct": 0,
+            "explain": "Богино хугацааны байгалийн эргэлт."
+          },
+          {
+            "q": "Хэрэв машинд ижил зайд явахад бензин 10 л ордог бол цэвэр этанол хэдэн литр орох вэ?",
+            "opts": [
+              "10 литрээс ИХ (~15 л, илчлэг бага тул)",
+              "5 л"
+            ],
+            "correct": 0,
+            "explain": "30 < 48 кДж/г."
+          },
+          {
+            "q": "Чулуужсан түлш (нефть, нүүрс) яагаад агаар мандлын CO₂-ыг тасралтгүй өсгөдөг вэ?",
+            "opts": [
+              "Хүйтэн тул",
+              "Сая сая жил газарт хадгалагдсан нүүрстөрөгчийг хурдан шатааж гаргадаг тул"
+            ],
+            "correct": 1,
+            "explain": "Эргэлтэд ороогүй нөөцийг чөлөөлнө."
+          },
+          {
+            "q": "Биоэтанолд хүхрийн (S) хольц байдаг уу?",
+            "opts": [
+              "Бараг байхгүй (SO₂ хүчиллэг бороо үүсгэхгүй)",
+              "Маш их"
+            ],
+            "correct": 0,
+            "explain": "Цэвэр ургамлын сахар."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "5. [10.6.2.2 • Сонгох] Этанол гарган авах **Гидратаци** ба **Ферментаци** хоёр аргын **давуу болон сул талыг** харьцуулсан ЗӨВ өгүүлбэрийг сонгоно уу.",
+        "options": [
+          "Гидратаци 20 °C-т катализаторгүй явагддаг",
+          "Гидратаци: Маш хурдан, тасралтгүй, цэвэр (~95%) этанол гарна, гэхдээ нефть (сэргээгдэхгүй) ба их энерги (300 °C, 60 атм) шаардана. Ферментаци: Сэргээгдэх ургамал, бага энерги (37 °C), гэхдээ удаан, үечилсэн, шингэрүүлсэн (~15%) уусмал гарна",
+          "Ферментаци 1 минутад 100% цэвэр этанол гаргадаг",
+          "Аль аль нь түүхий эдээр нефть ашигладаг"
+        ],
+        "correct": 1,
+        "explain": "Арга бүр эсрэг давуу-сул талтай: Гидратаци = хурдан + цэвэр + тасралтгүй (нефть, өндөр t°/P); Ферментаци = сэргээгдэх + бага t° (удаан, нэрэх шаардлагатай).",
+        "inlineTheory": {
+          "title": "2 аргын харьцуулалт",
+          "content": "• <b>Гидратаци:</b> Хурдан ✅, Цэвэр ✅ | Нефть ❌, 300 °C/60 атм ❌.<br>• <b>Ферментаци:</b> Сэргээгдэх ✅, 37 °C ✅ | Удаан ❌, 15% (нэрнэ) ❌."
+        },
+        "remediation": [
+          {
+            "q": "Үйлдвэрлэлийн процесс тасралтгүй (24/7 хоолойгоор) явагддаг нь аль арга вэ?",
+            "opts": [
+              "Этений гидратаци",
+              "Ферментаци (зуух дүүргэж хүлээдэг — batch)"
+            ],
+            "correct": 0,
+            "explain": "Тасралтгүй урсгалтай реактор."
+          },
+          {
+            "q": "Аль аргаар гаргасан спиртийг нэрэх зардал илүү өндөр байх вэ?",
+            "opts": [
+              "Ферментаци (85% устай тул их ус халааж нэрнэ)",
+              "Гидратаци"
+            ],
+            "correct": 0,
+            "explain": "15% уусмалыг нэрэхэд их түлш орно."
+          },
+          {
+            "q": "Хэрэв улс оронд нефть байхгүй, харин эрдэнэ шиш элбэг бол аль арга ашигтай вэ?",
+            "opts": [
+              "Гидратаци",
+              "Ферментаци"
+            ],
+            "correct": 1,
+            "explain": "Дотоодын сэргээгдэх түүхий эд."
+          },
+          {
+            "q": "Эмийн болон ундааны үйлдвэрт аль аргаар гаргасан этанолыг түлхүү хэрэглэдэг вэ?",
+            "opts": [
+              "Ферментацийн аргаар (цэвэр хүнсний түүхий эдээс)",
+              "Нефтийн этенээс"
+            ],
+            "correct": 0,
+            "explain": "Хүнсний зориулалт."
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "10.6.2.2",
+        "type": "fill",
+        "text": "6. [10.6.2.2 • Нөхөх] Пропан-1-ол ба Бутан-1-олын исэлдэлтийн тэгшитгэлийг нөхнө үү.",
+        "segments": [
+          "1) CH₃CH₂CH₂OH + 2[O] —(K₂Cr₂O₇/H⁺)→ ",
+          {
+            "blankId": 0,
+            "options": [
+              "CH₃COOH + H₂O",
+              "CH₃CH₂COOH + H₂O",
+              "C₃H₈"
+            ],
+            "correct": "CH₃CH₂COOH + H₂O"
+          },
+          "<br>2) Дихроматын улбар шар уусмал ",
+          {
+            "blankId": 1,
+            "options": [
+              "ногоон (Cr³⁺)",
+              "цэнхэр (Cu²⁺)",
+              "хар"
+            ],
+            "correct": "ногоон (Cr³⁺)"
+          },
+          " өнгөтэй болно."
+        ],
+        "explain": "3 C-тэй пропан-1-ол исэлдэхэд 3 C-тэй пропаны хүчил + H₂O үүснэ. Cr₂O₇²⁻ → Cr³⁺ болж ногоон өнгө өгнө.",
+        "inlineTheory": {
+          "title": "Исэлдэлтийн дүрэм",
+          "content": "R–CH₂OH + 2[O] → R–COOH + H₂O (C атомын тоо өөрчлөгдөхгүй!)."
+        },
+        "remediation": [
+          {
+            "q": "Метанол (CH₃OH)-ыг хүчтэй исэлдүүлэгчээр исэлдүүлбэл эхлээд метаны хүчил, цааш юу болох вэ?",
+            "opts": [
+              "Этаны хүчил",
+              "CO₂ + H₂O"
+            ],
+            "correct": 1,
+            "explain": "HCOOH амархан CO₂ + H₂O болно."
+          },
+          {
+            "q": "Бутан-1-олыг (C₄H₉OH) K₂Cr₂O₇/H⁺-аар бүрэн исэлдүүлбэл ямар хүчил үүсэх вэ?",
+            "opts": [
+              "Бутаны хүчил (C₃H₇COOH)",
+              "Пропаны хүчил"
+            ],
+            "correct": 0,
+            "explain": "4 C → 4 C."
+          },
+          {
+            "q": "Энэ урвалд [O] тэмдэг юуг илэрхийлдэг вэ?",
+            "opts": [
+              "Исэлдүүлэгчээс (K₂Cr₂O₇) ирж буй хүчилтөрөгчийн атомыг",
+              "Цэвэр O₂ хийг"
+            ],
+            "correct": 0,
+            "explain": "Исэлдүүлэгчийн товч тэмдэглэгээ."
+          },
+          {
+            "q": "Хүчил нэмэлгүй дан усан K₂Cr₂O₇-оор спиртийг исэлдүүлэхэд урвал сайн явагдах уу?",
+            "opts": [
+              "Удаан эсвэл явагдахгүй — хүчиллэг орчин (H₂SO₄) заавал хэрэгтэй",
+              "Хурдан явагдана"
+            ],
+            "correct": 0,
+            "explain": "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "7. [10.6.2.2 • Сонгох] Дараах 4 спиртээс АЛЬ нь өрөөний температурт усанд ХАМГИЙН МУУ уусах вэ?",
+        "options": [
+          "Пентан-1-ол (C₅H₁₁OH)",
+          "Этанол (C₂H₅OH)",
+          "Метанол (CH₃OH)",
+          "Пропан-1-ол (C₃H₇OH)"
+        ],
+        "correct": 0,
+        "explain": "C₁–C₃ спиртүүд усанд бүрэн уусна. Пентан-1-ол нь 5 нүүрстөрөгчийн урт туйлгүй сүүлтэй тул усанд маш бага (~2.2 г/100 г) уусаж үелэнэ.",
+        "inlineTheory": {
+          "title": "Спиртийн уусалт",
+          "content": "C₁–C₃: Бүрэн уусна → C₄: Хэсэгчлэн (~8%) → <b>C₅+: Маш муу уусна</b>."
+        },
+        "remediation": [
+          {
+            "q": "Этанол ба Усыг 1:1 холивол хэдэн үе харагдах вэ?",
+            "opts": [
+              "1 тунгалаг үе (бүрэн холилдоно)",
+              "2 үе"
+            ],
+            "correct": 0,
+            "explain": "Устөрөгчийн холбоо үүсгэнэ."
+          },
+          {
+            "q": "Гексан-1-ол (C₆H₁₃OH)-ыг усанд хийвэл уснаас хөнгөн тул хаана тогтох вэ?",
+            "opts": [
+              "Ёроолд живнэ",
+              "Усан дээр хөвж дээд үе болно"
+            ],
+            "correct": 1,
+            "explain": "ρ ≈ 0.81 < 1.0 г/см³."
+          },
+          {
+            "q": "Яагаад бутан-1-ол нь пентан-1-олоос арай сайн уусдаг вэ?",
+            "opts": [
+              "Ус татдаггүй тул",
+              "Туйлгүй нүүрсустөрөгчийн хэсэг нь богино (4 C < 5 C) тул"
+            ],
+            "correct": 1,
+            "explain": "Туйлт –OH-ийн нөлөө илүү их."
+          },
+          {
+            "q": "Усанд сайн уусдаг чанарыг нь ашиглан этанолыг юунд өргөн хэрэглэдэг вэ?",
+            "opts": [
+              "Уусгагч (эм, үнэртэн, будаг, лак) болон антисептик",
+              "Зам хучих"
+            ],
+            "correct": 0,
+            "explain": "Ус ба органик бодисыг хоёуланг нь уусгадаг!"
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "8. [10.6.2.3 • Сонгох] 20 °C өрөөний температурт **Метаны хүчил**, **Этаны хүчил**, **Пентаны хүчил** бүгд ямар төлөвт байх ба **цахилгаан дамжуулах** уу?",
+        "options": [
+          "Бүгд хийн төлөвтэй",
+          "Цэвэр хэлбэрээрээ 100% дамжуулдаг",
+          "Бүгд шингэн төлөвтэй; цэвэр хэлбэрээр дамжуулахгүй ч усан уусмалдаа сул ионжиж сулхан цахилгаан дамжуулна",
+          "Бүгд хатуу давс"
+        ],
+        "correct": 2,
+        "explain": "C₁–C₉ карбон хүчлүүд өрөөний t°-д шингэн (16.7 °C-аас дээш этаны хүчил шингэн). Усанд CH₃COO⁻ + H⁺ болж хэсэгчлэн ионждог тул сул электролит юм.",
+        "inlineTheory": {
+          "title": "Карбон хүчил = Сул электролит",
+          "content": "CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺ (~1% орчим л ионжино)."
+        },
+        "remediation": [
+          {
+            "q": "Этаны хүчлийн 0.1 М усан уусмалын чийдэн 0.1 М HCl-ээс яагаад бүдэг асах вэ?",
+            "opts": [
+              "Ионы концентраци бага (сул диссоциаци) тул",
+              "Уусахгүй тул"
+            ],
+            "correct": 0,
+            "explain": "Сул электролит."
+          },
+          {
+            "q": "Этаны хүчлийн усан уусмалд pH-ийн утга 7-оос их үү, бага уу?",
+            "opts": [
+              "Их (>7)",
+              "Бага (~2.5–3.5, хүчиллэг)"
+            ],
+            "correct": 1,
+            "explain": "H⁺ ионтой тул pH < 7."
+          },
+          {
+            "q": "Карбон хүчлийн нүүрстөрөгчийн тоо 10-аас ихэсвэл (жишээ нь стеарины хүчил C₁₇H₃₅COOH) ямар төлөвтэй болох вэ?",
+            "opts": [
+              "Хий",
+              "Хатуу (лав хэлбэртэй, усанд уусахгүй)"
+            ],
+            "correct": 1,
+            "explain": "Дээд карбон хүчил хатуу."
+          },
+          {
+            "q": "Этаны хүчлийн хурц үнэр нь юутай адил вэ?",
+            "opts": [
+              "Нимбэг",
+              "Хүнсний цуу (уксус)"
+            ],
+            "correct": 1,
+            "explain": "Цууны үндсэн бүрэлдэхүүн."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "9. [10.6.2.2 • Сонгох] Яагаад **архи/дарс (этанолын уусмал)**-ыг онгорхой орхиход хэд хоногийн дараа **гашилж цууны хүчил** болдог вэ?",
+        "options": [
+          "Агаарын хүчилтөрөгч (O₂) нь цууны хүчлийн бактерийн (Acetobacter) тусламжтай этанолыг исэлдүүлж этаны хүчил (CH₃COOH) болгодог тул",
+          "Ус задардаг тул",
+          "Азот уусаж хүчил болдог тул",
+          "Этанол ууршиж ус үлддэг тул"
+        ],
+        "correct": 0,
+        "explain": "C₂H₅OH + O₂ —(бактери)→ CH₃COOH + H₂O. Тиймээс дарс исгэхэд (ферментаци) агаар оруулдаггүй, харин байгалийн цуу хийхэд агаар оруулдаг!",
+        "inlineTheory": {
+          "title": "Био-исэлдэлт",
+          "content": "Этанол + O₂ —(Acetobacter)→ Этаны хүчил + H₂O."
+        },
+        "remediation": [
+          {
+            "q": "Дарснаас байгалийн цуу (wine vinegar) хийхэд ямар хий шаардлагатай вэ?",
+            "opts": [
+              "Устөрөгч (H₂)",
+              "Агаарын хүчилтөрөгч (O₂)"
+            ],
+            "correct": 1,
+            "explain": "Исэлдүүлэх урвал."
+          },
+          {
+            "q": "Хэрэв дарсыг битүү бөглөөтэй хадгалбал цуу болох уу?",
+            "opts": [
+              "Үгүй, O₂ байхгүй тул исэлдэхгүй",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Хүчилтөрөгчөөс тусгаарлана."
+          },
+          {
+            "q": "Этанолын исэлдэлтээр үүссэн этаны хүчил pH-ийг яах вэ?",
+            "opts": [
+              "Өсгөнө",
+              "Бууруулна (7 → ~3, хүчиллэг болгоно)"
+            ],
+            "correct": 1,
+            "explain": "Хүчил үүссэн тул."
+          },
+          {
+            "q": "Этаны хүчил нь хүний эрүүл мэндэд бага концентрациар (3–5%) хоол хүнсэнд хэрэглэгддэг үү?",
+            "opts": [
+              "Тийм (хүнсний цуу), гэхдээ конц. 70–80% эссенц аюултай түлнэ!",
+              "Огт хэрэглэдэггүй"
+            ],
+            "correct": 0,
+            "explain": "Концентрациас хамаарна."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "10. [10.6.2.2 • Сонгох] Эхний 5 гишүүний дотор **төгсгөлийн нүүрстөрөгч биш** байрлалд –OH бүлэг агуулсан, **бутанолын изомер** аль нь вэ?",
+        "options": [
+          "Пентан-2-ол",
+          "Бутан-2-ол",
+          "2-метилпропан-1-ол",
+          "Бутан-1-ол"
+        ],
+        "correct": 1,
+        "explain": "Бутан-2-ол (CH₃CH₂CH(OH)CH₃) нь 4 C-тэй бутанолын изомер ба –OH нь 2-р байрлалд байна.",
+        "inlineTheory": {
+          "title": "Бутанолын изомер",
+          "content": "Анхдагч: Бутан-1-ол, 2-метилпропан-1-ол.<br>Хоёрдогч: <b>Бутан-2-ол</b>.<br>Гуравдагч: 2-метилпропан-2-ол."
+        },
+        "remediation": [
+          {
+            "q": "Бутан-2-ол нь анхдагч, хоёрдогч, гуравдагч спиртийн аль нь вэ?",
+            "opts": [
+              "Анхдагч",
+              "Хоёрдогч (–OH бүхий C нь 2 өөр C-тэй холбогдсон)"
+            ],
+            "correct": 1,
+            "explain": "CH₃–CH(OH)–C₂H₅."
+          },
+          {
+            "q": "2-метилпропан-2-ол (гуравдагч спирт) нь K₂Cr₂O₇/H⁺-аар хялбар исэлдэх үү?",
+            "opts": [
+              "Үгүй! –OH-той C дээр H атом байхгүй тул исэлдэхгүй (улбар шар хэвээр)",
+              "Хүчил болно"
+            ],
+            "correct": 0,
+            "explain": "Гуравдагч спирт исэлдэхгүй!"
+          },
+          {
+            "q": "Бутан-1-ол ба Бутан-2-олын аль нь илүү өндөр температурт буцлах вэ?",
+            "opts": [
+              "Бутан-2-ол",
+              "Бутан-1-ол (118 °C > 99.5 °C, –OH үзүүрт тул халхлагдаагүй)"
+            ],
+            "correct": 1,
+            "explain": "Анхдагч спирт илүү хүчтэй H-холбоо үүсгэнэ."
+          },
+          {
+            "q": "Бутанолын аль ч изомерийг дегидратаци хийвэл ямар ангийн бодис үүсэх вэ?",
+            "opts": [
+              "Бутан",
+              "Бутен (алкен) + H₂O"
+            ],
+            "correct": 1,
+            "explain": "Спирт − H₂O → Алкен."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "11. [10.6.2.2 • Сонгох] Биотүлш үйлдвэрлэхэд **«Хоол хүнс ба Түлшний өрсөлдөөн»** гэдэг асуудал яагаад гардаг вэ?",
+        "options": [
+          "Биоэтанолыг ууж болдоггүй тул",
+          "Нефть дуусахгүй тул",
+          "Биотүлш хэт хүйтэн байдаг тул",
+          "Биоэтанолд эрдэнэ шиш, буудай, чихрийн нишингэ зэрэг хүнсний таримал ба үржил шимтэй газар ихээр ашиглах нь хүнсний үнийг өсгөж, ой модыг огтлоход хүргэж болзошгүй"
+        ],
+        "correct": 3,
+        "explain": "1-р үеийн биотүлш нь хүнсний үр тариа ашигладаг сул талтай. Тиймээс орчин үед хүнсний биш хаягдал сүрэл, модны үртэс (целлюлоз)-ээс 2-р үеийн биоэтанол гаргахыг зорьдог.",
+        "inlineTheory": {
+          "title": "Биотүлшний сул тал",
+          "content": "Газар ба хүнсний нөөцийн өрсөлдөөн, ус/бордооны зардал, хүйтэнд асах чадвар сул."
+        },
+        "remediation": [
+          {
+            "q": "Хүнсний бус сүрэл, модны үртэснээс гаргадаг биоэтанолыг ямар үеийн гэдэг вэ?",
+            "opts": [
+              "0-р үеийн",
+              "2-р үеийн (целлюлозын) биотүлш"
+            ],
+            "correct": 1,
+            "explain": "Хүнсний нөөцтэй өрсөлдөхгүй."
+          },
+          {
+            "q": "Өвлийн хүйтэнд (-30 °C) цэвэр биоэтанолоор (E100) машин асаахад ямар бэрхшээл гарах вэ?",
+            "opts": [
+              "Дэгдэмхий чанар бензинээс муу тул хүйтэнд асахад хэцүү",
+              "Шатдаггүй"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс E10 эсвэл E85 болгож бензин холино."
+          },
+          {
+            "q": "Биоэтанол нь бензиний хоолой, резинд зэврэлт/ус таталт үүсгэж болох уу?",
+            "opts": [
+              "Тийм, ус татамхай тул хуучин хөдөлгүүрийн резин ба металлыг гэмтээж болно",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "E10-аас дээш бол тусгай хөдөлгүүр хэрэгтэй."
+          },
+          {
+            "q": "Биотүлш хэрэглэх нь нефтийн импортын хараат байдлыг бууруулах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, дотооддоо үйлдвэрлэх боломжтой"
+            ],
+            "correct": 1,
+            "explain": "Эрчим хүчний аюулгүй байдал."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "10.6.2.3",
+        "type": "fill",
+        "text": "12. [10.6.2.3 • Нөхөх] Карбон хүчлийн физик ба химийн суурь шинжийг нөхнө үү.",
+        "segments": [
+          "1) Этаны хүчил нь усанд ",
+          {
+            "blankId": 0,
+            "options": [
+              "огт уусдаггүй",
+              "сайн уусдаг"
+            ],
+            "correct": "сайн уусдаг"
+          },
+          " бөгөөд түүний уусмалд карбонат (CaCO₃, Na₂CO₃) хийхэд ",
+          {
+            "blankId": 1,
+            "options": [
+              "CO₂ хий хөөсөрч ялгарна",
+              "H₂ ялгарна",
+              "урвал явагдахгүй"
+            ],
+            "correct": "CO₂ хий хөөсөрч ялгарна"
+          },
+          ".<br>2) Идэвхтэй металл (Mg)-тай урвалд ороход ",
+          {
+            "blankId": 2,
+            "options": [
+              "H₂ хий ба магнийн этаноат",
+              "CO₂",
+              "O₂ ба ус"
+            ],
+            "correct": "H₂ хий ба магнийн этаноат"
+          },
+          " үүснэ."
+        ],
+        "explain": "Этаны хүчил нь жирийн хүчлийн адил карбонатаас CO₂, идэвхтэй металлаас H₂ ялгаруулж давс (этаноат) үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Этаны хүчлийн 3 урвал",
+          "content": "• + Mg → (CH₃COO)₂Mg + H₂↑<br>• + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑<br>• + NaOH → CH₃COONa + H₂O"
+        },
+        "remediation": [
+          {
+            "q": "2CH₃COOH + Mg → ? + H₂ урвалаар үүсэх давсны нэр юу вэ?",
+            "opts": [
+              "Магнийн этаноат (ацетат)",
+              "Магнийн сульфат"
+            ],
+            "correct": 0,
+            "explain": "CH₃COO⁻ = этаноат (ацетат) ион."
+          },
+          {
+            "q": "Зэс (Cu) нь этаны хүчилтэй урвалд орж H₂ ялгаруулах уу?",
+            "opts": [
+              "Үгүй, зэс нь H-ээс идэвхгүй тул",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Металлын идэвхийн эгнээ."
+          },
+          {
+            "q": "Гэр ахуйд цайны данхны шохойн өнгөр (CaCO₃)-ийг цууны хүчлээр цэвэрлэдэг нь ямар урвал вэ?",
+            "opts": [
+              "2CH₃COOH + CaCO₃ → (CH₃COO)₂Ca + H₂O + CO₂↑",
+              "Шатах урвал"
+            ],
+            "correct": 0,
+            "explain": "Уусдаг давс болгож арилгана."
+          },
+          {
+            "q": "Этаны хүчил + NaOH урвал нь ямар төрлийн урвал вэ?",
+            "opts": [
+              "Нэгдэх урвал",
+              "Саармагжих урвал"
+            ],
+            "correct": 1,
+            "explain": "Хүчил + Суурь → Давс + Ус."
+          }
+        ]
+      },
+      {
+        "id": "II_13",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "13. [10.6.2.2 • Сонгох] Замын цагдаагийн хуучны **алкотестер** (согтууруулах ундаа шалгагч) дотор хүчиллэгжүүлсэн калийн дихромат бүхий талст байдаг. Хэрэв жолооч этанол хэрэглэсэн бол амьсгал үлээхэд ямар өөрчлөлт гарах вэ?",
+        "options": [
+          "Ногооноос цэнхэр болно",
+          "Амьсгал дахь этанолын уур дихроматыг ангижруулж улбар шар өнгөнөөс НОГООН өнгөтэй болгоно",
+          "Өнгө огт өөрчлөгдөхгүй",
+          "Хар тунадас үүснэ"
+        ],
+        "correct": 1,
+        "explain": "Этанолын уур K₂Cr₂O₇/H⁺-тай урвалд орж Cr⁺⁶ (улбар шар) → Cr³⁺ (ногоон) болдог.",
+        "inlineTheory": {
+          "title": "Амьсгалын сорил",
+          "content": "Этанол + Cr₂O₇²⁻ (улбар шар) → Этаны хүчил + Cr³⁺ (ногоон)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв согтууруулах ундаа огт уугаагүй хүн үлээвэл өнгө яах вэ?",
+            "opts": [
+              "Улбар шар хэвээр үлдэнэ",
+              "Ногоон болно"
+            ],
+            "correct": 0,
+            "explain": "Исэлдэх бодис байхгүй."
+          },
+          {
+            "q": "Урвалын үед этанол нь исэлдүүлэгч үү эсвэл ангижруулагч уу?",
+            "opts": [
+              "Ангижруулагч (өөрөө исэлдэж, дихроматыг ангижруулсан)",
+              "Исэлдүүлэгч"
+            ],
+            "correct": 0,
+            "explain": "Cr(+6) → Cr(+3) болж электрон авсан."
+          },
+          {
+            "q": "Бусад анхдагч спирт (жишээ нь метанол, пропан-1-ол) мөн адил дихроматыг ногоон болгох уу?",
+            "opts": [
+              "Тийм, бүх анхдагч ба хоёрдогч спирт ногоон болгоно",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн гуравдагч спирт урвалд орохгүй."
+          },
+          {
+            "q": "Хоёрдогч спирт (пропан-2-ол) исэлдэхэд карбон хүчил биш юу үүсдэг вэ?",
+            "opts": [
+              "Кетон (пропанон / ацетон: CH₃COCH₃)",
+              "Алкан"
+            ],
+            "correct": 0,
+            "explain": "C=O бүлэг дунд үүснэ."
+          }
+        ]
+      },
+      {
+        "id": "II_14",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "14. [10.6.2.2 • Сонгох] Спирт ба Карбон хүчлийн физикийн шинжийг харьцуулахад **Этанол (M = 46)** ба **Метаны хүчил (M = 46)** хоёр ЯГ ИЖИЛ молийн масстай. Яагаад метаны хүчил (101 °C) нь этанолоос (78 °C) өндөр температурт буцалдаг вэ?",
+        "options": [
+          "Карбон хүчил нь хос устөрөгчийн холбоогоор димер үүсгэх чадвартай бөгөөд C=O ба –OH бүлгийн туйлшрал илүү хүчтэй тул",
+          "Метаны хүчил хий тул",
+          "Молийн масс нь өөр тул",
+          "Этанол устөрөгчийн холбоогүй тул"
+        ],
+        "correct": 0,
+        "explain": "Хоёулаа M = 46 г/моль боловч карбон хүчлийн 2 молекул хоорондоо 2 устөрөгчийн холбоогоор бэхлэгддэг тул салгахын тулд илүү их дулаан (101 °C > 78 °C) шаардана.",
+        "inlineTheory": {
+          "title": "M = 46 харьцуулалт",
+          "content": "Пропан (M=44): -42 °C < Этанол (M=46): +78 °C < Метаны хүчил (M=46): +101 °C!"
+        },
+        "remediation": [
+          {
+            "q": "Пропан (C₃H₈, M=44) яагаад этанолоос (M=46) 120 °C-аар доогуур (-42 °C) буцалдаг вэ?",
+            "opts": [
+              "Пропан хөнгөн тул",
+              "Пропан туйлгүй, зөвхөн сул Ван-дер-Ваальсын хүчтэй; этанолд хүчтэй устөрөгчийн холбоо бий"
+            ],
+            "correct": 1,
+            "explain": "Устөрөгчийн холбооны асар их нөлөө."
+          },
+          {
+            "q": "Молекул хоорондын димер (хосолсон молекул) ямар ангийн бодист үүсдэг вэ?",
+            "opts": [
+              "Карбон хүчилд",
+              "Алканд"
+            ],
+            "correct": 0,
+            "explain": "–COOH бүлэг."
+          },
+          {
+            "q": "Этаны хүчил (M=60, 118 °C) ба Пропан-1-ол (M=60, 97 °C) хоёрын аль нь өндөр буцлах цэгтэй вэ?",
+            "opts": [
+              "Этаны хүчил (118 °C > 97 °C)",
+              "Пропан-1-ол"
+            ],
+            "correct": 0,
+            "explain": "Карбон хүчил үргэлж ижил масстай спиртээс өндөр."
+          },
+          {
+            "q": "Бутаны хүчил (M=88) болон Пентан-1-ол (M=88) хоёрын аль нь усанд сайн уусах вэ?",
+            "opts": [
+              "Хоёулаа огт уусахгүй",
+              "Бутаны хүчил"
+            ],
+            "correct": 1,
+            "explain": "–COOH нь –OH-оос илүү туйлт бүлэг."
+          }
+        ]
+      },
+      {
+        "id": "II_15",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "15. [10.6.2.2 • Сонгох] Ферментацийн аргаар этанол гарган авах үед үүссэн **12–15%-ийн спиртийн уусмалаас** яагаад **96%-ийн спирт** гарган авахын тулд **хэсэгчилсэн нэрлэг** хийдэг вэ?",
+        "options": [
+          "Этанол (78.4 °C) нь уснаас (100 °C) бага температурт буцалдаг тул ууршуулж хөргөх замаар уснаас ялган өтгөрүүлдэг",
+          "Дрожжийг шатаахын тулд",
+          "Этанол усанд уусдаггүй тул шүүж авна",
+          "Ус 78 °C-т түрүүлж ууршдаг тул"
+        ],
+        "correct": 0,
+        "explain": "Буцлах цэгийн ялгаа (78.4 °C vs 100 °C)-г ашиглан хэсэгчилсэн нэрлэг хийнэ (95.6% хүртэл өтгөрнө; 100% болгохын тулд CaO зэрэг ус татагчаар хатаана).",
+        "inlineTheory": {
+          "title": "Ферментаци + Нэрлэг",
+          "content": "15% уусмал → Хэсэгчилсэн нэрлэг (78.4 °C) → ~95.6% этанол → CaO хатаах → 100% үнэмлэхүй спирт."
+        },
+        "remediation": [
+          {
+            "q": "Нэрлэгийн үед Либихийн хөргөгчид эхэлж аль бодисын уур конденсацлагдах вэ?",
+            "opts": [
+              "Этанол (78.4 °C)",
+              "Ус (100 °C)"
+            ],
+            "correct": 0,
+            "explain": "Бага буцлах цэгтэй нь түрүүлнэ."
+          },
+          {
+            "q": "Хэрэв 95.6% этанолд үлдсэн 4.4% усыг сорох гэвэл юу хийх вэ?",
+            "opts": [
+              "Ус нэмэх",
+              "Түүхий шохой (CaO) эсвэл усгүй CuSO₄"
+            ],
+            "correct": 1,
+            "explain": "CaO + H₂O → Ca(OH)₂."
+          },
+          {
+            "q": "Ферментацийн үед ариун цэвэр (стериль) сав ашиглахын учир юу вэ?",
+            "opts": [
+              "Өнгө оруулах",
+              "Гадны бактери орж спиртийг цуу болгохоос сэргийлэх"
+            ],
+            "correct": 1,
+            "explain": "Гадны микроб орвол бүтээгдэхүүн эвдэрнэ."
+          },
+          {
+            "q": "Этений гидратацийн аргад фермент (дрожжи) хэрэгтэй юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, химийн катализатор H₃PO₄ хэрэгтэй"
+            ],
+            "correct": 1,
+            "explain": "Үйлдвэрийн органик синтез."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Зүй тогтол, Эфиржилт, Ле-Шаталье & Тооцоо",
+    "title": "III түвшин: Физикийн зүй тогтол, Биоэтанол, Эфиржилт, Ле-Шаталье ба Стехиометр",
+    "criteria": "Шалгуур (10.6.2.2-III & 10.6.2.3-III): Спиртийн физик шинжийн зүй тогтлыг тайлбарлах; биоэтанолын давуу сул тал; шатах ба исэлдэх стехиометр; Ле-Шатальегаар гарц ихэсгэх; нийлмэл эфир үүсэх урвал ба хэрэглээг тодорхойлох.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "1. [10.6.2.2 • Сонгох] Спиртийн гомологи эгнээний дагуу (CH₃OH → C₅H₁₁OH) **буцлах цэг өсөж, харин усанд уусах чанар БУУРДАГ** шалтгааныг зөв тайлбарлана уу.",
+        "options": [
+          "C тоо нэмэгдэхэд молекул масс ба Ван-дер-Ваальсын хүч өсдөг тул буцлах цэг өснө; харин урт туйлгүй нүүрсустөрөгчийн радикал (–R) томорч устай устөрөгчийн холбоо үүсгэхэд саад болдог тул уусах чанар буурна",
+          "Устөрөгчийн холбоо алга болдог тул буцлах цэг өснө",
+          "Молекул хөнгөрөх тусам уусах чанар буурдаг",
+          "Том спиртүүд –OH бүлгээ гээдэг тул"
+        ],
+        "correct": 0,
+        "explain": "Спирт хоёр хэсгээс тогтоно: туйлт –OH (усанд дуртай) + туйлгүй R– (усанд дургүй). R томрох тусам Ван-дер-Ваальсын хүч өсөж T_буц ↑, харин усны молекулуудын хооронд багтаж уусах чанар ↓.",
+        "inlineTheory": {
+          "title": "Спиртийн зүй тогтол",
+          "content": "C тоо ↑ ⇒ <b>T_буц ↑</b> (дисперсийн хүч ↑) ба <b>Усанд уусах ↓</b> (туйлгүй R– томрох тул)."
+        },
+        "remediation": [
+          {
+            "q": "Метанол ба Бутан-1-ол хоёрын аль нь илүү туйлгүй сүүлтэй вэ?",
+            "opts": [
+              "Бутан-1-ол (C₄H₉–)",
+              "Метанол (CH₃–)"
+            ],
+            "correct": 0,
+            "explain": "4 C > 1 C."
+          },
+          {
+            "q": "Спирт дэх устөрөгчийн холбоо ямар хоёр атомын хооронд үүсдэг вэ?",
+            "opts": [
+              "Нэг молекулын H(δ+) ба нөгөө молекулын O(δ−) хооронд",
+              "C ба C хооронд"
+            ],
+            "correct": 0,
+            "explain": "O–H···O."
+          },
+          {
+            "q": "Хэрэв пропан-1-ол (97 °C) ба пропан-1,2,3-триол/глицерин (290 °C)-ийг харьцуулбал яагаад глицерин маш өндөр T_буц-тай вэ?",
+            "opts": [
+              "3 ширхэг –OH бүлэгтэй тул 3 дахин их устөрөгчийн холбоо үүсгэдэг",
+              "Хүнд биш тул"
+            ],
+            "correct": 0,
+            "explain": "–OH олон байх тусам T_буц өндөр."
+          },
+          {
+            "q": "C₅H₁₁OH (пентан-1-ол) уснаас илүү бензин/гександ сайн уусах уу?",
+            "opts": [
+              "Тийм, том туйлгүй сүүлтэй тул органик уусгагчид сайн уусна",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Туйлгүй хэсэг давамгайлна."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "2. [10.6.2.3 • Сонгох] **Этаны хүчил** ба **Этанол**-ыг бага зэрэг концентрат **H₂SO₄**-ийн оролцоотой халаахад сайхан жимсний (лийрний) үнэртэй шингэн үүсэв. Урвалын тэгшитгэл ба үүссэн **нийлмэл эфирийн** нэр аль нь вэ?",
+        "options": [
+          "CH₃COOH + C₂H₅OH → CH₃COOCH₃ + H₂O;  Метилэтаноат",
+          "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O;  Этилэтаноат (этилацетат)",
+          "CH₃COOH + C₂H₅OH → C₄H₁₀ + O₂;  Бутан",
+          "CH₃COOH + C₂H₅OH → C₂H₄ + H₂O;  Этен"
+        ],
+        "correct": 1,
+        "explain": "Карбон хүчил + Спирт ⇌ Нийлмэл эфир + Ус (Эфиржилтийн урвал). Спиртийн нэр эхэнд (этил-), хүчлийн нэр сүүлд (-этаноат) → Этилэтаноат!",
+        "inlineTheory": {
+          "title": "Эфиржилт ба Нэршил",
+          "content": "<b>Хүчил + Спирт ⇌ Эфир + Ус</b> (катализатор: конц. H₂SO₄).<br>Нэршил: [Спиртийн радикал] + [Хүчлийн -оат]. Ж: Этил + этаноат."
+        },
+        "remediation": [
+          {
+            "q": "Эфиржилтийн урвалд конц. H₂SO₄ ямар хоёр үүрэг гүйцэтгэдэг вэ?",
+            "opts": [
+              "Катализатор болон үүссэн усыг шингээж тэнцвэрийг баруун тийш шилжүүлэгч",
+              "Зөвхөн будагч"
+            ],
+            "correct": 0,
+            "explain": "Ле-Шатальегаар гарц өсгөнө."
+          },
+          {
+            "q": "Пропаны хүчил + Метанолоос ямар нийлмэл эфир үүсэх вэ?",
+            "opts": [
+              "Метилпропаноат (CH₃CH₂COOCH₃)",
+              "Этилметаноат"
+            ],
+            "correct": 0,
+            "explain": "Спирт (метил) + Хүчил (пропаноат)."
+          },
+          {
+            "q": "Нийлмэл эфирүүдийг өдөр тутмын амьдралд голчлон юунд ашигладаг вэ?",
+            "opts": [
+              "Хүчтэй хүчил болгон",
+              "Үнэртэй ус, хүнсний жимсний амт/үнэр оруулагч, лак/будгийн уусгагч"
+            ],
+            "correct": 1,
+            "explain": "Сайхан жимс, цэцгийн үнэртэй!"
+          },
+          {
+            "q": "Этилэтаноат (CH₃COOC₂H₅) усанд хэрхэн уусах вэ?",
+            "opts": [
+              "Бүрэн уусна",
+              "Маш муу уусаж усан дээр тосорхог үе үүсгэнэ"
+            ],
+            "correct": 1,
+            "explain": "Спирт ба хүчлээс ялгаатай нь –OH бүлэггүй."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "3. [10.6.2.2 • Сонгох] Этений гидратацийн урвал: `C₂H₄(х) + H₂O(х) ⇌ C₂H₅OH(х)`, `ΔH = -45 кДж/моль` (экзотерм). **Ле-Шатальен зарчмаар этанолын тэнцвэрийн гарцыг ихэсгэхийн тулд** температур ба даралтыг яаж өөрчлөх ёстой вэ?",
+        "options": [
+          "Даралтыг ИХЭСГЭХ (зүүнд 2 моль хий → баруунд 1 моль хий) ба температурыг БУУРУУЛАХ (экзотерм урвал тул)",
+          "Даралтыг бууруулж, температурыг ихэсгэх",
+          "Даралт нөлөөлөхгүй",
+          "Зөвхөн катализатор нэмэхэд тэнцвэр шилжинэ"
+        ],
+        "correct": 0,
+        "explain": "1) Даралт ↑ → хийн моль цөөн тал руу (2 моль → 1 моль) буюу этанол үүсэх талд шилжинэ. 2) Экзотерм (ΔH < 0) тул температур ↓ үед дулаан ялгаруулах шууд урвалыг дэмжинэ.",
+        "inlineTheory": {
+          "title": "Гидратацид Ле-Шаталье",
+          "content": "• <b>Даралт ↑</b> ⇒ моль цөөрөх тал (2 → 1) ⇒ Гарц ↑.<br>• <b>Температур ↓</b> ⇒ экзотерм тал ⇒ Гарц ↑ (гэхдээ хэт хүйтэнд урвал удааширна!)."
+        },
+        "remediation": [
+          {
+            "q": "Зүүн талд (C₂H₄ + H₂O) нийт хэдэн моль хий, баруун талд (C₂H₅OH) хэдэн моль хий байна вэ?",
+            "opts": [
+              "Хоёуланд нь 2 моль",
+              "Зүүнд 2 моль, баруунд 1 моль"
+            ],
+            "correct": 1,
+            "explain": "1+1=2 vs 1."
+          },
+          {
+            "q": "Хэрэв реакторт усны уурыг илүү ихээр (концентраци ↑) нэмбэл тэнцвэр аль тийш шилжих вэ?",
+            "opts": [
+              "Зүүн тийш",
+              "Баруун тийш (илүү их этанол үүснэ)"
+            ],
+            "correct": 1,
+            "explain": "Урвалжийн концентраци өсөхөд бүтээгдэхүүн нэмэгдэнэ."
+          },
+          {
+            "q": "Хэрэв үүссэн этанолыг хөргөж шингэн болгон системээс тасралтгүй гаргавал гарц яах вэ?",
+            "opts": [
+              "Ихэснэ (тэнцвэр баруун тийш шилжинэ)",
+              "Буурна"
+            ],
+            "correct": 0,
+            "explain": "Бүтээгдэхүүнийг зайлуулах."
+          },
+          {
+            "q": "Катализатор H₃PO₄ тэнцвэрийн гарцыг (%) өөрчилдөг үү?",
+            "opts": [
+              "Тийм, 100% болгоно",
+              "Үгүй, зөвхөн тэнцвэрт хүрэх ХУРДЫГ л нэмэгдүүлнэ"
+            ],
+            "correct": 1,
+            "explain": "Катализатор тэнцвэрийг шилжүүлэхгүй."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "4. [10.6.2.2 • Сонгох] **23 г этанол (C₂H₅OH, M = 46 г/моль)**-ыг хүчиллэгжүүлсэн калийн дихроматаар бүрэн исэлдүүлэхэд **80% гарцтайгаар** хэдэн грамм **этаны хүчил (CH₃COOH, M = 60 г/моль)** үүсэх вэ?",
+        "options": [
+          "15 г этаны хүчил",
+          "24 г этаны хүчил",
+          "48 г этаны хүчил",
+          "30 г этаны хүчил"
+        ],
+        "correct": 1,
+        "explain": "n(этанол) = 23 / 46 = 0.5 моль. 1:1 урвалаар онолын CH₃COOH = 0.5 × 60 = 30 г. Бодит 80% гарц = 30 × 0.80 = 24 г.",
+        "inlineTheory": {
+          "title": "Исэлдэлтийн тооцоо",
+          "content": "n(C₂H₅OH) = n(CH₃COOH). 23 г (0.5 моль) → онолын 30 г → 80% = 24 г."
+        },
+        "remediation": [
+          {
+            "q": "23 г этанол (M = 46) хэдэн моль болох вэ?",
+            "opts": [
+              "1.0 моль",
+              "0.5 моль"
+            ],
+            "correct": 1,
+            "explain": "23 / 46 = 0.5."
+          },
+          {
+            "q": "Этаны хүчил (CH₃COOH)-ийн молийн масс (C=12, H=1, O=16) хэд вэ?",
+            "opts": [
+              "60 г/моль",
+              "46 г/моль"
+            ],
+            "correct": 0,
+            "explain": "24 + 4 + 32 = 60."
+          },
+          {
+            "q": "0.5 моль этаны хүчлийн онолын масс хэд вэ?",
+            "opts": [
+              "30 г",
+              "60 г"
+            ],
+            "correct": 0,
+            "explain": "0.5 × 60 = 30 г."
+          },
+          {
+            "q": "30 г-ийн 80% нь хэдэн грамм вэ?",
+            "opts": [
+              "20 г",
+              "24 г"
+            ],
+            "correct": 1,
+            "explain": "30 × 0.8 = 24 г."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "5. [10.6.2.2 • Сонгох] **9.2 г этанол (M = 46 г/моль)**-ыг агаарт бүрэн шатаахад ялгарах **CO₂-ийн эзэлхүүн (х.н. 22.4 л/моль)** ба **ялгарах дулаан (ΔH = -1367 кДж/моль)**-ыг тооцоолно уу.",
+        "options": [
+          "4.48 л CO₂ ба 136.7 кДж дулаан",
+          "22.4 л CO₂ ба 1367 кДж дулаан",
+          "8.96 л CO₂ ба 273.4 кДж дулаан",
+          "13.44 л CO₂ ба 546.8 кДж дулаан"
+        ],
+        "correct": 2,
+        "explain": "n(этанол) = 9.2 / 46 = 0.2 моль. 1 моль C₂H₅OH → 2 моль CO₂ тул n(CO₂) = 0.4 моль → V(CO₂) = 0.4 × 22.4 = 8.96 л. Q = 0.2 × 1367 = 273.4 кДж.",
+        "inlineTheory": {
+          "title": "Шаталтын стехиометр",
+          "content": "C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O. 0.2 моль → 0.4 моль CO₂ (8.96 л)."
+        },
+        "remediation": [
+          {
+            "q": "9.2 г этанол хэдэн моль болох вэ?",
+            "opts": [
+              "0.5 моль",
+              "0.2 моль"
+            ],
+            "correct": 1,
+            "explain": "9.2 / 46 = 0.2."
+          },
+          {
+            "q": "0.2 моль этанол шатахад хэдэн моль O₂ шаардагдах вэ? (коэффициент 1 : 3)",
+            "opts": [
+              "0.2 моль O₂",
+              "0.6 моль O₂ (13.44 л)"
+            ],
+            "correct": 1,
+            "explain": "0.2 × 3 = 0.6."
+          },
+          {
+            "q": "0.2 моль этанол шатахад хэдэн моль H₂O үүсэх вэ?",
+            "opts": [
+              "0.4 моль H₂O",
+              "0.6 моль H₂O (10.8 г)"
+            ],
+            "correct": 1,
+            "explain": "0.2 × 3 = 0.6."
+          },
+          {
+            "q": "0.4 моль CO₂ х.н.-д хэдэн литр эзлэх вэ?",
+            "opts": [
+              "8.96 л",
+              "4.48 л"
+            ],
+            "correct": 0,
+            "explain": "0.4 × 22.4 = 8.96."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "10.6.2.2",
+        "type": "match",
+        "text": "6. [10.6.2.2 • Харгалзуулах] **Биоэтанолын** давуу ба сул талыг ангилан холбоно уу.",
+        "pairs": [
+          {
+            "left": "Сэргээгдэх түүхий эд (ургамал) ба CO₂ эргэлт",
+            "right": "Давуу тал (Байгальд ээлтэй)"
+          },
+          {
+            "left": "Хүхэргүй, хүчилтөрөгчтэй тул цэвэр шаталт",
+            "right": "Давуу тал (Бохирдол бага)"
+          },
+          {
+            "left": "Хүнсний үр тариа ба газар ашиглах өрсөлдөөн",
+            "right": "Сул тал (Хүнсний үнэ өсөх)"
+          },
+          {
+            "left": "Бензинээс бага илчлэг (30 < 48 кДж/г) ба хүйтэнд муу асах",
+            "right": "Сул тал (Техник-эдийн засгийн)"
+          }
+        ],
+        "explain": "Биоэтанол нь экологи ба сэргээгдэх талдаа давуу боловч хүнсний нөөц ба илчлэгийн талдаа сул талтай.",
+        "inlineTheory": {
+          "title": "Биоэтанолын тэнцвэртэй үнэлгээ",
+          "content": "Экологи ✅ | Хүнсний өрсөлдөөн ба бага илчлэг ❌."
+        },
+        "remediation": [
+          {
+            "q": "Биоэтанолыг бүрэн E100 хэлбэрээр биш E10/E20 хольцоор ашиглах нь ямар ашигтай вэ?",
+            "opts": [
+              "Энгийн машины хөдөлгүүрийг өөрчлөх шаардлагагүйгээр бензин хэмнэнэ",
+              "Илчлэг нь 2 дахин өснө"
+            ],
+            "correct": 0,
+            "explain": "10% хүртэл холиход хөдөлгүүрт аюулгүй."
+          },
+          {
+            "q": "Ой модыг огтолж чихрийн нишингэ тарих нь биоэтанолын аль талд сөргөөр нөлөөлөх вэ?",
+            "opts": [
+              "Илчлэгийг өсгөнө",
+              "Байгаль орчны давуу талыг (CO₂ шингээлтийг) бууруулна"
+            ],
+            "correct": 1,
+            "explain": "Ой бол CO₂-ийн том шингээгч."
+          },
+          {
+            "q": "Монголд хүнсний бус ямар хаягдлаас 2-р үеийн биоэтанол гаргах боломжтой вэ?",
+            "opts": [
+              "Түүхий нүүрс",
+              "Үр тарианы сүрэл, мод боловсруулах үйлдвэрийн үртэс"
+            ],
+            "correct": 1,
+            "explain": "Целлюлозын хаягдал."
+          },
+          {
+            "q": "Этанол нь бензин дотор «октаны тоо»-г нэмэгдүүлдэг үү?",
+            "opts": [
+              "Тийм, хөдөлгүүрийн тогшилт (детонаци)-ыг багасгадаг",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Октаны тоо ~108."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "10.6.2.3",
+        "type": "fill",
+        "text": "7. [10.6.2.3 • Нөхөх] Нийлмэл эфир үүсэх урвал ба түүний хэрэглээг гүйцээнэ үү.",
+        "segments": [
+          "1) Метаны хүчил + Пропан-1-ол ⇌ ",
+          {
+            "blankId": 0,
+            "options": [
+              "Метилпропаноат + H₂O",
+              "Бутаны хүчил",
+              "Пропилметаноат + H₂O"
+            ],
+            "correct": "Пропилметаноат + H₂O"
+          },
+          "<br>2) Энэ урвалыг ",
+          {
+            "blankId": 1,
+            "options": [
+              "гидратаци",
+              "эфиржилтийн урвал",
+              "крекинг"
+            ],
+            "correct": "эфиржилтийн урвал"
+          },
+          " гэх ба үүссэн эфирийг ",
+          {
+            "blankId": 2,
+            "options": [
+              "үнэртэн ба хүнсний амтлагч",
+              "түлшний битум",
+              "барилгын цемент"
+            ],
+            "correct": "үнэртэн ба хүнсний амтлагч"
+          },
+          "-т хэрэглэнэ."
+        ],
+        "explain": "HCOOH + C₃H₇OH ⇌ HCOOC₃H₇ (пропилметаноат) + H₂O. Эфирүүд сайхан үнэртэй тул үнэртэй ус, хүнсний эссенц, уусгагчид орно.",
+        "inlineTheory": {
+          "title": "Эфирийн томьёо ба нэр",
+          "content": "Хүчил (R₁COOH) + Спирт (R₂OH) → <b>R₁COOR₂</b> (R₂-ийн нэр + R₁-оат)."
+        },
+        "remediation": [
+          {
+            "q": "Хумсны будаг арилгагч болон цавууны уусгагчид ямар түгээмэл эфирийг ашигладаг вэ?",
+            "opts": [
+              "Этилэтаноат (этилацетат)",
+              "Метаны хүчил"
+            ],
+            "correct": 0,
+            "explain": "Аюул багатай сайн уусгагч."
+          },
+          {
+            "q": "Этилбутаноат (CH₃CH₂CH₂COOC₂H₅) ямар үнэртэй вэ?",
+            "opts": [
+              "Муудсан өндөг",
+              "Хан боргоцой (ананас)-ны үнэртэй"
+            ],
+            "correct": 1,
+            "explain": "Хүнсний чихэр, ундаанд ордог."
+          },
+          {
+            "q": "Эфиржилтийн урвалд ус ямар хоёр атомоос бүрдэж салдаг вэ?",
+            "opts": [
+              "Хүчлийн –OH ба спиртийн –H",
+              "Спиртийн C ба хүчлийн C"
+            ],
+            "correct": 0,
+            "explain": "R–CO[OH + H]O–R'."
+          },
+          {
+            "q": "Эфиржилт буцах урвал (⇌) тул гарцыг өсгөхийн тулд яах вэ?",
+            "opts": [
+              "Нэг урвалжийг илүүдэл авах эсвэл усыг конц. H₂SO₄-аар татах",
+              "Ус их нэмэх"
+            ],
+            "correct": 0,
+            "explain": "Ус нэмбэл эргээд задарна (гидролиз)."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "8. [10.6.2.2 • Сонгох] **180 г цэвэр глюкоз (C₆H₁₂O₆, M = 180 г/моль)**-ыг ферментацид оруулахад **90% гарцтайгаар** хэдэн грамм **этанол (M = 46 г/моль)** үүсэх вэ?",
+        "options": [
+          "41.4 г этанол",
+          "82.8 г этанол",
+          "92.0 г этанол",
+          "46.0 г этанол"
+        ],
+        "correct": 1,
+        "explain": "n(глюкоз) = 180 / 180 = 1 моль. C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ тул онолын этанол = 2 моль × 46 = 92 г. 90% гарцтай = 92 × 0.90 = 82.8 г.",
+        "inlineTheory": {
+          "title": "Ферментацийн тооцоо",
+          "content": "1 моль глюкоз (180 г) → <b>2 моль этанол (92 г)</b> + 2 моль CO₂ (44.8 л)."
+        },
+        "remediation": [
+          {
+            "q": "1 моль глюкоз исэхэд хэдэн моль этанол үүсэх вэ?",
+            "opts": [
+              "2 моль этанол",
+              "1 моль этанол"
+            ],
+            "correct": 0,
+            "explain": "C₆ → 2 C₂ + 2 CO₂."
+          },
+          {
+            "q": "2 моль этанолын (M = 46) масс хэдэн грамм вэ?",
+            "opts": [
+              "92 г",
+              "46 г"
+            ],
+            "correct": 0,
+            "explain": "2 × 46 = 92 г."
+          },
+          {
+            "q": "92 г-ийн 90% гарц хэдэн грамм болох вэ?",
+            "opts": [
+              "80.0 г",
+              "82.8 г"
+            ],
+            "correct": 1,
+            "explain": "92 × 0.9 = 82.8."
+          },
+          {
+            "q": "100% гарцаар зэрэгцэн ялгарах 2 моль CO₂ х.н.-д хэдэн литр эзлэх вэ?",
+            "opts": [
+              "22.4 л",
+              "44.8 л"
+            ],
+            "correct": 1,
+            "explain": "2 × 22.4 = 44.8 л."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "9. [10.6.2.2 • Сонгох] Спиртийн гомологи эгнээнд **Пропан-1-ол (T_буц = 97 °C)** ба түүний изомер **Пропан-2-ол (T_буц = 82 °C)** байдаг. Яагаад пропан-2-олын буцлах цэг бага байдаг вэ?",
+        "options": [
+          "Пропан-2-олын –OH бүлэг дунд байрлаж хоёр CH₃ бүлгээр халхлагдсан (бөөрөнхий хэлбэртэй) тул устөрөгчийн холбоо ба Ван-дер-Ваальсын таталцал сулардаг",
+          "Пропан-2-ол илүү хөнгөн",
+          "Пропан-1-ол хатуу тул",
+          "Пропан-2-олд –OH бүлэг байхгүй"
+        ],
+        "correct": 0,
+        "explain": "Изомерийн зүй тогтол спиртэд ч үйлчилнэ: салбарласан/дотоод байрлалтай изомерийн буцлах цэг шугаман үзүүрийн спиртээс бага байна.",
+        "inlineTheory": {
+          "title": "Спиртийн изомери ба T_буц",
+          "content": "Анхдагч шугаман (97 °C) &gt; Хоёрдогч (82 °C). Салбарлалт T_буц-ыг бууруулна."
+        },
+        "remediation": [
+          {
+            "q": "Бутан-1-ол (118 °C) ба 2-метилпропан-2-ол (82 °C) хоёрын аль нь хүчтэй молекул хоорондын таталцалтай вэ?",
+            "opts": [
+              "2-метилпропан-2-ол",
+              "Бутан-1-ол"
+            ],
+            "correct": 1,
+            "explain": "118 > 82 °C."
+          },
+          {
+            "q": "Пропан-1-ол ба Пропан-2-олын молийн масс тэнцүү юу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, хоёулаа 60 г/моль"
+            ],
+            "correct": 1,
+            "explain": "C₃H₈O = 60."
+          },
+          {
+            "q": "Энэ хоёр спиртийн аль нь ч усанд бүрэн уусдаг уу?",
+            "opts": [
+              "Тийм, хоёулаа 3 C-тэй тул хязгааргүй уусна",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "C₁–C₃ усанд бүрэн уусна."
+          },
+          {
+            "q": "Аль изомер нь исэлдэхээрээ пропаны хүчил үүсгэх вэ?",
+            "opts": [
+              "Пропан-2-ол (кетон үүсгэнэ)",
+              "Пропан-1-ол"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн анхдагч спирт хүчил өгнө."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "10. [10.6.2.2 • Сонгох] Этений гидратацид **буцах урвалыг дарангуйлж** их этанол авахын тулд үйлдвэрт ямар техник ашигладаг вэ?",
+        "options": [
+          "Температурыг 1000 °C болгоно",
+          "Реактороос гарсан хийн холимгийг хөргөж, үүссэн этанол ба усыг шингэнээр ялгаж аваад, урвалд ороогүй ЭТЕН хийг дахин реактор руу буцаан эргүүлнэ (рецикл)",
+          "H₂SO₄ их хэмжээгээр асгана",
+          "Бүх этенийг агаарт хаяна"
+        ],
+        "correct": 1,
+        "explain": "Нэг дамжилтад зөвхөн ~5% этен л урвалд ордог ч урвалд ороогүй этенийг буцаан эргүүлснээр нийт хувирал 95%-д хүрдэг!",
+        "inlineTheory": {
+          "title": "Үйлдвэрийн рецикл",
+          "content": "Этен + Уур → Хөргөгч (Этанол/Ус шингэрнэ) → Үлдсэн Этен буцаад реактор руу!"
+        },
+        "remediation": [
+          {
+            "q": "Этанолыг хөргөхөд этен яагаад шингэрэхгүй хий хэвээрээ үлдэх вэ?",
+            "opts": [
+              "Этен хатуу тул",
+              "Этанолын T_буц +78 °C, харин этенийх -104 °C тул"
+            ],
+            "correct": 1,
+            "explain": "Буцлах цэгийн асар их ялгаа!"
+          },
+          {
+            "q": "Хэрэв даралтыг 60 атм биш 1 атм болговол этанолын гарц яах вэ?",
+            "opts": [
+              "Өснө",
+              "Огцом буурна"
+            ],
+            "correct": 1,
+            "explain": "2 моль → 1 моль тул өндөр даралт чухал."
+          },
+          {
+            "q": "Урвалд ороогүй этенийг дахин эргүүлэх нь эдийн засагт ямар ашигтай вэ?",
+            "opts": [
+              "Зардал өснө",
+              "Түүхий эд үрэгдэхгүй, нийт гарц 95% болно"
+            ],
+            "correct": 1,
+            "explain": "Байгальд ээлтэй, хэмнэлттэй."
+          },
+          {
+            "q": "Яагаад усны уурыг хэт их илүүдэл (1:1 биш) хийдэггүй вэ?",
+            "opts": [
+              "Ус шатдаг тул",
+              "Хэт их ус H₃PO₄ катализаторыг шингэлж угааж зайлуулдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Этен:Уур = 1 : 0.6 орчим байдаг."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "11. [10.6.2.2 • Сонгох] **4.6 г этанол (M = 46 г/моль)**-ыг шатаахад үүсэх усны (H₂O, M = 18 г/моль) масс болон исэлдүүлэхэд үүсэх этаны хүчлийн (M = 60 г/моль) онолын массыг тус тус олно уу.",
+        "options": [
+          "1.8 г ус ба 6.0 г этаны хүчил",
+          "5.4 г ус ба 12.0 г этаны хүчил",
+          "5.4 г ус ба 6.0 г этаны хүчил",
+          "3.6 г ус ба 3.0 г этаны хүчил"
+        ],
+        "correct": 2,
+        "explain": "n(этанол) = 4.6 / 46 = 0.1 моль. 1) Шатахад 3 H₂O → n(H₂O) = 0.3 моль → m = 0.3 × 18 = 5.4 г. 2) Исэлдэхэд 1 CH₃COOH → n = 0.1 моль → m = 0.1 × 60 = 6.0 г.",
+        "inlineTheory": {
+          "title": "Харьцуулсан тооцоо",
+          "content": "0.1 моль C₂H₅OH → шатахад 0.3 моль H₂O (5.4 г); исэлдэхэд 0.1 моль CH₃COOH (6.0 г)."
+        },
+        "remediation": [
+          {
+            "q": "4.6 г этанол хэдэн моль болох вэ?",
+            "opts": [
+              "0.1 моль",
+              "0.2 моль"
+            ],
+            "correct": 0,
+            "explain": "4.6 / 46 = 0.1."
+          },
+          {
+            "q": "1 моль этанол шатахад хэдэн моль H₂O үүсэх вэ?",
+            "opts": [
+              "3 моль H₂O",
+              "2 моль H₂O"
+            ],
+            "correct": 0,
+            "explain": "C₂H₅OH-д 6 H бий."
+          },
+          {
+            "q": "0.3 моль H₂O (M = 18) хэдэн грамм вэ?",
+            "opts": [
+              "3.6 г",
+              "5.4 г"
+            ],
+            "correct": 1,
+            "explain": "0.3 × 18 = 5.4."
+          },
+          {
+            "q": "0.1 моль этаны хүчил (M = 60) хэдэн грамм вэ?",
+            "opts": [
+              "6.0 г",
+              "60 г"
+            ],
+            "correct": 0,
+            "explain": "0.1 × 60 = 6.0."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "12. [10.6.2.3 • Сонгох] Хүснэгтэд буй 3 шингэн: **(1) Этаны хүчил**, **(2) Этанол**, **(3) Этилэтаноат**. Тэдгээрийг хэрхэн таньж ялгах вэ?",
+        "options": [
+          "Гурвуулаа бромын усыг өнгөгүй болгоно",
+          "Этилэтаноат CO₂ гаргана",
+          "Na₂CO₃ нэмэхэд зөвхөн Этаны хүчил CO₂ хий хөөсрүүлнэ; үлдсэн хоёроос Этанол усанд бүрэн уусаж дихроматыг ногоон болгоно; Этилэтаноат усан дээр хөвж жимсний үнэр гаргана",
+          "Этанол лакмусыг улаан болгоно"
+        ],
+        "correct": 2,
+        "explain": "1) Na₂CO₃ + хүчил → CO₂↑. 2) Этанол усанд уусаж K₂Cr₂O₇/H⁺-ыг ногоон болгоно. 3) Этилэтаноат усанд уусахгүй дээр нь хөвнө.",
+        "inlineTheory": {
+          "title": "3 шингэнийг ялгах схем",
+          "content": "Na₂CO₃ → Хүчил (CO₂↑) | K₂Cr₂O₇/H⁺ → Спирт (ногоон) | Үлдсэн → Эфир (үнэр, уусалт)."
+        },
+        "remediation": [
+          {
+            "q": "Этилэтаноат Na₂CO₃-тай урвалд орж CO₂ ялгаруулах уу?",
+            "opts": [
+              "Үгүй, хүчил биш тул",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Эфир саармаг бодис."
+          },
+          {
+            "q": "Этанол Na₂CO₃-тай урвалд орох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, саармаг тул"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн карбон хүчил CO₂ гаргана."
+          },
+          {
+            "q": "Нийлмэл эфирийг буцаагаад хүчил ба спирт болгож задлах урвалыг юу гэдэг вэ?",
+            "opts": [
+              "Гидролиз (усаар задлах)",
+              "Крекинг"
+            ],
+            "correct": 0,
+            "explain": "Эфиржилтийн эсрэг урвал."
+          },
+          {
+            "q": "Үнэртэн, саван, лакны үйлдвэрт эфирийг ямар чанараар нь хэрэглэдэг вэ?",
+            "opts": [
+              "Хүчтэй хүчиллэг",
+              "Сайхан жимс/цэцгийн үнэр ба органик уусгах чанар"
+            ],
+            "correct": 1,
+            "explain": "Хэрэглээний үндэс."
+          }
+        ]
+      },
+      {
+        "id": "III_13",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "13. [10.6.2.2 • Сонгох] Хэрэв **6.0 г пропан-1-ол (M = 60 г/моль)**-ыг бүрэн исэлдүүлбэл онолоор хэдэн грамм **пропаны хүчил (M = 74 г/моль)** гарах вэ?",
+        "options": [
+          "14.8 г пропаны хүчил",
+          "3.7 г пропаны хүчил",
+          "6.0 г пропаны хүчил",
+          "7.4 г пропаны хүчил"
+        ],
+        "correct": 3,
+        "explain": "n(пропан-1-ол) = 6.0 / 60 = 0.1 моль → 0.1 моль пропаны хүчил → m = 0.1 × 74 = 7.4 г.",
+        "inlineTheory": {
+          "title": "Массын өсөлт (Исэлдэлт)",
+          "content": "R–CH₂OH (+16 O, −2 H = +14 г/моль) → R–COOH. 60 → 74 г/моль!"
+        },
+        "remediation": [
+          {
+            "q": "6.0 г пропан-1-ол хэдэн моль вэ?",
+            "opts": [
+              "0.1 моль",
+              "0.2 моль"
+            ],
+            "correct": 0,
+            "explain": "6 / 60 = 0.1."
+          },
+          {
+            "q": "Пропаны хүчлийн (C₂H₅COOH) молийн масс хэд вэ?",
+            "opts": [
+              "74 г/моль",
+              "60 г/моль"
+            ],
+            "correct": 0,
+            "explain": "3×12 + 6 + 32 = 74."
+          },
+          {
+            "q": "Пропан-2-олыг (60 г/моль) K₂Cr₂O₇/H⁺-аар исэлдүүлбэл үүсэх пропанон (CH₃COCH₃)-ы молийн масс хэд болох вэ?",
+            "opts": [
+              "58 г/моль (−2 H тул)",
+              "74 г/моль"
+            ],
+            "correct": 0,
+            "explain": "Кетон болоход 1 O нэмэгдэхгүй, зөвхөн 2 H хасагдана."
+          },
+          {
+            "q": "Хэрэв бодит гарц 50% байсан бол хэдэн грамм пропаны хүчил гарах байсан бэ?",
+            "opts": [
+              "3.7 г",
+              "7.4 г"
+            ],
+            "correct": 0,
+            "explain": "7.4 × 0.5 = 3.7."
+          }
+        ]
+      },
+      {
+        "id": "III_14",
+        "criterion": "10.6.2.2",
+        "type": "fill",
+        "text": "14. [10.6.2.2 • Нөхөх] **Глицерин (пропан-1,2,3-триол)** буюу олон атомт спиртийн онцлогийг нөхнө үү.",
+        "segments": [
+          "1) Этанол 1 –OH бүлэгтэй (78 °C), харин глицерин 3 –OH бүлэгтэй тул устөрөгчийн холбоо маш хүчтэй болж буцлах цэг нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "40 °C",
+              "290 °C (маш өндөр)",
+              "-10 °C"
+            ],
+            "correct": "290 °C (маш өндөр)"
+          },
+          " хүрч өсдөг.<br>2) Глицерин нь чийг татдаг тул ",
+          {
+            "blankId": 1,
+            "options": [
+              "түлшний хий",
+              "арьсны тос, гоо сайхан"
+            ],
+            "correct": "арьсны тос, гоо сайхан"
+          },
+          "-д өргөн хэрэглэгддэг."
+        ],
+        "explain": "–OH бүлгийн тоо нэмэгдэхэд устөрөгчийн холбоо эрс ихсэж буцлах цэг (290 °C) ба зуурамтгай чанар маш өснө.",
+        "inlineTheory": {
+          "title": "–OH тоо → Шинж чанар",
+          "content": "1 –OH (пропан-1-ол: 97 °C) → 3 –OH (глицерин: 290 °C, өтгөн чихэрлэг шингэн)."
+        },
+        "remediation": [
+          {
+            "q": "Глицерин усанд яаж уусах вэ?",
+            "opts": [
+              "Уусахгүй",
+              "Хязгааргүй сайн уусна (3 –OH бүлэгтэй)"
+            ],
+            "correct": 1,
+            "explain": "Агаар дахь чийгийг ч татдаг."
+          },
+          {
+            "q": "Өөх тос (триглицерид) нь глицерин ба дээд карбон хүчлүүдийн ямар нэгдэл вэ?",
+            "opts": [
+              "Нийлмэл эфир",
+              "Алкан"
+            ],
+            "correct": 0,
+            "explain": "Биологитой холбоо!"
+          },
+          {
+            "q": "Глицеринийг ямар спиртийн ангид оруулах вэ?",
+            "opts": [
+              "Нэг атомт спирт",
+              "Олон атомт спирт"
+            ],
+            "correct": 1,
+            "explain": "3 гидроксил бүлэгтэй."
+          },
+          {
+            "q": "Өөх тосноос саван гаргах урвал нь эфирийн ямар урвал вэ?",
+            "opts": [
+              "Шатах урвал",
+              "Шүлтийн гидролиз (саванжилт)"
+            ],
+            "correct": 1,
+            "explain": "Өөх + NaOH → Глицерин + Саван."
+          }
+        ]
+      },
+      {
+        "id": "III_15",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "15. [10.6.2.2 • Сонгох] Монгол оронд биоэтанолыг **бензинд 10% хольж (E10)** хэрэглэхэд гарах **хамгийн бодит 2 ашиг** аль нь вэ?",
+        "options": [
+          "Импортын бензиний хэрэглээг ~10% бууруулна; хотын агаарын бохирдол (CO, хөө тортог)-ыг багасгана",
+          "Өвөл бензин огт хөлдөхгүй болно",
+          "Машиныг усаар явуулдаг болгоно",
+          "Бензиний илчлэгийг 2 дахин өсгөнө"
+        ],
+        "correct": 0,
+        "explain": "E10 хольц нь гаднаас авах нефтийн хамаарлыг бууруулж, хүчилтөрөгч агуулсан тул утааны CO болон хөө тортогийг багасгадаг.",
+        "inlineTheory": {
+          "title": "E10-ийн бодит үр ашиг",
+          "content": "1) Нефтийн хэмнэлт • 2) Хүчилтөрөгчтэй нэмэлт → бүрэн шаталт (CO ↓)."
+        },
+        "remediation": [
+          {
+            "q": "100 литр E10 түлш дотор хэдэн литр бензин, хэдэн литр биоэтанол байгаа вэ?",
+            "opts": [
+              "10 л бензин + 90 л этанол",
+              "90 л бензин + 10 л этанол"
+            ],
+            "correct": 1,
+            "explain": "E10 = 10% этанол."
+          },
+          {
+            "q": "Этанол бензинээс илчлэг бага ч яагаад бага хувиар холиход ашигтай вэ?",
+            "opts": [
+              "Үнэгүй тул",
+              "Октаны тоог өсгөж, шаталтыг сайжруулдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Хортой хар тугалганы нэмэлтийг орлоно."
+          },
+          {
+            "q": "Хар тугалгатай (тетраэтил хар тугалга) бензинийг яагаад дэлхий даяар хориглосон бэ?",
+            "opts": [
+              "Шатдаггүй тул",
+              "Хортой хүнд металл тархи, мэдрэлийг гэмтээдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Этанол нь аюулгүй октан өсгөгч."
+          },
+          {
+            "q": "Этанол бүрэн шатахад CO биш юу үүсдэг вэ?",
+            "opts": [
+              "SO₂",
+              "CO₂ + H₂O"
+            ],
+            "correct": 1,
+            "explain": "Цэвэр шаталт."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Харьцуулалт, Үйлдвэр, Ялгаатай исэлдэлт & Сул хүчил",
+    "title": "IV түвшин: Физик шинж (Алкан/Алкентай), Биоэтанолын үйлдвэр, Исэлдүүлэгчийн нөлөө & Сул хүчил",
+    "criteria": "Шалгуур (10.6.2.2-IV & 10.6.2.3-IV): Спиртийн физик шинжийг алкан/алкентай харьцуулах; биоэтанолын үйлдвэрлэлийн үе шат; исэлдүүлэгчийн төрөл/хүчээс хамаарах бүтээгдэхүүн; гидратацийн гарц ба хурдыг шүүн хэлэлцэх; этаны хүчлийн сул хүчиллэг шинж.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "1. [10.6.2.2 • Сонгох] Бараг ижил молийн масстай 3 бодисыг харьцуулъя: **Пропан (C₃H₈, M = 44)**, **Пропен (C₃H₆, M = 42)**, **Этанол (C₂H₅OH, M = 46)**. Тэдгээрийн төлөв, буцлах цэг ба усанд уусах чанарын эрс ялгааг зөв тайлбарлана уу.",
+        "options": [
+          "Этанол хамгийн бага температурт буцална",
+          "Пропан (-42 °C) ба Пропен (-48 °C) нь туйлгүй, сул Ван-дер-Ваальсын хүчтэй тул хий ба усанд уусахгүй; харин Этанол (+78 °C) нь –OH бүлгээрээ хүчтэй УСТӨРӨГЧИЙН ХОЛБОО үүсгэдэг тул шингэн ба усанд бүрэн уусна",
+          "Пропен усанд бүрэн уусна",
+          "Гурвуулаа устөрөгчийн холбоо үүсгэнэ"
+        ],
+        "correct": 1,
+        "explain": "Молийн масс (~44) ижилхэн боловч буцлах цэгийн ялгаа 120 °C гаруй! Энэ нь зөвхөн туйлгүй дисперсийн хүч (алкан/алкен) vs хүчтэй устөрөгчийн холбоо (спирт)-ны ялгаа юм.",
+        "inlineTheory": {
+          "title": "Алкан / Алкен vs Спирт",
+          "content": "• <b>C₃H₈ / C₃H₆:</b> Туйлгүй → Хий (-42 / -48 °C) → Усанд ❌.<br>• <b>C₂H₅OH:</b> Устөрөгчийн холбоо → Шингэн (+78 °C) → Усанд ✅."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв Этаны хүчил (M = 60, +118 °C)-ийг Бутан (M = 58, -0.5 °C)-тай харьцуулбал ялгаа нь хэдэн градус вэ?",
+            "opts": [
+              "~118.5 °C (димер устөрөгчийн холбооноос болж)",
+              "10 °C"
+            ],
+            "correct": 0,
+            "explain": "Адилхан M ≈ 60 боловч 118.5 °C зөрүүтэй."
+          },
+          {
+            "q": "Усанд уусах чанараар: Гексан (C₆H₁₄), Гексен (C₆H₁₂), Этанол (C₂H₅OH) гурвын аль нь уусдаг вэ?",
+            "opts": [
+              "Зөвхөн этанол",
+              "Гексен ба этанол"
+            ],
+            "correct": 0,
+            "explain": "Гексан ба гексен туйлгүй."
+          },
+          {
+            "q": "Алкан ба Алкены молекулуудын хооронд устөрөгчийн холбоо үүсэхгүй байгаагийн шалтгаан юу вэ?",
+            "opts": [
+              "C–H холбоо туйлгүй бөгөөд O, N, F зэрэг хүчтэй цахилгаан сөрөг атом байхгүй тул",
+              "H атомгүй тул"
+            ],
+            "correct": 0,
+            "explain": "H-холбоонд O–H, N–H эсвэл F–H хэрэгтэй."
+          },
+          {
+            "q": "Пентан (36 °C) ба Пентан-1-ол (138 °C) хоёрын аль нь өрөөний температурт илүү амархан уурших (дэгдэмхий) вэ?",
+            "opts": [
+              "Пентан (сул таталцалтай)",
+              "Пентан-1-ол"
+            ],
+            "correct": 0,
+            "explain": "Бага буцлах цэгтэй нь илүү дэгдэмхий."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "2. [10.6.2.2 • Сонгох] **Биоэтанол гарган авах үйлдвэрлэлийн 5 үе шатыг** (эрдэнэ шиш/буудайнаас E100 түлш хүртэл) зөв дарааллаар эрэмбэлнэ үү.",
+        "options": [
+          "1) Гидратаци → 2) Цардуул задлах → 3) Нэрлэг",
+          "1) Нэрлэг → 2) Ферментаци → 3) Тариалалт",
+          "1) Түүхий эдийг бутлах/чанах → 2) Ферментээр цардуулыг сахар болгох → 3) Дрожжиор ферментаци хийх (~15% этанол) → 4) Хэсэгчилсэн нэрлэг (~95.6%) → 5) Молекул шүүлтүүр/хатаагчаар усгүйжүүлэх (99.8% түлш)",
+          "1) Шууд шатаах → 2) Крекинг → 3) Ферментаци"
+        ],
+        "correct": 2,
+        "explain": "Цардуулт ургамлаас түлшний биоэтанол авахад заавал сахаржуулах (гидролиз) → ферментаци → нэрлэг → усгүйжүүлэх (азеотроп 4.4% усыг зайлуулах) шат дамжина.",
+        "inlineTheory": {
+          "title": "Биоэтанолын үйлдвэрлэлийн 5 шат",
+          "content": "Бутлах → Сахаржуулах → Ферментаци (15%) → Ректификаци (95.6%) → Усгүйжүүлэлт (99.8%)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв түүхий эд нь чихрийн нишингэ бол аль шатыг алгасаж болох вэ?",
+            "opts": [
+              "Цардуулыг сахар болгох шатыг (шууд сахар агуулдаг тул)",
+              "Нэрлэгийн шатыг"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс чихрийн нишингэ хамгийн хямд."
+          },
+          {
+            "q": "Яагаад түлшний этанолыг 95.6% хэвээр биш 99.8% хүртэл усгүйжүүлэх хэрэгтэй вэ?",
+            "opts": [
+              "4.4% ус нь бензинтэй холиход ялгарч тунан хөдөлгүүрийг гэмтээдэг тул",
+              "Ус шатдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Бензинд ус орж болохгүй!"
+          },
+          {
+            "q": "Үлдэгдэл шахдас (DDGS)-ыг үйлдвэрүүд юунд ашигладаг вэ?",
+            "opts": [
+              "Хог дээр хаяна",
+              "Уураг ихтэй тул малын тэжээл болгодог (хаягдалгүй технологи)"
+            ],
+            "correct": 1,
+            "explain": "Үйлдвэрийн үр ашгийг нэмэгдүүлнэ."
+          },
+          {
+            "q": "Ферментацийн үед ялгарсан цэвэр CO₂ хийг цуглуулаад юунд ашиглаж болох вэ?",
+            "opts": [
+              "Огт хэрэггүй",
+              "Хийжүүлсэн ундаа ба хуурай мөс (хөргөлт) хийхэд"
+            ],
+            "correct": 1,
+            "explain": "Дайвар бүтээгдэхүүн."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "3. [10.6.2.2 • Сонгох] **Исэлдүүлэгчийн төрөл, хүч болон нөхцөлөөс хамааран этанолын исэлдэх урвалаар ялгаатай бүтээгдэхүүн үүсдэг**. Доорх 3 тохиолдлыг зөв тайлбарласан хариуг олно уу.",
+        "options": [
+          "Ямар ч нөхцөлд зөвхөн этаны хүчил үүснэ",
+          "1) Зөөлөн исэлдүүлэгч (халуун CuO) эсвэл K₂Cr₂O₇/H⁺-аар шууд нэрж авахад → Этаналь (CH₃CHO, альдегид); 2) Хүчтэй/илүүдэл K₂Cr₂O₇/H⁺-аар буцалгах (reflux) → Этаны хүчил (CH₃COOH); 3) O₂ + гал → CO₂ + H₂O",
+          "Хүчтэй исэлдүүлэгчээр этан үүснэ",
+          "CuO-оор шатаахад метан үүснэ"
+        ],
+        "correct": 1,
+        "explain": "Этанолын исэлдэлт шат дараалсан байдаг: Этанол → Этаналь (альдегид, T_буц 21 °C) → Этаны хүчил (T_буц 118 °C). Шууд нэрвэл 21 °C этаналь ууршиж гараад цааш исэлдэхгүй; харин буцаан хөргөгчтэй (reflux) буцалгавал бүрэн этаны хүчил болно!",
+        "inlineTheory": {
+          "title": "Шат дараалсан исэлдэлт",
+          "content": "C₂H₅OH —([O], нэрэх / CuO)→ <b>CH₃CHO</b> (Этаналь)<br>C₂H₅OH —(илүүдэл K₂Cr₂O₇/H⁺, reflux)→ <b>CH₃COOH</b> (Этаны хүчил)."
+        },
+        "remediation": [
+          {
+            "q": "CH₃CHO (этаналь)-ий буцлах цэг яагаад 21 °C шиг бага байдаг вэ?",
+            "opts": [
+              "Молекул хоорондоо устөрөгчийн холбоо үүсгэдэггүй (–OH байхгүй) тул",
+              "Маш хүнд тул"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс урвалаас шууд ууршиж нэрэгддэг."
+          },
+          {
+            "q": "Халаасан хар өнгийн CuO дээр этанолын уур үлээлгэвэл ямар өөрчлөлт ажиглагдах вэ?",
+            "opts": [
+              "Ногоон тунадас бууна",
+              "Улаан ягаан цэвэр Cu үүсэж, алимны үнэртэй этаналь гарна"
+            ],
+            "correct": 1,
+            "explain": "C₂H₅OH + CuO → CH₃CHO + Cu + H₂O."
+          },
+          {
+            "q": "Анхдагч спиртийг бүрэн исэлдүүлэхэд хүчил, хоёрдогч спиртийг исэлдүүлэхэд юу үүсэх вэ?",
+            "opts": [
+              "Мөн хүчил",
+              "Кетон (жишээ нь пропан-2-ол → пропанон)"
+            ],
+            "correct": 1,
+            "explain": "Кетон цааш зөөлөн исэлдэхгүй."
+          },
+          {
+            "q": "Этанолын урвалд буцаан хөргөгч (reflux) тавихын зорилго юу вэ?",
+            "opts": [
+              "Шингэнийг асгах",
+              "Ууршсан этанол ба этаналыг буцаан шингэрүүлж колбонд унагаад бүрэн хүчил болтол исэлдүүлэх"
+            ],
+            "correct": 1,
+            "explain": "Бүрэн исэлдэлт хангах."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "4. [10.6.2.2 • Сонгох] Үйлдвэрт **этений гидратациар** (`ΔH < 0`) этанол гаргахад онолоор **бага температур** нь тэнцвэрийн гарцыг ихэсгэдэг. Гэвч үйлдвэрт яагаад **25 °C биш 300 °C** ашигладаг вэ?",
+        "options": [
+          "300 °C-т этен хөлддөг тул",
+          "25 °C-т урвалын ХУРД хэт удаан (ашиггүй) тул 300 °C + H₃PO₄ катализатороор хурдыг нэмэгдүүлж, харин буурсан гарцыг 60–70 атм өндөр даралт ба этений рециклээр нөхдөг (зохистой компромисс)",
+          "Ус 300 °C-т хатуу байдаг тул",
+          "Зөвхөн 300 °C-т тэнцвэрийн гарц 100% байдаг тул"
+        ],
+        "correct": 1,
+        "explain": "Хурд ба Гарцын зөрчил: T ↓ → гарц ↑ гэхдээ хурд ↓; T ↑ → хурд ↑ гэхдээ гарц ↓. Иймд 300 °C + H₃PO₄ (хурд) + 60–70 атм + рецикл (гарц) гэсэн зохистой нөхцөлийг сонгодог!",
+        "inlineTheory": {
+          "title": "Гарц vs Хурд (Шүүн хэлэлцэх)",
+          "content": "• <b>Хурд ↑:</b> 300 °C + H₃PO₄ катализатор + 60–70 атм.<br>• <b>Гарц ↑:</b> 60–70 атм + этен рецикл (95%)."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв даралтыг 60 атм биш 500 атм болговол гарц ба хурд хоёулаа өсөх ч яагаад тэгдэггүй вэ?",
+            "opts": [
+              "Даралт хурдыг бууруулдаг тул",
+              "Зузаан ган хоолой, компрессорын зардал хэт өндөр бөгөөд этен полимержиж болзошгүй тул"
+            ],
+            "correct": 1,
+            "explain": "Эдийн засаг ба аюулгүй байдал."
+          },
+          {
+            "q": "Өндөр даралт (60–70 атм) нь хийн урвалын хурдад яаж нөлөөлөх вэ?",
+            "opts": [
+              "Молекулууд ойртож мөргөлдөлт олшрох тул хурдыг НЭМЭГДҮҮЛНЭ",
+              "Хурдыг бууруулна"
+            ],
+            "correct": 0,
+            "explain": "Даралт ↑ → концентраци ↑ → хурд ↑."
+          },
+          {
+            "q": "Энэ нь аммиакийн Габерын процесс ба хүхрийн хүчлийн Контактын аргатай төстэй юу?",
+            "opts": [
+              "Тийм, бүгд экзотерм буцах урвал тул дундаж температур + катализатор сонгодог",
+              "Огт төсгүй"
+            ],
+            "correct": 0,
+            "explain": "Химийн үйлдвэрлэлийн нийтлэг зарчим."
+          },
+          {
+            "q": "Катализатор H₃PO₄ нь урвалын идэвхжүүлэлтийн энергийг яах вэ?",
+            "opts": [
+              "Бууруулж бага температурт ч хурдан явах боломж олгоно",
+              "Өсгөнө"
+            ],
+            "correct": 0,
+            "explain": "E_a ↓ → хурд ↑."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "5. [10.6.2.3 • Сонгох] Хоёр хуруу шилэнд ижил концентрацитай (**0.1 М**) **Этаны хүчил (CH₃COOH)** ба **Давсны хүчил (HCl)** байна. Дараах ажиглалтын аль нь этаны хүчлийг **СУЛ ХҮЧИЛ** гэдгийг батлах вэ?",
+        "options": [
+          "Универсаль индикатор: HCl тод улаан (pH ≈ 1), CH₃COOH улбар шар (pH ≈ 2.9);  Mg тууз хийхэд CH₃COOH-д H₂ хөөсрөлт илүү УДААН явагдана",
+          "CH₃COOH-д индикатор цэнхэр (pH 12) болно",
+          "CH₃COOH-д урвал илүү хурдан явагдана",
+          "CH₃COOH нь Mg-тай огт урвалд орохгүй"
+        ],
+        "correct": 0,
+        "explain": "Ижил 0.1 М концентрацитай үед HCl 100% диссоциацилагдаж [H⁺]=0.1 М (pH=1, тод улаан, хурдан хөөсрөлт) өгдөг бол CH₃COOH зөвхөн ~1.3% ионжиж [H⁺] бага (pH≈2.9, улбар шар, удаан урвал) байна.",
+        "inlineTheory": {
+          "title": "0.1 М HCl vs 0.1 М CH₃COOH",
+          "content": "• <b>HCl:</b> 100% ион → pH 1 (Улаан) → Хурдан H₂↑.<br>• <b>CH₃COOH:</b> ~1% ион → pH 2.9 (Улбар шар) → Удаан H₂↑ (гэхдээ нийт H₂ эзэлхүүн ТЭНЦҮҮ!)."
+        },
+        "remediation": [
+          {
+            "q": "Ижил 50 мл 0.1 М HCl ба 50 мл 0.1 М CH₃COOH дээр илүүдэл Mg хийвэл нийт ялгарах H₂ хийн эзэлхүүн ямар байх вэ?",
+            "opts": [
+              "HCl-ээс 100 дахин их",
+              "Тэнцүү! (Учир нь хоёулаа ижил 0.005 моль хүчилтэй; CH₃COOH хэрэглэгдэх тусам цааш ионжсоор дуусна)"
+            ],
+            "correct": 1,
+            "explain": "Хурд өөр боловч эцсийн стехиометрийн дүн ижил!"
+          },
+          {
+            "q": "Яагаад 0.1 М HCl ба 0.1 М CH₃COOH-ийн цахилгаан дамжуулалт ялгаатай вэ?",
+            "opts": [
+              "HCl ионгүй тул",
+              "CH₃COOH-д чөлөөт H⁺ ба анион цөөн тул дамжуулалт сул"
+            ],
+            "correct": 1,
+            "explain": "Ионы концентрациас хамаарна."
+          },
+          {
+            "q": "pH = 1 ба pH = 3 хоёрын аль нь илүү хүчтэй хүчиллэг орчин бэ?",
+            "opts": [
+              "pH = 3",
+              "pH = 1 (H⁺ концентраци 100 дахин их)"
+            ],
+            "correct": 1,
+            "explain": "pH багасах тусам хүчиллэг өснө."
+          },
+          {
+            "q": "CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺ тэнцвэрт сумыг яагаад буцах (⇌) зурдаг вэ?",
+            "opts": [
+              "Дийлэнх молекул ионжоогүй хэвээр үлдэж тэнцвэр тогтдог тул",
+              "100% ионждог тул"
+            ],
+            "correct": 0,
+            "explain": "Сул электролитийн шинж."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "6. [10.6.2.2 • Сонгох] 20 °C-т **Пропан-1-ол**, **Пропанол буюу Пропан-1,2-диол**, **Пропан-1,2,3-триол (глицерин)**-ы буцлах цэг ба зуурамтгай чанарыг харьцуулбал аль зүй тогтол үнэн бэ?",
+        "options": [
+          "Бүгд 97 °C-т буцална",
+          "–OH бүлгийн тоо 1 → 2 → 3 болох тусам устөрөгчийн холбооны сүлжээ хүчтэй болж буцлах цэг (97 → 188 → 290 °C) ба зуурамтгай чанар эрс өснө",
+          "–OH ихсэх тусам буцлах цэг буурна",
+          "Глицерин хамгийн шингэн, ууршимтгай"
+        ],
+        "correct": 1,
+        "explain": "Молекулд –OH бүлэг олон байх тусам молекулууд олон цэгээр устөрөгчийн холбоо үүсгэж барьцалддаг тул буцлах цэг ба өтгөн зуурамтгай чанар маш ихэснэ.",
+        "inlineTheory": {
+          "title": "–OH тооны нөлөө",
+          "content": "1 –OH (97 °C) < 2 –OH (188 °C) < 3 –OH (290 °C)."
+        },
+        "remediation": [
+          {
+            "q": "Пропан (0 –OH) хэдэн градуст буцалдаг вэ?",
+            "opts": [
+              "+97 °C",
+              "-42 °C (хий)"
+            ],
+            "correct": 1,
+            "explain": "–OH байхгүй тул хий."
+          },
+          {
+            "q": "Этан-1,2-диол (этиленгликоль, 197 °C)-ыг машинд яагаад антифриз (хөлдөлтөөс хамгаалах шингэн) болгон усанд хольдог вэ?",
+            "opts": [
+              "Устай устөрөгчийн холбоо үүсгэж хөлдөх цэгийг -40 °C хүртэл бууруулж, буцлах цэгийг өсгөдөг тул",
+              "Хямд хий тул"
+            ],
+            "correct": 0,
+            "explain": "Антифриз!"
+          },
+          {
+            "q": "Өтгөн зунгааралдсан глицерин ба усархаг этанолын аль нь өндөр зуурамтгай чанартай вэ?",
+            "opts": [
+              "Глицерин",
+              "Этанол"
+            ],
+            "correct": 0,
+            "explain": "3D устөрөгчийн холбооны сүлжээ."
+          },
+          {
+            "q": "Гурван –OH бүлэгтэй ч глицерин pH-ийн хувьд ямар байх вэ?",
+            "opts": [
+              "Хүчтэй хүчил",
+              "Саармаг (pH ≈ 7, хүчил биш)"
+            ],
+            "correct": 1,
+            "explain": "Спирт тул саармаг."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "7. [10.6.2.2 • Сонгох] Гуравдагч спирт болох **2-метилпропан-2-ол ((CH₃)₃C–OH)** нь хүчиллэгжүүлсэн калийн дихроматтай (K₂Cr₂O₇/H⁺) халаахад яагаад **исэлддэггүй** (уусмал улбар шар хэвээр) вэ?",
+        "options": [
+          "Спирт биш алкен тул",
+          "Хэт хөнгөн молекул тул",
+          "Дихроматтай ногоон болдог",
+          "–OH бүлэг холбогдсон нүүрстөрөгчийн атом дээр исэлдэх явцад салах устөрөгчийн (H) атом огт байхгүй тул"
+        ],
+        "correct": 3,
+        "explain": "Анхдагч (R–CH₂–OH, 2 H-тэй) → альдегид → хүчил; Хоёрдогч (R₂CH–OH, 1 H-тэй) → кетон; Гуравдагч (R₃C–OH, 0 H-тэй) → исэлдэхгүй!",
+        "inlineTheory": {
+          "title": "Анхдагч vs Хоёрдогч vs Гуравдагч",
+          "content": "• 1° (CH₂OH) → Альдегид → Хүчил.<br>• 2° (CHOH) → Кетон.<br>• 3° (COH) → <b>Исэлдэхгүй ❌</b>."
+        },
+        "remediation": [
+          {
+            "q": "Бутан-1-ол, Бутан-2-ол, 2-метилпропан-2-ол гурвыг K₂Cr₂O₇/H⁺-аар шалгавал аль нь өнгө өөрчлөхгүй вэ?",
+            "opts": [
+              "2-метилпропан-2-ол (гуравдагч)",
+              "Бутан-1-ол"
+            ],
+            "correct": 0,
+            "explain": "Улбар шар хэвээр үлдэнэ."
+          },
+          {
+            "q": "Бутан-2-олыг дихроматаар исэлдүүлбэл ямар бүтээгдэхүүн үүсэх вэ?",
+            "opts": [
+              "Бутаны хүчил",
+              "Бутанон (кетон)"
+            ],
+            "correct": 1,
+            "explain": "2° спирт → кетон."
+          },
+          {
+            "q": "Гуравдагч спирт агаарт гал асаахад шатах уу?",
+            "opts": [
+              "Тийм, бүх органик спиртүүд галд CO₂ + H₂O болж шатна",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Шатах урвалд C–C холбоо задардаг."
+          },
+          {
+            "q": "2-метилпропан-2-ол ба 2-метилпропан-1-олын аль нь анхдагч спирт вэ?",
+            "opts": [
+              "2-метилпропан-1-ол (–CH₂OH төгсгөлтэй)",
+              "2-метилпропан-2-ол"
+            ],
+            "correct": 0,
+            "explain": "–CH₂OH нь анхдагч."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "10.6.2.3",
+        "type": "match",
+        "text": "8. [10.6.2.3 • Харгалзуулах] **Этаны хүчил** болон **Этанол**-ын туршилтын үр дүнг зөв харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Универсаль индикатор (0.1 М уусмал)",
+            "right": "CH₃COOH: Улбар шар (pH ~3) | C₂H₅OH: Ногоон (pH 7)"
+          },
+          {
+            "left": "Натрийн карбонат (Na₂CO₃) нэмэх",
+            "right": "CH₃COOH: CO₂↑ хөөсөрнө | C₂H₅OH: Урвалгүй"
+          },
+          {
+            "left": "K₂Cr₂O₇/H⁺ нэмж халаах",
+            "right": "CH₃COOH: Улбар шар хэвээр | C₂H₅OH: Ногоон болно"
+          },
+          {
+            "left": "Хүчлийн катализатороор хоёуланг нь халаах",
+            "right": "Этилэтаноат (жимсний үнэртэй эфир) үүснэ"
+          }
+        ],
+        "explain": "Этаны хүчил нь хүчил тул индикатор, карбонаттай урвалд орж, цааш дихроматаар исэлдэхгүй; харин этанол нь саармаг боловч дихроматыг ногоон болгоно.",
+        "inlineTheory": {
+          "title": "Хүчил vs Спирт ялгах",
+          "content": "Индикатор + Карбонат = Хүчил таних • Дихромат = Спирт таних."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв K₂Cr₂O₇/H⁺-д этаны хүчил хийгээд халаавал ногоон болох уу?",
+            "opts": [
+              "Үгүй, этаны хүчил аль хэдийн бүрэн исэлдсэн тул улбар шар хэвээр байна",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Дээд исэлдэлтийн шат."
+          },
+          {
+            "q": "Этаны хүчил + Металл натри (Na) урвалд орж H₂ ялгаруулах уу?",
+            "opts": [
+              "Тийм (этанол ч мөн Na-тай удаан H₂ ялгаруулдаг)",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Na маш идэвхтэй металл."
+          },
+          {
+            "q": "0.1 М NaOH уусмалтай хоёуланг нь хольвол аль нь саармагжих урвалд орох вэ?",
+            "opts": [
+              "Этанол",
+              "Зөвхөн этаны хүчил (CH₃COONa + H₂O)"
+            ],
+            "correct": 1,
+            "explain": "Спирт NaOH-той давс үүсгэхгүй."
+          },
+          {
+            "q": "Эфиржилтийн урвал явагдахад хүчил ба спирт хоёулаа хэрэгтэй юу?",
+            "opts": [
+              "Тийм, дээр нь конц. H₂SO₄ катализатор",
+              "Зөвхөн хүчил"
+            ],
+            "correct": 0,
+            "explain": "Хүчил + Спирт → Эфир + Ус."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "9. [10.6.2.2 • Сонгох] **75% цэвэршилтэй 240 г глюкоз (M = 180 г/моль)**-ыг ферментацид оруулж **80% гарцтай** этанол гаргаж авчээ. Гаргасан бүх этанолыг бүрэн шатаавал хэдэн литр **CO₂ (х.н. 22.4 л/моль)** ялгарах вэ?",
+        "options": [
+          "89.6 л CO₂",
+          "44.8 л CO₂",
+          "35.84 л CO₂",
+          "71.68 л CO₂"
+        ],
+        "correct": 3,
+        "explain": "1) Цэвэр глюкоз = 240 × 0.75 = 180 г = 1 моль. 2) Онолын этанол = 2 моль → 80% гарц = 2 × 0.80 = 1.6 моль этанол. 3) 1 моль этанол шатахад 2 моль CO₂ тул n(CO₂) = 1.6 × 2 = 3.2 моль → V = 3.2 × 22.4 = 71.68 л.",
+        "inlineTheory": {
+          "title": "Олон шаттай тооцоо",
+          "content": "1 моль цэвэр глюкоз → 1.6 моль этанол → шатаад 3.2 моль CO₂ (71.68 л)."
+        },
+        "remediation": [
+          {
+            "q": "240 г-ийн 75% цэвэршил хэдэн грамм цэвэр глюкоз болох вэ?",
+            "opts": [
+              "180 г (1 моль)",
+              "200 г"
+            ],
+            "correct": 0,
+            "explain": "240 × 0.75 = 180."
+          },
+          {
+            "q": "1 моль глюкозоос 80% гарцтай хэдэн моль этанол гарах вэ?",
+            "opts": [
+              "0.8 моль",
+              "1.6 моль (2 × 0.8)"
+            ],
+            "correct": 1,
+            "explain": "2 × 0.8 = 1.6."
+          },
+          {
+            "q": "1.6 моль этанол бүрэн шатахад хэдэн моль CO₂ үүсэх вэ?",
+            "opts": [
+              "1.6 моль",
+              "3.2 моль"
+            ],
+            "correct": 1,
+            "explain": "C₂H₅OH → 2CO₂."
+          },
+          {
+            "q": "3.2 × 22.4 хэд болох вэ?",
+            "opts": [
+              "64.0 л",
+              "71.68 л"
+            ],
+            "correct": 1,
+            "explain": "3.2 × 22.4 = 71.68."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "10. [10.6.2.2 • Сонгох] Үйлдвэрт **этений гидратаци** ба **ферментаци**-ийн алийг нь ашиглахаа сонгохдоо хүрээлэн буй орчин ба тогтвортой хөгжлийн үүднээс шүүн хэлэлцэв. Аль дүгнэлт ХАМГИЙН ОНОВЧТОЙ вэ?",
+        "options": [
+          "Хоёр аргыг хоёуланг нь хориглох ёстой",
+          "Нефть хэзээ ч дуусахгүй тул зөвхөн гидратаци хэрэглэнэ",
+          "Богино хугацаанд их хэмжээгээр хямд гаргахад нефтийн гидратаци давуу ч түүхий эд нь шавхагдана; урт хугацаанд сэргээгдэх ногоон химийн үүднээс хүнсний бус целлюлозын ферментаци хамгийн ирээдүйтэй",
+          "Ферментаци 300 °C-т ажилладаг тул ашиггүй"
+        ],
+        "correct": 2,
+        "explain": "Ногоон химийн зарчмаар: сэргээгдэх түүхий эд (2-р үеийн целлюлозын биомасс) + бага температур нь тогтвортой ирээдүйн шийдэл юм.",
+        "inlineTheory": {
+          "title": "Шүүн хэлэлцэх дүгнэлт",
+          "content": "Өнөөдөр: Гидратаци (хурд, хямд) + 1-р үеийн ферментаци. Ирээдүй: <b>2-р үеийн ферментаци</b> (хаягдал биомасс)."
+        },
+        "remediation": [
+          {
+            "q": "Ногоон химийн аль зарчим ферментацийн аргыг дэмждэг вэ?",
+            "opts": [
+              "Өндөр даралт ашиглах",
+              "Сэргээгдэх түүхий эд ашиглах ба орчны температур даралтад ажиллах"
+            ],
+            "correct": 1,
+            "explain": "Энерги хэмнэлт ба сэргээгдэх нөөц."
+          },
+          {
+            "q": "Гидратацийн аргаар гарсан этанолд урвалд ороогүй этенийг яагаад эргэлтэд оруулдаг вэ?",
+            "opts": [
+              "Хурдыг бууруулах",
+              "Хаягдалгүй, гарцыг 5%-аас 95% болгохын тулд"
+            ],
+            "correct": 1,
+            "explain": "Атомын хэмнэлт."
+          },
+          {
+            "q": "Биоэтанолын үйлдвэрлэлээс гарсан CO₂-ыг ашиглавал хүлэмжийн хийн нөлөө яах вэ?",
+            "opts": [
+              "Бүр ч багасна",
+              "Өснө"
+            ],
+            "correct": 0,
+            "explain": "Нүүрстөрөгчийн хуримтлал."
+          },
+          {
+            "q": "Дрожжийн оронд өндөр тэсвэртэй шинэ төрлийн фермент гаргаж авбал ферментацийн ямар сул тал арилах вэ?",
+            "opts": [
+              "Илүү өндөр концентрацитай (20%+) спирт гаргаж хурдсах",
+              "Шатахгүй болох"
+            ],
+            "correct": 0,
+            "explain": "Биотехнологийн дэвшил."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "11. [10.6.2.3 • Сонгох] Сурагч 2 саванд ижил **0.1 М** ба ижил **50 мл** эзэлхүүнтэй `HCl` болон `CH₃COOH` авч, тус бүрд нь илүүдэл `Mg` тууз хийгээд хий хураагчид холбов. График ба төгсгөлийн үр дүн ямар байх вэ?",
+        "options": [
+          "CH₃COOH илүү хурдан дуусна",
+          "HCl 2 дахин их эзэлхүүн H₂ ялгаруулна",
+          "CH₃COOH огт H₂ ялгаруулахгүй",
+          "HCl-ийн муруй эхэндээ ЭГЦ өсөж хурдан дуусна, CH₃COOH-ийн муруй НАЛУУ (удаан) өснө; гэхдээ төгсгөлд нь хоёулаа ЯГ ИЖИЛ эзэлхүүн H₂ (0.0025 моль = 56 мл) ялгаруулна"
+        ],
+        "correct": 3,
+        "explain": "Молийн тоо ижил (0.05 л × 0.1 М = 0.005 моль хүчил → 0.0025 моль H₂). Сул хүчил CH₃COOH эхэндээ [H⁺] бага тул удаан эхэлнэ, гэхдээ H⁺ зарцуулагдах тусам тэнцвэр баруун тийш шилжин бүх молекул ионжиж дуусна!",
+        "inlineTheory": {
+          "title": "Урвалын хурд vs Эцсийн хэмжээ",
+          "content": "Хурд: HCl &gt; CH₃COOH.<br>Нийт H₂: <b>HCl = CH₃COOH</b> (ижил моль тул!)."
+        },
+        "remediation": [
+          {
+            "q": "50 мл 0.1 М хүчилд хэдэн моль хүчил агуулагдаж байна вэ?",
+            "opts": [
+              "0.05 моль",
+              "0.005 моль (0.05 × 0.1)"
+            ],
+            "correct": 1,
+            "explain": "n = C × V."
+          },
+          {
+            "q": "CH₃COOH + Mg урвал явагдаж байх үед H⁺ ион дуусмагц үлдсэн CH₃COOH молекул яах вэ?",
+            "opts": [
+              "Ионжихгүй үлдэнэ",
+              "Ле-Шатальегаар цааш ионжин шинэ H⁺ өгсөөр бүрэн урвалд орно"
+            ],
+            "correct": 1,
+            "explain": "Тэнцвэр шилжинэ."
+          },
+          {
+            "q": "Хэрэв 0.1 М биш 1.0 М этаны хүчил авбал Mg-тай урвалын хурд яах вэ?",
+            "opts": [
+              "Нэмэгдэнэ (хүчлийн концентраци өссөн тул)",
+              "Буурна"
+            ],
+            "correct": 0,
+            "explain": "Концентраци ↑ → хурд ↑."
+          },
+          {
+            "q": "Амьдралд яагаад хоолны салат дээр HCl биш этаны хүчил (цуу) хэрэглэдэг вэ?",
+            "opts": [
+              "Илүү хүчтэй тул",
+              "Сул хүчил тул аюулгүй, таатай исгэлэн амт өгдөг"
+            ],
+            "correct": 1,
+            "explain": "Хүний биед тохирсон сул хүчил."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "10.6.2.2",
+        "type": "fill",
+        "text": "12. [10.6.2.2 • Нөхөх] **12 г этаны хүчил (M = 60 г/моль)** болон илүүдэл этанолыг конц. H₂SO₄-тэй халаахад **75% гарцтай** этилэтаноат (CH₃COOC₂H₅, M = 88 г/моль) үүсэв. Тооцоог нөхнө үү.",
+        "segments": [
+          "1) n(этаны хүчил) = ",
+          {
+            "blankId": 0,
+            "options": [
+              "0.2 моль",
+              "0.1 моль",
+              "0.5 моль"
+            ],
+            "correct": "0.2 моль"
+          },
+          "<br>2) Онолын этилэтаноатын масс = ",
+          {
+            "blankId": 1,
+            "options": [
+              "17.6 г",
+              "8.8 г",
+              "22.0 г"
+            ],
+            "correct": "17.6 г"
+          },
+          "<br>3) Бодит (75% гарц) масс = ",
+          {
+            "blankId": 2,
+            "options": [
+              "8.8 г",
+              "15.0 г",
+              "13.2 г"
+            ],
+            "correct": "13.2 г"
+          }
+        ],
+        "explain": "n = 12 / 60 = 0.2 моль. Онолын эфир = 0.2 × 88 = 17.6 г. Бодит (75%) = 17.6 × 0.75 = 13.2 г.",
+        "inlineTheory": {
+          "title": "Эфиржилтийн тооцоо",
+          "content": "n(хүчил) = n(эфир). 0.2 моль × 88 = 17.6 г × 0.75 = 13.2 г."
+        },
+        "remediation": [
+          {
+            "q": "12 г этаны хүчил (M = 60) хэдэн моль вэ?",
+            "opts": [
+              "0.2 моль",
+              "0.4 моль"
+            ],
+            "correct": 0,
+            "explain": "12 / 60 = 0.2."
+          },
+          {
+            "q": "Этилэтаноат (CH₃COOC₂H₅, C₄H₈O₂)-ын молийн масс хэд вэ?",
+            "opts": [
+              "74 г/моль",
+              "88 г/моль"
+            ],
+            "correct": 1,
+            "explain": "4×12 + 8 + 32 = 88."
+          },
+          {
+            "q": "17.6 г-ийн 75% (3/4) нь хэдэн грамм вэ?",
+            "opts": [
+              "14.4 г",
+              "13.2 г"
+            ],
+            "correct": 1,
+            "explain": "17.6 × 0.75 = 13.2."
+          },
+          {
+            "q": "Яагаад эфиржилтийн урвалын гарц ихэвчлэн 65–75% орчим зогсдог вэ?",
+            "opts": [
+              "Эфир ууршиж алга болдог",
+              "Эргэдэг буцах урвал тул тэнцвэр тогтдог"
+            ],
+            "correct": 1,
+            "explain": "Тэнцвэрийн хязгаар."
+          }
+        ]
+      },
+      {
+        "id": "IV_13",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "13. [10.6.2.2 • Сонгох] 3 ширхэг таних тэмдэггүй шилэнд: **(1) Гексан**, **(2) Гексен**, **(3) Пропан-1-ол** байна. Аль 2 урвалжаар энэ гурвыг бүрэн ялгах вэ?",
+        "options": [
+          "Зөвхөн лакмусаар",
+          "Зөвхөн усаар",
+          "1) Бромын ус (Br₂(aq)) → Гексенийг өнгөгүй болгоно;  2) Ус эсвэл K₂Cr₂O₇/H⁺ → Пропан-1-ол усанд уусаж, дихроматыг ногоон болгоно; Гексан аль алинд нь урвалгүй",
+          "Шохойгоор"
+        ],
+        "correct": 2,
+        "explain": "Br₂(aq) нь ханаагүй гексенийг, K₂Cr₂O₇/H⁺ (эсвэл ус) нь спирт пропан-1-олыг танина; үлдсэн идэвхгүй нь гексан.",
+        "inlineTheory": {
+          "title": "Алкан vs Алкен vs Спирт",
+          "content": "Br₂(aq) → Алкен ✅ | K₂Cr₂O₇/H⁺ → Спирт ✅ | Үлдсэн → Алкан."
+        },
+        "remediation": [
+          {
+            "q": "Пропан-1-ол бромын усыг өнгөгүй болгох уу?",
+            "opts": [
+              "Үгүй, C=C давхар холбоогүй тул",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн ханаагүй холбоо."
+          },
+          {
+            "q": "Гексен нь дихроматын хүчиллэг уусмалтай өнгө өөрчилж болох ч усанд уусах уу?",
+            "opts": [
+              "Бүрэн уусна",
+              "Үгүй, 2 үе болно (пропан-1-ол шиг уусахгүй)"
+            ],
+            "correct": 1,
+            "explain": "Усанд уусалт нь шууд ялгана."
+          },
+          {
+            "q": "Гурван бодисыг бүгдийг нь шатаавал алинд ч CO₂ ба H₂O үүсэх үү?",
+            "opts": [
+              "Тийм, гуравлаа нүүрстөрөгч ба устөрөгчтэй",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Шатах урвал ялгахгүй."
+          },
+          {
+            "q": "Эдгээр гурваас аль нь 25 °C-т хамгийн өндөр температурт буцлах вэ?",
+            "opts": [
+              "Гексен",
+              "Пропан-1-ол (97 °C > гексан 69 °C > гексен 63 °C)"
+            ],
+            "correct": 1,
+            "explain": "Устөрөгчийн холбооны хүч!"
+          }
+        ]
+      },
+      {
+        "id": "IV_14",
+        "criterion": "10.6.2.2",
+        "type": "mcq",
+        "text": "14. [10.6.2.2 • Сонгох] Хэрэв **биоэтанолыг** усанд хольж уусгахгүйгээр цэврээр нь **хүйтэн (-20 °C)** цаг агаарт хэрэглэхэд гарах 2 техникийн бэрхшээл юу вэ?",
+        "options": [
+          "1) Буцлах цэг өндөр (78 °C) тул хүйтэнд ууршилт муу болж хөдөлгүүр асахгүй;  2) Агаар дахь чийг/усыг өөртөө татаж (гигроскоп) металл эд ангийг зэврүүлэх эрсдэлтэй",
+          "Хэт хурдан ууршина",
+          "Огт шатахгүй",
+          "Этанол -20 °C-т хөлдөж мөс болно (-114 °C шүү дээ!)"
+        ],
+        "correct": 0,
+        "explain": "Этанол -114 °C-т хөлддөг тул хөлдөхгүй, харин дэгдэмхий чанар бага тул хүйтэнд очлуур дээр асахад хэцүү, мөн ус татамхай.",
+        "inlineTheory": {
+          "title": "Хүйтний бэрхшээл",
+          "content": "T_хайл = -114 °C (хөлдөхгүй ✅), гэхдээ дэгдэмхий муу + ус татамхай ❌."
+        },
+        "remediation": [
+          {
+            "q": "Яагаад бензиний зарим фракцууд (-40 °C-т ч амархан ууршдаг) өвлийн асаалтад сайн байдаг вэ?",
+            "opts": [
+              "Буцлах цэг багатай (30–60 °C) хөнгөн алканууд ихтэй тул",
+              "Ус ихтэй тул"
+            ],
+            "correct": 0,
+            "explain": "Хөнгөн пентан/гексан хурдан ууршина."
+          },
+          {
+            "q": "Этанол -114 °C-т хөлддөг бол -30 °C өвөл шил арчигчийн шингэн болгож болох уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм! Хөлдөхгүй шил арчигчийн шингэн хийдэг"
+            ],
+            "correct": 1,
+            "explain": "Практик хэрэглээ!"
+          },
+          {
+            "q": "Энэ чанараар нь E85 түлш дотор яагаад 15% бензин заавал үлдээдэг вэ?",
+            "opts": [
+              "Өглөө хүйтэн хөдөлгүүрийг асаахад туслахын тулд",
+              "Өнгө өгөхийн тулд"
+            ],
+            "correct": 0,
+            "explain": "Хүйтэн асаалт."
+          },
+          {
+            "q": "15% бензин + 85% этанол нь жирийн машинд таарах уу?",
+            "opts": [
+              "Үгүй, тусгай «Flex-Fuel» хөдөлгүүр шаардлагатай",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Зэврэлтээс хамгаалсан хоолой хэрэгтэй."
+          }
+        ]
+      },
+      {
+        "id": "IV_15",
+        "criterion": "10.6.2.3",
+        "type": "mcq",
+        "text": "15. [10.6.2.3 • Сонгох] 10-р ангийн 6-р нэгжийн гол дүгнэлт: **Органик нэгдлийн функциональ бүлэг ба молекул хоорондын хүч нь түүний физик ба химийн шинжийг хэрхэн тодорхойлдог вэ?**",
+        "options": [
+          "Бүх органик бодисууд яг ижил шинж чанартай",
+          "Алкан хамгийн өндөр температурт буцалдаг",
+          "Функциональ бүлэг физик шинжид нөлөөлөхгүй",
+          "Нүүрсустөрөгчид (алкан/алкен) нь туйлгүй (сул дисперсийн хүч), зөвхөн C=C π-холбоо нь нэгдэх урвал өгнө; харин –OH (спирт) ба –COOH (хүчил) нь устөрөгчийн холбоогоор T_буц ба усны уусалтыг эрс өсгөж, исэлдэх, эфиржих, сул хүчиллэг шинжийг бүрдүүлдэг"
+        ],
+        "correct": 3,
+        "explain": "10.6.2-ын нэгтгэн дүгнэх цөм: Бүтэц ба Функциональ бүлэг (C–C, C=C, –OH, –COOH) → Молекул хоорондын хүч (Ван-дер-Ваальс vs H-холбоо) → Физик ба Химийн шинж чанар → Хэрэглээ!",
+        "inlineTheory": {
+          "title": "Үнэлгээний нэгж 6-ийн нэгдсэн зураглал",
+          "content": "C–C (Идэвхгүй, халах) → C=C (Идэвхтэй, нэгдэх) → –OH (H-холбоо, исэлдэх, түлш) → –COOH (Димер, сул хүчил, эфир)."
+        },
+        "remediation": [
+          {
+            "q": "Бүтэц → Шинж чанар → Хэрэглээ гинжин холбооноос: Яагаад этаны хүчил цэврээр 118 °C-т буцалж, хоолонд амтлагч болдог вэ?",
+            "opts": [
+              "Туйлгүй тул",
+              "–COOH бүлэг нь устөрөгчийн холбоо ба сул H⁺ ион үүсгэдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Функциональ бүлгийн үүрэг."
+          },
+          {
+            "q": "Аль анги нь бромын устай шууд нэгддэг вэ?",
+            "opts": [
+              "Алкен (C=C)",
+              "Спирт (–OH)"
+            ],
+            "correct": 0,
+            "explain": "π-холбоо."
+          },
+          {
+            "q": "Аль анги нь дихромат (K₂Cr₂O₇/H⁺)-ыг улбар шараас ногоон болгодог вэ?",
+            "opts": [
+              "Алкан",
+              "Анхдагч ба хоёрдогч спирт"
+            ],
+            "correct": 1,
+            "explain": "Спиртийн исэлдэлт."
+          },
+          {
+            "q": "Хүчил + Спиртээс үүсэх сайхан үнэртэй бүтээгдэхүүн юу вэ?",
+            "opts": [
+              "Алкен",
+              "Нийлмэл эфир"
+            ],
+            "correct": 1,
+            "explain": "Эфиржилт."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "10-р анги: Спирт ба Карбон хүчил (Үнэлгээний нэгж 6 • 10.6.2.2–10.6.2.3)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 60`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 60`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 60) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 15 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const E109L1 = {
+  m46: `<div class="font-extrabold text-sky-300 text-base">⚖️ Молийн масс ойролцоо (~44–46 г/моль) 3 ангийн харьцуулалт:</div>
+        <div>• <b>Пропан (C₃H₈, M=44):</b> Туйлгүй (дисперсийн хүч) → T_буц = <b>-42 °C</b> (Хий), усанд ❌</div>
+        <div>• <b>Этанол (C₂H₅OH, M=46):</b> 1 устөрөгчийн холбоо (–OH) → T_буц = <b>+78.4 °C</b> (Шингэн), усанд ✅</div>
+        <div>• <b>Метаны хүчил (HCOOH, M=46):</b> Хос H-холбоотой димер → T_буц = <b>+101 °C</b> (Шингэн), усанд ✅</div>`,
+  alc5: `<div class="font-extrabold text-amber-300 text-base">💧 Спиртийн эхний 5 гишүүн (Бүгд шингэн!):</div>
+        <div>C₁ Метанол (65 °C) • C₂ Этанол (78 °C) • C₃ Пропан-1-ол (97 °C) — <b>усанд бүрэн уусна</b>.<br>C₄ Бутан-1-ол (118 °C, ~8% уусна) • C₅ Пентан-1-ол (138 °C, ~2% маш муу уусна).</div>`,
+  acid5: `<div class="font-extrabold text-emerald-300 text-base">🍋 Карбон хүчлийн эхний 5 гишүүн (Димер H-холбоо!):</div>
+        <div>C₁ Метаны (101 °C) • C₂ Этаны (118 °C, хайл +16.7 °C «мөсөн цуу») • C₃ Пропаны (141 °C) • C₄ Бутаны (164 °C) • C₅ Пентаны (186 °C).</div>`
+};
+function runE109Lab1(k) {
+  document.querySelectorAll('.e109l1-btn').forEach(b => b.className = 'e109l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e109l1-' + k);
+  if (a) a.className = 'e109l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold';
+  document.getElementById('e109l1-out').innerHTML = E109L1[k] || '';
+}
+
+function runE109Lab2() {
+  const t = document.getElementById('e109l2-t').value;
+  const p = document.getElementById('e109l2-p').value;
+  let msg = "";
+  if (t === 'opt' && p === 'high') {
+    msg = "<div class='font-extrabold text-emerald-300 text-base'>✅ ЗОХИСТОЙ ҮЙЛДВЭРИЙН НӨХЦӨЛ (300 °C, 65 атм, H₃PO₄)</div><div>Даралт ↑ тул 2 моль → 1 моль талд тэнцвэр шилжинэ; 300 °C + H₃PO₄ урвалыг хурдасгана; үлдсэн этенийг рецикл хийснээр нийт гарц <b>95%</b>!</div>";
+  } else if (t === 'low') {
+    msg = "<div class='font-extrabold text-amber-300 text-base'>🐢 Гарц өндөр ч УРВАЛ ХЭТ УДААН (25 °C)</div><div>Экзотерм тул бага T тэнцвэрийг дэмжинэ, гэхдээ идэвхжүүлэлтийн энергийг давах хурд хүрэлцэхгүй тул үйлдвэрт ашиггүй!</div>";
+  } else if (t === 'high') {
+    msg = "<div class='font-extrabold text-rose-300 text-base'>❌ ГАРЦ ОГЦОМ БУУРНА (600 °C)</div><div>Экзотерм (ΔH &lt; 0) урвал тул хэт халаахад Ле-Шатальегаар буцаад этен + ус болж задарна!</div>";
+  } else {
+    msg = "<div class='font-extrabold text-amber-300 text-base'>⚠️ Даралт хэт бага (1 атм)</div><div>Зүүнд 2 моль хий, баруунд 1 моль хий тул нам даралтад этанолын гарц ба хурд маш бага байна.</div>";
+  }
+  document.getElementById('e109l2-out').innerHTML = msg;
+}
+
+const E109L3 = {
+  distill: "<div class='font-extrabold text-emerald-300 text-base'>🧪 Шууд нэрэх: CH₃CHO (Этаналь, T_буц 21 °C)</div><div>K₂Cr₂O₇/H⁺ улбар шараас <b>НОГООН (Cr³⁺)</b> болно! Этаналь 21 °C-т ууршиж нэрэгдэн гардаг тул цааш хүчил болж исэлдэхгүй.</div>",
+  reflux: "<div class='font-extrabold text-sky-300 text-base'>🔥 Буцаан хөргөгчтэй буцалгах (Reflux): CH₃COOH (Этаны хүчил)</div><div>Ууршсан этаналь буцаж унаад илүүдэл K₂Cr₂O₇/H⁺-тай бүрэн исэлдэж этаны хүчил үүсгэнэ. Уусмал <b>НОГООН</b> болно.</div>",
+  tert: "<div class='font-extrabold text-rose-300 text-base'>🚫 Гуравдагч спирт: Урвал явагдахгүй! (Улбар шар хэвээр)</div><div>(CH₃)₃C–OH-д –OH бүхий C дээр салах H атом байхгүй тул Cr₂O₇²⁻-оор исэлдэхгүй.</div>",
+  ester: "<div class='font-extrabold text-amber-300 text-base'>🍐 Эфиржилт: CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O</div><div>Конц. H₂SO₄ катализатортай халаахад лийрний сайхан үнэртэй <b>Этилэтаноат</b> (нийлмэл эфир) үүснэ!</div>"
+};
+function runE109Lab3(k) {
+  document.querySelectorAll('.e109l3-btn').forEach(b => b.className = 'e109l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e109l3-' + k);
+  if (a) a.className = 'e109l3-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold';
+  document.getElementById('e109l3-out').innerHTML = E109L3[k] || '';
+}
+
+const E109L4 = {
+  ind: "<div class='font-extrabold text-rose-300 text-base'>🎨 Универсаль индикаторын өнгөний эрчим</div><div>• <b>0.1 М HCl (Хүчтэй):</b> 100% ионжино → <b>pH = 1.0 (Тод улаан)</b>.<br>• <b>0.1 М CH₃COOH (Сул):</b> ~1.3% ионжино → <b>pH ≈ 2.9 (Улбар шар)</b>.</div>",
+  mg: "<div class='font-extrabold text-amber-300 text-base'>⚡ Магни (Mg)-тай урвалын хурд</div><div>• <b>HCl:</b> Маш хурдан шуугиж H₂↑ ялгарна.<br>• <b>CH₃COOH:</b> Удаан бөмбөлөг гаргана, гэхдээ ижил моль хүчилтэй тул эцсийн нийт H₂ эзэлхүүн <b>ТЭНЦҮҮ</b>!</div>",
+  carb: "<div class='font-extrabold text-sky-300 text-base'>🫧 Карбонат (Na₂CO₃ / CaCO₃)-тай урвал</div><div>2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + <b>CO₂↑</b> (хүчлийн нийтлэг шинжтэй боловч HCl-ээс удаан хөөсөрнө).</div>"
+};
+function runE109Lab4(k) {
+  document.querySelectorAll('.e109l4-btn').forEach(b => b.className = 'e109l4-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e109l4-' + k);
+  if (a) a.className = 'e109l4-btn px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold';
+  document.getElementById('e109l4-out').innerHTML = E109L4[k] || '';
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "10-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "10-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "10-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runE109Lab1('m46'); runE109Lab2(); runE109Lab3('distill'); runE109Lab4('ind'); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

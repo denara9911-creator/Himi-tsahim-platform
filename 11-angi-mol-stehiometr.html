@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Моль, Уусмалын концентраци ба Стехиометр</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .lab-preset-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 2: Моль ба стехиометр</span>
+          <span>•</span>
+          <span>СҮД 11.2.1 (11.2.1.1 – 11.2.1.2)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Моль, Концентраци, Шингэрүүлэлт ба Молекулын томьёо олох
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Тооцооны хөтөч → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>⚖️</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <div class="bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-600 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-100">💡 Тооцооны бодлогоос бүү ай!</div>
+          <h2 class="text-base sm:text-lg font-extrabold">Хэмжигдэхүүн бүрийг "Моль"-ийн гүүрээр холбож бодъё</h2>
+          <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">
+            Масс, хийн эзлэхүүн, уусмалын концентраци гурав бүгд <b>n (моль)</b> дээр уулздаг. Доорх 4 виртуал лаборатори дээр гулсагчийг хөдөлгөөд хэрхэн бодогддогийг хараарай.
+          </p>
+        </div>
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-sky-900 hover:bg-sky-50 text-xs font-extrabold shadow transition">
+          Шууд даалгавар руу орох →
+        </button>
+      </div>
+
+      <!-- LAB 1: МОЛИЙН ГҮҮР (n, m, V) -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Молийн гүүр — Масс (m), Моль (n) ба Хийн эзлэхүүн (V)
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.1.1б • 1 моль = 6.02×10²³ ширхэг • Хэвийн нөхцөлд (х.н.) 1 моль хий = 22.4 л</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setLab1Sub('H2O')" id="l1s-H2O" class="lab-preset-btn active px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition">H₂O (M=18)</button>
+            <button type="button" onclick="setLab1Sub('CO2')" id="l1s-CO2" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">CO₂ (M=44, хий)</button>
+            <button type="button" onclick="setLab1Sub('CaCO3')" id="l1s-CaCO3" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">CaCO₃ (M=100)</button>
+            <button type="button" onclick="setLab1Sub('O2')" id="l1s-O2" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">O₂ (M=32, хий)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <canvas id="lab1-canvas" width="420" height="190" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div>
+              <div class="flex justify-between text-xs font-extrabold text-sky-300 mb-1">
+                <span>⚖️ Бодисын тоо хэмжээ (n):</span>
+                <span id="l1-mol-lbl">1.0 моль</span>
+              </div>
+              <input type="range" id="l1-mol-slider" min="0.2" max="3.0" step="0.1" value="1.0" oninput="updateLab1Calc()" class="w-full accent-sky-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3">
+                <div class="text-[11px] font-bold text-sky-800">Масс (m = n × M)</div>
+                <div id="l1-mass-val" class="text-base sm:text-lg font-extrabold text-sky-950 mt-0.5">18.0 г</div>
+              </div>
+              <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3">
+                <div class="text-[11px] font-bold text-indigo-800">Жижиг хэсэг (N)</div>
+                <div id="l1-part-val" class="text-sm sm:text-base font-extrabold text-indigo-950 mt-0.5">6.02×10²³</div>
+              </div>
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+                <div class="text-[11px] font-bold text-amber-800">Эзлэхүүн (х.н.)</div>
+                <div id="l1-vol-val" class="text-base sm:text-lg font-extrabold text-amber-950 mt-0.5">Шингэн</div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <div class="font-extrabold text-slate-900">📌 3 алтан томьёо:</div>
+              <p>• <b>Массаас моль:</b> <code>n = m / M</code> (M нь 1 моль бодисын грамм масс, г/моль)</p>
+              <p>• <b>Хийн эзлэхүүнээс моль (х.н.):</b> <code>n = V / 22.4</code> (V нь литрээр)</p>
+              <p>• <b>Авогадрогийн тоо:</b> <code>N = n × 6.02 × 10²³</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: УУСМАЛЫН КОНЦЕНТРАЦИ БА ШИНГЭРҮҮЛЭЛТ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Уусмалын молийн концентраци (C = n/V) ба Шингэрүүлэлт
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.1.1б • СҮДШ 11.2.1.1 • Ууссан бодисын моль (n) ба уусмалын эзлэхүүн (V)-ийг өөрчилж ажиглаарай</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetLab2Conc()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition shrink-0">
+            🔄 Анхны утга (1.0 М)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <canvas id="lab2-canvas" width="420" height="175" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between font-extrabold text-sky-300 mb-0.5">
+                  <span>🧂 Ууссан бодис (CuSO₄-ийн моль, n):</span>
+                  <span id="l2-n-lbl">0.50 моль</span>
+                </div>
+                <input type="range" id="l2-n-slider" min="0.1" max="1.5" step="0.1" value="0.5" oninput="updateLab2Conc()" class="w-full accent-sky-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-extrabold text-cyan-300 mb-0.5">
+                  <span>💧 Уусмалын нийт эзлэхүүн (V, литр):</span>
+                  <span id="l2-v-lbl">0.50 л (500 мл)</span>
+                </div>
+                <input type="range" id="l2-v-slider" min="0.25" max="2.0" step="0.25" value="0.5" oninput="updateLab2Conc()" class="w-full accent-cyan-400 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5">
+                <div class="text-xs font-bold text-indigo-800">Молийн концентраци (C = n / V)</div>
+                <div id="l2-c-val" class="text-2xl font-extrabold text-indigo-950 mt-1">1.00 моль/л</div>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+                <div class="text-xs font-bold text-emerald-800">Ууссан бодисын моль (n = C × V)</div>
+                <div id="l2-mol-stay" class="text-2xl font-extrabold text-emerald-950 mt-1">0.50 моль</div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <p><b>• Анхаар!</b> Эзлэхүүнийг <b>заавал литр (л)</b> рүү шилжүүлнэ: <code>1000 мл = 1 л</code> (жишээ нь 250 мл = 0.25 л).</p>
+              <p><b>• Шингэрүүлэлтийн алтан дүрэм:</b> Ус нэмэхэд уусмал цайрч концентраци буурна, харин дотор нь байгаа давсны <b>молийн тоо (n) огт өөрчлөгдөхгүй!</b> Тиймээс: <code>C₁ · V₁ = C₂ · V₂</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: УРВАЛЫН СТЕХИОМЕТРИЙН ХАРЬЦАА -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 3: Стехиометрийн харьцаа ба Хязгаарлагч урвалж
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.1.1в • CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑ урвалаар коэффициент хэрхэн ажилладагийг харах</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-extrabold shrink-0">Коэффициент 1 : 2 : 1</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-3">
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <div class="flex justify-between font-extrabold text-amber-300 mb-1">
+                  <span>🪨 CaCO₃ (M=100):</span>
+                  <span id="l3-caco3-lbl">10 г (0.10 моль)</span>
+                </div>
+                <input type="range" id="l3-caco3-slider" min="5" max="30" step="5" value="10" oninput="updateLab3Stoich()" class="w-full accent-amber-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-extrabold text-sky-300 mb-1">
+                  <span>🧪 1М HCl уусмал:</span>
+                  <span id="l3-hcl-lbl">200 мл (0.20 моль)</span>
+                </div>
+                <input type="range" id="l3-hcl-slider" min="100" max="500" step="50" value="200" oninput="updateLab3Stoich()" class="w-full accent-sky-400 cursor-pointer" />
+              </div>
+            </div>
+            <div id="l3-stoich-box" class="bg-slate-950 rounded-xl p-3.5 border border-slate-800 text-xs space-y-1.5 font-mono text-emerald-300"></div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1.5">
+              <div class="font-extrabold text-rose-950">⚙️ Стехиометрийн 3 алхамт жор:</div>
+              <p><b>Алхам 1:</b> Өгөгдсөн бодисын <b>моль (n)</b>-ийг ол (<code>m/M</code> эсвэл <code>C×V</code>).</p>
+              <p><b>Алхам 2:</b> Тэгшитгэлийн коэффициентийн харьцаагаар (<code>1 моль CaCO₃ : 2 моль HCl</code>) аль нь эрт дуусахыг (хязгаарлагч урвалж) шалга.</p>
+              <p><b>Алхам 3:</b> Дуусах бодисын молиор үүсэх <b>CO₂</b>-ийн моль, эзлэхүүнийг (<code>n × 22.4 л</code>) бод.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 4: ХЯЛБАР БА МОЛЕКУЛЫН ТОМЬЁО ОЛОХ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 4: Хялбар (эмпирик) ба Молекулын томьёо олох машин
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.1.2г, 11.1.2д • СҮДШ 11.2.1.2 • Элементийн хувь болон шаталтын өгөгдлөөс томьёо гаргах 4 алхам</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setLab4Formula('glucose')" id="l4f-glucose" class="lab-preset-btn active px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition">Глюкоз (CH₂O → C₆H₁₂O₆)</button>
+            <button type="button" onclick="setLab4Formula('ethane')" id="l4f-ethane" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Этан (CH₃ → C₂H₆)</button>
+            <button type="button" onclick="setLab4Formula('comb')" id="l4f-comb" class="lab-preset-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-50 border border-slate-300 transition">Шаталт (CO₂ + H₂O)</button>
+          </div>
+        </div>
+
+        <div id="l4-formula-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Моль, Эзлэхүүн, Томьёо</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Концентраци ба Шингэрүүлэлт</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Титрлэлт ба Молекул томьёо</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Шаталт ба Хязгаарлагч урвалж</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">
+                I ТҮВШИН • 12 ДААЛГАВАР
+              </span>
+              <button type="button" id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллах
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Буруу хариулсан ч онолыг уншаад нөхөх 4 асуултаар оноогоо бүрэн авах боломжтой!
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button type="button" onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">
+              📊 НЭГДСЭН ДҮНГИЙН ХУУДАС
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Суралцагчийн сүүлийн шинэчилсэн дүнгийн тайлан
+            </h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+            Гүйцэтгэлийн түвшин бүрийн дүн (Түвшин бүр 12 оноо)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+            48 даалгаврын гүйцэтгэлийн зураглал
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Онол уншиж нөхсөн (0.25–1 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Алдсан (0 оноо)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Хийгээгүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Моль, Эзлэхүүн, Томьёо",
+      title: "ГТ I түвшин: Моль, Масс, Хийн эзлэхүүн ба Хялбар/Молекулын томьёо",
+      criteria: "СЗ 11.1.1б, 11.1.2г • СҮДШ 11.2.1.1 & 11.2.1.2 (ГТ-I): Моль-масс-эзлэхүүний энгийн тооцоо хийх, хялбар ба молекулын томьёоны тодорхойлолтыг ялгах.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] 1 моль аливаа бодист агуулагдах жижиг хэсгийн тоо (Авогадрогийн тоо) хэдтэй тэнцүү вэ?",
+          options: ["22.4", "6.02 × 10²³", "1.00 × 10¹²", "12.0"],
+          correct: 1,
+          explain: "1 моль бодист Nₐ = 6.02 × 10²³ ширхэг атом, молекул эсвэл ион агуулагддаг.",
+          inlineTheory: { title: "Онол 11.1.1б: Моль ба Авогадрогийн тоо", content: "1 моль гэдэг нь ¹²C изотопын 12 г-д агуулагдах атомын тоотой тэнцүү буюу <b>6.02 × 10²³</b> ширхэг жижиг хэсэг агуулсан бодисын тоо хэмжээ юм." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 1 моль усанд хэдэн ширхэг H₂O молекул байх вэ?", options: ["6.02 × 10²³", "18 ширхэг", "22.4 ширхэг"], correct: 0, explain: "Аливаа бодисын 1 мольд 6.02 × 10²³ ширхэг жижиг хэсэг байна." },
+            { type: "mcq", text: "Нөхөх 2: 2 моль бодист хэдэн ширхэг жижиг хэсэг байх вэ?", options: ["6.02 × 10²³", "1.204 × 10²⁴ (2 × Nₐ)", "3.01 × 10²³"], correct: 1, explain: "N = n × Nₐ = 2 × 6.02 × 10²³." },
+            { type: "mcq", text: "Нөхөх 3: Молийн тоо хэмжээг ямар үсгээр тэмдэглэдэг вэ?", options: ["n", "M", "V"], correct: 0, explain: "Бодисын тоо хэмжээг n (моль)-оор тэмдэглэнэ." },
+            { type: "mcq", text: "Нөхөх 4: 0.5 моль төмөрт хэдэн ширхэг Fe атом байх вэ?", options: ["3.01 × 10²³", "6.02 × 10²³", "12.04 × 10²³"], correct: 0, explain: "0.5 × 6.02 × 10²³ = 3.01 × 10²³." }
+          ]
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] 88 г нүүрсхүчлийн хий (CO₂, M = 44 г/моль) хэдэн моль болох вэ?",
+          options: ["0.5 моль", "2.0 моль", "4.0 моль", "44 моль"],
+          correct: 1,
+          explain: "n = m / M = 88 г / 44 г/моль = 2.0 моль."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Хэвийн нөхцөлд (х.н.) хийн эзлэхүүн ба молийн тооны холбоог нөхнө үү.",
+          segments: [
+            "Хэвийн нөхцөлд (0°C, 1 атм) аливаа 1 моль хийн эзлэх эзлэхүүн ",
+            { blankId: 0, options: ["22.4 л", "18.0 л", "100 л"], correct: "22.4 л" },
+            " байна. Иймд 0.5 моль хүчилтөрөгчийн хий (O₂) хэвийн нөхцөлд ",
+            { blankId: 1, options: ["11.2 л", "44.8 л", "22.4 л"], correct: "11.2 л" },
+            " эзлэхүүнтэй."
+          ],
+          explain: "V = n × Vₘ = 0.5 × 22.4 = 11.2 л."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Хялбар ба молекулын томьёотой холбоотой ойлголтуудыг харгалзуулна уу.",
+          pairs: [
+            { left: "Хялбар (эмпирик) томьёо", right: "Нэгдэл дэх атомуудын тооны хамгийн бага бүхэл харьцаа (жишээ нь CH₂O)" },
+            { left: "Молекулын томьёо", right: "Нэг молекул дахь атомуудын бодит тоо (жишээ нь C₆H₁₂O₆)" },
+            { left: "Молийн концентраци (C)", right: "1 литр уусмалд ууссан бодисын молийн тоо (моль/л)" }
+          ],
+          explain: "Хялбар томьёо нь атомуудын хамгийн энгийн харьцааг, молекулын томьёо нь бодит тоог илэрхийлнэ."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] 250 г кальцийн карбонат (CaCO₃, M = 100 г/моль) хэдэн моль болох вэ?",
+          options: ["2.5 моль", "0.4 моль", "25 моль", "1.5 моль"],
+          correct: 0,
+          explain: "n = 250 / 100 = 2.5 моль."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Устөрөгчийн хэт ислийн молекулын томьёо H₂O₂ бол түүний хялбар (эмпирик) томьёо аль нь вэ?",
+          options: ["H₂O", "HO", "H₂O₂", "HO₂"],
+          correct: 1,
+          explain: "H₂O₂-ийн индекс 2 ба 2-ыг 2-т хувааж хураахад хамгийн бага бүхэл харьцаа HO болно."
+        },
+        {
+          id: "I_7", type: "fill",
+          text: "7. [Нөхөх] Уусмалын молийн концентрацийг олох томьёог нөхнө үү.",
+          segments: [
+            "2 литр уусмалд 4 моль давс ууссан бол уусмалын молийн концентраци C = n / V = ",
+            { blankId: 0, options: ["2.0 моль/л", "8.0 моль/л", "0.5 моль/л"], correct: "2.0 моль/л" },
+            " байна. Хэрэв эзлэхүүнийг миллилитр (мл)-ээр өгвөл 1000-д хувааж ",
+            { blankId: 1, options: ["литр (л)", "грамм (г)", "моль"], correct: "литр (л)" },
+            " рүү шилжүүлнэ."
+          ],
+          explain: "C = 4 моль / 2 л = 2.0 моль/л."
+        },
+        {
+          id: "I_8", type: "mcq",
+          text: "8. [Сонгох] 2H₂ + O₂ → 2H₂O урвалаар 4 моль H₂ хий бүрэн шатахад хэдэн моль H₂O үүсэх вэ?",
+          options: ["2 моль", "4 моль", "8 моль", "1 моль"],
+          correct: 1,
+          explain: "H₂ : H₂O коэффициентийн харьцаа 2 : 2 буюу 1 : 1 тул 4 моль H₂-оос 4 моль H₂O үүснэ."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] 500 мл эзлэхүүнийг литрээр илэрхийлбэл хэд болох вэ?",
+          options: ["5.0 л", "0.5 л", "0.05 л", "50 л"],
+          correct: 1,
+          explain: "500 мл / 1000 = 0.5 л."
+        },
+        {
+          id: "I_10", type: "match",
+          text: "10. [Харгалзуулах] Молекулын томьёонуудыг тэдгээрийн хялбар (эмпирик) томьёотой нь харгалзуулна уу.",
+          pairs: [
+            { left: "Бензол (C₆H₆)", right: "CH" },
+            { left: "Бутен (C₄H₈)", right: "CH₂" },
+            { left: "Цууны хүчил (C₂H₄O₂)", right: "CH₂O" }
+          ],
+          explain: "Индексүүдийг хамгийн их ерөнхий хуваагчид нь хувааж хялбар томьёог олно."
+        },
+        {
+          id: "I_11", type: "fill",
+          text: "11. [Нөхөх] 3 моль усыг (H₂O, M = 18 г/моль) массаар илэрхийлж нөхнө үү.",
+          segments: [
+            "Бодисын масс m = n × M = 3 моль × 18 г/моль = ",
+            { blankId: 0, options: ["54 г", "6 г", "21 г"], correct: "54 г" },
+            " болно."
+          ],
+          explain: "3 × 18 = 54 г."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Хэвийн нөхцөлд 67.2 л азотын хий (N₂) хэдэн моль болох вэ?",
+          options: ["1.5 моль", "2.0 моль", "3.0 моль", "4.0 моль"],
+          correct: 2,
+          explain: "n = 67.2 / 22.4 = 3.0 моль."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Концентраци ба Шингэрүүлэлт",
+      title: "ГТ II түвшин: Уусмалын концентраци, Шингэрүүлэлт ба 1 шатлалт стехиометр",
+      criteria: "СЗ 11.1.1б, 11.1.1в • СҮДШ 11.2.1.1 (ГТ-II): Массаас концентраци тооцоолох, шингэрүүлэлтийн тооцоо (C₁V₁=C₂V₂) хийх, энгийн массын хувиас хялбар томьёо олох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] 20 г натрийн гидроксид (NaOH, M = 40 г/моль)-ыг усанд уусгаж 500 мл уусмал бэлтгэв. Уусмалын молийн концентраци хэд вэ?",
+          options: ["0.5 моль/л", "1.0 моль/л", "2.0 моль/л", "0.25 моль/л"],
+          correct: 1,
+          explain: "Алхам 1: n(NaOH) = 20 / 40 = 0.5 моль. Алхам 2: V = 0.5 л. C = 0.5 / 0.5 = 1.0 моль/л."
+        },
+        {
+          id: "II_2", type: "fill",
+          text: "2. [Нөхөх] 2 моль/л концентрацитай 100 мл HCl уусмалыг ус нэмж 400 мл болтол шингэрүүлэв. Шинэ концентрацийг олно уу.",
+          segments: [
+            "Ууссан HCl-ийн молийн тоо шингэрүүлэхэд өөрчлөгдөхгүй: n = C₁ × V₁ = 2 × 0.1 = ",
+            { blankId: 0, options: ["0.2 моль", "2.0 моль", "0.4 моль"], correct: "0.2 моль" },
+            ". Шинэ концентраци C₂ = 0.2 / 0.4 = ",
+            { blankId: 1, options: ["0.5 моль/л", "1.0 моль/л", "0.8 моль/л"], correct: "0.5 моль/л" },
+            "."
+          ],
+          explain: "C₁V₁ = C₂V₂ → 2 × 100 = C₂ × 400 → C₂ = 0.5 моль/л."
+        },
+        {
+          id: "II_3", type: "mcq",
+          text: "3. [Сонгох] 0.4 моль/л концентрацитай 250 мл Na₂CO₃ уусмал бэлтгэхэд хэдэн грамм Na₂CO₃ (M = 106 г/моль) хэрэгтэй вэ?",
+          options: ["10.6 г", "42.4 г", "21.2 г", "5.3 г"],
+          correct: 0,
+          explain: "n = C × V = 0.4 × 0.25 = 0.1 моль. m = 0.1 × 106 = 10.6 г."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] N₂ + 3H₂ → 2NH₃ урвалаар 1.5 моль N₂ бүрэн урвалд ороход хэдэн моль H₂ шаардагдах ба хэдэн моль NH₃ үүсэх вэ?",
+          options: [
+            "1.5 моль H₂ ба 3.0 моль NH₃",
+            "4.5 моль H₂ ба 3.0 моль NH₃",
+            "3.0 моль H₂ ба 1.5 моль NH₃",
+            "4.5 моль H₂ ба 1.5 моль NH₃"
+          ],
+          correct: 1,
+          explain: "Харьцаа 1 : 3 : 2 тул 1.5 × 3 = 4.5 моль H₂ ба 1.5 × 2 = 3.0 моль NH₃."
+        },
+        {
+          id: "II_5", type: "fill",
+          text: "5. [Нөхөх] Нэг оксидын найрлагад 70% төмөр (Fe=56) ба 30% хүчилтөрөгч (O=16) байвал хялбар томьёог олно уу.",
+          segments: [
+            "Молийн харьцаа: n(Fe) = 70 / 56 = ",
+            { blankId: 0, options: ["1.25", "2.50", "0.70"], correct: "1.25" },
+            "; n(O) = 30 / 16 = 1.875. Хамгийн бага тоо 1.25-д хуваавал Fe : O = 1 : 1.5 буюу бүхэл болгоход ",
+            { blankId: 1, options: ["Fe₂O₃", "FeO", "Fe₃O₄"], correct: "Fe₂O₃" },
+            "."
+          ],
+          explain: "1 : 1.5-ийг 2-оор үржүүлэхэд 2 : 3 буюу Fe₂O₃ гарна."
+        },
+        {
+          id: "II_6", type: "mcq",
+          text: "6. [Сонгох] 3 моль/л концентрацитай H₂SO₄ уусмалаас 0.6 моль H₂SO₄ авахын тулд хэдэн мл уусмал таслан авах вэ?",
+          options: ["100 мл", "200 мл", "300 мл", "500 мл"],
+          correct: 1,
+          explain: "V = n / C = 0.6 / 3 = 0.2 л = 200 мл."
+        },
+        {
+          id: "II_7", type: "match",
+          text: "7. [Харгалзуулах] Шингэрүүлэлтийн тохиолдлуудыг зөв эцсийн концентрацитай нь харгалзуулна уу.",
+          pairs: [
+            { left: "100 мл 2М уусмал дээр 100 мл ус нэмэх (нийт 200 мл)", right: "1.0 М (эзлэхүүн 2 дахин өссөн тул)" },
+            { left: "100 мл 2М уусмал дээр 300 мл ус нэмэх (нийт 400 мл)", right: "0.5 М (эзлэхүүн 4 дахин өссөн тул)" },
+            { left: "200 мл 3М уусмалыг 600 мл болтол шингэрүүлэх", right: "1.0 М (эзлэхүүн 3 дахин өссөн тул)" }
+          ],
+          explain: "Шингэрүүлэлтийн үед эзлэхүүн хэд дахин өснө, концентраци төдий дахин буурна."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Mg + 2HCl → MgCl₂ + H₂↑ урвалаар 12 г магний (M = 24 г/моль) илүүдэл хүчилд бүрэн уусахад х.н.-д хэдэн литр H₂ хий ялгарах вэ?",
+          options: ["22.4 л", "11.2 л", "5.6 л", "44.8 л"],
+          correct: 1,
+          explain: "n(Mg) = 12 / 24 = 0.5 моль. Харьцаа 1:1 тул n(H₂) = 0.5 моль. V = 0.5 × 22.4 = 11.2 л."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Нэгдэлд 80% нүүрстөрөгч (C=12) ба 20% устөрөгч (H=1) агуулагддаг бол түүний хялбар томьёо аль нь вэ?",
+          options: ["CH₂", "CH₃", "CH₄", "C₂H₅"],
+          correct: 1,
+          explain: "n(C) = 80/12 = 6.67; n(H) = 20/1 = 20. Харьцаа 6.67 : 20 = 1 : 3 → CH₃."
+        },
+        {
+          id: "II_10", type: "fill",
+          text: "10. [Нөхөх] Уусмалыг шингэрүүлэхэд ямар хэмжигдэхүүн тогтмол үлддэгийг нөхнө үү.",
+          segments: [
+            "Анхны уусмал дээр цэвэр ус нэмж шингэрүүлэхэд уусмалын нийт эзлэхүүн ",
+            { blankId: 0, options: ["өснө", "буурна", "тогтмол байна"], correct: "өснө" },
+            ", концентраци буурна, харин ууссан бодисын молийн тоо ",
+            { blankId: 1, options: ["өөрчлөгдөхгүй", "багасна", "тэг болно"], correct: "өөрчлөгдөхгүй" },
+            "."
+          ],
+          explain: "Зөвхөн уусгагч (ус) нэмж байгаа тул ууссан бодисын хэмжээ хэвээр үлдэнэ."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] 2KClO₃ → 2KCl + 3O₂↑ урвалаар 1.5 моль O₂ гарган авахад хэдэн моль KClO₃ задрах ёстой вэ?",
+          options: ["1.0 моль", "1.5 моль", "2.25 моль", "3.0 моль"],
+          correct: 0,
+          explain: "KClO₃ : O₂ = 2 : 3 тул n(KClO₃) = 1.5 × (2/3) = 1.0 моль."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] 1.5 моль/л 200 мл NaCl уусмалыг 0.5 моль/л болтол шингэрүүлэхийн тулд хэдэн мл нэрмэл ус НЭМЭХ хэрэгтэй вэ?",
+          options: ["600 мл", "400 мл", "200 мл", "300 мл"],
+          correct: 1,
+          explain: "V₂ = (C₁V₁)/C₂ = (1.5 × 200)/0.5 = 600 мл. Нэмэх ус = V₂ - V₁ = 600 - 200 = 400 мл!"
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Титрлэлт ба Молекул томьёо",
+      title: "ГТ III түвшин: Титрлэлтийн стехиометр ба Массын хувиас Молекул томьёо олох",
+      criteria: "СЗ 11.1.1б, 11.1.1в, 11.1.2д • СҮДШ 11.2.1.1 & 11.2.1.2 (ГТ-III): Хүчил-суурийн титрлэлт ба уусмалын урвалын стехиометр тооцоолох; хялбар томьёо ба Mᵣ-аар молекулын томьёо олох.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] 25.0 мл 0.20 моль/л NaOH уусмалыг бүрэн саармагжуулахад 0.10 моль/л HCl уусмалаас хэдэн мл шаардагдах вэ? (NaOH + HCl → NaCl + H₂O)",
+          options: ["12.5 мл", "25.0 мл", "50.0 мл", "100 мл"],
+          correct: 2,
+          explain: "n(NaOH) = 0.20 × 0.025 = 0.005 моль. Харьцаа 1:1 тул n(HCl) = 0.005 моль. V(HCl) = 0.005 / 0.10 = 0.050 л = 50.0 мл."
+        },
+        {
+          id: "III_2", type: "fill",
+          text: "2. [Нөхөх] Нэг органик хүчлийн найрлагад C=40.0%, H=6.67%, O=53.33% бөгөөд Mᵣ = 60 бол молекулын томьёог олно уу.",
+          segments: [
+            "n(C)=40/12=3.33, n(H)=6.67/1=6.67, n(O)=53.33/16=3.33 тул хялбар томьёо нь ",
+            { blankId: 0, options: ["CH₂O", "CHO", "C₂H₄O"], correct: "CH₂O" },
+            " (M = 30). k = 60 / 30 = 2 тул молекулын томьёо ",
+            { blankId: 1, options: ["C₂H₄O₂", "CH₂O", "C₃H₆O₃"], correct: "C₂H₄O₂" },
+            "."
+          ],
+          explain: "CH₂O-ийн масс = 12+2+16 = 30. 60/30 = 2 → C₂H₄O₂ (цууны хүчил)."
+        },
+        {
+          id: "III_3", type: "mcq",
+          text: "3. [Сонгох] 20.0 мл H₂SO₄ уусмалыг саармагжуулахад 40.0 мл 0.50 моль/л NaOH уусмал зарцуулагдсан бол H₂SO₄-ийн концентраци хэд вэ? (H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O)",
+          options: ["1.00 моль/л", "0.50 моль/л", "0.25 моль/л", "2.00 моль/л"],
+          correct: 1,
+          explain: "n(NaOH) = 0.50 × 0.040 = 0.020 моль. Коэффициент 1:2 тул n(H₂SO₄) = 0.020 / 2 = 0.010 моль. C = 0.010 / 0.020 = 0.50 моль/л."
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Хялбар томьёо нь CH₂, харьцангуй молекул масс нь Mᵣ = 56 байх нүүрсустөрөгчийн молекулын томьёог олно уу. (C=12, H=1)",
+          options: ["C₂H₄", "C₃H₆", "C₄H₈", "C₅H₁₀"],
+          correct: 2,
+          explain: "M(CH₂) = 14. k = 56 / 14 = 4 → C₄H₈."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Хялбар томьёо ба Mᵣ өгөгдлөөр молекулын томьёог олно уу.",
+          pairs: [
+            { left: "Хялбар томьёо: CH (M=13), Mᵣ = 78", right: "C₆H₆ (k = 6)" },
+            { left: "Хялбар томьёо: CH₂O (M=30), Mᵣ = 180", right: "C₆H₁₂O₆ (k = 6)" },
+            { left: "Хялбар томьёо: NO₂ (M=46), Mᵣ = 92", right: "N₂O₄ (k = 2)" }
+          ],
+          explain: "k = Mᵣ / M(хялбар томьёо) томьёогоор үржвэрийг олно."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] 5.3 г Na₂CO₃ (M = 106 г/моль) дээр илүүдэл 2 моль/л HCl нэмэхэд х.н.-д хэдэн литр CO₂ үүсч, дор хаяж хэдэн мл 2М HCl зарцуулагдах вэ? (Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑)",
+          options: [
+            "1.12 л CO₂ ба 50 мл 2М HCl",
+            "2.24 л CO₂ ба 100 мл 2М HCl",
+            "1.12 л CO₂ ба 25 мл 2М HCl",
+            "0.56 л CO₂ ба 50 мл 2М HCl"
+          ],
+          correct: 0,
+          explain: "n(Na₂CO₃) = 5.3/106 = 0.05 моль. n(CO₂) = 0.05 моль → V = 0.05×22.4 = 1.12 л. n(HCl) = 2×0.05 = 0.10 моль → V(HCl) = 0.10/2 = 0.05 л = 50 мл."
+        },
+        {
+          id: "III_7", type: "fill",
+          text: "7. [Нөхөх] Нэг хий байдалтай нүүрсустөрөгч 85.7% нүүрстөрөгч (C=12) ба 14.3% устөрөгч (H=1) агуулах ба х.н.-д нягт нь 1.875 г/л (M = 1.875 × 22.4 = 42 г/моль). Томьёог олно уу.",
+          segments: [
+            "n(C) = 85.7/12 = 7.14; n(H) = 14.3/1 = 14.3 тул хялбар томьёо ",
+            { blankId: 0, options: ["CH₂", "CH₃", "CH"], correct: "CH₂" },
+            " (M=14). k = 42 / 14 = ",
+            { blankId: 1, options: ["3", "2", "4"], correct: "3" },
+            " тул молекулын томьёо C₃H₆ байна."
+          ],
+          explain: "M = 42, M(CH₂) = 14 → k = 3 → C₃H₆ (пропен)."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] 200 мл 0.5 М HCl уусмал руу 6.5 г цайр (Zn, M = 65 г/моль) хийв. (Zn + 2HCl → ZnCl₂ + H₂↑). Хэдэн моль H₂ хий ялгарах вэ?",
+          options: ["0.10 моль", "0.05 моль", "0.20 моль", "0.15 моль"],
+          correct: 1,
+          explain: "n(Zn) = 6.5/65 = 0.10 моль; n(HCl) = 0.5 × 0.2 = 0.10 моль. Тэгшитгэлээр 0.10 моль Zn-д 0.20 моль HCl хэрэгтэй тул HCl дутагдана (хязгаарлагч)! Иймд n(H₂) = n(HCl)/2 = 0.05 моль."
+        },
+        {
+          id: "III_9", type: "mcq",
+          text: "9. [Сонгох] 4.6 г натри (Na, M=23) усанд уусахад үүсэх 200 мл NaOH уусмалын концентраци хэд байх вэ? (2Na + 2H₂O → 2NaOH + H₂↑)",
+          options: ["0.5 моль/л", "1.0 моль/л", "2.0 моль/л", "0.2 моль/л"],
+          correct: 1,
+          explain: "n(Na) = 4.6/23 = 0.2 моль → n(NaOH) = 0.2 моль. C = 0.2 / 0.2 л = 1.0 моль/л."
+        },
+        {
+          id: "III_10", type: "fill",
+          text: "10. [Нөхөх] Уусмалын концентраци ба эзлэхүүнээр урвалд орох массыг олохыг нөхнө үү.",
+          segments: [
+            "0.25 моль/л 400 мл AgNO₃ уусмал нь ",
+            { blankId: 0, options: ["0.10 моль", "1.00 моль", "0.25 моль"], correct: "0.10 моль" },
+            " AgNO₃ агуулна. AgNO₃ + NaCl → AgCl↓ + NaNO₃ урвалаар ",
+            { blankId: 1, options: ["0.10 моль", "0.20 моль", "0.05 моль"], correct: "0.10 моль" },
+            " AgCl тунадас бууна."
+          ],
+          explain: "n = 0.25 × 0.4 = 0.10 моль."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] 2.4 г нүүрстөрөгч ба 0.6 г устөрөгчөөс тогтсон нэгдлийн хялбар томьёо аль нь вэ? (C=12, H=1)",
+          options: ["CH", "CH₂", "CH₃", "C₂H₅"],
+          correct: 2,
+          explain: "n(C) = 2.4/12 = 0.2; n(H) = 0.6/1 = 0.6. 0.2 : 0.6 = 1 : 3 → CH₃."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] 100 мл 1.5 М KOH ба 100 мл 0.5 М KOH уусмалыг холиход гарах 200 мл уусмалын концентраци хэд вэ?",
+          options: ["1.0 М", "2.0 М", "0.75 М", "1.25 М"],
+          correct: 0,
+          explain: "n(нийт) = 1.5×0.1 + 0.5×0.1 = 0.20 моль. V(нийт) = 0.2 л. C = 0.20 / 0.2 = 1.0 М."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Шаталт ба Хязгаарлагч урвалж",
+      title: "ГТ IV түвшин: Шатах урвалын өгөгдлөөс Молекул томьёо олох ба Олон шатлалт стехиометр",
+      criteria: "СЗ 11.1.1б, 11.1.1в, 11.1.2д • СҮД 11.2.1 • СҮДШ 11.2.1.1 & 11.2.1.2 (ГТ-IV): Шатах урвалын тоон өгөгдлөөс (CO₂, H₂O) органик бодисын молекулын томьёо тооцоолох; шингэрүүлэлт, илүүдэл/дутагдал оролцсон цогц стехиометрийн бодлого бодох.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] 3.0 г органик бодисыг бүрэн шатаахад 4.4 г CO₂ (M=44) ба 1.8 г H₂O (M=18) үүсэв. Бодист хүчилтөрөгч (O) байгаа эсэхийг шалгаж, хялбар томьёог олно уу.",
+          options: [
+            "O байхгүй; хялбар томьёо CH₂",
+            "m(C)=1.2 г, m(H)=0.2 г, m(O)=1.6 г; хялбар томьёо CH₂O",
+            "m(C)=2.4 г, m(H)=0.6 г; хялбар томьёо CH₃",
+            "m(C)=1.2 г, m(H)=0.4 г, m(O)=1.4 г; хялбар томьёо CHO"
+          ],
+          correct: 1,
+          explain: "n(C)=4.4/44=0.1 моль → m(C)=1.2 г. n(H₂O)=1.8/18=0.1 → n(H)=0.2 моль → m(H)=0.2 г. m(O) = 3.0 - (1.2 + 0.2) = 1.6 г → n(O)=1.6/16=0.1 моль. C:H:O = 0.1 : 0.2 : 0.1 = 1:2:1 → CH₂O."
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] 2.3 г этанол төрлийн CₓHᵧO₂ нэгдлийг шатаахад 4.4 г CO₂ (0.1 моль) ба 2.7 г H₂O (0.15 моль) үүсчээ. Молекулын томьёог олно уу (Mᵣ = 46).",
+          segments: [
+            "n(C) = 0.1 моль (m=1.2 г); n(H) = 2 × 0.15 = 0.3 моль (m=0.3 г). Үлдсэн хүчилтөрөгчийн масс m(O) = 2.3 - 1.5 = ",
+            { blankId: 0, options: ["0.8 г (0.05 моль)", "1.6 г (0.10 моль)", "0.0 г"], correct: "0.8 г (0.05 моль)" },
+            ". Харьцаа C:H:O = 0.1 : 0.3 : 0.05 = ",
+            { blankId: 1, options: ["C₂H₆O", "CH₃O", "C₂H₄O"], correct: "C₂H₆O" },
+            " (M=46 тул энэ нь мөн молекулын томьёо мөн)."
+          ],
+          explain: "0.1 : 0.3 : 0.05-ийг 0.05-д хуваахад 2 : 6 : 1 буюу C₂H₆O гарна."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] 25.0 мл концентраци нь үл мэдэгдэх HCl уусмалыг 250 мл болтол шингэрүүлэв. Шингэрүүлсэн уусмалаас 25.0 мл-ийг авч титрлэхэд 20.0 мл 0.10 М NaOH зарцуулагджээ. Анхны 25.0 мл HCl-ийн концентраци хэд байсан бэ?",
+          options: ["0.08 моль/л", "0.80 моль/л", "1.60 моль/л", "0.40 моль/л"],
+          correct: 1,
+          explain: "25 мл шингэрүүлсэн уусмалд n(HCl) = n(NaOH) = 0.10 × 0.020 = 0.002 моль. 250 мл (10 дахин их)-д n = 0.020 моль. Энэ нь анхны 25 мл-т байсан тул C(анх) = 0.020 / 0.025 = 0.80 моль/л."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] 4.4 г нүүрсустөрөгчийг (CₓHᵧ) шатаахад 13.2 г CO₂ (M=44) ба 7.2 г H₂O (M=18) үүсэв. Энэ нүүрсустөрөгчийн хялбар ба молекулын томьёо (Mᵣ = 44) аль нь вэ?",
+          options: ["C₃H₈", "C₂H₆", "C₄H₁₀", "CH₄"],
+          correct: 0,
+          explain: "n(C) = 13.2/44 = 0.3 моль; n(H) = 2 × (7.2/18) = 0.8 моль. C:H = 3:8 → C₃H₈ (M = 36+8 = 44)."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Шаталтын бүтээгдэхүүнээс тухайн элементийн молийг олох дүрмийг харгалзуулна уу.",
+          pairs: [
+            { left: "m(CO₂) өгөгдсөн үед n(C)-г олох", right: "n(C) = m(CO₂) / 44" },
+            { left: "m(H₂O) өгөгдсөн үед n(H)-г олох", right: "n(H) = 2 × [m(H₂O) / 18] (1 молекул усанд 2 H бий)" },
+            { left: "Бодис дахь m(O)-г олох", right: "m(O) = m(нийт дээж) - [m(C) + m(H)]" }
+          ],
+          explain: "Шатах урвалд хүчилтөрөгчийг гаднаас өгдөг тул дээжийн O-г зөвхөн массын зөрүүгээр олно."
+        },
+        {
+          id: "IV_6", type: "fill",
+          text: "6. [Нөхөх] 10.0 г цэвэр бус CaCO₃-ийг (хольц нь хүчилтэй урвалд орохгүй) илүүдэл HCl-оор үйлчлэхэд х.н.-д 1.792 л CO₂ ялгарчээ. Дээж дэх CaCO₃-ийн цэвэршлийн хувийг олно уу.",
+          segments: [
+            "n(CO₂) = 1.792 / 22.4 = ",
+            { blankId: 0, options: ["0.08 моль", "0.10 моль", "0.05 моль"], correct: "0.08 моль" },
+            ". Иймд n(CaCO₃) = 0.08 моль буюу m = 0.08 × 100 = ",
+            { blankId: 1, options: ["8.0 г (80%)", "5.0 г (50%)", "9.0 г (90%)"], correct: "8.0 г (80%)" },
+            "."
+          ],
+          explain: "1.792 / 22.4 = 0.08 моль → 8.0 г → 8.0/10.0 × 100% = 80%."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] 20 мл 0.5 М BaCl₂ уусмалыг 30 мл 0.4 М Na₂SO₄ уусмалтай холив. (BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl). Хэдэн грамм BaSO₄ (M = 233 г/моль) тунадас үүсэх вэ?",
+          options: ["2.33 г", "2.796 г", "1.165 г", "4.66 г"],
+          correct: 0,
+          explain: "n(BaCl₂) = 0.5 × 0.02 = 0.010 моль; n(Na₂SO₄) = 0.4 × 0.03 = 0.012 моль. Бага нь BaCl₂ (0.010 моль) тул m(BaSO₄) = 0.010 × 233 = 2.33 г."
+        },
+        {
+          id: "IV_8", type: "mcq",
+          text: "8. [Сонгох] 10 мл CₓHᵧ хийн бүрэн шаталтад 50 мл O₂ зарцуулагдаж, 30 мл CO₂ үүсэв (бүх эзлэхүүнийг ижил нөхцөлд хэмжсэн). CₓHᵧ-ийн томьёо аль нь вэ?",
+          options: ["C₃H₄", "C₃H₆", "C₃H₈", "C₂H₆"],
+          correct: 2,
+          explain: "Эзлэхүүний харьцаа = молийн харьцаа: 1 CₓHᵧ + 5 O₂ → 3 CO₂ + y/2 H₂O. Эндээс x = 3. Хүчилтөрөгчийн тэнцлээр 5×2 = 3×2 + y/2 → y/2 = 4 → y = 8 → C₃H₈!"
+        },
+        {
+          id: "IV_9", type: "fill",
+          text: "9. [Нөхөх] Урвалд илүүдэл ба дутагдал (хязгаарлагч) урвалжийг тодорхойлох аргыг нөхнө үү.",
+          segments: [
+            "Урвалд орох 2 бодисын молийг олсны дараа тэдгээрийг урвалын тэгшитгэлийн ",
+            { blankId: 0, options: ["коэффициентэд нь", "молийн масст нь", "температурт нь"], correct: "коэффициентэд нь" },
+            " хувааж жишнэ. Аль бага утга гарсан нь ",
+            { blankId: 1, options: ["хязгаарлагч (дуусах)", "илүүдэх", "катализатор"], correct: "хязгаарлагч (дуусах)" },
+            " урвалж бөгөөд бүтээгдэхүүнийг зөвхөн түүгээр тооцоолно."
+          ],
+          explain: "n / коэффициент хамгийн бага байгаа урвалж хамгийн түрүүнд дуусдаг."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] 0.10 моль/л NaOH уусмалаар 25.0 мл үл мэдэгдэх хоёр суурьт хүчил (H₂A)-ийг титрлэхэд 50.0 мл NaOH оржээ. H₂A-ийн концентраци хэд вэ?",
+          options: ["0.10 моль/л", "0.20 моль/л", "0.05 моль/л", "0.40 моль/л"],
+          correct: 0,
+          explain: "H₂A + 2NaOH → Na₂A + 2H₂O. n(NaOH) = 0.10 × 0.050 = 0.005 моль → n(H₂A) = 0.0025 моль. C(H₂A) = 0.0025 / 0.025 = 0.10 моль/л."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] 4.2 г азот (N=14) ба 0.9 г устөрөгч (H=1) агуулсан нэгдлийн молийн масс M = 34 г/моль бол молекулын томьёог олно уу.",
+          options: ["NH₃", "N₂H₄", "N₂H₆", "NH₂"],
+          correct: 2,
+          explain: "Хэрэв 4.2 г N = 0.3 моль, 0.9 г H = 0.9 моль → N:H = 1:3 (хялбар томьёо NH₃ буюу M=17). k = 34 / 17 = 2 → N₂H₆ (эсвэл ионы N₂H₆²⁺/жишиг тооцоо) буюу албан ёсоор k=2 үржүүлбэл N₂H₆ (M=34)."
+        },
+        {
+          id: "IV_12", type: "match",
+          text: "12. [Харгалзуулах] 11-р ангийн 2-р үнэлгээний нэгжийн бодлого бодох гол стратегиудыг харгалзуулна уу.",
+          pairs: [
+            { left: "Уусмал шингэрүүлэх бодлого", right: "n(өмнө) = n(дараа) буюу C₁V₁ = C₂V₂ ашиглах" },
+            { left: "Титрлэлтийн стехиометр", right: "C·V-ээр моль олж, тэгшитгэлийн коэффициентоор шилжих" },
+            { left: "Шаталтын өгөгдлөөс томьёо олох", right: "CO₂-оос C, H₂O-оос H-ийг олж, үлдэгдлээр O-г шалгах" }
+          ],
+          explain: "Эдгээр 3 стратеги нь СҮДШ 11.2.1.1 ба 11.2.1.2-ийн цөм чадвар юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Массаас моль олох томьёо аль нь вэ?", options: ["n = m / M", "n = m × M", "n = M / m"], correct: 0, explain: "Массыг молийн масст хуваана." },
+      { type: "mcq", text: "Нөхөх 2: Хэвийн нөхцөлд 1 моль хийн эзлэхүүн хэд вэ?", options: ["22.4 л", "10.0 л", "100 л"], correct: 0, explain: "Vₘ = 22.4 л/моль." },
+      { type: "mcq", text: "Нөхөх 3: Хялбар томьёо юуг харуулдаг вэ?", options: ["Атомуудын хамгийн бага бүхэл харьцааг", "Зөвхөн массыг", "Температурыг"], correct: 0, explain: "Жишээ нь C₆H₁₂O₆ → CH₂O." },
+      { type: "mcq", text: "Нөхөх 4: 500 мл нь хэдэн литр вэ?", options: ["0.5 л", "5 л", "0.05 л"], correct: 0, explain: "1000 мл = 1 л тул 500/1000 = 0.5 л." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Молийн концентрацийн (C) томьёо аль нь вэ?", options: ["C = n / V (л)", "C = n × V", "C = m / V"], correct: 0, explain: "Молийн тоог литр эзлэхүүнд хуваана." },
+      { type: "mcq", text: "Нөхөх 2: Ус нэмж шингэрүүлэхэд ууссан бодисын молийн тоо (n) яах вэ?", options: ["Өөрчлөгдөхгүй хэвээр үлдэнэ", "2 дахин өснө", "Тэг болно"], correct: 0, explain: "Зөвхөн ус нэмдэг тул ууссан бодис хэвээр үлдэнэ." },
+      { type: "mcq", text: "Нөхөх 3: Массын хувиас молийн харьцаа олохдоо эхлээд юунд хуваах вэ?", options: ["Элемент бүрийн харьцангуй атом масс (Aᵣ)-т", "1000-д", "22.4-т"], correct: 0, explain: "n = m / Aᵣ." },
+      { type: "mcq", text: "Нөхөх 4: Урвалын тэгшитгэлд молийн харьцааг хаанаас хардаг вэ?", options: ["Өмнөх коэффициентийн тооноос", "Атомын дугаараас", "Молийн массаас"], correct: 0, explain: "Коэффициент нь молийн харьцааг илэрхийлнэ." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Титрлэлтийн үед уусмалаас молийн тоог яаж олох вэ?", options: ["n = C × V (литрээр)", "n = C / V", "n = m × 22.4"], correct: 0, explain: "n = C × V." },
+      { type: "mcq", text: "Нөхөх 2: Хялбар томьёоноос молекулын томьёо руу шилжихэд k үржвэрийг яаж олох вэ?", options: ["k = Mᵣ / M(хялбар томьёо)", "k = M(хялбар) / Mᵣ", "k = Mᵣ + M(хялбар)"], correct: 0, explain: "Бодит массыг хялбар томьёоны масст хуваана." },
+      { type: "mcq", text: "Нөхөх 3: H₂SO₄ + 2NaOH урвалд NaOH-ийн моль нь хүчлийн молиос хэд дахин их орох вэ?", options: ["2 дахин их", "Тэнцүү", "2 дахин бага"], correct: 0, explain: "Коэффициент 1 : 2." },
+      { type: "mcq", text: "Нөхөх 4: Хоёр уусмалыг холиход нийт моль яаж олдох вэ?", options: ["n₁ + n₂", "n₁ × n₂", "C₁ + C₂"], correct: 0, explain: "Хоёр уусмал дахь молийн тоог нэмээд нийт эзлэхүүнд хуваана." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Шатах урвалаар үүссэн CO₂-оос юуг тооцоолдог вэ?", options: ["Нүүрстөрөгчийн (C) моль ба массыг", "Устөрөгчийн массыг", "Азотын массыг"], correct: 0, explain: "Бүх C нь CO₂ болон хувирна." },
+      { type: "mcq", text: "Нөхөх 2: 1 моль H₂O-д хэдэн моль устөрөгч (H) атом байдаг вэ?", options: ["2 моль", "1 моль", "18 моль"], correct: 0, explain: "n(H) = 2 × n(H₂O)." },
+      { type: "mcq", text: "Нөхөх 3: Органик бодис дахь хүчилтөрөгч (O)-ийн массыг яаж олох вэ?", options: ["Дээжийн нийт массаас C ба H-ийн массыг хасна", "CO₂ ба H₂O-ийн массыг нэмнэ", "Агаараас шууд авна"], correct: 0, explain: "m(O) = m(дээж) - m(C) - m(H)." },
+      { type: "mcq", text: "Нөхөх 4: Хоёр урвалжийн аль нь хязгаарлагч болохыг яаж мэдэх вэ?", options: ["Молийг коэффициентэд нь хуваахад бага гарсан нь", "Их масстай нь", "Эхний бичигдсэн нь"], correct: 0, explain: "n / коэффициент бага нь эрт дуусна." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-р анги: Моль ба стехиометр",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+
+  function showToast(msg, type = "warn") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim " +
+      (type === "success"
+        ? "bg-emerald-900 text-emerald-50 border-emerald-500"
+        : "bg-amber-950 text-amber-100 border-amber-400");
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_11angi_mol_v1_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.qStates) {
+        qStates = parsed.qStates;
+        if (parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) { qStates = {}; }
+  }
+
+  function persistState() {
+    try { localStorage.setItem(getLocalStateKey(), JSON.stringify({ qStates, currentLevel, currentMainTab })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    persistState();
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    persistState();
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else switchMainTab("summary");
+  }
+
+  function resetLevelToRetake(lvl) {
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+    showToast(`🔄 ${lvl} түвшний 12 даалгаврыг шинэчиллээ. Дахин ажиллана уу!`, "success");
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    document.getElementById("btn-retake-level").classList.toggle("hidden", !hasChecked);
+    document.getElementById("btn-next-level").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map(q => renderQuestionCard(q)).join("");
+  }
+
+  function renderQuestionCard(q) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      bodyHtml = `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+        const isSel = st.userAns === oIdx;
+        let style = "border-slate-200 bg-white hover:border-sky-400";
+        if (st.checked) {
+          if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+          else if (isSel) style = "border-rose-400 bg-rose-50 text-rose-950";
+          else style = "border-slate-200 bg-slate-50 opacity-70";
+        } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+        return `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+          <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-sky-600" : "border-slate-400"}">
+            ${isSel ? `<span class="w-2 h-2 rounded-full bg-sky-600"></span>` : ""}
+          </span>
+          <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+        </div>`;
+      }).join("")}</div>`;
+    } else if (q.type === "fill") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      bodyHtml = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${q.segments.map(seg => {
+        if (typeof seg === "string") return `<span>${seg}</span>`;
+        const val = ansObj[seg.blankId] !== undefined ? ansObj[seg.blankId] : "";
+        const opts = seg.options.map((o, idx) => `<option value="${idx}" ${String(val) === String(idx) ? "selected" : ""}>${o}</option>`).join("");
+        const chosenText = val !== "" ? seg.options[Number(val)] : "";
+        const hint = (st.checked && chosenText !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+        return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 border-sky-400 bg-sky-50 font-extrabold text-xs sm:text-sm"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+      }).join("")}</div>`;
+    } else if (q.type === "match") {
+      const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+      const sortedIndices = q.pairs.map((_, i) => i).sort((a, b) => q.pairs[a].right.localeCompare(q.pairs[b].right));
+      bodyHtml = `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+        const val = ansObj[pIdx] !== undefined ? ansObj[pIdx] : "";
+        const hint = (st.checked && Number(val) !== pIdx) ? `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>` : "";
+        return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 border-slate-200 bg-white">
+          <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800">${pIdx + 1}. ${pair.left}</div>
+          <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+          <div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"><option value="">-- Тохирохыг сонгоно уу --</option>${sortedIndices.map(origIdx => `<option value="${origIdx}" ${String(val) === String(origIdx) ? "selected" : ""}>${q.pairs[origIdx].right}</option>`).join("")}</select>${hint}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! 1 оноо авлаа.</b><br/>💡 ${q.explain}</div>`;
+      } else {
+        const remHtml = q.remediation.map((rq, rIdx) => {
+          const chosen = st.remAnswers[rIdx];
+          return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              const style = isSel ? "border-amber-500 bg-amber-50 font-bold" : "border-slate-200 bg-slate-50";
+              return `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? "border-amber-600" : "border-slate-400"}">
+                  ${isSel ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>` : ""}
+                </span>
+                <span>${opt}</span>
+              </div>`;
+            }).join("")}</div>
+            ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? "text-emerald-700" : "text-rose-700"}">${chosen === rq.correct ? "✓ +0.25: " : "✕ 0: "}${rq.explain}</div>` : ""}
+          </div>`;
+        }).join("");
+
+        postCheckHtml = `<div class="mt-4 space-y-4">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 space-y-2.5">
+            <div class="text-xs sm:text-sm font-extrabold text-sky-950">📖 ${q.inlineTheory.title}</div>
+            <div class="text-xs sm:text-sm text-slate-800 bg-white rounded-xl p-3.5 border border-sky-200">${q.inlineTheory.content}</div>
+            ${!st.theoryRead ? `<div class="flex justify-end"><button type="button" onclick="markTheoryStudied('${q.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">📖 Онолыг судалсан → Нөхөх 4 асуулт</button></div>` : ""}
+          </div>
+          ${st.theoryRead ? `<div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Оноо нөхөх 4 асуулт (4 × 0.25 = 1 оноо)</span>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">+${st.recoveryScore} / 1 оноо</span>` : ""}</div>
+            <div class="space-y-3">${remHtml}</div>
+            ${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">✅ Нөхөх 4 асуултыг шалгах</button></div>` : ""}
+          </div>` : ""}
+        </div>`;
+      }
+    }
+
+    return `<div id="card_${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? "border-emerald-300" : "border-amber-300") : "border-slate-200 bg-slate-50/50"} p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>
+      <div>${bodyHtml}</div>
+      ${!st.checked ? `<div class="mt-4 flex justify-end"><button type="button" onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">✅ Хариу шалгах</button></div>` : ""}
+      ${postCheckHtml}
+    </div>`;
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; persistState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[bId] = val; persistState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pIdx] = val; persistState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; persistState(); renderCurrentLevel(); } }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    let ok = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) return showToast("⚠️ Хариултын хувилбараас нэгийг сонгоно уу!");
+      ok = Number(st.userAns) === Number(q.correct);
+    } else if (q.type === "fill") {
+      const a = st.userAns || {};
+      const bl = q.segments.filter(s => typeof s === "object");
+      if (bl.some(b => a[b.blankId] === undefined || a[b.blankId] === "")) return showToast("⚠️ Хоосон нүднүүдийг бүгдийг нь сонгож бөглөнө үү!");
+      ok = bl.every(b => b.options[Number(a[b.blankId])] === b.correct);
+    } else if (q.type === "match") {
+      const a = st.userAns || {};
+      if (q.pairs.some((_, i) => a[i] === undefined || a[i] === "")) return showToast("⚠️ Бүх мөрийг харгалзуулан сонгоно уу!");
+      ok = q.pairs.every((_, i) => Number(a[i]) === i);
+    }
+
+    st.checked = true;
+    st.initialScore = ok ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(ok ? "✅ Зөв хариуллаа! +1 оноо" : "📘 Хариу буруу байна. Доорх онолыг уншаад оноогоо нөхөөрэй!", ok ? "success" : "warn");
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined) return showToast(`⚠️ ${i + 1}-р нөхөх асуултын хариуг сонгоно уу!`);
+    }
+    let right = 0;
+    q.remediation.forEach((rq, i) => { if (Number(st.remAnswers[i]) === Number(rq.correct)) right++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(right * 0.25);
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+    showToast(`✅ Нөхөх шалгалт дууслаа: +${st.recoveryScore} оноо нэмэгдлээ!`, "success");
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { grandTotal = round2(grandTotal + getLevelScoreBreakdown(lvl).ets); });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      document.getElementById(`badge-${lvl}`).textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}`;
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${ansCount} / 48`;
+    document.getElementById("sum-grade-badge").textContent = ansCount === 0 ? "Эхлээгүй" : (grand.grandPct >= 80 ? "🌟 Сайн / Маш сайн" : "📘 Сэргээн бататгах");
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600"; let pts = "—";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // ==========================================
+  // LAB 1: МОЛИЙН ГҮҮР
+  // ==========================================
+  const LAB1_SUBS = {
+    H2O:   { name: "H₂O", M: 18, gas: false, color: "#38bdf8" },
+    CO2:   { name: "CO₂", M: 44, gas: true,  color: "#94a3b8" },
+    CaCO3: { name: "CaCO₃", M: 100, gas: false, color: "#fbbf24" },
+    O2:    { name: "O₂", M: 32, gas: true,  color: "#f43f5e" }
+  };
+  let curSub = LAB1_SUBS.H2O;
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1Sub(k) {
+    curSub = LAB1_SUBS[k];
+    ["H2O", "CO2", "CaCO3", "O2"].forEach(x => document.getElementById(`l1s-${x}`).classList.toggle("active", x === k));
+    updateLab1Calc();
+  }
+
+  function updateLab1Calc() {
+    const n = Number(document.getElementById("l1-mol-slider").value);
+    const m = (n * curSub.M).toFixed(1);
+    const N = (n * 6.02).toFixed(2);
+    const V = curSub.gas ? `${(n * 22.4).toFixed(1)} л` : "Хий биш";
+    document.getElementById("l1-mol-lbl").textContent = `${n.toFixed(1)} моль`;
+    document.getElementById("l1-mass-val").textContent = `${m} г`;
+    document.getElementById("l1-part-val").textContent = `${N}×10²³`;
+    document.getElementById("l1-vol-val").textContent = V;
+
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    // Жинлүүр
+    l1Ctx.fillStyle = "#334155"; l1Ctx.fillRect(35, 130, 150, 28);
+    l1Ctx.fillStyle = "#0f172a"; l1Ctx.fillRect(55, 136, 110, 16);
+    l1Ctx.fillStyle = "#34d399"; l1Ctx.font = "bold 11px Inter";
+    l1Ctx.fillText(`${m} г`, 92, 148);
+    // Шилэн аяга
+    l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2; l1Ctx.strokeRect(72, 48, 76, 80);
+    const fillH = Math.min(70, 14 + n * 18);
+    l1Ctx.fillStyle = curSub.color; l1Ctx.globalAlpha = 0.7;
+    l1Ctx.fillRect(74, 128 - fillH, 72, fillH); l1Ctx.globalAlpha = 1;
+    l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 12px Inter";
+    l1Ctx.fillText(curSub.name, 94, 40);
+
+    // Баруун талд бөмбөлөг (эзлэхүүн)
+    if (curSub.gas) {
+      const r = 18 + n * 14;
+      l1Ctx.beginPath(); l1Ctx.arc(315, 92, r, 0, Math.PI * 2);
+      l1Ctx.fillStyle = "rgba(56, 189, 248, 0.25)"; l1Ctx.fill();
+      l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 2; l1Ctx.stroke();
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText(V, 293, 96);
+    } else {
+      l1Ctx.fillStyle = "#94a3b8"; l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText("Хатуу / Шингэн төлөв", 245, 92);
+      l1Ctx.fillText("(22.4 л дүрэм зөвхөн хийд)", 238, 110);
+    }
+  }
+
+  // ==========================================
+  // LAB 2: УУСМАЛЫН КОНЦЕНТРАЦИ
+  // ==========================================
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function resetLab2Conc() {
+    document.getElementById("l2-n-slider").value = 0.5;
+    document.getElementById("l2-v-slider").value = 0.5;
+    updateLab2Conc();
+  }
+
+  function updateLab2Conc() {
+    const n = Number(document.getElementById("l2-n-slider").value);
+    const v = Number(document.getElementById("l2-v-slider").value);
+    const c = (n / v).toFixed(2);
+    document.getElementById("l2-n-lbl").textContent = `${n.toFixed(2)} моль`;
+    document.getElementById("l2-v-lbl").textContent = `${v.toFixed(2)} л (${Math.round(v * 1000)} мл)`;
+    document.getElementById("l2-c-val").textContent = `${c} моль/л`;
+    document.getElementById("l2-mol-stay").textContent = `${n.toFixed(2)} моль`;
+
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    // Шилэн аяга
+    l2Ctx.strokeStyle = "#cbd5e1"; l2Ctx.lineWidth = 2.5;
+    l2Ctx.strokeRect(145, 22, 130, 135);
+    const liqH = Math.min(125, (v / 2.0) * 125);
+    const alpha = Math.min(0.92, 0.18 + Number(c) * 0.28);
+    l2Ctx.fillStyle = `rgba(14, 165, 233, ${alpha})`;
+    l2Ctx.fillRect(147, 155 - liqH, 126, liqH);
+
+    // Молекул цэгүүд (n-ээс хамаарна)
+    const dots = Math.round(n * 22);
+    l2Ctx.fillStyle = "#fde047";
+    for (let i = 0; i < dots; i++) {
+      const dx = 156 + ((i * 37) % 108);
+      const dy = (152 - liqH + 8) + ((i * 53) % Math.max(12, Math.floor(liqH - 14)));
+      l2Ctx.beginPath(); l2Ctx.arc(dx, dy, 2.5, 0, Math.PI * 2); l2Ctx.fill();
+    }
+    l2Ctx.fillStyle = "#fff"; l2Ctx.font = "bold 12px Inter";
+    l2Ctx.fillText(`C = ${c} М`, 20, 90);
+    l2Ctx.fillStyle = "#94a3b8"; l2Ctx.font = "11px Inter";
+    l2Ctx.fillText(`Өнгө: ${Number(c) > 1.2 ? "Өтгөн цэнхэр" : (Number(c) > 0.5 ? "Дунд зэрэг" : "Цайвар цэнхэр")}`, 290, 90);
+  }
+
+  // ==========================================
+  // LAB 3: СТЕХИОМЕТРИЙН ХАРЬЦАА
+  // ==========================================
+  function updateLab3Stoich() {
+    const mCa = Number(document.getElementById("l3-caco3-slider").value);
+    const vHCl = Number(document.getElementById("l3-hcl-slider").value);
+    const nCa = mCa / 100;
+    const nHCl = (vHCl / 1000) * 1.0;
+    document.getElementById("l3-caco3-lbl").textContent = `${mCa} г (${nCa.toFixed(2)} моль)`;
+    document.getElementById("l3-hcl-lbl").textContent = `${vHCl} мл (${nHCl.toFixed(2)} моль)`;
+
+    const needHCl = nCa * 2;
+    let limitText = "";
+    let nCO2 = 0;
+    if (Math.abs(nHCl - needHCl) < 0.001) {
+      nCO2 = nCa;
+      limitText = "⚖️ Яг тэнцүү урвалд орно (илүүдэл үлдэхгүй).";
+    } else if (nHCl < needHCl) {
+      nCO2 = nHCl / 2;
+      limitText = `⚠️ HCl дутагдаж (хязгаарлагч) байна! ${(nCa - nCO2).toFixed(2)} моль CaCO₃ илүү үлдэнэ.`;
+    } else {
+      nCO2 = nCa;
+      limitText = `⚠️ CaCO₃ дуусч (хязгаарлагч), ${(nHCl - needHCl).toFixed(2)} моль HCl илүү үлдэнэ.`;
+    }
+    const vCO2 = (nCO2 * 22.4).toFixed(2);
+    document.getElementById("l3-stoich-box").innerHTML = `
+      <div>1) n(CaCO₃) = ${nCa.toFixed(2)} моль • n(HCl) = ${nHCl.toFixed(2)} моль</div>
+      <div>2) ${limitText}</div>
+      <div class="text-amber-300 font-extrabold">3) Үүсэх CO₂: ${nCO2.toFixed(2)} моль × 22.4 = ${vCO2} л</div>
+    `;
+  }
+
+  // ==========================================
+  // LAB 4: ТОМЬЁО ОЛОХ 4 АЛХАМ
+  // ==========================================
+  function setLab4Formula(key) {
+    ["glucose", "ethane", "comb"].forEach(k => document.getElementById(`l4f-${k}`).classList.toggle("active", k === key));
+    const box = document.getElementById("l4-formula-steps");
+    const stepsMap = {
+      glucose: [
+        { s: "Алхам 1: Массын хувь", d: "C = 40.0%, H = 6.7%, O = 53.3% (100 г дээж гэж үзье)" },
+        { s: "Алхам 2: Моль (÷ Aᵣ)", d: "n(C)=40/12=3.33; n(H)=6.7/1=6.7; n(O)=53.3/16=3.33" },
+        { s: "Алхам 3: Хялбар томьёо", d: "3.33-д хуваавал 1 : 2 : 1 → <b>CH₂O</b> (M = 30)" },
+        { s: "Алхам 4: Молекулын томьёо", d: "Mᵣ = 180 өгөгдсөн тул k = 180/30 = 6 → <b>C₆H₁₂O₆</b>" }
+      ],
+      ethane: [
+        { s: "Алхам 1: Массын хувь", d: "C = 80.0%, H = 20.0%" },
+        { s: "Алхам 2: Моль (÷ Aᵣ)", d: "n(C) = 80/12 = 6.67; n(H) = 20/1 = 20.0" },
+        { s: "Алхам 3: Хялбар томьёо", d: "6.67-д хуваавал 1 : 3 → <b>CH₃</b> (M = 15)" },
+        { s: "Алхам 4: Молекулын томьёо", d: "Mᵣ = 30 өгөгдсөн тул k = 30/15 = 2 → <b>C₂H₆</b>" }
+      ],
+      comb: [
+        { s: "Алхам 1: CO₂ ба H₂O", d: "3.0 г дээж шатахад 4.4 г CO₂ (0.1 моль) ба 1.8 г H₂O (0.1 моль)" },
+        { s: "Алхам 2: C ба H масс", d: "m(C)=0.1×12=1.2 г; m(H)=0.2×1=0.2 г" },
+        { s: "Алхам 3: O-г шалгах", d: "m(O) = 3.0 - (1.2+0.2) = 1.6 г (0.1 моль)" },
+        { s: "Алхам 4: Томьёо", d: "C:H:O = 0.1 : 0.2 : 0.1 → <b>CH₂O</b> (Mᵣ=60 бол <b>C₂H₄O₂</b>)" }
+      ]
+    };
+    box.innerHTML = stepsMap[key].map((item, idx) => `
+      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5">
+        <div class="text-xs font-extrabold text-emerald-900">${idx + 1}. ${item.s}</div>
+        <div class="text-xs text-slate-700 leading-relaxed">${item.d}</div>
+      </div>
+    `).join("");
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1Sub("H2O");
+  updateLab2Conc();
+  updateLab3Stoich();
+  setLab4Formula("glucose");
+</script>
+</body>
+</html>

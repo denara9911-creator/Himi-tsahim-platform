@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: VII бүлэг — Галоген ба Галидын шинж чанар</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Үнэлгээний нэгж 5: Органик биш хими (VII бүлэг)</span>
+          <span>•</span>
+          <span>СҮД 11.5.2 (11.9.4а–к)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          VII бүлэг: Галоген ба Галидын ионууд (F₂, Cl₂, Br₂, I₂)
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🧪</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: ГАЛОГЕНУУДЫН ХАЛАХ УРВАЛ БА ЦИКЛОГЕКСАНЫ ДАВХАРГА -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Галогенуудын исэлдүүлэх чадвар (Халах урвал) ба Өнгө
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.9.4а • Галогены усан уусмалыг галид давстай хольж, циклогексан нэмэхэд үүсэх өнгийг ажиглаарай</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetLab1()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold transition shrink-0">
+            🔄 Анхны төлөв
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Нэмэх галоген (X₂):</span>
+            <button type="button" onclick="setLab1Hal('Cl2')" id="l1h-Cl2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-lime-700 bg-lime-600 text-white transition">🟢 Cl₂(уус) — Хлорын ус</button>
+            <button type="button" onclick="setLab1Hal('Br2')" id="l1h-Br2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-orange-400 bg-orange-50 text-orange-950 hover:bg-orange-100 transition">🟠 Br₂(уус) — Бромын ус</button>
+            <button type="button" onclick="setLab1Hal('I2')" id="l1h-I2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-purple-400 bg-purple-50 text-purple-950 hover:bg-purple-100 transition">🟣 I₂(уус) — Иодын уусмал</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Хуруу шил дэх галид:</span>
+            <button type="button" onclick="setLab1Salt('NaCl')" id="l1s-NaCl" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">NaCl (Cl⁻)</button>
+            <button type="button" onclick="setLab1Salt('KBr')" id="l1s-KBr" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-900 bg-slate-900 text-white transition">KBr (Br⁻)</button>
+            <button type="button" onclick="setLab1Salt('KI')" id="l1s-KI" class="px-3 py-1 rounded-lg text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">KI (I⁻)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700 space-y-2">
+            <canvas id="lab1-canvas" width="440" height="235" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+            <div class="flex justify-between text-[11px] font-bold text-slate-300 px-1">
+              <span>⬆️ Дээд давхарга: Циклогексан</span>
+              <span>⬇️ Доод давхарга: Усан уусмал</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l1-result-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2"></div>
+            <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1">
+              <div class="font-extrabold text-sky-950">📊 Исэлдүүлэх чадварын эгнээ: F₂ &gt; Cl₂ &gt; Br₂ &gt; I₂</div>
+              <p class="text-slate-700">Дээр орших хүчтэй галоген нь доор орших сул галид ионоос электроныг нь булааж, түүнийг уусмалаас хална. Бүлгийн дагуу доошлоход радиус өсч, гадаад давхраа цөмөөс холдох тул электрон татах (исэлдүүлэх) чадвар суларна.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: ГАЛИД ИОНЫГ ТАНИХ (AgNO3 + NH3) БА ӨТГӨН H2SO4-ИЙН УРВАЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Галид ионыг таних (AgNO₃ + NH₃) ба Өтгөн H₂SO₄-тэй урвал
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.9.4е • Cl⁻, Br⁻, I⁻ ионуудыг мөнгөний нитратаар таних, аммиакт уусгах ба ангижруулах чадварыг шалгаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Галид ион:</span>
+            <button type="button" onclick="setLab2Ion('Cl')" id="l2i-Cl" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-900 bg-slate-900 text-white transition">Cl⁻ (Хлорид)</button>
+            <button type="button" onclick="setLab2Ion('Br')" id="l2i-Br" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">Br⁻ (Бромид)</button>
+            <button type="button" onclick="setLab2Ion('I')" id="l2i-I" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200 transition">I⁻ (Иодид)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-1">Урвалж:</span>
+            <button type="button" onclick="setLab2Test('agno3')" id="l2t-agno3" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-700 bg-indigo-600 text-white transition">1. AgNO₃ нэмэх</button>
+            <button type="button" onclick="setLab2Test('nh3dil')" id="l2t-nh3dil" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">2. + Шингэрүүлсэн NH₃</button>
+            <button type="button" onclick="setLab2Test('nh3conc')" id="l2t-nh3conc" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 transition">3. + Өтгөн NH₃</button>
+            <button type="button" onclick="setLab2Test('h2so4')" id="l2t-h2so4" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-rose-300 bg-rose-50 text-rose-950 hover:bg-rose-100 transition">4. + Өтгөн H₂SO₄</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab2-canvas" width="380" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-7 space-y-3 text-xs leading-relaxed">
+            <div id="l2-detail-box" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-2 text-slate-800"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+                <div class="font-extrabold text-emerald-950">🏭 Хлорын үйлдвэрлэл &amp; Ус цэвэршүүлэлт</div>
+                <p class="text-slate-700 mt-0.5">Далайн ус (NaCl)-ны электролизоор <b>Cl₂, H₂, NaOH</b> гаргана. Усанд <b>Cl₂ + H₂O ⇌ HCl + HClO</b> үүсч бактери устгана.</p>
+              </div>
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+                <div class="font-extrabold text-amber-950">🌍 Хүрээлэн буй орчин (ХФН)</div>
+                <p class="text-slate-700 mt-0.5">Хөргөгчийн фреон (CFC) нь стратосферт Cl• радикал үүсгэж озоны (O₃) давхаргыг задалдаг тул орлуулсан.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Өнгө, Төлөв ба HX</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Халах урвал ба AgNO₃</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Ангижруулах ба Диспропорци</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Үйлдвэрлэл ба Экологи</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • VII бүлэг: Галоген ба Галид (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Өнгө, Төлөв ба HX",
+      title: "ГТ I түвшин: Галогенуудын физик шинж, өнгө ба устөрөгчийн галид",
+      criteria: "СЗ 11.9.4а, 11.9.4г • СҮД 11.5.2 (ГТ-I): Хлор, бром, иодын өнгө, төлөв, дэгдэмхий чанар ба H₂-той урвалдахыг тодорхойлох.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Тасалгааны температур (20°C)-т Cl₂, Br₂, I₂ галогенуудын өнгө ба агрегат төлөв ямар байдаг вэ?",
+          options: [
+            "Cl₂ — цэнхэр шингэн; Br₂ — шар хий; I₂ — улаан хатуу талст",
+            "Cl₂ — шар-ногоон хий; Br₂ — улаан-хүрэн шингэн; I₂ — хар-саарал хатуу талст",
+            "Гурвуулаа тасалгааны температурт өнгөгүй хий төлөвт оршино",
+            "Cl₂ — хатуу талст; Br₂ — өнгөгүй шингэн; I₂ — шар-ногоон хий"
+          ],
+          correct: 1,
+          explain: "СЗ 11.9.4а: Доошлох тусам молекулын масс ба Ван-дер-Ваальсын хүч өсч хий → шингэн → хатуу болно."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] VII бүлгийн дагуу F₂-оос I₂ хүртэл буцлах ба хайлах цэг яагаад тасралтгүй өсдөг вэ?",
+          options: [
+            "Молекул хооронд устөрөгчийн холбоо үүсч хүчтэй болдог учраас",
+            "Галогенууд металлын талст оронт тор үүсгэж чөлөөт электрон нэмэгддэг тул",
+            "Электроны тоо өсч молекул хоорондын Лондоны сарнилын (Ван-дер-Ваальс) хүч өсдөг тул",
+            "Ковалент холбоо тасарч ионт талст оронт торонд шилждэг учраас"
+          ],
+          correct: 2,
+          explain: "F₂ (18e⁻) → Cl₂ (34e⁻) → Br₂ (70e⁻) → I₂ (106e⁻) электрон олшрох тусам түр зуурын диполийн таталцал ихсэнэ."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Иодын хатуу талстыг халаахад ажиглагдах үзэгдлийг нөхнө үү.",
+          segments: [
+            "Хар-саарал өнгийн I₂ талстыг зөөлөн халаахад шингэн төлөвт оролгүйгээр шууд ",
+            { blankId: 0, options: ["шар-ногоон", "хөх", "ягаан"], correct: "ягаан" },
+            " уур болон хувирах ба энэ үзэгдлийг ",
+            { blankId: 1, options: ["сублимаци (ууршилт)", "конденсаци", "гидролиз"], correct: "сублимаци (ууршилт)" },
+            " гэнэ."
+          ],
+          explain: "I₂ нь шингэн төлөвийг алгасан шууд хий болдог (сублимаци) ба уур нь тод ягаан өнгөтэй."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Галогенуудын устөрөгчтэй (H₂) урвалдах нөхцөлийг холбоно уу.",
+          pairs: [
+            { left: "H₂ + F₂ → 2HF", right: "Хүйтэнд, харанхуйд ч тэсрэлттэй урвалдана" },
+            { left: "H₂ + Cl₂ → 2HCl", right: "Нарны гэрэл (UV) эсвэл оч өгөхөд тэсэрч урвалдана" },
+            { left: "H₂ + I₂ ⇌ 2HI", right: "Халаахад удаан явагдах эргэх урвал" }
+          ],
+          explain: "СЗ 11.9.4г: Доошлох тусам галогены исэлдүүлэх чадвар буурах тул H₂-той урвалдах идэвх мөн буурна."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] VII бүлгийн элементүүдийн гадаад давхрааны электронт бүтэц ба үүсгэх тогтвортой ион ямар вэ?",
+          options: [
+            "ns²np⁵ бүтэцтэй тул 1 электрон авч −1 цэнэгтэй X⁻ галид ион үүсгэнэ",
+            "ns²np⁴ бүтэцтэй тул 2 электрон авч −2 цэнэгтэй анион үүсгэнэ",
+            "ns²np¹ бүтэцтэй тул 3 электрон алдаж +3 цэнэгтэй катион үүсгэнэ",
+            "ns²np⁶ бүтэцтэй тул электрон огт авдаггүй инертийн хий"
+          ],
+          correct: 0,
+          explain: "Галогенууд гадаад давхраандаа 7 электронтой тул 1 электрон авч октет (X⁻) болно."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Устөрөгчийн галидуудын (HF, HCl, HBr, HI) дулааны тогтворжилт ямар дарааллаар өөрчлөгдөх вэ?",
+          options: [
+            "HI > HBr > HCl > HF, учир нь иодын атом том тул холбоо нь бат бөх",
+            "Бүх устөрөгчийн галид ижил 500°C температурт зэрэг задардаг",
+            "HF > HCl > HBr > HI, учир нь галогены радиус өсөхөд H–X холбоо суларна",
+            "HCl > HF > HI > HBr, учир нь хлор хамгийн өндөр электрон сөрөгтэй"
+          ],
+          correct: 2,
+          explain: "Атомын радиус өсөх тусам H–X холбооны урт ихсэж, холбооны энерги багасдаг тул HI амархан задарна."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Циклогексан (органик уусгагч) дээр Br₂ ба I₂-ийг уусгавал дээд давхарга ямар өнгөтэй болох вэ?",
+          options: [
+            "Br₂ нь ногоон, харин I₂ нь өнгөгүй тунгалаг болно",
+            "Br₂ ба I₂ хоёулаа органик уусгагчид уусдаггүй тул өнгөгүй үлдэнэ",
+            "Br₂ нь ягаан, харин I₂ нь улбар шар өнгөтэй болно",
+            "Br₂ нь улбар шар (тод улбар), харин I₂ нь тод ягаан өнгөтэй болно"
+          ],
+          correct: 3,
+          explain: "Органик давхарга нь усан давхаргаас галогеныг ялгаж тод өнгөөр харуулдаг (Br₂ улбар шар, I₂ ягаан)."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Галогенуудын исэлдүүлэх чадварын хандлагыг нөхнө үү.",
+          segments: [
+            "VII бүлгийн дагуу доошлоход электрон давхраа нэмэгдэж халхлалт өсөх тул гаднаас электрон татах буюу ",
+            { blankId: 0, options: ["ангижруулах", "исэлдүүлэх", "саармагжуулах"], correct: "исэлдүүлэх" },
+            " чадвар ",
+            { blankId: 1, options: ["өснө", "буурна", "хэвээр үлдэнэ"], correct: "буурна" },
+            "."
+          ],
+          explain: "F₂ > Cl₂ > Br₂ > I₂: жижиг атом (F, Cl) гадны электроныг цөм рүүгээ илүү хүчтэй татдаг."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Хлорын атом яагаад урвалд орохдоо хүчтэй ИСЭЛДҮҮЛЭГЧ болдог вэ?",
+          options: [
+            "Гаднаас 1 электрон авч ангижрах замаар тогтвортой Cl⁻ октет үүсгэдэг тул",
+            "Гадаад 7 электроноо бүгдийг нь алдаж Cl⁷⁺ болдог тул",
+            "Усанд уусахдаа устөрөгчийн ионыг шингээж шүлт болгодог тул",
+            "Зөвхөн металлтай биш, инертийн хийтэй электрон хуваалцдаг тул"
+          ],
+          correct: 0,
+          explain: "Cl₂ + 2e⁻ → 2Cl⁻: өөрөө электрон авч ангижраад бусдыг исэлдүүлнэ."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Цэвэр цардуулын уусмалаар аль галогеныг маш мэдрэмтгий таньдаг вэ?",
+          options: [
+            "Хлор (Cl₂) — шар тунадас үүсгэнэ",
+            "Иод (I₂) — хар-хөх өнгө үүсгэнэ",
+            "Бром (Br₂) — улаан өнгө үүсгэнэ",
+            "Фтор (F₂) — ногоон хий ялгаруулна"
+          ],
+          correct: 1,
+          explain: "Иод ба цардуулын урвалаар тод хар-хөх комплекс үүсдэг."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] Астат (At, Z=85) нь VII бүлгийн иодын доор байрладаг. Тасалгааны температурт түүний төлөв ямар байх вэ?",
+          options: [
+            "Өнгөгүй хий",
+            "Тунгалаг шингэн",
+            "Бараан өнгийн хатуу талст",
+            "Шар-ногоон уур"
+          ],
+          correct: 2,
+          explain: "Бүлгийн дагуу доошлоход Ван-дер-Ваальсын хүч өсдөг тул At нь I₂-оос ч өндөр хайлах цэгтэй хатуу бодис байна."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] Яагаад бүх галоген хоёр атомт молекул (F₂, Cl₂, Br₂, I₂) хэлбэрээр оршдог вэ?",
+          options: [
+            "Хоёр атом ионт холбоо үүсгэж хоорондоо таталцдаг учраас",
+            "Металлын чөлөөт электроны үүлээр холбогддог учраас",
+            "Зөвхөн нэг электрон дутуу тул хоёр атом дундаа 1 хос электрон эзэмшин ковалент холбоо үүсгэнэ",
+            "Устөрөгчийн холбоо үүсгэж хоёр атомыг тогтворжуулдаг учраас"
+          ],
+          correct: 2,
+          explain: "7 валентын электронтой хоёр атом тус бүр 1 электроноо дундаа гарган дан ковалент (X–X) холбоо үүсгэнэ."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Халах урвал ба AgNO₃",
+      title: "ГТ II түвшин: Галогены халах урвал ба Мөнгөний нитратаар галид таних",
+      criteria: "СЗ 11.9.4е • СҮД 11.5.2 (ГТ-II): Cl₂, Br₂, I₂-ийн халах урвал ба AgNO₃ + NH₃-аар Cl⁻, Br⁻, I⁻ ялган таних.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Өнгөгүй KBr-ийн уусмал дээр хлорын ус (Cl₂) нэмэхэд ямар өөрчлөлт ажиглагдах вэ?",
+          options: [
+            "Урвал явагдахгүй, уусмал өнгөгүй хэвээр үлдэнэ",
+            "Уусмал улбар-шар/хүрэн өнгөтэй болно, учир нь Cl₂ нь Br⁻-ийг халж Br₂ үүсгэнэ",
+            "Цагаан AgCl тунадас бууж уусмал булингартана",
+            "Тод ягаан иодын уур ялгарч уусмал хар-хөх болно"
+          ],
+          correct: 1,
+          explain: "Cl₂ + 2KBr → 2KCl + Br₂ (Cl₂ нь Br₂-оос хүчтэй исэлдүүлэгч тул бромыг хална)."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Дараах 4 хосын алинд нь ХАЛАХ УРВАЛ ЯВАГДАХГҮЙ вэ?",
+          options: [
+            "Cl₂ + 2KI",
+            "Cl₂ + 2NaBr",
+            "Br₂ + 2KI",
+            "Br₂ + 2NaCl"
+          ],
+          correct: 3,
+          explain: "Br₂ нь Cl₂-оос сул исэлдүүлэгч тул Cl⁻ ионоос электроныг нь булааж чадахгүй!"
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Cl₂ + 2I⁻ → 2Cl⁻ + I₂ ионы урвалд аль нь исэлдэж, аль нь ангижрахыг нөхнө үү.",
+          segments: [
+            "Энэ урвалд Cl₂ нь электрон авч Cl⁻ болж ",
+            { blankId: 0, options: ["исэлдэнэ", "ангижирна", "саармагжина"], correct: "ангижирна" },
+            " (исэлдүүлэгч), харин I⁻ ион электроноо алдаж I₂ болж ",
+            { blankId: 1, options: ["исэлдэнэ", "ангижирна", "тунадасжина"], correct: "исэлдэнэ" },
+            " (ангижруулагч)."
+          ],
+          explain: "Cl (0 → −1) ангижирна; I (−1 → 0) исэлдэнэ."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Усан уусмал дахь Cl⁻, Br⁻, I⁻ галид ионуудыг танихын тулд HNO₃-ээр хүчиллэгжүүлсний дараа ямар урвалж нэмдэг вэ?",
+          options: [
+            "Мөнгөний нитрат (AgNO₃)",
+            "Барийн хлорид (BaCl₂)",
+            "Натрийн гидроксид (NaOH)",
+            "Калийн перманганат (KMnO₄)"
+          ],
+          correct: 0,
+          explain: "СЗ 11.9.4е: Ag⁺(уус) + X⁻(уус) → AgX(хат)↓. HNO₃ нь саад болох CO₃²⁻, OH⁻ ионыг арилгадаг."
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] AgNO₃ нэмэхэд үүсэх тунадасны өнгө ба NH₃-т уусах шинжийг холбоно уу.",
+          pairs: [
+            { left: "AgCl (Cl⁻)", right: "Цагаан тунадас, шингэрүүлсэн NH₃-т амархан уусна" },
+            { left: "AgBr (Br⁻)", right: "Цайвар шар (крем) тунадас, зөвхөн өтгөн NH₃-т уусна" },
+            { left: "AgI (I⁻)", right: "Шар тунадас, өтгөн NH₃-т ч огт уусахгүй" }
+          ],
+          explain: "AgCl, AgBr, AgI-ийн өнгө ойролцоо харагддаг тул аммиакийн уусмалаар заавал баталгаажуулна!"
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] AgCl-ийг аммиакаар уусгах урвалыг нөхнө үү.",
+          segments: [
+            "Цагаан AgCl тунадас дээр шингэрүүлсэн ",
+            { blankId: 0, options: ["HCl", "NH₃", "H₂SO₄"], correct: "NH₃" },
+            " нэмэхэд уусдаг өнгөгүй комплекс ион ",
+            { blankId: 1, options: ["[Ag(NH₃)₂]⁺", "[AgCl₂]⁻", "Ag₂O"], correct: "[Ag(NH₃)₂]⁺" },
+            " үүсч тунадас арилна."
+          ],
+          explain: "AgCl(х) + 2NH₃(уус) → [Ag(NH₃)₂]⁺(уус) + Cl⁻(уус)."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] AgNO₃ нэмэхэд яагаад урьдчилан шингэрүүлсэн HNO₃ (азотын хүчил) нэмж хүчиллэгжүүлдэг вэ?",
+          options: [
+            "Мөнгөний нитратыг хатуу тунадас болгож уусгахгүйн тулд",
+            "Уусмалд байж болох CO₃²⁻ эсвэл OH⁻ ион Ag⁺-тай хуурамч тунадас үүсгэхээс сэргийлж",
+            "Хлорид ионыг исэлдүүлж хлорын хий болгохын тулд",
+            "AgI шар тунадасыг амархан уусгаж цэвэрлэхийн тулд"
+          ],
+          correct: 1,
+          explain: "Хэрэв CO₃²⁻ байвал цагаан Ag₂CO₃ тунадас бууж Cl⁻-той андуурагдана; HNO₃ нь CO₃²⁻-ийг устгана."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Үл мэдэгдэх давс X-ийн уусмалд AgNO₃ нэмэхэд цайвар шар тунадас буув; тэр нь шингэрүүлсэн NH₃-т уусаагүй боловч ӨТГӨН NH₃-т уусав. X ямар галид ионтой вэ?",
+          options: [
+            "Фторид (F⁻)",
+            "Хлорид (Cl⁻)",
+            "Бромид (Br⁻)",
+            "Иодид (I⁻)"
+          ],
+          correct: 2,
+          explain: "Шингэрүүлсэн NH₃-т уусахгүй, өтгөн NH₃-т уусдаг тунадас бол AgBr (Br⁻) юм."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] Яагаад AgF (мөнгөний фторид) нь бусад галидаас ялгаатай нь AgNO₃ нэмэхэд тунадас үүсгэдэггүй вэ?",
+          options: [
+            "AgF нь усанд сайн уусдаг ионт нэгдэл тул тунадас буудаггүй",
+            "Фтор нь мөнгөтэй урвалд ордоггүй инертийн элемент тул",
+            "AgF нь хий төлөвтэй тул тэр дороо агаарт дэгддэг",
+            "Азотын хүчил нь AgF-ийг хайлуулж мөнгөний металл болгодог"
+          ],
+          correct: 0,
+          explain: "AgF усанд сайн уусдаг; харин AgCl, AgBr, AgI усанд уусдаггүй тунадас юм."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Бромын усыг (Br₂) KI-ийн уусмал дээр нэмээд сэгсэрсний дараа циклогексан хийвэл дээд давхарга ямар өнгөтэй харагдах вэ?",
+          options: [
+            "Тод ягаан, учир нь Br₂ нь I⁻-ийг халж I₂ үүсгэсэн",
+            "Шар-ногоон, учир нь хлорын хий ялгарсан",
+            "Өнгөгүй тунгалаг, учир нь ямар ч урвал явагдаагүй",
+            "Хар-хөх, учир нь бромын ион цардуултай нэгдсэн"
+          ],
+          correct: 0,
+          explain: "Br₂ + 2I⁻ → 2Br⁻ + I₂. Үүссэн I₂ нь циклогександ уусаж ягаан өнгө өгнө."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Иодын уусмал (I₂)-ыг NaCl-ийн уусмал дээр нэмэхэд яагаад хлор ялгарахгүй вэ?",
+          options: [
+            "Натрийн ион нь иодын молекулыг задалж устгадаг тул",
+            "Хлорын ион усанд уусдаггүй тул урвалд орохгүй",
+            "Иод нь зөвхөн 500°C-д шингэн төлөвт оршдог тул",
+            "I₂ нь Cl₂-оос сул исэлдүүлэгч тул Cl⁻ ионоос электрон авч чадахгүй"
+          ],
+          correct: 3,
+          explain: "Халах урвал зөвхөн дээд галоген доод галидыг халах чиглэлд явагдана."
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] Br₂ + 2KI → 2KBr + I₂ урвалын хураангуй ионы тэгшитгэл аль нь вэ?",
+          options: [
+            "Br₂ + 2K⁺ → 2KBr",
+            "2Br⁻ + I₂ → Br₂ + 2I⁻",
+            "Br₂ + 2I⁻ → 2Br⁻ + I₂",
+            "Br₂ + 2I⁻ + 2K⁺ → 2KBr + I₂"
+          ],
+          correct: 2,
+          explain: "K⁺ нь үзэгч ион тул хасагдаж, цэвэр ионы тэгшитгэл Br₂ + 2I⁻ → 2Br⁻ + I₂ үлдэнэ."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Ангижруулах ба Диспропорци",
+      title: "ГТ III түвшин: Галид ионы ангижруулах чадвар (H₂SO₄) ба Хлорын диспропорци",
+      criteria: "СҮД 11.5.2, 11.5.3 (ГТ-III): Өтгөн H₂SO₄-тэй галид ионуудын урвал болон Cl₂ + NaOH диспропорцийн урвалыг тайлбарлах.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Галид ионуудын (Cl⁻, Br⁻, I⁻) АНГИЖРУУЛАХ чадвар бүлгийн дагуу хэрхэн өөрчлөгдөх вэ?",
+          options: [
+            "I⁻ > Br⁻ > Cl⁻ буюу доошлох тусам өснө, учир нь том ионоос гадаад электроныг алдахад хялбар",
+            "Cl⁻ > Br⁻ > I⁻ буюу хлорид ион хамгийн хүчтэй ангижруулагч",
+            "Бүх галид ион ижил −1 цэнэгтэй тул ангижруулах чадвар яг тэнцүү",
+            "Зөвхөн F⁻ ион хамгийн хүчтэй ангижруулагч болж чадна"
+          ],
+          correct: 0,
+          explain: "I⁻ ионы радиус хамгийн том тул гадаад электрон цөмөөс хол, тиймээс электроноо амархан өгдөг (ангижруулдаг)."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Хуурай NaCl дээр өтгөн H₂SO₄ нэмэхэд ямар хий ялгарах вэ?",
+          options: [
+            "Шар-ногоон Cl₂ хий ба SO₂ хий ялгарна",
+            "Цагаан манан үүсгэх HCl хий ялгарна (Cl⁻ нь H₂SO₄-ийг ангижруулж чадахгүй)",
+            "Өмхий өндөгний үнэртэй H₂S хий ялгарна",
+            "Ямар ч хий ялгарахгүй, зөвхөн усанд уусна"
+          ],
+          correct: 1,
+          explain: "NaCl + H₂SO₄ → NaHSO₄ + HCl↑. Cl⁻ сул ангижруулагч тул хүхрийг (+6) ангижруулахгүй."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Хуурай KBr ба KI дээр өтгөн H₂SO₄ нэмэхэд гарах үр дүнг нөхнө үү.",
+          segments: [
+            "Br⁻ нь H₂SO₄-ийг ",
+            { blankId: 0, options: ["Cl₂", "SO₂ хий (+4)", "NH₃"], correct: "SO₂ хий (+4)" },
+            " болтол ангижруулж улаан-хүрэн Br₂ уур гаргадаг бол хамгийн хүчтэй ангижруулагч I⁻ нь хүхрийг ",
+            { blankId: 1, options: ["H₂S (−2, өмхий өндөгний үнэр)", "SO₃ (+6)", "N₂"], correct: "H₂S (−2, өмхий өндөгний үнэр)" },
+            " болтол ангижруулна."
+          ],
+          explain: "S(+6) → SO₂(+4) Br⁻-оор; S(+6) → H₂S(−2) хүчтэй I⁻-оор ангижирна!"
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Хүйтэн (15°C) NaOH-ийн уусмал дундуур Cl₂ хий нэвтрүүлэхэд ямар бүтээгдэхүүн үүсэх вэ?",
+          options: [
+            "NaCl + NaClO₃ + H₂O",
+            "Зөвхөн NaCl + H₂↑",
+            "NaClO₄ + H₂O",
+            "NaCl + NaClO + H₂O (цайруулагчийн найрлага)"
+          ],
+          correct: 3,
+          explain: "2NaOH + Cl₂ → NaCl + NaClO + H₂O. Cl-ийн исэлдэхүйн хэм 0-ээс −1 ба +1 болж диспропорцид орно."
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Өтгөн H₂SO₄ + галид давсны урвалаар үүсэх хүхрийн бүтээгдэхүүнийг холбоно уу.",
+          pairs: [
+            { left: "NaCl + өтгөн H₂SO₄", right: "Исэлдэх-ангижрахгүй: зөвхөн HCl↑ ба NaHSO₄" },
+            { left: "KBr + өтгөн H₂SO₄", right: "SO₂ хий (+4) ба улаан-хүрэн Br₂ уур" },
+            { left: "KI + өтгөн H₂SO₄", right: "H₂S (−2 хий), ягаан I₂ уур ба шар S тунадас" }
+          ],
+          explain: "Ангижруулах чадвар Cl⁻ < Br⁻ < I⁻ өсөх тусам S(+6) улам гүн ангижирна (+6 → +4 → 0 → −2)."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Халуун (70°C) өтгөн NaOH + Cl₂ урвалаар 3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O үүсдэг. NaClO₃ дахь хлорын исэлдэхүйн хэм хэд вэ?",
+          options: [
+            "+5",
+            "+1",
+            "+3",
+            "+7"
+          ],
+          correct: 0,
+          explain: "Na(+1) + Cl(x) + 3(−2) = 0 → x = +5 (хлорат ион ClO₃⁻)."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Яагаад Cl₂ + H₂O ⇌ HCl + HClO урвалыг 'диспропорцийн (өөрөө исэлдэх-ангижрах)' урвал гэдэг вэ?",
+          options: [
+            "Хүчилтөрөгчийн атом −2-оос 0 болж исэлддэг учраас",
+            "Нэг ижил Cl₂-ийн молекул зэрэг −1 (HCl) болж ангижран, +1 (HClO) болж исэлддэг тул",
+            "Устөрөгчийн атом +1-ээс 0 болж ангижирдаг учраас",
+            "Энэ урвалд ямар ч электрон шилжилт явагддаггүй учраас"
+          ],
+          correct: 1,
+          explain: "Нэг элемент нэгэн зэрэг исэлдэж, ангижрах урвалыг диспропорци гэнэ."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] NaClO (натрийн гипохлорит) нь ахуйд ямар зориулалтаар өргөн хэрэглэгддэг вэ?",
+          options: [
+            "Ундны ус ба шалны ариутгал, цайруулагч (хлорамин/белизна)",
+            "Ходоодны хүчил саармагжуулах эм бэлдмэл",
+            "Барилгын цемент ба гипс зуурах үндсэн түүхий эд",
+            "Автомашины яндан дахь каталитик хувиргагч"
+          ],
+          correct: 0,
+          explain: "HClO ба ClO⁻ ион нь хүчтэй исэлдүүлэгч тул бактери устгах, цайруулахад ашиглагддаг."
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Ундны усыг хлороор ариутгахад явагдах урвалыг нөхнө үү.",
+          segments: [
+            "Cl₂ + H₂O ⇌ HCl + ",
+            { blankId: 0, options: ["HClO", "NaClO", "HClO₄"], correct: "HClO" },
+            " урвалаар үүсэх хлорноватистын хүчил нь бактерийг устгах гол ",
+            { blankId: 1, options: ["исэлдүүлэгч", "ангижруулагч", "суурь"], correct: "исэлдүүлэгч" },
+            " бодис юм."
+          ],
+          explain: "СЗ 11.9.4и: HClO (хүчилтөрөгчтэй +1 хлор) бичил биетний эсийн ханыг исэлдүүлэн устгана."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] Усан санг хлороор цэвэрлэхэд яагаад нарны хурц гэрэлтэй үед хлорын хэмжээ хурдан багасдаг вэ?",
+          options: [
+            "Нарны гэрэл Cl₂-ийг хатуу NaCl болгон тунадасжуулдаг тул",
+            "Нарны гэрэл усыг хөлдөөж хлорыг ууршуулдаг тул",
+            "2HClO(уус) → 2HCl(уус) + O₂↑ урвалаар HClO нарны гэрэлд задардаг тул",
+            "Ус ба хлор урвалдаж устөрөгчийн хий үүсгэдэг тул"
+          ],
+          correct: 2,
+          explain: "HClO нь UV гэрлийн нөлөөгөөр задарч хүчилтөрөгч ялгаруулдаг тул гадаа усан санд тогтворжуулагч нэмдэг."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] 2I⁻ + H₂SO₄ + 2H⁺ → I₂ + SO₂ + 2H₂O урвалд хүхрийн исэлдэхүйн хэм хэрхэн өөрчлөгдсөн бэ?",
+          options: [
+            "+4-өөс +6 болж исэлдсэн",
+            "+6-аас −2 болж ангижирсан",
+            "0-ээс +4 болж исэлдсэн",
+            "+6-аас +4 болж ангижирсан"
+          ],
+          correct: 3,
+          explain: "H₂SO₄-д S нь +6, харин SO₂-д S нь +4 тул 2 электрон авч ангижирсан."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] Хуруу шил дотор өтгөн H₂SO₄-тэй урвалдахад ЯГААН УУР БА ӨМХИЙ ӨНДӨГНИЙ ҮНЭР гарсан бол аль давс байсан бэ?",
+          options: [
+            "NaCl",
+            "KI",
+            "KBr",
+            "NaF"
+          ],
+          correct: 1,
+          explain: "Ягаан уур = I₂, өмхий өндөгний үнэр = H₂S → зөвхөн иодид (KI) үүсгэнэ."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Үйлдвэрлэл ба Экологи",
+      title: "ГТ IV түвшин: Хлор-шүлтийн үйлдвэрлэл (Диафрагм), Экологи ба Тооцоо",
+      criteria: "СЗ 11.9.4ж, 11.9.4и, 11.9.4к • СҮД 11.5.2 (ГТ-IV): Диафрагмын электролиз, экологийн нөлөө ба стехиометрийн тооцоолол.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Далайн ус буюу ханасан NaCl уусмалыг диафрагм эсэд электролиз хийхэд анод (+) ба катод (−) дээр юу үүсдэг вэ?",
+          options: [
+            "Анод дээр: Na металл; Катод дээр: O₂ хий ба HCl",
+            "Анод дээр: Cl₂ хий; Катод дээр: H₂ хий ба уусмалд NaOH",
+            "Анод дээр: H₂ хий; Катод дээр: Cl₂ хий ба NaClO₃",
+            "Анод ба катод дээр зөвхөн хүчилтөрөгч ба устөрөгч ялгарна"
+          ],
+          correct: 1,
+          explain: "СЗ 11.9.4ж: 2NaCl + 2H₂O → Cl₂↑(анод) + H₂↑(катод) + 2NaOH(уусмал)."
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Диафрагм эс дэх хагас нэвтрүүлэгч хаалтын (диафрагмын) үүргийг нөхнө үү.",
+          segments: [
+            "Диафрагм нь анод дээр үүссэн ",
+            { blankId: 0, options: ["H₂", "Cl₂", "O₂"], correct: "Cl₂" },
+            " хий ба катод талын NaOH уусмал холилдож ",
+            { blankId: 1, options: ["NaClO (цайруулагч)", "HCl", "Na₂CO₃"], correct: "NaClO (цайруулагч)" },
+            " үүсэхээс сэргийлнэ."
+          ],
+          explain: "Хэрэв Cl₂ ба NaOH холилдвол цэвэр Cl₂ ба NaOH биш харин NaClO үүсчихнэ."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] Ундны усыг хлороор ариутгахын ач тус ба болзошгүй эрсдэлийн зөв хослол аль нь вэ?",
+          options: [
+            "Ач тус: халдварт өвчин (холер, хижиг) устгана; Эрсдэл: Cl₂ хортой хий ба органик бодистой хорт тригалометан (CHCl₃) үүсгэж болзошгүй",
+            "Ач тус: усыг амтлаг болгоно; Эрсдэл: усыг буцалгах цэгийг 50°C болгоно",
+            "Ач тус: усыг зөөлрүүлнэ; Эрсдэл: усны рН-ийг 14 болгон өсгөнө",
+            "Хлор нь ямар ч ач тусгүй бөгөөд зөвхөн усыг бохирдуулагч бодис юм"
+          ],
+          correct: 0,
+          explain: "СЗ 11.9.4и, 11.9.4к: Хлоржуулалт нь олон сая хүний амийг аварсан ч тун хэмжээг нарийн барих шаардлагатай."
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] Хлорфторнүүрстөрөгчид (CFC / фреон, жишээ нь CF₂Cl₂) яагаад стратосферийн озоны (O₃) давхаргыг гэмтээдэг вэ?",
+          options: [
+            "Озонтой хүчил-суурийн урвалд орж давс үүсгэдэг тул",
+            "Дэлхийн гадаргуу дээр бороотой хамт бууж модыг хатаадаг тул",
+            "Нарны UV цацрагаар C–F холбоо тасарч, F⁻ ион озоныг шингээдэг тул",
+            "UV цацрагаар C–Cl холбоо тасарч чөлөөт Cl• радикал үүсэн O₃-ийг катализатор мэт задалдаг тул"
+          ],
+          correct: 3,
+          explain: "Cl• + O₃ → ClO• + O₂ ба ClO• + O• → Cl• + O₂ (ганц Cl• радикал олон мянган O₃-ийг задална!)."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Галоген ба тэдгээрийн нэгдлийн үйлдвэрлэл, хэрэглээг холбоно уу.",
+          pairs: [
+            { left: "PVC (Поливинилхлорид)", right: "Хлор агуулсан хуванцар (хоолой, цонхны хүрээ)" },
+            { left: "NaF / SnF₂", right: "Шүдний оо ба усанд шүд цоорохоос хамгаалах нэмэлт" },
+            { left: "AgBr", right: "Гэрэл мэдрэмтгий уламжлалт гэрэл зургийн хальс" }
+          ],
+          explain: "СЗ 11.9.4к: Галогены нэгдлүүд анагаах ухаан, барилга, полимерт өргөн хэрэглэгддэг."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] 200 см³ 0.50 моль/дм³ KBr-ийн уусмалаас бромыг бүрэн халахын тулд хэдэн моль Cl₂ хий шаардагдах вэ? (Cl₂ + 2KBr → 2KCl + Br₂)",
+          options: [
+            "0.10 моль Cl₂, учир нь n(KBr) = 0.20 × 0.50 = 0.10 моль",
+            "0.050 моль Cl₂, учир нь n(KBr) = 0.10 моль ба n(Cl₂) = ½·n(KBr)",
+            "0.20 моль Cl₂, учир нь 1 моль KBr-д 2 моль Cl₂ шаардагдана",
+            "0.50 моль Cl₂, учир нь концентраци нь 0.50 моль/дм³ байна"
+          ],
+          correct: 1,
+          explain: "n(KBr) = 0.200 × 0.50 = 0.10 моль. Тэгшитгэлээр 1 : 2 харьцаатай тул n(Cl₂) = 0.10 / 2 = 0.050 моль."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] Бамбай булчирхайн даавар (тироксин) нийлэгжилтэд ямар галоген зайлшгүй шаардлагатай тул хоолны давсыг түүгээр баяжуулдаг вэ?",
+          options: [
+            "Фтор (F)",
+            "Хлор (Cl)",
+            "Иод (I)",
+            "Бром (Br)"
+          ],
+          correct: 2,
+          explain: "Иодын дутагдал бамбайн томрол (зоб) үүсгэдэг тул иоджуулсан давс (KI / KIO₃) хэрэглэдэг."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Устөрөгчийн галидуудын (HCl, HBr, HI) усан уусмалын хүчлийн хүчийг нөхнө үү.",
+          segments: [
+            "HF нь сул хүчил боловч HCl, HBr, HI нь усанд бүрэн диссоциацлагддаг ",
+            { blankId: 0, options: ["сул хүчил", "хүчтэй хүчил", "шүлт"], correct: "хүчтэй хүчил" },
+            " бөгөөд H–X холбоо сулрах тул хүчлийн хүч ",
+            { blankId: 1, options: ["HF < HCl < HBr < HI", "HI < HBr < HCl < HF", "бүгд тэнцүү"], correct: "HF < HCl < HBr < HI" },
+            " дарааллаар өснө."
+          ],
+          explain: "H–I холбоо хамгийн сул тул H⁺ протоноо усанд хамгийн амархан өгнө."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Үл мэдэгдэх X галогены уусмал нь KBr-аас Br₂-ыг халж чадаагүй боловч KI-аас I₂-ыг халж чадав. Хэрэв X нь галоген биш, харин шинэ элемент байсан бол үелэх хүснэгтийн хаана байрлах вэ?",
+          options: [
+            "F₂ ба Cl₂-ийн хооронд",
+            "Cl₂ ба Br₂-ийн хооронд",
+            "I₂-ын доор (At орчимд)",
+            "Br₂ ба I₂-ийн хооронд"
+          ],
+          correct: 3,
+          explain: "Исэлдүүлэх чадвар Br₂ > X > I₂ байгаа тул Br ба I-ийн дунд байна."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] 0.020 моль AgNO₃-ийг илүүдэл NaCl-тай урвалдуулахад хэдэн грамм AgCl (M = 143.5 г/моль) цагаан тунадас буух вэ?",
+          options: [
+            "2.87 г AgCl, учир нь m = 0.020 × 143.5 = 2.87 г",
+            "1.435 г AgCl, учир нь n(AgCl) = 0.010 моль",
+            "5.74 г AgCl, учир нь коэффициентийн харьцаа 1 : 2",
+            "0.287 г AgCl, учир нь 143.5-ийг 500-д хуваана"
+          ],
+          correct: 0,
+          explain: "Ag⁺ + Cl⁻ → AgCl↓ (1 : 1) тул m = 0.020 × 143.5 = 2.87 г."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Далайн уснаас бромыг (Br⁻) гарган авахад яагаад хлорын хий (Cl₂) үлээлгэдэг вэ?",
+          options: [
+            "Хлор нь бромын атомыг ангижруулж хатуу NaBr болгодог тул",
+            "Хлор нь бромноос хүчтэй исэлдүүлэгч тул Br⁻ ионоос электроныг нь авч Br₂ болгон ялгадаг тул",
+            "Хлор нь далайн ус дахь NaCl давсыг ууршуулан цэвэрлэдэг тул",
+            "Хлор ба бром хоорондоо нэгдэж BrCl шингэн түлш үүсгэдэг тул"
+          ],
+          correct: 1,
+          explain: "Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂: үйлдвэрт далайн уснаас бром гарган авах үндсэн арга."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] VII бүлгийн элементүүдийн (F → I) нэгдсэн зүй тогтол аль нь вэ?",
+          options: [
+            "Доошлох тусам буцлах цэг буурч, исэлдүүлэх чадвар өснө, галид ионы ангижруулах чадвар буурна",
+            "Бүх галоген усанд уусаж pH = 14 хүчтэй шүлт үүсгэдэг металлууд юм",
+            "Доошлох тусам буцлах цэг өснө, исэлдүүлэх чадвар ↓ (Cl₂ > Br₂ > I₂), харин галидын ангижруулах чадвар ↑ (I⁻ > Br⁻ > Cl⁻)",
+            "AgNO₃-аар галидуудыг ялгаж таних боломжгүй, учир нь бүгд ижил уусдаг"
+          ],
+          correct: 2,
+          explain: "Энэ нь СҮД 11.5.2-ийн VII бүлгийн бүрэн дүгнэлт юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Br₂ тасалгааны температурт ямар өнгө, төлөвтэй вэ?", options: ["Улаан-хүрэн шингэн", "Шар-ногоон хий", "Хар-саарал талст"], correct: 0, explain: "Cl₂ хий, Br₂ шингэн, I₂ хатуу." },
+      { type: "mcq", text: "Нөхөх 2: Галогенуудын буцлах цэг F₂→I₂ яагаад өсдөг вэ?", options: ["Ионт холбоо үүсэх тул", "Ван-дер-Ваальсын хүч өсдөг тул", "Металл шинж өсөх тул"], correct: 1, explain: "Электроны тоо олшрох тусам сарнилын хүч ихсэнэ." },
+      { type: "mcq", text: "Нөхөх 3: Циклогександ I₂ ямар өнгөтэй уусах вэ?", options: ["Шар-ногоон", "Улбар шар", "Ягаан"], correct: 2, explain: "Органик давхаргад Br₂ улбар, I₂ ягаан байна." },
+      { type: "mcq", text: "Нөхөх 4: Исэлдүүлэх чадвараар Cl₂ ба I₂-ийн аль нь хүчтэй вэ?", options: ["Cl₂", "I₂", "Яг тэнцүү"], correct: 0, explain: "Бүлгийн дээд тал нь илүү хүчтэй исэлдүүлэгч." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Cl₂ + 2KBr урвал явагдах уу?", options: ["Үгүй", "Тийм, 2KCl + Br₂ үүснэ", "Тийм, AgCl тунадас бууна"], correct: 1, explain: "Cl₂ нь Br₂-оос хүчтэй тул хална." },
+      { type: "mcq", text: "Нөхөх 2: Галид ионыг ямар урвалжаар таньдаг вэ?", options: ["BaCl₂", "NaOH", "AgNO₃ (+ HNO₃)"], correct: 2, explain: "Ag⁺ + X⁻ → AgX↓." },
+      { type: "mcq", text: "Нөхөх 3: Аль тунадас шингэрүүлсэн NH₃-т амархан уусах вэ?", options: ["AgCl (цагаан)", "AgI (шар)", "Аль нь ч биш"], correct: 0, explain: "AgCl шингэн NH₃-т, AgBr өтгөн NH₃-т уусна, AgI уусахгүй." },
+      { type: "mcq", text: "Нөхөх 4: Br₂ + NaCl урвал явагдах уу?", options: ["Тийм", "Үгүй, Br₂ нь Cl₂-оос сул", "Тэсрэлт болно"], correct: 1, explain: "Доод галоген дээд галидыг халж чадахгүй." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Cl⁻, Br⁻, I⁻-аас аль нь хамгийн хүчтэй ангижруулагч вэ?", options: ["I⁻ (иодид)", "Cl⁻ (хлорид)", "F⁻ (фторид)"], correct: 0, explain: "Том I⁻ ион электроноо хамгийн амархан өгнө." },
+      { type: "mcq", text: "Нөхөх 2: NaCl + өтгөн H₂SO₄ урвалаар ямар хий гарах вэ?", options: ["Cl₂", "HCl (цагаан утаа)", "H₂S"], correct: 1, explain: "Cl⁻ нь хүхрийн хүчлийг ангижруулахгүй." },
+      { type: "mcq", text: "Нөхөх 3: KI + өтгөн H₂SO₄ урвалаар өмхий өндөгний үнэртэй ямар хий үүсэх вэ?", options: ["SO₂", "CO₂", "H₂S"], correct: 2, explain: "I⁻ нь S(+6)-ийг S(−2) H₂S болтол ангижруулна." },
+      { type: "mcq", text: "Нөхөх 4: Хүйтэн NaOH + Cl₂ урвалаар ямар цайруулагч бодис үүсэх вэ?", options: ["NaClO", "NaClO₃", "HClO₄"], correct: 0, explain: "2NaOH + Cl₂ → NaCl + NaClO + H₂O." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: NaCl уусмалын диафрагм электролизоор ямар хийнүүд үүсэх вэ?", options: ["O₂ ба CO₂", "Cl₂ ба H₂ (мөн NaOH)", "N₂ ба NH₃"], correct: 1, explain: "Анод дээр Cl₂, катод дээр H₂ + NaOH." },
+      { type: "mcq", text: "Нөхөх 2: Ундны усанд хлор нэмэхэд үүсдэг бактери устгагч хүчил аль нь вэ?", options: ["H₂SO₄", "HNO₃", "HClO"], correct: 2, explain: "Cl₂ + H₂O ⇌ HCl + HClO." },
+      { type: "mcq", text: "Нөхөх 3: Озоны давхаргыг задалдаг фреоны гол радикал юу вэ?", options: ["Cl• радикал", "Na⁺ ион", "OH⁻ ион"], correct: 0, explain: "UV гэрлээр C–Cl холбоо тасарч Cl• үүснэ." },
+      { type: "mcq", text: "Нөхөх 4: Бамбай булчирхайн эрүүл мэндэд давсанд ямар элемент нэмдэг вэ?", options: ["Бром", "Иод", "Хлор"], correct: 1, explain: "Иоджуулсан давс зоб өвчнөөс хамгаална." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-7-buleg-galogen.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_halogens_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: ГАЛОГЕНУУДЫН ХАЛАХ УРВАЛ
+  let lab1Hal = "Cl2", lab1Salt = "KBr";
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1Hal(h) {
+    lab1Hal = h;
+    const st = {
+      Cl2: ["border-lime-700 bg-lime-600 text-white", "border-lime-400 bg-lime-50 text-lime-950 hover:bg-lime-100"],
+      Br2: ["border-orange-700 bg-orange-600 text-white", "border-orange-400 bg-orange-50 text-orange-950 hover:bg-orange-100"],
+      I2: ["border-purple-700 bg-purple-600 text-white", "border-purple-400 bg-purple-50 text-purple-950 hover:bg-purple-100"]
+    };
+    ["Cl2", "Br2", "I2"].forEach(k => {
+      const b = document.getElementById(`l1h-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === h ? st[k][0] : st[k][1]}`;
+    });
+    drawLab1();
+  }
+
+  function setLab1Salt(s) {
+    lab1Salt = s;
+    ["NaCl", "KBr", "KI"].forEach(k => {
+      const b = document.getElementById(`l1s-${k}`);
+      if (b) b.className = `px-3 py-1 rounded-lg text-xs font-extrabold border transition ${k === s ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200"}`;
+    });
+    drawLab1();
+  }
+
+  function resetLab1() { setLab1Hal("Cl2"); setLab1Salt("KBr"); }
+
+  function drawLab1() {
+    const rankHal = { Cl2: 3, Br2: 2, I2: 1 };
+    const rankSalt = { NaCl: 3, KBr: 2, KI: 1 };
+    const displaced = rankHal[lab1Hal] > rankSalt[lab1Salt];
+    const activeHal = displaced ? (lab1Salt === "KBr" ? "Br2" : "I2") : lab1Hal;
+
+    const aqCol = { Cl2: "rgba(190,242,100,0.28)", Br2: "rgba(251,146,60,0.45)", I2: "rgba(180,83,9,0.50)" }[activeHal];
+    const orgCol = { Cl2: "rgba(226,232,240,0.18)", Br2: "rgba(249,115,22,0.85)", I2: "rgba(192,38,211,0.88)" }[activeHal];
+    const orgName = { Cl2: "Бараг өнгөгүй (цайвар ногоон)", Br2: "Тод улбар шар (Br₂)", I2: "Тод ягаан (I₂)" }[activeHal];
+
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    // Test tube
+    l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2.5;
+    l1Ctx.beginPath(); l1Ctx.moveTo(80, 32); l1Ctx.lineTo(80, 195); l1Ctx.arc(125, 195, 45, Math.PI, 0, true); l1Ctx.lineTo(170, 32); l1Ctx.stroke();
+
+    // Aqueous layer (bottom)
+    l1Ctx.fillStyle = aqCol;
+    l1Ctx.fillRect(82, 118, 86, 82);
+    // Organic layer (top)
+    l1Ctx.fillStyle = orgCol;
+    l1Ctx.fillRect(82, 68, 86, 50);
+
+    l1Ctx.strokeStyle = "#cbd5e1"; l1Ctx.lineWidth = 1;
+    l1Ctx.beginPath(); l1Ctx.moveTo(82, 118); l1Ctx.lineTo(168, 118); l1Ctx.stroke();
+
+    l1Ctx.fillStyle = "#f8fafc"; l1Ctx.font = "bold 11px Inter";
+    l1Ctx.fillText("Циклогексан", 185, 95);
+    l1Ctx.fillStyle = "#fde047"; l1Ctx.fillText(orgName, 185, 112);
+    l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.fillText("Усан давхарга", 185, 158);
+    l1Ctx.fillStyle = displaced ? "#34d399" : "#94a3b8";
+    l1Ctx.fillText(displaced ? "✅ Халах урвал явагдлаа!" : "⏸️ Урвал явагдсангүй", 185, 188);
+
+    const eqMap = {
+      "Cl2_KBr": "Cl₂(уус) + 2Br⁻(уус) → 2Cl⁻(уус) + Br₂(уус)",
+      "Cl2_KI": "Cl₂(уус) + 2I⁻(уус) → 2Cl⁻(уус) + I₂(уус)",
+      "Br2_KI": "Br₂(уус) + 2I⁻(уус) → 2Br⁻(уус) + I₂(уус)"
+    };
+    const key = `${lab1Hal}_${lab1Salt}`;
+    document.getElementById("l1-result-box").innerHTML = displaced
+      ? `<div class="font-extrabold text-emerald-900 text-sm">✅ Халах урвал амжилттай явагдлаа!</div>
+         <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-emerald-200 font-bold text-slate-900">${eqMap[key]}</div>
+         <p class="text-slate-700"><b>Тайлбар:</b> ${lab1Hal} нь илүү хүчтэй исэлдүүлэгч тул ${lab1Salt}-аас ${activeHal}-ыг халж, циклогексаны дээд давхарга <b>${orgName}</b> өнгөтэй боллоо.</p>`
+      : `<div class="font-extrabold text-slate-900 text-sm">⏸️ Халах урвал явагдахгүй</div>
+         <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-slate-200 font-bold text-slate-600">${lab1Hal} + ${lab1Salt} → Урвалгүй</div>
+         <p class="text-slate-700"><b>Тайлбар:</b> ${lab1Hal} нь ${lab1Salt} дахь галид ионыг халах хангалттай хүчтэй исэлдүүлэгч биш (уусмалд зөвхөн нэмсэн ${lab1Hal}-ын өнгө харагдана).</p>`;
+  }
+
+  // LAB 2: ГАЛИД ИОН ТАНИХ (AgNO3 + NH3) БА ӨТГӨН H2SO4
+  let lab2Ion = "Cl", lab2Test = "agno3";
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  function setLab2Ion(ion) {
+    lab2Ion = ion;
+    ["Cl", "Br", "I"].forEach(k => {
+      const b = document.getElementById(`l2i-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === ion ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-200"}`;
+    });
+    drawLab2();
+  }
+
+  function setLab2Test(t) {
+    lab2Test = t;
+    ["agno3", "nh3dil", "nh3conc", "h2so4"].forEach(k => {
+      const b = document.getElementById(`l2t-${k}`);
+      if (b) {
+        if (k === "h2so4") b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === t ? "border-rose-700 bg-rose-600 text-white" : "border-rose-300 bg-rose-50 text-rose-950 hover:bg-rose-100"}`;
+        else b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === t ? "border-indigo-700 bg-indigo-600 text-white" : "border-indigo-300 bg-indigo-50 text-indigo-950 hover:bg-indigo-100"}`;
+      }
+    });
+    drawLab2();
+  }
+
+  function drawLab2() {
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    // Test tube
+    l2Ctx.strokeStyle = "#94a3b8"; l2Ctx.lineWidth = 2.5;
+    l2Ctx.beginPath(); l2Ctx.moveTo(70, 35); l2Ctx.lineTo(70, 175); l2Ctx.arc(110, 175, 40, Math.PI, 0, true); l2Ctx.lineTo(150, 35); l2Ctx.stroke();
+
+    let title = "", eq = "", desc = "", pptCol = null, gasCol = null, gasLbl = "";
+
+    if (lab2Test === "agno3") {
+      pptCol = { Cl: "#f8fafc", Br: "#fef08a", I: "#facc15" }[lab2Ion];
+      const names = { Cl: "Цагаан AgCl тунадас", Br: "Цайвар шар (крем) AgBr тунадас", I: "Шар AgI тунадас" };
+      title = names[lab2Ion];
+      eq = `Ag⁺(уус) + ${lab2Ion}⁻(уус) → Ag${lab2Ion}(хат)↓`;
+      desc = "HNO₃-ээр хүчиллэгжүүлсний дараа AgNO₃ нэмэхэд усанд уусдаггүй мөнгөний галид тунадас бууна.";
+    } else if (lab2Test === "nh3dil") {
+      if (lab2Ion === "Cl") {
+        title = "✅ AgCl тунадас бүрэн ууслаа!";
+        eq = "AgCl(х) + 2NH₃(шингэн) → [Ag(NH₃)₂]⁺ + Cl⁻";
+        desc = "Зөвхөн AgCl тунадас шингэрүүлсэн аммиакийн уусмалд уусч өнгөгүй болно.";
+      } else {
+        pptCol = lab2Ion === "Br" ? "#fef08a" : "#facc15";
+        title = `⏸️ Ag${lab2Ion} шингэн NH₃-т уусахгүй`;
+        eq = `Ag${lab2Ion}(х) + NH₃(шингэн) → Өөрчлөгдөхгүй`;
+        desc = "AgBr ба AgI нь шингэрүүлсэн аммиакт уусахгүй хэвээр үлдэнэ.";
+      }
+    } else if (lab2Test === "nh3conc") {
+      if (lab2Ion === "Cl" || lab2Ion === "Br") {
+        title = `✅ Ag${lab2Ion} өтгөн NH₃-т ууслаа!`;
+        eq = `Ag${lab2Ion}(х) + 2NH₃(өтгөн) → [Ag(NH₃)₂]⁺ + ${lab2Ion}⁻`;
+        desc = lab2Ion === "Br" ? "AgBr нь шингэн NH₃-т уусаагүй ч өтгөн NH₃-т уусдагаараа AgI-аас ялгарна." : "AgCl өтгөн NH₃-т мөн амархан уусна.";
+      } else {
+        pptCol = "#facc15";
+        title = "❌ AgI өтгөн NH₃-т ч уусахгүй!";
+        eq = "AgI(х) + NH₃(өтгөн) → Уусахгүй";
+        desc = "Шар AgI тунадас нь аммиакийн аль ч концентрацид уусдаггүй цорын ганц галид тунадас юм.";
+      }
+    } else {
+      if (lab2Ion === "Cl") {
+        gasCol = "#e2e8f0"; gasLbl = "HCl хий (цагаан утаа)";
+        title = "Зөвхөн HCl хий ялгарна (И/А биш)";
+        eq = "NaCl + H₂SO₄(өтгөн) → NaHSO₄ + HCl↑";
+        desc = "Cl⁻ нь сул ангижруулагч тул H₂SO₄-ийг ангижруулж чадахгүй.";
+      } else if (lab2Ion === "Br") {
+        gasCol = "#fb923c"; gasLbl = "Br₂ уур + SO₂ хий";
+        title = "Улаан-хүрэн Br₂ уур + SO₂ ялгарна";
+        eq = "2HBr + H₂SO₄ → Br₂↑ + SO₂↑ + 2H₂O";
+        desc = "Br⁻ нь H₂SO₄-ийг S(+6)-аас S(+4) SO₂ болтол ангижруулна.";
+      } else {
+        gasCol = "#d946ef"; gasLbl = "Ягаан I₂ + H₂S (өмхий)";
+        title = "Ягаан I₂ уур + H₂S хий ялгарна";
+        eq = "8HI + H₂SO₄ → 4I₂↑ + H₂S↑ + 4H₂O";
+        desc = "Хамгийн хүчтэй ангижруулагч I⁻ нь хүхрийг S(−2) H₂S (өмхий өндөгний үнэр) болтол гүн ангижруулна!";
+      }
+    }
+
+    l2Ctx.fillStyle = "rgba(56,189,248,0.18)";
+    l2Ctx.fillRect(72, 95, 76, 85);
+    if (pptCol) {
+      l2Ctx.fillStyle = pptCol;
+      l2Ctx.beginPath(); l2Ctx.arc(110, 175, 36, 0, Math.PI, false); l2Ctx.fill();
+      l2Ctx.fillRect(74, 162, 72, 15);
+    }
+    if (gasCol) {
+      l2Ctx.fillStyle = gasCol; l2Ctx.globalAlpha = 0.65;
+      [50, 70, 90].forEach((gy, idx) => { l2Ctx.beginPath(); l2Ctx.arc(98 + idx * 12, gy, 10 + idx * 2, 0, Math.PI * 2); l2Ctx.fill(); });
+      l2Ctx.globalAlpha = 1;
+      l2Ctx.fillStyle = "#fde047"; l2Ctx.font = "bold 11px Inter"; l2Ctx.fillText(gasLbl, 175, 65);
+    }
+    l2Ctx.fillStyle = "#e2e8f0"; l2Ctx.font = "bold 12px Inter";
+    l2Ctx.fillText(title, 175, 118);
+
+    document.getElementById("l2-detail-box").innerHTML = `
+      <div class="font-extrabold text-indigo-950 text-sm">${title}</div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-indigo-200 font-bold text-slate-900">${eq}</div>
+      <p class="text-slate-700">${desc}</p>
+    `;
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  resetLab1();
+  setLab2Ion("Cl");
+  setLab2Test("agno3");
+</script>
+</body>
+</html>

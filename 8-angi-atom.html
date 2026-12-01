@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIII ангийн Хими — Интерактив Ажлын Хуудас</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #f5f3ff 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+    .task-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .task-card:hover {
+      box-shadow: 0 14px 30px -8px rgba(14, 165, 233, 0.14);
+    }
+    .match-btn {
+      transition: all 0.18s ease;
+    }
+    .match-btn.selected {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+      transform: scale(1.02);
+    }
+    .match-btn.matched {
+      background-color: #dcfce7;
+      color: #166534;
+      border-color: #22c55e;
+      cursor: default;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 3h6M10 3v5.5L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 8.5V3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.5 14h9" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">VIII АНГИЙН ХИМИ</h1>
+              <p id="header-student-info" class="text-xs text-slate-500 font-medium">СЗ, СҮД, ГТ-д суурилсан интерактив ажлын хуудас</p>
+            </div>
+          </div>
+
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="tab-theory-btn" onclick="switchMainTab('theory')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+              📖 Онол
+            </button>
+            <button id="tab-worksheet-btn" onclick="switchMainTab('worksheet')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-sky-600 text-white shadow-sm">
+              🧪 Ажлын хуудас
+            </button>
+            <button onclick="scrollToReport()" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-emerald-700 hover:bg-emerald-50">
+              📊 Нэгдсэн дүн
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+          <div class="bg-white rounded-lg px-2 py-1 text-center border border-slate-100">
+            <div class="text-[10px] font-bold text-emerald-600 uppercase">I түвшин</div>
+            <div id="score-lvl-1" class="text-xs sm:text-sm font-extrabold text-slate-800">0 / 6</div>
+          </div>
+          <div class="bg-white rounded-lg px-2 py-1 text-center border border-slate-100">
+            <div class="text-[10px] font-bold text-sky-600 uppercase">II түвшин</div>
+            <div id="score-lvl-2" class="text-xs sm:text-sm font-extrabold text-slate-800">0 / 6</div>
+          </div>
+          <div class="bg-white rounded-lg px-2 py-1 text-center border border-slate-100">
+            <div class="text-[10px] font-bold text-amber-600 uppercase">III түвшин</div>
+            <div id="score-lvl-3" class="text-xs sm:text-sm font-extrabold text-slate-800">0 / 6</div>
+          </div>
+          <div class="bg-white rounded-lg px-2 py-1 text-center border border-slate-100">
+            <div class="text-[10px] font-bold text-purple-600 uppercase">IV түвшин</div>
+            <div id="score-lvl-4" class="text-xs sm:text-sm font-extrabold text-slate-800">0 / 6</div>
+          </div>
+          <div onclick="scrollToReport()" class="cursor-pointer bg-gradient-to-br from-indigo-600 to-sky-600 rounded-lg px-2 py-1 text-center text-white shadow-sm" title="Нэгдсэн тайлан харах">
+            <div class="text-[10px] font-bold text-sky-100 uppercase">Нийт (Дундаж %)</div>
+            <div id="score-total" class="text-xs sm:text-sm font-extrabold">0/24 (0%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-6">
+
+    <!-- ХЭСЭГ 1: ЕРӨНХИЙ ОНОЛЫН ХЭСЭГ -->
+    <section id="section-theory" class="hidden space-y-6 animate-pop">
+      <div class="glass-card rounded-2xl p-5 sm:p-7 border-l-4 border-sky-500">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold mb-2">ХЭСЭГ 1 • ЕРӨНХИЙ ОНОЛЫН ЛАВЛАХ</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">VIII ангийн Химийн үндсэн ойлголтууд</h2>
+            <p class="text-sm text-slate-600 mt-1">Ажлын хуудасны даалгавруудыг гүйцэтгэхийн өмнө доорх 3 бүлэг сэдвийн онол, зураг бүдүүвчтэй танилцаарай.</p>
+          </div>
+          <button onclick="switchMainTab('worksheet')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow transition">
+            Ажлын хуудас руу шилжих →
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-extrabold">СЗ Х8.1а, б, в • СҮД 8.1.1</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">1. Атомын бүтэц ба Үелэх хүснэгт</h3>
+            <div class="bg-slate-50 rounded-xl p-3 mb-4 border border-slate-200 flex flex-col items-center">
+              <svg viewBox="0 0 220 140" class="w-full max-w-[220px] h-auto">
+                <circle cx="110" cy="70" r="60" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="110" cy="70" r="36" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+                <circle cx="110" cy="70" r="15" fill="#f97316"/>
+                <text x="110" y="74" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">+11p</text>
+                <circle cx="110" cy="34" r="4.5" fill="#0284c7"/><circle cx="110" cy="106" r="4.5" fill="#0284c7"/>
+                <circle cx="50" cy="70" r="4.5" fill="#4f46e5"/><circle cx="170" cy="70" r="4.5" fill="#4f46e5"/>
+                <circle cx="110" cy="10" r="5" fill="#ef4444"/>
+                <text x="165" y="22" font-size="10" fill="#475569" font-weight="bold">Na (2, 8, 1)</text>
+                <text x="15" y="132" font-size="9" fill="#64748b">3-р үе (3 давхраа) • IA бүлэг (1 валентын e⁻)</text>
+              </svg>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+              <li><strong class="text-indigo-700">Резерфорд-Борын загвар:</strong> Атомын төвд эерэг цэнэгтэй <b>протон (p⁺)</b>, саармаг <b>нейтрон (n⁰)</b> бүхий цөм оршиж, түүнийг тойрон сөрөг цэнэгтэй <b>электронууд (e⁻)</b> тодорхой давхраагаар эргэлдэнэ.</li>
+              <li><strong class="text-indigo-700">Давхрааны багтаамж:</strong> Эхний давхраанд хамгийн ихдээ <b>2e⁻</b>, 2 ба 3-р давхраанд <b>8e⁻</b> байрлана.</li>
+              <li><strong class="text-indigo-700">Үе ба Бүлэг:</strong> Электрон давхрааны тоо = <b>Үеийн дугаар</b>. Гадаад давхрааны электроны тоо = <b>Үндсэн бүлгийн дугаар</b>.</li>
+              <li><strong class="text-indigo-700">Шинж чанарын хандлага:</strong> Үеийн дагуу зүүнээс баруун тийш металл шинж буурч, металл биш шинж ихэснэ. Бүлгийн дагуу дээрээс доош атомын радиус томорч, металл шинж ихэснэ.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-extrabold">СҮД шалгуур 8.2.1.1</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">2. Химийн шил сав ба Хэмжилт</h3>
+            <div class="bg-slate-50 rounded-xl p-3 mb-4 border border-slate-200 flex flex-col items-center">
+              <svg viewBox="0 0 220 140" class="w-full max-w-[220px] h-auto">
+                <rect x="45" y="15" width="42" height="105" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <rect x="37" y="120" width="58" height="7" rx="3" fill="#0284c7"/>
+                <path d="M46 58 Q66 67 86 58 L86 119 L46 119 Z" fill="#38bdf8" opacity="0.75"/>
+                <path d="M46 58 Q66 67 86 58" fill="none" stroke="#0369a1" stroke-width="2"/>
+                <line x1="46" y1="35" x2="60" y2="35" stroke="#0f172a" stroke-width="1.2"/>
+                <line x1="46" y1="63" x2="65" y2="63" stroke="#ef4444" stroke-width="1.8"/>
+                <line x1="46" y1="90" x2="60" y2="90" stroke="#0f172a" stroke-width="1.2"/>
+                <line x1="88" y1="63" x2="145" y2="63" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <circle cx="155" cy="63" r="8" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="153" cy="63" r="3" fill="#0f172a"/>
+                <text x="115" y="53" font-size="9.5" fill="#dc2626" font-weight="bold">Менискийн доод</text>
+                <text x="115" y="80" font-size="9.5" fill="#0f172a" font-weight="bold">ирмэгтэй зэрэгцээ!</text>
+              </svg>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+              <li><strong class="text-emerald-700">Зориулалт:</strong> <b>Мензурк (хэмжээст цилиндр)</b> — шингэний эзлэхүүнийг нарийвчлалтай хэмжих; <b>Конусан колбо</b> — уусмалыг асгалгүй зайлах, титрлэх; <b>Стакан</b> — уусмал бэлтгэх, халаах.</li>
+              <li><strong class="text-emerald-700">Мениск унших дүрэм:</strong> Усан уусмалын хүнхэр гадаргуу (мениск)-ийн <b>хамгийн доод ирмэгийг</b> нүдний харааны түвшинтэй эгц харалдаа байрлуулж уншина.</li>
+              <li><strong class="text-emerald-700">Хуваарийн үнэ:</strong> Зэргэлдээх хоёр том тооны зөрүүг хоорондох жижиг хуваарийн тоонд хувааж 1 зураасны үнийг олно.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">СҮД шалгуур 8.2.1.2</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">3. Давс гарган авах ба Ялгах арга</h3>
+            <div class="bg-slate-50 rounded-xl p-3 mb-4 border border-slate-200 flex flex-col items-center">
+              <svg viewBox="0 0 220 140" class="w-full max-w-[220px] h-auto">
+                <polygon points="35,25 95,25 70,65 70,90 60,90 60,65" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+                <polygon points="42,27 88,27 65,60" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+                <circle cx="65" cy="98" r="2.5" fill="#0284c7"/>
+                <rect x="42" y="102" width="46" height="28" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="65" y="14" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="bold">Шүүх арга</text>
+                <path d="M130 65 Q165 95 200 65 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+                <path d="M148 52 Q153 42 148 34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                <path d="M165 50 Q170 40 165 32" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                <path d="M182 52 Q187 42 182 34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                <path d="M165 88 Q174 102 165 112 Q156 102 165 88 Z" fill="#f97316"/>
+                <text x="165" y="14" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="bold">Ууршуулах</text>
+              </svg>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+              <li><strong class="text-amber-700">Металл + Хүчил:</strong> Давс + <b>Устөрөгч (H₂↑)</b> үүснэ. H₂ хийг асаасан шүдэнзээр шалгахад <em>«пүг»</em> хийж шатна.</li>
+              <li><strong class="text-amber-700">Карбонат + Хүчил:</strong> Давс + Ус + <b>Нүүрсхүчлийн хий (CO₂↑)</b> үүснэ. CO₂ хий шохойн усыг сүүн цагаан болгож булингартуулна.</li>
+              <li><strong class="text-amber-700">Ялгах арга:</strong> Усанд <b>уусдаггүй</b> тунадсыг <b>шүүх аргаар</b>, харин усанд <b>уусдаг</b> давсыг уусмалаас нь <b>ууршуулах (талсжуулах) аргаар</b> ялгаж авна.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ХЭСЭГ 2: ИНТЕРАКТИВ АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="space-y-6 animate-pop">
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-1">ХЭСЭГ 2 • ИНТЕРАКТИВ АЖЛЫН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Гүйцэтгэлийн түвшингээ сонгоод даалгавраа ажиллаарай</h2>
+          </div>
+          <div class="text-xs text-slate-600 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 max-w-md">
+            💡 <strong>Санамж:</strong> Буруу хариулбал тухайн сэдвийн <b>Онол + 4 нөхөх тест</b> гарч ирнэ. Таны анхны болон нөхсөн оноо, хувь автоматаар тооцоологдож багшид илгээгдэнэ!
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <button onclick="selectLevel(1)" id="lvl-tab-1" class="lvl-tab p-3 sm:p-4 rounded-xl border-2 text-left transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">ГТ • I ТҮВШИН</span>
+              <span id="badge-lvl-1" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0/6 (0%)</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">Сэргээн санах, нэрлэх</div>
+            <div class="text-xs text-slate-500 mt-0.5">6 даалгавар (СЗ бүрт 2)</div>
+          </button>
+
+          <button onclick="selectLevel(2)" id="lvl-tab-2" class="lvl-tab p-3 sm:p-4 rounded-xl border-2 text-left transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">ГТ • II ТҮВШИН</span>
+              <span id="badge-lvl-2" class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">0/6 (0%)</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">Ойлгох, заалт унших</div>
+            <div class="text-xs text-slate-500 mt-0.5">6 даалгавар (СЗ бүрт 2)</div>
+          </button>
+
+          <button onclick="selectLevel(3)" id="lvl-tab-3" class="lvl-tab p-3 sm:p-4 rounded-xl border-2 text-left transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">ГТ • III ТҮВШИН</span>
+              <span id="badge-lvl-3" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">0/6 (0%)</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">Хэрэглэх, нотлох</div>
+            <div class="text-xs text-slate-500 mt-0.5">6 даалгавар (СЗ бүрт 2)</div>
+          </button>
+
+          <button onclick="selectLevel(4)" id="lvl-tab-4" class="lvl-tab p-3 sm:p-4 rounded-xl border-2 text-left transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">ГТ • IV ТҮВШИН</span>
+              <span id="badge-lvl-4" class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">0/6 (0%)</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">Задлан шинжлэх, тайлбарлах</div>
+            <div class="text-xs text-slate-500 mt-0.5">6 даалгавар (СЗ бүрт 2)</div>
+          </button>
+        </div>
+      </div>
+
+      <div id="tasks-container" class="space-y-8"></div>
+
+      <div class="flex items-center justify-between bg-white/80 p-4 rounded-2xl border border-slate-200">
+        <button id="prev-lvl-btn" onclick="selectLevel(Math.max(1, currentLevel - 1))" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+          ← Өмнөх түвшин
+        </button>
+        <span id="current-lvl-indicator" class="text-xs sm:text-sm font-extrabold text-slate-700">I түвшин (1 / 4)</span>
+        <button id="next-lvl-btn" onclick="goNextOrReport()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          Дараагийн түвшин →
+        </button>
+      </div>
+    </section>
+
+    <!-- ХЭСЭГ 3: СУРАГЧИД ХАРАГДАХ НЭГДСЭН ДҮН БА АВТОМАТ ИЛГЭЭЛТ -->
+    <section id="performance-report-section" class="mt-8 glass-card rounded-2xl p-5 sm:p-7 border-t-4 border-indigo-600">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold mb-1.5">📊 ГҮЙЦЭТГЭЛИЙН НЭГДСЭН ТАЙЛАН</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">4 Түвшний Анхны ба Нөхсөн Оноо, Гүйцэтгэлийн Хувь</h3>
+          <p id="report-student-line" class="text-xs sm:text-sm text-slate-600 mt-1">Түвшин бүрийг дуусгахад таны дүн багшийн хүснэгтэд автоматаар бүртгэгдэнэ.</p>
+        </div>
+
+        <button id="manual-auto-send-btn" onclick="sendResultsToTeacher(false)" class="self-start md:self-center px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-2">
+          <span>📤 Одоогийн дүнг багшид илгээх</span>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-xs sm:text-sm text-center border-collapse bg-white">
+          <thead>
+            <tr class="bg-slate-800 text-white font-bold">
+              <th class="p-3 text-left border-r border-slate-700">Гүйцэтгэлийн түвшин</th>
+              <th class="p-3 border-r border-slate-700">Анхны оноо</th>
+              <th class="p-3 border-r border-slate-700">Анхны %</th>
+              <th class="p-3 border-r border-slate-700">Нөхсөн оноо</th>
+              <th class="p-3 border-r border-slate-700">Эцсийн оноо</th>
+              <th class="p-3">Гүйцэтгэлийн %</th>
+            </tr>
+          </thead>
+          <tbody id="report-table-body" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+
+      <div id="auto-send-status" class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 flex items-center justify-between flex-wrap gap-2">
+        <span>ℹ️ Даалгавраа ажиллаж дуусмагц дээрх хүснэгтийн дүн багшийн Google Sheets рүү шууд автоматаар илгээгдэнэ.</span>
+        <span id="auto-send-time" class="text-xs text-slate-400"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- БУРУУ ХАРИУЛСАН ҮЕД ГАРАХ ОНОЛ + 4 ТЕСТИЙН МОДАЛ -->
+  <div id="remediation-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-3xl mx-auto my-4 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-rose-600 to-amber-600 px-5 py-4 text-white">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-100 mb-1">
+          <span>⚠️ Хариулт буруу байлаа • Оноогоо нөхөх боломж</span>
+        </div>
+        <h3 id="rem-title" class="text-lg sm:text-xl font-extrabold">Онолын сэргээн санах ба 4 Нөхөх тест</h3>
+        <p class="text-xs sm:text-sm text-rose-50 mt-1">Доорх онолыг анхааралтай уншаад 4 асуултад <b>1 удаагийн боломжоор</b> хариулж алдсан 1.0 оноогоо нөхөж аваарай (1 зөв = 0.25, 2 зөв = 0.5, 3 зөв = 0.75, 4 зөв = 1.0 оноо).</p>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+          <div class="flex items-center gap-2 text-sky-800 font-extrabold text-sm mb-2">
+            <span>📘 Сэдвийн товч онол:</span>
+            <span id="rem-topic-badge" class="px-2 py-0.5 bg-sky-200/70 rounded text-xs"></span>
+          </div>
+          <div id="rem-theory-content" class="text-sm text-slate-700 leading-relaxed space-y-2"></div>
+        </div>
+
+        <div>
+          <h4 class="text-base font-extrabold text-slate-900 mb-3 flex items-center justify-between">
+            <span>📝 Тухайн агуулгын 4 тест (Зөвхөн 1 боломжтой)</span>
+            <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">Бүх 4 асуултад хариулна уу</span>
+          </h4>
+          <div id="rem-questions-list" class="space-y-4"></div>
+        </div>
+
+        <div id="rem-result-box" class="hidden rounded-xl p-4 border text-sm font-semibold"></div>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+          <button id="rem-submit-btn" onclick="submitRemediation()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+            4 тестийг шалгах ба Оноо нөхөх
+          </button>
+          <button id="rem-close-btn" onclick="closeRemediationModal()" class="hidden px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-md transition">
+            Ажлын хуудас руу буцах ✓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium animate-pop"></div>
+
+<script>
+const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec";
+
+let studentSession = {
+  angi: "Тодорхойгүй",
+  ner: "Зочин сурагч",
+  daalgavar: "Атомын бүтэц ба үелэх систем",
+  sheetUrl: DEFAULT_SHEET_URL
+};
+
+function initSessionFromParent() {
+  try {
+    const hash = window.location.hash;
+    if (hash && hash.includes("session=")) {
+      const encoded = hash.split("session=")[1].split("&")[0];
+      const parsed = JSON.parse(decodeURIComponent(encoded));
+      studentSession = { ...studentSession, ...parsed };
+    }
+  } catch (e) {}
+  updateStudentHeaderUI();
+}
+
+function updateStudentHeaderUI() {
+  const infoText = `${studentSession.angi} • ${studentSession.ner}`;
+  document.getElementById("header-student-info").textContent = infoText;
+  document.getElementById("report-student-line").innerHTML =
+    `Сурагч: <strong class="text-slate-900">${studentSession.ner}</strong> (${studentSession.angi}) • Даалгавар: <strong class="text-indigo-700">${studentSession.daalgavar}</strong>`;
+}
+
+window.addEventListener("message", (event) => {
+  if (!event.data || typeof event.data !== "object") return;
+  if (event.data.type === "INIT_SESSION") {
+    const p = event.data.payload || event.data;
+    studentSession = { ...studentSession, ...p };
+    updateStudentHeaderUI();
+  } else if (event.data.type === "REQUEST_FINAL_SUBMIT") {
+    const m = calculateMetrics();
+    if (m.totalAnswered > 0) {
+      sendResultsToTeacher(true);
+    }
+  }
+});
+
+const THEORY_BANK = {
+  "8.1.1": {
+    badge: "СҮД 8.1.1 • Атомын бүтэц ба Үелэх хүснэгт",
+    html: `
+      <p><b>• Атомын бүтэц (Резерфорд-Борын загвар):</b> Атомын цөмд эерэг цэнэгтэй <b>протон (p⁺)</b> ба цэнэггүй <b>нейтрон (n⁰)</b> оршино. Протоны тоо нь атомын дэс дугаар (Z)-тай тэнцүү. Саармаг атомд <b>протоны тоо = электроны тоо</b> байна.</p>
+      <p><b>• Электрон давхраа:</b> 1-р давхраанд 2e⁻, 2-р давхраанд 8e⁻, 3-р давхраанд 8e⁻ хүртэл электрон байрлана. Жишээ нь: Хлор (Z=17) нь <b>(2, 8, 7)</b> бүтэцтэй тул 3 давхраатай (3-р үе), гадаад давхраандаа 7 электронтой (VIIA бүлэг).</p>
+      <p><b>• Үелэх зүй тогтол:</b> Үеийн дагуу зүүнээс баруун тийш цөмийн цэнэг ихэсч, гадаад электроноо татах хүч нэмэгддэг тул <b>металл шинж буурч, металл биш шинж ихэснэ</b>. Бүлгийн дагуу дээрээс доош электрон давхрааны тоо нэмэгддэг тул атомын радиус томорч <b>металл шинж ихэснэ</b>.</p>
+    `
+  },
+  "8.2.1.1": {
+    badge: "СҮД 8.2.1.1 • Химийн шил сав, хэмжих хэрэгсэл",
+    html: `
+      <p><b>• Гол шил савнууд:</b> <b>Мензурк</b> — шингэний эзлэхүүнийг нарийвчлалтай хэмжих; <b>Конусан колбо</b> — шингэнийг асгалгүй зайлах, титрлэх; <b>Хуруу шил</b> — бага хэмжээний бодисоор туршилт явуулах; <b>Ууршуулах аяга</b> — уусмалыг халааж ууршуулах.</p>
+      <p><b>• Заалт ба Нарийвчлал:</b> Хэмжээст шил савны <b>хуваарийн үнэ</b>-ийг олохдоо зэргэлдээ 2 тооны зөрүүг хоорондох зураасны тоонд хуваана. Усан уусмалын хүнхэр <b>менискийн доод ирмэгийг</b> нүдний түвшинтэй эгц харалдаа уншина.</p>
+    `
+  },
+  "8.2.1.2": {
+    badge: "СҮД 8.2.1.2 • Давс гарган авах ба Холимог ялгах",
+    html: `
+      <p><b>• Давс гарган авах үгэн тэгшитгэл:</b><br/>
+      1) <i>Металл + Хүчил → Давс + Устөрөгч (H₂↑)</i><br/>
+      2) <i>Металлын карбонат + Хүчил → Давс + Ус + Нүүрсхүчлийн хий (CO₂↑)</i></p>
+      <p><b>• Хийг таних:</b> <b>Устөрөгч (H₂)</b> асаасан шүдэнз ойртуулахад <i>«пүг»</i> хийж шатна. <b>Нүүрсхүчлийн хий (CO₂)</b> тунгалаг шохойн усыг сүүн цагаан болгож булингартуулна.</p>
+      <p><b>• Ялгах аргууд:</b> Усанд <b>уусдаггүй</b> хатуу тунадсыг шингэнээс нь <b>шүүх аргаар</b>, харин усанд <b>уусдаг</b> давсыг уусмалаас нь <b>ууршуулах аргаар</b> ялгаж авна.</p>
+    `
+  }
+};
+
+const TASKS_DATA = [
+  {
+    id: "L1_811_1", level: 1, criterion: "8.1.1", type: "mcq",
+    prompt: "Зурагт үзүүлсэн Борын атомын загварыг ажиглаад 1, 2, 3 дугаараар тэмдэглэсэн эгэл хэсгүүдийг зөв нэрлэсэн хувилбарыг сонгоорой.",
+    svg: `<svg viewBox="0 0 260 150" class="w-full max-w-[270px] mx-auto">
+      <circle cx="120" cy="75" r="55" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="120" cy="75" r="32" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+      <circle cx="114" cy="71" r="8" fill="#ef4444"/><text x="114" y="74" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">+</text>
+      <circle cx="126" cy="78" r="8" fill="#94a3b8"/><text x="126" y="81" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">0</text>
+      <circle cx="120" cy="20" r="6" fill="#2563eb"/><text x="120" y="23" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">-</text>
+      <line x1="110" y1="65" x2="45" y2="35" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="10" y="35" font-size="11" font-weight="bold" fill="#dc2626">1 (+ цэнэгтэй)</text>
+      <line x1="132" y1="82" x2="185" y2="115" stroke="#64748b" stroke-width="1.5"/>
+      <text x="188" y="120" font-size="11" font-weight="bold" fill="#475569">2 (цэнэггүй)</text>
+      <line x1="126" y1="20" x2="185" y2="25" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="188" y="28" font-size="11" font-weight="bold" fill="#1d4ed8">3 (- цэнэгтэй)</text>
+    </svg>`,
+    options: ["1 - Протон, 2 - Нейтрон, 3 - Электрон", "1 - Электрон, 2 - Протон, 3 - Нейтрон", "1 - Нейтрон, 2 - Электрон, 3 - Протон", "1 - Протон, 2 - Электрон, 3 - Нейтрон"],
+    answer: 0,
+    remediation: [
+      { q: "Атомын цөмд оршдог эерэг (+) цэнэгтэй эгэл хэсгийг юу гэдэг вэ?", opts: ["Протон", "Электрон", "Нейтрон", "Ион"], ans: 0 },
+      { q: "Атомын цөмийг тойрон давхраагаар эргэлддэг сөрөг (-) цэнэгтэй хэсэг аль нь вэ?", opts: ["Нейтрон", "Электрон", "Протон", "Цөм"], ans: 1 },
+      { q: "Цахилгаан цэнэггүй (саармаг) цөмийн эгэл хэсгийг нэрлэнэ үү.", opts: ["Протон", "Электрон", "Нейтрон", "Молекул"], ans: 2 },
+      { q: "Саармаг атомын протоны тоо юутай тэнцүү байдаг вэ?", opts: ["Нейтроны тоотой", "Электроны тоотой", "Үеийн дугаартай", "Массын тоотой"], ans: 1 }
+    ]
+  },
+  {
+    id: "L1_811_2", level: 1, criterion: "8.1.1", type: "match",
+    prompt: "Үелэх хүснэгтийн эхний 20 элементийн төлөөлөл болох элементүүдийг тэдгээрийн электрон байгуулалттай зөв харгалзуулна уу.",
+    svg: `<div class="bg-indigo-50 rounded-xl p-3 text-center border border-indigo-100"><div class="grid grid-cols-4 gap-1.5 max-w-xs mx-auto text-xs font-extrabold"><div class="bg-white p-2 rounded border border-indigo-200 text-indigo-700">₂He<br><span class="text-[10px] font-normal text-slate-500">Гели</span></div><div class="bg-white p-2 rounded border border-indigo-200 text-indigo-700">₆C<br><span class="text-[10px] font-normal text-slate-500">Нүүрстөрөгч</span></div><div class="bg-white p-2 rounded border border-indigo-200 text-indigo-700">₁₂Mg<br><span class="text-[10px] font-normal text-slate-500">Магни</span></div><div class="bg-white p-2 rounded border border-indigo-200 text-indigo-700">₁₉K<br><span class="text-[10px] font-normal text-slate-500">Кали</span></div></div></div>`,
+    pairs: [
+      { left: "₂He (Дэс дугаар 2)", right: "2e⁻ (1 давхраатай)" },
+      { left: "₆C (Дэс дугаар 6)", right: "2e⁻, 4e⁻ (2 давхраатай)" },
+      { left: "₁₂Mg (Дэс дугаар 12)", right: "2e⁻, 8e⁻, 2e⁻ (3 давхраатай)" },
+      { left: "₁₉K (Дэс дугаар 19)", right: "2e⁻, 8e⁻, 8e⁻, 1e⁻ (4 давхраатай)" }
+    ],
+    remediation: [
+      { q: "Эхний буюу 1-р электрон давхраанд хамгийн ихдээ хэдэн электрон багтах вэ?", opts: ["2", "8", "18", "1"], ans: 0 },
+      { q: "₂He (Гели) нь хэдэн электрон давхраатай вэ?", opts: ["1", "2", "3", "4"], ans: 0 },
+      { q: "₆C (Нүүрстөрөгч)-ийн гадаад давхраанд хэдэн электрон байх вэ?", opts: ["2", "4", "6", "8"], ans: 1 },
+      { q: "₁₂Mg (Магни) нь нийт хэдэн электронтой вэ?", opts: ["2", "8", "12", "24"], ans: 2 }
+    ]
+  },
+  {
+    id: "L1_8211_1", level: 1, criterion: "8.2.1.1", type: "match",
+    prompt: "Зураг дээрх химийн шил сав, хэрэгслүүдийг тэдгээрийн зөв нэршил ба зориулалттай нь харгалзуулаарай.",
+    svg: `<svg viewBox="0 0 320 90" class="w-full max-w-[340px] mx-auto"><rect x="25" y="12" width="22" height="58" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><rect x="20" y="70" width="32" height="5" rx="2" fill="#0284c7"/><text x="36" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">А</text><polygon points="105,15 117,15 117,30 133,68 89,68 105,30" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="111" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Б</text><polygon points="172,18 212,18 195,45 195,72 189,72 189,45" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><text x="192" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">В</text><path d="M265 15 L279 15 L279 62 A7 7 0 0 1 265 62 Z" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/><text x="272" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Г</text></svg>`,
+    pairs: [
+      { left: "А зураг (Мензурк)", right: "Шингэний эзлэхүүнийг хэмжих" },
+      { left: "Б зураг (Конусан колбо)", right: "Уусмалыг асгалгүй зайлах, холих" },
+      { left: "В зураг (Шүүгч юүлүүр)", right: "Тунадас шүүх ба шингэн юүлэх" },
+      { left: "Г зураг (Хуруу шил)", right: "Бага хэмжээний бодисоор турших" }
+    ],
+    remediation: [
+      { q: "Шингэний эзлэхүүнийг нарийвчлалтай хэмжихэд ямар сав хэрэглэдэг вэ?", opts: ["Мензурк", "Юүлүүр", "Ууршуулах аяга", "Шпатель"], ans: 0 },
+      { q: "Уусмалыг сэгсэрч зайлахад цалгиж асгардаггүй, нарийн хүзүүтэй сав аль нь вэ?", opts: ["Стакан", "Конусан колбо", "Таваг", "Ууршуулах аяга"], ans: 1 },
+      { q: "Шүүлтүүрийн цаас байрлуулж холимог шүүхэд юуг ашигладаг вэ?", opts: ["Термометр", "Юүлүүр", "Секундомер", "Жин"], ans: 1 },
+      { q: "Маш бага хэмжээний урвалж ашиглан урвал явуулахад аль нь тохиромжтой вэ?", opts: ["Хуруу шил", "Том сав", "Мензурк", "Жин"], ans: 0 }
+    ]
+  },
+  {
+    id: "L1_8211_2", level: 1, criterion: "8.2.1.1", type: "fill",
+    prompt: "Түгээмэл хэмжих багажуудыг зөв хэрэглэх дүрмийн хоосон зайг тохирох үгээр нөхөөрэй.",
+    svg: `<div class="grid grid-cols-3 gap-2 max-w-md mx-auto text-center text-xs bg-emerald-50 p-3 rounded-xl border border-emerald-200"><div class="bg-white p-2 rounded-lg"><div class="text-xl">🌡️</div><div class="font-bold text-slate-800">Термометр</div></div><div class="bg-white p-2 rounded-lg"><div class="text-xl">⚖️</div><div class="font-bold text-slate-800">Электрон жин</div></div><div class="bg-white p-2 rounded-lg"><div class="text-xl">⏱️</div><div class="font-bold text-slate-800">Секундомер</div></div></div>`,
+    sentences: [
+      { text: "1. Шингэний температурыг хэмжихдээ термометрийн мөнгөн уст бөмбөлгийг савны ёроол ба хананд хүргэлгүй", options: ["шингэний дунд", "агаарт өлгөж", "ширээн дээр тавьж"], ans: 0 },
+      { text: "2. Хуурай химийн бодисыг электрон жин дээр жигнэхдээ жингийн тавгийг бохирдуулахгүйн тулд эхлээд жигнэх цаас тавиад заалтыг", options: ["тэглэнэ (TARE)", "унтраана", "хасна"], ans: 0 },
+      { text: "3. Урвалын үргэлжлэх хугацааг хэмжихийн тулд урвал эхлэх агшинд", options: ["секундомерийг", "термометрийг", "мензуркийг"], ans: 0 }
+    ],
+    remediation: [
+      { q: "Термометрээр шингэний температур хэмжихэд юуг анхаарах вэ?", opts: ["Савны ёроолд хүргэхгүй шингэнд дүрнэ", "Савны ёроолд тулгаж дарна", "Хутгуурын оронд ашиглана", "Шингэнээс гаргаад уншина"], ans: 0 },
+      { q: "Электрон жин дээр цаас тавьсны дараа ямар товч дарж 0.00 г болгодог вэ?", opts: ["TARE (Тэглэх)", "OFF", "MODE", "UNIT"], ans: 0 },
+      { q: "Химийн урвалын хурд буюу хугацааг ямар багажаар хэмждэг вэ?", opts: ["Секундомер", "Мензурк", "Термометр", "Шугам"], ans: 0 },
+      { q: "Хэмжих багажийг ашиглахаас өмнө юуг шалгах шаардлагатай вэ?", opts: ["Бүрэн бүтэн байдал ба 0 заалт", "Өнгийг нь", "Үнийг нь", "Хэлбэрийг нь"], ans: 0 }
+    ]
+  },
+  {
+    id: "L1_8212_1", level: 1, criterion: "8.2.1.2", type: "fill",
+    prompt: "Металл ба металлын карбонат хүчилтэй харилцан үйлчлэх урвалын үгэн тэгшитгэлийг гүйцээж нөхөөрэй.",
+    svg: `<div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center text-xs sm:text-sm font-bold text-amber-900">🧪 Ерөнхий зүй тогтол: Идэвхтэй металл + Хүчил → Давс + Хий ↑</div>`,
+    sentences: [
+      { text: "1. Цайр + Давсны хүчил → Цайрын хлорид +", options: ["Устөрөгч", "Хүчилтөрөгч", "Нүүрсхүчлийн хий"], ans: 0 },
+      { text: "2. Магни + Хүхрийн хүчил →", options: ["Магнийн сульфат", "Магнийн хлорид", "Магнийн карбонат"], ans: 0 },
+      { text: "3. Кальцийн карбонат + Давсны хүчил → Кальцийн хлорид + Ус +", options: ["Нүүрсхүчлийн хий", "Устөрөгч", "Азот"], ans: 0 }
+    ],
+    remediation: [
+      { q: "Идэвхтэй металл хүчилтэй урвалд ороход давснаас гадна ямар хий ялгардаг вэ?", opts: ["Устөрөгч (H₂)", "Хүчилтөрөгч (O₂)", "Азот (N₂)", "Хлор (Cl₂)"], ans: 0 },
+      { q: "Металлын карбонат хүчилтэй харилцан үйлчлэхэд ямар хий үүсдэг вэ?", opts: ["Нүүрсхүчлийн хий (CO₂)", "Устөрөгч (H₂)", "Метан (CH₄)", "Гели (He)"], ans: 0 },
+      { q: "Магни хүхрийн хүчилтэй урвалд ороход ямар давс үүсэх вэ?", opts: ["Магнийн сульфат", "Магнийн нитрат", "Магнийн хлорид", "Кальцийн сульфат"], ans: 0 },
+      { q: "Кальцийн карбонат ба давсны хүчлийн урвалд хэдэн төрлийн бүтээгдэхүүн бодис үүсдэг вэ?", opts: ["3 (давс, ус, CO₂)", "1 (зөвхөн давс)", "2 (давс, H₂)", "4"], ans: 0 }
+    ]
+  },
+  {
+    id: "L1_8212_2", level: 1, criterion: "8.2.1.2", type: "mcq",
+    prompt: "Туршилтын явцад ялгарсан өнгөгүй хийг тунгалаг шохойн усаар нэвтрүүлэхэд уусмал сүүн цагаан болж булингартжээ. Энэ ямар хий вэ?",
+    svg: `<svg viewBox="0 0 260 110" class="w-full max-w-[270px] mx-auto"><path d="M40 20 L65 20 L65 85 A12.5 12.5 0 0 1 40 85 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><text x="52" y="105" text-anchor="middle" font-size="9" font-weight="bold">Карбонат + Хүчил</text><path d="M52 20 L52 10 L175 10 L175 75" fill="none" stroke="#475569" stroke-width="2"/><path d="M160 25 L190 25 L190 85 A15 15 0 0 1 160 85 Z" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.8"/><circle cx="172" cy="70" r="3" fill="#fff"/><circle cx="178" cy="60" r="2.5" fill="#fff"/><text x="175" y="105" text-anchor="middle" font-size="9" font-weight="bold" fill="#0369a1">Шохойн ус (булингартсан)</text></svg>`,
+    options: ["Нүүрсхүчлийн хий (CO₂)", "Устөрөгч (H₂)", "Хүчилтөрөгч (O₂)", "Усны уур (H₂O)"],
+    answer: 0,
+    remediation: [
+      { q: "Тунгалаг шохойн усыг сүүн цагаан болгож булингартуулдаг хий аль нь вэ?", opts: ["Нүүрсхүчлийн хий (CO₂)", "Устөрөгч (H₂)", "Хүчилтөрөгч (O₂)", "Азот (N₂)"], ans: 0 },
+      { q: "Устөрөгчийн хийг хэрхэн таньдаг вэ?", opts: ["Асаасан шүдэнз ойртуулахад 'пүг' хийж шатна", "Шохойн усыг булингартуулна", "Цогшсон зомголыг дүрэлзүүлэн асаана", "Хөх өнгөтэй болно"], ans: 0 },
+      { q: "Шохойн ус гэж ямар бодисын усан уусмал вэ?", opts: ["Кальцийн гидроксид", "Натрийн хлорид", "Хүхрийн хүчил", "Зэсийн сульфат"], ans: 0 },
+      { q: "Карбонат дээр хүчил нэмэхэд ямар үзэгдэл ажиглагддаг вэ?", opts: ["Хийн бөмбөлөг ялгарч шуугина", "Мөс болж хөлдөнө", "Ямар ч өөрчлөлт гарахгүй", "Хар тунадас бууна"], ans: 0 }
+    ]
+  },
+  // II ТҮВШИН
+  {
+    id: "L2_811_1", level: 2, criterion: "8.1.1", type: "mcq",
+    prompt: "Зурагт үзүүлсэн 'X' элементийн атомын электрон байгуулалтыг ажиглаад үелэх хүснэгтийн хэддүгээр үе, хэддүгээр бүлгийн элемент болохыг тодорхойлно уу.",
+    svg: `<svg viewBox="0 0 220 140" class="w-full max-w-[230px] mx-auto"><circle cx="110" cy="70" r="56" fill="none" stroke="#6366f1" stroke-width="1.5"/><circle cx="110" cy="70" r="38" fill="none" stroke="#0ea5e9" stroke-width="1.5"/><circle cx="110" cy="70" r="20" fill="none" stroke="#10b981" stroke-width="1.5"/><circle cx="110" cy="70" r="11" fill="#f59e0b"/><text x="110" y="73" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">+15</text><circle cx="110" cy="50" r="3" fill="#10b981"/><circle cx="110" cy="90" r="3" fill="#10b981"/><circle cx="110" cy="32" r="3" fill="#0ea5e9"/><circle cx="110" cy="108" r="3" fill="#0ea5e9"/><circle cx="72" cy="70" r="3" fill="#0ea5e9"/><circle cx="148" cy="70" r="3" fill="#0ea5e9"/><circle cx="83" cy="43" r="3" fill="#0ea5e9"/><circle cx="137" cy="43" r="3" fill="#0ea5e9"/><circle cx="83" cy="97" r="3" fill="#0ea5e9"/><circle cx="137" cy="97" r="3" fill="#0ea5e9"/><circle cx="110" cy="14" r="3.5" fill="#4f46e5"/><circle cx="166" cy="70" r="3.5" fill="#4f46e5"/><circle cx="54" cy="70" r="3.5" fill="#4f46e5"/><circle cx="75" cy="112" r="3.5" fill="#4f46e5"/><circle cx="145" cy="112" r="3.5" fill="#4f46e5"/><text x="110" y="137" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">Давхраа тус бүрд: 2, 8, 5 электрон</text></svg>`,
+    options: ["3-р үе, VA бүлэг (Фосфор)", "5-р үе, IIIA бүлэг (Инди)", "3-р үе, IIIA бүлэг (Хөнгөнцагаан)", "2-р үе, VA бүлэг (Азот)"],
+    answer: 0,
+    remediation: [
+      { q: "Атомын электрон давхрааны тоо нь үелэх хүснэгтийн юуг илэрхийлдэг вэ?", opts: ["Үеийн дугаарыг", "Бүлгийн дугаарыг", "Нейтроны тоог", "Атом массыг"], ans: 0 },
+      { q: "Гадаад давхрааны электроны тоо нь үндсэн бүлгийн юуг заадаг вэ?", opts: ["Бүлгийн дугаарыг", "Үеийн дугаарыг", "Протоны тоог", "Цөмийн цэнэгийг"], ans: 0 },
+      { q: "Электрон байгуулалт нь (2, 8, 5) бол нийт хэдэн давхраатай вэ?", opts: ["3 давхраа (3-р үе)", "5 давхраа (5-р үе)", "2 давхраа (2-р үе)", "15 давхраа"], ans: 0 },
+      { q: "Дэс дугаар нь 15 (Z=15) байх элемент аль нь вэ?", opts: ["Фосфор (P)", "Хүхэр (S)", "Цахиур (Si)", "Азот (N)"], ans: 0 }
+    ]
+  },
+  {
+    id: "L2_811_2", level: 2, criterion: "8.1.1", type: "fill",
+    prompt: "Үелэх хүснэгтийн 3-р үеийн элементүүдийн хүснэгтийг ажиглан шинж чанарын өөрчлөлтийн дүгнэлтийг нөхөөрэй.",
+    svg: `<div class="overflow-x-auto"><table class="w-full max-w-lg mx-auto text-center text-xs border-collapse border border-slate-300 bg-white"><tr class="bg-indigo-600 text-white font-bold"><th class="border border-slate-300 p-1.5">IA</th><th class="border border-slate-300 p-1.5">IIA</th><th class="border border-slate-300 p-1.5">IIIA</th><th class="border border-slate-300 p-1.5">IVA</th><th class="border border-slate-300 p-1.5">VA</th><th class="border border-slate-300 p-1.5">VIA</th><th class="border border-slate-300 p-1.5">VIIA</th></tr><tr class="font-bold text-slate-800"><td class="border border-slate-300 p-1.5 bg-amber-50">₁₁Na</td><td class="border border-slate-300 p-1.5 bg-amber-50">₁₂Mg</td><td class="border border-slate-300 p-1.5 bg-amber-50">₁₃Al</td><td class="border border-slate-300 p-1.5 bg-emerald-50">₁₄Si</td><td class="border border-slate-300 p-1.5 bg-sky-50">₁₅P</td><td class="border border-slate-300 p-1.5 bg-sky-50">₁₆S</td><td class="border border-slate-300 p-1.5 bg-sky-50">₁₇Cl</td></tr></table></div>`,
+    sentences: [
+      { text: "1. 3-р үеийн дагуу Na-аас Cl хүртэл зүүнээс баруун тийш металл шинж", options: ["буурна", "ихэснэ", "өөрчлөгдөхгүй"], ans: 0 },
+      { text: "2. 3-р үеийн элементүүдийн атомын гадаад давхрааны электроны тоо 1-ээс", options: ["7 хүртэл ихэснэ", "1 хүртэл буурна", "тогтмол байна"], ans: 0 },
+      { text: "3. Эдгээр элементүүдээс хамгийн идэвхтэй металл нь", options: ["Натри (Na)", "Хлор (Cl)", "Цахиур (Si)"], ans: 0 }
+    ],
+    remediation: [
+      { q: "Үелэх хүснэгтийн нэг үеийн дагуу зүүнээс баруун тийш ямар шинж чанар ихэсдэг вэ?", opts: ["Металл биш шинж", "Металл шинж", "Атомын радиус", "Давхрааны тоо"], ans: 0 },
+      { q: "IA бүлэгт байрлах Na (Натри) ямар шинжтэй элемент вэ?", opts: ["Идэвхтэй шүлтийн металл", "Инертийн хий", "Галоген", "Металл биш"], ans: 0 },
+      { q: "VIIA бүлэгт байрлах Cl (Хлор) ямар шинжтэй элемент вэ?", opts: ["Идэвхтэй металл биш (галоген)", "Шүлтийн металл", "Шүлтийн газрын металл", "Инертийн хий"], ans: 0 },
+      { q: "Нэг үеийн элементүүдийн юу нь ижил байдаг вэ?", opts: ["Электрон давхрааны тоо", "Протоны тоо", "Гадаад электроны тоо", "Атом масс"], ans: 0 }
+    ]
+  },
+  {
+    id: "L2_8211_1", level: 2, criterion: "8.2.1.1", type: "mcq",
+    prompt: "Зураг дээрх мензурк дэх шингэний эзлэхүүний заалтыг зөв уншина уу.",
+    svg: `<svg viewBox="0 0 200 160" class="w-full max-w-[210px] mx-auto"><rect x="65" y="15" width="55" height="130" rx="3" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/><path d="M66 64 Q92.5 72 119 64 L119 144 L66 144 Z" fill="#38bdf8" opacity="0.7"/><path d="M66 64 Q92.5 72 119 64" fill="none" stroke="#0369a1" stroke-width="2"/><line x1="66" y1="30" x2="90" y2="30" stroke="#0f172a" stroke-width="1.5"/><text x="95" y="34" font-size="11" font-weight="bold">40 мл</text><line x1="66" y1="39.5" x2="80" y2="39.5" stroke="#475569" stroke-width="1"/><line x1="66" y1="49" x2="80" y2="49" stroke="#475569" stroke-width="1"/><line x1="66" y1="58.5" x2="80" y2="58.5" stroke="#475569" stroke-width="1"/><line x1="66" y1="68" x2="80" y2="68" stroke="#ef4444" stroke-width="1.5"/><line x1="66" y1="77.5" x2="90" y2="77.5" stroke="#0f172a" stroke-width="1.5"/><text x="95" y="81" font-size="11" font-weight="bold">30 мл</text><line x1="66" y1="96.5" x2="80" y2="96.5" stroke="#475569" stroke-width="1"/><line x1="66" y1="115.5" x2="90" y2="115.5" stroke="#0f172a" stroke-width="1.5"/><text x="95" y="119" font-size="11" font-weight="bold">20 мл</text></svg>`,
+    options: ["32 мл", "35 мл", "38 мл", "28 мл"],
+    answer: 0,
+    remediation: [
+      { q: "30 мл ба 40 мл-ийн хооронд 5 тэнцүү зай (хуваарь) байвал 1 жижиг зураас хэдэн мл-ийг заах вэ?", opts: ["2 мл ((40-30)/5 = 2)", "1 мл", "5 мл", "0.5 мл"], ans: 0 },
+      { q: "Мензуркийн заалтыг уншихдаа менискийн аль хэсгийг хардаг вэ?", opts: ["Хүнхэр гадаргуугийн доод ирмэгийг", "Ханан дахь дээд ирмэгийг", "Савны ёроолыг", "Дундаж цэгийг"], ans: 0 },
+      { q: "30 мл-ээс дээш 1 жижиг зураас (1 зураас = 2 мл) дээр менискийн доод ирмэг байвал хэдэн мл болох вэ?", opts: ["32 мл", "31 мл", "34 мл", "35 мл"], ans: 0 },
+      { q: "Шингэний эзлэхүүнийг хэмжих нэгж юу вэ?", opts: ["миллилитр (мл) эсвэл см³", "грамм (г)", "секунд (с)", "градус (°C)"], ans: 0 }
+    ]
+  },
+  {
+    id: "L2_8211_2", level: 2, criterion: "8.2.1.1", type: "match",
+    prompt: "Зураг дээрх 4 хэмжих хэрэгслийн заалтыг тус бүрийн зөв утгатай нь харгалзуулна уу.",
+    svg: `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-xl mx-auto text-center text-xs"><div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5"><div class="font-extrabold text-sky-700">🌡️ Термометр</div><div class="text-base font-black text-slate-800 mt-1">24 °C</div></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"><div class="font-extrabold text-emerald-700">⚖️ Жин</div><div class="text-base font-black text-slate-800 mt-1">15.5 г</div></div><div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><div class="font-extrabold text-amber-700">⏱️ Секундомер</div><div class="text-base font-black text-slate-800 mt-1">01:15</div></div><div class="bg-purple-50 border border-purple-200 rounded-xl p-2.5"><div class="font-extrabold text-purple-700">🧪 Мензурк</div><div class="text-base font-black text-slate-800 mt-1">50 мл</div></div></div>`,
+    pairs: [
+      { left: "Термометр: 24 °C", right: "Урвалын орчны температур (24 градус Цельс)" },
+      { left: "Электрон жин: 15.5 г", right: "Хуурай бодисын масс (15.5 грамм)" },
+      { left: "Секундомер: 01:15", right: "Урвал явагдсан хугацаа (75 секунд)" },
+      { left: "Мензурк: 50 мл", right: "Уусмалын эзлэхүүн (50 миллилитр)" }
+    ],
+    remediation: [
+      { q: "Секундомерийн заалт 01:15 (1 минут 15 секунд) нь нийт хэдэн секундтэй тэнцүү вэ?", opts: ["75 секунд", "115 секунд", "65 секунд", "15 секунд"], ans: 0 },
+      { q: "Электрон жин дээрх 'г' (g) тэмдэглэгээ ямар физик хэмжигдэхүүний нэгж вэ?", opts: ["Масс", "Эзлэхүүн", "Температур", "Хугацаа"], ans: 0 },
+      { q: "Термометрийн '°C' нэгжийг юу гэж уншдаг вэ?", opts: ["Градус Цельс", "Миллилитр", "Грамм", "Секунд"], ans: 0 },
+      { q: "50 мл нь хэдэн сантиметр куб (см³)-тэй тэнцүү вэ?", opts: ["50 см³", "5 см³", "500 см³", "0.5 см³"], ans: 0 }
+    ]
+  },
+  {
+    id: "L2_8212_1", level: 2, criterion: "8.2.1.2", type: "fill",
+    prompt: "Хлорид, сульфат, нитрат давс гарган авахын тулд ямар хүчил сонгохыг хүснэгтийн дагуу нөхөөрэй.",
+    svg: `<table class="w-full max-w-md mx-auto text-xs border-collapse border border-amber-300 bg-white text-center"><tr class="bg-amber-600 text-white font-bold"><th class="p-1.5 border border-amber-300">Гарган авах давс</th><th class="p-1.5 border border-amber-300">Хэрэглэх хүчил</th></tr><tr><td class="p-1.5 border border-amber-300 font-bold">Цайрын хлорид</td><td class="p-1.5 border border-amber-300 text-sky-700 font-bold">Давсны хүчил (HCl)</td></tr><tr><td class="p-1.5 border border-amber-300 font-bold">Зэсийн сульфат</td><td class="p-1.5 border border-amber-300 text-sky-700 font-bold">Хүхрийн хүчил (H₂SO₄)</td></tr><tr><td class="p-1.5 border border-amber-300 font-bold">Кальцийн нитрат</td><td class="p-1.5 border border-amber-300 text-sky-700 font-bold">Азотын хүчил (HNO₃)</td></tr></table>`,
+    sentences: [
+      { text: "1. Магни + Давсны хүчил →", options: ["Магнийн хлорид + Устөрөгч", "Магнийн сульфат + Устөрөгч", "Магнийн нитрат + Ус"], ans: 0 },
+      { text: "2. Зэсийн карбонат + Хүхрийн хүчил →", options: ["Зэсийн сульфат + Ус + Нүүрсхүчлийн хий", "Зэсийн хлорид + Устөрөгч", "Зэсийн нитрат + Ус"], ans: 0 },
+      { text: "3. Кальцийн карбонат + Азотын хүчил →", options: ["Кальцийн нитрат + Ус + Нүүрсхүчлийн хий", "Кальцийн хлорид + Ус", "Кальцийн сульфат + Устөрөгч"], ans: 0 }
+    ],
+    remediation: [
+      { q: "Металлын хлорид давс гарган авахад ямар хүчил ашигладаг вэ?", opts: ["Давсны хүчил (HCl)", "Хүхрийн хүчил (H₂SO₄)", "Азотын хүчил (HNO₃)", "Нүүрсний хүчил"], ans: 0 },
+      { q: "Металлын сульфат давс гарган авахад ямар хүчил хэрэглэх вэ?", opts: ["Хүхрийн хүчил (H₂SO₄)", "Давсны хүчил (HCl)", "Азотын хүчил (HNO₃)", "Цууны хүчил"], ans: 0 },
+      { q: "Азотын хүчлээр (HNO₃) металлын карбонатыг үйлчлэхэд ямар төрлийн давс үүсэх вэ?", opts: ["Металлын нитрат", "Металлын хлорид", "Металлын сульфат", "Металлын карбонат"], ans: 0 },
+      { q: "Карбонат + Хүчил урвалаар давснаас гадна ямар 2 бодис заавал үүсдэг вэ?", opts: ["Ус ба Нүүрсхүчлийн хий", "Устөрөгч ба Хүчилтөрөгч", "Зөвхөн ус", "Зөвхөн устөрөгч"], ans: 0 }
+    ]
+  },
+  {
+    id: "L2_8212_2", level: 2, criterion: "8.2.1.2", type: "mcq",
+    prompt: "Зурагт үзүүлсэн шүүх багажийг ашиглан урвалын холимгоос усанд уусдаггүй давс (тунадас)-ыг ялгаж авчээ. Шүүлтүүрийн цаасан дээр үлдсэн хатуу бодисыг юу гэж нэрлэх вэ?",
+    svg: `<svg viewBox="0 0 240 135" class="w-full max-w-[240px] mx-auto"><polygon points="75,20 165,20 126,75 126,102 114,102 114,75" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><polygon points="86,23 154,23 120,68" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/><circle cx="120" cy="52" r="5" fill="#b45309"/><text x="172" y="42" font-size="10" font-weight="bold" fill="#b45309">← Хатуу тунадас</text><rect x="92" y="106" width="56" height="24" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="172" y="120" font-size="10" font-weight="bold" fill="#0369a1">← Шүүгдэс (шингэн)</text></svg>`,
+    options: ["Тунадас (үлдэгдэл)", "Шүүгдэс (фильтрат)", "Уур", "Уусгагч"],
+    answer: 0,
+    remediation: [
+      { q: "Шүүх аргаар ямар холимгийг ялгадаг вэ?", opts: ["Усанд уусдаггүй хатуу бодис ба шингэний холимгийг", "Хоёр тунгалаг шингэний холимгийг", "Усанд бүрэн ууссан давсны уусмалыг", "Хоёр хийн холимгийг"], ans: 0 },
+      { q: "Шүүлтүүрийн цаасыг нэвтэрч доорх стаканд цугларсан тунгалаг шингэнийг юу гэдэг вэ?", opts: ["Шүүгдэс (фильтрат)", "Тунадас", "Шороо", "Уур"], ans: 0 },
+      { q: "Шүүлтүүрийн цаасан дээр тогтож үлдсэн уусдаггүй хатуу бодисыг юу гэж нэрлэх вэ?", opts: ["Тунадас", "Шүүгдэс", "Уусмал", "Хий"], ans: 0 },
+      { q: "Шүүх туршилт хийхэд ямар хэрэгсэл заавал хэрэгтэй вэ?", opts: ["Юүлүүр ба шүүлтүүрийн цаас", "Термометр ба жин", "Спиртэн дэн ба аяга", "Секундомер"], ans: 0 }
+    ]
+  },
+  // III ТҮВШИН
+  {
+    id: "L3_811_1", level: 3, criterion: "8.1.1", type: "mcq",
+    prompt: "А ба Б хоёр элементийн атомын бүтцийн өгөгдлийг хүснэгтэд өгчээ. А ба Б хоёр хоорондоо химийн шинж чанараараа төстэй байх үндэслэлийг сонгоорой.",
+    svg: `<table class="w-full max-w-md mx-auto text-xs border-collapse border border-indigo-200 bg-white text-center"><tr class="bg-indigo-600 text-white font-bold"><th class="p-2 border border-indigo-200">Элемент</th><th class="p-2 border border-indigo-200">Протоны тоо</th><th class="p-2 border border-indigo-200">Электрон байгуулалт</th></tr><tr><td class="p-2 border border-indigo-200 font-bold">Элемент А (₃Li)</td><td class="p-2 border border-indigo-200">3</td><td class="p-2 border border-indigo-200 font-bold text-indigo-700">2, 1</td></tr><tr><td class="p-2 border border-indigo-200 font-bold">Элемент Б (₁₁Na)</td><td class="p-2 border border-indigo-200">11</td><td class="p-2 border border-indigo-200 font-bold text-indigo-700">2, 8, 1</td></tr></table>`,
+    options: ["Гадаад давхраандаа ижил 1 электронтой (IA бүлэгт оршдог) учир", "Цөмийн цэнэг нь ижил учир", "Электрон давхрааны тоо нь тэнцүү учир", "Нейтроны тоо нь ижил учир"],
+    answer: 0,
+    remediation: [
+      { q: "Нэг бүлэгт (жишээ нь IA бүлэгт) орших элементүүдийн юу нь ижил байдаг вэ?", opts: ["Гадаад давхрааны электроны тоо", "Нийт электроны тоо", "Давхрааны тоо", "Цөмийн цэнэг"], ans: 0 },
+      { q: "₃Li (2, 1) ба ₁₁Na (2, 8, 1) элементүүд хэддүгээр бүлэгт орших вэ?", opts: ["IA бүлэг", "IIA бүлэг", "IIIA бүлэг", "VIIA бүлэг"], ans: 0 },
+      { q: "Элементийн химийн шинж чанарыг юу голчлон тодорхойлдог вэ?", opts: ["Гадаад давхрааны валентын электроны тоо", "Нейтроны тоо", "Дотоод давхрааны 2 электрон", "Үеийн дугаар"], ans: 0 },
+      { q: "₁₉K (Кали: 2, 8, 8, 1) нь Li ба Na-тай шинж чанараараа төстэй юу?", opts: ["Тийм, гадаад давхраандаа 1 электронтой", "Үгүй, 4 давхраатай учраас огт өөр", "Үгүй, металл биш элемент", "Мэдэх боломжгүй"], ans: 0 }
+    ]
+  },
+  {
+    id: "L3_811_2", level: 3, criterion: "8.1.1", type: "fill",
+    prompt: "₂₀Ca (Кальци) ба ₁₂Mg (Магни) элементүүдийн атомын бүтцийг харьцуулан дүгнэлтийг гүйцээж нөхөөрэй.",
+    svg: `<div class="flex justify-center gap-6 items-center bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs"><div class="text-center"><div class="font-extrabold text-indigo-700 text-sm">₁₂Mg</div><div class="text-slate-600">Бүтэц: (2, 8, 2)</div><div class="text-slate-500">3-р үе, IIA бүлэг</div></div><div class="text-lg font-bold text-slate-400">🆚</div><div class="text-center"><div class="font-extrabold text-purple-700 text-sm">₂₀Ca</div><div class="text-slate-600">Бүтэц: (2, 8, 8, 2)</div><div class="text-slate-500">4-р үе, IIA бүлэг</div></div></div>`,
+    sentences: [
+      { text: "1. Кальци (Ca) нь Магни (Mg)-аас 1 электрон давхраагаар илүү тул атомын радиус нь", options: ["илүү том", "илүү жижиг", "ижил"], ans: 0 },
+      { text: "2. Бүлгийн дагуу дээрээс доош атомын радиус томорч гадаад электроноо алдах чадвар ихэсдэг тул Ca-ийн металл шинж Mg-аас", options: ["илүү хүчтэй", "илүү сул", "ялгаагүй"], ans: 0 },
+      { text: "3. Хоёулаа гадаад давхраандаа 2 электронтой тул ижил", options: ["IIA бүлэгт", "2-р үед", "VIIA бүлэгт"], ans: 0 }
+    ],
+    remediation: [
+      { q: "₂₀Ca-ийн электрон байгуулалт аль нь вэ?", opts: ["2, 8, 8, 2", "2, 8, 10", "2, 8, 2", "2, 18"], ans: 0 },
+      { q: "Нэг бүлгийн дагуу дээрээс доош атомын радиус хэрхэн өөрчлөгддөг вэ?", opts: ["Давхрааны тоо нэмэгдэх тул томорно", "Жижгэрнэ", "Өөрчлөгдөхгүй", "Тэг болно"], ans: 0 },
+      { q: "IIA бүлэгт Mg-ийн доор орших Ca-ийн металл шинж ямар байх вэ?", opts: ["Mg-аас илүү идэвхтэй металл", "Mg-аас сул металл", "Металл биш болно", "Инертийн хий болно"], ans: 0 },
+      { q: "Кальцийн цөмд хэдэн протон байдаг вэ?", opts: ["20", "12", "8", "40"], ans: 0 }
+    ]
+  },
+  {
+    id: "L3_8211_1", level: 3, criterion: "8.2.1.1", type: "mcq",
+    prompt: "Томруулсан мензуркийн хуваарийг ажиглаад 1 жижиг хуваарийн үнэ ба шингэний эзлэхүүнийг тохирох нарийвчлалтайгаар зөв уншсан хариултыг сонгоорой.",
+    svg: `<svg viewBox="0 0 220 155" class="w-full max-w-[230px] mx-auto"><rect x="60" y="12" width="65" height="130" rx="3" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/><path d="M61 73 Q92.5 85 124 73 L124 141 L61 141 Z" fill="#38bdf8" opacity="0.75"/><path d="M61 73 Q92.5 85 124 73" fill="none" stroke="#0369a1" stroke-width="2"/><line x1="61" y1="30" x2="92" y2="30" stroke="#0f172a" stroke-width="1.6"/><text x="97" y="34" font-size="11" font-weight="bold">25 мл</text><line x1="61" y1="40" x2="76" y2="40" stroke="#475569" stroke-width="1"/><line x1="61" y1="50" x2="76" y2="50" stroke="#475569" stroke-width="1"/><line x1="61" y1="60" x2="76" y2="60" stroke="#475569" stroke-width="1"/><line x1="61" y1="70" x2="76" y2="70" stroke="#475569" stroke-width="1"/><line x1="61" y1="80" x2="84" y2="80" stroke="#ef4444" stroke-width="1.6"/><line x1="61" y1="90" x2="76" y2="90" stroke="#475569" stroke-width="1"/><line x1="61" y1="100" x2="76" y2="100" stroke="#475569" stroke-width="1"/><line x1="61" y1="110" x2="76" y2="110" stroke="#475569" stroke-width="1"/><line x1="61" y1="120" x2="76" y2="120" stroke="#475569" stroke-width="1"/><line x1="61" y1="130" x2="92" y2="130" stroke="#0f172a" stroke-width="1.6"/><text x="97" y="134" font-size="11" font-weight="bold">20 мл</text></svg>`,
+    options: ["Хуваарийн үнэ: 0.5 мл; Заалт: 22.5 мл", "Хуваарийн үнэ: 1.0 мл; Заалт: 25.0 мл", "Хуваарийн үнэ: 0.5 мл; Заалт: 23.5 мл", "Хуваарийн үнэ: 0.2 мл; Заалт: 22.0 мл"],
+    answer: 0,
+    remediation: [
+      { q: "20 мл ба 25 мл-ийн хооронд 10 тэнцүү жижиг хуваарь байвал 1 хуваарийн үнэ хэд вэ?", opts: ["0.5 мл ((25-20)/10 = 0.5)", "1.0 мл", "0.1 мл", "2.5 мл"], ans: 0 },
+      { q: "20 мл-ээс дээш яг 5 дахь зураас дээр менискийн доод ирмэг байвал эзлэхүүн хэд вэ?", opts: ["20 + 5 × 0.5 = 22.5 мл", "25.0 мл", "20.5 мл", "21.5 мл"], ans: 0 },
+      { q: "Хэрэв та менискийг дээрээс нь доош өнгийж харвал заалт ямар гарах вэ?", opts: ["Бодит хэмжээнээс ихэсч буруу уншигдана", "Яг зөв гарна", "Тэг заана", "Багасч гарна"], ans: 0 },
+      { q: "Нарийвчлалтай хэмжилт хийхэд ямар амсартай мензурк илүү тохиромжтой вэ?", opts: ["Нарийн, жижиг хуваарьтай мензурк", "Маш өргөн стакан", "Хуваарьгүй колбо", "Шилэн аяга"], ans: 0 }
+    ]
+  },
+  {
+    id: "L3_8211_2", level: 3, criterion: "8.2.1.1", type: "fill",
+    prompt: "Термометр болон электрон жингийн нарийвчлалтай хэмжилтийн утгуудыг тооцоолж нөхөөрэй.",
+    svg: `<svg viewBox="0 0 260 110" class="w-full max-w-[270px] mx-auto"><rect x="20" y="20" width="120" height="32" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="26" y="32" width="76" height="8" rx="2" fill="#ef4444"/><text x="45" y="65" font-size="10" font-weight="bold" fill="#334155">30°C</text><text x="95" y="65" font-size="10" font-weight="bold" fill="#ef4444">36.5°C</text><text x="125" y="65" font-size="10" font-weight="bold" fill="#334155">40°C</text><rect x="160" y="20" width="85" height="45" rx="8" fill="#0f172a"/><text x="202" y="48" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="15" font-weight="bold">12.45 g</text><text x="202" y="80" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Нарийвчлал: 0.01 г</text></svg>`,
+    sentences: [
+      { text: "1. Урвалын эхэнд температур 21.0 °C байгаад 36.5 °C болж өссөн бол температур", options: ["15.5 °C-аар нэмэгдсэн", "57.5 °C-аар нэмэгдсэн", "14.5 °C-аар буурсан"], ans: 0 },
+      { text: "2. Хоосон жигнэх цаас 1.25 г, харин давстайгаа нийлээд 12.45 г болсон бол цэвэр давсны масс", options: ["11.20 г", "13.70 г", "12.45 г"], ans: 0 },
+      { text: "3. Дээрх электрон жингийн хэмжих нарийвчлал нь", options: ["0.01 г", "1.0 г", "10 г"], ans: 0 }
+    ],
+    remediation: [
+      { q: "36.5 °C-аас 21.0 °C-ийг хасахад температурын өөрчлөлт хэд гарах вэ?", opts: ["15.5 °C", "16.5 °C", "57.5 °C", "15.0 °C"], ans: 0 },
+      { q: "Нийт масс (12.45 г)-аас савны масс (1.25 г)-ыг хасахад бодисын цэвэр масс хэд вэ?", opts: ["11.20 г", "13.70 г", "11.00 г", "10.20 г"], ans: 0 },
+      { q: "Дэлгэц дээр 12.45 g гэж таслалын ард 2 орон гарч байвал жингийн нарийвчлал хэд вэ?", opts: ["0.01 г", "0.1 г", "1 г", "0.001 г"], ans: 0 },
+      { q: "Хэмжилтийн алдааг багасгахын тулд туршилтыг яах нь зүйтэй вэ?", opts: ["Хэмжилтийг 2-3 удаа давтаж дунджийг олох", "Нэг л удаа хурдан харах", "Багажийг сэгсрэх", "Нэгжийг нь хасах"], ans: 0 }
+    ]
+  },
+  {
+    id: "L3_8212_1", level: 3, criterion: "8.2.1.2", type: "mcq",
+    prompt: "Сурагч зэсийн сульфатын цэнхэр уусмал гарган авахаар хар өнгөтэй зэсийн оксид дээр шингэрүүлсэн хүхрийн хүчил нэмж бүлээсгэжээ. Урвал явагдсаныг ямар шинж тэмдгээр нотлох вэ?",
+    svg: `<svg viewBox="0 0 260 110" class="w-full max-w-[270px] mx-auto"><rect x="25" y="25" width="55" height="65" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/><circle cx="45" cy="80" r="4" fill="#0f172a"/><circle cx="58" cy="82" r="4" fill="#0f172a"/><circle cx="52" cy="76" r="4" fill="#0f172a"/><text x="52" y="103" text-anchor="middle" font-size="9" font-weight="bold">Хар нунтаг + H₂SO₄</text><text x="125" y="62" text-anchor="middle" font-size="16" font-weight="bold" fill="#0284c7">→</text><rect x="170" y="25" width="55" height="65" rx="4" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"/><text x="197" y="103" text-anchor="middle" font-size="9" font-weight="bold" fill="#0369a1">Цэнхэр уусмал (CuSO₄)</text></svg>`,
+    options: ["Хар өнгийн нунтаг уусч, уусмал тод цэнхэр өнгөтэй болсноор", "Уусмал хөлдөж мөс болсноор", "Шар өнгийн хий ялгарснаар", "Ямар ч өнгө өөрчлөгдөөгүйгээр"],
+    answer: 0,
+    remediation: [
+      { q: "Зэсийн сульфатын (CuSO₄) усан уусмал ямар өнгөтэй байдаг вэ?", opts: ["Тод цэнхэр", "Хар", "Ягаан", "Шар"], ans: 0 },
+      { q: "Зэсийн оксид + Хүхрийн хүчил урвалаар ямар давс үүсэх вэ?", opts: ["Зэсийн сульфат", "Зэсийн хлорид", "Зэсийн нитрат", "Цайрын сульфат"], ans: 0 },
+      { q: "Химийн урвал явагдсаныг ямар өөрчлөлтүүдээр нотолж болох вэ?", opts: ["Өнгө өөрчлөгдөх, хий ялгарах, тунадас буух", "Зөвхөн сав хагарах", "Зөвхөн жин нэмэгдэх", "Ус хөлдөх"], ans: 0 },
+      { q: "Хэрэв илүүдэл зэсийн оксид уусахгүй ёроолд үлдвэл яаж ялгах вэ?", opts: ["Шүүх аргаар ялгана", "Үлээж гаргана", "Соронзоор татна", "Шууд ууршуулна"], ans: 0 }
+    ]
+  },
+  {
+    id: "L3_8212_2", level: 3, criterion: "8.2.1.2", type: "fill",
+    prompt: "Илүүдэл цайрын үртэс ба давсны хүчлийн урвалаас цэвэр цайрын хлоридын талст гарган авах туршилтын дарааллыг зөв нөхөөрэй.",
+    svg: `<div class="flex flex-wrap items-center justify-center gap-2 bg-sky-50 p-3 rounded-xl border border-sky-200 text-xs font-bold"><span class="bg-white px-2.5 py-1.5 rounded-lg border">1. Урвал явуулах</span><span>→</span><span class="bg-amber-100 text-amber-900 px-2.5 py-1.5 rounded-lg border border-amber-300">2. Шүүх (илүүдэл Zn ялгах)</span><span>→</span><span class="bg-rose-100 text-rose-900 px-2.5 py-1.5 rounded-lg border border-rose-300">3. Ууршуулах (талст авах)</span></div>`,
+    sentences: [
+      { text: "1. Эхлээд урвалд ороогүй үлдсэн илүүдэл хатуу цайрыг уусмалаас салгахын тулд", options: ["шүүх аргыг", "ууршуулах аргыг", "хөлдөөх аргыг"], ans: 0 },
+      { text: "2. Шүүгдэж гарсан тунгалаг цайрын хлоридын уусмалыг ууршуулах аяганд хийж халаахад ус нь ууршиж", options: ["цайрын хлоридын талст", "цэвэр ус", "устөрөгчийн хий"], ans: 0 },
+      { text: "3. Усанд сайн уусдаг давсыг уусмалаас нь гарган авахад", options: ["ууршуулах арга", "зөвхөн шүүх арга", "тунгаах арга"], ans: 0 }
+    ],
+    remediation: [
+      { q: "Усанд уусдаг давсны уусмалаас хуурай давсны талст гарган авахад ямар арга хэрэглэх вэ?", opts: ["Ууршуулах (талсжуулах) арга", "Зөвхөн шүүх арга", "Соронздож ялгах", "Шүүлтүүрээр барих"], ans: 0 },
+      { q: "Яагаад ууршуулахаас өмнө заавал шүүх шаардлагатай вэ?", opts: ["Урвалд ороогүй илүүдэл хатуу металлыг ялгахын тулд", "Усыг хүйтэн болгохын тулд", "Хүчил нэмэхийн тулд", "Өнгийг нь арилгахын тулд"], ans: 0 },
+      { q: "Ууршуулах үед уусмалын ямар бүрэлдэхүүн хэсэг уур болж дэгдэх вэ?", opts: ["Ус (уусгагч)", "Давсны талст", "Шилэн аяга", "Металл"], ans: 0 },
+      { q: "Ууршуулах аяганд юу үлдэх вэ?", opts: ["Хатуу давсны талст", "Зөвхөн ус", "Устөрөгчийн хий", "Шүүлтүүрийн цаас"], ans: 0 }
+    ]
+  },
+  // IV ТҮВШИН
+  {
+    id: "L4_811_1", level: 4, criterion: "8.1.1", type: "mcq",
+    prompt: "Яагаад VIIA бүлгийн элементүүд (₉F, ₁₇Cl) идэвхтэй металл биш шинжтэй байдаг бол VIIIA бүлгийн элементүүд (₂He, ₁₀Ne, ₁₈Ar) химийн урвалд ордоггүй идэвхгүй (инертийн) байдаг вэ?",
+    svg: `<div class="grid grid-cols-2 gap-3 max-w-md mx-auto text-xs"><div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-center"><div class="font-extrabold text-rose-700">₁₇Cl (VIIA бүлэг)</div><div class="font-mono font-bold text-slate-800 my-1">2, 8, 7</div><div class="text-slate-600">Гадаад давхраа дутуу (7e⁻)</div></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center"><div class="font-extrabold text-emerald-700">₁₈Ar (VIIIA бүлэг)</div><div class="font-mono font-bold text-slate-800 my-1">2, 8, 8</div><div class="text-slate-600">Гадаад давхраа дүүрсэн (8e⁻)</div></div></div>`,
+    options: ["VIIA бүлэг гадаад давхраагаа гүйцээхийн тулд 1e⁻ амархан авдаг бол VIIIA бүлгийн гадаад давхраа бүрэн дүүрсэн тогтвортой бүтэцтэй учраас", "VIIIA бүлгийн элементүүд цөмдөө протон агуулдаггүй учраас", "VIIA бүлгийн элементүүд бүгд хатуу металл байдаг учраас", "₁₈Ar нь ₁₇Cl-оос цөөн электрон давхраатай учраас"],
+    answer: 0,
+    remediation: [
+      { q: "Инертийн хий (Ne, Ar)-н гадаад электрон давхраа хэдэн электроноор дүүрсэн байдаг вэ?", opts: ["8 электроноор (октет бүтэц)", "1 электроноор", "7 электроноор", "4 электроноор"], ans: 0 },
+      { q: "Галогенууд (F, Cl) тогтвортой 8 электронт бүтэцтэй болохын тулд яах хандлагатай вэ?", opts: ["1 электрон нэгдүүлэн авах", "7 электрон алдах", "Протон алдах", "Нейтрон нэмэх"], ans: 0 },
+      { q: "Яагаад ₂He (Гели) гадаад давхраандаа 2 электронтой хэрнээ VIIIA бүлэгт ордог вэ?", opts: ["1-р давхраа 2 электроноор бүрэн дүүрдэг учраас", "Алдаагаар орсон", "Металл учраас", "20 электронтой учраас"], ans: 0 },
+      { q: "Атомын химийн идэвхтэй байдал юунаас шууд хамаарах вэ?", opts: ["Гадаад давхрааны дүүргэлтээс", "Атомын өнгөнөөс", "Үелэх хүснэгтийн хэмжээнээс", "Нейтроны массаас"], ans: 0 }
+    ]
+  },
+  {
+    id: "L4_811_2", level: 4, criterion: "8.1.1", type: "fill",
+    prompt: "Үл мэдэгдэх X, Y, Z гурван элементийн атомын бүтцийн мэдээлэлд дүн шинжилгээ хийж зөв дүгнэлтийг бүтээнэ үү.",
+    svg: `<table class="w-full max-w-lg mx-auto text-xs border-collapse border border-purple-200 bg-white text-center"><tr class="bg-purple-700 text-white font-bold"><th class="p-1.5 border">Элемент</th><th class="p-1.5 border">Цөмийн цэнэг</th><th class="p-1.5 border">Электрон давхраа</th><th class="p-1.5 border">Гадаад e⁻</th></tr><tr><td class="p-1.5 border font-bold">X</td><td class="p-1.5 border">+9</td><td class="p-1.5 border">2</td><td class="p-1.5 border">7</td></tr><tr><td class="p-1.5 border font-bold">Y</td><td class="p-1.5 border">+11</td><td class="p-1.5 border">3</td><td class="p-1.5 border">1</td></tr><tr><td class="p-1.5 border font-bold">Z</td><td class="p-1.5 border">+19</td><td class="p-1.5 border">4</td><td class="p-1.5 border">1</td></tr></table>`,
+    sentences: [
+      { text: "1. Гадаад давхраандаа 7 электронтой, цөмийн цэнэг +9 бүхий X элемент нь хамгийн идэвхтэй", options: ["металл биш (Фтор)", "шүлтийн металл", "инертийн хий"], ans: 0 },
+      { text: "2. Y ба Z элементүүд хоёулаа IA бүлгийн металл боловч Z нь 4 давхраатай тул Y-ээс", options: ["илүү идэвхтэй металл", "идэвх муутай металл", "жижиг радиустай"], ans: 0 },
+      { text: "3. X ба Y хоёр харилцан үйлчлэхэд Y атом гадаад 1 электроноо X атомд", options: ["шилжүүлэн өгнө", "хувааж авна", "протон солилцоно"], ans: 0 }
+    ],
+    remediation: [
+      { q: "Цөмийн цэнэг нь +9 байх элемент үелэх хүснэгтэд аль нь вэ?", opts: ["Фтор (₉F)", "Хүчилтөрөгч (₈O)", "Неон (₁₀Ne)", "Натри (₁₁Na)"], ans: 0 },
+      { q: "Y (+11, Na) ба Z (+19, K) хоёрын аль нь гадаад электроноо илүү хялбар алдах вэ?", opts: ["Z (₁₉K) — цөмөөсөө илүү хол 4-р давхраанд орших тул", "Y (₁₁Na)", "Хоёулаа адилхан", "Аль нь ч алдахгүй"], ans: 0 },
+      { q: "Металл (Na) ба металл биш (F) урвалд ороход электрон хаашаа шилжих вэ?", opts: ["Металлаас металл биш рүү", "Металл бишээс металл руу", "Шилжихгүй", "Цөм рүү орно"], ans: 0 },
+      { q: "Z элементийн электрон байгуулалт ямар байх вэ?", opts: ["2, 8, 8, 1", "2, 8, 1", "2, 7", "2, 8, 9"], ans: 0 }
+    ]
+  },
+  {
+    id: "L4_8211_1", level: 4, criterion: "8.2.1.1", type: "mcq",
+    prompt: "Сурагч 25.0 мл давсны хүчлийн уусмалыг яг нарийвчлалтай хэмжиж аваад, дээр нь карбонатын нунтаг хийж хий ялгаруулан зайлж холих туршилт төлөвлөжээ. Аль багц хэрэгслийг сонгох нь хамгийн оновчтой вэ?",
+    svg: `<div class="grid grid-cols-2 gap-3 max-w-md mx-auto text-xs"><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center"><div class="font-bold text-emerald-800">Зорилго 1</div><div class="text-slate-600 mt-0.5">25.0 мл шингэн нарийн хэмжих</div></div><div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-center"><div class="font-bold text-sky-800">Зорилго 2</div><div class="text-slate-600 mt-0.5">Урвалыг цалгиулахгүй зайлж явуулах</div></div></div>`,
+    options: ["25 мл-ийн мензурк (эсвэл пипетка) ба Конусан колбо", "500 мл-ийн том стакан ба Ууршуулах аяга", "Шүүгч юүлүүр ба Термометр", "Электрон жин ба Секундомер"],
+    answer: 0,
+    remediation: [
+      { q: "25.0 мл шингэнийг хамгийн бага алдаатай хэмжихэд ямар багтаамжтай мензурк сонгох вэ?", opts: ["25 мл эсвэл 50 мл-ийн нарийн мензурк", "1000 мл-ийн том мензурк", "Хуваарьгүй стакан", "Конусан колбо"], ans: 0 },
+      { q: "Хий ялгарч шуугих урвалыг асгаж цалгиулахгүй зайлан явуулахад ямар сав тохиромжтой вэ?", opts: ["Конусан колбо", "Хавтгай таваг", "Ууршуулах аяга", "Юүлүүр"], ans: 0 },
+      { q: "Яагаад конусан колбоны амсар нарийн, ёроол нь өргөн байдаг вэ?", opts: ["Эргүүлж зайлахад шингэн гадагш цалгиж асгардаггүй тул", "Гоё харагдахын тулд", "Жинлэхэд амар тул", "Хөлдөөхөд зориулсан тул"], ans: 0 },
+      { q: "Хэрэв 25 мл шингэнийг 500 мл-ийн бүдүүн стаканаар хэмжвэл ямар алдаа гарах вэ?", opts: ["Хэмжилтийн алдаа маш их гарна", "Илүү нарийвчлалтай болно", "Алдаа гарахгүй", "Шингэн ууршина"], ans: 0 }
+    ]
+  },
+  {
+    id: "L4_8211_2", level: 4, criterion: "8.2.1.1", type: "match",
+    prompt: "Туршилтын өөр өөр зорилго бүрт тохирох хамгийн оновчтой шил сав, багажийн хослолыг харгалзуулна уу.",
+    svg: `<div class="bg-purple-50 border border-purple-200 rounded-xl p-2.5 text-center text-xs font-bold text-purple-900">🔬 Туршилтын зорилго → Тохирох хэрэгслийг оновчтой сонгох</div>`,
+    pairs: [
+      { left: "Уусмалаас давсны хуурай талст гаргах", right: "Ууршуулах аяга, гурван хөлт, спиртэн дэн" },
+      { left: "Урвалд ороогүй хатуу тунадсыг ялгах", right: "Шүүгч юүлүүр, шүүлтүүрийн цаас, стакан" },
+      { left: "Хүчил + Металлын урвалын хурдыг судлах", right: "Электрон жин, мензурк, секундомер" },
+      { left: "Уусмал бэлтгэх үед дулаан ялгаралтыг хэмжих", right: "Стакан, шилэн савх, термометр" }
+    ],
+    remediation: [
+      { q: "Уусмалыг халааж усыг нь ууршуулахад ямар амсар өргөнтэй шаазан сав ашигладаг вэ?", opts: ["Ууршуулах аяга", "Нарийн хуруу шил", "Мензурк", "Пипетка"], ans: 0 },
+      { q: "Уусмалыг хутгахад термометрийг ашиглаж болох уу?", opts: ["Үгүй, хагарч болзошгүй тул шилэн савхаар хутгана", "Тийм, үргэлж болно", "Зөвхөн хүйтэн усанд болно", "Хамаагүй"], ans: 0 },
+      { q: "Урвалын хурдыг хэмжихэд яагаад жин ба секундомер хоёулаа хэрэгтэй вэ?", opts: ["Тодорхой масстай бодис хэдэн секундэд урвалд орж дуусахыг хэмжих тул", "Температур хэмжих тул", "Эзлэхүүн олох тул", "Шүүхийн тулд"], ans: 0 },
+      { q: "Спиртэн дэнгээр халаах үед савыг юун дээр байрлуулдаг вэ?", opts: ["Гурван хөлт тулгуур ба тор дээр", "Гартаа барьж", "Цаасан дээр", "Хуванцар тавиур дээр"], ans: 0 }
+    ]
+  },
+  {
+    id: "L4_8212_1", level: 4, criterion: "8.2.1.2", type: "mcq",
+    prompt: "Лабораторид зэс (Cu) ба цайрын (Zn) үртэсний холимгоос цэвэр цайрын сульфат (ZnSO₄) давс гарган авах даалгавар өгөгджээ. (Зэс шингэрүүлсэн хүхрийн хүчилтэй урвалд ордоггүй, харин цайр урвалд ордог). Аль арга зам зөв бэ?",
+    svg: `<div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-slate-800 max-w-lg mx-auto"><div class="font-extrabold text-amber-900 mb-1">Өгөгдсөн холимог: Zn (урвалд орно) + Cu (урвалд орохгүй)</div><div>Урвалж: Шингэрүүлсэн хүхрийн хүчил (H₂SO₄) • Зорилго: Цэвэр ZnSO₄ талст авах</div></div>`,
+    options: ["Хүхрийн хүчлээр үйлчилж Zn-ийг уусгаад → Урвалд ороогүй Cu-ийг шүүж ялгаад → Шүүгдсийг ууршуулна", "Холимгийг шууд усанд хийж шүүгээд, зэсийг нь ууршуулна", "Холимгийг халааж хайлуулаад давсны хүчил нэмнэ", "Шууд ууршуулах аяганд хийж шатаана"],
+    answer: 0,
+    remediation: [
+      { q: "Зэс (Cu) ба Цайрын (Zn) холимог дээр шингэрүүлсэн хүхрийн хүчил нэмэхэд аль нь урвалд орох вэ?", opts: ["Зөвхөн цайр (Zn) урвалд орж ZnSO₄ үүсгэнэ", "Зөвхөн зэс (Cu) урвалд орно", "Хоёулаа урвалд орохгүй", "Хоёулаа уусч алга болно"], ans: 0 },
+      { q: "Урвалын дараа савны ёроолд уусаагүй үлдсэн улаан хүрэн зэсийг яаж ялгах вэ?", opts: ["Шүүх аргаар ялгана", "Ууршуулж ялгана", "Ус нэмж уусгана", "Хөргөж ялгана"], ans: 0 },
+      { q: "Шүүж авсан тунгалаг цайрын сульфатын уусмалаас давсны талстыг хэрхэн гаргах вэ?", opts: ["Ууршуулах (талсжуулах) аргаар", "Дахин шүүх аргаар", "Сэгсрэх аргаар", "Хүчил нэмж"], ans: 0 },
+      { q: "Цайр ба хүхрийн хүчлийн урвалаар ямар хий ялгарах вэ?", opts: ["Устөрөгч (H₂)", "Нүүрсхүчлийн хий (CO₂)", "Хүчилтөрөгч (O₂)", "Азот (N₂)"], ans: 0 }
+    ]
+  },
+  {
+    id: "L4_8212_2", level: 4, criterion: "8.2.1.2", type: "fill",
+    prompt: "Шүүх болон ууршуулах аргын шинжлэх ухааны үндсийг тайлбарласан дүгнэлтийг гүйцээж нөхөөрэй.",
+    svg: `<div class="grid grid-cols-2 gap-3 max-w-md mx-auto text-xs text-center"><div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5"><div class="font-extrabold text-sky-800">Шүүх аргын үндэс</div><div class="text-slate-600 mt-1">Жижиг хэсгийн хэмжээ ба уусах чадвар</div></div><div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5"><div class="font-extrabold text-rose-800">Ууршуулах аргын үндэс</div><div class="text-slate-600 mt-1">Буцлах температурын зөрүү</div></div></div>`,
+    sentences: [
+      { text: "1. Шүүх арга нь бодисуудын усанд уусах чадвар болон", options: ["жижиг хэсгийн хэмжээний ялгаанд", "өнгөний ялгаанд", "соронзон чанарт"], ans: 0 },
+      { text: "2. Ууршуулах арга нь уусгагч (ус) ба ууссан давсны", options: ["буцлах температурын их зөрүүнд", "нягтын ижил чанарт", "үнэрийн ялгаанд"], ans: 0 },
+      { text: "3. Иймээс халаахад ус 100 °C-д ууршин дэгдэж, харин өндөр температурт хайлдаг давс нь аяганд", options: ["талст болон үлдэнэ", "хамт ууршиж алга болно", "хий болж хувирна"], ans: 0 }
+    ],
+    remediation: [
+      { q: "Яагаад ууссан давсны жижиг хэсгүүд (ионууд) шүүлтүүрийн цаасыг нэвтэрч гардаг вэ?", opts: ["Шүүлтүүрийн цаасны нүх сүвнээс хамаагүй жижиг учраас", "Шүүлтүүрийн цаас цоорхой учраас", "Давс хайлсан учраас", "Ус давсыг түлхдэг учраас"], ans: 0 },
+      { q: "Ус ба хоолны давс (NaCl)-ын буцлах температурын ялгаа ямар байдаг вэ?", opts: ["Ус 100°C-д буцалдаг бол давс 1400°C-аас дээш температурт буцална", "Хоёулаа 100°C-д буцална", "Давс 50°C-д ууршина", "Ус буцалдаггүй"], ans: 0 },
+      { q: "Хоолны давс ба элсний холимгийг цэвэрлэхэд ямар 2 аргыг дараалан хэрэглэх вэ?", opts: ["Усанд уусгаад шүүх, дараа нь ууршуулах", "Зөвхөн шүүх", "Зөвхөн ууршуулах", "Сэгсрэх"], ans: 0 },
+      { q: "Шүүх ба ууршуулах нь ямар үзэгдэлд хамаарах вэ?", opts: ["Физик үзэгдэл (бодисын шинж чанар өөрчлөгдөхгүй)", "Химийн урвал", "Цөмийн урвал", "Шатах үзэгдэл"], ans: 0 }
+    ]
+  }
+];
+
+let currentMainTab = 'worksheet';
+let currentLevel = 1;
+
+const taskStates = {};
+TASKS_DATA.forEach(t => {
+  taskStates[t.id] = { status: 'unanswered', initialScore: 0, remediatedScore: 0, score: 0 };
+});
+
+const matchState = {};
+let activeRemTask = null;
+let remSubmitted = false;
+
+function showToast(msg) {
+  const box = document.getElementById('toast-box');
+  box.textContent = msg;
+  box.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { box.classList.add('hidden'); }, 3400);
+}
+
+function scrollToReport() {
+  document.getElementById('performance-report-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function goNextOrReport() {
+  if (currentLevel < 4) {
+    selectLevel(currentLevel + 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    scrollToReport();
+  }
+}
+
+function switchMainTab(tab) {
+  currentMainTab = tab;
+  const theorySec = document.getElementById('section-theory');
+  const workSec = document.getElementById('section-worksheet');
+  const btnTheory = document.getElementById('tab-theory-btn');
+  const btnWork = document.getElementById('tab-worksheet-btn');
+
+  if (tab === 'theory') {
+    theorySec.classList.remove('hidden');
+    workSec.classList.add('hidden');
+    btnTheory.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-sky-600 text-white shadow-sm";
+    btnWork.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+  } else {
+    theorySec.classList.add('hidden');
+    workSec.classList.remove('hidden');
+    btnWork.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-sky-600 text-white shadow-sm";
+    btnTheory.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+  }
+}
+
+function formatScore(num) {
+  return Number.isInteger(num) ? num.toString() : num.toFixed(2).replace(/\.?0+$/, '');
+}
+
+function calculateMetrics() {
+  const levels = [];
+  let sumInit = 0, sumRec = 0, sumFinal = 0, totalAnswered = 0;
+
+  for (let lvl = 1; lvl <= 4; lvl++) {
+    const lvlTasks = TASKS_DATA.filter(t => t.level === lvl);
+    const init = lvlTasks.reduce((a, t) => a + taskStates[t.id].initialScore, 0);
+    const rec = lvlTasks.reduce((a, t) => a + taskStates[t.id].remediatedScore, 0);
+    const fin = lvlTasks.reduce((a, t) => a + taskStates[t.id].score, 0);
+    const answered = lvlTasks.filter(t => taskStates[t.id].status !== 'unanswered' && taskStates[t.id].status !== 'pending_remediation').length;
+
+    const initPct = Number(((init / 6) * 100).toFixed(1));
+    const finalPct = Number(((fin / 6) * 100).toFixed(1));
+
+    sumInit += init;
+    sumRec += rec;
+    sumFinal += fin;
+    totalAnswered += answered;
+
+    levels.push({ level: lvl, init, initPct, rec, fin, finalPct, answered, isComplete: answered === 6 });
+  }
+
+  return {
+    levels,
+    sumInit,
+    sumRec,
+    sumFinal,
+    avgInit: Number((sumInit / 4).toFixed(2)),
+    avgInitPct: Number(((sumInit / 24) * 100).toFixed(1)),
+    avgRec: Number((sumRec / 4).toFixed(2)),
+    avgFinal: Number((sumFinal / 4).toFixed(2)),
+    avgFinalPct: Number(((sumFinal / 24) * 100).toFixed(1)),
+    totalAnswered
+  };
+}
+
+function updateScoreDashboard() {
+  const m = calculateMetrics();
+  const roman = ["", "I", "II", "III", "IV"];
+
+  m.levels.forEach(l => {
+    document.getElementById(`score-lvl-${l.level}`).textContent = `${formatScore(l.fin)} / 6`;
+    document.getElementById(`badge-lvl-${l.level}`).textContent = `${formatScore(l.fin)}/6 (${l.finalPct}%)`;
+  });
+
+  document.getElementById('score-total').textContent = `${formatScore(m.sumFinal)}/24 (${m.avgFinalPct}%)`;
+
+  const tbody = document.getElementById('report-table-body');
+  if (!tbody) return;
+
+  let rowsHTML = m.levels.map(l => `
+    <tr class="hover:bg-slate-50 transition">
+      <td class="p-3 text-left font-extrabold text-slate-800 border-r border-slate-200">
+        ${roman[l.level]} түвшин <span class="text-xs font-normal text-slate-400">(${l.answered}/6 гүйцэтгэсэн)</span>
+      </td>
+      <td class="p-3 font-bold text-slate-700 border-r border-slate-200">${formatScore(l.init)} / 6</td>
+      <td class="p-3 font-semibold text-sky-700 border-r border-slate-200">${l.initPct}%</td>
+      <td class="p-3 font-bold text-amber-700 border-r border-slate-200">+${formatScore(l.rec)}</td>
+      <td class="p-3 font-extrabold text-slate-900 border-r border-slate-200">${formatScore(l.fin)} / 6</td>
+      <td class="p-3 font-extrabold text-emerald-700">${l.finalPct}%</td>
+    </tr>
+  `).join('');
+
+  rowsHTML += `
+    <tr class="bg-indigo-50/90 font-extrabold text-indigo-950 border-t-2 border-indigo-200">
+      <td class="p-3 text-left border-r border-indigo-200">📊 4 ТҮВШНИЙ ДУНДАЖ</td>
+      <td class="p-3 border-r border-indigo-200">${formatScore(m.avgInit)} / 6</td>
+      <td class="p-3 text-sky-800 border-r border-indigo-200">${m.avgInitPct}%</td>
+      <td class="p-3 text-amber-800 border-r border-indigo-200">+${formatScore(m.avgRec)}</td>
+      <td class="p-3 border-r border-indigo-200">${formatScore(m.avgFinal)} / 6</td>
+      <td class="p-3 text-emerald-800 text-base">${m.avgFinalPct}%</td>
+    </tr>
+    <tr class="bg-slate-100 font-extrabold text-slate-900">
+      <td class="p-3 text-left border-r border-slate-200">🏆 НИЙТ ДҮН (4 түвшний нийлбэр)</td>
+      <td class="p-3 border-r border-slate-200">${formatScore(m.sumInit)} / 24</td>
+      <td class="p-3 border-r border-slate-200">${m.avgInitPct}%</td>
+      <td class="p-3 text-amber-700 border-r border-slate-200">+${formatScore(m.sumRec)}</td>
+      <td class="p-3 border-r border-slate-200">${formatScore(m.sumFinal)} / 24</td>
+      <td class="p-3 text-emerald-700">${m.avgFinalPct}%</td>
+    </tr>
+  `;
+  tbody.innerHTML = rowsHTML;
+}
+
+function notifyParentPlatform8() {
+  const m = calculateMetrics();
+  if (m.totalAnswered === 0) return;
+  const l1 = m.levels[0], l2 = m.levels[1], l3 = m.levels[2], l4 = m.levels[3];
+  const allLevels = {
+    "1-р түвшин": `${formatScore(l1.fin)}/6 (${l1.finalPct}%)`,
+    "2-р түвшин": `${formatScore(l2.fin)}/6 (${l2.finalPct}%)`,
+    "3-р түвшин": `${formatScore(l3.fin)}/6 (${l3.finalPct}%)`,
+    "4-р түвшин": `${formatScore(l4.fin)}/6 (${l4.finalPct}%)`
+  };
+  const totalText = `${formatScore(m.sumFinal)}/24 (${m.avgFinalPct}%)`;
+  try {
+    window.parent.postMessage({
+      type: "SCORE_AUTO_SENT",
+      allLevels,
+      tuvshin1: allLevels["1-р түвшин"],
+      tuvshin2: allLevels["2-р түвшин"],
+      tuvshin3: allLevels["3-р түвшин"],
+      tuvshin4: allLevels["4-р түвшин"],
+      totalText,
+      dun: totalText,
+      percent: `${m.avgFinalPct}%`
+    }, "*");
+  } catch (e) {}
+}
+
+function sendResultsToTeacher(isSilentAuto = false) {
+  const m = calculateMetrics();
+  const statusBox = document.getElementById('auto-send-status');
+  const timeEl = document.getElementById('auto-send-time');
+  const btn = document.getElementById('manual-auto-send-btn');
+
+  if (m.totalAnswered === 0) {
+    if (!isSilentAuto) showToast("Та эхлээд дор хаяж 1 даалгавар ажиллана уу!");
+    return;
+  }
+
+  notifyParentPlatform8();
+
+  const l1 = m.levels[0], l2 = m.levels[1], l3 = m.levels[2], l4 = m.levels[3];
+  const summaryText =
+    `I:[Анх:${formatScore(l1.init)}/6(${l1.initPct}%), Нөх:+${formatScore(l1.rec)}, Эц:${formatScore(l1.fin)}/6(${l1.finalPct}%)] | ` +
+    `II:[Анх:${formatScore(l2.init)}/6(${l2.initPct}%), Нөх:+${formatScore(l2.rec)}, Эц:${formatScore(l2.fin)}/6(${l2.finalPct}%)] | ` +
+    `III:[Анх:${formatScore(l3.init)}/6(${l3.initPct}%), Нөх:+${formatScore(l3.rec)}, Эц:${formatScore(l3.fin)}/6(${l3.finalPct}%)] | ` +
+    `IV:[Анх:${formatScore(l4.init)}/6(${l4.initPct}%), Нөх:+${formatScore(l4.rec)}, Эц:${formatScore(l4.fin)}/6(${l4.finalPct}%)] | ` +
+    `Дундаж: ${formatScore(m.avgInit)}/6(${m.avgInitPct}%) → ${formatScore(m.avgFinal)}/6(${m.avgFinalPct}%) | Нийт: ${formatScore(m.sumFinal)}/24`;
+
+  const payload = {
+    angi: studentSession.className || studentSession.angi,
+    ner: studentSession.studentName || studentSession.ner,
+    daalgavar: studentSession.daalgavar,
+    onoo: summaryText,
+    lvl1_init: `${formatScore(l1.init)}/6 (${l1.initPct}%)`,
+    lvl1_rec: `+${formatScore(l1.rec)}`,
+    lvl1_final: `${formatScore(l1.fin)}/6 (${l1.finalPct}%)`,
+    lvl2_init: `${formatScore(l2.init)}/6 (${l2.initPct}%)`,
+    lvl2_rec: `+${formatScore(l2.rec)}`,
+    lvl2_final: `${formatScore(l2.fin)}/6 (${l2.finalPct}%)`,
+    lvl3_init: `${formatScore(l3.init)}/6 (${l3.initPct}%)`,
+    lvl3_rec: `+${formatScore(l3.rec)}`,
+    lvl3_final: `${formatScore(l3.fin)}/6 (${l3.finalPct}%)`,
+    lvl4_init: `${formatScore(l4.init)}/6 (${l4.initPct}%)`,
+    lvl4_rec: `+${formatScore(l4.rec)}`,
+    lvl4_final: `${formatScore(l4.fin)}/6 (${l4.finalPct}%)`,
+    avg_score: `${formatScore(m.avgInit)}/6 → ${formatScore(m.avgFinal)}/6`,
+    avg_percent: `${m.avgInitPct}% → ${m.avgFinalPct}%`,
+    total_score: `${formatScore(m.sumFinal)} / 24 (${m.avgFinalPct}%)`
+  };
+
+  const markSentUI = () => {
+    const now = new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    statusBox.className = "mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm font-bold text-emerald-800 flex items-center justify-between flex-wrap gap-2";
+    statusBox.firstElementChild.textContent = "✅ Амжилттай! Таны 4 түвшний анхны болон нөхсөн оноо, дундаж хувь багшийн Google Sheets рүү шууд бүртгэгдлээ.";
+    timeEl.textContent = `Илгээсэн цаг: ${now}`;
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `<span>✓ Багшид илгээгдсэн (Дахин шинэчлэх)</span>`;
+    }
+    if (!isSilentAuto) {
+      showToast("✅ Таны нэгдсэн дүн багшийн хүснэгтэд амжилттай бүртгэгдлээ!");
+    }
+  };
+
+  if (window.parent !== window) {
+    markSentUI();
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<span>⏳ Автоматаар илгээж байна...</span>`;
+  }
+
+  fetch(studentSession.sheetUrl || DEFAULT_SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(markSentUI).catch(() => {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `<span>📤 Одоогийн дүнг багшид илгээх</span>`;
+    }
+    if (!isSilentAuto) {
+      showToast("⚠️ Интернэт холболтоо шалгаад дахин оролдоно уу.");
+    }
+  });
+}
+
+function selectLevel(lvl) {
+  currentLevel = lvl;
+  const roman = ["", "I", "II", "III", "IV"];
+  const colors = {
+    1: "border-emerald-500 bg-emerald-50/70 shadow-sm",
+    2: "border-sky-500 bg-sky-50/70 shadow-sm",
+    3: "border-amber-500 bg-amber-50/70 shadow-sm",
+    4: "border-purple-500 bg-purple-50/70 shadow-sm"
+  };
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById(`lvl-tab-${i}`);
+    el.className = (i === lvl)
+      ? `lvl-tab p-3 sm:p-4 rounded-xl border-2 text-left transition-all ${colors[i]}`
+      : "lvl-tab p-3 sm:p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all";
+  }
+  document.getElementById('current-lvl-indicator').textContent = `${roman[lvl]} түвшин (${lvl} / 4)`;
+  document.getElementById('next-lvl-btn').textContent = (lvl < 4) ? "Дараагийн түвшин →" : "📊 Нэгдсэн дүн харах ↓";
+  renderLevelTasks(lvl);
+}
+
+function renderLevelTasks(lvl) {
+  const container = document.getElementById('tasks-container');
+  const levelTasks = TASKS_DATA.filter(t => t.level === lvl);
+
+  const groups = [
+    { code: "8.1.1", title: "Үнэлгээний нэгж 8.1 • СЗ Х8.1а, б, в • СҮД 8.1.1: Атомын бүтэц, үелэх хүснэгт", color: "indigo" },
+    { code: "8.2.1.1", title: "СҮД шалгуур 8.2.1.1: Химийн шил сав, хэрэгслийг зөв хэрэглэдэг", color: "emerald" },
+    { code: "8.2.1.2", title: "СҮД шалгуур 8.2.1.2: Зарим энгийн давсыг гарган авч, ууршуулах, шүүх аргаар салгадаг", color: "amber" }
+  ];
+
+  container.innerHTML = groups.map(grp => {
+    const gTasks = levelTasks.filter(t => t.criterion === grp.code);
+    return `
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-${grp.color}-50 border border-${grp.color}-200">
+          <span class="px-2.5 py-1 rounded-lg bg-${grp.color}-600 text-white text-xs font-extrabold">${grp.code}</span>
+          <h3 class="text-sm sm:text-base font-extrabold text-${grp.color}-950">${grp.title}</h3>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          ${gTasks.map((task, idx) => renderSingleTaskCard(task, idx + 1)).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  levelTasks.filter(t => t.type === 'match').forEach(t => {
+    if (!matchState[t.id]) {
+      const shuffledRight = t.pairs.map((p, idx) => ({ text: p.right, origIdx: idx }))
+        .sort(() => Math.random() - 0.5);
+      matchState[t.id] = { selectedLeft: null, matchedPairs: {}, shuffledRight };
+    }
+    renderMatchUI(t.id);
+  });
+}
+
+function renderSingleTaskCard(task, num) {
+  const st = taskStates[task.id];
+  const isLocked = st.status !== 'unanswered';
+  const typeLabels = { mcq: "Сонгох даалгавар", fill: "Нөхөх даалгавар", match: "Харгалзуулах даалгавар" };
+
+  let statusBadge = `<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">1.0 оноо</span>`;
+  if (st.status === 'correct') {
+    statusBadge = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Анхны: +1.0 оноо</span>`;
+  } else if (st.status === 'remediated') {
+    statusBadge = `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">🔄 Анхны: 0 • Нөхсөн: +${formatScore(st.remediatedScore)}</span>`;
+  } else if (st.status === 'pending_remediation') {
+    statusBadge = `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">⚠️ Нөхөх тест хүлээгдэж байна</span>`;
+  }
+
+  let bodyHTML = '';
+  if (task.type === 'mcq') {
+    bodyHTML = `
+      <div class="space-y-2 mt-3">
+        ${task.options.map((opt, i) => `
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/40 cursor-pointer transition ${isLocked ? 'pointer-events-none opacity-80' : ''}">
+            <input type="radio" name="mcq_${task.id}" value="${i}" class="mt-1 w-4 h-4 text-sky-600 focus:ring-sky-500" ${isLocked ? 'disabled' : ''}>
+            <span class="text-sm text-slate-800 font-medium">${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    `;
+  } else if (task.type === 'fill') {
+    bodyHTML = `
+      <div class="space-y-3 mt-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+        ${task.sentences.map((s, i) => `
+          <div class="text-sm text-slate-800 leading-relaxed">
+            <span>${s.text}</span>
+            <select id="fill_${task.id}_${i}" class="mx-1 px-2.5 py-1 rounded-lg border-2 border-sky-300 bg-white font-bold text-sky-900 text-xs sm:text-sm focus:outline-none focus:border-sky-600" ${isLocked ? 'disabled' : ''}>
+              <option value="">-- Сонгох --</option>
+              ${s.options.map((opt, oi) => `<option value="${oi}">${opt}</option>`).join('')}
+            </select>.
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (task.type === 'match') {
+    bodyHTML = `<div id="match_area_${task.id}" class="mt-3"></div>`;
+  }
+
+  let footerHTML = '';
+  if (st.status === 'pending_remediation') {
+    footerHTML = `
+      <button onclick="openRemediationModalById('${task.id}')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+        🔄 Онол унших ба 4 нөхөх тест ажиллах
+      </button>
+    `;
+  } else if (isLocked) {
+    footerHTML = `
+      <div class="text-xs font-semibold text-slate-500">
+        Анхны оноо: <b>${formatScore(st.initialScore)}</b> • Нөхсөн оноо: <b>+${formatScore(st.remediatedScore)}</b> • Нийт: <b>${formatScore(st.score)} / 1.0</b>
+      </div>
+    `;
+  } else {
+    footerHTML = `
+      <button onclick="checkTask('${task.id}')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition">
+        Хариулт шалгах
+      </button>
+    `;
+  }
+
+  return `
+    <div class="glass-card task-card rounded-2xl p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-100">Даалгавар #${num} • ${typeLabels[task.type]}</span>
+          ${statusBadge}
+        </div>
+        <p class="text-sm sm:text-base font-bold text-slate-900 mb-3 leading-snug">${task.prompt}</p>
+        ${task.svg ? `<div class="my-3">${task.svg}</div>` : ''}
+        ${bodyHTML}
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+        ${footerHTML}
+      </div>
+    </div>
+  `;
+}
+
+function renderMatchUI(taskId) {
+  const task = TASKS_DATA.find(t => t.id === taskId);
+  const st = matchState[taskId];
+  const isLocked = taskStates[taskId].status !== 'unanswered';
+  const area = document.getElementById(`match_area_${taskId}`);
+  if (!area) return;
+
+  const matchedCount = Object.keys(st.matchedPairs).length;
+
+  area.innerHTML = `
+    <div class="text-xs text-slate-500 mb-2 flex items-center justify-between">
+      <span>Зүүн талын утгыг дараад баруун талын тохирох хариултыг дарна уу (${matchedCount}/4 холбогдсон)</span>
+      ${(!isLocked && matchedCount > 0) ? `<button onclick="resetMatch('${taskId}')" class="text-rose-600 hover:underline font-bold">Дахин холбох</button>` : ''}
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div class="space-y-2">
+        ${task.pairs.map((p, lIdx) => {
+          const isMatched = st.matchedPairs.hasOwnProperty(lIdx);
+          const isSel = st.selectedLeft === lIdx;
+          return `
+            <button type="button" onclick="clickMatchLeft('${taskId}', ${lIdx})" ${isLocked || isMatched ? 'disabled' : ''}
+              class="match-btn w-full text-left p-2.5 rounded-xl border-2 text-xs font-bold ${isMatched ? 'matched' : isSel ? 'selected' : 'bg-white border-slate-200 hover:border-sky-400 text-slate-800'}">
+              ${lIdx + 1}. ${p.left} ${isMatched ? '🔗' : ''}
+            </button>
+          `;
+        }).join('')}
+      </div>
+      <div class="space-y-2">
+        ${st.shuffledRight.map((rObj) => {
+          const matchedLeftIdx = Object.keys(st.matchedPairs).find(k => st.matchedPairs[k] === rObj.origIdx);
+          const isMatched = matchedLeftIdx !== undefined;
+          return `
+            <button type="button" onclick="clickMatchRight('${taskId}', ${rObj.origIdx})" ${isLocked || isMatched ? 'disabled' : ''}
+              class="match-btn w-full text-left p-2.5 rounded-xl border-2 text-xs font-medium ${isMatched ? 'matched' : 'bg-slate-50 border-slate-200 hover:border-indigo-400 text-slate-800'}">
+              ${isMatched ? `<span class="font-extrabold mr-1">[${Number(matchedLeftIdx) + 1}]</span>` : ''}${rObj.text}
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function clickMatchLeft(taskId, lIdx) {
+  const st = matchState[taskId];
+  st.selectedLeft = (st.selectedLeft === lIdx) ? null : lIdx;
+  renderMatchUI(taskId);
+}
+
+function clickMatchRight(taskId, origRightIdx) {
+  const st = matchState[taskId];
+  if (st.selectedLeft === null) {
+    showToast("Эхлээд зүүн баганаас нэг утгыг сонгоно уу!");
+    return;
+  }
+  st.matchedPairs[st.selectedLeft] = origRightIdx;
+  st.selectedLeft = null;
+  renderMatchUI(taskId);
+}
+
+function resetMatch(taskId) {
+  matchState[taskId].selectedLeft = null;
+  matchState[taskId].matchedPairs = {};
+  renderMatchUI(taskId);
+}
+
+function checkAndAutoSubmitOnMilestone(completedLevel) {
+  const m = calculateMetrics();
+  if (m.totalAnswered > 0) {
+    sendResultsToTeacher(true);
+  }
+}
+
+function checkTask(taskId) {
+  const task = TASKS_DATA.find(t => t.id === taskId);
+  if (!task || taskStates[taskId].status !== 'unanswered') return;
+
+  let isCorrect = false;
+
+  if (task.type === 'mcq') {
+    const selected = document.querySelector(`input[name="mcq_${taskId}"]:checked`);
+    if (!selected) { showToast("Хариултын аль нэгийг сонгоно уу!"); return; }
+    isCorrect = Number(selected.value) === task.answer;
+  } else if (task.type === 'fill') {
+    let allFilled = true, allRight = true;
+    task.sentences.forEach((s, i) => {
+      const val = document.getElementById(`fill_${taskId}_${i}`).value;
+      if (val === "") allFilled = false;
+      if (Number(val) !== s.ans) allRight = false;
+    });
+    if (!allFilled) { showToast("Бүх хоосон зайг сонгож нөхнө үү!"); return; }
+    isCorrect = allRight;
+  } else if (task.type === 'match') {
+    const st = matchState[taskId];
+    if (Object.keys(st.matchedPairs).length < task.pairs.length) {
+      showToast("Бүх 4 хосыг гүйцэд харгалзуулна уу!");
+      return;
+    }
+    isCorrect = task.pairs.every((_, idx) => st.matchedPairs[idx] === idx);
+  }
+
+  if (isCorrect) {
+    taskStates[taskId] = { status: 'correct', initialScore: 1.0, remediatedScore: 0, score: 1.0 };
+    updateScoreDashboard();
+    renderLevelTasks(currentLevel);
+    showToast("🎉 Баяр хүргэе! Анхны оролдлогоор зөв хариуллаа (+1.0 оноо)");
+    checkAndAutoSubmitOnMilestone(task.level);
+  } else {
+    taskStates[taskId] = { status: 'pending_remediation', initialScore: 0, remediatedScore: 0, score: 0 };
+    updateScoreDashboard();
+    renderLevelTasks(currentLevel);
+    openRemediationModal(task);
+  }
+}
+
+function openRemediationModalById(taskId) {
+  const task = TASKS_DATA.find(t => t.id === taskId);
+  if (task) openRemediationModal(task);
+}
+
+function openRemediationModal(task) {
+  activeRemTask = task;
+  remSubmitted = false;
+
+  const theoryObj = THEORY_BANK[task.criterion];
+  document.getElementById('rem-topic-badge').textContent = theoryObj.badge;
+  document.getElementById('rem-theory-content').innerHTML = theoryObj.html;
+
+  const qContainer = document.getElementById('rem-questions-list');
+  qContainer.innerHTML = task.remediation.map((item, qIdx) => `
+    <div id="rem_q_card_${qIdx}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+      <div class="text-sm font-bold text-slate-900 mb-2.5">${qIdx + 1}. ${item.q}</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${item.opts.map((opt, oIdx) => `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-indigo-400 cursor-pointer text-xs sm:text-sm">
+            <input type="radio" name="rem_q_${qIdx}" value="${oIdx}" class="w-4 h-4 text-indigo-600">
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('rem-result-box').classList.add('hidden');
+  document.getElementById('rem-submit-btn').classList.remove('hidden');
+  document.getElementById('rem-close-btn').classList.add('hidden');
+  document.getElementById('remediation-modal').classList.remove('hidden');
+}
+
+function submitRemediation() {
+  if (!activeRemTask || remSubmitted) return;
+
+  let correctCount = 0;
+  for (let i = 0; i < 4; i++) {
+    const sel = document.querySelector(`input[name="rem_q_${i}"]:checked`);
+    if (!sel) { showToast(`Та ${i + 1}-р тестийн хариултыг сонгоно уу!`); return; }
+  }
+
+  remSubmitted = true;
+
+  for (let i = 0; i < 4; i++) {
+    const sel = document.querySelector(`input[name="rem_q_${i}"]:checked`);
+    const chosen = Number(sel.value);
+    const rightAns = activeRemTask.remediation[i].ans;
+    const card = document.getElementById(`rem_q_card_${i}`);
+
+    document.querySelectorAll(`input[name="rem_q_${i}"]`).forEach(inp => inp.disabled = true);
+
+    if (chosen === rightAns) {
+      correctCount++;
+      card.className = "p-4 rounded-xl border-2 border-emerald-400 bg-emerald-50";
+    } else {
+      card.className = "p-4 rounded-xl border-2 border-rose-300 bg-rose-50";
+      const hint = document.createElement('div');
+      hint.className = "mt-2 text-xs font-bold text-emerald-800";
+      hint.textContent = `✓ Зөв хариулт: ${activeRemTask.remediation[i].opts[rightAns]}`;
+      card.appendChild(hint);
+    }
+  }
+
+  const recoveredScore = correctCount * 0.25;
+  const completedLvl = activeRemTask.level;
+
+  taskStates[activeRemTask.id] = {
+    status: 'remediated',
+    initialScore: 0,
+    remediatedScore: recoveredScore,
+    score: recoveredScore
+  };
+
+  const resBox = document.getElementById('rem-result-box');
+  resBox.classList.remove('hidden');
+  resBox.className = recoveredScore > 0
+    ? "rounded-xl p-4 border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm font-bold"
+    : "rounded-xl p-4 border border-rose-300 bg-rose-50 text-rose-900 text-sm font-bold";
+
+  resBox.innerHTML = `Та 4 нөхөх тестээс <b>${correctCount}/4</b>-д нь зөв хариулж, <b>+${formatScore(recoveredScore)} оноо</b> нөхөж авлаа!`;
+
+  document.getElementById('rem-submit-btn').classList.add('hidden');
+  document.getElementById('rem-close-btn').classList.remove('hidden');
+
+  updateScoreDashboard();
+  renderLevelTasks(currentLevel);
+  checkAndAutoSubmitOnMilestone(completedLvl);
+}
+
+function closeRemediationModal() {
+  document.getElementById('remediation-modal').classList.add('hidden');
+  activeRemTask = null;
+}
+
+function initApp() {
+  initSessionFromParent();
+  updateScoreDashboard();
+  selectLevel(1);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>

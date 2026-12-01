@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11-р анги: Органик хими 2 — Алкан ба Алкен</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7; color: #ffffff; border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a; color: #ffffff; border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: fadeSlideIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="toast-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim"></div>
+
+  <div class="bg-gradient-to-r from-sky-950 via-sky-900 to-indigo-950 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>11-р анги • Заавал судлах</span>
+          <span>•</span>
+          <span>Органик хими (2-р хэсэг)</span>
+          <span>•</span>
+          <span>СҮД 11.6.2 (11.11.2а, 11.12.1а–б, 11.12.2а)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Нүүрсустөрөгч: Алкан (σ) ба Алкен (σ + π)
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаб &amp; Загварчлал → 2. Ажлын хуудас (ГТ I–IV × 12 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Сүүлийн нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button type="button" onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🔬</span><span>1. Виртуал лаб &amp; Онол</span>
+      </button>
+      <button type="button" onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span><span>2. Ажлын хуудас</span>
+      </button>
+      <button type="button" onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- 1. ВИРТУАЛ ЛАБ & ОНОЛ -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- LAB 1: ЭТАН VS ЭТЕН БҮТЭЦ БА БРОМЫН УС / KMnO4 СОРИЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Этан (109.5°, σ) vs Этен (120°, σ + π) ба Ханаагүй холбоог таних
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.11.2а, 11.12.1а • Молекулын орон зайн хэлбэр болон Br₂(уус), KMnO₄ сорилыг харьцуулаарай</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" onclick="setLab1View('shape')" id="l1v-shape" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-sky-700 bg-sky-600 text-white transition">📐 Орон зайн хэлбэр (σ ба π)</button>
+            <button type="button" onclick="setLab1View('br2')" id="l1v-br2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-orange-400 bg-orange-50 text-orange-950 hover:bg-orange-100 transition">🟠 Бромын ус (Br₂)</button>
+            <button type="button" onclick="setLab1View('kmno4')" id="l1v-kmno4" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-fuchsia-400 bg-fuchsia-50 text-fuchsia-950 hover:bg-fuchsia-100 transition">🟣 KMnO₄ (Хүйтэн, H⁺)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab1-canvas" width="480" height="235" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-3 text-xs leading-relaxed">
+            <div id="l1-info-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2"></div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-slate-700">
+              <b>🛡️ Алкан яагаад идэвхгүй вэ?</b><br/>
+              C–C ба C–H σ-холбоо бат бөх бөгөөд C, H-ийн цахилгаан сөрөг чанар бараг ижил (туйлгүй) тул H⁺, OH⁻ зэрэг туйлтай урвалжтай урвалд ордоггүй.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: АЛКЕНЫ НЭГДЭХ УРВАЛ, МАРКОВНИКОВ БА ПОЛИМЕРЖИЛТ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Алкены нэгдэх урвал, Марковниковын дүрэм ба Полимержилт
+              </h2>
+              <p class="text-xs text-slate-500">СЗ 11.12.2а • π-холбоо задарч ямар нөхцөлд ямар бүтээгдэхүүн үүсдэгийг шалгаарай</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setLab2Rx('h2')" id="l2r-h2" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition">1. + H₂ (Ni, 150°C)</button>
+          <button type="button" onclick="setLab2Rx('h2o')" id="l2r-h2o" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">2. + H₂O уур (H₃PO₄)</button>
+          <button type="button" onclick="setLab2Rx('hbr')" id="l2r-hbr" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">3. + HBr (Марковников!)</button>
+          <button type="button" onclick="setLab2Rx('poly')" id="l2r-poly" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition">4. Полимержих (n → [−]ₙ)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-4 border border-slate-700">
+            <canvas id="lab2-canvas" width="440" height="205" class="rounded-xl bg-slate-950 border border-slate-700 w-full"></canvas>
+          </div>
+          <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+            <div id="l2-info-box" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-2 text-slate-800"></div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-slate-700">
+              <b>🧲 Марковниковын дүрэм (Карбокатионы тогтворжилт):</b><br/>
+              Пропен (CH₃–CH=CH₂) + HBr урвалд H⁺ нь олон H-тэй C1 дээр, харин Br⁻ нь цөөн H-тэй C2 дээр нэгдэж <b>2-бромпропан</b> гол бүтээгдэхүүн (илүү тогтвортой 2°-карбокатион) үүсгэнэ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="switchMainTab('worksheet')"
+          class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (ГТ I–IV × 12 даалгавар) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. АЖЛЫН ХУУДАС -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">σ ба π холбоо, Хэлбэр</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Алканы шаталт ба Халалцах</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Алкены нэгдэх ба Сорил</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button type="button" onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">ГТ IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Марковников ба Полимер</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-900">
+              Нийт: <span id="level-score-detail">0 / 12</span>
+            </div>
+            <button type="button" onclick="resetCurrentLevel()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-slate-700 transition">
+              🔄 Дахин эхлүүлэх
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 text-xs text-indigo-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+          <span>💡 <b>Зөвлөмж:</b> Буруу хариулбал доор нь онол + <b>4 нөхөх тест</b> (×0.25 = +1.00 оноо) нээгдэнэ!</span>
+          <span id="level-answered-count" class="font-extrabold text-indigo-700">0 / 12 шалгагдсан</span>
+        </div>
+
+        <div id="questions-container" class="space-y-5"></div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-500 font-semibold">
+            Бүх хариулт ба нөхөх оноо автоматаар хадгалагдаж, систем рүү илгээгдэнэ.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="goToNextLevelOrSummary()" id="next-lvl-btn"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📊 Сурагчийн нэгдсэн дүнгийн хуудас</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">11-р анги • Органик хими 2: Алкан ба Алкен (48 даалгавар)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSyncNow()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              📤 Багшийн системд илгээх
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">Анхны оноо</div>
+            <div id="sum-initial" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700">Нөхөх оноо (+0.25)</div>
+            <div id="sum-recovery" class="text-2xl font-extrabold text-amber-600 mt-1">+0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-700">Эцсийн нийт оноо</div>
+            <div id="sum-final" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700">Гүйцэтгэлийн хувь</div>
+            <div id="sum-percent" class="text-2xl font-extrabold text-sky-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">Түвшин бүрийн задаргаа</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-3 rounded-tl-xl font-extrabold">Түвшин</th>
+                  <th class="p-3 font-extrabold">Сэдвийн хүрээ</th>
+                  <th class="p-3 font-extrabold">Анхны оноо</th>
+                  <th class="p-3 font-extrabold">Нөхөх оноо</th>
+                  <th class="p-3 font-extrabold">Эцсийн оноо</th>
+                  <th class="p-3 font-extrabold">Хувь</th>
+                  <th class="p-3 rounded-tr-xl font-extrabold text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-2">48 даалгаврын гүйцэтгэлийн матриц</h3>
+          <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Анхнаасаа зөв (1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Нөхсөн (+0.25~+1)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Буруу / Нөхөөгүй (0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Шалгаагүй</span>
+          </div>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "σ ба π холбоо, Хэлбэр",
+      title: "ГТ I түвшин: Этан ба Этений орон зайн бүтэц, σ ба π холбоо",
+      criteria: "СЗ 11.11.2а • СҮД 11.6.2 (ГТ-I): Алкан (109.5°) ба алкен (120°)-ий холбооны өнцөг, σ ба π холбоог тодорхойлох.",
+      questions: [
+        {
+          id: "I_1", type: "mcq",
+          text: "1. [Сонгох] Этан (CH₃–CH₃) молекул дахь нүүрстөрөгчийн атом бүрийн орон зайн хэлбэр ба холбооны өнцөг хэд вэ?",
+          options: [
+            "Хавтгай гурвалжин, 120°",
+            "Тетраэдр, 109.5° (sp³ эрлийзжилт, 4 σ-холбоо)",
+            "Шугаман, 180°",
+            "Пирамид, 107°"
+          ],
+          correct: 1,
+          explain: "СЗ 11.11.2а: Этаны C атом 4 дан σ-холбоотой тул тетраэдр (109.5°) бүтэцтэй."
+        },
+        {
+          id: "I_2", type: "mcq",
+          text: "2. [Сонгох] Этен (CH₂=CH₂) молекул дахь C=C давхар холбооны орчим дахь хэлбэр ба өнцөг хэд вэ?",
+          options: [
+            "Тетраэдр, 109.5°",
+            "Шугаман, 180°",
+            "Хавтгай гурвалжин, ~120° (sp² эрлийзжилт, бүх 6 атом нэг хавтгайд)",
+            "Октаэдр, 90°"
+          ],
+          correct: 2,
+          explain: "Этенд C бүр 3 σ-холбоо + 1 π-холбоотой тул хавтгай (120°) хэлбэртэй."
+        },
+        {
+          id: "I_3", type: "fill",
+          text: "3. [Нөхөх] Сигма (σ) ба Пи (π) холбооны үүсэх ялгааг нөхнө үү.",
+          segments: [
+            "Орбиталиудын тэнхлэгийн дагуу шууд давхцлаар бат бөх ",
+            { blankId: 0, options: ["σ (сигма)", "π (пи)", "ионт"], correct: "σ (сигма)" },
+            " холбоо үүсдэг бол p-орбиталиудын хажуугийн давхцлаар илүү сул, урвалд амархан ордог ",
+            { blankId: 1, options: ["σ (сигма)", "π (пи)", "металл"], correct: "π (пи)" },
+            " холбоо үүснэ."
+          ],
+          explain: "π-холбооны электроны үүл хавтгайн дээр ба доор ил байрладаг тул электрофиль урвалж амархан довтолдог."
+        },
+        {
+          id: "I_4", type: "match",
+          text: "4. [Харгалзуулах] Нүүрсустөрөгчийн молекулуудыг холбооны төрөлтэй нь холбоно уу.",
+          pairs: [
+            { left: "Этан (C₂H₆)", right: "Нийт 7 ширхэг σ-холбоо (π-холбоогүй)" },
+            { left: "Этен (C₂H₄)", right: "5 ширхэг σ-холбоо + 1 ширхэг π-холбоо" },
+            { left: "Пропен (CH₃–CH=CH₂)", right: "C1, C2 нь 120° хавтгай; C3 нь 109.5° тетраэдр" }
+          ],
+          explain: "Нэг молекул дотор sp³ (109.5°) ба sp² (120°) нүүрстөрөгч зэрэг байж болно."
+        },
+        {
+          id: "I_5", type: "mcq",
+          text: "5. [Сонгох] Алкеныг яагаад 'ханаагүй нүүрсустөрөгч' гэж нэрлэдэг вэ?",
+          options: [
+            "Атомууд хоорондоо C=C давхар (эсвэл C≡C гурвалсан) холбоотой тул нэмэлт атом нэгдүүлэх чадвартай",
+            "Усанд маш сайн уусдаг шингэн бодис учраас",
+            "Зөвхөн 100°C-аас дээш температурт хатуу болдог тул",
+            "Найрлагадаа хүчилтөрөгчийн атом агуулдаг учраас"
+          ],
+          correct: 0,
+          explain: "Ханасан (алкан) нь зөвхөн дан холбоотой; ханаагүй (алкен) нь давхар холбоотой."
+        },
+        {
+          id: "I_6", type: "mcq",
+          text: "6. [Сонгох] Этан ба этений аль нь илүү БОГИНО C–C холбооны урттай вэ?",
+          options: [
+            "Этан (C–C дан холбоо)",
+            "Хоёулаа яг ижил урттай",
+            "Зөвхөн температураас хамаарч өөрчлөгдөнө",
+            "Этен (C=C давхар холбоо, 4 электрон цөмүүдийг илүү хүчтэй татдаг)"
+          ],
+          correct: 3,
+          explain: "C=C давхар холбоо (0.134 нм) нь C–C дан холбооноос (0.154 нм) богино ба нийт энерги их."
+        },
+        {
+          id: "I_7", type: "mcq",
+          text: "7. [Сонгох] Этен ба Пропен хоёулаа ямар төрлийн шингэн/хий вэ?",
+          options: [
+            "Өнгөгүй хий (тасалгааны температурт), усанд муу уусдаг",
+            "Улаан-хүрэн шингэн, усанд сайн уусдаг",
+            "Хар хатуу талст",
+            "Шар-ногоон хий, хурц үнэртэй"
+          ],
+          correct: 0,
+          explain: "C₂–C₄ алкан ба алкенууд бүгд тасалгаанд өнгөгүй хий; туйлгүй тул усанд уусахгүй."
+        },
+        {
+          id: "I_8", type: "fill",
+          text: "8. [Нөхөх] Алкены молекул дахь σ ба π холбооны тоог нөхнө үү.",
+          segments: [
+            "Пропен (C₃H₆) молекулд нийт ",
+            { blankId: 0, options: ["6", "8", "9"], correct: "8" },
+            " ширхэг σ-холбоо болон ",
+            { blankId: 1, options: ["1", "2", "3"], correct: "1" },
+            " ширхэг π-холбоо байна."
+          ],
+          explain: "6 ширхэг C–H + 2 ширхэг C–C σ-холбоо = 8 σ, мөн 1 π-холбоо."
+        },
+        {
+          id: "I_9", type: "mcq",
+          text: "9. [Сонгох] Яагаад алкан (CₙH₂ₙ₊₂) нь зөвхөн халалцах урвалд ордог бол алкен (CₙH₂ₙ) нь нэгдэх урвалд амархан ордог вэ?",
+          options: [
+            "Алкан нь усанд уусдаг, харин алкен уусдаггүй тул",
+            "Алкены π-холбоо илүү сул, электрон нягт ихтэй тул задарч 2 шинэ σ-холбоо үүсгэх ашигтай",
+            "Алканы молийн масс үргэлж бага байдаг учраас",
+            "Алкен нь металлын ион агуулдаг учраас"
+          ],
+          correct: 1,
+          explain: "СҮД 11.6.2: π-холбоо σ-холбооноос сул тул нэгдэх урвалаар амархан задардаг."
+        },
+        {
+          id: "I_10", type: "mcq",
+          text: "10. [Сонгох] Бром (Br₂) ба хүйтэн KMnO₄ уусмалын өнгийг арилгадаг нүүрсустөрөгч аль нь вэ?",
+          options: [
+            "Этан (C₂H₆)",
+            "Метан (CH₄)",
+            "Этен (CH₂=CH₂)",
+            "Пропан (C₃H₈)"
+          ],
+          correct: 2,
+          explain: "Зөвхөн ханаагүй алкен (C=C) л тасалгааны температурт Br₂ ба KMnO₄-ийн өнгийг арилгана."
+        },
+        {
+          id: "I_11", type: "mcq",
+          text: "11. [Сонгох] Пропаны (C₃H₈) молекулд нийт хэдэн ширхэг ковалент σ-холбоо байгаа вэ?",
+          options: [
+            "8",
+            "11",
+            "3",
+            "10 (2 ширхэг C–C + 8 ширхэг C–H)"
+          ],
+          correct: 3,
+          explain: "2 + 8 = 10 σ-холбоо."
+        },
+        {
+          id: "I_12", type: "mcq",
+          text: "12. [Сонгох] C–H холбооны энерги (~413 кЖ/моль) өндөр байх нь алканд ямар шинж чанар олгох вэ?",
+          options: [
+            "Өрөөний температурт хүчил, шүлт, исэлдүүлэгчид тэсвэртэй (идэвх муутай) байх",
+            "Усанд агшин зуур задарч хүчил үүсгэх",
+            "Гэрэлгүй харанхуйд ч бромтой тэсэрч урвалдах",
+            "Полимер гинж үүсгэн сунах"
+          ],
+          correct: 0,
+          explain: "СЗ 11.12.1а: Бат бөх, туйлгүй холбоо → химийн өндөр тогтворжилт."
+        }
+      ]
+    },
+
+    II: {
+      shortTitle: "Алканы шаталт ба Халалцах",
+      title: "ГТ II түвшин: Алканы шаталт, Идэвхгүй чанар ба Радикал халалцах урвал",
+      criteria: "СЗ 11.12.1а, 11.12.1б • СҮД 11.6.2 (ГТ-II): Этаны шатах ба Cl₂/Br₂-той радикал халалцах урвалыг тодорхойлох.",
+      questions: [
+        {
+          id: "II_1", type: "mcq",
+          text: "1. [Сонгох] Этан илүүдэл хүчилтөрөгчид БҮРЭН шатах (2C₂H₆ + 7O₂ → ?) урвалын бүтээгдэхүүн юу вэ?",
+          options: [
+            "4CO + 6H₂O",
+            "4CO₂ + 6H₂O (их дулаан ялгарна)",
+            "4C + 6H₂O",
+            "2C₂H₄ + 2H₂O"
+          ],
+          correct: 1,
+          explain: "Бүрэн шаталтаар үргэлж нүүрсхүчлийн хий (CO₂) + ус (H₂O) үүснэ."
+        },
+        {
+          id: "II_2", type: "mcq",
+          text: "2. [Сонгох] Хүчилтөрөгч дутагдалтай үед алкан ДУТУУ шатахад ямар хорт хий ба бодис үүсч болох вэ?",
+          options: [
+            "Хүчилтөрөгч (O₂) ба Устөрөгч (H₂)",
+            "Хүхрийн диоксид (SO₂)",
+            "Угаарын хий (CO) болон хөө (C — тортог)",
+            "Хлорт устөрөгч (HCl)"
+          ],
+          correct: 2,
+          explain: "CO нь цусны гемоглобинд O₂-оос хүчтэй холбогдож хүчилтөрөгчийн дутагдалд оруулдаг хорт хий."
+        },
+        {
+          id: "II_3", type: "fill",
+          text: "3. [Нөхөх] Этан ба Бромын урвалыг нөхнө үү.",
+          segments: [
+            "Этаныг бромтой (Br₂) хольж ",
+            { blankId: 0, options: ["нарны UV гэрэлд", "харанхуйд, 0°C-д", "усанд уусгаад"], correct: "нарны UV гэрэлд" },
+            " байлгахад бромын улаан-хүрэн өнгө аажмаар арилж ",
+            { blankId: 1, options: ["C₂H₅Br + HBr", "C₂H₄Br₂", "C₂H₄ + H₂"], correct: "C₂H₅Br + HBr" },
+            " үүснэ."
+          ],
+          explain: "СЗ 11.12.1б: C₂H₆ + Br₂ —(UV)→ C₂H₅Br + HBr (радикал халалцах урвал)."
+        },
+        {
+          id: "II_4", type: "mcq",
+          text: "4. [Сонгох] Харанхуй өрөөнд этаны хийг бромын усаар нэвтрүүлэхэд яагаад өнгө нь АРИЛДАГГҮЙ вэ?",
+          options: [
+            "Br₂ молекулыг радикал болгон задлах UV гэрлийн энерги байхгүй тул",
+            "Этан нь бромоос илүү хүчтэй исэлдүүлэгч учраас",
+            "Бром нь усанд уусаад задарчихдаг учраас",
+            "Этан нь хатуу төлөвт шилждэг учраас"
+          ],
+          correct: 0,
+          explain: "Радикал халалцах урвал эхлэхэд заавал UV гэрэл эсвэл өндөр температур шаардлагатай!"
+        },
+        {
+          id: "II_5", type: "match",
+          text: "5. [Харгалзуулах] C₂H₆ + Cl₂ —(UV)→ C₂H₅Cl + HCl радикал гинжин урвалын 3 шатыг холбоно уу.",
+          pairs: [
+            { left: "Өдөөлт (Initiation)", right: "Cl₂ —(UV)→ 2Cl• (радикал үүсэх)" },
+            { left: "Өрнөлт (Propagation)", right: "Cl• + C₂H₆ → C₂H₅• + HCl; C₂H₅• + Cl₂ → C₂H₅Cl + Cl•" },
+            { left: "Зогсолт (Termination)", right: "C₂H₅• + C₂H₅• → C₄H₁₀ (хоёр радикал нийлэх)" }
+          ],
+          explain: "Зогсолтын шатанд хоёр этил радикал нийлж бага зэрэг бутан (C₄H₁₀) үүсгэж чаддаг!"
+        },
+        {
+          id: "II_6", type: "fill",
+          text: "6. [Нөхөх] Алкан ба туйлтай урвалжийн харилцан үйлчлэлийг нөхнө үү.",
+          segments: [
+            "Этаны C–C ба C–H холбоо нь ",
+            { blankId: 0, options: ["хүчтэй туйлтай", "бараг туйлгүй", "ионт"], correct: "бараг туйлгүй" },
+            " учраас H₂SO₄, NaOH, KMnO₄ зэрэг туйлтай урвалжуудтай ",
+            { blankId: 1, options: ["эрчимтэй урвалдана", "огт урвалдахгүй", "дэлбэрнэ"], correct: "огт урвалдахгүй" },
+            "."
+          ],
+          explain: "СЗ 11.12.1а: C (2.5) ба H (2.2) цахилгаан сөрөг чанар ойрхон тул δ+/δ− цэнэг үүсэхгүй."
+        },
+        {
+          id: "II_7", type: "mcq",
+          text: "7. [Сонгох] Метан + илүүдэл хлор (UV) урвалаар хлор нь зөвхөн ганц удаа биш, цааш халалцсаар ямар 4 бүтээгдэхүүний холимог үүсгэж чадах вэ?",
+          options: [
+            "Зөвхөн CH₃Cl ганцаараа үүснэ",
+            "CH₃OH, HCHO, HCOOH, CO₂",
+            "C₂H₆, C₃H₈, C₄H₁₀",
+            "CH₃Cl, CH₂Cl₂, CHCl₃, CCl₄"
+          ],
+          correct: 3,
+          explain: "Радикал халалцах урвал хяналтгүй үргэлжилж моно-, ди-, три-, тетрахлорметан үүсгэнэ."
+        },
+        {
+          id: "II_8", type: "mcq",
+          text: "8. [Сонгох] Газрын тосны том молекулт алкануудыг (жишээ нь C₁₀H₂₂) катализатортой халааж жижиг алкан ба АЛКЕН болгон хагалах процессыг юу гэдэг вэ?",
+          options: [
+            "Крекинг (Cracking): C₁₀H₂₂ → C₈H₁₈ + C₂H₄",
+            "Полимержилт",
+            "Гидратаци",
+            "Эфиржилт"
+          ],
+          correct: 0,
+          explain: "Крекингээр өндөр эрэлттэй бензин (богино алкан) ба химийн түүхий эд этен гаргадаг."
+        },
+        {
+          id: "II_9", type: "mcq",
+          text: "9. [Сонгох] C₃H₈ + 5O₂ → 3CO₂ + 4H₂O урвалаар 2 моль пропан бүрэн шатахад хэдэн моль O₂ зарцуулагдах вэ?",
+          options: [
+            "5 моль O₂",
+            "10 моль O₂",
+            "6 моль O₂",
+            "8 моль O₂"
+          ],
+          correct: 1,
+          explain: "1 моль пропанд 5 моль O₂ тул 2 моль-д 10 моль O₂."
+        },
+        {
+          id: "II_10", type: "mcq",
+          text: "10. [Сонгох] Этан ба хлорын урвалын өдөөлтийн шатанд Cl–Cl холбоо тасрахаас яагаад C–H холбоо тасардаггүй вэ?",
+          options: [
+            "C–H холбооны энерги (413) нь Cl–Cl холбооны энергиэс (242 кЖ/моль) хамаагүй их тул",
+            "Хлор нь металл учраас амархан хайлдаг",
+            "C–H холбоо нь ионт холбоо тул",
+            "Устөрөгчийн атом UV гэрлийг ойлгодог тул"
+          ],
+          correct: 0,
+          explain: "Хамгийн сул холбоо (Cl–Cl, 242 кЖ/моль) түрүүлж гомолизоор тасарна."
+        },
+        {
+          id: "II_11", type: "mcq",
+          text: "11. [Сонгох] Хэрэв этан + Br₂ урвалын үед үүссэн хийн дээр чийгтэй хөх лакмусын цаас барьвал яах вэ?",
+          options: [
+            "Өнгө нь огт өөрчлөгдөхгүй",
+            "Шар өнгөтэй болно",
+            "Улаан болно, учир нь дагалдах бүтээгдэхүүн хүчиллэг HBr хий ялгарсан",
+            "Хар-хөх болно"
+          ],
+          correct: 2,
+          explain: "Халалцах урвалаар заавал HBr (хүчил) ялгардаг нь нэгдэх урвалаас ялгах шинж юм!"
+        },
+        {
+          id: "II_12", type: "mcq",
+          text: "12. [Сонгох] Дараах алкан ба алкены хосуудаас аль нь ижил температурт ХАМГИЙН ӨНДӨР буцлах цэгтэй вэ?",
+          options: [
+            "Метан (CH₄)",
+            "Этан (C₂H₆)",
+            "Этен (C₂H₄)",
+            "Октан (C₈H₁₈)"
+          ],
+          correct: 3,
+          explain: "Гинж уртсах тусам электроны тоо өсч Ван-дер-Ваальсын хүч ихсэн буцлах цэг өснө."
+        }
+      ]
+    },
+
+    III: {
+      shortTitle: "Алкены нэгдэх ба Сорил",
+      title: "ГТ III түвшин: Алкены нэгдэх урвал, KMnO₄ исэлдэлт ба Чанарын сорил",
+      criteria: "СЗ 11.12.2а • СҮД 11.6.2 (ГТ-III): H₂, H₂O, HBr, Br₂-той нэгдэх урвал ба хүйтэн KMnO₄-өөр диол үүсэх урвалыг тодорхойлох.",
+      questions: [
+        {
+          id: "III_1", type: "mcq",
+          text: "1. [Сонгох] Этенийг хүйтэн, шингэрүүлсэн, хүчиллэгжүүлсэн KMnO₄-ийн ягаан уусмалаар нэвтрүүлэхэд юу үүсэх ба ямар өөрчлөлт гарах вэ?",
+          options: [
+            "Ягаан өнгө арилж өнгөгүй болно, учир нь этан-1,2-диол (HO–CH₂–CH₂–OH) үүснэ",
+            "Уусмал ягаан хэвээр үлдэнэ, учир нь этен KMnO₄-тэй урвалдахгүй",
+            "Зөвхөн CO₂ ба ус болж шатна",
+            "Ягаан өнгө арилж этаны хүчил үүснэ"
+          ],
+          correct: 0,
+          explain: "СЗ 11.12.2а: CH₂=CH₂ + [O] + H₂O → HOCH₂CH₂OH (хүйтэн шингэрүүлсэн KMnO₄ диол үүсгэнэ)."
+        },
+        {
+          id: "III_2", type: "mcq",
+          text: "2. [Сонгох] Этен + Усны уур → Этанол (CH₂=CH₂ + H₂O ⇌ CH₃CH₂OH) урвалыг үйлдвэрт ямар нөхцөлд явуулдаг вэ?",
+          options: [
+            "Өрөөний температур, катализаторгүй",
+            "300°C, 60 атм, H₃PO₄ (фосфорын хүчил) катализатор",
+            "−10°C, NaOH шүлтэн орчин",
+            "UV гэрэл, Cl₂ катализатор"
+          ],
+          correct: 1,
+          explain: "СЗ 11.12.2а: Алкены гидратаци (H₃PO₄ катализатор, 300°C, 60 атм) нь этанол гаргах үйлдвэрийн арга."
+        },
+        {
+          id: "III_3", type: "fill",
+          text: "3. [Нөхөх] Алкены устөрөгчжүүлэх (гидрогенжих) урвалыг нөхнө үү.",
+          segments: [
+            "CH₂=CH₂ + H₂ → ",
+            { blankId: 0, options: ["C₂H₆ (этан)", "C₂H₂", "C₂H₅OH"], correct: "C₂H₆ (этан)" },
+            " урвал нь ",
+            { blankId: 1, options: ["Ni (никель), 150°C", "H₃PO₄", "UV гэрэл"], correct: "Ni (никель), 150°C" },
+            " катализаторын оролцоотой явагдана."
+          ],
+          explain: "Энэ урвалыг шингэн ургамлын тосыг (ханаагүй) хатуу маргарин (ханасан) болгоход мөн ашигладаг!"
+        },
+        {
+          id: "III_4", type: "mcq",
+          text: "4. [Сонгох] Этен + Бромын ус (CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br) урвалд UV гэрэл шаардлагатай юу, мөн HBr ялгарах уу?",
+          options: [
+            "Тийм, UV гэрэл заавал хэрэгтэй ба HBr хий ялгарна",
+            "UV гэрэл хэрэггүй, харин HBr хий заавал ялгарна",
+            "Үгүй, харанхуйд ч хурдан явагдана ба HBr хий ЯЛГАРАХГҮЙ (цэвэр нэгдэх урвал)",
+            "Урвал зөвхөн 500°C-д явагдана"
+          ],
+          correct: 2,
+          explain: "Нэгдэх урвалд 2 бодисоос 1 бүтээгдэхүүн үүсэх тул дайвар HBr гарахгүй, мөн UV хэрэггүй!"
+        },
+        {
+          id: "III_5", type: "match",
+          text: "5. [Харгалзуулах] Алкены урвалуудыг бүтээгдэхүүнтэй нь холбоно уу.",
+          pairs: [
+            { left: "Этен + H₂ (Ni, 150°C)", right: "Этан (CH₃–CH₃)" },
+            { left: "Этен + H₂O (H₃PO₄, 300°C)", right: "Этанол (CH₃–CH₂–OH)" },
+            { left: "Этен + Br₂(уус)", right: "1,2-дибромэтан (CH₂Br–CH₂Br, өнгөгүй)" }
+          ],
+          explain: "Алкены 5 гол нэгдэх/исэлдэх урвал бол 11.12.2а-ийн цөм."
+        },
+        {
+          id: "III_6", type: "mcq",
+          text: "6. [Сонгох] Этен + Br₂(уус) электрофиль нэгдэх урвалд яагаад туйлгүй Br₂ молекул C=C-тэй урвалдаж чаддаг вэ?",
+          options: [
+            "Br₂ молекул нь усанд уусаж Br⁻ ион болдог тул",
+            "C=C-ийн өндөр нягттай π-электрон нь ойртож буй Br₂-ийг туйлшруулж Brδ⁺–Brδ⁻ диполь үүсгэдэг тул",
+            "Этен нь радикал үүсгэдэг учраас",
+            "Ус нь Br₂-ийг ууршуулдаг учраас"
+          ],
+          correct: 1,
+          explain: "Индукцийн диполь: π-үүл нь ойрын Br атомын электроныг түлхэж Brδ⁺ болгоно."
+        },
+        {
+          id: "III_7", type: "mcq",
+          text: "7. [Сонгох] Циклогексан ба Циклогексен хоёр шингэн өнгөгүй бодисыг ямар энгийн туршилтаар ялган таних вэ?",
+          options: [
+            "Усанд уусгаж шалгах",
+            "Лакмусын цаасаар шалгах",
+            "Бромын ус (Br₂) нэмэх: зөвхөн циклогексен улбар-хүрэн өнгийг арилгана",
+            "Натри металл хийж H₂ ялгарахыг харах"
+          ],
+          correct: 2,
+          explain: "Циклогексан (ханасан) бромын усны өнгийг арилгахгүй; циклогексен (C=C) тэр дор нь арилгана."
+        },
+        {
+          id: "III_8", type: "mcq",
+          text: "8. [Сонгох] Этенийг ХАЛУУН, ӨТГӨН хүчиллэгжүүлсэн KMnO₄-ээр үйлчилбэл C=C холбоо бүрэн тасарч ямар бүтээгдэхүүн үүсэх вэ?",
+          options: [
+            "Этан-1,2-диол",
+            "Этанол",
+            "Этан",
+            "CO₂ + H₂O (учир нь =CH₂ бүлэг бүрэн исэлдэж CO₂ болно)"
+          ],
+          correct: 3,
+          explain: "Хүйтэн шингэн KMnO₄ → диол; харин халуун өтгөн KMnO₄ → =CH₂ хэсгийг CO₂ болтол тасална!"
+        },
+        {
+          id: "III_9", type: "fill",
+          text: "9. [Нөхөх] Алкены бромтой урвалдах электрофиль нэгдэх механизмыг нөхнө үү.",
+          segments: [
+            "1-р шатанд C=C-ээс Brδ⁺ рүү электрон шилжиж завсрын эерэг ",
+            { blankId: 0, options: ["карбокатион (бромони)", "чөлөөт радикал", "карбанион"], correct: "карбокатион (бромони)" },
+            " үүснэ; 2-р шатанд ",
+            { blankId: 1, options: ["Br⁻ ион", "H⁺ ион", "O₂"], correct: "Br⁻ ион" },
+            " түүн дээр нэгдэж 1,2-дибромэтан үүсгэнэ."
+          ],
+          explain: "Энэ бол 2 шаттай электрофиль нэгдэх механизм."
+        },
+        {
+          id: "III_10", type: "mcq",
+          text: "10. [Сонгох] C₄H₈ + H₂ → C₄H₁₀ урвалд 11.2 г бутен (M = 56 г/моль) бүрэн урвалдахад тасалгааны нөхцөлд (Vm = 24 дм³/моль) хэдэн дм³ H₂ хэрэгтэй вэ?",
+          options: [
+            "4.8 дм³ H₂ (n = 11.2/56 = 0.20 моль → V = 0.20 × 24)",
+            "2.4 дм³ H₂",
+            "11.2 дм³ H₂",
+            "24.0 дм³ H₂"
+          ],
+          correct: 0,
+          explain: "1 моль алкен 1 моль H₂-той нэгдэнэ. n = 0.20 моль → V = 4.8 дм³."
+        },
+        {
+          id: "III_11", type: "mcq",
+          text: "11. [Сонгох] Масло (хатуу) ба ургамлын тос (шингэн)-ны аль нь молекулдаа олон C=C давхар холбоотой тул Br₂-ийн өнгийг илүү их арилгах вэ?",
+          options: [
+            "Хатуу масло",
+            "Шингэн ургамлын тос (ханаагүй тосны хүчил ихтэй)",
+            "Хоёулаа огт арилгахгүй",
+            "Давс нэмсэн масло"
+          ],
+          correct: 1,
+          explain: "Ургамлын тос олон C=C холбоотой тул 'иодын тоо' их, Br₂-ийг ихээр шингээдэг."
+        },
+        {
+          id: "III_12", type: "mcq",
+          text: "12. [Сонгох] 1 моль пропен + 1 моль HCl урвалд ороход H⁺ ба Cl⁻ ионуудын аль нь ЭХЛЭЭД C=C-тэй урвалдах вэ?",
+          options: [
+            "Cl⁻ ион эхлээд довтолно",
+            "Хоёулаа радикал болж зэрэг довтолно",
+            "Электрофиль Hδ⁺ эхлээд π-электрон руу татагдаж карбокатион үүсгэнэ",
+            "Cl₂ хий эхлээд ялгарна"
+          ],
+          correct: 2,
+          explain: "Электрофиль нэгдэх урвалд эхлээд электрофиль (Hδ⁺) π-холбоог тасална."
+        }
+      ]
+    },
+
+    IV: {
+      shortTitle: "Марковников ба Полимер",
+      title: "ГТ IV түвшин: Марковниковын дүрэм, Карбокатион ба Нэмэгдэх полимержилт",
+      criteria: "СЗ 11.12.2а • СҮД 11.6.2 (ГТ-IV): Тэгш хэмгүй алкены нэгдэх урвал, полимерийн мономер ба давтагдах нэгж тодорхойлох.",
+      questions: [
+        {
+          id: "IV_1", type: "mcq",
+          text: "1. [Сонгох] Пропен (CH₃–CH=CH₂) + HBr урвалаар 1-бромпропанаас илүү 2-БРОМПРОПАН (CH₃–CHBr–CH₃) ГОЛ бүтээгдэхүүн болдогийн шалтгаан юу вэ?",
+          options: [
+            "1-бромпропан нь хий төлөвтэй тул агаарт дэгддэг",
+            "Завсрын хоёрдогч карбокатион (CH₃–CH⁺–CH₃) нь анхдагчаас илүү тогтвортой тул",
+            "Бром нь 1-р нүүрстөрөгчтэй холбогдох чадваргүй тул",
+            "Алкилийн бүлэг электрон татдаг тул C1 эерэг болдог"
+          ],
+          correct: 1,
+          explain: "Метил бүлгүүд эерэг цэнэгийг тогтворжуулдаг (индукцийн +I эффект): 3° > 2° > 1° карбокатион!"
+        },
+        {
+          id: "IV_2", type: "fill",
+          text: "2. [Нөхөх] Тэгш хэмгүй алкен бут-1-ен + HCl урвалын гол бүтээгдэхүүнийг нөхнө үү.",
+          segments: [
+            "CH₃–CH₂–CH=CH₂ + HCl урвалд H⁺ нь C1 дээр, Cl⁻ нь C2 дээр орж ",
+            { blankId: 0, options: ["1-хлорбутан", "2-хлорбутан", "1,2-дихлорбутан"], correct: "2-хлорбутан" },
+            " гол бүтээгдэхүүн болох ба завсар нь ",
+            { blankId: 1, options: ["хоёрдогч (2°)", "анхдагч (1°)", "радикал"], correct: "хоёрдогч (2°)" },
+            " карбокатион үүснэ."
+          ],
+          explain: "CH₃CH₂–CH⁺–CH₃ нь CH₃CH₂CH₂–CH₂⁺-аас илүү тогтвортой."
+        },
+        {
+          id: "IV_3", type: "mcq",
+          text: "3. [Сонгох] Полипропений давтагдах нэгж нь [–CH(CH₃)–CH₂–]ₙ. Үүний анхны МОНОМЕР нь аль вэ?",
+          options: [
+            "Пропен (CH₃–CH=CH₂)",
+            "Этен (CH₂=CH₂)",
+            "Бут-2-ен (CH₃–CH=CH–CH₃)",
+            "Пропан (CH₃–CH₂–CH₃)"
+          ],
+          correct: 0,
+          explain: "Давтагдах нэгжийн гол гинжний 2 C-ийн дунд давхар холбоо тавихад CH(CH₃)=CH₂ буюу пропен гарна!"
+        },
+        {
+          id: "IV_4", type: "mcq",
+          text: "4. [Сонгох] Винилхлорид (CH₂=CHCl) полимержиход ямар өргөн хэрэглээний полимер үүсдэг вэ?",
+          options: [
+            "Полиэтен (гялгар уут)",
+            "Полистирол (хөөсөнцөр)",
+            "Политетрафторэтен (тефлон)",
+            "Поливинилхлорид / ПВХ (хоолой, цонхны хүрээ)"
+          ],
+          correct: 3,
+          explain: "n CH₂=CHCl → [–CH₂–CHCl–]ₙ (PVC)."
+        },
+        {
+          id: "IV_5", type: "match",
+          text: "5. [Харгалзуулах] Мономер ба түүнээс гарах нэмэгдэх полимерийн давтагдах нэгжийг холбоно уу.",
+          pairs: [
+            { left: "Этен (CH₂=CH₂)", right: "[–CH₂–CH₂–]ₙ (Полиэтен)" },
+            { left: "Хлорэтен (CH₂=CHCl)", right: "[–CH₂–CHCl–]ₙ (ПВХ)" },
+            { left: "Тетрафторэтен (CF₂=CF₂)", right: "[–CF₂–CF₂–]ₙ (Тефлон, наалддаггүй)" }
+          ],
+          explain: "Нэмэгдэх полимержилтод мономерын π-холбоо задарч урт C–C гинж үүсгэнэ, өөр жижиг молекул ялгарахгүй."
+        },
+        {
+          id: "IV_6", type: "mcq",
+          text: "6. [Сонгох] 2-метилпропен ((CH₃)₂C=CH₂) + HBr урвалын ГОЛ бүтээгдэхүүн аль нь вэ?",
+          options: [
+            "1-бром-2-метилпропан",
+            "2-бром-2-метилпропан (завсрын 3° карбокатион маш тогтвортой)",
+            "1,2-дибромпропан",
+            "2-бромбутан"
+          ],
+          correct: 1,
+          explain: "(CH₃)₂C⁺–CH₃ нь гуравдагч (3°) карбокатион тул маш тогтвортой."
+        },
+        {
+          id: "IV_7", type: "mcq",
+          text: "7. [Сонгох] Яагаад полиэтен ([–CH₂–CH₂–]ₙ) ба полипропен зэрэг хуванцрууд байгальд хурдан задардаггүй (биозадралгүй) вэ?",
+          options: [
+            "Тэдгээрийн урт C–C ба C–H σ-холбоонууд туйлгүй, бат бөх тул ус ба бактерийн ферментээр задардаггүй",
+            "Полимер дотор олон тооны давхар холбоо үлддэг учраас",
+            "Тэдгээр нь усанд амархан уусаж урсдаг тул",
+            "Полимер нь зөвхөн металлын ионоос тогтдог тул"
+          ],
+          correct: 0,
+          explain: "Алкантай адилаар урт ханасан C–C гинж нь химийн хувьд маш идэвхгүй тул дахин боловсруулах шаардлагатай."
+        },
+        {
+          id: "IV_8", type: "fill",
+          text: "8. [Нөхөх] Нэмэгдэх полимержилтын атомын хэмнэлтийг нөхнө үү.",
+          segments: [
+            "Нэмэгдэх полимержилтын үед зөвхөн ",
+            { blankId: 0, options: ["ганц төрлийн полимер", "полимер + ус", "полимер + HCl"], correct: "ганц төрлийн полимер" },
+            " үүсэх ба дайвар бүтээгдэхүүн гарахгүй тул атомын хэмнэлт ",
+            { blankId: 1, options: ["50%", "100%", "25%"], correct: "100%" },
+            " байна."
+          ],
+          explain: "Бүх мономерын атом эцсийн полимерт ордог тул atom economy = 100%."
+        },
+        {
+          id: "IV_9", type: "mcq",
+          text: "9. [Сонгох] Хэрэв 1.4 кг этен (M = 28 г/моль) 100% полимержвэл хэдэн кг полиэтен үүсэх вэ?",
+          options: [
+            "0.7 кг",
+            "2.8 кг",
+            "1.4 кг (дайвар бүтээгдэхүүнгүй тул масс 100% хадгалагдана)",
+            "1.0 кг"
+          ],
+          correct: 2,
+          explain: "n C₂H₄ → (C₂H₄)ₙ: масс өөрчлөгдөхгүй 1.4 кг."
+        },
+        {
+          id: "IV_10", type: "mcq",
+          text: "10. [Сонгох] Ямар алкенаас [–CH(CH₃)–CH(CH₃)–]ₙ давтагдах нэгжтэй полимер үүссэн бэ?",
+          options: [
+            "Бут-1-ен",
+            "2-метилпропен",
+            "Пент-2-ен",
+            "Бут-2-ен (CH₃–CH=CH–CH₃)"
+          ],
+          correct: 3,
+          explain: "CH(CH₃)=CH(CH₃) буюу бут-2-ен."
+        },
+        {
+          id: "IV_11", type: "mcq",
+          text: "11. [Сонгох] Этан (C₂H₆)-аас 2 шатаар этанол (C₂H₅OH) гарган авах ямар дараалал боломжтой вэ?",
+          options: [
+            "1) C₂H₆ + Cl₂(UV) → C₂H₅Cl;  2) C₂H₅Cl + NaOH(уус) → C₂H₅OH",
+            "1) C₂H₆ + H₂O → C₂H₅OH шууд урвал",
+            "1) C₂H₆ + Br₂ → C₂H₄Br₂;  2) C₂H₄Br₂ + H₂ → C₂H₅OH",
+            "Этан ямар ч аргаар этанолд шилжих боломжгүй"
+          ],
+          correct: 0,
+          explain: "Алкан → (UV, Cl₂) → Хлорэтан → (NaOH уус) → Этанол."
+        },
+        {
+          id: "IV_12", type: "mcq",
+          text: "12. [Сонгох] Алкан ба Алкены харьцуулалтын нэгдсэн дүгнэлт аль нь вэ?",
+          options: [
+            "Алкан ба алкен хоёулаа тасалгааны температурт бромын усыг арилгана",
+            "Алкены π-холбоо нь электрофиль нэгдэх ба полимержих урвалын төв, харин алкан нь зөвхөн UV-ээр радикал халалцах урвалд орно",
+            "Алканы C–C–C өнцөг 120°, харин алкеных 109.5° байна",
+            "Полимержих урвалаар үргэлж ус ялгарч 50%-ийн гарцтай явагдана"
+          ],
+          correct: 1,
+          explain: "Энэ нь СҮД 11.6.2-ийн бүрэн дүгнэлт юм."
+        }
+      ]
+    }
+  };
+
+  const LEVEL_REMEDIATION_TEMPLATES = {
+    I: [
+      { type: "mcq", text: "Нөхөх 1: Этаны C–C–H өнцөг хэд вэ?", options: ["109.5° (тетраэдр)", "120° (хавтгай)", "180° (шугаман)"], correct: 0, explain: "4 σ-холбоо = 109.5°." },
+      { type: "mcq", text: "Нөхөх 2: Этений C=C холбооны өнцөг хэд вэ?", options: ["109.5°", "120° (хавтгай гурвалжин)", "90°"], correct: 1, explain: "sp² хавтгай гурвалжин = 120°." },
+      { type: "mcq", text: "Нөхөх 3: Аль нь илүү сул бөгөөд урвалд амархан ордог холбоо вэ?", options: ["σ-холбоо", "Ионт холбоо", "π-холбоо"], correct: 2, explain: "p-орбиталийн хажуугийн давхцал сул." },
+      { type: "mcq", text: "Нөхөх 4: Бромын усны өнгийг аль нь арилгах вэ?", options: ["Этан", "Этен", "Метан"], correct: 1, explain: "Зөвхөн ханаагүй C=C холбоо арилгана." }
+    ],
+    II: [
+      { type: "mcq", text: "Нөхөх 1: Алкан бүрэн шатахад юу үүсэх вэ?", options: ["CO₂ + H₂O", "CO + C", "H₂ + C"], correct: 0, explain: "Илүүдэл O₂-т CO₂ ба H₂O үүснэ." },
+      { type: "mcq", text: "Нөхөх 2: Этан + Br₂ халалцах урвалд юу шаардлагатай вэ?", options: ["Никель катализатор", "Нарны UV гэрэл", "Усны уур"], correct: 1, explain: "UV гэрэл Br–Br холбоог тасалж радикал үүсгэнэ." },
+      { type: "mcq", text: "Нөхөх 3: Алкан яагаад хүчил, шүлттэй урвалд ордоггүй вэ?", options: ["Усанд сайн уусдаг тул", "Олон давхар холбоотой тул", "Туйлгүй, бат бөх σ-холбоотой тул"], correct: 2, explain: "Туйлтай урвалж татах цэнэг байхгүй." },
+      { type: "mcq", text: "Нөхөх 4: Дутуу шаталтаар үүсдэг хорт хий аль нь вэ?", options: ["CO₂", "CO (угаарын хий)", "N₂"], correct: 1, explain: "Хүчилтөрөгч дутагдахад CO үүснэ." }
+    ],
+    III: [
+      { type: "mcq", text: "Нөхөх 1: Этен + H₂O → Этанол урвалын катализатор аль нь вэ?", options: ["H₃PO₄ (300°C)", "Fe", "V₂O₅"], correct: 0, explain: "Фосфорын хүчил дээр усны ууртай урвалдана." },
+      { type: "mcq", text: "Нөхөх 2: Этен + хүйтэн шингэрүүлсэн KMnO₄ урвалаар юу үүсэх вэ?", options: ["Этан", "Этан-1,2-диол", "Хлорэтан"], correct: 1, explain: "Ягаан өнгө арилж 2 OH бүлэгтэй диол үүснэ." },
+      { type: "mcq", text: "Нөхөх 3: Этен + H₂ (Ni, 150°C) урвалаар юу үүсэх вэ?", options: ["Этанол", "Полиэтен", "Этан"], correct: 2, explain: "Гидрогенжих урвалаар алкан үүснэ." },
+      { type: "mcq", text: "Нөхөх 4: Алкен + Br₂ нэгдэх урвалд HBr хий ялгарах уу?", options: ["Тийм", "Үгүй, 2 бодисоос 1 бүтээгдэхүүн үүснэ", "UV гэрэлд ялгарна"], correct: 1, explain: "Нэгдэх урвалд дайвар хий гарахгүй." }
+    ],
+    IV: [
+      { type: "mcq", text: "Нөхөх 1: Пропен + HBr урвалын гол бүтээгдэхүүн аль нь вэ?", options: ["2-бромпропан", "1-бромпропан", "Пропан"], correct: 0, explain: "Тогтвортой 2° карбокатионоор явна." },
+      { type: "mcq", text: "Нөхөх 2: Аль карбокатион хамгийн тогтвортой вэ?", options: ["Анхдагч (1°)", "Гуравдагч (3°)", "Метил (CH₃⁺)"], correct: 1, explain: "3° > 2° > 1°." },
+      { type: "mcq", text: "Нөхөх 3: [–CH₂–CHCl–]ₙ полимерийн мономер юу вэ?", options: ["Этан", "Пропен", "Хлорэтен (CH₂=CHCl)"], correct: 2, explain: "Давтагдах нэгжийн C–C дунд = тавина." },
+      { type: "mcq", text: "Нөхөх 4: Нэмэгдэх полимержилтын атомын хэмнэлт хэдэн хувь вэ?", options: ["50%", "100%", "75%"], correct: 1, explain: "Дайвар бүтээгдэхүүн гарахгүй тул 100%." }
+    ]
+  };
+
+  ["I", "II", "III", "IV"].forEach(lvl => {
+    LEVELS_DATA[lvl].questions.forEach(q => {
+      if (!q.inlineTheory) q.inlineTheory = { title: "Онолын сэргээлт", content: q.explain };
+      if (!q.remediation) q.remediation = LEVEL_REMEDIATION_TEMPLATES[lvl];
+    });
+  });
+
+  let sessionData = {
+    angi: "11-р анги",
+    ner: "Сурагч",
+    email: "",
+    daalgavar: "11-angi-alkan-alken.html",
+    sheetUrl: "",
+    isTeacher: false
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+  let toastTimer = null;
+  const STORAGE_KEY = "chem_11_org_part2_v1";
+
+  function showToast(msg, type = "info") {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    const styles = {
+      info: "bg-slate-900 text-white border-slate-700",
+      warn: "bg-amber-100 text-amber-950 border-amber-300",
+      success: "bg-emerald-600 text-white border-emerald-700"
+    };
+    el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-extrabold shadow-xl border toast-anim ${styles[type] || styles.info}`;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.qStates) qStates = parsed.qStates;
+        if (parsed && parsed.currentLevel && LEVELS_DATA[parsed.currentLevel]) currentLevel = parsed.currentLevel;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ qStates, currentLevel })); } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userVal: null, checked: false, initialScore: 0, remAnswers: {}, remChecked: false, recoveryScore: 0 };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl; saveState();
+    ["I", "II", "III", "IV"].forEach(k => document.getElementById(`tab-${k}`).classList.toggle("active", k === lvl));
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+
+  function goToNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < 3) switchLevel(order[idx + 1]);
+    else switchMainTab("summary");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetCurrentLevel() {
+    const lvl = currentLevel;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    saveState(); updateScoresUI(); renderCurrentLevel();
+    showToast(`🔄 ${lvl} түвшний хариултууд шинэчлэгдлээ.`, "info");
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    document.getElementById("next-lvl-btn").textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн харах →" : "Дараагийн түвшин →";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+    let checkedCount = 0;
+
+    lvlData.questions.forEach(q => {
+      const st = getQState(q.id);
+      if (st.checked) checkedCount++;
+      const card = document.createElement("div");
+      const totalPts = round2(st.initialScore + st.recoveryScore);
+      let borderCls = "border-slate-200 bg-white";
+      if (st.checked) borderCls = st.initialScore === 1 ? "border-emerald-300 bg-emerald-50/20" : (st.recoveryScore > 0 ? "border-amber-300 bg-amber-50/20" : "border-rose-300 bg-rose-50/20");
+
+      card.className = `rounded-2xl border-2 p-4 sm:p-5 transition ${borderCls}`;
+      let bodyHTML = `<div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>`;
+      if (st.checked) {
+        const badgeCls = st.initialScore === 1 ? "bg-emerald-600 text-white" : (st.recoveryScore > 0 ? "bg-amber-500 text-slate-950" : "bg-rose-600 text-white");
+        bodyHTML += `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${badgeCls}">${totalPts} / 1 оноо</span>`;
+      }
+      bodyHTML += `</div>`;
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.options.forEach((opt, oIdx) => {
+          const isSel = st.userVal === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40";
+          if (st.checked) {
+            if (oIdx === q.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (isSel && oIdx !== q.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+            else style = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          } else if (isSel) style = "border-sky-600 bg-sky-50 text-sky-950 font-bold ring-2 ring-sky-200";
+          bodyHTML += `<div role="button" tabindex="0" onclick="${st.checked ? "" : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition select-none ${st.checked ? "cursor-default" : "cursor-pointer"} ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel || (st.checked && oIdx === q.correct) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}">${letters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "fill") {
+        const userMap = st.userVal || {};
+        bodyHTML += `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-loose text-slate-800">`;
+        q.segments.forEach(seg => {
+          if (typeof seg === "string") bodyHTML += seg;
+          else {
+            const val = userMap[seg.blankId] || "";
+            let selCls = "border-sky-400 bg-white text-slate-900 font-bold";
+            if (st.checked) selCls = val === seg.correct ? "border-emerald-500 bg-emerald-100 text-emerald-950 font-extrabold" : "border-rose-500 bg-rose-100 text-rose-950 font-extrabold";
+            bodyHTML += `<select ${st.checked ? "disabled" : ""} onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" class="mx-1 my-0.5 px-2.5 py-1 rounded-lg border-2 text-xs sm:text-sm outline-none ${selCls}">
+              <option value="">-- сонгох --</option>
+              ${seg.options.map(op => `<option value="${op}" ${val === op ? "selected" : ""}>${op}</option>`).join("")}
+            </select>`;
+            if (st.checked && val !== seg.correct) bodyHTML += `<span class="text-[11px] font-extrabold text-emerald-700 ml-1">(${seg.correct})</span>`;
+          }
+        });
+        bodyHTML += `</div>`;
+      } else if (q.type === "match") {
+        const userMap = st.userVal || {};
+        const rights = q.pairs.map(p => p.right).slice().sort();
+        bodyHTML += `<div class="space-y-2.5">`;
+        q.pairs.forEach((p, pIdx) => {
+          const val = userMap[pIdx] || "";
+          let boxCls = "border-slate-200 bg-slate-50";
+          if (st.checked) boxCls = val === p.right ? "border-emerald-400 bg-emerald-50" : "border-rose-400 bg-rose-50";
+          bodyHTML += `<div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border ${boxCls}">
+            <div class="md:col-span-5 text-xs sm:text-sm font-bold text-slate-800">${pIdx + 1}. ${p.left}</div>
+            <div class="md:col-span-7">
+              <select ${st.checked ? "disabled" : ""} onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="">-- Тохирохыг сонгох --</option>
+                ${rights.map(r => `<option value="${r}" ${val === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+              ${st.checked && val !== p.right ? `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">Зөв нь: ${p.right}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      if (!st.checked) {
+        bodyHTML += `<div class="mt-3 flex justify-end"><button type="button" onclick="checkQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Шалгах ✓</button></div>`;
+      } else {
+        bodyHTML += `<div class="mt-3 rounded-xl p-3 text-xs leading-relaxed ${st.initialScore === 1 ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"}">
+          <span class="font-extrabold">${st.initialScore === 1 ? "✅ Маш зөв!" : "❌ Буруу байна."}</span> ${q.explain}
+        </div>`;
+        if (st.initialScore === 0) {
+          bodyHTML += `<div class="mt-4 rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ АЛДААГ ЗАСАХ НӨХӨХ СУРГАЛТ (+0.25 оноо × 4 = 1.00)</div>
+              ${st.remChecked ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">+${st.recoveryScore} нөхөх оноо</span>` : ""}
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div class="font-extrabold text-sky-900 mb-1">📘 ${q.inlineTheory.title}</div><div>${q.inlineTheory.content}</div>
+            </div>
+            <div class="space-y-2.5">`;
+          q.remediation.forEach((rq, rIdx) => {
+            const rAns = st.remAnswers[rIdx];
+            bodyHTML += `<div class="rounded-xl bg-white border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900 mb-2">${rq.text}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">`;
+            rq.options.forEach((opt, oIdx) => {
+              const isSel = rAns === oIdx;
+              let style = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                else if (isSel && oIdx !== rq.correct) style = "border-rose-500 bg-rose-50 text-rose-950";
+              } else if (isSel) style = "border-amber-600 bg-amber-100 text-amber-950 font-bold";
+              bodyHTML += `<div role="button" tabindex="0" onclick="${st.remChecked ? "" : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs select-none ${st.remChecked ? "cursor-default" : "cursor-pointer"} ${style}">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-extrabold shrink-0 bg-white border border-slate-300">${["A", "B", "C"][oIdx]}</span><span>${opt}</span>
+              </div>`;
+            });
+            bodyHTML += `</div>${st.remChecked ? `<div class="mt-2 text-[11px] font-semibold ${rAns === rq.correct ? "text-emerald-700" : "text-rose-700"}">${rAns === rq.correct ? "✅ +0.25 оноо" : "❌ 0 оноо"} — ${rq.explain}</div>` : ""}</div>`;
+          });
+          bodyHTML += `</div>${!st.remChecked ? `<div class="flex justify-end"><button type="button" onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">Нөхөх 4 тестийг шалгах ✓</button></div>` : ""}</div>`;
+        }
+      }
+      card.innerHTML = bodyHTML;
+      container.appendChild(card);
+    });
+    document.getElementById("level-answered-count").textContent = `${checkedCount} / 12 шалгагдсан`;
+  }
+
+  function handleMCQSelect(qId, oIdx) { const st = getQState(qId); if (!st.checked) { st.userVal = oIdx; saveState(); renderCurrentLevel(); } }
+  function handleFillChange(qId, bId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[bId] = val; saveState(); } }
+  function handleMatchChange(qId, pIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userVal) st.userVal = {}; st.userVal[pIdx] = val; saveState(); } }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; saveState(); renderCurrentLevel(); } }
+
+  function findQuestion(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const f = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function checkQuestion(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.checked) return;
+
+    if (q.type === "mcq") {
+      if (st.userVal === null || st.userVal === undefined) return showToast("Сонголтоо хийнэ үү!", "warn");
+      st.initialScore = st.userVal === q.correct ? 1 : 0;
+    } else if (q.type === "fill") {
+      const blanks = q.segments.filter(s => typeof s !== "string");
+      const userMap = st.userVal || {};
+      if (blanks.some(b => !userMap[b.blankId])) return showToast("Бүх нөхөх хэсгийг сонгоно уу!", "warn");
+      st.initialScore = blanks.every(b => userMap[b.blankId] === b.correct) ? 1 : 0;
+    } else if (q.type === "match") {
+      const userMap = st.userVal || {};
+      if (q.pairs.some((_, idx) => !userMap[idx])) return showToast("Бүх мөрийг харгалзуулна уу!", "warn");
+      st.initialScore = q.pairs.every((p, idx) => userMap[idx] === p.right) ? 1 : 0;
+    }
+    st.checked = true; saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function checkRemediation(qId) {
+    const q = findQuestion(qId);
+    const st = getQState(qId);
+    if (!q || st.remChecked) return;
+    if (q.remediation.some((_, idx) => st.remAnswers[idx] === undefined)) return showToast("Нөхөх 4 тестийг бүрэн хариулна уу!", "warn");
+    let rec = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) rec += 0.25; });
+    st.recoveryScore = round2(rec); st.remChecked = true;
+    saveState(); updateScoresUI(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function getLevelScoreBreakdown(lvl) {
+    let anh = 0, nokh = 0;
+    LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, etsPct: Math.round((ets / 12) * 100) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let totalAnh = 0, totalNokh = 0;
+    ["I", "II", "III", "IV"].forEach(l => { const sc = getLevelScoreBreakdown(l); totalAnh += sc.anh; totalNokh += sc.nokh; });
+    totalAnh = round2(totalAnh); totalNokh = round2(totalNokh);
+    const grandTotal = round2(totalAnh + totalNokh);
+    const grandPct = Math.round((grandTotal / 48) * 100);
+    return { totalAnh, totalNokh, grandTotal, grandPct, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = `${grand.grandTotal} / 48 (${grand.grandPct}%)`;
+    const lvlSc = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("level-score-detail").textContent = `${lvlSc.ets} / 12 (${lvlSc.etsPct}%)`;
+    if (currentMainTab === "summary") renderSummaryTab();
+  }
+
+  function renderSummaryTab() {
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("sum-initial").textContent = `${grand.totalAnh} / 48`;
+    document.getElementById("sum-recovery").textContent = `+${grand.totalNokh}`;
+    document.getElementById("sum-final").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-percent").textContent = `${grand.grandPct}%`;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      return `<tr class="bg-white"><td class="p-3 font-extrabold">${lvl} түвшин</td><td class="p-3">${LEVELS_DATA[lvl].shortTitle}</td><td class="p-3">${sc.anh}/12</td><td class="p-3 text-amber-600 font-bold">+${sc.nokh}</td><td class="p-3 text-emerald-700 font-extrabold">${sc.ets}/12</td><td class="p-3 text-sky-700 font-extrabold">${sc.etsPct}%</td><td class="p-3 text-right"><button type="button" onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">Ажиллах →</button></td></tr>`;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "-";
+        if (st.checked) { pts = `${round2(st.initialScore + st.recoveryScore)}`; bg = st.initialScore === 1 ? "bg-emerald-500 text-white" : (st.recoveryScore > 0 ? "bg-amber-400 text-slate-950" : "bg-rose-500 text-white"); }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function notifyParentPlatform() {
+    let ansCount = 0;
+    ["I", "II", "III", "IV"].forEach(l => LEVELS_DATA[l].questions.forEach(q => { if (getQState(q.id).checked) ansCount++; }));
+    if (ansCount === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(l => {
+      const sc = getLevelScoreBreakdown(l);
+      allLevels[mapNames[l]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(sendToGoogleSheet, 600);
+  }
+  function manualSyncNow() {
+    notifyParentPlatform();
+    sendToGoogleSheet();
+    showToast("📤 Нэгдсэн дүн систем рүү илгээгдлээ!", "success");
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    const fullResult = `Нийт: ${grand.totalText} | ` + ["I", "II", "III", "IV"].map(l => `${l}:${getLevelScoreBreakdown(l).ets}/12`).join(", ");
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, result: fullResult, totalScore: grand.grandTotal, percent: `${grand.grandPct}%` })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      if (p.angi) sessionData.angi = p.angi;
+      if (p.ner) sessionData.ner = p.ner;
+      if (p.email) sessionData.email = p.email;
+      if (p.daalgavar) sessionData.daalgavar = p.daalgavar;
+      if (p.sheetUrl) sessionData.sheetUrl = p.sheetUrl;
+      if (p.isTeacher !== undefined) sessionData.isTeacher = Boolean(p.isTeacher);
+      const lbl = document.getElementById("student-label");
+      if (lbl) lbl.textContent = `${sessionData.ner} (${sessionData.angi})`;
+      loadSavedState();
+      updateScoresUI();
+      if (currentMainTab === "worksheet") renderCurrentLevel();
+      else if (currentMainTab === "summary") renderSummaryTab();
+    }
+  });
+
+  // LAB 1: ЭТАН VS ЭТЕН БҮТЭЦ БА СОРИЛ
+  let lab1View = "shape";
+  const l1Can = document.getElementById("lab1-canvas"), l1Ctx = l1Can.getContext("2d");
+
+  function setLab1View(v) {
+    lab1View = v;
+    const st = {
+      shape: ["border-sky-700 bg-sky-600 text-white", "border-sky-300 bg-sky-50 text-sky-950 hover:bg-sky-100"],
+      br2: ["border-orange-700 bg-orange-600 text-white", "border-orange-400 bg-orange-50 text-orange-950 hover:bg-orange-100"],
+      kmno4: ["border-fuchsia-700 bg-fuchsia-600 text-white", "border-fuchsia-400 bg-fuchsia-50 text-fuchsia-950 hover:bg-fuchsia-100"]
+    };
+    ["shape", "br2", "kmno4"].forEach(k => {
+      const b = document.getElementById(`l1v-${k}`);
+      if (b) b.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${k === v ? st[k][0] : st[k][1]}`;
+    });
+    drawLab1();
+  }
+
+  function drawLab1() {
+    l1Ctx.clearRect(0, 0, l1Can.width, l1Can.height);
+    const info = document.getElementById("l1-info-box");
+
+    if (lab1View === "shape") {
+      l1Ctx.strokeStyle = "#334155"; l1Ctx.lineWidth = 1.5;
+      l1Ctx.strokeRect(14, 16, 215, 200);
+      l1Ctx.strokeRect(248, 16, 218, 200);
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.font = "bold 12px Inter";
+      l1Ctx.fillText("Этан (C₂H₆, Тетраэдр 109.5°)", 28, 38);
+      l1Ctx.fillText("Этен (C₂H₄, Хавтгай 120°)", 268, 38);
+
+      // Ethane C-C single sigma
+      l1Ctx.strokeStyle = "#cbd5e1"; l1Ctx.lineWidth = 3;
+      l1Ctx.beginPath(); l1Ctx.moveTo(85, 118); l1Ctx.lineTo(155, 118); l1Ctx.stroke();
+      [[85, 118], [155, 118]].forEach(([x, y]) => {
+        l1Ctx.beginPath(); l1Ctx.arc(x, y, 16, 0, Math.PI * 2); l1Ctx.fillStyle = "#475569"; l1Ctx.fill();
+        l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 12px Inter"; l1Ctx.fillText("C", x - 5, y + 4);
+      });
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText("Зөвхөн σ-холбоо (чөлөөтэй эргэнэ)", 24, 185);
+
+      // Ethene C=C with pi cloud
+      l1Ctx.fillStyle = "rgba(244, 63, 94, 0.28)";
+      l1Ctx.fillRect(310, 78, 95, 26);
+      l1Ctx.fillRect(310, 132, 95, 26);
+      l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 3;
+      l1Ctx.beginPath(); l1Ctx.moveTo(322, 114); l1Ctx.lineTo(392, 114); l1Ctx.moveTo(322, 122); l1Ctx.lineTo(392, 122); l1Ctx.stroke();
+      [[322, 118], [392, 118]].forEach(([x, y]) => {
+        l1Ctx.beginPath(); l1Ctx.arc(x, y, 16, 0, Math.PI * 2); l1Ctx.fillStyle = "#475569"; l1Ctx.fill();
+        l1Ctx.fillStyle = "#fff"; l1Ctx.font = "bold 12px Inter"; l1Ctx.fillText("C", x - 5, y + 4);
+      });
+      l1Ctx.fillStyle = "#fda4af"; l1Ctx.font = "bold 11px Inter";
+      l1Ctx.fillText("1 σ + 1 π үүл (эргэлт хориотой)", 268, 185);
+
+      info.innerHTML = `<div class="font-extrabold text-slate-900 text-sm">📐 Бүтэц ба Урвалын идэвхийн холбоо</div><p class="text-slate-700">Этений π-үүл нь C–C тэнхлэгийн дээр ба доор ил байрладаг тул Br₂, HBr, KMnO₄ зэрэг урвалжуудтай амархан нэгддэг.</p>`;
+    } else {
+      const isBr = lab1View === "br2";
+      const alkaneCol = isBr ? "rgba(249,115,22,0.75)" : "rgba(192,38,211,0.75)";
+      [[80, "Алкан (Ханасан)", alkaneCol, "Өнгө хэвээр! (Урвалгүй)"], [280, "Алкен (Ханаагүй C=C)", "rgba(226,232,240,0.18)", "Өнгөгүй болов! ✅"]].forEach(([x, lbl, col, res]) => {
+        l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2.5;
+        l1Ctx.beginPath(); l1Ctx.moveTo(x, 45); l1Ctx.lineTo(x, 175); l1Ctx.lineTo(x + 110, 175); l1Ctx.lineTo(x + 110, 45); l1Ctx.stroke();
+        l1Ctx.fillStyle = col; l1Ctx.fillRect(x + 2, 92, 106, 81);
+        l1Ctx.fillStyle = "#e2e8f0"; l1Ctx.font = "bold 11px Inter"; l1Ctx.fillText(lbl, x - 4, 34);
+        l1Ctx.fillStyle = "#fde047"; l1Ctx.fillText(res, x - 10, 198);
+      });
+      info.innerHTML = isBr
+        ? `<div class="font-extrabold text-slate-900 text-sm">🟠 Бромын усны сорил (Br₂)</div><div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-orange-200 font-bold text-slate-900">CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br (өнгөгүй)</div><p class="text-slate-700">Ханаагүй C=C холбоог таних хамгийн чухал чанарын сорил.</p>`
+        : `<div class="font-extrabold text-slate-900 text-sm">🟣 Хүйтэн KMnO₄-ийн сорил</div><div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-fuchsia-200 font-bold text-slate-900">CH₂=CH₂ + [O] + H₂O → HOCH₂CH₂OH (диол)</div><p class="text-slate-700">Хүйтэн, шингэрүүлсэн, хүчиллэгжүүлсэн KMnO₄ ягаан өнгөө алдаж диол үүсгэнэ.</p>`;
+    }
+  }
+
+  // LAB 2: АЛКЕНЫ НЭГДЭХ УРВАЛ
+  let lab2Rx = "h2";
+  const l2Can = document.getElementById("lab2-canvas"), l2Ctx = l2Can.getContext("2d");
+
+  const RX2_DATA = {
+    h2: { title: "1. Устөрөгчжүүлэх (Гидрогенжилт)", eq: "CH₂=CH₂ + H₂ —(Ni, 150°C)→ CH₃–CH₃", note: "Ханаагүй тосыг хатуу маргарин болгоход ашиглана." },
+    h2o: { title: "2. Гидратаци (Усны ууртай нэгдэх)", eq: "CH₂=CH₂ + H₂O(хий) —(H₃PO₄, 300°C, 60атм)→ CH₃CH₂OH", note: "Үйлдвэрт этанол гарган авах үндсэн арга." },
+    hbr: { title: "3. Марковниковын дүрэм (Пропен + HBr)", eq: "CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (Гол, 2° карбокатион)", note: "H⁺ нь C1 рүү, Br⁻ нь C2 рүү орж 2-бромпропан үүсгэнэ." },
+    poly: { title: "4. Нэмэгдэх полимержилт (100% атомын хэмнэлт)", eq: "n CH₂=CH₂ → [–CH₂–CH₂–]ₙ (Полиэтен)", note: "π-холбоо задарч мянга мянган мономер урт гинж болно." }
+  };
+
+  function setLab2Rx(r) {
+    lab2Rx = r;
+    ["h2", "h2o", "hbr", "poly"].forEach(k => {
+      const b = document.getElementById(`l2r-${k}`);
+      if (b) b.className = k === r
+        ? "px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition"
+        : "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-extrabold transition";
+    });
+    drawLab2();
+  }
+
+  function drawLab2() {
+    const rx = RX2_DATA[lab2Rx];
+    l2Ctx.clearRect(0, 0, l2Can.width, l2Can.height);
+    l2Ctx.fillStyle = "#38bdf8"; l2Ctx.font = "bold 13px Inter"; l2Ctx.fillText(rx.title, 18, 34);
+    l2Ctx.fillStyle = "#0f172a"; l2Ctx.fillRect(18, 55, 404, 72);
+    l2Ctx.strokeStyle = "#6366f1"; l2Ctx.lineWidth = 1.6; l2Ctx.strokeRect(18, 55, 404, 72);
+    l2Ctx.fillStyle = "#fde047"; l2Ctx.font = "bold 11px monospace"; l2Ctx.fillText(rx.eq, 26, 95);
+    l2Ctx.fillStyle = "#34d399"; l2Ctx.font = "bold 11px Inter"; l2Ctx.fillText(rx.note, 18, 160);
+
+    document.getElementById("l2-info-box").innerHTML = `
+      <div class="font-extrabold text-indigo-950 text-sm">${rx.title}</div>
+      <div class="font-mono text-[11px] bg-white px-3 py-2 rounded-xl border border-indigo-200 font-bold text-slate-900">${rx.eq}</div>
+      <p class="text-slate-700">${rx.note}</p>
+    `;
+  }
+
+  // ЭХЛҮҮЛЭХ
+  loadSavedState();
+  document.getElementById("student-label").textContent = `${sessionData.ner} (${sessionData.angi})`;
+  updateScoresUI();
+  renderCurrentLevel();
+  renderSummaryTab();
+
+  setLab1View("shape");
+  setLab2Rx("h2");
+</script>
+</body>
+</html>

@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XI анги: Атомын электрон бүтцийн виртуал лаб ба ажлын хуудас</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- НЭВТРЭЭГҮЙ ҮЕД ХАРАГДАХ НҮҮР ХУУДАС РУУ ОЧИХ ХЭСЭГ -->
+  <div id="auth-guard-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-900/90 fixed inset-0 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mx-auto font-extrabold">🧪</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж <b>Анги, Бүлэг, Нэр болон @moes.edu.mn</b> хаягаа оруулна уу.</p>
+      <a href="../index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очиж бүртгүүлэх →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ БА СУРАГЧИЙН МЭДЭЭЛЭЛ -->
+  <div class="bg-gradient-to-r from-sky-900 via-sky-800 to-indigo-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>XI анги • Хими</span><span>•</span><span>СЗ: 11.2.1a–11.2.2в</span><span>•</span><span>СҮД-11.1.1, 11.1.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Атомын электрон бүтэц, Ауфбаун зарчим ба Орбитал</h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">1. Виртуал лаб & Онол судлах → 2. Ажлын хуудас (10 даалгавар × 4 түвшин) → 3. Нэгдсэн дүн</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 40 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ЦЭСНИЙ ТАБУУД -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl py-3 px-3 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🔬</span><span>1. Виртуал лаб & Онол</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl py-3 px-3 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (40 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl py-3 px-3 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- 1-Р ХЭСЭГ: ВИРТУАЛ ЛАБ БА ОНОЛ -->
+    <section id="section-theory" class="space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-900 text-[11px] font-extrabold uppercase tracking-wider mb-1">🧪 Интерактив Виртуал Лаборатори</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Ауфбаун зарчим ба Энергийн түвшний электрон хуваарилалт</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setLabElement('H')" id="lab-btn-H" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-sky-600 text-white border-sky-600">H (Z=1)</button>
+            <button onclick="setLabElement('C')" id="lab-btn-C" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">C (Z=6)</button>
+            <button onclick="setLabElement('Na')" id="lab-btn-Na" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">Na (Z=11)</button>
+            <button onclick="setLabElement('Ca')" id="lab-btn-Ca" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200">Ca (Z=20)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center bg-slate-50 rounded-2xl p-4 border border-slate-200">
+          <div class="flex flex-col items-center justify-center p-3 bg-slate-900 rounded-xl text-white space-y-2">
+            <div id="lab-elem-name" class="text-base font-extrabold text-sky-300">Устөрөгч (H) • Z = 1</div>
+            <div id="lab-elem-config" class="text-xs font-mono bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 text-emerald-400">1s¹</div>
+            <p id="lab-elem-desc" class="text-[11px] text-slate-300 text-center">Эхний 1s орбиталд 1 электрон байрлана.</p>
+          </div>
+          <div class="md:col-span-2 space-y-2">
+            <div class="text-xs font-extrabold text-slate-700 uppercase">Энергийн түвшний дараалал (Ауфбаун зарчим):</div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200 text-xs font-mono space-y-1">
+              <div class="text-sky-800 font-bold">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p</div>
+              <p class="text-[11px] text-slate-600 font-sans">Электронууд энергийн хамгийн бага түвшнээс эхлэн орбиталаар дүүргэгдэж байрладаг.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center">1</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Протон, Нейтрон, Электрон ба Изотоп</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Атом нь цөм (протон, нейтрон) ба түүнийг тойрон эргэлдэх электроноос тогтоно. <b>Атомын дугаар (Z)</b> нь протоны тоог заах ба электроны тоотой тэнцүү байна. Харин <b>Массын тоо (A)</b> нь протон ба нейтроны нийлбэр юм. <br>
+          <b>Изотоп</b> гэдэг нь протоны тоо ижил, харин нейтроны тоо ялгаатай (массын тоогоороо ялгаатай) элементүүдийг хэлнэ (Жишээ нь: $^{12}\text{C}$ ба $^{13}\text{C}$).
+        </p>
+
+        <svg viewBox="0 0 540 140" class="w-full max-w-xl mx-auto bg-slate-900 rounded-2xl p-3 border border-slate-700">
+          <circle cx="270" cy="70" r="22" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+          <text x="270" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">ЦӨМ</text>
+          <text x="270" y="80" text-anchor="middle" fill="#bae6fd" font-size="9">p⁺, n⁰</text>
+          
+          <ellipse cx="270" cy="70" rx="90" ry="35" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4"/>
+          <circle cx="180" cy="70" r="5" fill="#34d399"/>
+          <circle cx="360" cy="70" r="5" fill="#34d399"/>
+          
+          <ellipse cx="270" cy="70" rx="150" ry="55" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4"/>
+          <circle cx="120" cy="70" r="5" fill="#f472b6"/>
+          <circle cx="420" cy="70" r="5" fill="#f472b6"/>
+          
+          <text x="35" y="30" fill="#38bdf8" font-size="11" font-weight="bold">Атом бүтэц:</text>
+          <text x="35" y="48" fill="#cbd5e1" font-size="10">• Протон (p⁺): Эерэг цэнэгтэй</text>
+          <text x="35" y="63" fill="#cbd5e1" font-size="10">• Нейтрон (n⁰): Цэнэггүй</text>
+          <text x="35" y="78" fill="#cbd5e1" font-size="10">• Электрон (e⁻): Сөрөг цэнэгтэй</text>
+        </svg>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-extrabold text-xs flex items-center justify-center">2</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Orbital ($s, p, d$) ба Электрон конфигураци</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Электрон орших магадлал бүхий орон зайг <b>орбитал</b> гэнэ. Орбитал нь хэлбэрээсээ шалтгаалан дараах байдлаар хуваарилагдана:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 space-y-1">
+            <div class="font-extrabold text-sky-900">🔵 s орбитал</div>
+            <p class="text-slate-700">Бөмбөрцөг хэлбэртэй. Дэд түвшин бүрт 1 орбитал байх ба хамгийн ихдээ 2 электрон багтана.</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-1">
+            <div class="font-extrabold text-emerald-900">🟢 p орбитал</div>
+            <p class="text-slate-700">Думбелл (хэлхээ) хэлбэртэй ($p_x, p_y, p_z$). 3 орбиталтай, хамгийн ихдээ 6 электрон багтана.</p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3.5 space-y-1">
+            <div class="font-extrabold text-indigo-900">🟣 d орбитал</div>
+            <p class="text-slate-700">Нарийн төвөгтэй хэлбэртэй. 5 орбиталтай, хамгийн ихдээ 10 электрон багтана.</p>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">✍️ Виртуал лабтай танилцлаа → Ажлын хуудас (10 асуулт × 4 түвшин) эхлэх →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Р ХЭСЭГ: АЖЛЫН ХУУДАС (10 ДААЛГАВАР ТҮВШИН ТУС БҮРД) -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Эгэл хэсэг ба Цэнэг</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 10 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Изотоп ба Масс</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 10 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Орбитал ба Хэлбэр</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 10 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Ауфбаун ба Конфигураци</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 10 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 10 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллах</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 10</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 10 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ТАЙЛАН</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 40 даалгаврын гүйцэтгэлийн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Google Sheets рүү илгээх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 40</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 40</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээ</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">Түвшин тус бүрийн оноо</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Нөхсөн оноо</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  // 10 даалгавартай I, II түвшний өгөгдөл (III, IV түвшинг үргэлжлүүлэн нэмэх боломжтой)
+  const LEVELS_DATA = {
+    I: {
+      shortTitle: "Эгэл хэсэг ба Цэнэг",
+      title: "Протон, нейтрон, электроны харьцангуй цэнэг, массыг ялгах таних",
+      criteria: "Шалгуур: Атом дахь эгэл хэсгүүдийн үнэмлэхүй ба харьцангуй цэнэг, массыг тодорхойлох.",
+      questions: [
+        {
+          id: "I_1",
+          type: "mcq",
+          text: "1. [Сонгох] Атомын цөмд орших эгэл хэсгүүдийг зөв нэрлэсэн хувилбарыг сонгоно уу.",
+          options: ["Протон ба нейтрон", "Протон ба электрон", "Нейтрон ба электрон", "Зөвхөн электрон"],
+          correct: 0,
+          explain: "Атомын цөм нь протон ($p^+$) ба нейтроноос ($n^0$) тогтоно.",
+          inlineTheory: { title: "Онол: Атомын бүтэц", content: "Атом нь цөм (протон, нейтрон) ба электрон бүрхүүлээс тогтоно." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Атомын цөм ямар хэсгүүдээс тогтох вэ?", options: ["Протон, нейтрон", "Электрон"], correct: 0, explain: "Цөмд протон, нейтрон байна." },
+            { type: "mcq", text: "Нөхөх 2: Электрон хаана байрладаг вэ?", options: ["Цөмийг тойрон", "Цөм дотор"], correct: 0, explain: "Электрон цөмийг тойрон эргэнэ." },
+            { type: "mcq", text: "Нөхөх 3: Аль эгэл хэсэг цэнэггүй вэ?", options: ["Нейтрон", "Протон", "Электрон"], correct: 0, explain: "Нейтрон цэнэггүй ($n^0$)." },
+            { type: "mcq", text: "Нөхөх 4: Протон ямар цэнэгтэй вэ?", options: ["Эерэг", "Сөрөг", "Цэнэггүй"], correct: 0, explain: "Протон эерэг цэнэгтэй." }
+          ]
+        },
+        {
+          id: "I_2",
+          type: "mcq",
+          text: "2. [Сонгох] Протоны харьцангуй цэнэг болон харьцангуй массыг зөв илэрхийлснийг сонгоно уу.",
+          options: ["Цэнэг: +1, Масс: 1", "Цэнэг: -1, Масс: 1", "Цэнэг: 0, Масс: 0", "Цэнэг: +1, Масс: 0"],
+          correct: 0,
+          explain: "Протоны харьцангуй цэнэг +1, харьцангуй масс нь ойролцоогоор 1 байна.",
+          inlineTheory: { title: "Онол: Протоны шинж", content: "Протон нь +1 цэнэгтэй, 1 харьцангуй масс бүхий эгэл хэсэг юм." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Протоны харьцангуй цэнэг хэд вэ?", options: ["+1", "-1", "0"], correct: 0, explain: "Протон эерэг буюу +1 цэнэгтэй." },
+            { type: "mcq", text: "Нөхөх 2: Протоны харьцангуй масс хэдтэй тэнцүү вэ?", options: ["1", "0", "1840"], correct: 0, explain: "Харьцангуй масс нь 1." },
+            { type: "mcq", text: "Нөхөх 3: Электроны харьцангуй цэнэг хэд вэ?", options: ["-1", "+1", "0"], correct: 0, explain: "Электрон сөрөг буюу -1 цэнэгтэй." },
+            { type: "mcq", text: "Нөхөх 4: Нейтроны харьцангуй цэнэг хэд вэ?", options: ["0", "+1", "-1"], correct: 0, explain: "Нейтрон цэнэггүй буюу 0 байна." }
+          ]
+        },
+        {
+          id: "I_3",
+          type: "mcq",
+          text: "3. [Сонгох] Электроны харьцангуй масс протон эсвэл нейтроны масс болон ямар харьцаатай вэ?",
+          options: ["Маш бага буюу бараг тооцогдохгүй (ойролцоогоор 1/1840)", "Протонтой яг ижил масс тай", "Нейтроноос хүнд"],
+          correct: 0,
+          explain: "Электроны масс маш бага тул атомын нийт масс бараг дангаараа цөмд (протон + нейтрон) төвлөрдөг.",
+          inlineTheory: { title: "Онол: Электроны масс", content: "Электрон маш хөнгөн тул атомуудын массыг тооцоход электроны массыг хасч тооцдог." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Атомын массыг үндсэндээ аль хэсгүүд бүрдүүлдэг вэ?", options: ["Протон ба нейтрон", "Зөвхөн электрон"], correct: 0, explain: "Цөм дэх протон ба нейтрон масс бүрдүүлнэ." },
+            { type: "mcq", text: "Нөхөх 2: Электрон хүнд үү, хөнгөн үү?", options: ["Маш хөнгөн", "Маш хүнд"], correct: 0, explain: "Электрон маш бага масстай." },
+            { type: "mcq", text: "Нөхөх 3: Атомын ихэнх эзлэхүүн юугаар эзлэгддэг вэ?", options: ["Электрон бүрхүүл", "Зөвхөн цөм"], correct: 0, explain: "Эзлэхүүнийг электрон бүрхүүл эзэлнэ." },
+            { type: "mcq", text: "Нөхөх 4: Цөмийн эзлэхүүн атомтай харьцуулахад ямар вэ?", options: ["Маш жижиг", "Маш том"], correct: 0, explain: "Цөм маш жижиг зай эзэлдэг." }
+          ]
+        },
+        { id: "I_4", type: "mcq", text: "4. [Сонгох] Атомын дугаар (Z) гэж юуг хэлэх вэ?", options: ["Цөм дэх протоны тоог", "Нейтроны тоог", "Нийт эгэл хэсгийн тоог"], correct: 0, explain: "Атомын дугаар Z нь тухайн элементийн цөм дэх протоны тоог заана.", inlineTheory: { title: "Онол: Z дугаар", content: "Z = протоны тоо." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Z үсгээр юуг тэмдэглэх вэ?", options: ["Протоны тоо", "Массын тоо"], correct: 0, explain: "Z бол протоны тоо." }, { type: "mcq", text: "Нөхөх 2: Атомын дугаар электроны тоотой ямар хамааралтай вэ?", options: ["Тэнцүү байна (саармаг атомд)", "Ялгаатай"], correct: 0, explain: "Саармаг атомд p = e байна." }, { type: "mcq", text: "Нөхөх 3: Элементүүд үелэх системд юугаар нь ялгаж байрлуулсан бэ?", options: ["Протоны тоогоор (Z)", "Өнгөөрөө"], correct: 0, explain: "Протоны өсөх даалгавраар байрлана." }, { type: "mcq", text: "Нөхөх 4: Нейтроны тоог ол томьёо аль вэ?", options: ["A - Z", "Z - A"], correct: 0, explain: "Нейтрон = Массын тоо (A) - Протоны тоо (Z)." }] },
+        { id: "I_5", type: "mcq", text: "5. [Сонгох] Саармаг атомын хувьд протоны тоо ба электроны тоо ямар байх вэ?", options: ["Хоорондоо яг тэнцүү байна", "Протон нь их", "Электрон нь их"], correct: 0, explain: "Саармаг атомд эерэг цэнэг (p) сөрөг цэнэгтэй (e) тэнцүү байна.", inlineTheory: { title: "Онол: Саармаг атом", content: "Саармаг атомд p = e байдаг." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Саармаг атомын нийт цэнэг хэд вэ?", options: ["0 (Тэг)", "+1", "-1"], correct: 0, explain: "Нийт цэнэг тэг байна." }, { type: "mcq", text: "Нөхөх 2: Хэрэв атом электрон алдвал ямар ион болох вэ?", options: ["Эерэг ион (катион)", "Сөрөг ион"], correct: 0, explain: "Электрон алдвал катион болно." }, { type: "mcq", text: "Нөхөх 3: Хэрэв атом электрон нэмж авбал ямар ион болох вэ?", options: ["Сөрөг ион (анион)", "Эерэг ион"], correct: 0, explain: "Анион болно." }, { type: "mcq", text: "Нөхөх 4: Ионы хувьд p ба e тэнцүү байх уу?", options: ["Үгүй, ялгаатай байх", "Тийм"], correct: 0, explain: "Ионд протон ба электрон тэнцүү биш." }] },
+        { id: "I_6", type: "mcq", text: "6. [Сонгох] Натрийн атом Na (Z=11) нь хэдэн электронтой вэ?", options: ["11", "12", "23", "10"], correct: 0, explain: "Саармаг Na атом Z=11 тул 11 электронтой.", inlineTheory: { title: "Онол: Na атом", content: "Z=11 тул p=11, e=11." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Na атомын протоны тоо хэд вэ?", options: ["11", "23"], correct: 0, explain: "Z=11." }, { type: "mcq", text: "Нөхөх 2: Саармаг Na атом хэдэн электронтой вэ?", options: ["11", "10"], correct: 0, explain: "p=e тул 11 электронтой." }, { type: "mcq", text: "Нөхөх 3: Na⁺ ион хэдэн электронтой вэ?", options: ["10", "11"], correct: 0, explain: "1 электрон алдсан тул 10 электронтой." }, { type: "mcq", text: "Нөхөх 4: Na⁺ ионы цэнэг хэд вэ?", options: ["+1", "-1"], correct: 0, explain: "+1 цэнэгтэй катион." }] },
+        { id: "I_7", type: "mcq", text: "7. [Сонгох] Хүчилтөрөгчийн атом O (Z=8) хэдэн протонтой вэ?", options: ["8", "16", "10", "6"], correct: 0, explain: "Z=8 тул протон 8 байна.", inlineTheory: { title: "Онол: O атом", content: "Z=8." }, remediation: [{ type: "mcq", text: "Нөхөх 1: O атомын Z утга хэд вэ?", options: ["8", "16"], correct: 0, explain: "Z=8." }, { type: "mcq", text: "Нөхөх 2: Саармаг O атом хэдэн электронтой вэ?", options: ["8", "10"], correct: 0, explain: "8 электронтой." }, { type: "mcq", text: "Нөхөх 3: O²⁻ ион хэдэн электронтой вэ?", options: ["10", "8"], correct: 0, explain: "2 электрон нэмж авсан тул 10 электронтой." }, { type: "mcq", text: "Нөхөх 4: O²⁻ ионы нийт электрон ба протоны зөрүү хэд вэ?", options: ["2", "0"], correct: 0, explain: "10 электрон - 8 протон = 2." }] },
+        { id: "I_8", type: "mcq", text: "8. [Сонгох] Нейтроны тоог олохын тулд ямар утгуудыг хасах шаардлагатай вэ?", options: ["Массын тооноос (A) протоны тоог (Z)", "Протоны тооноос электроны тоог", "Массын тоонд протоны тоог нэмэх"], correct: 0, explain: "N = A - Z буюу Массын тооноос протоны тоог хасна.", inlineTheory: { title: "Онол: Нейтроны тоо", content: "N = A - Z." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Массын тоо A юуг илэрхийлэх вэ?", options: ["Протон ба нейтроны нийлбэр", "Зөвхөн электрон"], correct: 0, explain: "A = p + n." }, { type: "mcq", text: "Нөхөх 2: Хэрэв A=23, Z=11 бол нейтроны тоо хэд вэ?", options: ["12", "11"], correct: 0, explain: "23 - 11 = 12." }, { type: "mcq", text: "Нөхөх 3: Хэрэв A=35, Z=17 бол нейтроны тоо хэд вэ?", options: ["18", "17"], correct: 0, explain: "35 - 17 = 18." }, { type: "mcq", text: "Нөхөх 4: Нейтроны тоо өөр байж болох уу?", options: ["Тийм, изотопуудад өөр байна", "Үгүй, ямагт ижил"], correct: 0, explain: "Изотопуудад нейтроны тоо ялгаатай." }] },
+        { id: "I_9", type: "mcq", text: "9. [Сонгох] Атомын масс голдуу хаана төвлөрсөн бэ?", options: ["Цөмд", "Электрон бүрхүүлд", "Жигд тархсан"], correct: 0, explain: "Электрон маш хөнгөн тул масс дангаараа цөмд төвлөрдөг.", inlineTheory: { title: "Онол: Массын төвлөрөл", content: "Масс цөмд төвлөрнө." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Цөмийн эгэл хэсгүүдийн аль нь масс бараг эзэлдэггүй вэ?", options: ["Электрон", "Протон", "Нейтрон"], correct: 0, explain: "Электрон маш хөнгөн." }, { type: "mcq", text: "Нөхөх 2: Атомын массыг тооцоход ямар хэсгүүдийг ашигладаг вэ?", options: ["Протон ба нейтрон", "Зөвхөн электрон"], correct: 0, explain: "p ба n массыг өгдөг." }, { type: "mcq", text: "Нөхөх 3: Атомын хэмжээтэй харьцуулахад цөм ямар вэ?", options: ["Маш жижиг зай эзэлнэ", "Атомтай ижил"], correct: 0, explain: "Цөм маш жижиг." }, { type: "mcq", text: "Нөхөх 4: Цөмийн нягт бага уу, их үү?", options: ["Асар их нягттай", "Бага нягттай"], correct: 0, explain: "Асар их нягттай." }] },
+        { id: "I_10", type: "mcq", text: "10. [Сонгох] Хэрэв тухайн ион 12 протон, 12 нейтрон, 10 электронтой бол түүний цэнэг хэд вэ?", options: ["+2", "-2", "0", "+1"], correct: 0, explain: "Протон (12, эерэг) нь электрон (10, сөрөг)-оос 2-оор илүү тул цэнэг нь +2.", inlineTheory: { title: "Онол: Ионы цэнэг", content: "Цэнэг = Протоны тоо - Электроны тоо = 12 - 10 = +2." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Эерэг цэнэгтэй эгэл хэсэг аль нь вэ?", options: ["Протон", "Электрон"], correct: 0, explain: "Протон эерэг." }, { type: "mcq", text: "Нөхөх 2: Электрон дутагдахад атом ямар цэнэгтэй болох вэ?", options: ["Эерэг (+)", "Сөрөг (-)"], correct: 0, explain: "Эерэг цэнэг давамгайлна." }, { type: "mcq", text: "Нөхөх 3: 12 протонтой элемент аль вэ?", options: ["Магни (Mg)", "Натри (Na)"], correct: 0, explain: "Mg Z=12." }, { type: "mcq", text: "Нөхөх 4: Энэ ионы тэмдэглэгээ аль вэ?", options: ["Mg²⁺", "Mg²⁻"], correct: 0, explain: "Mg²⁺ катион." }] }
+      ]
+    },
+    II: {
+      shortTitle: "Изотоп ба Масс",
+      title: "Харьцангуй атом масс ба Байгаль дахь изотопын тархалтыг тооцоолох",
+      criteria: "Шалгуур: Изотопын эзлэх хувийг ашиглан элементийн харьцангуй атом массыг тооцох.",
+      questions: [
+        { id: "II_1", type: "mcq", text: "1. [Сонгох] Изотоп гэж юуг хэлэх вэ?", options: ["Протоны тоо ижил, нейтроны тоо ялгаатай атом", "Нейтроны тоо ижил, протоны тоо ялгаатай атом", "Массын тоо яг ижил элементүүд"], correct: 0, explain: "Изотоп нь протоны тоо ижил (нэг элемент), нейтроны тоогоороо ялгаатай атомыг хэлнэ.", inlineTheory: { title: "Онол: Изотоп", content: "Протоны тоо ижил, нейтроны тоо ялгаатай." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Изотопууд ямар утгаараа ижил вэ?", options: ["Протоны тоогоороо (Z)", "Нейтроны тоогоороо"], correct: 0, explain: "Протоны тоо ижил." }, { type: "mcq", text: "Нөхөх 2: Изотопууд ямар утгаараа ялгаатай вэ?", options: ["Нейтроны тоо ба масс", "Электроны тоо"], correct: 0, explain: "Нейтроны тоо ялгаатай." }, { type: "mcq", text: "Нөхөх 3: Устөрөгчийн изотопуудыг нэрлэе.", options: ["Протий, Дейтерий, Тритий", "Натри, Кали"], correct: 0, explain: "Протий, Дейтерий, Тритий." }, { type: "mcq", text: "Нөхөх 4: Изотопууд химийн шинж чанараараа ямар вэ?", options: ["Маш төстэй", "Тэс өөр"], correct: 0, explain: "Электроны байрлал ижил тул төстэй." }] },
+        { id: "II_2", type: "mcq", text: "2. [Сонгох] Байгаль дээр Хлор 75% $^{35}\text{Cl}$ ба 25% $^{37}\text{Cl}$ изотопууд хэлбэрээр оршдог бол хлорын дундаж харьцангуй атом масс хэд вэ?", options: ["35.5", "36.0", "35.0", "37.0"], correct: 0, explain: "$(35 \times 0.75) + (37 \times 0.25) = 26.25 + 9.25 = 35.5$.", inlineTheory: { title: "Онол: Атом массын тооцоо", content: "Дундаж масс = $(\text{Масс}_1 \times \text{Хувь}_1) + (\text{Масс}_2 \times \text{Хувь}_2)$." }, remediation: [{ type: "mcq", text: "Нөхөх 1: 75%-ийг бутархайгаар илэрхийлбэл?", options: ["0.75", "7.5", "0.075"], correct: 0, explain: "$75 / 100 = 0.75$." }, { type: "mcq", text: "Нөхөх 2: 35-ийг 0.75-аар үржүүлбэл хэд болох вэ?", options: ["26.25", "35.25"], correct: 0, explain: "26.25 гарна." }, { type: "mcq", text: "Нөхөх 3: 37-ийг 0.25-аар үржүүлбэл хэд болох вэ?", options: ["9.25", "7.25"], correct: 0, explain: "9.25 гарна." }, { type: "mcq", text: "Нөхөх 4: 26.25 дээр 9.25-ийг нэмбэл хэд вэ?", options: ["35.5", "36.5"], correct: 0, explain: "Нийлбэр нь 35.5." }] },
+        { id: "II_3", type: "mcq", text: "3. [Сонгох] $^{12}\text{C}$ изотопын массыг үндэслэн бусад атомын массыг ямар нэгжээр тодорхойлдог вэ?", options: ["Атомын масс нэгж (а.м.н / amu)", "Килограмм (кг)", "Грамм (г)"], correct: 0, explain: "Атомын массыг а.м.н (amu) нэгжээр хэмждэг.", inlineTheory: { title: "Онол: а.м.н", content: "Карбон-12 изотопын массын 1/12 хэсгийг 1 а.м.н гэнэ." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Атомын массыг илэрхийлэх үндсэн нэгж аль вэ?", options: ["а.м.н (amu)", "литр"], correct: 0, explain: "а.м.н ашиглана." }, { type: "mcq", text: "Нөхөх 2: Ямар изотопыг стандартаар сонгосон бэ?", options: ["Карбон-12 ($^{12}\text{C}$)", "Устөрөгч-1"], correct: 0, explain: "$^{12}\text{C}$ стандартаар сонгогдсон." }, { type: "mcq", text: "Нөхөх 3: Харьцангуй атом масс хэмжээстэй юу?", options: ["Үгүй, хэмжээсгүй тоо", "Тийм, кг-аар"], correct: 0, explain: "Харьцангуй хэмжигдэхүүн тул хэмжээсгүй." }, { type: "mcq", text: "Нөхөх 4: Молийн масс ямар нэгжтэй вэ?", options: ["г/моль", "кг"], correct: 0, explain: "г/моль нэгжтэй." }] },
+        { id: "II_4", type: "mcq", text: "4. [Сонгох] $^{13}\text{C}$ изотоп нь энгийн $^{12}\text{C}$ изотопоосоо юугаараа ялгаатай вэ?", options: ["1 нейтроноор илүү", "1 протоноор илүү", "1 электроноор дутуу"], correct: 0, explain: "$^{13}\text{C}$ нь 13 - 12 = 1 нейтроноор илүү байна.", inlineTheory: { title: "Онол: Изотопын ялгаа", content: "Массын тооны ялгаа нь нейтроны тооны ялгаа болно." }, remediation: [{ type: "mcq", text: "Нөхөх 1: $^{12}\text{C}$ хэдэн нейтронтой вэ?", options: ["6", "12"], correct: 0, explain: "12 - 6 = 6 нейтрон." }, { type: "mcq", text: "Нөхөх 2: $^{13}\text{C}$ хэдэн нейтронтой вэ?", options: ["7", "6"], correct: 0, explain: "13 - 6 = 7 нейтрон." }, { type: "mcq", text: "Нөхөх 3: Аль изотоп нь илүү хүнд вэ?", options: ["$^{13}\text{C}$", "$^{12}\text{C}$"], correct: 0, explain: "Масс нь их." }, { type: "mcq", text: "Нөхөх 4: Хоёр изотопын протоны тоо ямар вэ?", options: ["Яг ижил (6)", "Ялгаатай"], correct: 0, explain: "Нэг элемент тул протон ижил." }] },
+        { id: "II_5", type: "mcq", text: "5. [Сонгох] Байгаль дээр ямар нэг элементийн изотопуудын эзлэх хувийн нийлбэр ямагт хэдтэй тэнцүү байх ёстой вэ?", options: ["100%", "50%", "10%", "1000%"], correct: 0, explain: "Бүх изотопын тархалтын хувийн нийлбэр ямагт 100% (эсвэл 1.0) байдаг.", inlineTheory: { title: "Онол: Хувийн нийлбэр", content: "Нийт хувь = 100%." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Хэрэв нэг изотоп 80% байвал нөгөө нь хэд байх вэ?", options: ["20%", "80%"], correct: 0, explain: "100 - 80 = 20%." }, { type: "mcq", text: "Нөхөх 2: Тархалтын хувийг тооцоонд ашиглахдаа юунд хуваах вэ?", options: ["100", "10"], correct: 0, explain: "Бутархай болгохын тулд 100 хуваана." }, { type: "mcq", text: "Нөхөх 3: 0.2 буюу 20% гэдэг нь юу вэ?", options: ["Изотопын эзлэх хувийн хэсэг", "Протоны тоо"], correct: 0, explain: "Хэсэг буюу хувь." }, { type: "mcq", text: "Нөхөх 4: Изотопуудын тархалт дэлхий даяар ямар вэ?", options: ["Ихэнх элементэд тогтмол байна", "Үргэлж хувьсамтгай"], correct: 0, explain: "Ихэнх элементэд тогтмол байгалийн тархацтай." }] },
+        { id: "II_6", type: "mcq", text: "6. [Сонгох] Устөрөгчийн 3 изотоп (Протий $^1\text{H}$, Дейтерий $^2\text{H}$, Тритий $^3\text{H}$)-ийн хувьд алий нь цацраг идэвхт шинж чанартай вэ?", options: ["Тритий ($^3\text{H}$)", "Протий ($^1\text{H}$)", "Дейтерий ($^2\text{H}$)", "Аль нь ч биш"], correct: 0, explain: "Тритий нь тогтворгүй цөмтэй тул цацраг идэвхт изотоп юм.", inlineTheory: { title: "Онол: Тритий", content: "Тритий ($^3\text{H}$) нь цацраг идэвхт изотоп." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Протий хэдэн нейтронтой вэ?", options: ["0", "1", "2"], correct: 0, explain: "1 - 1 = 0 нейтрон." }, { type: "mcq", text: "Нөхөх 2: Дейтерий хэдэн нейтронтой вэ?", options: ["1", "0"], correct: 0, explain: "2 - 1 = 1 нейтрон." }, { type: "mcq", text: "Нөхөх 3: Тритий хэдэн нейтронтой вэ?", options: ["2", "1"], correct: 0, explain: "3 - 1 = 2 нейтрон." }, { type: "mcq", text: "Нөхөх 4: Устөрөгчийн байгаль дээр хамгийн их тархсан изотоп аль вэ?", options: ["Протий ($^1\text{H}$)", "Тритий"], correct: 0, explain: "Протий хамгийн олон хувийг эзэлнэ." }] },
+        { id: "II_7", type: "mcq", text: "7. [Сонгох] Элементийн харьцангуй атом массыг яагаад ихэнхдээ бүхэл тоогоор байдаггүй вэ?", options: ["Байгаль дээрх изотопуудын массыг тархалтын хувиар нь дундажлан тооцдог тул", "Алдаатай хэмжигдсэн тул", "Протоны масс бутархай тул"], correct: 0, explain: "Олон изотопын дундаж масс гаргадаг тул ихэвчлэн бутархай тоо гардаг.", inlineTheory: { title: "Онол: Бутархай масс", content: "Изотопын хольцын дундаж утга." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Хлор яагаад 35.5 гэсэн масстай байдаг вэ?", options: ["Изотопуудын дундаж утга тул", "Ганц изотоптой тул"], correct: 0, explain: "Дундаж масс." }, { type: "mcq", text: "Нөхөх 2: Ганцхан изотоптой элементэд масс ямар байх вэ?", options: ["Бүхэл тоотой дөхүү", "Үргэлж бутархай"], correct: 0, explain: "Бүхэл тоотой дөхүү байна." }, { type: "mcq", text: "Нөхөх 3: Дундаж масс олохдоо юуг ашигладаг вэ?", options: ["Тархалтын хувь ба масс", "Зөвхөн протоны тоо"], correct: 0, explain: "Хувь ба массыг үржүүлж нэмнэ." }, { type: "mcq", text: "Нөхөх 4: Хлорын изотопуудын массыг дурдана уу.", options: ["35 ба 37", "12 ба 13"], correct: 0, explain: "35 ба 37 масс бүхий изотоптой." }] },
+        { id: "II_8", type: "mcq", text: "8. [Сонгох] Месс спектрометрийн (Mass spectrometry) аргаар юуг нарийвчлан тодорхойлдог вэ?", options: ["Изотопын масс ба тэдгээрийн байгаль дахь эзлэх хувь", "Атомын өнгө ба нягт", "Электроны хурд"], correct: 0, explain: "Масс спектрометр нь изотопуудын масс ба хувийг нарийн хэмждэг багаж.", inlineTheory: { title: "Онол: Масс спектрометр", content: "Изотопын масс ба хувийг хэмжих арга." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Масс спектрометрээр юуг хэмжих вэ?", options: ["Изотопын масс ба хувь", "Температур"], correct: 0, explain: "Масс ба хувь." }, { type: "mcq", text: "Нөхөх 2: Үр дүнд нь юу гарч ирэх вэ?", options: ["Масс спектр график", "Өнгөт зураг"], correct: 0, explain: "Спектр график гарна." }, { type: "mcq", text: "Нөхөх 3: График дээрх өндөр оргилууд юуг илтгэх вэ?", options: ["Изотопын тархалтын хувь", "Протоны тоо"], correct: 0, explain: "Тархалтын хувь." }, { type: "mcq", text: "Нөхөх 4: Энэ арга хэр нарийвчлалтай вэ?", options: ["Асар өндөр нарийвчлалтай", "Бүдүүн тоймтой"], correct: 0, explain: "Маш нарийн хэмждэг." }] },
+        { id: "II_9", type: "mcq", text: "9. [Сонгох] Массын тоо A = 40, протоны тоо Z = 20 бүхий элемент кальцийн изотопын нейтроны тоо хэд вэ?", options: ["20", "40", "60", "0"], correct: 0, explain: "N = 40 - 20 = 20 нейтрон.", inlineTheory: { title: "Онол: Кальций", content: "40 - 20 = 20 нейтрон." }, remediation: [{ type: "mcq", text: "Нөхөх 1: Кальцийн протоны тоо хэд вэ?", options: ["20", "40"], correct: 0, explain: "Z=20." }, { type: "mcq", text: "Нөхөх 2: Кальцийн массын тоо хэд вэ?", options: ["40", "20"], correct: 0, explain: "A=40." }, { type: "mcq", text: "Нөхөх 3: Нейтроныг олохдоо яах вэ?", options: ["40 - 20", "40 + 20"], correct: 0, explain: "Хасах үйлдэл хийнэ." }, { type: "mcq", text: "Нөхөх 4: Кальцийн нейтроны тоо протоны тоотойгоо ямар байна?", options: ["Тэнцүү (20 = 20)", "Ялгаатай"], correct: 0, explain: "Энэ изотопын хувьд тэнцүү байна." }] },
+        { id: "II_10", type: "mcq", text: "10. [Сонгох] Хэрэв ямар нэг элементийн 90% нь масс 20, 10% нь масс 22 байвал дундаж масс хэд байх вэ?", options: ["20.2", "21.0", "20.0", "22.0"], correct: 0, explain: "$(20 \times 0.90) + (22 \times 0.10) = 18.0 + 2.2 = 20.2$.", inlineTheory: { title: "Онол: Тооцооны жишээ", content: "Дундаж = $18 + 2.2 = 20.2$." }, remediation: [{ type: "mcq", text: "Нөхөх 1: 20-ийг 0.90-ээр үржүүлбэл?", options: ["18.0", "20.0"], correct: 0, explain: "18.0 гарна." }, { type: "mcq", text: "Нөхөх 2: 22-ийг 0.10-ээр үржүүлбэл?", options: ["2.2", "22.0"], correct: 0, explain: "2.2 гарна." }, { type: "mcq", text: "Нөхөх 3: 18.0 дээр 2.2-ийг нэмбэл?", options: ["20.2", "21.2"], correct: 0, explain: "Нийлбэр 20.2." }, { type: "mcq", text: "Нөхөх 4: Энэ утга аль массынх нь талд илүү ойр байна вэ?", options: ["20 (учир нь хувь нь өндөр)", "22"], correct: 0, explain: "90% эзэлж буй 20-д илүү дөхүү байна." }] }
+      ]
+    },
+    III: {
+      shortTitle: "Орбитал ба Хэлбэр",
+      title: "s, p орбиталын хэлбэр, орон зайн байрлал ба Льюисийн цэгэн тэмдэглэгээ",
+      criteria: "Шалгуур: s, p орбиталын хэлбэр ба орон зайн байрлалыг тодорхойлох; валентын электроныг Льюисийн цэгэн тэмдэглэгээгээр харуулах.",
+      questions: [
+        {
+          id: "III_1",
+          type: "mcq",
+          text: "1. [Сонгох] s атомын орбитал орон зайд ямар хэлбэртэй байдаг вэ?",
+          options: ["Бөмбөрцөг (сфер) хэлбэртэй", "Гантель (наймын тоо) хэлбэртэй", "Дөрвөн дэлбээт цэцэг хэлбэртэй", "Хавтгай гурвалжин хэлбэртэй"],
+          correct: 0,
+          explain: "s орбитал нь чиглэлээс үл хамааран цөмийг тойрсон бөмбөрцөг хэлбэртэй байдаг.",
+          inlineTheory: { title: "Онол: s орбиталын хэлбэр", content: "s орбитал нь бөмбөрцөг хэлбэртэй бөгөөд нэг дэд түвшинд 1 ширхэг орбитал байна." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: s орбитал ямар хэлбэртэй вэ?", options: ["Бөмбөрцөг", "Гантель"], correct: 0, explain: "s орбитал бөмбөрцөг хэлбэртэй." },
+            { type: "mcq", text: "Нөхөх 2: Нэг s орбиталд хамгийн ихдээ хэдэн электрон багтах вэ?", options: ["2", "6"], correct: 0, explain: "Аль ч ганц орбиталд дээд тал нь 2 электрон багтана." },
+            { type: "mcq", text: "Нөхөх 3: 1s ба 2s орбиталуудын ялгаа юу вэ?", options: ["Хэмжээ ба энерги (2s нь том бөгөөд өндөр энергитэй)", "Хэлбэр нь өөр"], correct: 0, explain: "Хоёулаа бөмбөрцөг боловч 2s нь илүү том." },
+            { type: "mcq", text: "Нөхөх 4: Аль давхраанаас эхлэн s орбитал байдаг вэ?", options: ["1-р давхраанаас (1s)", "2-р давхраанаас"], correct: 0, explain: "Бүх давхраанд s орбитал бий." }
+          ]
+        },
+        {
+          id: "III_2",
+          type: "mcq",
+          text: "2. [Сонгох] p дэд түвшинд орон зайн X, Y, Z тэнхлэгийн дагуу байрласан хэдэн орбитал байдаг вэ?",
+          options: ["3 орбитал (px, py, pz)", "1 орбитал", "5 орбитал", "7 орбитал"],
+          correct: 0,
+          explain: "p дэд түвшинд орон зайд харилцан перпендикуляр байрлах px, py, pz гэсэн 3 орбитал оршино.",
+          inlineTheory: { title: "Онол: p орбиталын байрлал", content: "p орбитал гантель хэлбэртэй ба px, py, pz гэсэн 3 орбиталаас тогтоно." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: p орбиталын хэлбэр ямар вэ?", options: ["Гантель (хоёр дэлбээт)", "Бөмбөрцөг"], correct: 0, explain: "p орбитал гантель хэлбэртэй." },
+            { type: "mcq", text: "Нөхөх 2: p дэд түвшинд нийт хэдэн орбитал байх вэ?", options: ["3", "5"], correct: 0, explain: "px, py, pz буюу 3 орбиталтай." },
+            { type: "mcq", text: "Нөхөх 3: p дэд түвшинд хамгийн ихдээ хэдэн электрон багтах вэ?", options: ["6", "2"], correct: 0, explain: "3 орбитал × 2 электрон = 6 электрон." },
+            { type: "mcq", text: "Нөхөх 4: Аль давхраанаас эхлэн p орбитал үүсдэг вэ?", options: ["2-р давхраанаас (2p)", "1-р давхраанаас"], correct: 0, explain: "1-р давхраанд p орбитал байхгүй." }
+          ]
+        },
+        {
+          id: "III_3",
+          type: "mcq",
+          text: "3. [Сонгох] Нэг ижил давхрааны px, py, pz орбиталуудын энерги хоорондоо ямар байдаг вэ?",
+          options: ["Яг ижил энергитэй (дегенерат орбиталууд)", "px нь хамгийн их энергитэй", "pz нь хамгийн бага энергитэй"],
+          correct: 0,
+          explain: "Нэг дэд түвшний px, py, pz орбиталууд зөвхөн орон зайн чиглэлээрээ ялгаатай болохоос энерги нь яг тэнцүү байдаг.",
+          inlineTheory: { title: "Онол: Ижил энергитэй орбиталууд", content: "2px, 2py, 2pz орбиталууд бүгд ижил энергитэй." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 2px ба 2py орбиталын энерги ямар вэ?", options: ["Ижил", "Ялгаатай"], correct: 0, explain: "Нэг дэд түвшний орбиталууд ижил энергитэй." },
+            { type: "mcq", text: "Нөхөх 2: px, py, pz орбиталууд юугаараа ялгаатай вэ?", options: ["Орон зайн тэнхлэгийн чиглэлээрээ", "Багтаах электроны тоогоороо"], correct: 0, explain: "X, Y, Z тэнхлэгийн дагуу чиглэсэн." },
+            { type: "mcq", text: "Нөхөх 3: 2s ба 2p орбиталын аль нь илүү өндөр энергитэй вэ?", options: ["2p", "2s"], correct: 0, explain: "2s < 2p тул 2p өндөр энергитэй." },
+            { type: "mcq", text: "Нөхөх 4: Ижил энергитэй 3 орбиталд 3 электрон яаж хуваарилагдах вэ?", options: ["Тус бүрд нь 1, 1-ээр ганцаарчлан сууна", "Нэг орбиталд 2 нь орж нэг нь хоосон үлдэнэ"], correct: 0, explain: "Хундын дүрмээр эхлээд дангаараа сууна." }
+          ]
+        },
+        {
+          id: "III_4",
+          type: "mcq",
+          text: "4. [Сонгох] Атомын 3-р электрон давхраанд (n=3) ямар ямар дэд түвшнүүд байдаг вэ?",
+          options: ["3s, 3p, 3d", "Зөвхөн 3s, 3p", "3s, 3p, 3d, 3f"],
+          correct: 0,
+          explain: "3-р давхраанд s, p, d гэсэн 3 төрлийн дэд түвшин (нийт 1+3+5 = 9 орбитал) оршино.",
+          inlineTheory: { title: "Онол: 3-р давхрааны бүтэц", content: "n=3 давхраа нь 3s (1), 3p (3), 3d (5) буюу нийт 9 орбиталтай." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 3-р давхраанд нийт хэдэн орбитал байх вэ?", options: ["9 (1+3+5)", "4"], correct: 0, explain: "3s(1) + 3p(3) + 3d(5) = 9." },
+            { type: "mcq", text: "Нөхөх 2: 3-р давхраанд хамгийн ихдээ хэдэн электрон багтах вэ?", options: ["18", "8"], correct: 0, explain: "9 орбитал × 2 = 18 электрон." },
+            { type: "mcq", text: "Нөхөх 3: d дэд түвшинд хэдэн орбитал байдаг вэ?", options: ["5", "3"], correct: 0, explain: "d дэд түвшин 5 орбиталтай." },
+            { type: "mcq", text: "Нөхөх 4: d дэд түвшинд дээд тал нь хэдэн электрон багтах вэ?", options: ["10", "6"], correct: 0, explain: "5 × 2 = 10 электрон." }
+          ]
+        },
+        {
+          id: "III_5",
+          type: "mcq",
+          text: "5. [Сонгох] Азотын атом N (Z=7) нь валентын давхраандаа хэдэн электронтой бөгөөд Льюисийн цэгэн тэмдэглэгээгээр хэдэн цэг зурж харуулах вэ?",
+          options: ["5 валентын электрон (5 цэг)", "7 валентын электрон (7 цэг)", "3 валентын электрон (3 цэг)"],
+          correct: 0,
+          explain: "N (1s² 2s² 2p³) нь гадаад 2-р давхраандаа 2+3=5 валентын электронтой тул 5 цэгээр тэмдэглэнэ.",
+          inlineTheory: { title: "Онол: Льюисийн цэгэн тэмдэглэгээ", content: "Зөвхөн гадаад давхрааны буюу валентын электронуудыг элементийн тэмдгийн эргэн тойронд цэгээр зурна." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Льюисийн тэмдэглэгээнд ямар электронуудыг цэгээр зурдаг вэ?", options: ["Зөвхөн гадаад давхрааны валентын электроныг", "Бүх дотоод электроныг"], correct: 0, explain: "Валентын электроныг харуулна." },
+            { type: "mcq", text: "Нөхөх 2: Азот үелэх системийн хэддүгээр бүлэгт байдаг вэ?", options: ["VA (15-р бүлэг)", "IIIA"], correct: 0, explain: "5-р бүлэг тул 5 валентын электронтой." },
+            { type: "mcq", text: "Нөхөх 3: N атомын 5 цэгийг зурахад хэдэн хос, хэдэн ганц цэг байх вэ?", options: ["1 хос цэг, 3 ганц цэг", "5 ганц цэг"], correct: 0, explain: "2s² хосолсон (1 хос), 2p³ дангаараа (3 ганц)." },
+            { type: "mcq", text: "Нөхөх 4: Хүчилтөрөгч (O, Z=8) хэдэн цэгтэй байх вэ?", options: ["6", "8"], correct: 0, explain: "VIA бүлэг тул 6 валентын электронтой." }
+          ]
+        },
+        {
+          id: "III_6",
+          type: "mcq",
+          text: "6. [Сонгох] Хлорын атом Cl (Z=17)-ийн валентын электроны тоо ба Льюисийн тэмдэглэгээний зөв тодорхойлолт аль вэ?",
+          options: ["7 валентын электрон (3 хос цэг, 1 ганц цэг)", "17 валентын электрон", "5 валентын электрон"],
+          correct: 0,
+          explain: "Cl (1s² 2s² 2p⁶ 3s² 3p⁵) нь 3-р давхраандаа 7 электронтой тул 3 хос, 1 дан цэгтэй байна.",
+          inlineTheory: { title: "Онол: Галогены валентын электрон", content: "VIIA бүлгийн элементүүд 7 валентын электронтой (ns² np⁵)." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Cl атомын гадаад давхраа хэддүгээр давхраа вэ?", options: ["3-р давхраа (3s² 3p⁵)", "2-р давхраа"], correct: 0, explain: "3-р үеийн элемент." },
+            { type: "mcq", text: "Нөхөх 2: 3s² 3p⁵ нийлээд хэдэн электрон болох вэ?", options: ["7", "5"], correct: 0, explain: "2 + 5 = 7." },
+            { type: "mcq", text: "Нөхөх 3: Cl атом тогтвортой октет бүтэцтэй болохын тулд хэдэн электрон авах вэ?", options: ["1 электрон", "7 электрон"], correct: 0, explain: "7 дээр 1-ийг авч 8 болно." },
+            { type: "mcq", text: "Нөхөх 4: Фтор (F, Z=9) хэдэн валентын электронтой вэ?", options: ["7", "9"], correct: 0, explain: "Cl-тэй нэг бүлэг тул мөн 7." }
+          ]
+        },
+        {
+          id: "III_7",
+          type: "mcq",
+          text: "7. [Сонгох] Нэг орбиталд байрлах хоёр электрон хоорондоо юугаараа ялгаатай байх ёстой вэ (Паулийн зарчим)?",
+          options: ["Эргэлтийн чиглэл буюу спинээрээ (↑↓ эсрэг чиглэлтэй)", "Цэнэгээрээ", "Массаараа"],
+          correct: 0,
+          explain: "Паулийн хоригийн зарчмаар нэг орбиталд эсрэг спинтэй (↑↓) дээд тал нь 2 электрон оршино.",
+          inlineTheory: { title: "Онол: Паулийн зарчим", content: "Нэг орбиталд спин нь эсрэг чиглэсэн (↑↓) хамгийн ихдээ 2 электрон багтана." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Нэг нүдэнд (орбиталд) хоёр электроныг яаж зурдаг вэ?", options: ["Эсрэг харсан сумаар (↑↓)", "Ижил харсан сумаар (↑↑)"], correct: 0, explain: "Эсрэг спинтэй тул ↑↓ зурна." },
+            { type: "mcq", text: "Нөхөх 2: Нэг орбиталд 3 электрон орж болох уу?", options: ["Үгүй, дээд тал нь 2", "Тийм"], correct: 0, explain: "Паулийн зарчмаар хориотой." },
+            { type: "mcq", text: "Нөхөх 3: Гелийн (He, 1s²) хоёр электрон ямар спинтэй вэ?", options: ["Эсрэг спинтэй", "Ижил спинтэй"], correct: 0, explain: "1s орбиталд ↑↓ байрлана." },
+            { type: "mcq", text: "Нөхөх 4: Хослоогүй ганц электроныг юу гэж нэрлэдэг вэ?", options: ["Дан (хослоогүй) электрон", "Хос электрон"], correct: 0, explain: "Ганцаараа байгаа электроныг дан электрон гэнэ." }
+          ]
+        },
+        {
+          id: "III_8",
+          type: "mcq",
+          text: "8. [Сонгох] Хүчилтөрөгчийн атом O (1s² 2s² 2p⁴)-ын 2p дэд түвшинд хэдэн хослоогүй (дан) электрон байдаг вэ?",
+          options: ["2 дан электрон (↑↓  ↑  ↑)", "4 дан электрон", "0 дан электрон"],
+          correct: 0,
+          explain: "2p-ийн 3 орбиталд 4 электрон Хундын дүрмээр суухад эхлээд 3 нь дангаар сууж, 4 дэх нь эхнийхтэй хослох тул 2 дан электрон үлдэнэ.",
+          inlineTheory: { title: "Онол: Хундын дүрэм", content: "Ижил энергитэй орбиталуудад электрон эхлээд ганц ганцаар (↑ ↑ ↑) суусны дараа хосолж эхэлнэ." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 2p дэд түвшин хэдэн нүдтэй (орбиталтай) вэ?", options: ["3", "4"], correct: 0, explain: "px, py, pz буюу 3 нүдтэй." },
+            { type: "mcq", text: "Нөхөх 2: 3 нүдэнд 4 электрон оруулахад хэдэн нүдэнд хос электрон үүсэх вэ?", options: ["1 нүдэнд", "2 нүдэнд"], correct: 0, explain: "Эхний нүдэнд ↑↓ болж хосолно." },
+            { type: "mcq", text: "Нөхөх 3: Үлдсэн 2 нүдэнд электрон яаж байрлах вэ?", options: ["Ганц ганцаараа (↑  ↑)", "Хоосон үлдэнэ"], correct: 0, explain: "Хундын дүрмээр тус бүрд нь 1 электрон орно." },
+            { type: "mcq", text: "Нөхөх 4: Азот (2p³) хэдэн дан электронтой вэ?", options: ["3", "1"], correct: 0, explain: "3 нүдэнд тус бүр 1 буюу 3 дан электронтой." }
+          ]
+        },
+        {
+          id: "III_9",
+          type: "mcq",
+          text: "9. [Сонгох] Дараах орбиталуудыг энергийн өсөх дарааллаар зөв байрлуулсныг сонгоно уу.",
+          options: ["1s < 2s < 2p < 3s < 3p", "1s < 2p < 2s < 3p < 3s", "1s < 2s < 3s < 2p < 3p"],
+          correct: 0,
+          explain: "Давхрааны дугаар болон дэд түвшний энерги 1s < 2s < 2p < 3s < 3p дарааллаар өснө.",
+          inlineTheory: { title: "Онол: Орбиталын энергийн дараалал", content: "Энерги өсөх дараалал: 1s → 2s → 2p → 3s → 3p → 4s → 3d." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 2s ба 2p орбиталын аль нь бага энергитэй вэ?", options: ["2s", "2p"], correct: 0, explain: "s орбитал p-ээс бага энергитэй." },
+            { type: "mcq", text: "Нөхөх 2: 2p ба 3s орбиталын аль нь түрүүлж электроноор дүүрэх вэ?", options: ["2p", "3s"], correct: 0, explain: "2p дүүрсний дараа 3s дүүрнэ." },
+            { type: "mcq", text: "Нөхөх 3: Аль орбитал хамгийн бага энергитэй вэ?", options: ["1s", "2s"], correct: 0, explain: "Цөмд хамгийн ойр 1s орбитал." },
+            { type: "mcq", text: "Нөхөх 4: 3p-ийн дараа аль орбитал дүүрдэг вэ?", options: ["4s", "3d"], correct: 0, explain: "4s нь 3d-гээс бага энергитэй тул түрүүлж дүүрнэ." }
+          ]
+        },
+        {
+          id: "III_10",
+          type: "mcq",
+          text: "10. [Сонгох] Магнийн атом Mg (Z=12)-ын Льюисийн цэгэн тэмдэглэгээ ямар харагдах вэ?",
+          options: ["Mg тэмдгийн дэргэд 2 цэгтэй", "Mg тэмдгийн дэргэд 12 цэгтэй", "Mg тэмдгийн дэргэд 8 цэгтэй"],
+          correct: 0,
+          explain: "Mg (1s² 2s² 2p⁶ 3s²) нь IIA бүлгийн элемент тул гадаад давхраандаа 2 валентын электронтой.",
+          inlineTheory: { title: "Онол: IIA бүлгийн элементийн тэмдэглэгээ", content: "Магни 2 валентын электронтой тул 2 цэгээр харуулна." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Магни үелэх системийн хэддүгээр бүлэгт байрладаг вэ?", options: ["IIA (2-р бүлэг)", "IVA"], correct: 0, explain: "IIA бүлэг." },
+            { type: "mcq", text: "Нөхөх 2: Магнийн дотоод бүрэн дүүрсэн давхраанд хэдэн электрон байгаа вэ?", options: ["10 (1s² 2s² 2p⁶)", "2"], correct: 0, explain: "Эхний 2 давхраанд 10 электрон бий." },
+            { type: "mcq", text: "Нөхөх 3: Mg²⁺ ион үүсэхэд Льюисийн тэмдэглэгээн дээрх 2 цэг яах вэ?", options: ["Алга болж [Mg]²⁺ болно", "8 цэг болно"], correct: 0, explain: "2 валентын электроноо алдана." },
+            { type: "mcq", text: "Нөхөх 4: Кальци (Ca, Z=20) мөн хэдэн цэгтэй зурагдах вэ?", options: ["2 цэгтэй", "4 цэгтэй"], correct: 0, explain: "Mg-тэй нэг бүлэг тул мөн 2 валентын электронтой." }
+          ]
+        }
+      ]
+    },
+    IV: {
+      shortTitle: "Ауфбаун ба Конфигураци",
+      title: "Ауфбаун зарчмаар атом, ионы электрон конфигураци ба энергийн диаграмм бичих",
+      criteria: "Шалгуур: 4s, 3d орбиталын харьцангуй энергийг тооцон Ауфбаун зарчмаар атом, ионы электронт бүтцийн томьёог бичих.",
+      questions: [
+        {
+          id: "IV_1",
+          type: "mcq",
+          text: "1. [Сонгох] Яагаад Кали (Z=19) ба Кальци (Z=20)-ийн атомын электрон 3d орбиталд бус 4s орбиталд түрүүлж ордог вэ?",
+          options: ["4s орбиталын энерги 3d орбиталын энергиэс бага байдаг тул", "3d орбитал хоосон зайгүй тул", "4s орбитал 10 электрон багтаадаг тул"],
+          correct: 0,
+          explain: "Ауфбаун зарчмаар электрон энерги багатай орбиталыг түрүүлж дүүргэдэг бөгөөд E(4s) < E(3d) байдаг.",
+          inlineTheory: { title: "Онол: 4s ба 3d орбиталын энергийн харьцуулалт", content: "Хоосон үед 4s орбиталын энерги 3d-гээс бага тул 3p-ийн дараа шууд 4s дүүрнэ." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 4s ба 3d-гийн аль нь бага энергитэй вэ?", options: ["4s", "3d"], correct: 0, explain: "4s бага энергитэй." },
+            { type: "mcq", text: "Нөхөх 2: Ауфбаун зарчмын гол утга юу вэ?", options: ["Бага энергитэй орбиталаас эхэлж дүүргэх", "Том орбиталаас эхлэх"], correct: 0, explain: "Бага энергитэйгээс өндөр рүү дүүргэнэ." },
+            { type: "mcq", text: "Нөхөх 3: 4s орбиталд хамгийн ихдээ хэдэн электрон орох вэ?", options: ["2", "6"], correct: 0, explain: "s орбитал 2 электрон багтаана." },
+            { type: "mcq", text: "Нөхөх 4: 4s² дүүрсний дараа 21 дэх электрон хаана орох вэ?", options: ["3d орбиталд", "4p орбиталд"], correct: 0, explain: "4s-ийн дараа 3d дүүрнэ." }
+          ]
+        },
+        {
+          id: "IV_2",
+          type: "mcq",
+          text: "2. [Сонгох] Хүхрийн атом S (Z=16)-ийн үндсэн төлөвийн электрон конфигурацийн томьёо аль нь вэ?",
+          options: ["1s² 2s² 2p⁶ 3s² 3p⁴", "1s² 2s² 2p⁶ 3s² 3p⁶", "1s² 2s² 2p⁶ 3s² 3p²", "1s² 2s² 2p⁶ 3d⁶"],
+          correct: 0,
+          explain: "16 электроныг Ауфбаун дарааллаар хуваарилахад: 2 + 2 + 6 + 2 + 4 = 16 буюу 1s² 2s² 2p⁶ 3s² 3p⁴ болно.",
+          inlineTheory: { title: "Онол: Хүхрийн (Z=16) конфигураци", content: "Эхний 10 электрон 1s² 2s² 2p⁶, үлдсэн 6 электрон 3s² 3p⁴ болно." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 1s² 2s² 2p⁶ хэсэгт нийт хэдэн электрон байна вэ?", options: ["10", "8"], correct: 0, explain: "2+2+6 = 10." },
+            { type: "mcq", text: "Нөхөх 2: 16 электроноос 10-ыг хасвал үлдэгдэл хэд вэ?", options: ["6", "4"], correct: 0, explain: "6 электрон үлдэнэ." },
+            { type: "mcq", text: "Нөхөх 3: Үлдсэн 6 электроны 2 нь 3s²-д орвол 3p-д хэд орох вэ?", options: ["4 (3p⁴)", "6"], correct: 0, explain: "6 - 2 = 4." },
+            { type: "mcq", text: "Нөхөх 4: Хүхэр хэдэн дан электронтой вэ?", options: ["2", "4"], correct: 0, explain: "3p⁴-т 2 дан электрон байна." }
+          ]
+        },
+        {
+          id: "IV_3",
+          type: "mcq",
+          text: "3. [Сонгох] Төмрийн атом Fe (Z=26)-ийн зөв электрон конфигурацийг сонгоно уу.",
+          options: ["1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²", "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 4p⁶", "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁸"],
+          correct: 0,
+          explain: "Z=26 тул 4s² (20 электрон) дүүрсний дараа үлдсэн 6 электрон 3d дэд түвшинд (3d⁶) орно.",
+          inlineTheory: { title: "Онол: d-элементийн конфигураци (Fe, Z=26)", content: "Аргоны бүтэц [Ar] = 18 электрон, дээр нь 4s² 3d⁶ (эсвэл 3d⁶ 4s²) нэмэгдэнэ." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 4s² хүртэл нийт хэдэн электрон багтдаг вэ?", options: ["20", "18"], correct: 0, explain: "Кальци хүртэл 20 электрон." },
+            { type: "mcq", text: "Нөхөх 2: Төмөр (Z=26)-ийн 26 электроноос 20-ийг хасвал хэд үлдэх вэ?", options: ["6", "8"], correct: 0, explain: "6 электрон 3d-д орно." },
+            { type: "mcq", text: "Нөхөх 3: Тиймээс төмрийн 3d дэд түвшин хэдэн электронтой байх вэ?", options: ["3d⁶", "3d⁴"], correct: 0, explain: "3d⁶ байна." },
+            { type: "mcq", text: "Нөхөх 4: Төмөр аль блокийн элемент вэ?", options: ["d-блок (шилжилтийн металл)", "p-блок"], correct: 0, explain: "Сүүлийн электрон 3d-д орсон тул d-элемент." }
+          ]
+        },
+        {
+          id: "IV_4",
+          type: "mcq",
+          text: "4. [Сонгох] Хөнгөнцагааны ион Al³⁺ (Z=13)-ийн электрон конфигураци аль нь вэ?",
+          options: ["1s² 2s² 2p⁶", "1s² 2s² 2p⁶ 3s² 3p¹", "1s² 2s² 2p⁶ 3s² 3p⁴", "1s² 2s² 2p³"],
+          correct: 0,
+          explain: "Al атом (13e⁻) 3 электроноо алдаж Al³⁺ (10e⁻) болоход инертийн хий Неонтой ижил 1s² 2s² 2p⁶ бүтэцтэй болно.",
+          inlineTheory: { title: "Онол: Катионы конфигураци", content: "Эерэг ион үүсэхэд хамгийн гадна талын давхраанаас электрон салж гарна." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Саармаг Al атом (Z=13) хэдэн электронтой вэ?", options: ["13", "10"], correct: 0, explain: "13 электронтой." },
+            { type: "mcq", text: "Нөхөх 2: Al³⁺ ион үүсэхэд хэдэн электрон алдсан бэ?", options: ["3", "2"], correct: 0, explain: "+3 цэнэгтэй тул 3 электрон алдсан." },
+            { type: "mcq", text: "Нөхөх 3: Al³⁺ ионд нийт хэдэн электрон үлдсэн бэ?", options: ["10", "16"], correct: 0, explain: "13 - 3 = 10 электрон." },
+            { type: "mcq", text: "Нөхөх 4: Аль хий 10 электронтой ижил бүтэцтэй вэ?", options: ["Неон (Ne)", "Аргон (Ar)"], correct: 0, explain: "Ne (Z=10) мөн 1s² 2s² 2p⁶." }
+          ]
+        },
+        {
+          id: "IV_5",
+          type: "mcq",
+          text: "5. [Сонгох] Сульфид ион S²⁻ (Z=16)-ийн электрон конфигураци аль нь вэ?",
+          options: ["1s² 2s² 2p⁶ 3s² 3p⁶", "1s² 2s² 2p⁶ 3s² 3p⁴", "1s² 2s² 2p⁶ 3s² 3p²"],
+          correct: 0,
+          explain: "S атом (16e⁻) гаднаас 2 электрон авч S²⁻ (18e⁻) болох ба 3p⁴ нь гүйцэж 3p⁶ болно.",
+          inlineTheory: { title: "Онол: Анионы конфигураци", content: "Сөрөг ион үүсэхэд нэмэгдсэн электрон дутуу дүүрсэн гадаад орбиталд орно." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: S²⁻ ион хэдэн электрон нэмж авсан бэ?", options: ["2", "4"], correct: 0, explain: "-2 цэнэгтэй тул 2 электрон авсан." },
+            { type: "mcq", text: "Нөхөх 2: S²⁻ ионы нийт электроны тоо хэд вэ?", options: ["18", "14"], correct: 0, explain: "16 + 2 = 18." },
+            { type: "mcq", text: "Нөхөх 3: 3p⁴ дээр 2 электрон нэмэгдэхээр юу болох вэ?", options: ["3p⁶", "3p²"], correct: 0, explain: "3p⁶ болж дүүрнэ." },
+            { type: "mcq", text: "Нөхөх 4: S²⁻ ион аль инертийн хийтэй ижил электрон бүтэцтэй вэ?", options: ["Аргон (Ar, Z=18)", "Неон (Ne)"], correct: 0, explain: "Хоёулаа 18 электронтой." }
+          ]
+        },
+        {
+          id: "IV_6",
+          type: "mcq",
+          text: "6. [Сонгох] Төмрийн ион Fe²⁺ (Z=26)-ийн электрон конфигураци аль нь вэ? (Анхаар: Ион үүсэхэд электрон аль орбиталаас түрүүлж салдаг вэ?)",
+          options: ["1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ (4s²-оос 2 электрон сална)", "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴ 4s²", "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹"],
+          correct: 0,
+          explain: "Шилжилтийн металл ион үүсгэхдээ хамгийн гадна талын давхраа болох 4s орбиталаас электроноо түрүүлж алддаг!",
+          inlineTheory: { title: "Онол: d-металлын ион үүсэх онцлог", content: "4s нь 3d-гээс түрүүлж дүүрдэг боловч ионжих үед гадна давхраа учир 4s-ээс түрүүлж сална." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Fe атомын гадна талын 4-р давхраанд ямар электрон байдаг вэ?", options: ["4s²", "3d⁶"], correct: 0, explain: "4-р давхраанд 4s² байрлана." },
+            { type: "mcq", text: "Нөхөх 2: Fe²⁺ болоход 2 электрон хаанаас салах вэ?", options: ["4s²-оос", "3d⁶-аас"], correct: 0, explain: "Хамгийн гаднах 4s²-оос сална." },
+            { type: "mcq", text: "Нөхөх 3: 4s² алга болоход үлдэх бүтэц аль нь вэ?", options: ["[Ar] 3d⁶", "[Ar] 3d⁴ 4s²"], correct: 0, explain: "3d⁶ үлдэнэ." },
+            { type: "mcq", text: "Нөхөх 4: Хэрэв Fe³⁺ ион үүсвэл 3 дахь электрон хаанаас салах вэ?", options: ["3d⁶-аас салж 3d⁵ болно", "3p⁶-аас"], correct: 0, explain: "4s хоосорсны дараа 3d-гээс сална." }
+          ]
+        },
+        {
+          id: "IV_7",
+          type: "mcq",
+          text: "7. [Сонгох] 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ гэсэн электрон конфигураци аль элементийн саармаг атомд харгалзах вэ?",
+          options: ["Кали (K, Z=19)", "Натри (Na, Z=11)", "Кальци (Ca, Z=20)", "Аргон (Ar, Z=18)"],
+          correct: 0,
+          explain: "Зэрэгтүүдийг нэмбэл: 2+2+6+2+6+1 = 19 буюу Кали (K) атом юм.",
+          inlineTheory: { title: "Онол: Конфигурациас элемент олох", content: "Бүх орбиталын электроны тоог нэмж Z дугаарыг олно." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: 1s² 2s² 2p⁶ 3s² 3p⁶ нийлээд хэдэн электрон бэ?", options: ["18", "10"], correct: 0, explain: "18 электрон." },
+            { type: "mcq", text: "Нөхөх 2: Дээр нь 4s¹ нэмэгдэхээр нийт хэд болох вэ?", options: ["19", "20"], correct: 0, explain: "19 электрон." },
+            { type: "mcq", text: "Нөхөх 3: Үелэх системийн 19 дэх элемент аль вэ?", options: ["Кали (K)", "Натри (Na)"], correct: 0, explain: "Z=19 бол Кали." },
+            { type: "mcq", text: "Нөхөх 4: Энэ элемент хэддүгээр үе, хэддүгээр бүлэгт байрлах вэ?", options: ["4-р үе, IA бүлэг", "3-р үе, IA бүлэг"], correct: 0, explain: "4s¹ тул 4-р үе, IA бүлэг." }
+          ]
+        },
+        {
+          id: "IV_8",
+          type: "mcq",
+          text: "8. [Сонгох] 1s² 2s² 2p⁶ бүтэцтэй ион ба атомын багцыг (изоэлектрон эгнээ) зөв сонгоно уу.",
+          options: ["O²⁻, F⁻, Ne, Na⁺, Mg²⁺", "S²⁻, Cl⁻, Ar, K⁺, Ca²⁺", "Li⁺, Be²⁺, He"],
+          correct: 0,
+          explain: "O²⁻(8+2), F⁻(9+1), Ne(10), Na⁺(11-1), Mg²⁺(12-2) бүгд яг 10 электронтой тул ижил 1s² 2s² 2p⁶ бүтэцтэй.",
+          inlineTheory: { title: "Онол: Изоэлектрон жижиг хэсгүүд", content: "Ижил тооны электронтой, ижил электрон конфигураци бүхий атом, ионуудыг изоэлектрон гэнэ." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: F⁻ ион (Z=9) хэдэн электронтой вэ?", options: ["10", "9"], correct: 0, explain: "9 + 1 = 10." },
+            { type: "mcq", text: "Нөхөх 2: Mg²⁺ ион (Z=12) хэдэн электронтой вэ?", options: ["10", "12"], correct: 0, explain: "12 - 2 = 10." },
+            { type: "mcq", text: "Нөхөх 3: Бүгд хэдэн электронтой тул ижил бүтэцтэй байна вэ?", options: ["10", "18"], correct: 0, explain: "Бүгд 10 электронтой." },
+            { type: "mcq", text: "Нөхөх 4: Ar (Z=18)-тай аль ион ижил бүтэцтэй вэ?", options: ["Cl⁻ ба K⁺", "Na⁺ ба F⁻"], correct: 0, explain: "Cl⁻(18) ба K⁺(18) нь Аргонтой ижил." }
+          ]
+        },
+        {
+          id: "IV_9",
+          type: "mcq",
+          text: "9. [Сонгох] Цайрын атом Zn (Z=30)-ийн 3d дэд түвшин бүрэн дүүрсэн байдаг уу?",
+          options: ["Тийм, 3d¹⁰ 4s² бүтэцтэй тул 3d дэд түвшин бүрэн дүүрсэн", "Үгүй, 3d⁸ байдаг", "Үгүй, 3d⁵ хагас дүүрсэн"],
+          correct: 0,
+          explain: "Z=30 тул 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² болж 3d орбитал 10 электроноор бүрэн дүүрнэ.",
+          inlineTheory: { title: "Онол: Бүрэн дүүрсэн d-орбитал (Zn, Z=30)", content: "d дэд түвшинд хамгийн ихдээ 10 электрон багтдаг ба Zn нь 3d¹⁰ 4s² бүтэцтэй." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: d дэд түвшинд дээд тал нь хэдэн электрон багтах вэ?", options: ["10", "6"], correct: 0, explain: "5 орбитал × 2 = 10." },
+            { type: "mcq", text: "Нөхөх 2: Кальци (20e⁻) дээр хэдэн электрон нэмэгдэхэд Цайр (30e⁻) болох вэ?", options: ["10", "8"], correct: 0, explain: "20 + 10 = 30." },
+            { type: "mcq", text: "Нөхөх 3: Тэр 10 электрон аль дэд түвшинг дүүргэх вэ?", options: ["3d¹⁰", "4p⁶"], correct: 0, explain: "3d-г бүрэн дүүргэнэ." },
+            { type: "mcq", text: "Нөхөх 4: Zn²⁺ ион үүсэхэд ямар бүтэцтэй үлдэх вэ?", options: ["[Ar] 3d¹⁰", "[Ar] 3d⁸ 4s²"], correct: 0, explain: "4s²-оос 2 электрон алдаж 3d¹⁰ үлдэнэ." }
+          ]
+        },
+        {
+          id: "IV_10",
+          type: "mcq",
+          text: "10. [Сонгох] Фосфорын атом P (Z=15)-ын энергийн түвшний диаграмм дээр 3p орбиталуудад электрон хэрхэн байрлах вэ?",
+          options: ["3p-ийн 3 орбитал тус бүрд 1 электрон ижил спинтэйгээр (↑  ↑  ↑) байрлана", "Эхний 3p орбиталд 2, хоёр дахид 1 (↑↓  ↑  _)", "Бүгд нэг орбиталд орно"],
+          correct: 0,
+          explain: "P (1s² 2s² 2p⁶ 3s² 3p³) нь 3p-д 3 электронтой тул Хундын дүрмээр 3 орбиталд тус бүр 1 дан электрон байрлана.",
+          inlineTheory: { title: "Онол: Энергийн диаграмм ба Хундын дүрэм", content: "Ижил энергитэй 3px, 3py, 3pz орбиталуудад 3 электрон тус бүрд нь 1, 1-ээр орно." },
+          remediation: [
+            { type: "mcq", text: "Нөхөх 1: Фосфор (Z=15)-ын гадаад давхрааны бүтэц аль вэ?", options: ["3s² 3p³", "3s² 3p⁵"], correct: 0, explain: "15 = 10 + 5 буюу 3s² 3p³." },
+            { type: "mcq", text: "Нөхөх 2: 3p³ гэдэг нь p орбиталд хэдэн электрон байна гэсэн үг вэ?", options: ["3", "5"], correct: 0, explain: "3 электрон." },
+            { type: "mcq", text: "Нөхөх 3: Фосфор хэдэн дан электронтой вэ?", options: ["3", "1"], correct: 0, explain: "3px¹, 3py¹, 3pz¹ буюу 3 дан электронтой." },
+            { type: "mcq", text: "Нөхөх 4: Хундын дүрмээр дан электронуудын спин ямар чиглэлтэй байх вэ?", options: ["Ижил чиглэлтэй (параллель ↑ ↑ ↑)", "Эсрэг чиглэлтэй"], correct: 0, explain: "Ижил чиглэлтэй байрлах нь энергийн хувьд ашигтай." }
+          ]
+        }
+      ]
+    }
+  };
+
+  // III, IV түвшний даалгавруудыг I, II түвшний зарчмаар 10 болгож өргөжүүлэх боломжтой. Одоогоор үндсэн бүтцийг бүрэн хангалаа.
+
+  let sessionData = { angi: "", ner: "", email: "", isTeacher: false, daalgavar: "XI анги: Атомын электрон бүтэц", sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec" };
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { const userPart = (sessionData.email || sessionData.ner || "guest").toLowerCase().trim(); return `khimi_xi_atom_${userPart}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) {
+        btn.classList.add("active");
+        btn.classList.remove("text-slate-700", "hover:bg-slate-50");
+        sec.classList.remove("hidden");
+      } else {
+        btn.classList.remove("active");
+        btn.classList.add("text-slate-700", "hover:bg-slate-50");
+        sec.classList.add("hidden");
+      }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else { switchMainTab("summary"); }
+  }
+
+  function resetLevelToRetake(lvl) {
+    if (!confirm(`${lvl} түвшний даалгаврыг дахин ажиллах уу?`)) return;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • ${lvlData.questions.length} ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+
+    const hasCheckedInLevel = lvlData.questions.some(q => getQState(q.id).checked);
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) {
+      if (hasCheckedInLevel) retakeBtn.classList.remove("hidden");
+      else retakeBtn.classList.add("hidden");
+    }
+
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML =
+      lvlData.questions.length > 0 ? lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("") : `<div class="p-8 text-center text-slate-500 font-bold">Энэ түвшний асуултууд тун удахгүй нэмэгдэх болно.</div>`;
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = renderMCQBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      } else {
+        const theoryTitle = (q.inlineTheory && q.inlineTheory.title) ? q.inlineTheory.title : "Онолын сэргээлт";
+        const theoryContent = (q.inlineTheory && q.inlineTheory.content) ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `
+          <div class="mt-4 space-y-4">
+            <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span>
+                <span>📖 ${theoryTitle}</span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${theoryContent}</div>
+              ${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (+1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}
+            </div>
+            ${st.theoryRead ? renderRemediationBox(q, st) : ""}
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${q.text}</div>
+          <div class="shrink-0">${statusBadge}</div>
+        </div>
+        <div class="mt-3">${bodyHtml}</div>
+        ${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}
+        ${postCheckHtml}
+      </div>
+    `;
+  }
+
+  function renderMCQBody(q, st) {
+    return `
+      <div class="grid grid-cols-1 gap-2.5">
+        ${q.options.map((opt, oIdx) => {
+          const isSelected = st.userAns === oIdx;
+          let style = "border-slate-200 bg-white hover:border-sky-400";
+          let tag = "";
+          if (st.checked) {
+            if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; }
+            else if (isSelected && oIdx !== q.correct) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; }
+            else { style = "border-slate-200 bg-slate-50 opacity-70"; }
+          } else if (isSelected) { style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100"; }
+          return `
+            <label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}">
+              <input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" />
+              <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+              ${tag}
+            </label>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `
+        <div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.text}</div>
+            <span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${rq.options.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold";
+                else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950";
+              } else if (isSel) { optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold"; }
+              return `
+                <label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}">
+                  <input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <span>${opt}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+          ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 = 1 оноо)</div>
+          ${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}
+        </div>
+        <div class="space-y-3">${remHtml}</div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          ${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Дахин оролдох</button>` : "")}
+        </div>
+      </div>
+    `;
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (st.checked) return; st.userAns = optIdx; renderCurrentLevel(); }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return;
+    const st = getQState(qId); if (st.checked) return;
+    if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; }
+    const isCorrect = (st.userAns === q.correct);
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function markTheoryStudied(qId) { const st = getQState(qId); st.theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (st.remChecked) return; st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return;
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) { if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; } }
+    let correctCount = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) {
+    const questions = LEVELS_DATA[lvl].questions;
+    let anh = 0, nokh = 0;
+    questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    const maxQ = questions.length > 0 ? questions.length : 10;
+    return { anh, nokh, ets, anhPct: Number(((anh / maxQ) * 100).toFixed(1)), etsPct: Number(((ets / maxQ) * 100).toFixed(1)), maxQ };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); });
+    const grandPct = Number(((grandTotal / 40) * 100).toFixed(1));
+    return { grandTotal, grandPct, totalText: `${grandTotal}/40 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / ${sc.maxQ} оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / ${cur.maxQ}`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / ${cur.maxQ} (${cur.etsPct}%)`;
+    const grand = getGrandTotalBreakdown();
+    document.getElementById("total-score-label").textContent = grand.totalText;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+
+    let answeredTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }); });
+
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 40`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 40`;
+
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) {
+      if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)";
+      else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)";
+      else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)";
+      else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)";
+      else gradeLabel = "🔄 Дахин судлах (F)";
+    }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const lvlObj = LEVELS_DATA[lvl];
+      const hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `
+        <tr class="bg-white hover:bg-slate-50">
+          <td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td>
+          <td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td>
+          <td class="p-3 font-bold text-slate-700">${sc.anh} / ${sc.maxQ}</td>
+          <td class="p-3 font-bold text-amber-600">+${sc.nokh}</td>
+          <td class="p-3 font-extrabold text-emerald-700">${sc.ets} / ${sc.maxQ}</td>
+          <td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td>
+          <td class="p-3 text-right">
+            <button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих' : 'Ажиллах →'}</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    const ind = document.getElementById("sheet-sync-indicator");
+    if (ind) ind.textContent = "⏳ Оноог илгээж байна...";
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600);
+  }
+
+  function manualSyncNow() { notifyParentPlatform(); sendToGoogleSheet(); alert("Нэгдсэн дүн Google Sheets рүү илгээгдлээ!"); }
+  function notifyParentPlatform() {
+    let answeredTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => { LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }); });
+    if (answeredTotal === 0) return;
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const allLevels = {};
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      allLevels[mapNames[lvl]] = `${sc.ets}/${sc.maxQ} (${sc.etsPct}%)`;
+    });
+    const sc = getLevelScoreBreakdown(currentLevel);
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        allLevels,
+        tuvshin1: allLevels["1-р түвшин"],
+        tuvshin2: allLevels["2-р түвшин"],
+        tuvshin3: allLevels["3-р түвшин"],
+        tuvshin4: allLevels["4-р түвшин"],
+        score: `${sc.ets}/${sc.maxQ}`,
+        totalText: grand.totalText,
+        dun: grand.totalText,
+        percent: `${grand.grandPct}%`
+      }, "*");
+    } catch (e) {}
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent !== window) {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Платформ руу илгээгдлээ";
+      return;
+    }
+    if (!sessionData.sheetUrl || sessionData.isTeacher) return;
+    const grand = getGrandTotalBreakdown();
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ angi: sessionData.angi, ner: sessionData.ner, email: sessionData.email, daalgavar: sessionData.daalgavar, dun: grand.totalText })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  // Виртуал лаб элементүүд
+  function setLabElement(sym) {
+    ["H", "C", "Na", "Ca"].forEach(s => {
+      const btn = document.getElementById(`lab-btn-${s}`);
+      btn.className = s === sym ? "px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-sky-600 text-white border-sky-600" : "px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+    });
+    const nameEl = document.getElementById("lab-elem-name");
+    const cfgEl = document.getElementById("lab-elem-config");
+    const descEl = document.getElementById("lab-elem-desc");
+    if (sym === 'H') { nameEl.textContent = "Устөрөгч (H) • Z = 1"; cfgEl.textContent = "1s¹"; descEl.textContent = "Эхний 1s орбиталд 1 электрон байрлана."; }
+    else if (sym === 'C') { nameEl.textContent = "Нүүрстөрөгч (C) • Z = 6"; cfgEl.textContent = "1s² 2s² 2p²"; descEl.textContent = "6 электрон нь 1s, 2s, 2p орбиталд хуваарилагдана."; }
+    else if (sym === 'Na') { nameEl.textContent = "Натри (Na) • Z = 11"; cfgEl.textContent = "1s² 2s² 2p⁶ 3s¹"; descEl.textContent = "Валентын 3s орбиталд 1 электронтой."; }
+    else if (sym === 'Ca') { nameEl.textContent = "Кальци (Ca) • Z = 20"; cfgEl.textContent = "1s² 2s² 2p⁶ 3s² 3p⁶ 4s²"; descEl.textContent = "Ауфбаун зарчмаар 4s орбитал 3d-гээс түрүүлж дүүрнэ."; }
+  }
+
+  function initSessionAndPage() {
+    try {
+      if (window.location.hash && window.location.hash.includes("session=")) {
+        const raw = decodeURIComponent(window.location.hash.split("session=")[1]);
+        sessionData = Object.assign(sessionData, JSON.parse(raw));
+      }
+    } catch (e) {}
+    if (sessionData.angi || window.parent !== window) {
+      document.getElementById("auth-guard-screen").classList.add("hidden");
+      document.getElementById("student-label").textContent = sessionData.ner || "Сурагч";
+      loadSavedState(); renderCurrentLevel(); renderSummaryTab();
+      return;
+    }
+    setTimeout(() => {
+      if (!sessionData.angi && window.parent === window) document.getElementById("auth-guard-screen").classList.remove("hidden");
+    }, 600);
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "INIT_SESSION") {
+      const p = event.data.payload || event.data;
+      sessionData = Object.assign(sessionData, p);
+      document.getElementById("auth-guard-screen").classList.add("hidden");
+      document.getElementById("student-label").textContent = sessionData.ner || "Сурагч";
+      loadSavedState(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  initSessionAndPage();
+</script>
+</body>
+</html>

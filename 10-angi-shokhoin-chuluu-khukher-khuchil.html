@@ -1,0 +1,4234 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-р анги: Шохойн чулууны эргэлт, Хүхэр ба Хүхрийн хүчлийн үйлдвэрлэл (10.5.2–10.5.3 • 60 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35); }
+    .lvl-tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25); }
+    .lab-btn.active { background-color: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.35); }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto font-extrabold">⏱️</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.</p>
+      <a href="../Index.html" target="_top" class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">🏠 Нүүр хуудас руу очих →</a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-violet-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-violet-100 text-xs font-bold mb-1.5">
+          <span>10-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>1.2.5. Үнэлгээний нэгж 5 (Модуль 2): Шохойн чулуу, Хүхэр ба H₂SO₄</span>
+          <span>•</span>
+          <span>СҮДШ: 10.5.2.1, 10.5.3.1, 10.5.3.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Шохойн чулууны эргэлт, Хүхэр ба Хүхрийн хүчлийн үйлдвэрлэл (Контактын арга)
+        </h1>
+        <p class="text-xs sm:text-sm text-violet-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 60 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-violet-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-violet-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 60 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory" class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"><span>🧬</span><span>1. Онол &amp; Виртуал лаб (4 симулятор)</span></button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>✍️</span><span>2. Ажлын хуудас (60 даалгавар)</span></button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary" class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2"><span>📊</span><span>3. Нэгдсэн дүн</span></button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1-Р ХЭСЭГ: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+        <!-- 1. ОНОЛ & ВИРТУАЛ ЛАБ -->
+    <section id="section-theory" class="space-y-6">
+
+      <!-- ОНОЛЫН ХУРААНГУЙ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">СҮДШ 10.5.2.1, 10.5.3.1, 10.5.3.2 • 10-р анги</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Шохойн чулууны эргэлт, Хүхэр ба Контактын арга (Онолын лавлах)</h2>
+          </div>
+          <a href="https://econtent.edu.mn/book/10rangi" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">📖 10-р ангийн сурах бичиг</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+            <div class="font-extrabold text-sky-950">🪨 1. Шохойн чулууны эргэлт</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>CaCO₃</b> —(900 °C)→ <b>CaO</b> + CO₂↑ (түүхий шохой).</li>
+              <li><b>CaO + H₂O → Ca(OH)₂</b> (унтраасан шохой/шохойн ус).</li>
+              <li><b>Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O</b>; суурилаг тул хүчиллэг хөрс, яндангийн SO₂ барина.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="font-extrabold text-amber-950">🌋 2. Хүхэр, SO₂ ба H₂SO₄</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li><b>S₈:</b> Шар, хэврэг, усанд уусахгүй; H₂SO₄ ба резин вулканжуулалт.</li>
+              <li><b>SO₂:</b> Агаараас хүнд (2.2×), хурц, цайруулагч, E220, H₂SO₃ үүсгэнэ.</li>
+              <li><b>H₂SO₄:</b> Шингэн нь H⁺-аар (Cu ❌); Конц. нь исэлдүүлэгч (Cu→SO₂↑) + ус татагч!</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="font-extrabold text-emerald-950">🏭 3. Контактын арга (H₂SO₄)</div>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li>1) S/FeS₂ + O₂ → SO₂ &nbsp;(→ Цэвэрлэх/Хатаах)</li>
+              <li>2) <b>2SO₂ + O₂ ⇌ 2SO₃</b> (<b>450 °C, 1–2 атм, V₂O₅</b>)</li>
+              <li>3–4) SO₃ + 98% H₂SO₄ → <b>H₂S₂O₇</b> —(+H₂O)→ 2H₂SO₄</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЛАБ 1: ШОХОЙН ЧУЛУУНЫ ЭРГЭЛТ -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 1: Шохойн чулууны байгалийн ба үйлдвэрлэлийн эргэлт (10.5.2.1)</h2>
+            <p class="text-xs text-slate-500">Шат бүрийг дарж химийн урвал, нөхцөл ба бодит хэрэглээг шалгана уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE106Lab1('calcine')" id="e106l1-calcine" class="e106l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">🔥 1. Шатаах (CaCO₃→CaO)</button>
+          <button onclick="runE106Lab1('slake')" id="e106l1-slake" class="e106l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">💧 2. Унтраах (CaO→Ca(OH)₂)</button>
+          <button onclick="runE106Lab1('carb')" id="e106l1-carb" class="e106l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🫧 3. Карбонатжих (+CO₂)</button>
+          <button onclick="runE106Lab1('karst')" id="e106l1-karst" class="e106l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🕳️ 4. Карст агуй &amp; Хөрс</button>
+        </div>
+        <div id="e106l1-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 2: ХҮХЭР, SO2 БА H2SO4 ШИНЖ ЧАНАР -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 2: Хүхэр, SO₂ ба Конц./Шингэн H₂SO₄ туршилтууд (10.5.3.1)</h2>
+            <p class="text-xs text-slate-500">Туршилтыг сонгон ажиглагдах өөрчлөлт ба химийн урвалыг харна уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE106Lab2('sugar')" id="e106l2-sugar" class="e106l2-btn px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">🖤 Сахар + Конц. H₂SO₄</button>
+          <button onclick="runE106Lab2('cu_conc')" id="e106l2-cu_conc" class="e106l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🔵 Cu + Конц. H₂SO₄</button>
+          <button onclick="runE106Lab2('bacl2')" id="e106l2-bacl2" class="e106l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🥛 BaCl₂ + H₂SO₄</button>
+          <button onclick="runE106Lab2('dilute')" id="e106l2-dilute" class="e106l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">⚠️ Аюулгүй шингэлэх</button>
+        </div>
+        <div id="e106l2-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 3: КОНТАКТЫН АРГЫН ТЭНЦВЭР БА ХУРДНЫ СИМУЛЯТОР -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 3: Контактын арга (2SO₂ + O₂ ⇌ 2SO₃) — Температур ба Даралт (10.5.3.2)</h2>
+            <p class="text-xs text-slate-500">Горимыг сонгоод хурд, тэнцвэрийн гарц (%) ба эдийн засгийн үндэслэлийг шалгана уу</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runE106Lab3('opt')" id="e106l3-opt" class="e106l3-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">✅ Зохистой (450 °C, 1–2 атм, V₂O₅)</button>
+          <button onclick="runE106Lab3('cold')" id="e106l3-cold" class="e106l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">❄️ Хэт бага T (200 °C)</button>
+          <button onclick="runE106Lab3('hot')" id="e106l3-hot" class="e106l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">🔥 Хэт өндөр T (700 °C)</button>
+          <button onclick="runE106Lab3('dcda')" id="e106l3-dcda" class="e106l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">♻️ Давхар контакт (99.7%)</button>
+        </div>
+        <div id="e106l3-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+      </div>
+
+      <!-- ЛАБ 4: ЦЭВЭРШИЛТ БА ГАРЦЫН ТООЦООЛУУР -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-lg">4</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Виртуал лаб 4: Шохойн чулуу ба Пиритийн (Цэвэршил % &amp; Гарц %) тооцоолуур</h2>
+            <p class="text-xs text-slate-500">Түүхий эд ба цэвэршилтийг сонгон бодит бүтээгдэхүүнийг тооцоолж шалгаарай</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Түүхий эд (100 т)</label>
+            <select id="e106l4-raw" onchange="runE106Lab4()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="caco3">100 т Шохойн чулуу (CaCO₃ → CaO + CO₂)</option>
+              <option value="fes2">100 т Пирит (FeS₂ → 2H₂SO₄)</option>
+              <option value="s">100 т Хүхэр (S → H₂SO₄)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Цэвэршил × Гарц</label>
+            <select id="e106l4-eff" onchange="runE106Lab4()" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-xs font-bold bg-white">
+              <option value="1.0">100% цэвэр, 100% гарц</option>
+              <option value="0.72" selected>80% цэвэр × 90% гарц (= 72%)</option>
+              <option value="0.50">50% нийлбэр үр ашиг</option>
+            </select>
+          </div>
+        </div>
+        <div id="e106l4-out" class="rounded-2xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-2"></div>
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (60 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+<section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div><div class="text-sm font-extrabold mt-0.5">Кальци, Хүхэр & Контактын шат</div><div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div><div class="text-sm font-extrabold mt-0.5">Эргэлт, SO₂ & Үйлдвэрийн бүдүүвч</div><div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div><div class="text-sm font-extrabold mt-0.5">Суурилаг шинж, H₂SO₄ & Зохистой нөхцөл</div><div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition"><div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div><div class="text-sm font-extrabold mt-0.5">Шохой & Хүхрийн хүчлийн тооцоо</div><div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 15 оноо (0%)</div></button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)" class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх</button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+        <div id="questions-container" class="space-y-7"></div>
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Дараагийн түвшин →</button>
+            <button onclick="switchMainTab('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">📊 Нэгдсэн дүн харах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📤 Нэгдсэн дүнг илгээх / шинэчлэх</button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4"><div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div><div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4"><div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div><div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div></div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4"><div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div><div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 60</div></div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4"><div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div><div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-3 rounded-tl-xl">Түвшин</th><th class="p-3">Агуулга</th><th class="p-3">Анхны оноо</th><th class="p-3">Онол + Нөхсөн</th><th class="p-3">Сүүлийн оноо</th><th class="p-3">Хувь</th><th class="p-3 rounded-tr-xl text-right">Үйлдэл</th></tr></thead>
+            <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+          </table>
+        </div>
+        <div><h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3><div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {
+  "I": {
+    "shortTitle": "Кальци, Хүхэр ба Контактын тэгшитгэл",
+    "title": "I түвшин: Кальцийн нэгдлийн хэрэглээ, Хүхрийн эх үүсвэр ба Контактын үе шат",
+    "criteria": "Шалгуур (10.5.2.1-I, 10.5.3.1-I, 10.5.3.2-I): Кальцийн нэгдлийн хэрэглээ; хүхрийн байгалийн эх үүсвэр ба физик шинж; контактын аргын урвалын тэгшитгэл.",
+    "questions": [
+      {
+        "id": "I_1",
+        "criterion": "10.5.2.1",
+        "type": "match",
+        "text": "1. [10.5.2.1 • Харгалзуулах] Кальцийн түгээмэл 4 нэгдлийг томьёо болон өдөр тутмын хэрэглээтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Шохойн чулуу / Гантиг (CaCO₃)",
+            "right": "Барилгын чулуу, цемент, шил ба домны зуухны флюс"
+          },
+          {
+            "left": "Түүхий буюу шатаасан шохой (CaO)",
+            "right": "Металлургид шаарга үүсгэх, шохой бэлтгэх, ус шингээгч"
+          },
+          {
+            "left": "Унтраасан шохой (Ca(OH)₂)",
+            "right": "Барилгын шавардлага, хүчиллэг хөрс саармагжуулах, цайруулах"
+          },
+          {
+            "left": "Гөлтгөнө / Гипс (CaSO₄·2H₂O)",
+            "right": "Эмнэлгийн гипс боолт, барилгын хавтан (гипсокартон)"
+          }
+        ],
+        "explain": "Кальцийн нэгдлүүд нь барилга, хөдөө аж ахуй, металлурги, анагаах ухааны хамгийн чухал түүхий эд юм.",
+        "inlineTheory": {
+          "title": "Кальцийн 4 гол нэгдэл",
+          "content": "• <b>CaCO₃:</b> Шохойн чулуу, гантиг, цэрд.<br>• <b>CaO:</b> Түүхий шохой.<br>• <b>Ca(OH)₂:</b> Унтраасан шохой.<br>• <b>CaSO₄·2H₂O:</b> Гөлтгөнө (гипс)."
+        },
+        "remediation": [
+          {
+            "q": "Сурагчдын самбарт бичдэг цэрд ба хөшөө сийлдэг гантигийн химийн томьёо юу вэ?",
+            "opts": [
+              "CaO",
+              "CaCO₃"
+            ],
+            "correct": 1,
+            "explain": "Цэрд, гантиг, шохойн чулуу бүгд кальцийн карбонат."
+          },
+          {
+            "q": "Цемент үйлдвэрлэлийн хамгийн гол түүхий эд нь шавар болон ямар чулуу вэ?",
+            "opts": [
+              "Давс (NaCl)",
+              "Шохойн чулуу (CaCO₃)"
+            ],
+            "correct": 1,
+            "explain": "Шохойн чулуу + шавар халааж цемент гаргана."
+          },
+          {
+            "q": "Хүний хугарсан ясыг бооход ашигладаг «гипс» ямар нэгдэл вэ?",
+            "opts": [
+              "Кальцийн сульфат (CaSO₄·0.5H₂O + ус → CaSO₄·2H₂O)",
+              "Кальцийн хлорид"
+            ],
+            "correct": 0,
+            "explain": "Гөлтгөнө устай хатуурна."
+          },
+          {
+            "q": "Барилгын ханыг цайруулж шохойдоход ямар бодис ашигладаг вэ?",
+            "opts": [
+              "Унтраасан шохойн сүү Ca(OH)₂",
+              "Хүхрийн хүчил"
+            ],
+            "correct": 0,
+            "explain": "Агаарын CO₂-той нэгдэж хатуу CaCO₃ болно."
+          }
+        ]
+      },
+      {
+        "id": "I_2",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "2. [10.5.2.1 • Сонгох] Кальцийн гидроксидын тунгалаг усан уусмалыг «Шохойн ус» гэдэг. Шохойн ус нь химийн лабораторид ямар хийг таних сонгодог урвалж болдог вэ?",
+        "options": [
+          "Азот (N₂)",
+          "Хүчилтөрөгч (O₂)",
+          "Нүүрсхүчлийн хий (CO₂) — уусдаггүй цагаан CaCO₃ тунадас бууж булингартана",
+          "Устөрөгч (H₂)"
+        ],
+        "correct": 2,
+        "explain": "Ca(OH)₂(уус) + CO₂(хий) → CaCO₃↓(цагаан булингар) + H₂O.",
+        "inlineTheory": {
+          "title": "Шохойн ус ба CO₂",
+          "content": "Тунгалаг <b>Ca(OH)₂</b> уусмал дундуур CO₂ үлээлгэвэл сүү шиг цагаан болж булингартана."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв булингартсан шохойн усан дундуур CO₂-ыг маш удаан үргэлжлүүлэн үлээлгэвэл яах вэ?",
+            "opts": [
+              "Улаан болно",
+              "Уусдаг Ca(HCO₃)₂ үүсэж булингар эргээд тунгалаг болно!"
+            ],
+            "correct": 1,
+            "explain": "CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂."
+          },
+          {
+            "q": "Ca(OH)₂ нь усанд маш сайн уусдаг шүлт үү, эсвэл бага уусдаг уу?",
+            "opts": [
+              "Сахар шиг маш их уусна",
+              "Усанд бага уусдаг (тунгалаг хэсгийг шохойн ус, өтгөн суспензийг шохойн сүү гэнэ)"
+            ],
+            "correct": 1,
+            "explain": "~1.7 г/л л уусдаг."
+          },
+          {
+            "q": "Шохойн усанд фенолфталеин дусаавал ямар өнгөтэй болох вэ?",
+            "opts": [
+              "Өнгөгүй",
+              "Ягаан (шүлтлэг орчин тул)"
+            ],
+            "correct": 1,
+            "explain": "OH⁻ ион агуулна."
+          },
+          {
+            "q": "Шохойн чулуу (CaCO₃)-г давсны хүчилтэй (HCl) урвалд оруулбал ямар хий ялгарах вэ?",
+            "opts": [
+              "CO₂↑ (хөөсөрнө)",
+              "H₂↑"
+            ],
+            "correct": 0,
+            "explain": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑."
+          }
+        ]
+      },
+      {
+        "id": "I_3",
+        "criterion": "10.5.2.1",
+        "type": "fill",
+        "text": "3. [10.5.2.1 • Нөхөх] Кальцийн нэгдлийн нэр ба хэрэглээг нөхнө үү.",
+        "segments": [
+          "1) Өндөр температурт (900–1000 °C) шохойн чулууг (CaCO₃) шатааж гаргадаг цагаан нунтгийг ",
+          {
+            "blankId": 0,
+            "options": [
+              "унтраасан шохой Ca(OH)₂",
+              "гөлтгөнө",
+              "түүхий шохой (CaO)"
+            ],
+            "correct": "түүхий шохой (CaO)"
+          },
+          " гэнэ.<br>2) Түүн дээр ус хийхэд их дулаан ялгарч буцлах мэт урвалд орохыг шохой ",
+          {
+            "blankId": 1,
+            "options": [
+              "унтраах",
+              "хөлдөөх",
+              "нэрэх"
+            ],
+            "correct": "унтраах"
+          },
+          " гэх ба Ca(OH)₂ үүснэ."
+        ],
+        "explain": "CaCO₃ —(халаах)→ CaO + CO₂↑;  CaO + H₂O → Ca(OH)₂ + Q (шохой унтраах экзотерм урвал).",
+        "inlineTheory": {
+          "title": "Шохой шатаах ба унтраах",
+          "content": "• <b>Шохой шатаах:</b> CaCO₃ → CaO + CO₂↑ (эндотерм).<br>• <b>Шохой унтраах:</b> CaO + H₂O → Ca(OH)₂ (экзотерм)."
+        },
+        "remediation": [
+          {
+            "q": "CaO дээр ус хийхэд сав яагаад маш их халдаг вэ?",
+            "opts": [
+              "Шохой унтраах урвал нь хүчтэй экзотерм урвал тул",
+              "Ус хөлддөг тул"
+            ],
+            "correct": 0,
+            "explain": "ΔH < 0 дулаан ялгарна."
+          },
+          {
+            "q": "Хүнсний хуурай савлагаанд чийг татагчаар ямар кальцийн нэгдэл хийдэг вэ? («Do not eat» уут)",
+            "opts": [
+              "CaCO₃",
+              "CaO эсвэл CaCl₂"
+            ],
+            "correct": 1,
+            "explain": "CaO агаарын чийгийг шингээж Ca(OH)₂ болно."
+          },
+          {
+            "q": "Түүхий шохойн (CaO) өнгө ба төлөв ямар вэ?",
+            "opts": [
+              "Шар шингэн",
+              "Цагаан өнгийн хатуу бодис"
+            ],
+            "correct": 1,
+            "explain": "Ионы талст оксид."
+          },
+          {
+            "q": "Өндөгний хальс болон дун хясааны 95% нь ямар бодисоос тогтдог вэ?",
+            "opts": [
+              "CaCO₃",
+              "NaCl"
+            ],
+            "correct": 0,
+            "explain": "Биоген кальцийн карбонат."
+          }
+        ]
+      },
+      {
+        "id": "I_4",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "4. [10.5.2.1 • Сонгох] Шилний үйлдвэрлэлд элс (SiO₂) ба сода (Na₂CO₃)-аас гадна заавал шохойн чулуу (CaCO₃) нэмдгийн учир юу вэ?",
+        "options": [
+          "Шилийг хар өнгөтэй болгохын тулд",
+          "Шилийг шатамхай болгохын тулд",
+          "Сахрыг уусгахын тулд",
+          "Шил усанд уусахгүй, бат бөх байх кальцийн силикат (CaSiO₃) үүсгэхийн тулд"
+        ],
+        "correct": 3,
+        "explain": "Натрийн силикат (Na₂SiO₃) нь усанд уусдаг («шингэн шил»). Шохойн чулуу нэмснээр уусдаггүй Na₂O·CaO·6SiO₂ буюу энгийн цонхны шил гарган авдаг.",
+        "inlineTheory": {
+          "title": "Шилний 3 түүхий эд",
+          "content": "Элс (SiO₂) + Сода (Na₂CO₃) + <b>Шохойн чулуу (CaCO₃)</b> → Цонхны шил."
+        },
+        "remediation": [
+          {
+            "q": "Шил үйлдвэрлэлийн гол 3 түүхий эдийг нэрлэнэ үү.",
+            "opts": [
+              "NaCl, H₂O, S",
+              "SiO₂, Na₂CO₃, CaCO₃"
+            ],
+            "correct": 1,
+            "explain": "Элс, сода, шохойн чулуу."
+          },
+          {
+            "q": "Яагаад ганцхан Na₂CO₃ + SiO₂ хайлуулж цонхны шил хийж болдоггүй вэ?",
+            "opts": [
+              "Хар болдог тул",
+              "Үүсэх Na₂SiO₃ нь усанд уусаж урсдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Усанд тэсвэртэй болгоход CaCO₃ хэрэгтэй."
+          },
+          {
+            "q": "Домны зууханд CaCO₃ ямар зорилгоор ордог вэ?",
+            "opts": [
+              "Төмрийг будах",
+              "Элсний хольц SiO₂-ийг барьж шаарга (CaSiO₃) болгох"
+            ],
+            "correct": 1,
+            "explain": "Флюсийн үүрэг."
+          },
+          {
+            "q": "Агуйн доторх унжсан «сталактит» ба «сталагмит» чулуулаг юунаас үүсдэг вэ?",
+            "opts": [
+              "Давснаас",
+              "Ca(HCO₃)₂ уусмалаас CaCO₃ дахин тунадасжиж үүснэ"
+            ],
+            "correct": 1,
+            "explain": "Шохойн чулууны байгалийн эргэлт."
+          }
+        ]
+      },
+      {
+        "id": "I_5",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "5. [10.5.2.1 • Сонгох] Хүчиллэг борооны улмаас хүчилшсэн тариалангийн хөрс ба нуурын усыг саармагжуулахад яагаад NaOH биш **CaCO₃** (эсвэл Ca(OH)₂) ашигладаг вэ?",
+        "options": [
+          "NaOH нь усанд уусдаггүй тул",
+          "CaCO₃ нь хүчтэй хүчил тул",
+          "NaOH нь хүчилтэй урвалд ордоггүй тул",
+          "CaCO₃ нь усанд муу уусдаг тул илүүдэл нь хөрс/усыг хэт шүлтлэг (түлэмхий) болгохгүйгээр зөөлөн саармагжуулдаг бөгөөд хямд"
+        ],
+        "correct": 3,
+        "explain": "Хэрэв NaOH цацвал илүүдсэн үед pH 13–14 хүрч ургамал, загасыг үхүүлнэ. Харин CaCO₃ нь зөвхөн илүүдэл хүчилтэй урвалдаж саармагжуулаад зогсдог!",
+        "inlineTheory": {
+          "title": "Хөрс ба Нуурыг шохойжуулах",
+          "content": "<b>CaCO₃</b> = Хямд + Усанд уусахгүй тул илүүдлээрээ орчныг гэмтээхгүй!"
+        },
+        "remediation": [
+          {
+            "q": "CaCO₃ нь хүчиллэг хөрсний H⁺-тэй урвалдахад ямар хий ялгарах вэ?",
+            "opts": [
+              "H₂↑",
+              "CO₂↑"
+            ],
+            "correct": 1,
+            "explain": "CaCO₃ + 2H⁺ → Ca²⁺ + H₂O + CO₂↑."
+          },
+          {
+            "q": "Сүү, шүдний оонд ч гэсэн зөөлөн цэвэрлэгч (абразив) болгон ямар кальцийн нэгдэл хийдэг вэ?",
+            "opts": [
+              "CaO",
+              "Нарийн нунтаг CaCO₃"
+            ],
+            "correct": 1,
+            "explain": "Шүдний пааланг гэмтээхгүй цэвэрлэнэ."
+          },
+          {
+            "q": "Хэрэв амьсгалын зам ба арьс түлэгдэх эрсдэлтэй хүчтэй шүлт (NaOH) асгарвал хөрсөнд саармагжуулахад тохиромжтой юу?",
+            "opts": [
+              "Тийм",
+              "Үгүй, аюултай ба ургамал шатаана"
+            ],
+            "correct": 1,
+            "explain": "Зөөлөн суурилаг CaCO₃ ашиглана."
+          },
+          {
+            "q": "Хүчиллэг нуурыг шохойжуулсны дараа усны pH хэрхэн өөрчлөгдөх вэ?",
+            "opts": [
+              "pH 1 болно",
+              "pH 4–5-аас өсөж ~7 (саармаг) болно"
+            ],
+            "correct": 1,
+            "explain": "Хүчиллэг байдал буурна."
+          }
+        ]
+      },
+      {
+        "id": "I_6",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "6. [10.5.3.1 • Сонгох] Хүхэр (S) нь байгальд ямар ямар эх үүсвэрээр тархсан байдаг вэ?",
+        "options": [
+          "Байгальд огт байхгүй, зөвхөн лабораторид гаргана",
+          "Зөвхөн агаарын 78%-ийг эзэлнэ",
+          "Галт уулын орчимд дан хүхэр байдлаар, мөн сульфидын хүдэр (пирит FeS₂, PbS, ZnS), сульфатын эрдэс (гөлтгөнө CaSO₄·2H₂O), нефть ба нүүрсэнд агуулагдана",
+          "Зөвхөн далайн усны NaCl дотор байна"
+        ],
+        "correct": 2,
+        "explain": "Хүхэр нь галт уулын бүсэд дангаар (S₈), металлургийн хүдэрт сульфид (FeS₂, ZnS, CuFeS₂), мөн сульфат эрдэс ба шатах ашигт малтмалд элбэг тархсан.",
+        "inlineTheory": {
+          "title": "Хүхрийн байгалийн эх үүсвэр",
+          "content": "• <b>Дангаар:</b> Галт уулын орчим (S₈).<br>• <b>Сульфид:</b> FeS₂ (пирит), ZnS, PbS, CuFeS₂.<br>• <b>Сульфат:</b> CaSO₄·2H₂O (гипс).<br>• <b>Түлш:</b> Нефть, байгалийн хий (H₂S), нүүрс."
+        },
+        "remediation": [
+          {
+            "q": "Хүхрийн молекул нь ердийн нөхцөлд хэдэн атомаас тогтсон цагираг бүтэцтэй байдаг вэ?",
+            "opts": [
+              "S₈ (8 атомын титэм хэлбэрийн цагираг)",
+              "S₂"
+            ],
+            "correct": 0,
+            "explain": "Талст хүхэр S₈ молекултай."
+          },
+          {
+            "q": "Төмрийн пирит («тэнэгүүдийн алт») ямар химийн томьёотой вэ?",
+            "opts": [
+              "FeSO₄",
+              "FeS₂"
+            ],
+            "correct": 1,
+            "explain": "Төмрийн дисульфид FeS₂."
+          },
+          {
+            "q": "Байгалийн хий ба нефть цэвэршүүлэхэд ялгардаг H₂S хийнээс ямар ашигтай бодис гаргаж авдаг вэ?",
+            "opts": [
+              "Дан хүхэр (S)",
+              "Хлор"
+            ],
+            "correct": 0,
+            "explain": "Дэлхийн хүхрийн ихэнхийг нефть, хийн цэвэршүүлэлтээс авдаг."
+          },
+          {
+            "q": "Хүхэр нь амьд организмын уургийн (амин хүчил) бүрэлдэхүүнд ордог уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм (цистеин, метионин)"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс нүүрс, нефтьд хүхэр агуулагддаг."
+          }
+        ]
+      },
+      {
+        "id": "I_7",
+        "criterion": "10.5.3.1",
+        "type": "fill",
+        "text": "7. [10.5.3.1 • Нөхөх] Дан хүхрийн (S₈) физикийн шинж чанар ба гол хэрэглээг нөхнө үү.",
+        "segments": [
+          "1) Хүхэр нь ",
+          {
+            "blankId": 0,
+            "options": [
+              "улаан шингэн",
+              "шар өнгийн, хэврэг хатуу",
+              "мөнгөлөг уян хатан"
+            ],
+            "correct": "шар өнгийн, хэврэг хатуу"
+          },
+          " бодис бөгөөд усанд ",
+          {
+            "blankId": 1,
+            "options": [
+              "огт уусдаггүй",
+              "маш сайн уусдаг",
+              "дэлбэрч уусдаг"
+            ],
+            "correct": "огт уусдаггүй"
+          },
+          " (цахилгаан ба дулаан дамжуулахгүй).<br>2) Хүхрийн хамгийн том хэрэглээ нь ",
+          {
+            "blankId": 2,
+            "options": [
+              "хөнгөнцагаан хайлуулах",
+              "хүхрийн хүчил (H₂SO₄) үйлдвэрлэл ба резин вулканжуулах",
+              "уух ус ариутгах"
+            ],
+            "correct": "хүхрийн хүчил (H₂SO₄) үйлдвэрлэл ба резин вулканжуулах"
+          },
+          " юм."
+        ],
+        "explain": "Туйлгүй S₈ молекулт тортой тул шар, хэврэг, усанд уусдаггүй, тусгаарлагч. Резинийг уян бат бөх болгох («вулканжуулах» — дугуй хийх) болон H₂SO₄ үйлдвэрлэлд хэрэглэнэ.",
+        "inlineTheory": {
+          "title": "Хүхрийн физик шинж ба Хэрэглээ",
+          "content": "• <b>Шинж:</b> Шар, хэврэг, T_х ≈ 115 °C, усанд уусахгүй (усан дээр хөвж ч чадна), тусгаарлагч.<br>• <b>Хэрэглээ:</b> H₂SO₄, дугуйн резин, шүдэнз, дарь, хөдөө аж ахуйн мөөгөнцөрийн эсрэг."
+        },
+        "remediation": [
+          {
+            "q": "Хүхэр нь S₈ туйлгүй молекул учраас ямар төрлийн уусгагчид сайн уусах вэ?",
+            "opts": [
+              "Туйлгүй уусгагч (CS₂ — нүүрстөрөгчийн дисульфид)",
+              "Хүйтэн ус"
+            ],
+            "correct": 0,
+            "explain": "Ижил нь ижлээ уусгана."
+          },
+          {
+            "q": "Автомашины дугуй хийхэд зөөлөн каучукийг хатуу уян резин болгоход ямар элементтэй халаадаг вэ?",
+            "opts": [
+              "Азот",
+              "Хүхэр (вулканжуулалт)"
+            ],
+            "correct": 1,
+            "explain": "Хүхэр полимер гинжүүдийг гүүрлэж холбоно."
+          },
+          {
+            "q": "Хүхэр шатахад ямар өнгийн дөл гарах вэ?",
+            "opts": [
+              "Ногоон дөл",
+              "Цэнхэр дөлөөр шатаж, хурц үнэртэй SO₂ хий үүсгэнэ"
+            ],
+            "correct": 1,
+            "explain": "S + O₂ → SO₂."
+          },
+          {
+            "q": "Шүдэнзний толгой ба дарины найрлагад хүхэр ордог уу?",
+            "opts": [
+              "Тийм, амархан гал авдаг тул",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Хүхрийн уламжлалт хэрэглээ."
+          }
+        ]
+      },
+      {
+        "id": "I_8",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "8. [10.5.3.1 • Сонгох] Хүхрийн хүчил (H₂SO₄) нь дэлхийн химийн үйлдвэрийн хамгийн чухал бүтээгдэхүүн («химийн үйлдвэрийн талх»). Гол хэрэглээнүүдэд АЛЬ нь орох вэ?",
+        "options": [
+          "Цэвэр алт орлуулагч",
+          "Хүнсний ундаа амтлагч",
+          "Барилгын тоосго",
+          "Эрдэс бордоо (суперфосфат, аммонийн сульфат), будаг, угаалгын нунтаг, автомашины аккумлятор, металл цэвэрлэх"
+        ],
+        "correct": 3,
+        "explain": "Дэлхийд жилд 250+ сая тонн H₂SO₄ үйлдвэрлэдгийн >50% нь фосфорын болон азотын эрдэс бордоо үйлдвэрлэхэд зарцуулагддаг.",
+        "inlineTheory": {
+          "title": "H₂SO₄-ийн гол хэрэглээ",
+          "content": "1) Бордоо (>50%) • 2) Химийн синтез (будаг, хуванцар, эм) • 3) Аккумлятор • 4) Нефть ба металл цэвэрлэгээ."
+        },
+        "remediation": [
+          {
+            "q": "Автомашины хар тугалганы аккумлятор доторх электролит юу вэ?",
+            "opts": [
+              "~30–35%-ийн H₂SO₄ уусмал",
+              "HCl уусмал"
+            ],
+            "correct": 0,
+            "explain": "Хүхрийн хүчлийн уусмал."
+          },
+          {
+            "q": "Концентрацитай H₂SO₄ нь ямар шинжээрээ хий хатаагч болдог вэ?",
+            "opts": [
+              "Усыг маш хүчтэй татаж шингээдэг (гигроскопик) тул",
+              "Ус ялгаруулдаг тул"
+            ],
+            "correct": 0,
+            "explain": "H₂, Cl₂, CO₂ зэрэг хийг хатаахад ашиглана."
+          },
+          {
+            "q": "Хүхрийн хүчилтэй аммиак (NH₃) урвалд орвол ямар чухал азотын бордоо үүсэх вэ?",
+            "opts": [
+              "(NH₄)₂SO₄ (аммонийн сульфат)",
+              "NH₄Cl"
+            ],
+            "correct": 0,
+            "explain": "2NH₃ + H₂SO₄ → (NH₄)₂SO₄."
+          },
+          {
+            "q": "H₂SO₄-ийн уусмалд метилоранж индикатор дусаавал ямар өнгөтэй болох вэ?",
+            "opts": [
+              "Шар",
+              "Улаан/ягаан"
+            ],
+            "correct": 1,
+            "explain": "Хүчтэй хүчилд улаан."
+          }
+        ]
+      },
+      {
+        "id": "I_9",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "9. [10.5.3.2 • Сонгох] Хүхрийн хүчлийг үйлдвэрт гарган авах «Контактын арга»-ын 4 үе шатын урвалын тэгшитгэлүүдээс АЛЬ нь 2-р шат (катализаторын эргэх урвал) вэ?",
+        "options": [
+          "SO₃ + H₂SO₄ → H₂S₂O₇ (олеум)",
+          "2SO₂(хий) + O₂(хий) ⇌ 2SO₃(хий)   (V₂O₅ катализатор, 450 °C)",
+          "H₂S₂O₇ + H₂O → 2H₂SO₄",
+          "S(ш) + O₂(хий) → SO₂(хий)"
+        ],
+        "correct": 1,
+        "explain": "Контактын арга гэж нэрлэсний учир нь 2-р шатанд хий (SO₂ + O₂) нь хатуу катализатор (V₂O₅)-ын гадаргуутай «контактлаж» (хүрэлцэж) SO₃ үүсгэдэг!",
+        "inlineTheory": {
+          "title": "Контактын аргын 4 урвал",
+          "content": "1) <b>S + O₂ → SO₂</b> (эсвэл 4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂)<br>2) <b>2SO₂ + O₂ ⇌ 2SO₃</b> (V₂O₅)<br>3) <b>SO₃ + H₂SO₄ → H₂S₂O₇</b><br>4) <b>H₂S₂O₇ + H₂O → 2H₂SO₄</b>"
+        },
+        "remediation": [
+          {
+            "q": "Хүхрийн хүчил үйлдвэрлэлийг яагаад «Контактын арга» гэж нэрлэсэн бэ?",
+            "opts": [
+              "SO₂ ба O₂ хий нь хатуу V₂O₅ катализатортой хүрэлцэн (контактлан) урвалд ордог тул",
+              "Цахилгаан залгуур ашигладаг тул"
+            ],
+            "correct": 0,
+            "explain": "Гетероген катализын контакт."
+          },
+          {
+            "q": "Контактын аргад ямар катализатор ашигладаг вэ?",
+            "opts": [
+              "Ванадийн (V) оксид (V₂O₅)",
+              "Төмөр (Fe)"
+            ],
+            "correct": 0,
+            "explain": "V₂O₅ (хуучин үед Pt ашигладаг байсан)."
+          },
+          {
+            "q": "1-р шатанд хүхрийн оронд пирит (FeS₂) шатаахад SO₂-аас гадна ямар хатуу бүтээгдэхүүн гарах вэ?",
+            "opts": [
+              "FeCl₃",
+              "Fe₂O₃ (төмөр(III) оксид)"
+            ],
+            "correct": 1,
+            "explain": "4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂."
+          },
+          {
+            "q": "H₂S₂O₇ бодисыг юу гэж нэрлэдэг вэ?",
+            "opts": [
+              "Олеум (пирохүхрийн хүчил)",
+              "Хүхэрлэг хүчил"
+            ],
+            "correct": 0,
+            "explain": "SO₃ ууссан 100% H₂SO₄."
+          }
+        ]
+      },
+      {
+        "id": "I_10",
+        "criterion": "10.5.3.2",
+        "type": "fill",
+        "text": "10. [10.5.3.2 • Нөхөх] Контактын аргын 4 үе шатын тэгшитгэлүүдийг нөхөж тэнцүүлнэ үү.",
+        "segments": [
+          "1) Шат 1: 4FeS₂ + 11O₂ → 2Fe₂O₃ + ",
+          {
+            "blankId": 0,
+            "options": [
+              "4SO₂",
+              "8SO₃",
+              "8SO₂"
+            ],
+            "correct": "8SO₂"
+          },
+          "<br>2) Шат 2: 2SO₂ + O₂ ⇌ ",
+          {
+            "blankId": 1,
+            "options": [
+              "2H₂SO₄",
+              "2SO₃",
+              "SO₃"
+            ],
+            "correct": "2SO₃"
+          },
+          "<br>3) Шат 3–4: SO₃ + H₂SO₄ → H₂S₂O₇;  H₂S₂O₇ + H₂O → ",
+          {
+            "blankId": 2,
+            "options": [
+              "H₂SO₃",
+              "SO₂ + H₂O",
+              "2H₂SO₄"
+            ],
+            "correct": "2H₂SO₄"
+          },
+          "."
+        ],
+        "explain": "4FeS₂ нь 8 S атомтай тул 8SO₂ үүснэ. 2SO₂ + O₂ ⇌ 2SO₃. Олеум (H₂S₂O₇) устай 2H₂SO₄ болно.",
+        "inlineTheory": {
+          "title": "Атомын баланс",
+          "content": "1 моль FeS₂ → 2 моль SO₂ → 2 моль SO₃ → <b>2 моль H₂SO₄</b>!"
+        },
+        "remediation": [
+          {
+            "q": "1 моль пирит (FeS₂)-ээс онолын хувьд хэдэн моль H₂SO₄ гарган авах боломжтой вэ?",
+            "opts": [
+              "1 моль",
+              "2 моль H₂SO₄ (FeS₂ дотор 2 S байгаа тул)"
+            ],
+            "correct": 1,
+            "explain": "Хүхрийн атомын тоо хадгалагдана."
+          },
+          {
+            "q": "1 моль цэвэр хүхэр (S)-ээс хэдэн моль H₂SO₄ гарган авах вэ?",
+            "opts": [
+              "2 моль",
+              "1 моль H₂SO₄"
+            ],
+            "correct": 1,
+            "explain": "1 S → 1 SO₂ → 1 SO₃ → 1 H₂SO₄."
+          },
+          {
+            "q": "2SO₂ + O₂ ⇌ 2SO₃ урвал эргэх урвал мөн үү?",
+            "opts": [
+              "Үгүй, бүрэн явагдана",
+              "Тийм, тэнцвэрт ордог эргэх урвал"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс Ле-Шательегийн зарчим ашиглана."
+          },
+          {
+            "q": "H₂S₂O₇ + H₂O → 2H₂SO₄ урвал нь ОВР мөн үү?",
+            "opts": [
+              "Үгүй (хүхрийн ИХ бүгд +6 хэвээр)",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Зөвхөн 1 ба 2-р шат ОВР."
+          }
+        ]
+      },
+      {
+        "id": "I_11",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "11. [10.5.3.1 • Сонгох] Дан хүхэр (S₈) агаарт хөх-цэнхэр дөлөөр шатахад ямар хий үүсэх бөгөөд тэр хий ямар онцлог шинжтэй вэ?",
+        "options": [
+          "Хүхэрт устөрөгч (H₂S) — өндөгний үнэртэй",
+          "Хүхрийн (VI) оксид (SO₃) шууд үүснэ",
+          "Азотын оксид (NO₂)",
+          "Хүхрийн (IV) оксид (SO₂) — өнгөгүй, ханиалгуулдаг хурц үнэртэй, хортой хүчлийн оксид"
+        ],
+        "correct": 3,
+        "explain": "S + O₂ → SO₂. Хүхрийг зүгээр шатаахад SO₃ биш зөвхөн SO₂ үүсдэг (SO₃ авахын тулд катализатор V₂O₅ хэрэгтэй!).",
+        "inlineTheory": {
+          "title": "Хүхэр шатах урвал",
+          "content": "<b>S + O₂ → SO₂</b> (хүчлийн оксид, усанд уусаж H₂SO₃ үүсгэнэ)."
+        },
+        "remediation": [
+          {
+            "q": "Хүхрийг цэвэр хүчилтөрөгчид шатаасан ч яагаад SO₃ биш SO₂ голлон үүсдэг вэ?",
+            "opts": [
+              "SO₃ оршдоггүй тул",
+              "SO₂ → SO₃ урвал идэвхжлийн энерги өндөр тул катализатор (V₂O₅) шаарддаг"
+            ],
+            "correct": 1,
+            "explain": "Контактын шат заавал хэрэгтэй."
+          },
+          {
+            "q": "SO₂ хий нь хүчлийн оксид учраас шүлттэй (NaOH) урвалдах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм (SO₂ + 2NaOH → Na₂SO₃ + H₂O)"
+            ],
+            "correct": 1,
+            "explain": "Яндангаас SO₂ барихад ашиглана."
+          },
+          {
+            "q": "SO₂ хий устай урвалд орвол ямар сул хүчил үүсгэх вэ?",
+            "opts": [
+              "Хүхэрлэг хүчил (H₂SO₃)",
+              "Хүхрийн хүчил (H₂SO₄)"
+            ],
+            "correct": 0,
+            "explain": "SO₂ + H₂O ⇌ H₂SO₃ (хүчиллэг борооны шалтгаан!)."
+          },
+          {
+            "q": "SO₂ доторх хүхрийн исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "+6",
+              "+4"
+            ],
+            "correct": 1,
+            "explain": "x + 2(-2) = 0 ⇒ +4."
+          }
+        ]
+      },
+      {
+        "id": "I_12",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "12. [10.5.3.2 • Сонгох] Контактын аргад SO₂-ыг исэлдүүлж SO₃ болгоход ямар катализатор ба температур ашигладаг вэ?",
+        "options": [
+          "Катализатор хэрэггүй",
+          "Ванадийн (V) оксид (V₂O₅), ~450 °C",
+          "Төмөр (Fe), 1000 °C",
+          "Никель (Ni), 20 °C"
+        ],
+        "correct": 1,
+        "explain": "Контактын аргын сонгодог нөхцөл: V₂O₅ катализатор, ~450 °C, 1–2 атм даралт.",
+        "inlineTheory": {
+          "title": "Контактын зохистой нөхцөл",
+          "content": "• Катализатор: <b>V₂O₅</b><br>• Температур: <b>450 °C</b><br>• Даралт: <b>1–2 атм</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв температур 200 °C байвал V₂O₅ катализатор ажиллах уу?",
+            "opts": [
+              "Үгүй, урвалын хурд хэт удаан байна (~450 °C-д идэвхжинэ)",
+              "Маш хурдан явна"
+            ],
+            "correct": 0,
+            "explain": "V₂O₅-д ~450 °C дулаан хэрэгтэй."
+          },
+          {
+            "q": "Хэрэв температур 800 °C хүрвэл юу болох вэ?",
+            "opts": [
+              "Экзотерм урвал тул тэнцвэр зүүн тийш (SO₂ + O₂ руу) буцаж SO₃-ийн гарц унана",
+              "100% SO₃ болно"
+            ],
+            "correct": 0,
+            "explain": "Ле-Шательегийн зарчим."
+          },
+          {
+            "q": "V₂O₅ катализаторын үүрэг юу вэ?",
+            "opts": [
+              "Идэвхжлийн энергийг бууруулж тэнцвэрт хүрэх хурдыг түргэсгэнэ (гарцыг өөрчлөхгүй)",
+              "Урвалыг зогсооно"
+            ],
+            "correct": 0,
+            "explain": "Шулуун ба буцах хурдыг ижил өсгөнө."
+          },
+          {
+            "q": "Аммиак нийлэгжүүлэх Габерын аргад ямар катализатор ордог вэ? (Андуурч болохгүй!)",
+            "opts": [
+              "Төмөр (Fe)",
+              "V₂O₅"
+            ],
+            "correct": 0,
+            "explain": "NH₃-т Fe; H₂SO₄-т V₂O₅!"
+          }
+        ]
+      },
+      {
+        "id": "I_13",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "13. [10.5.2.1 • Сонгох] Кальцийн нэгдлийн хувирлын гинжийг гүйцээнэ үү: `CaCO₃ —(1)→ CaO —(2)→ Ca(OH)₂ —(3)→ CaCO₃`. (1), (2), (3)-т ямар нөхцөл ба бодис орох вэ?",
+        "options": [
+          "(1) Хөргөх;  (2) + CO₂;  (3) + H₂O",
+          "(1) + H₂O;  (2) Халаах;  (3) + HCl",
+          "(1) + O₂;  (2) + H₂;  (3) + NaCl",
+          "(1) Халаах (900 °C);  (2) + H₂O;  (3) + CO₂"
+        ],
+        "correct": 3,
+        "explain": "Шохой чулууны сонгодог эргэлт: Халаах → Ус нэмэх → CO₂ шингээх.",
+        "inlineTheory": {
+          "title": "Шохой чулууны гурвалжин",
+          "content": "CaCO₃ —(Δ)→ CaO —(+H₂O)→ Ca(OH)₂ —(+CO₂)→ CaCO₃."
+        },
+        "remediation": [
+          {
+            "q": "Энэ 3 урвалаас аль нь задралын урвал вэ?",
+            "opts": [
+              "(1) CaCO₃ → CaO + CO₂",
+              "(2) CaO + H₂O → Ca(OH)₂"
+            ],
+            "correct": 0,
+            "explain": "1 бодис 2 бодис болсон."
+          },
+          {
+            "q": "(2) CaO + H₂O → Ca(OH)₂ нь ямар төрлийн урвал вэ?",
+            "opts": [
+              "Задрах урвал",
+              "Нэгдэх урвал"
+            ],
+            "correct": 1,
+            "explain": "2 бодис 1 бодис болсон."
+          },
+          {
+            "q": "Ханын шохойн шавардлага хэдэн хоногийн дараа яагаад чулуу шиг хатуу болдог вэ?",
+            "opts": [
+              "Ca(OH)₂ агаарын CO₂-той нэгдэж хатуу CaCO₃ болдог тул",
+              "Хүйтэрсэн тул"
+            ],
+            "correct": 0,
+            "explain": "(3) дугаар шатны урвал."
+          },
+          {
+            "q": "Шохой унтраахад үүсэх Ca(OH)₂-ийн суспензийг юу гэдэг вэ?",
+            "opts": [
+              "Шохойн сүү",
+              "Шохойн чулуу"
+            ],
+            "correct": 0,
+            "explain": "Өтгөн цагаан суспенз."
+          }
+        ]
+      },
+      {
+        "id": "I_14",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "14. [10.5.3.1 • Сонгох] Аюулгүй ажиллагааны АЛТАН ДҮРЭМ: Концентрацитай хүхрийн хүчлийг (H₂SO₄, ρ = 1.84 г/см³) усаар шингэлэхдээ яагаад ЗААВАЛ **ХҮЧЛИЙГ УС РУУ** аажим гоожуулж хутгадаг вэ?",
+        "options": [
+          "Хүчил нь уснаас хөнгөн тул дээр нь хөвдөг",
+          "Хүчил устай урвалд ордоггүй тул",
+          "Усыг хүчил рүү хийвэл их дулаан ялгарч хөнгөн ус агшин зуур буцалж хүчилтэй хамт цацагдах аюултай тул",
+          "Өнгийг нь цэнхэр болгохын тулд"
+        ],
+        "correct": 2,
+        "explain": "Хүхрийн хүчил нь уснаас хүнд (1.84 > 1.0) бөгөөд гидратацид орохдоо асар их дулаан ялгаруулдаг! Усыг дээрээс нь хийвэл гадаргуу дээр буцалж нүүр рүү цацна; хүчлийг ус руу хийвэл ёроол руу живж их ус дулааныг жигд шингээнэ.",
+        "inlineTheory": {
+          "title": "Хүчил шингэлэх дүрэм",
+          "content": "<b>Хүчил → Ус руу!</b> (Хэзээ ч ус → хүчил рүү хийж болохгүй!)"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв арьсан дээр санамсаргүй H₂SO₄ дусвал хамгийн эхэнд яах ёстой вэ?",
+            "opts": [
+              "Их хэмжээний урсгал хүйтэн усаар угаагаад, дараа нь сул NaHCO₃ (хүнсний сода)-аар саармагжуулах",
+              "Хатуу NaOH тавих"
+            ],
+            "correct": 0,
+            "explain": "Эхлээд их усаар зайлна."
+          },
+          {
+            "q": "98% H₂SO₄ нь уснаас хүнд үү, хөнгөн үү?",
+            "opts": [
+              "Хөнгөн",
+              "1.84 дахин хүнд (1.84 г/см³)"
+            ],
+            "correct": 1,
+            "explain": "Маш хүнд, тослог шингэн."
+          },
+          {
+            "q": "Хүчлийг ус руу хийх үед шилэн аяга халдаг уу, хөрдөг үү?",
+            "opts": [
+              "Хөлдөнө",
+              "Маш их хална (экзотерм уусах процесс)"
+            ],
+            "correct": 1,
+            "explain": "Гидрат үүсгэж дулаан ялгаруулна."
+          },
+          {
+            "q": "Шингэрүүлэлтийн үед ямар хамгаалалтын хэрэгсэл өмсөх ёстой вэ?",
+            "opts": [
+              "Хамгаалалтын шил, бээлий, халад",
+              "Зөвхөн малгай"
+            ],
+            "correct": 0,
+            "explain": "Нүд хамгаалах нэн чухал."
+          }
+        ]
+      },
+      {
+        "id": "I_15",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "15. [10.5.3.2 • Сонгох] Хүхрийн хүчлийн үйлдвэрлэлд түүхий эд болгон ямар бодисуудыг ашигладаг вэ?",
+        "options": [
+          "Зөвхөн азот ба устөрөгч",
+          "Шохойн чулуу ба давс",
+          "Зэс ба алт",
+          "Хүхэр (S) эсвэл Пирит (FeS₂), Агаар (O₂), Ус (H₂O)"
+        ],
+        "correct": 3,
+        "explain": "Хүхрийн хүчлийн түүхий эд: Хүхэр (эсвэл FeS₂/сульфидын хүдрийн хаягдал хий) + Агаарын хүчилтөрөгч + Ус.",
+        "inlineTheory": {
+          "title": "Түүхий эдүүд",
+          "content": "S (эсвэл FeS₂) + O₂ (агаар) + H₂O."
+        },
+        "remediation": [
+          {
+            "q": "Монголд эсвэл дэлхийд зэсийн үйлдвэр (CuFeS₂ хайлуулах)-ийн хаягдал SO₂ хийг яагаад хүхрийн хүчлийн үйлдвэрт өгдөг вэ?",
+            "opts": [
+              "Устгахын тулд",
+              "Хүчиллэг борооноос сэргийлж, хаягдлаас ашигтай H₂SO₄ гарган авах"
+            ],
+            "correct": 1,
+            "explain": "Экологи ба эдийн засгийн давхар ашиг."
+          },
+          {
+            "q": "Контактын аргаар гарсан хүхрийн хүчил ихэвчлэн хэдэн хувийн концентрацитай байдаг вэ?",
+            "opts": [
+              "5%",
+              "98% H₂SO₄"
+            ],
+            "correct": 1,
+            "explain": "Өтгөрүүлсэн 98% хүчил."
+          },
+          {
+            "q": "Пирит (FeS₂)-ийг шатаахаас өмнө яагаад нарийн нунтагладаг вэ?",
+            "opts": [
+              "Өнгийг өөрчлөх",
+              "Урвалын гадаргуугийн талбайг ихэсгэж хурдан бүрэн шатаах"
+            ],
+            "correct": 1,
+            "explain": "«Буцлах давхаргын зуух»-нд нунтгаар шатаана."
+          },
+          {
+            "q": "H₂SO₄-ийн молийн масс хэд вэ? (H=1, S=32, O=16)",
+            "opts": [
+              "98 г/моль",
+              "64 г/моль"
+            ],
+            "correct": 0,
+            "explain": "2 + 32 + 64 = 98."
+          }
+        ]
+      }
+    ]
+  },
+  "II": {
+    "shortTitle": "Бүдүүвч, SO₂ шинж & Үйлдвэрийн шат",
+    "title": "II түвшин: Шохойн чулууны эргэлт, SO₂-ийн шинж ба Контактын үйлдвэрийн бүдүүвч",
+    "criteria": "Шалгуур (10.5.2.1-II, 10.5.3.1-II, 10.5.3.2-II): Шохойн чулууны эргэлтийн бүдүүвч/тэгшитгэл; SO₂-ийн физик шинж, хэрэглээ; контактын үйлдвэрлэлийн бүдүүвчийн үе шат тайлбарлах.",
+    "questions": [
+      {
+        "id": "II_1",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "1. [10.5.2.1 • Сонгох] Байгаль дээрх шохойн чулууны эргэлтийн бүдүүвчид (хур тунадас + агаарын CO₂-той урвалдах) хатуу шохойн чулуу яагаад аажмаар уусаж агуй үүсгэдэг вэ?",
+        "options": [
+          "CaCO₃ цэвэр усанд давс шиг шууд уусдаг тул",
+          "Шохойн чулуу 25 °C-д хайлдаг тул",
+          "Борооны ус хүхрийн хүчил биш шүлт агуулдаг тул",
+          "CO₂ ууссан борооны ус нь CaCO₃-тай урвалдаж усанд УУСДАГ кальцийн гидрокарбонат (Ca(HCO₃)₂) үүсгэдэг тул"
+        ],
+        "correct": 3,
+        "explain": "CaCO₃(хат) + H₂O + CO₂(уус) ⇌ Ca(HCO₃)₂(уус). Энэ урвал усны түр хатуулгийг бий болгож, шохойн чулуун агуйг (карст) үүсгэдэг. Халаахад эсрэгээр буцаж CaCO₃ тунана (данхны өнгөр!).",
+        "inlineTheory": {
+          "title": "Карст ба Усны хатуулаг",
+          "content": "• <b>Хүйтэн CO₂-той ус:</b> CaCO₃ + H₂O + CO₂ → <b>Ca(HCO₃)₂</b> (уусна).<br>• <b>Буцалгахад:</b> Ca(HCO₃)₂ → <b>CaCO₃↓</b> + H₂O + CO₂↑ (данханд өнгөр!)."
+        },
+        "remediation": [
+          {
+            "q": "Цайны данхны дотор хананд тогтдог цагаан хатуу өнгөр голчлон ямар бодис вэ?",
+            "opts": [
+              "NaCl",
+              "CaCO₃ (ба MgCO₃)"
+            ],
+            "correct": 1,
+            "explain": "Ус буцалгахад Ca(HCO₃)₂ задарч CaCO₃ тунана."
+          },
+          {
+            "q": "Данхны CaCO₃ өнгөрийг гэрийн нөхцөлд ямар хүчлээр (цуу/лимоны хүчил) амархан цэвэрлэдэг вэ?",
+            "opts": [
+              "Цууны хүчил (CH₃COOH) эсвэл лимоны хүчил (CO₂ гарч уусна)",
+              "Сода"
+            ],
+            "correct": 0,
+            "explain": "Карбонат хүчилд хөөсөрч уусна."
+          },
+          {
+            "q": "Агуйн таазнаас дуссан уснаас CO₂ дэгдэхэд буцаад ямар эрдэс ургадаг вэ?",
+            "opts": [
+              "CaCO₃ (сталактит)",
+              "CaO"
+            ],
+            "correct": 0,
+            "explain": "Тэнцвэр зүүн тийш шилжинэ."
+          },
+          {
+            "q": "Ca(HCO₃)₂-ийг нэрлэнэ үү.",
+            "opts": [
+              "Кальцийн гидрокарбонат",
+              "Кальцийн карбид"
+            ],
+            "correct": 0,
+            "explain": "Хүчиллэг давс."
+          }
+        ]
+      },
+      {
+        "id": "II_2",
+        "criterion": "10.5.2.1",
+        "type": "fill",
+        "text": "2. [10.5.2.1 • Нөхөх] Шохойн чулууны эргэлтийн 4 урвалын тэгшитгэлийг гүйцээнэ үү.",
+        "segments": [
+          "1) CaCO₃(хат) —(Δ)→ CaO + ",
+          {
+            "blankId": 0,
+            "options": [
+              "O₂↑",
+              "CO₂↑",
+              "H₂O"
+            ],
+            "correct": "CO₂↑"
+          },
+          "<br>2) CaO(хат) + H₂O(ш) → ",
+          {
+            "blankId": 1,
+            "options": [
+              "Ca(OH)₂",
+              "CaCO₃",
+              "CaH₂"
+            ],
+            "correct": "Ca(OH)₂"
+          },
+          "<br>3) Ca(OH)₂(уус) + CO₂(хий) → ",
+          {
+            "blankId": 2,
+            "options": [
+              "Ca(HCO₃)₂",
+              "CaCO₃↓ + H₂O",
+              "CaO + H₂"
+            ],
+            "correct": "CaCO₃↓ + H₂O"
+          },
+          "."
+        ],
+        "explain": "Энэ 3 урвал нь кальцийн карбонатаас эхлээд буцаад кальцийн карбонат болж хаагддаг битүү эргэлт юм.",
+        "inlineTheory": {
+          "title": "Эргэлтийн 3 шат",
+          "content": "CaCO₃ → CaO + CO₂ → Ca(OH)₂ → CaCO₃↓."
+        },
+        "remediation": [
+          {
+            "q": "1 моль CaCO₃-ыг бүрэн шатаахад ХН-д хэдэн литр CO₂ ялгарах вэ?",
+            "opts": [
+              "22.4 л (1 моль)",
+              "44.8 л"
+            ],
+            "correct": 0,
+            "explain": "1:1 харьцаатай."
+          },
+          {
+            "q": "Шохой шатаах урвал нь экзотерм үү, эндотерм үү?",
+            "opts": [
+              "Экзотерм",
+              "Эндотерм (тасралтгүй 900 °C халаах шаардлагатай)"
+            ],
+            "correct": 1,
+            "explain": "ΔH > 0."
+          },
+          {
+            "q": "Хэрэв Ca(OH)₂ + Na₂CO₃ урвалд орвол ямар 2 бодис үүсэх вэ?",
+            "opts": [
+              "CaCO₃↓ + 2NaOH (сод-шохойн аргаар шүлт авах)",
+              "Na₂O + Ca"
+            ],
+            "correct": 0,
+            "explain": "Үйлдвэрлэлийн NaOH гаргах эртний арга."
+          },
+          {
+            "q": "CaO нь ямар ангиллын оксид вэ?",
+            "opts": [
+              "Суурийн оксид",
+              "Хүчлийн оксид"
+            ],
+            "correct": 0,
+            "explain": "Устай суурь үүсгэнэ."
+          }
+        ]
+      },
+      {
+        "id": "II_3",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "3. [10.5.2.1 • Сонгох] Үйлдвэрт цахилгаан станцын нүүрс шатаах яндангаас гардаг хүчиллэг бороо үүсгэгч **SO₂** хийг агаарт цацахгүйн тулд «Нойтон шохойн чулууны шүүлтүүр» (FGD) ашигладаг. Энд явагдах урвал аль нь вэ?",
+        "options": [
+          "CaCO₃ + SO₂ → CaSO₃ + CO₂↑ (цааш агаарт исэлдэж гипс CaSO₄·2H₂O болно)",
+          "Урвал явагдахгүй",
+          "CaCO₃ + SO₂ → CaS + O₂",
+          "CaCO₃ + SO₂ → Ca + S + CO₂"
+        ],
+        "correct": 0,
+        "explain": "Суурилаг шинжтэй CaCO₃ (эсвэл CaO) нь хүчлийн оксид SO₂-ыг барьж CaSO₃, улмаар барилгын түүхий эд гипс (CaSO₄) болгон хувиргадаг!",
+        "inlineTheory": {
+          "title": "Яндангийн хий цэвэрлэх (FGD)",
+          "content": "CaCO₃ + SO₂ + ½O₂ + 2H₂O → <b>CaSO₄·2H₂O (гипс)</b> + CO₂!"
+        },
+        "remediation": [
+          {
+            "q": "Энэ аргын үр дүнд бий болсон CaSO₄·2H₂O-ыг хаана ашиглах вэ?",
+            "opts": [
+              "Хог дээр хаяна",
+              "Барилгын гипсокартон хавтан, цементэд нэмэлт болгон ашиглана"
+            ],
+            "correct": 1,
+            "explain": "Ашигтай бүтээгдэхүүн болгоно."
+          },
+          {
+            "q": "Яндангийн хий цэвэрлэхэд CaCO₃-ын оронд Ca(OH)₂ шохойн сүү шүршиж болох уу?",
+            "opts": [
+              "Тийм, бүр хурдан урвалдана (Ca(OH)₂ + SO₂ → CaSO₃ + H₂O)",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Шүлт + хүчлийн оксид."
+          },
+          {
+            "q": "Хэрэв SO₂-ыг барихгүй агаарт гаргавал ямар аюултай вэ?",
+            "opts": [
+              "Озоны давхарга зузаарна",
+              "Хүчиллэг бороо орж ой мод, нуур, барилгыг сүйтгэнэ"
+            ],
+            "correct": 1,
+            "explain": "SO₂ + H₂O → H₂SO₃."
+          },
+          {
+            "q": "Хүчиллэг бороо гантиг (CaCO₃) хөшөөг яагаад идэж гэмтээдэг вэ?",
+            "opts": [
+              "Хөшөө хайлдаг тул",
+              "CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂↑ урвалаар чулуу уусдаг тул"
+            ],
+            "correct": 1,
+            "explain": "Карбонат хүчилд уусна."
+          }
+        ]
+      },
+      {
+        "id": "II_4",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "4. [10.5.3.1 • Сонгох] Хүхрийн диоксид (SO₂)-ын физикийн шинж чанарын зөв тодорхойлолт аль нь вэ?",
+        "options": [
+          "Өрөөний температурт хатуу талст",
+          "Шар өнгөтэй, үнэргүй, усанд огт уусдаггүй хий",
+          "Агаараас хөнгөн, амтлаг үнэртэй хий",
+          "Өнгөгүй, амьсгал боогдуулам хурц үнэртэй, агаараас ~2.2 дахин хүнд (M=64), усанд сайн уусдаг, даралтаар амархан шингэрдэг (-10 °C буцлах цэгтэй) хий"
+        ],
+        "correct": 3,
+        "explain": "SO₂ (M = 32 + 32 = 64 г/моль) нь агаараас (29 г/моль) 2.2 дахин хүнд, өнгөгүй, хурц үнэртэй, усанд сайн уусдаг (-10 °C-д шингэрдэг) хий юм.",
+        "inlineTheory": {
+          "title": "SO₂-ын физик шинж",
+          "content": "• Өнгө: Өнгөгүй • Үнэр: Хурц (шатсан шүдэнз шиг)<br>• Нягт: 64/29 = 2.2 (агаараас хүнд)<br>• Усанд: Сайн уусна (H₂SO₃)."
+        },
+        "remediation": [
+          {
+            "q": "Лабораторид SO₂ хийг цуглуулахдаа яагаад усан доогуур биш агаарыг түрж цуглуулдаг вэ?",
+            "opts": [
+              "Уснаас хөнгөн тул",
+              "SO₂ нь усанд сайн уусдаг бөгөөд агаараас 2.2 дахин хүнд тул"
+            ],
+            "correct": 1,
+            "explain": "Амсар нь дээш харсан саванд цуглуулна."
+          },
+          {
+            "q": "Яагаад SO₂-ыг -10 °C хүртэл хөргөх эсвэл бага даралтаар шингэрүүлж ган баллонд хадгалахад хялбар байдаг вэ?",
+            "opts": [
+              "Молекулын масс их (64), туйлт молекул тул буцлах цэг нь -10 °C (хялбар шингэрнэ)",
+              "Огт шингэрэхгүй"
+            ],
+            "correct": 0,
+            "explain": "Туйлт булан хэлбэртэй молекул."
+          },
+          {
+            "q": "Шинэ шүдэнз зурахад гардаг танил хурц үнэр юуных вэ?",
+            "opts": [
+              "CO₂",
+              "SO₂ (хүхрийн шаталтаас)"
+            ],
+            "correct": 1,
+            "explain": "Шүдэнзний толгой дахь хүхэр шатна."
+          },
+          {
+            "q": "SO₂ молекулын хэлбэр ба туйлшрал ямар вэ?",
+            "opts": [
+              "Шулуун, туйлгүй",
+              "Өнцөгт (булан) хэлбэртэй, туйлт молекул"
+            ],
+            "correct": 1,
+            "explain": "Хүхэрт чөлөөт электрон хос бий."
+          }
+        ]
+      },
+      {
+        "id": "II_5",
+        "criterion": "10.5.3.1",
+        "type": "match",
+        "text": "5. [10.5.3.1 • Харгалзуулах] Хүхрийн диоксид (SO₂)-ын 4 гол хэрэглээг үйлчлэх шалтгаантай нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "Хүхрийн хүчил үйлдвэрлэх",
+            "right": "SO₂ → SO₃ → H₂SO₄ (хамгийн том хэрэглээ)"
+          },
+          {
+            "left": "Хатаасан жимс (үзэм, чангаанз), дарс хадгалах (E220)",
+            "right": "Бактери ба мөөгөнцөр устгаж исэлдэж харлахаас сэргийлнэ"
+          },
+          {
+            "left": "Цаасны целлюлоз ба ноос цайруулах",
+            "right": "Өнгөт пигментүүдийг ангижруулан цайруулна (хлороос зөөлөн)"
+          },
+          {
+            "left": "Хүлэмж, зоорь утах",
+            "right": "Хортон шавьж, хөгц мөөгөнцрийг ариутгана"
+          }
+        ],
+        "explain": "SO₂ нь хүчтэй ангижруулагч ба антисептик (нян устгагч) тул цаас цайруулах, жимс хатаах, дарс хадгалах (E220)-д өргөн ашиглагддаг.",
+        "inlineTheory": {
+          "title": "SO₂-ын хэрэглээ (E220)",
+          "content": "• Үйлдвэрт H₂SO₄ авах.<br>• Цаас, ноос, сүрэл цайруулах.<br>• Хүнс хадгалах консервантууд (E220)."
+        },
+        "remediation": [
+          {
+            "q": "Хлор (Cl₂)-оос ялгаатай нь SO₂-аар яагаад торго, ноос, сүрлийг цайруулдаг вэ?",
+            "opts": [
+              "SO₂ нь зөөлөн ангижруулж цайруулдаг тул ширхэгийг гэмтээж урахгүй",
+              "Хлор өнгө оруулдаг"
+            ],
+            "correct": 0,
+            "explain": "Cl₂ ноосыг гэмтээдэг."
+          },
+          {
+            "q": "SO₂-аар цайруулсан сүрлэн малгай яагаад наранд удахаараа буцаж шарладаг вэ?",
+            "opts": [
+              "Хүчил тул",
+              "SO₂-ийн цайруулах үйлчилгээ түр зуурынх тул агаарын O₂-оор буцаж исэлддэг"
+            ],
+            "correct": 1,
+            "explain": "Cl₂-оос ялгаатай нь эргэж исэлдэнэ."
+          },
+          {
+            "q": "Хүнсний савлагаан дээр «Консервант E220» гэж бичсэн байвал ямар бодис байдаг вэ?",
+            "opts": [
+              "Хүхрийн хүчил",
+              "Хүхрийн диоксид / сульфит (SO₂)"
+            ],
+            "correct": 1,
+            "explain": "E220 = SO₂ (хэт их бол харшил өгөх тул хэмжээг хянадаг)."
+          },
+          {
+            "q": "SO₂ нь калийн перманганат (KMnO₄)-ын ягаан уусмалыг яах вэ?",
+            "opts": [
+              "Өнгөгүй болгоно (SO₂ +4 → +6 исэлдэж Mn⁺⁷-г ангижруулна)",
+              "Хөх болгоно"
+            ],
+            "correct": 0,
+            "explain": "SO₂-ийг таних өнгөт сорил!"
+          }
+        ]
+      },
+      {
+        "id": "II_6",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "6. [10.5.3.2 • Сонгох] Контактын аргаар H₂SO₄ үйлдвэрлэх бүдүүвчид **SO₂ хийг V₂O₅ катализатортой контактын аппарат руу оруулахын ӨМНӨ** яагаад заавал **тоос баригч ба хатаах цамхгаар** дамжуулж сайтар цэвэрлэдэг вэ?",
+        "options": [
+          "Хийг илүү хүнд болгохын тулд",
+          "V₂O₅-ийг усанд уусгахын тулд",
+          "Зөвхөн өнгийг нь цэнхэр болгохын тулд",
+          "Хэрэв тоос, мышьяк (As), чийг орвол V₂O₅ катализаторыг «хордуулж» идэвхгүй болгодог тул"
+        ],
+        "correct": 3,
+        "explain": "Пирит шатаахад үүсдэг тоос, мышьяк, чийг нь катализаторын гадаргууг бөглөж («катализаторын хордолт») урвалыг зогсоодог тул хийг төгс цэвэрлэж хатаана!",
+        "inlineTheory": {
+          "title": "Үйлдвэрлэлийн шат 1→2: Цэвэрлэгээ",
+          "content": "Шатаах зуух → Циклон (тоос) → Цахилгаан шүүлтүүр → Угаах/Хатаах цамхаг → <b>Контактын аппарат (V₂O₅)</b>."
+        },
+        "remediation": [
+          {
+            "q": "Катализаторын «хордолт» гэж юу вэ?",
+            "opts": [
+              "Ажилчид хордох",
+              "Хольц бодисууд катализаторын идэвхтэй төвүүдэд наалдаж ажиллагааг нь зогсоох"
+            ],
+            "correct": 1,
+            "explain": "As₂O₃, тоос, H₂O нь V₂O₅-ийг хордуулна."
+          },
+          {
+            "q": "Цэвэрлэх хэсэгт хийг хатаахдаа ямар бодис шүршиж хатаадаг вэ?",
+            "opts": [
+              "Ус",
+              "Концентрацитай H₂SO₄ (ус татагч!)"
+            ],
+            "correct": 1,
+            "explain": "H₂SO₄ усыг шингээнэ."
+          },
+          {
+            "q": "Цэвэр хүхэр (S) шатаах ба пирит (FeS₂) шатаах хоёрын аль нь хий цэвэрлэх зардал багатай вэ?",
+            "opts": [
+              "Цэвэр хүхэр (S) шатаах — тоос ба мышьякийн хольцгүй цэвэр SO₂ гарна",
+              "Пирит"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс орчин үеийн үйлдвэрүүд дан хүхэр түлхүү ашигладаг."
+          },
+          {
+            "q": "Дулаан солилцуур (теплообменник) контактын аппаратад ямар үүрэгтэй вэ?",
+            "opts": [
+              "2SO₂+O₂→2SO₃ урвалаас ялгарсан дулаанаар орж ирж буй хүйтэн хийг 450 °C халааж эрчим хүч хэмнэнэ",
+              "Хийг хөлдөөнө"
+            ],
+            "correct": 0,
+            "explain": "Дулааны дахин ашиглалт."
+          }
+        ]
+      },
+      {
+        "id": "II_7",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "7. [10.5.3.2 • Сонгох] Контактын аргын 3-р шат (Шингээх цамхаг): Яагаад үүссэн SO₃ хийг шууд **УСАНД** шингээж H₂SO₄ болгодоггүй, харин **98%-ийн H₂SO₄**-д шингээж олеум (H₂S₂O₇) гаргадаг вэ?",
+        "options": [
+          "H₂SO₄-д шингээхэд давс үүсдэг тул",
+          "SO₃ нь усанд огт уусдаггүй тул",
+          "Ус хэт үнэтэй тул",
+          "SO₃ нь устай маш их дулаан ялгаруулан тэсрэх шахам урвалдаж, барихад хэцүү идэмхий «хүхрийн хүчлийн манан» үүсгэж дэгддэг тул"
+        ],
+        "correct": 3,
+        "explain": "SO₃ + H₂O → H₂SO₄ + Q (их дулаан) нь усыг ууршуулж, конденсацлагдахгүй нарийн манан (туман) үүсгэж яндангаар алдагдана. Харин 98% H₂SO₄ дотор SO₃ манангүй, чимээгүй бүрэн шингэдэг!",
+        "inlineTheory": {
+          "title": "Шингээх цамхагийн нууц",
+          "content": "❌ SO₃ + H₂O → Хүчлийн манан (аюултай, алдагдал их).<br>✅ <b>SO₃ + 98% H₂SO₄ → H₂S₂O₇ (Олеум)</b> → дараа нь усаар шингэлж 2H₂SO₄!"
+        },
+        "remediation": [
+          {
+            "q": "Олеум (H₂S₂O₇) дээр тооцоолсон хэмжээний ус нэмэхэд ямар урвал явагдах вэ?",
+            "opts": [
+              "H₂S₂O₇ → SO₂ + H₂O",
+              "H₂S₂O₇ + H₂O → 2H₂SO₄"
+            ],
+            "correct": 1,
+            "explain": "98%-ийн хүчил гарган авна."
+          },
+          {
+            "q": "Шингээх цамхаг дотор шингэн ба хий яагаад эсрэг урсгалаар (хийд доороос дээш, H₂SO₄ дээрээс доош) явдаг вэ?",
+            "opts": [
+              "Цамхагийг хөргөх",
+              "Шингэн ба хийн шүргэлцэх гадаргууг ихэсгэж SO₃-ыг 99.9% шингээхийн тулд"
+            ],
+            "correct": 1,
+            "explain": "Эсрэг урсгалын зарчим (шаазан цагираг дээр урсана)."
+          },
+          {
+            "q": "Шингээх цамхагаас гарах олеум нь агаарт яагаад цагаан утаа гаргаж («утаат хүхрийн хүчил») харагддаг вэ?",
+            "opts": [
+              "Шатаж байгаа тул",
+              "Илүүдэл SO₃ нь агаарын чийгтэй урвалдаж манан үүсгэдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Олеум дотор чөлөөт SO₃ ууссан байдаг."
+          },
+          {
+            "q": "SO₃ нь өрөөний температурт ямар төлөвт оршдог вэ? (T_х=17 °C, T_б=45 °C)",
+            "opts": [
+              "Хий",
+              "Өнгөгүй дэгдэмхий шингэн (хүйтэнд зүү хэлбэрийн хатуу талст)"
+            ],
+            "correct": 1,
+            "explain": "45 °C-д буцална."
+          }
+        ]
+      },
+      {
+        "id": "II_8",
+        "criterion": "10.5.3.2",
+        "type": "fill",
+        "text": "8. [10.5.3.2 • Нөхөх] Контактын аргын үйлдвэрлэлийн 4 үндсэн аппаратыг дарааллаар нь нөхнө үү.",
+        "segments": [
+          "1) ",
+          {
+            "blankId": 0,
+            "options": [
+              "Электролизер",
+              "Шингээх цамхаг",
+              "Буцлах давхаргын шатаах зуух"
+            ],
+            "correct": "Буцлах давхаргын шатаах зуух"
+          },
+          " (SO₂ гаргах) → 2) Циклон &amp; хатаах цамхаг (тоос, чийг цэвэрлэх) → 3) ",
+          {
+            "blankId": 1,
+            "options": [
+              "Контактын аппарат (V₂O₅)",
+              "Шүүлтийн цаас",
+              "Домны зуух"
+            ],
+            "correct": "Контактын аппарат (V₂O₅)"
+          },
+          " (SO₃ үүсгэх) → 4) ",
+          {
+            "blankId": 2,
+            "options": [
+              "Усны крант",
+              "Хөргөх сав",
+              "Шингээх цамхаг (98% H₂SO₄)"
+            ],
+            "correct": "Шингээх цамхаг (98% H₂SO₄)"
+          },
+          " (олеум үүсгэх)."
+        ],
+        "explain": "Шатаах зуух → Цэвэрлэх/Хатаах → Контактын аппарат → Шингээх цамхаг.",
+        "inlineTheory": {
+          "title": "Үйлдвэрлэлийн 4 аппарат",
+          "content": "Зуух → Цэвэрлэгээ → Контакт (V₂O₅) → Шингээгч."
+        },
+        "remediation": [
+          {
+            "q": "Аль аппаратад 450 °C ба V₂O₅ катализатор байрладаг вэ?",
+            "opts": [
+              "Шингээх цамхаг",
+              "Контактын аппарат"
+            ],
+            "correct": 1,
+            "explain": "2SO₂ + O₂ ⇌ 2SO₃ явагддаг хэсэг."
+          },
+          {
+            "q": "Аль аппаратад пирит (FeS₂) эсвэл хүхэр шатдаг вэ?",
+            "opts": [
+              "Контактын аппарат",
+              "Шатаах зуух"
+            ],
+            "correct": 1,
+            "explain": "1-р шатны зуух."
+          },
+          {
+            "q": "Цахилгаан шүүлтүүр (электрофильтр) ямар үүрэгтэй вэ?",
+            "opts": [
+              "Хамгийн нарийн тоосыг цахилгаан оронд татаж унагаах",
+              "SO₂ үүсгэх"
+            ],
+            "correct": 0,
+            "explain": "Катализатор хамгаалах."
+          },
+          {
+            "q": "Шингээх цамхагаас гадна агаар мандалд SO₂ алдахгүйн тулд яадаг вэ?",
+            "opts": [
+              "Үлдэгдэл хийг дахин эргүүлэх (давхар контакт) эсвэл CaCO₃/NH₃ шүүлтүүрээр барьдаг",
+              "Шууд цацдаг"
+            ],
+            "correct": 0,
+            "explain": "99.7% хүртэл хувиргадаг давхар контактын арга."
+          }
+        ]
+      },
+      {
+        "id": "II_9",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "9. [10.5.3.1 • Сонгох] Хүхэр, Хүхрийн диоксид, Хүхрийн хүчил дэх хүхрийн (S) исэлдэхүйн хэм дарааллаараа аль нь вэ?",
+        "options": [
+          "S (0)  →  SO₂ (+6)  →  H₂SO₄ (+4)",
+          "S (0)  →  SO₂ (+4)  →  H₂SO₄ (+6)",
+          "S (-2)  →  SO₂ (+2)  →  H₂SO₄ (+4)",
+          "Бүгд +6"
+        ],
+        "correct": 1,
+        "explain": "Дан S = 0; SO₂-д S = +4 (завсрын ИХ тул исэлдүүлэгч ч, ангижруулагч ч болно); H₂SO₄-д S = +6 (хамгийн дээд ИХ тул зөвхөн исэлдүүлэгч болно!).",
+        "inlineTheory": {
+          "title": "Хүхрийн исэлдэхүйн хэмийн шат",
+          "content": "• H₂S (-2): Зөвхөн ангижруулагч.<br>• S (0), SO₂ (+4): Хоёулаа болно.<br>• SO₃, H₂SO₄ (+6): Хамгийн дээд (+6) → Зөвхөн исэлдүүлэгч!"
+        },
+        "remediation": [
+          {
+            "q": "H₂S (хүхэрт устөрөгч) доторх хүхрийн ИХ хэд вэ?",
+            "opts": [
+              "+2",
+              "-2 (хамгийн доод ИХ)"
+            ],
+            "correct": 1,
+            "explain": "2(+1) + x = 0 ⇒ -2."
+          },
+          {
+            "q": "SO₂ яагаад O₂-той урвалдаж SO₃ болж чаддаг мөртлөө H₂S-тэй урвалдаж S болж чаддаг вэ?",
+            "opts": [
+              "SO₂ дахь S(+4) нь завсрын ИХ тул +6 болж исэлдэж, 0 болж ангижирч чадна",
+              "Хүхэр металл тул"
+            ],
+            "correct": 0,
+            "explain": "SO₂ + 2H₂S → 3S↓ + 2H₂O!"
+          },
+          {
+            "q": "H₂SO₄ доторх хүхэр +6-аас илүү өсөж чадах уу?",
+            "opts": [
+              "Тийм (+8)",
+              "Үгүй (VIA бүлгийн дээд ИХ = +6)"
+            ],
+            "correct": 1,
+            "explain": "6 валентын электронтой."
+          },
+          {
+            "q": "SO₃ доторх хүхрийн ИХ хэд вэ?",
+            "opts": [
+              "+4",
+              "+6"
+            ],
+            "correct": 1,
+            "explain": "x + 3(-2) = 0 ⇒ +6."
+          }
+        ]
+      },
+      {
+        "id": "II_10",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "10. [10.5.2.1 • Сонгох] Байгаль дээр шохойн чулууны (CaCO₃) эргэлт нь дэлхийн нүүрстөрөгчийн эргэлттэй хэрхэн холбогддог вэ?",
+        "options": [
+          "Шохойн чулуу нь агаарт хүчилтөрөгч ялгаруулдаг",
+          "Зөвхөн ургамал шохойн чулуу иддэг",
+          "Нүүрстөрөгчийн эргэлттэй ямар ч холбоогүй",
+          "Далайн биетүүд ууссан Ca²⁺ ба HCO₃⁻-аас CaCO₃ бүрхүүл үүсгэж CO₂-ыг чулуулагт түгждэг; харин хүчиллэг бороо, галт уул ба цементийн үйлдвэрлэл буцааж CO₂ ялгаруулна"
+        ],
+        "correct": 3,
+        "explain": "Дэлхийн нийт нүүрстөрөгчийн хамгийн том нөөц нь карбонат чулуулаг (CaCO₃) юм. Цемент үйлдвэрлэхэд CaCO₃ → CaO + CO₂ явагдаж их хэмжээний CO₂ ялгардаг.",
+        "inlineTheory": {
+          "title": "Карбонат ба Уур амьсгал",
+          "content": "CaCO₃ чулуулаг нь дэлхийн CO₂-ыг олон сая жил хадгалдаг «сан» юм."
+        },
+        "remediation": [
+          {
+            "q": "Цементийн үйлдвэрлэл яагаад дэлхийн CO₂ ялгаралтын ~7–8%-ийг эзэлдэг вэ?",
+            "opts": [
+              "Ус ууршдаг тул",
+              "Түлш шатаахаас гадна CaCO₃ → CaO + CO₂ урвалаас шууд CO₂ хий ялгардаг тул"
+            ],
+            "correct": 1,
+            "explain": "Химийн задралын CO₂."
+          },
+          {
+            "q": "Шүр (коралл) ба дун нь далайн уснаас ямар бодисоор араг ясаа барьдаг вэ?",
+            "opts": [
+              "SiO₂",
+              "CaCO₃"
+            ],
+            "correct": 1,
+            "explain": "Хэрэв далай хүчилшвэл шүр устах аюултай!"
+          },
+          {
+            "q": "Шохойн чулууны ордууд (Дорнод, Дорноговь г.м) яаж үүссэн бэ?",
+            "opts": [
+              "Галт уулын лаваас",
+              "Эртний далайн ёроолд дун, шүрийн үлдэгдэл хуримтлагдан чулуужсанаас"
+            ],
+            "correct": 1,
+            "explain": "Тунамал чулуулаг."
+          },
+          {
+            "q": "CaO + CO₂ → CaCO₃ урвал агаарт явагдах уу?",
+            "opts": [
+              "Тийм, суурийн оксид агаарын CO₂-ыг аажмаар шингээнэ",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс түүхий шохойг битүү саванд хадгална."
+          }
+        ]
+      },
+      {
+        "id": "II_11",
+        "criterion": "10.5.3.2",
+        "type": "match",
+        "text": "11. [10.5.3.2 • Харгалзуулах] Контактын аргын 4 үе шат бүрийг онцлогтой нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "Шат 1: S/FeS₂ шатаах",
+            "right": "Түүхий SO₂ хий гарган авах"
+          },
+          {
+            "left": "Цэвэрлэх & Хатаах",
+            "right": "V₂O₅ катализаторыг хордуулах тоос, As, H₂O-ийг зайлуулах"
+          },
+          {
+            "left": "Шат 2: Контактын аппарат",
+            "right": "450 °C, 1–2 атм, V₂O₅ дээр 2SO₂ + O₂ ⇌ 2SO₃"
+          },
+          {
+            "left": "Шат 3–4: Шингээх цамхаг",
+            "right": "SO₃-ыг 98% H₂SO₄-д шингээж олеум, дараа нь хүчил авах"
+          }
+        ],
+        "explain": "Шат бүрийн зорилгыг тодорхой мэдэх нь үйлдвэрлэлийн схемийг тайлбарлах үндэс болно.",
+        "inlineTheory": {
+          "title": "Шат бүрийн гол үүрэг",
+          "content": "1) SO₂ үүсгэх → Цэвэрлэх → 2) SO₃ болгох → 3) Олеум болгох → 4) Шингэлэх."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв шингээх цамхагт 98% H₂SO₄ биш цэвэр ус шүршвэл ямар үзэгдэл гарах вэ?",
+            "opts": [
+              "Олеум үүснэ",
+              "Хүхрийн хүчлийн манан үүсэж шингэхгүй дэгдэнэ"
+            ],
+            "correct": 1,
+            "explain": "Шингээх цамхагийн гол дүрэм."
+          },
+          {
+            "q": "Хэрэв SO₂ хийг огт цэвэрлэхгүйгээр шууд контактын аппаратад оруулбал юу болох вэ?",
+            "opts": [
+              "Урвал хурдасна",
+              "V₂O₅ катализатор хурдан хордож ажиллахаа болино"
+            ],
+            "correct": 1,
+            "explain": "Катализатор хамгаалалт."
+          },
+          {
+            "q": "Контактын аппаратад орж буй хийн холимогт яагаад O₂ (агаар)-ийг илүүдлээр авдаг вэ?",
+            "opts": [
+              "Ле-Шательегийн зарчмаар тэнцвэрийг баруун (SO₃) тал руу шилжүүлж SO₂-ыг бүрэн ашиглахын тулд",
+              "Хөргөх"
+            ],
+            "correct": 0,
+            "explain": "Урвалжийн концентраци ихсэхэд тэнцвэр шилжинэ."
+          },
+          {
+            "q": "450 °C температур ямар үүрэгтэй вэ?",
+            "opts": [
+              "Хөлдөөнө",
+              "V₂O₅-ийг идэвхжүүлж урвалын хурд ба гарцыг оновчтой тэнцвэрт барина"
+            ],
+            "correct": 1,
+            "explain": "Зохистой температур."
+          }
+        ]
+      },
+      {
+        "id": "II_12",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "12. [10.5.3.1 • Сонгох] Хүхэр нь ердийн шар талст (ромбо хүхэр)-аас гадна хайлуулаад хүйтэн усанд цутгахад резин шиг сунадаг **Уян (пластик) хүхэр** үүсдэг. Эдгээр нь ямар үзэгдэл бэ?",
+        "options": [
+          "Изотоп — протоны тоо өөрчлөгдсөн",
+          "Аллотропи — хүхрийн атомууд 8-тын цагираг (S₈) эсвэл урт мушгиа гинж (Sₙ) үүсгэснээс физик шинж нь өөрчлөгддөг",
+          "Изомер",
+          "Химийн нэгдэл"
+        ],
+        "correct": 1,
+        "explain": "Алмаз–графит, O₂–O₃ шиг хүхэр мөн аллотропитой: ромбо S₈ (хэврэг шар), моноклин S₈ (зүү хэлбэрт), пластик Sₙ (сунадаг хүрэн гинж, удалгүй буцаж шар S₈ болно).",
+        "inlineTheory": {
+          "title": "Хүхрийн аллотропи",
+          "content": "• <b>Талст хүхэр (S₈):</b> 8 атомын цагираг (шар, хэврэг).<br>• <b>Пластик хүхэр (Sₙ):</b> Хайлуулж огцом хөргөхөд үүсэх урт гинж (уян)."
+        },
+        "remediation": [
+          {
+            "q": "Хүхрийг ~115 °C-д хайлуулахад ямар шингэн болоод, ~200 °C халаахад яагаад маш өтгөн хар хүрэн болдог вэ?",
+            "opts": [
+              "Ууршдаг тул",
+              "S₈ цагиргууд задарч хоорондоо залгагдан урт полимер гинж үүсгэдэг тул"
+            ],
+            "correct": 1,
+            "explain": "Полимер гинж шингэнийг өтгөрүүлнэ."
+          },
+          {
+            "q": "Хүхрийн нийт аллотропиуд шатаахад бүгд ижилхэн SO₂ өгдөг үү?",
+            "opts": [
+              "Тийм, бүгд S элементээс тогтоно",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Химийн найрлага ижил."
+          },
+          {
+            "q": "Пластмасс шиг сунадаг пластик хүхрийг хэдэн хоног тавихад юу болох вэ?",
+            "opts": [
+              "Ууршина",
+              "Аажмаар хатуурч буцаад шар талст S₈ болно"
+            ],
+            "correct": 1,
+            "explain": "Ромбо хүхэр хамгийн тогтвортой."
+          },
+          {
+            "q": "Өөр ямар металл биш элемент олон аллотропитой вэ?",
+            "opts": [
+              "Нүүрстөрөгч (алмаз, графит), Фосфор (цагаан, улаан)",
+              "Натри"
+            ],
+            "correct": 0,
+            "explain": "C, P, S, O."
+          }
+        ]
+      },
+      {
+        "id": "II_13",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "13. [10.5.3.1 • Сонгох] Хүхрийн хүчлийн (H₂SO₄) усан уусмал ба хүхэрлэг хий (SO₂)-г хооронд нь хэрхэн ялгах вэ? (Индикатор бус, **BaCl₂** уусмалаар)",
+        "options": [
+          "BaCl₂ нь зөвхөн NaOH-ийг таньдаг",
+          "H₂SO₄ нь BaCl₂-тай усанд ба хүчилд уусдаггүй цагаан BaSO₄↓ тунадас үүсгэнэ; харин SO₂-ийн уусмал (H₂SO₃) нь HCl-д уусдаггүй тунадас өгөхгүй",
+          "Хоёулаа улаан тунадас өгнө",
+          "H₂SO₄ нь BaCl₂-тай хий гаргана"
+        ],
+        "correct": 1,
+        "explain": "Барийн хлорид (BaCl₂) бол сульфат ион (SO₄²⁻)-ыг таних сонгодог урвалж: Ba²⁺ + SO₄²⁻ → BaSO₄↓ (хүчилд уусдаггүй цагаан тунадас).",
+        "inlineTheory": {
+          "title": "Сульфат ион (SO₄²⁻) таних",
+          "content": "<b>BaCl₂ + H₂SO₄ → BaSO₄↓ (цагаан) + 2HCl</b> (HNO₃/HCl нэмсэн ч уусахгүй!)."
+        },
+        "remediation": [
+          {
+            "q": "BaSO₃ (сульфит) тунадас ба BaSO₄ (сульфат) тунадас хоёрыг HCl нэмээд яаж ялгах вэ?",
+            "opts": [
+              "BaSO₃ нь HCl-д уусаж SO₂↑ гаргана; харин BaSO₄ огт уусахгүй!",
+              "Хоёулаа уусна"
+            ],
+            "correct": 0,
+            "explain": "Тиймээс BaCl₂-оор шалгахдаа HCl/HNO₃ хамт нэмдэг."
+          },
+          {
+            "q": "Барийн ион Ba²⁺ хортой ч яагаад ходоодны рентген зураг авахад «Барийн зутан» (BaSO₄) уулгадаг вэ?",
+            "opts": [
+              "BaSO₄ нь ус болон ходоодны HCl хүчилд ОГТ уусдаггүй тул биед шимэгдэхгүй!",
+              "BaSO₄ витамин тул"
+            ],
+            "correct": 0,
+            "explain": "Уусдаггүй тул хоргүй."
+          },
+          {
+            "q": "H₂SO₄ + CuO → ? + H₂O урвалд ямар өнгийн уусмал үүсэх вэ?",
+            "opts": [
+              "Цэнхэр CuSO₄",
+              "Шар"
+            ],
+            "correct": 0,
+            "explain": "Суурийн оксид + хүчил."
+          },
+          {
+            "q": "H₂SO₄ нь 1 моль NaOH-тай урвалд орвол хэдэн моль NaOH хэрэгтэй бүрэн саармагжих вэ?",
+            "opts": [
+              "2 моль NaOH (хоёр суурьт хүчил)",
+              "1 моль"
+            ],
+            "correct": 0,
+            "explain": "H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O."
+          }
+        ]
+      },
+      {
+        "id": "II_14",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "14. [10.5.2.1 • Сонгох] Эрдэмтэд шохойн чулууг (CaCO₃) шатаах урвал `CaCO₃(хат) ⇌ CaO(хат) + CO₂(хий)` (ΔH > 0)-ыг бүрэн явуулахын тулд зуух дотор агаар үлээлгэж CO₂-ыг тасралтгүй гадагшлуулдаг. Яагаад вэ?",
+        "options": [
+          "CO₂ нь зуухыг хайлуулдаг тул",
+          "Тэнцвэр зүүн тийш шилжихэд тустай",
+          "Агаарын азот CaO-тай нэгддэг тул",
+          "Үүссэн CO₂-ыг зайлуулснаар Ле-Шательегийн зарчмаар тэнцвэр баруун тийш шилжиж CaO бүрэн үүснэ (буцаж CaCO₃ болохгүй)"
+        ],
+        "correct": 3,
+        "explain": "Хэрэв битүү саванд шатаавал CO₂ хуримтлагдаж урвал буцаад тэнцвэрт орно. Нээлттэй/үлээлгэлттэй зууханд CO₂ гарч оддог тул задрал 100% явагдана.",
+        "inlineTheory": {
+          "title": "Шохой шатаах тэнцвэр",
+          "content": "CO₂-ыг зайлуулах + Өндөр температур (>900 °C) ⇒ <b>CaO 100% гарц</b>."
+        },
+        "remediation": [
+          {
+            "q": "Битүү ган саванд CaCO₃-ыг 900 °C халаагаад хөргөвөл юу үлдэх вэ?",
+            "opts": [
+              "Зөвхөн CaO",
+              "Буцаж CaO + CO₂ → CaCO₃ болно"
+            ],
+            "correct": 1,
+            "explain": "CO₂ гараагүй тул эргээд нэгдэнэ."
+          },
+          {
+            "q": "Яагаад шохой шатаах урвал 900 °C орчим өндөр температур шаарддаг вэ?",
+            "opts": [
+              "Эндотерм урвал (ΔH = +178 кДж/моль) тул халаахад тэнцвэр баруун тийш шилжинэ",
+              "Экзотерм тул"
+            ],
+            "correct": 0,
+            "explain": "Дулаан шингээх урвал."
+          },
+          {
+            "q": "CaO + H₂O → Ca(OH)₂ урвал хүйтэнд явагдах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, маш амархан дулаан ялгаруулан явагдана"
+            ],
+            "correct": 1,
+            "explain": "Шохой унтраах."
+          },
+          {
+            "q": "Шохой унтраахад гарах уур юу вэ?",
+            "opts": [
+              "CO₂ хий",
+              "Их дулааны улмаас буцалсан усны уур (H₂O)"
+            ],
+            "correct": 1,
+            "explain": "Экзотерм урвал усыг ууршуулна."
+          }
+        ]
+      },
+      {
+        "id": "II_15",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "15. [10.5.3.2 • Сонгох] Контактын аргаар хүхрийн хүчил үйлдвэрлэхэд 2-р шатанд үүссэн **SO₃** хийг шингээх цамхаг руу оруулахын өмнө яагаад хөргөдөг вэ?",
+        "options": [
+          "Хөлдөөж мөс болгох гэж",
+          "Зардал нэмэх гэж",
+          "SO₂ болгож буцаах гэж",
+          "SO₃ нь халуун хий (450 °C) хэвээрээ орвол шингээгч 98% H₂SO₄ дотор сайн уусахгүйгээр задрах буюу уурших эрсдэлтэй тул (~50–60 °C болгож хөргөнө)"
+        ],
+        "correct": 3,
+        "explain": "450 °C-аас гарсан SO₃-ийн дулааныг дулаан солилцуураар орж буй хүйтэн SO₂+O₂-т шилжүүлж өөрөө хөрөөд шингээх цамхагт ордог.",
+        "inlineTheory": {
+          "title": "Эрчим хүч хэмнэлт",
+          "content": "Халуун SO₃-ийн дулааныг дулаан солилцуураар ашиглаж эхний хийг халаана!"
+        },
+        "remediation": [
+          {
+            "q": "Дулаан солилцуурт халуун SO₃ ба хүйтэн (SO₂+O₂) холилдох уу?",
+            "opts": [
+              "Тийм, холилдоно",
+              "Үгүй, зөвхөн металл ханаар дамжуулан дулаанаа солилцоно"
+            ],
+            "correct": 1,
+            "explain": "Тусдаа хоолойгоор урсана."
+          },
+          {
+            "q": "Олеум (H₂S₂O₇) нь ямар найрлагатай вэ?",
+            "opts": [
+              "H₂SO₄ · SO₃",
+              "H₂SO₃ · O₂"
+            ],
+            "correct": 0,
+            "explain": "100% H₂SO₄ дотор нэмэлт SO₃ ууссан."
+          },
+          {
+            "q": "Хэрэв 1 моль H₂S₂O₇-д 1 моль H₂O нэмбэл хэдэн моль H₂SO₄ үүсэх вэ?",
+            "opts": [
+              "1 моль",
+              "2 моль H₂SO₄"
+            ],
+            "correct": 1,
+            "explain": "H₂S₂O₇ + H₂O → 2H₂SO₄."
+          },
+          {
+            "q": "Контактын аргад ус хэзээ ордог вэ?",
+            "opts": [
+              "Зөвхөн сүүлийн шатанд олеумыг шингэлэхэд (4-р шат)",
+              "1-р шатанд"
+            ],
+            "correct": 0,
+            "explain": "Эхний шатуудад ус байхгүй."
+          }
+        ]
+      }
+    ]
+  },
+  "III": {
+    "shortTitle": "Суурилаг шинж, H₂SO₄ шинж & Зохистой нөхцөл",
+    "title": "III түвшин: Кальцийн суурилаг шинж, Хүхрийн хүчлийн химийн шинж ба Тэнцвэр/Хурд",
+    "criteria": "Шалгуур (10.5.2.1-III, 10.5.3.1-III, 10.5.3.2-III): CaO/Ca(OH)₂/CaCO₃-ийн суурилаг шинж; H₂SO₄-ийн хүчиллэг ба химийн шинж; контактын зохистой нөхцөлийг тэнцвэр ба хурдтай холбон учирлах.",
+    "questions": [
+      {
+        "id": "III_1",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "1. [10.5.2.1 • Сонгох] Кальцийн нэгдлүүд болох CaO (суурийн оксид), Ca(OH)₂ (суурь), CaCO₃ (сул хүчлийн давс) гурвын суурилаг шинж чанарын НИЙТЛЭГ илрэл аль нь вэ?",
+        "options": [
+          "Гурвуулаа хүчилтэй (HCl, H₂SO₄, хөрсний хүчил) урвалд орж саармагжуулан кальцийн давс үүсгэдэг",
+          "Гурвуулаа халаахад CO₂ гаргана",
+          "Гурвуулаа шүлттэй (NaOH) урвалд орно",
+          "Гурвуулаа усанд 100% уусна"
+        ],
+        "correct": 0,
+        "explain": "CaO + 2HCl → CaCl₂ + H₂O;  Ca(OH)₂ + 2HCl → CaCl₂ + 2H₂O;  CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑. Гурвуулаа хүчлийг саармагжуулдаг тул хөрс, нуур, яндангийн хийг саармагжуулахад ашиглана.",
+        "inlineTheory": {
+          "title": "Кальцийн 3 нэгдлийн суурилаг шинж",
+          "content": "• <b>CaO + 2H⁺ → Ca²⁺ + H₂O</b><br>• <b>Ca(OH)₂ + 2H⁺ → Ca²⁺ + 2H₂O</b><br>• <b>CaCO₃ + 2H⁺ → Ca²⁺ + H₂O + CO₂↑</b>"
+        },
+        "remediation": [
+          {
+            "q": "Хөдөө аж ахуйд хүчиллэг хөрсийг хурдан саармагжуулахын тулд CaO, Ca(OH)₂, CaCO₃-аас аль нь хамгийн ЗӨӨЛӨН бөгөөд аюулгүй вэ?",
+            "opts": [
+              "CaCO₃ (нунтаг шохойн чулуу — илүүдэл нь уусахгүй тул хөрсийг түлэхгүй)",
+              "CaO (устай маш их хална)"
+            ],
+            "correct": 0,
+            "explain": "CaCO₃ хамгийн өргөн хэрэглэгдэнэ."
+          },
+          {
+            "q": "Харин яндангийн хүчиллэг SO₂ хийтэй урвалд орохдоо аль нь хамгийн ХУРДАН урвалдах вэ?",
+            "opts": [
+              "Том ширхэгтэй гантиг чулуу",
+              "Ca(OH)₂ шохойн сүү эсвэл CaO"
+            ],
+            "correct": 1,
+            "explain": "Уусмал/суспенз илүү хурдан."
+          },
+          {
+            "q": "Аммонийн бордоо (NH₄NO₃)-г шохойтой (Ca(OH)₂) ХАМТ цацаж болдоггүй нь ямар учиртай вэ?",
+            "opts": [
+              "Дэлбэрдэг тул",
+              "Шүлтлэг Ca(OH)₂ нь NH₄⁺-тай урвалдаж азотыг аммиак (NH₃↑) болгон ууршуулж алдах тул!"
+            ],
+            "correct": 1,
+            "explain": "2NH₄⁺ + 2OH⁻ → 2NH₃↑ + 2H₂O (азотын алдагдал!)."
+          },
+          {
+            "q": "CaO ба CO₂-ийн урвал яагаад боломжтой вэ?",
+            "opts": [
+              "Суурийн оксид + хүчлийн оксид → давс (CaCO₃)",
+              "Хоёулаа хүчил тул"
+            ],
+            "correct": 0,
+            "explain": "Эсрэг шинжтэй оксидууд нэгдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_2",
+        "criterion": "10.5.2.1",
+        "type": "match",
+        "text": "2. [10.5.2.1 • Харгалзуулах] Кальцийн нэгдлүүдийн суурилаг шинж дээр суурилсан 4 хэрэглээг тэгшитгэлтэй нь холбоно уу.",
+        "pairs": [
+          {
+            "left": "Байшингийн шохой хатуурах",
+            "right": "Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O"
+          },
+          {
+            "left": "Хүчиллэг хөрс саармагжуулах",
+            "right": "CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + H₂O + CO₂↑"
+          },
+          {
+            "left": "Цахилгаан станцын SO₂ барих",
+            "right": "CaO + SO₂ → CaSO₃ (улмаар CaSO₄)"
+          },
+          {
+            "left": "Содоос идэмхий натри гаргах",
+            "right": "Ca(OH)₂ + Na₂CO₃ → CaCO₃↓ + 2NaOH"
+          }
+        ],
+        "explain": "Суурилаг шинж нь кальцийн нэгдлүүдийг хүчил, хүчлийн оксид ба давстай урвалд орох үндэс болдог.",
+        "inlineTheory": {
+          "title": "Хэрэглээ ба Урвалын холбоо",
+          "content": "Амьдрал дахь хэрэглээ бүр нь тодорхой химийн урвалаар тайлбарлагдана."
+        },
+        "remediation": [
+          {
+            "q": "Жимсний модны их биеийг хавар цагаан шохойгоор (Ca(OH)₂) буддаг нь ямар ашигтай вэ?",
+            "opts": [
+              "Ус өгөх",
+              "Хортон шавьж, мөөгөнцөр устгаж (шүлтлэг орчин), нарны түлэгдэлтээс хамгаална"
+            ],
+            "correct": 1,
+            "explain": "Хөдөө аж ахуйн түгээмэл хэрэглээ."
+          },
+          {
+            "q": "«Хүдрийн шаарга» CaSiO₃ үүсэхэд CaO нь ямар үүрэгтэй вэ?",
+            "opts": [
+              "Суурийн оксид (хүчлийн оксид SiO₂-ийг саармагжуулж хайлуулна)",
+              "Хүчлийн оксид"
+            ],
+            "correct": 0,
+            "explain": "Суурь + Хүчил = Давс."
+          },
+          {
+            "q": "Ca(OH)₂ нь Cl₂ хийтэй урвалд орвол ямар ариутгагч («Хлорын шохой») үүсэх вэ?",
+            "opts": [
+              "CaCO₃",
+              "Ca(ClO)Cl (кальцийн гипохлорит)"
+            ],
+            "correct": 1,
+            "explain": "Халдваргүйжүүлэлтийн нунтаг."
+          },
+          {
+            "q": "Амьсгалсан агаараа (CO₂) гуурсаар шохойн ус руу үлээхэд яагаад булингартдаг вэ?",
+            "opts": [
+              "Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O",
+              "O₂-оос болж"
+            ],
+            "correct": 0,
+            "explain": "Уушгинаас гарсан CO₂-ыг илрүүлнэ."
+          }
+        ]
+      },
+      {
+        "id": "III_3",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "3. [10.5.2.1 • Сонгох] Зарим хөрсөнд ургамал муу ургаж байгаад pH хэмжихэд pH = 4.5 байв. Хөрсийг pH = 6.5–7.0 болгоход яагаад **Na₂SO₄** биш, харин **CaCO₃** буюу **Ca(OH)₂** цацдаг вэ?",
+        "options": [
+          "Na₂SO₄ нь саармаг давс тул H⁺-ийг устгахгүй; харин CaCO₃ / Ca(OH)₂ нь суурилаг шинжтэй тул H⁺-тай урвалдан саармагжуулж pH-ийг өсгөнө",
+          "Na₂SO₄ нь хөрсийг улам хүчиллэг болгодог тул",
+          "pH 4.5 нь шүлтлэг орчин тул",
+          "CaCO₃ нь хүчтэй хүчил тул"
+        ],
+        "correct": 0,
+        "explain": "pH = 4.5 гэдэг нь хүчиллэг хөрс. Үүнийг өсгөж саармаг болгохын тулд суурилаг (CO₃²⁻ эсвэл OH⁻ агуулсан) кальцийн нэгдэл шаардлагатай.",
+        "inlineTheory": {
+          "title": "Хөрсний pH зохицуулах",
+          "content": "• pH < 5.5 (Хүчиллэг) → <b>CaCO₃ / Ca(OH)₂</b> нэмнэ.<br>• Na₂SO₄, NaCl зэрэг саармаг давс pH өөрчлөхгүй!"
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв pH = 4.5 хөрсөнд CaSO₄ (гөлтгөнө) цацвал хүчиллэг байдал арилах уу?",
+            "opts": [
+              "Тийм, шууд 7 болно",
+              "Үгүй, CaSO₄ бол хүчтэй хүчил-хүчтэй/дунд суурийн саармаг давс тул H⁺ саармагжуулахгүй"
+            ],
+            "correct": 1,
+            "explain": "Саармаг давс H⁺-тай урвалдахгүй."
+          },
+          {
+            "q": "Шохойн сүү (Ca(OH)₂)-нд улаан лакмус дүрвэл ямар өнгөтэй болох вэ?",
+            "opts": [
+              "Хөх",
+              "Улаан хэвээр"
+            ],
+            "correct": 0,
+            "explain": "Шүлтлэг орчин."
+          },
+          {
+            "q": "Хэрэв Ca(OH)₂-ыг их хэмжээгээр хэтрүүлж цацвал хөрсний pH яах вэ?",
+            "opts": [
+              "Тэг болно",
+              "Хэт өсөж шүлтлэг (pH > 9) болж ургамалд муугаар нөлөөлж болно"
+            ],
+            "correct": 1,
+            "explain": "Тиймээс CaCO₃ илүү аюулгүй."
+          },
+          {
+            "q": "CaO + 2HCl → CaCl₂ + H₂O урвалд 1 моль CaO хэдэн моль H⁺ саармагжуулах вэ?",
+            "opts": [
+              "2 моль H⁺",
+              "1 моль H⁺"
+            ],
+            "correct": 0,
+            "explain": "O²⁻ + 2H⁺ → H₂O."
+          }
+        ]
+      },
+      {
+        "id": "III_4",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "4. [10.5.3.1 • Сонгох] Шингэрүүлсэн H₂SO₄ ба Концентрацитай H₂SO₄ хоёрын **Зэс (Cu)** болон **Сахар (C₁₂H₂₂O₁₁)**-тай харилцан үйлчлэх ялгааг зөв тодорхойлно уу.",
+        "options": [
+          "Концентрацитай H₂SO₄ нь Cu-ээс H₂↑ ялгаруулна",
+          "Шингэрүүлсэн H₂SO₄ нь Cu ба Сахартай урвалд орохгүй; Концентрацитай H₂SO₄ нь Cu-ийг исэлдүүлж SO₂↑ гаргана, харин Сахрыг усгүйжүүлж хар нүүрс (C) болгоно!",
+          "Ямар ч ялгаагүй",
+          "Шингэрүүлсэн H₂SO₄ нь Cu-ээс H₂↑ ялгаруулна"
+        ],
+        "correct": 1,
+        "explain": "Шингэрүүлсэн H₂SO₄ нь энгийн хүчил шиг H⁺-аараа ажиллах тул Cu-тэй урвалдахгүй. Концентрацитай H₂SO₄ нь S(+6)-аараа хүчтэй исэлдүүлэгч (`Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O`) ба хүчтэй ус татагч (`C₁₂H₂₂O₁₁ → 12C + 11H₂O`) юм!",
+        "inlineTheory": {
+          "title": "Шингэн vs Концентрацитай H₂SO₄",
+          "content": "• <b>Шингэн H₂SO₄:</b> Zn+H₂SO₄→ZnSO₄+<b>H₂↑</b>; Cu ❌.<br>• <b>Конц. H₂SO₄:</b> Cu+2H₂SO₄→CuSO₄+<b>SO₂↑</b>+2H₂O; Сахар → <b>Хар нүүрс</b>!"
+        },
+        "remediation": [
+          {
+            "q": "Концентрацитай H₂SO₄-д сахарын нунтаг хийж хутгахад яагаад халуун хар хөөс болон дээшээ хөөрдөг вэ?",
+            "opts": [
+              "H₂SO₄ сахараас усыг нь сорон авч цэвэр нүүрс (C) үлдээгээд, хэсэг нүүрсийг CO₂, SO₂ болгон хөөсрүүлдэг тул",
+              "Сахар хайлдаг тул"
+            ],
+            "correct": 0,
+            "explain": "Алдартай «Нүүрсэн могой» туршилт!"
+          },
+          {
+            "q": "Хүйтэн концентрацитай (98%) H₂SO₄-ийг яагаад ган/төмөр цистернд тээвэрлэж болдог вэ?",
+            "opts": [
+              "Төмөр хүчилд огт уусдаггүй тул",
+              "Хүйтэн конц. H₂SO₄ нь төмрийн гадаргуу дээр нягт хамгаалах хальс (пассивжилт) үүсгэж уусдаггүй тул"
+            ],
+            "correct": 1,
+            "explain": "Анхаар: Шингэрүүлсэн H₂SO₄ төмөр савыг цоолно!"
+          },
+          {
+            "q": "Zn + H₂SO₄(шинг.) урвалаар ямар хий ялгарах вэ?",
+            "opts": [
+              "Хүхрийн диоксид (SO₂)",
+              "Устөрөгч (H₂)"
+            ],
+            "correct": 1,
+            "explain": "Энгийн металл + хүчил = H₂↑."
+          },
+          {
+            "q": "Шингэрүүлсэн H₂SO₄ нь Na₂CO₃-тай урвалд орвол юу үүсэх вэ?",
+            "opts": [
+              "Na₂S + O₂",
+              "Na₂SO₄ + H₂O + CO₂↑"
+            ],
+            "correct": 1,
+            "explain": "Хүчил + карбонат = давс + H₂O + CO₂."
+          }
+        ]
+      },
+      {
+        "id": "III_5",
+        "criterion": "10.5.3.1",
+        "type": "fill",
+        "text": "5. [10.5.3.1 • Нөхөх] Шингэрүүлсэн хүхрийн хүчлийн (H₂SO₄) химийн үндсэн 4 урвалыг гүйцээнэ үү.",
+        "segments": [
+          "1) Mg + H₂SO₄(шинг.) → MgSO₄ + ",
+          {
+            "blankId": 0,
+            "options": [
+              "H₂↑",
+              "SO₂↑",
+              "H₂O"
+            ],
+            "correct": "H₂↑"
+          },
+          "<br>2) CuO + H₂SO₄ → ",
+          {
+            "blankId": 1,
+            "options": [
+              "Cu(OH)₂",
+              "Cu + SO₂",
+              "CuSO₄ + H₂O"
+            ],
+            "correct": "CuSO₄ + H₂O"
+          },
+          "<br>3) K₂CO₃ + H₂SO₄ → K₂SO₄ + H₂O + ",
+          {
+            "blankId": 2,
+            "options": [
+              "H₂↑",
+              "SO₂↑",
+              "CO₂↑"
+            ],
+            "correct": "CO₂↑"
+          },
+          "."
+        ],
+        "explain": "Шингэрүүлсэн H₂SO₄ нь бусад эрдсийн хүчлийн адил: (1) идэвхтэй металлтай H₂↑, (2) суурийн оксид ба суурьтай давс+ус, (3) карбонаттай давс+ус+CO₂↑ үүсгэнэ.",
+        "inlineTheory": {
+          "title": "H₂SO₄-ийн хүчиллэг чанар",
+          "content": "H₂SO₄ → 2H⁺ + SO₄²⁻. Бүх үндсэн хүчлийн урвалд орно."
+        },
+        "remediation": [
+          {
+            "q": "CuO (хар нунтаг) дээр H₂SO₄ хийж халаахад уусмал ямар өнгөтэй болох вэ?",
+            "opts": [
+              "Тод цэнхэр (CuSO₄)",
+              "Өнгөгүй"
+            ],
+            "correct": 0,
+            "explain": "Зэсийн(II) сульфат үүснэ."
+          },
+          {
+            "q": "2KOH + H₂SO₄ → ? + 2H₂O хоосон зайд юу байх вэ?",
+            "opts": [
+              "KSO₄",
+              "K₂SO₄"
+            ],
+            "correct": 1,
+            "explain": "Кали +1, сульфат -2 тул K₂SO₄."
+          },
+          {
+            "q": "H₂SO₄-ийн илүүдэл дээр Na₂CO₃ хийхэд 1 моль Na₂CO₃-аас хэдэн моль CO₂ гарах вэ?",
+            "opts": [
+              "1 моль CO₂",
+              "2 моль"
+            ],
+            "correct": 0,
+            "explain": "1:1 харьцаатай."
+          },
+          {
+            "q": "Хэрэв H₂SO₄-ийн дутагдалтай үед (1:1 харьцаатай) NaOH нэмбэл ямар хүчиллэг давс үүсэх вэ?",
+            "opts": [
+              "Na₂SO₄",
+              "NaHSO₄ (натрийн гидросульфат)"
+            ],
+            "correct": 1,
+            "explain": "Зөвхөн 1 H⁺ солигдоно."
+          }
+        ]
+      },
+      {
+        "id": "III_6",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "6. [10.5.3.1 • Сонгох] Арьс, даавуу, цаас дээр концентрацитай H₂SO₄ дусахад тэр хэсэг яагаад тэр даруй **ХАРЛАЖ НҮҮРСЭЖ** цоордог вэ?",
+        "options": [
+          "Уснаас хөнгөн тул",
+          "Хүчил нь өөрөө хар өнгөтэй тул",
+          "Целлюлоз, уураг зэрэг органик нэгдлээс H ба O-г ус (H₂O) хэлбэрээр хүчтэй сугалан авч цэвэр нүүрс (C) үлдээдэг тул",
+          "Төмөр агуулдаг тул"
+        ],
+        "correct": 2,
+        "explain": "Концентрацитай H₂SO₄ нь ус татах (дегидратаци) чадвар маш өндөр тул нүүрс ус (Cₙ(H₂O)ₘ)-аас H₂O-ийг татаж хар нүүрс үлдээнэ.",
+        "inlineTheory": {
+          "title": "Дегидратаци (Ус сугалах)",
+          "content": "<b>C₁₂H₂₂O₁₁ —(конц. H₂SO₄)→ 12C (хар нүүрс) + 11H₂O</b>."
+        },
+        "remediation": [
+          {
+            "q": "Хэрэв шилэн аяганд цэнхэр өнгийн зэсийн байван (CuSO₄·5H₂O) талст дээр конц. H₂SO₄ дусаавал өнгө нь яах вэ?",
+            "opts": [
+              "Цагаан (усгүй CuSO₄) болно — талст усыг нь сорно!",
+              "Хар болно"
+            ],
+            "correct": 0,
+            "explain": "Гидратын усыг хүртэл татна."
+          },
+          {
+            "q": "Агаар дахь усны уурыг шингээхийн тулд эксикатор (хатаагч сав) доор ямар шингэн хийж болдог вэ?",
+            "opts": [
+              "Конц. H₂SO₄",
+              "Спирт"
+            ],
+            "correct": 0,
+            "explain": "Гигроскопик шинж."
+          },
+          {
+            "q": "Концентрацитай H₂SO₄-тэй харьцахдаа нийлэг хуванцар биш ч яагаад хөвөн даавуу хувцас цоордог вэ?",
+            "opts": [
+              "Хөвөн нь металл тул",
+              "Хөвөн нь целлюлоз (C₆H₁₀O₅)ₙ тул усыг нь сугалж нүүрсжүүлдэг"
+            ],
+            "correct": 1,
+            "explain": "Хүчлийн халад/хормогч хэрэгтэй."
+          },
+          {
+            "q": "Өндөр температурт Cu + 2H₂SO₄(конц) → CuSO₄ + SO₂↑ + 2H₂O урвалд H₂SO₄ ямар үүрэгтэй вэ?",
+            "opts": [
+              "Исэлдүүлэгч ба давс үүсгэгч (S: +6 → +4)",
+              "Ангижруулагч"
+            ],
+            "correct": 0,
+            "explain": "Cu (0 → +2) исэлдэж, S (+6 → +4) ангижирна."
+          }
+        ]
+      },
+      {
+        "id": "III_7",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "7. [10.5.3.2 • Сонгох] Контактын аргын гол урвал болох **`2SO₂(хий) + O₂(хий) ⇌ 2SO₃(хий)` ($\\Delta H = -197\text{ кДж/моль}$)** урвалд яагаад **450 °C** температурыг «ЗОХИСТОЙ» (compromise) температур гэж сонгодог вэ?",
+        "options": [
+          "Урвал экзотерм тул бага температурт тэнцвэрийн гарц өндөр боловч хурд хэт удаан (V₂O₅ ажиллахгүй); харин >500 °C болоход хурд их ч тэнцвэр зүүн тийш буцаж гарц унадаг тул 450 °C нь хурд ба гарцын оновчтой цэг юм",
+          "450 °C-д SO₃ задарч 100% SO₂ болдог",
+          "450 °C-д V₂O₅ ууршдаг тул",
+          "Эндотерм урвал тул хөлдөөх хэрэгтэй"
+        ],
+        "correct": 0,
+        "explain": "Хамгийн чухал онол: (1) Хурд: T↑ → хурд↑; (2) Тэнцвэр (ΔH<0): T↑ → тэнцвэр буцаж гарц↓. Иймд хурд ба гарц хоёрыг тэнцвэржүүлсэн 450 °C-ийг сонгоно!",
+        "inlineTheory": {
+          "title": "Температурын зөрчил ба Зохистой цэг (450 °C)",
+          "content": "• <b>Хэт бага T (<350 °C):</b> Гарц их боловч урвал маш удаан (хэдэн өдөр).<br>• <b>Хэт их T (>600 °C):</b> Хурдан ч тэнцвэр буцаж гарц бага.<br>• <b>Зохистой 450 °C:</b> Хурдан бөгөөд ~98% гарц!"
+        },
+        "remediation": [
+          {
+            "q": "2SO₂ + O₂ ⇌ 2SO₃ урвалын ΔH нь сөрөг (-197 кДж) гэдэг нь юуг илэрхийлэх вэ?",
+            "opts": [
+              "Эндотерм урвал",
+              "Дулаан ялгаруулдаг ЭКЗОТЕРМ урвал"
+            ],
+            "correct": 1,
+            "explain": "ΔH < 0 = экзотерм."
+          },
+          {
+            "q": "Ле-Шательегийн зарчмаар экзотерм урвалын температурыг ихэсгэвэл тэнцвэр аль тийш шилжих вэ?",
+            "opts": [
+              "Зүүн тийш (урвалж SO₂ + O₂ тал руу, гарц буурна)",
+              "Баруун тийш"
+            ],
+            "correct": 0,
+            "explain": "Халаахад эндотерм (буцах) чиглэл давамгайлна."
+          },
+          {
+            "q": "Яагаад 25 °C өрөөний температурт 100% гарц онолын хувьд боломжтой ч үйлдвэрт 25 °C-д явуулдаггүй вэ?",
+            "opts": [
+              "Урвалын хурд тэг шахуу удаан бөгөөд V₂O₅ катализатор идэвхгүй байдаг тул",
+              "SO₂ хөлддөг тул"
+            ],
+            "correct": 0,
+            "explain": "Эдийн засгийн хувьд хугацаа чухал."
+          },
+          {
+            "q": "V₂O₅ катализатор нэмэхэд тэнцвэрийн гарц (жишээ нь 98%) 100% болж өөрчлөгдөх үү?",
+            "opts": [
+              "Үгүй, катализатор тэнцвэрийн байрлалыг өөрчлөхгүй, зөвхөн тэнцвэрт хүрэх ХУГАЦААГ богиносгоно",
+              "Тийм, 100% болгоно"
+            ],
+            "correct": 0,
+            "explain": "Хурд ↑, тэнцвэр хэвээр."
+          }
+        ]
+      },
+      {
+        "id": "III_8",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "8. [10.5.3.2 • Сонгох] `2SO₂(хий) + O₂(хий) ⇌ 2SO₃(хий)` урвалд хийн молийн тоо зүүн талд **3 моль**, баруун талд **2 моль** байгаа тул өндөр даралт тэнцвэрийг баруун тийш шилжүүлнэ. Гэсэн хэдий ч үйлдвэрт яагаад **200 атм биш ердөө 1–2 атм** даралтад явуулдаг вэ?",
+        "options": [
+          "Катализатор даралтад уусдаг тул",
+          "1–2 атм даралтад аль хэдийн 98–99% гарц гардаг тул өндөр даралтын үнэтэй зузаан хоолой, компрессор барих нь эдийн засгийн хувьд ашиггүй",
+          "Даралт өсгөхөд тэнцвэр зүүн тийш шилждэг тул",
+          "SO₃ нь даралтад тэсэрдэг тул"
+        ],
+        "correct": 1,
+        "explain": "Аммиак (NH₃)-ын үйлдвэрт 15–20% гарцыг өсгөхийн тулд 200 атм хэрэгтэй болдог бол SO₃-д 1–2 атм-т 98–99% хүрдэг тул илүү өндөр даралт гаргах зардал нь 1%-ийн ашгаас хэд дахин үнэтэй тусна!",
+        "inlineTheory": {
+          "title": "Даралтын эдийн засгийн учирлал",
+          "content": "• Зүүнд <b>3 моль хий</b> → Баруунд <b>2 моль хий</b>.<br>• Даралт↑ → Гарц↑ ба Хурд↑.<br>• Гэхдээ <b>1–2 атм = 98–99% гарц</b> (хангалттай!)."
+        },
+        "remediation": [
+          {
+            "q": "2SO₂ + O₂ ⇌ 2SO₃ урвалын даралтыг 1 атм-аас 10 атм болговол урвалын хурд яах вэ?",
+            "opts": [
+              "Удааширна",
+              "Хурдасна (хийн концентраци өсөж мөргөлдөлт нэмэгдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "Даралт↑ → Концентраци↑ → Хурд↑."
+          },
+          {
+            "q": "Хэрэв даралтыг бууруулбал (вакуум) тэнцвэр аль тийш шилжих вэ?",
+            "opts": [
+              "Их эзэлхүүнтэй буюу зүүн (3 моль SO₂ + O₂) тал руу",
+              "Баруун тал руу"
+            ],
+            "correct": 0,
+            "explain": "Даралт↓ → Хийн моль их тал руу."
+          },
+          {
+            "q": "Тэгвэл контактын аргад гарцыг 98%-аас 99.7% болгохын тулд даралт өсгөхийн оронд ямар ухаалаг арга хэрэглэдэг вэ?",
+            "opts": [
+              "1000 атм шахах",
+              "Давхар контакт (үүссэн SO₃-ыг шингээж аваад үлдсэн SO₂-ыг дахин V₂O₅ дээр оруулах)"
+            ],
+            "correct": 1,
+            "explain": "Бүтээгдэхүүн SO₃-ыг зайлуулахад тэнцвэр баруун тийш шилжинэ!"
+          },
+          {
+            "q": "Орох хийд хүчилтөрөгч (агаар)-ийг илүүдэлтэй авах нь тэнцвэрийг хаашаа шилжүүлэх вэ?",
+            "opts": [
+              "Зүүн тал руу",
+              "Баруун (SO₃) тал руу"
+            ],
+            "correct": 1,
+            "explain": "Урвалж нэмэх = бүтээгдэхүүн ихсэх."
+          }
+        ]
+      },
+      {
+        "id": "III_9",
+        "criterion": "10.5.3.2",
+        "type": "fill",
+        "text": "9. [10.5.3.2 • Нөхөх] Контактын аргын урвалын тэнцвэр ба хурдны удирдлагыг нөхнө үү.",
+        "segments": [
+          "1) V₂O₅ катализатор нь зөвхөн ",
+          {
+            "blankId": 0,
+            "options": [
+              "урвалын хурдыг",
+              "урвалын ΔH-ийг",
+              "тэнцвэрийн гарцыг"
+            ],
+            "correct": "урвалын хурдыг"
+          },
+          " нэмэгдүүлнэ.<br>2) Даралт 1–2 атм байхад хангалттай учир нь гарц ",
+          {
+            "blankId": 1,
+            "options": [
+              "50%",
+              "98–99%",
+              "15%"
+            ],
+            "correct": "98–99%"
+          },
+          " хүрдэг.<br>3) Катализаторын үелсэн давхаргаас дулаан зайлуулж байхгүй бол температур хэт өсөж гарц ",
+          {
+            "blankId": 2,
+            "options": [
+              "100% болно",
+              "буурна",
+              "өснө"
+            ],
+            "correct": "буурна"
+          },
+          "."
+        ],
+        "explain": "Урвал экзотерм тул контактын аппаратад дулаан зайлуулж 450 °C-д тогтвортой барьдаг.",
+        "inlineTheory": {
+          "title": "Олон талт шалгалт",
+          "content": "Хурд (V₂O₅, T=450°C) + Тэнцвэр (O₂ илүүдэл, T≤450°C, SO₃ зайлуулах)."
+        },
+        "remediation": [
+          {
+            "q": "Катализатор V₂O₅-ийг яагаад жижиг үрэл, сүвэрхэг хэлбэртэй хийдэг вэ?",
+            "opts": [
+              "Хийтэй хүрэлцэх гадаргуугийн талбайг олон дахин ихэсгэхийн тулд",
+              "Хүнд болгох гэж"
+            ],
+            "correct": 0,
+            "explain": "Гадаргуу их = хурд их."
+          },
+          {
+            "q": "Хэрэв системээс SO₃-ыг тасралтгүй соруулж авбал тэнцвэр яах вэ?",
+            "opts": [
+              "Зүүн тийш",
+              "Баруун (SO₃ үүсэх) тийш шилжинэ"
+            ],
+            "correct": 1,
+            "explain": "Бүтээгдэхүүн багасах = шулуун урвал."
+          },
+          {
+            "q": "Пирит шатаах 1-р шатны урвал (4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂) эргэх урвал уу?",
+            "opts": [
+              "Үгүй, нэг чиглэлийн эргэшгүй урвал",
+              "Тийм"
+            ],
+            "correct": 0,
+            "explain": "Шатах урвал бүрэн явагдана."
+          },
+          {
+            "q": "Контактын аппаратын температур 450 °C-аас 650 °C болвол тэнцвэрийн тогтмол K_c яах вэ?",
+            "opts": [
+              "Ихсэнэ",
+              "Буурна (экзотерм тул)"
+            ],
+            "correct": 1,
+            "explain": "Экзотерм урвалын K_c T өсөхөд буурдаг."
+          }
+        ]
+      },
+      {
+        "id": "III_10",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "10. [10.5.3.1 • Сонгох] Хүхэр, Хүхрийн диоксид, Хүхрийн хүчил гуравтай холбоотой дараах мэдэгдлүүдээс АЛЬ нь БУРУУ бэ?",
+        "options": [
+          "Шингэрүүлсэн хүхрийн хүчил нь зэстэй урвалдаж устөрөгч (H₂) хий ялгаруулна",
+          "Хүхэр нь усанд уусдаггүй шар өнгийн хатуу бодис",
+          "SO₂ нь агаараас хүнд, усанд уусаж хүхэрлэг хүчил (H₂SO₃) үүсгэнэ",
+          "Концентрацитай H₂SO₄ нь усыг хүчтэй татдаг тул хий хатаахад ашигладаг"
+        ],
+        "correct": 0,
+        "explain": "Зэс нь устөрөгчөөс идэвхгүй тул шингэрүүлсэн H₂SO₄-тэй ОГТ урвалдахгүй (зөвхөн халуун концентрацитай H₂SO₄-тэй SO₂↑ үүсгэн урвалдана).",
+        "inlineTheory": {
+          "title": "Элбэг алддаг асуулт",
+          "content": "Cu + H₂SO₄(шинг.) → ❌ Урвалгүй!<br>Cu + 2H₂SO₄(конц., Δ) → CuSO₄ + SO₂↑ + 2H₂O ✅."
+        },
+        "remediation": [
+          {
+            "q": "Ямар хийг конц. H₂SO₄-ээр хатааж БОЛОХГҮЙ вэ? (Анхаар: суурилаг хий!)",
+            "opts": [
+              "Хүчилтөрөгч (O₂)",
+              "Аммиак (NH₃) — учир нь хүчилтэй урвалдаж (NH₄)₂SO₄ давс болно!"
+            ],
+            "correct": 1,
+            "explain": "NH₃ суурилаг тул CaO эсвэл NaOH-аар хатаана."
+          },
+          {
+            "q": "CO₂ ба H₂ хийг конц. H₂SO₄-ээр хатааж болох уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм, тэд хүчилтэй урвалдахгүй"
+            ],
+            "correct": 1,
+            "explain": "Саармаг ба хүчлийн хийг хатаана."
+          },
+          {
+            "q": "Концентрацитай H₂SO₄ нь H₂S хийтэй урвалд орж болох уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм (исэлдүүлж S↓ болон SO₂ үүсгэнэ), тиймээс H₂S-ийг ч хатаахгүй!"
+            ],
+            "correct": 1,
+            "explain": "H₂S + H₂SO₄ → S↓ + SO₂ + 2H₂O."
+          },
+          {
+            "q": "Усанд SO₂ уусахад үүсдэг H₂SO₃ хүчил нь хүчтэй хүчил үү, сул хүчил үү?",
+            "opts": [
+              "Маш хүчтэй хүчил",
+              "Сул, тогтворгүй хоёр суурьт хүчил"
+            ],
+            "correct": 1,
+            "explain": "H₂SO₃ ⇌ H₂O + SO₂."
+          }
+        ]
+      },
+      {
+        "id": "III_11",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "11. [10.5.3.1 • Сонгох] Лабораторид SO₂ хийг гарган авах хамгийн тохиромжтой 2 аргыг сонгоно уу.",
+        "options": [
+          "1) Na₂SO₃(хат) + H₂SO₄ → Na₂SO₄ + H₂O + SO₂↑;   2) Cu + 2H₂SO₄(конц., Δ) → CuSO₄ + SO₂↑ + 2H₂O",
+          "1) Na₂SO₄ + HCl → SO₂;   2) Cu + H₂SO₄(шинг.)",
+          "1) NaCl + H₂SO₄ → SO₂",
+          "1) CaCO₃ + HCl → SO₂"
+        ],
+        "correct": 0,
+        "explain": "Сульфитад (Na₂SO₃) хүчил нэмэхэд тогтворгүй H₂SO₃ үүсээд шууд SO₂↑ ялгарна; эсвэл зэсийг халуун конц. H₂SO₄-д уусгаж авна.",
+        "inlineTheory": {
+          "title": "Лабораторийн SO₂ авах 2 арга",
+          "content": "• <b>Халаалтгүй:</b> Na₂SO₃ + H₂SO₄ → Na₂SO₄ + SO₂↑ + H₂O.<br>• <b>Халаалттай:</b> Cu + 2H₂SO₄(конц) → CuSO₄ + SO₂↑ + 2H₂O."
+        },
+        "remediation": [
+          {
+            "q": "Na₂SO₃ + 2HCl → 2NaCl + H₂O + ? хоосон зайд юу үүсэх вэ?",
+            "opts": [
+              "SO₂↑",
+              "H₂S↑"
+            ],
+            "correct": 0,
+            "explain": "Сульфит + хүчил = SO₂."
+          },
+          {
+            "q": "Лабораторид SO₂ хий ялгарч байгааг татах шүүгээнд яагаад хийдэг вэ?",
+            "opts": [
+              "Тэсрэх хий тул",
+              "SO₂ нь хортой, амьсгалын замыг хүчтэй цочроодог тул"
+            ],
+            "correct": 1,
+            "explain": "Аюулгүй ажиллагаа."
+          },
+          {
+            "q": "1 моль Cu нь конц. H₂SO₄-тэй урвалдахад хэдэн моль SO₂ ялгарах вэ?",
+            "opts": [
+              "2 моль",
+              "1 моль SO₂ (Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O)"
+            ],
+            "correct": 1,
+            "explain": "1:1 харьцаатай."
+          },
+          {
+            "q": "Хэрэв Cu + 2H₂SO₄ урвалд 2 моль H₂SO₄ ордог бол түүний хэд нь исэлдүүлэгч, хэд нь давс үүсгэгч болсон бэ?",
+            "opts": [
+              "Хоёулаа SO₂ болсон",
+              "1 моль нь SO₂ болж исэлдүүлэгч, 1 моль нь CuSO₄ болж давс үүсгэгч"
+            ],
+            "correct": 1,
+            "explain": "Тэнцүү 1:1 хуваагдана."
+          }
+        ]
+      },
+      {
+        "id": "III_12",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "12. [10.5.2.1 • Сонгох] Барилгын ажилд шохойн зуурмаг (Ca(OH)₂ + элс + ус) нь тоосго хооронд бат бөх наалдаж чулууждаг. Энэ процессийн химийн шалтгаан юу вэ?",
+        "options": [
+          "Шохой хүйтэнд хөлддөг тул",
+          "Ca(OH)₂ агаарын хүчилтөрөгчтэй шатаж CaO болдог тул",
+          "Элс нь усанд уусдаг тул",
+          "Ус ууршихын зэрэгцээ Ca(OH)₂ агаарын CO₂-ыг шингээж хатуу, усанд уусдаггүй CaCO₃ талст үүсгэдэг тул"
+        ],
+        "correct": 3,
+        "explain": "Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O. Элс (SiO₂) нь зуурмагийг хагарахаас сэргийлж бат бөх араг үүсгэнэ.",
+        "inlineTheory": {
+          "title": "Барилгын шохой хатуурах",
+          "content": "Ca(OH)₂ + CO₂ → <b>CaCO₃</b> (шинэ гантиг/шохойн чулуу үүснэ) + H₂O."
+        },
+        "remediation": [
+          {
+            "q": "Шинээр шохойдож барьсан байшингийн хана эхний хэдэн өдөр яагаад чийгтэй байдаг вэ?",
+            "opts": [
+              "Ca(OH)₂ + CO₂ → CaCO₃ + H₂O урвалаар ус (H₂O) чөлөөлөгддөг тул",
+              "Бороо орсон тул"
+            ],
+            "correct": 0,
+            "explain": "Ус ялгарна."
+          },
+          {
+            "q": "Эртний орд харшийн шохойн зуурмаг зуун жил болоход яагаад улам бат бөх болдог вэ?",
+            "opts": [
+              "Ус шингээдэг тул",
+              "Маш удаан хугацаанд бүрэн CaCO₃ болж талстждаг тул"
+            ],
+            "correct": 1,
+            "explain": "Бүх Ca(OH)₂ карбонатжина."
+          },
+          {
+            "q": "Өндөр чийгшилтэй подвал буюу усан доор энгийн шохой хатуурч чадах уу?",
+            "opts": [
+              "Муу (CO₂ нэвтрэхгүй, ус ууршихгүй тул усан доор гидравлик цемент хэрэглэнэ)",
+              "Маш хурдан хатуурна"
+            ],
+            "correct": 0,
+            "explain": "Агаарын CO₂ хэрэгтэй."
+          },
+          {
+            "q": "Шохойн сүү бэлтгэх түүхий эд юу вэ?",
+            "opts": [
+              "CaO + H₂O",
+              "CaCl₂ + H₂O"
+            ],
+            "correct": 0,
+            "explain": "Түүхий шохойг унтраана."
+          }
+        ]
+      },
+      {
+        "id": "III_13",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "13. [10.5.3.2 • Сонгох] Контактын аргын 2-р шатанд **`2SO₂ + O₂ ⇌ 2SO₃`** урвалын хурдыг нэмэгдүүлэх боловч **тэнцвэрийн гарцыг өөрчлөхгүй** хүчин зүйл аль нь вэ?",
+        "options": [
+          "Даралтыг 1 атм-аас 5 атм болгох",
+          "Температурыг 450 °C-аас 700 °C болгох",
+          "Хүчилтөрөгчийн (O₂) концентрацийг ихэсгэх",
+          "V₂O₅ катализатор нэмэх"
+        ],
+        "correct": 3,
+        "explain": "Зөвхөн КАТАЛИЗАТОР нь шулуун ба буцах урвалын хурдыг адилхан өсгөдөг тул тэнцвэрийн гарцыг өөрчлөхгүй. Бусад 3 нь тэнцвэрийг шилжүүлнэ.",
+        "inlineTheory": {
+          "title": "Хурд vs Тэнцвэр",
+          "content": "• <b>Катализатор:</b> Хурд ↑, Гарц өөрчлөгдөхгүй.<br>• <b>T, P, Концентраци:</b> Хоёуланд нь нөлөөлнө!"
+        },
+        "remediation": [
+          {
+            "q": "Температурыг 700 °C болговол гарц яах вэ?",
+            "opts": [
+              "Буурна (ΔH < 0 тул)",
+              "Өснө"
+            ],
+            "correct": 0,
+            "explain": "Экзотерм урвал."
+          },
+          {
+            "q": "O₂-ийн концентрацийг өсгөвөл гарц яах вэ?",
+            "opts": [
+              "SO₂-ийн хувирах гарц өснө",
+              "Буурна"
+            ],
+            "correct": 0,
+            "explain": "Урвалж нэмэхэд тэнцвэр баруун тийш шилжинэ."
+          },
+          {
+            "q": "Даралтыг өсгөвөл тэнцвэр аль тийш шилжих вэ?",
+            "opts": [
+              "Зүүн тал руу",
+              "Баруун (2 моль SO₃) тал руу"
+            ],
+            "correct": 1,
+            "explain": "3 моль → 2 моль."
+          },
+          {
+            "q": "Катализатор ямар механизмаар хурдыг өсгөдөг вэ?",
+            "opts": [
+              "Идэвхжлийн энерги (Eₐ) багатай өөр замаар урвалыг явуулна",
+              "Молекулыг халаана"
+            ],
+            "correct": 0,
+            "explain": "Eₐ буурна."
+          }
+        ]
+      },
+      {
+        "id": "III_14",
+        "criterion": "10.5.3.1",
+        "type": "match",
+        "text": "14. [10.5.3.1 • Харгалзуулах] Хүхэр ба түүний нэгдлийн 4 онцгой урвалыг үр дүнтэй нь харгалзуулна уу.",
+        "pairs": [
+          {
+            "left": "Сахар + конц. H₂SO₄",
+            "right": "Ус сугалж хар нүүрс (C) үүсгэнэ"
+          },
+          {
+            "left": "Cu + халуун конц. H₂SO₄",
+            "right": "SO₂↑ хий ба цэнхэр CuSO₄ үүсгэнэ"
+          },
+          {
+            "left": "H₂SO₄ + BaCl₂",
+            "right": "Хүчилд уусдаггүй цагаан BaSO₄↓ тунадас"
+          },
+          {
+            "left": "SO₂ + H₂O",
+            "right": "Сул хүхэрлэг хүчил (H₂SO₃)"
+          }
+        ],
+        "explain": "Хүхрийн нэгдлийн чанарын 4 гол урвалыг ялгаж мэдэх нь бодлого ба туршилт тайлбарлахад чухал.",
+        "inlineTheory": {
+          "title": "Хүхрийн 4 гол урвал",
+          "content": "Дегидратаци (сахар), Исэлдүүлэлт (Cu→SO₂), Тунадас (BaSO₄), Гидратаци (SO₂→H₂SO₃)."
+        },
+        "remediation": [
+          {
+            "q": "Эдгээрээс аль урвал нь сульфат ион (SO₄²⁻)-ыг таних урвал вэ?",
+            "opts": [
+              "BaCl₂ + H₂SO₄ → BaSO₄↓",
+              "Сахар + H₂SO₄"
+            ],
+            "correct": 0,
+            "explain": "BaSO₄ цагаан тунадас."
+          },
+          {
+            "q": "Fe + шингэрүүлсэн H₂SO₄ урвалаар ямар хий ялгарах вэ?",
+            "opts": [
+              "H₂↑ (FeSO₄ + H₂↑)",
+              "SO₂↑"
+            ],
+            "correct": 0,
+            "explain": "Шингэрүүлсэн хүчил H₂ өгнө."
+          },
+          {
+            "q": "Харин Fe + халуун конц. H₂SO₄ урвалдвал ямар хий ялгарах вэ?",
+            "opts": [
+              "H₂↑",
+              "SO₂↑ (ба Fe₂(SO₄)₃)"
+            ],
+            "correct": 1,
+            "explain": "Конц. H₂SO₄ халаахад SO₂ өгдөг."
+          },
+          {
+            "q": "SO₂ нь хүчлийн оксид уу, суурийн оксид уу?",
+            "opts": [
+              "Хүчлийн оксид",
+              "Суурийн оксид"
+            ],
+            "correct": 0,
+            "explain": "Металл бишийн оксид."
+          }
+        ]
+      },
+      {
+        "id": "III_15",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "15. [10.5.2.1 • Сонгох] Кальцийн оксид (CaO) ба цахиурын диоксид (SiO₂)-ын урвал ямар орчинд явагддаг бөгөөд ямар салбарт чухал вэ?",
+        "options": [
+          "Огт урвалд орохгүй",
+          "Хүйтэн усанд явагдана",
+          "Өндөр температурт (домны зуух ба цемент/шилний зуух) CaO + SiO₂ → CaSiO₃ урвал явагдаж шаарга буюу силикат үүсгэнэ",
+          "Хүний ходоодонд явагдана"
+        ],
+        "correct": 2,
+        "explain": "CaO (хатуу) + SiO₂ (хатуу) нь хүйтэнд урвалдахгүй, харин 1200–1500 °C-д хайлж CaSiO₃ үүсгэн төмөр хайлуулахад шаарга болдог.",
+        "inlineTheory": {
+          "title": "Өндөр температурын силикат үүсэл",
+          "content": "CaO + SiO₂ —(1400 °C)→ CaSiO₃ (Металлургийн шаарга, Цемент, Шил)."
+        },
+        "remediation": [
+          {
+            "q": "Энэ урвал ямар төрлийн урвал вэ?",
+            "opts": [
+              "Нэгдэх урвал (суурийн оксид + хүчлийн оксид)",
+              "Халах урвал"
+            ],
+            "correct": 0,
+            "explain": "2 оксид 1 давс болсон."
+          },
+          {
+            "q": "CaSiO₃ доторх цахиурын исэлдэхүйн хэм хэд вэ?",
+            "opts": [
+              "+2",
+              "+4"
+            ],
+            "correct": 1,
+            "explain": "+2 + x + 3(-2) = 0 ⇒ +4."
+          },
+          {
+            "q": "Хэрэв SiO₂-ийн оронд элсний оронд Al₂O₃ байвал мөн CaO-тай өндөр температурт урвалдах уу?",
+            "opts": [
+              "Үгүй",
+              "Тийм (кальцийн алюминат — цементийн бүрэлдэхүүн)"
+            ],
+            "correct": 1,
+            "explain": "Амфотер Al₂O₃ суурийн оксидтой нэгдэнэ."
+          },
+          {
+            "q": "Цемент усаар зуурсны дараа яагаад усан доор ч хатуурч чаддаг вэ?",
+            "opts": [
+              "Кальцийн силикат ба алюминатууд устай гидрат талст үүсгэж барьцалддаг тул",
+              "Хөлддөг тул"
+            ],
+            "correct": 0,
+            "explain": "Гидравлик барьцалдуулагч."
+          }
+        ]
+      }
+    ]
+  },
+  "IV": {
+    "shortTitle": "Шохойн чулуу & Хүхрийн хүчлийн тооцоот бодлого",
+    "title": "IV түвшин: Шохойн чулууны эргэлт ба Контактын аргын стехиометрийн тооцоо",
+    "criteria": "Шалгуур (10.5.2.1-IV, 10.5.3.1-IV, 10.5.3.2-IV): Шохойн чулууны бодлого; S/SO₂/H₂SO₄-ийн гарган авах ба шинж чанар; цэвэршил, гарц (%) оролцсон хүхрийн хүчлийн стехиометрийн бодлого.",
+    "questions": [
+      {
+        "id": "IV_1",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "1. [10.5.2.1 • Бодлого] 20% элсний хольцтой **250 г** шохойн чулууг бүрэн шатаажээ. Гарсан түүхий шохойн (CaO) масс ба ХН-д ялгарсан CO₂-ийн эзэлхүүнийг олно уу. (M(CaCO₃)=100, M(CaO)=56)",
+        "options": [
+          "56 г CaO  ба  22.4 л CO₂",
+          "140 г CaO  ба  56.0 л CO₂",
+          "224 г CaO  ба  89.6 л CO₂",
+          "112 г CaO  ба  44.8 л CO₂"
+        ],
+        "correct": 3,
+        "explain": "Цэвэр CaCO₃ = 80% ⇒ m(CaCO₃) = 250 × 0.80 = 200 г. n(CaCO₃) = 200 / 100 = 2 моль. CaCO₃ → CaO + CO₂↑ тул n(CaO) = 2 моль (2×56 = 112 г), n(CO₂) = 2 моль (2×22.4 = 44.8 л).",
+        "inlineTheory": {
+          "title": "Хольцтой шохойн чулууны бодлого",
+          "content": "1) Хольцыг хасаж цэвэр <b>m(CaCO₃) = m(хүдэр) × (100% − хольц%)</b> ол.<br>2) n = m / 100 → n(CaO) = n(CO₂) = n(CaCO₃)."
+        },
+        "remediation": [
+          {
+            "q": "20% хольцтой 250 г чулуунд хэдэн грамм цэвэр CaCO₃ байх вэ?",
+            "opts": [
+              "50 г",
+              "200 г (80%)"
+            ],
+            "correct": 1,
+            "explain": "250 × 0.8 = 200 г."
+          },
+          {
+            "q": "200 г CaCO₃ (M=100) хэдэн моль болох вэ?",
+            "opts": [
+              "2.5 моль",
+              "2 моль"
+            ],
+            "correct": 1,
+            "explain": "200 / 100 = 2."
+          },
+          {
+            "q": "1 моль CaO (M=56) хэдэн грамм вэ?",
+            "opts": [
+              "56 г",
+              "40 г"
+            ],
+            "correct": 0,
+            "explain": "40 + 16 = 56."
+          },
+          {
+            "q": "Үлдсэн 50 г хольц шатаах үед яах вэ?",
+            "opts": [
+              "Өөрчлөгдөхгүй (эсвэл 56 г CaO-ийн заримтай шаарга болж болно)",
+              "CO₂ болж ниснэ"
+            ],
+            "correct": 0,
+            "explain": "Инерт хольц CO₂ гаргахгүй."
+          }
+        ]
+      },
+      {
+        "id": "IV_2",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "2. [10.5.2.1 • Бодлого] 11.2 г түүхий шохой (CaO)-г усаар унтрааж шохойн сүү бэлдээд дундуур нь ХН-д **3.36 л CO₂** хий нэвтрүүлжээ. Хэдэн грамм **CaCO₃** тунадас буусан бэ? (M(CaO)=56, M(CaCO₃)=100)",
+        "options": [
+          "30 г CaCO₃",
+          "10 г CaCO₃",
+          "20 г CaCO₃",
+          "15 г CaCO₃"
+        ],
+        "correct": 3,
+        "explain": "n(CaO) = 11.2 / 56 = 0.2 моль ⇒ n(Ca(OH)₂) = 0.2 моль. n(CO₂) = 3.36 / 22.4 = 0.15 моль! CO₂ нь 0.15 < 0.2 тул дутагдалтай (хязгаарлагч урвалж). Иймд n(CaCO₃) = 0.15 моль ⇒ m = 0.15 × 100 = 15 г!",
+        "inlineTheory": {
+          "title": "Хязгаарлагч урвалжийн шалгалт",
+          "content": "Хоёр урвалжийн моль өгөгдсөн бол <b>бага мольтойгоор нь</b> (хязгаарлагч) бүтээгдэхүүнийг бодно!"
+        },
+        "remediation": [
+          {
+            "q": "11.2 г CaO хэдэн моль вэ?",
+            "opts": [
+              "0.2 моль",
+              "0.1 моль"
+            ],
+            "correct": 0,
+            "explain": "11.2 / 56 = 0.2."
+          },
+          {
+            "q": "3.36 л CO₂ ХН-д хэдэн моль вэ?",
+            "opts": [
+              "0.3 моль",
+              "0.15 моль"
+            ],
+            "correct": 1,
+            "explain": "3.36 / 22.4 = 0.15."
+          },
+          {
+            "q": "Урвалын дараа хэдэн моль Ca(OH)₂ илүүдэж үлдэх вэ?",
+            "opts": [
+              "0 моль",
+              "0.05 моль (0.2 − 0.15)"
+            ],
+            "correct": 1,
+            "explain": "0.05 моль илүү."
+          },
+          {
+            "q": "Хэрэв 4.48 л CO₂ (0.2 моль) нэвтрүүлсэн бол хэдэн грамм CaCO₃ үүсэх байсан бэ?",
+            "opts": [
+              "15 г",
+              "20 г"
+            ],
+            "correct": 1,
+            "explain": "0.2 × 100 = 20 г."
+          }
+        ]
+      },
+      {
+        "id": "IV_3",
+        "criterion": "10.5.2.1",
+        "type": "fill",
+        "text": "3. [10.5.2.1 • Бодлого] 500 г шохойн чулууг 80%-ийн гарцтайгаар шатааж, гарсан бүх CaO-г усаар унтраахад хэдэн грамм Ca(OH)₂ үүсэхийг бодно уу. (M(CaCO₃)=100, M(Ca(OH)₂)=74)",
+        "segments": [
+          "1) Анхны n(CaCO₃) = 500 / 100 = ",
+          {
+            "blankId": 0,
+            "options": [
+              "2.5 моль",
+              "10 моль",
+              "5 моль"
+            ],
+            "correct": "5 моль"
+          },
+          ".<br>2) 80% гарцаар үүсэх CaO: n(CaO) = 5 × 0.80 = ",
+          {
+            "blankId": 1,
+            "options": [
+              "2 моль",
+              "4 моль",
+              "5 моль"
+            ],
+            "correct": "4 моль"
+          },
+          ".<br>3) Бүх CaO-г унтраахад үүсэх Ca(OH)₂-ийн масс: 4 × 74 = ",
+          {
+            "blankId": 2,
+            "options": [
+              "296 г",
+              "370 г",
+              "148 г"
+            ],
+            "correct": "296 г"
+          },
+          "."
+        ],
+        "explain": "5 моль → 80% гарц = 4 моль CaO → 4 моль Ca(OH)₂ = 4 × 74 = 296 г.",
+        "inlineTheory": {
+          "title": "Олон шаттай эргэлтийн тооцоо",
+          "content": "CaCO₃ → CaO → Ca(OH)₂ (бүгд 1:1:1 молийн харьцаатай!)."
+        },
+        "remediation": [
+          {
+            "q": "Ca(OH)₂-ийн молийн масс хэд вэ? (Ca=40, O=16, H=1)",
+            "opts": [
+              "58 г/моль",
+              "74 г/моль"
+            ],
+            "correct": 1,
+            "explain": "40 + 2×17 = 74."
+          },
+          {
+            "q": "4 моль CaO-г бүрэн унтраахад дор хаяж хэдэн грамм ус (M=18) хэрэгтэй вэ?",
+            "opts": [
+              "36 г",
+              "72 г (4 × 18)"
+            ],
+            "correct": 1,
+            "explain": "CaO + H₂O → Ca(OH)₂."
+          },
+          {
+            "q": "Хэрэв 4 моль Ca(OH)₂ нь агаарт бүрэн хатуурвал хэдэн грамм CaCO₃ болох вэ?",
+            "opts": [
+              "400 г (4 × 100)",
+              "296 г"
+            ],
+            "correct": 0,
+            "explain": "4 моль CaCO₃."
+          },
+          {
+            "q": "Тэгвэл анх 500 г CaCO₃ байснаас 80% гарцаар эцэст нь 400 г CaCO₃ эргэж үүсдэг нь үнэн үү?",
+            "opts": [
+              "Үгүй",
+              "Тийм (500 × 0.8 = 400 г)"
+            ],
+            "correct": 1,
+            "explain": "Битүү эргэлтэд нийт гарц 80%."
+          }
+        ]
+      },
+      {
+        "id": "IV_4",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "4. [10.5.2.1 • Бодлого] 25 г цэвэр бус гантиг чулуун дээр илүүдэл HCl нэмэхэд ХН-д **4.48 л CO₂** хий ялгарав. Гантиг дахь **CaCO₃-ийн цэвэршилтийн хувийг** олно уу. (M(CaCO₃)=100)",
+        "options": [
+          "90%",
+          "80%",
+          "60%",
+          "50%"
+        ],
+        "correct": 1,
+        "explain": "n(CO₂) = 4.48 / 22.4 = 0.2 моль. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑ тул n(CaCO₃) = 0.2 моль ⇒ m(CaCO₃) = 0.2 × 100 = 20 г. Цэвэршил = (20 / 25) × 100% = 80%!",
+        "inlineTheory": {
+          "title": "Цэвэршилтийн хувь олох",
+          "content": "<b>Цэвэршил % = (m(цэвэр бодис) / m(нийт дээж)) × 100%</b>."
+        },
+        "remediation": [
+          {
+            "q": "4.48 л CO₂ ХН-д хэдэн моль болох вэ?",
+            "opts": [
+              "0.4 моль",
+              "0.2 моль"
+            ],
+            "correct": 1,
+            "explain": "4.48 / 22.4 = 0.2."
+          },
+          {
+            "q": "0.2 моль CaCO₃ хэдэн грамм болох вэ?",
+            "opts": [
+              "10 г",
+              "20 г"
+            ],
+            "correct": 1,
+            "explain": "0.2 × 100 = 20 г."
+          },
+          {
+            "q": "20 / 25 × 100% хэдэн хувь вэ?",
+            "opts": [
+              "75%",
+              "80%"
+            ],
+            "correct": 1,
+            "explain": "20/25 = 0.8 = 80%."
+          },
+          {
+            "q": "Гантиг доторх үлдсэн 5 г (20%) элсний хольц HCl-тэй урвалд орох уу?",
+            "opts": [
+              "Тийм",
+              "Үгүй (SiO₂ нь HCl-тэй урвалдахгүй тунаж үлдэнэ)"
+            ],
+            "correct": 1,
+            "explain": "SiO₂ хүчилд уусдаггүй."
+          }
+        ]
+      },
+      {
+        "id": "IV_5",
+        "criterion": "10.5.2.1",
+        "type": "mcq",
+        "text": "5. [10.5.2.1 • Бодлого] Массын өөрчлөлтийн бодлого: 50 г CaCO₃-ыг хүчтэй халаасны дараа үлдэгдэл хатуу бодисын масс **39 г** болтол буурав. CaCO₃-ын хэдэн хувь нь задарсан бэ?",
+        "options": [
+          "100%",
+          "22%",
+          "50% (25 г CaCO₃ задарч 11 г CO₂ дэгдсэн)",
+          "78%"
+        ],
+        "correct": 2,
+        "explain": "Массын алдагдал = дэгдсэн CO₂-ийн масс = 50 − 39 = 11 г. n(CO₂) = 11 / 44 = 0.25 моль ⇒ задарсан n(CaCO₃) = 0.25 моль = 25 г. 25 / 50 = 50%!",
+        "inlineTheory": {
+          "title": "Массын алдагдал = Дэгдсэн CO₂",
+          "content": "<b>Δm = m(анхны) − m(үлдэгдэл) = m(CO₂↑)</b>."
+        },
+        "remediation": [
+          {
+            "q": "50 г-аас 39 г үлдсэн бол дэгдсэн CO₂-ийн масс хэд вэ?",
+            "opts": [
+              "39 г",
+              "11 г"
+            ],
+            "correct": 1,
+            "explain": "50 − 39 = 11 г."
+          },
+          {
+            "q": "11 г CO₂ (M=44) хэдэн моль болох вэ?",
+            "opts": [
+              "0.25 моль",
+              "0.5 моль"
+            ],
+            "correct": 0,
+            "explain": "11 / 44 = 0.25."
+          },
+          {
+            "q": "Хэрэв 50 г CaCO₃ 100% задарсан бол үлдэгдэл CaO хэдэн грамм байх байсан бэ?",
+            "opts": [
+              "28 г (0.5 × 56)",
+              "39 г"
+            ],
+            "correct": 0,
+            "explain": "22 г CO₂ дэгдэж 28 г CaO үлдэнэ."
+          },
+          {
+            "q": "Энэ бодлогод үлдсэн 39 г хатуу холимог дотор хэдэн грамм CaO, хэдэн грамм задраагүй CaCO₃ байгаа вэ?",
+            "opts": [
+              "14 г CaO + 25 г CaCO₃ = 39 г",
+              "28 г CaO + 11 г CaCO₃"
+            ],
+            "correct": 0,
+            "explain": "0.25×56 = 14 г CaO; 25 г CaCO₃."
+          }
+        ]
+      },
+      {
+        "id": "IV_6",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "6. [10.5.3.1 • Бодлого] 12.8 г зэсийг илүүдэл халуун концентрацитай хүхрийн хүчилтэй (H₂SO₄) урвалд оруулжээ. ХН-д хэдэн литр SO₂ хий ялгарч, хэдэн грамм CuSO₄ үүсэх вэ? (M(Cu)=64, M(CuSO₄)=160)",
+        "options": [
+          "2.24 л SO₂  ба  16 г CuSO₄",
+          "4.48 л SO₂  ба  32 г CuSO₄",
+          "8.96 л SO₂  ба  64 г CuSO₄",
+          "0 л (урвал явагдахгүй)"
+        ],
+        "correct": 1,
+        "explain": "n(Cu) = 12.8 / 64 = 0.2 моль. Cu + 2H₂SO₄(конц) → CuSO₄ + SO₂↑ + 2H₂O. Харьцаа 1:1:1 тул n(SO₂) = 0.2 моль (4.48 л), n(CuSO₄) = 0.2 моль (0.2×160 = 32 г).",
+        "inlineTheory": {
+          "title": "Cu + конц. H₂SO₄ тооцоо",
+          "content": "Cu : SO₂ : CuSO₄ = 1 : 1 : 1 (харин H₂SO₄ = 2!)."
+        },
+        "remediation": [
+          {
+            "q": "12.8 г Cu (M=64) хэдэн моль вэ?",
+            "opts": [
+              "0.2 моль",
+              "0.5 моль"
+            ],
+            "correct": 0,
+            "explain": "12.8 / 64 = 0.2."
+          },
+          {
+            "q": "Уг урвалд хэдэн моль H₂SO₄ зарцуулагдсан бэ?",
+            "opts": [
+              "0.2 моль",
+              "0.4 моль (1:2 харьцаатай)"
+            ],
+            "correct": 1,
+            "explain": "0.2 × 2 = 0.4 моль."
+          },
+          {
+            "q": "0.2 моль SO₂ ХН-д хэдэн литр болох вэ?",
+            "opts": [
+              "4.48 л",
+              "2.24 л"
+            ],
+            "correct": 0,
+            "explain": "0.2 × 22.4 = 4.48."
+          },
+          {
+            "q": "Хэрэв 4.48 л SO₂-ыг илүүдэл NaOH уусмалаар шингээвэл хэдэн грамм Na₂SO₃ (M=126) үүсэх вэ?",
+            "opts": [
+              "25.2 г (0.2 × 126)",
+              "12.6 г"
+            ],
+            "correct": 0,
+            "explain": "SO₂ + 2NaOH → Na₂SO₃ + H₂O."
+          }
+        ]
+      },
+      {
+        "id": "IV_7",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "7. [10.5.3.1 • Сонгох] Хүхэр (S₈), SO₂, SO₃, H₂SO₄ гэсэн 4 бодисыг физик төлөв (20 °C-д), химийн шинж ба гарган авах аргаар нь ЗӨВ харьцуулсан мөр аль нь вэ?",
+        "options": [
+          "Бүгд өрөөний температурт хий",
+          "S₈ (шар хатуу, усанд уусахгүй) → SO₂ (өнгөгүй хүчлийн хий, H₂SO₃ үүсгэнэ) → SO₃ (дэгдэмхий шингэн/хатуу, H₂SO₄-ийн ангидрид) → H₂SO₄ (хүнд тослог шингэн, хүчтэй хүчил)",
+          "SO₃ нь усанд уусаж H₂S үүсгэнэ",
+          "S₈ (хий) → SO₂ (хатуу) → SO₃ (хүчтэй суурь)"
+        ],
+        "correct": 1,
+        "explain": "Хүхрийн эгнээний төлөв ба шинж: S₈ (хатуу, туйлгүй) → SO₂ (хий, хүчиллэг) → SO₃ (шингэн/хатуу, 45 °C буцална) → H₂SO₄ (өтгөн хүнд шингэн, 1.84 г/см³).",
+        "inlineTheory": {
+          "title": "S → SO₂ → SO₃ → H₂SO₄ харьцуулалт",
+          "content": "Төлөв (20 °C): Хатуу → Хий → Шингэн(T_б=45°C) → Өтгөн шингэн."
+        },
+        "remediation": [
+          {
+            "q": "Эдгээрээс аль нь 20 °C-д ХИЙ төлөвт оршдог вэ?",
+            "opts": [
+              "S₈",
+              "SO₂"
+            ],
+            "correct": 1,
+            "explain": "SO₂ -10 °C-д буцална."
+          },
+          {
+            "q": "Яагаад H₂SO₄-ийн буцлах цэг (~337 °C) SO₂-аас (-10 °C) маш өндөр вэ?",
+            "opts": [
+              "H₂SO₄ молекулууд хоорондоо хүчтэй УСТӨРӨГЧИЙН ХОЛБОО үүсгэдэг тул",
+              "Металл тул"
+            ],
+            "correct": 0,
+            "explain": "O–H бүлэг устөрөгчийн холбоо үүсгэнэ."
+          },
+          {
+            "q": "SO₂-ыг дан хүхрээс гадна сульфит давснаас гаргаж болох уу?",
+            "opts": [
+              "Тийм (Na₂SO₃ + 2HCl → 2NaCl + H₂O + SO₂↑)",
+              "Үгүй"
+            ],
+            "correct": 0,
+            "explain": "Лабораторийн үндсэн арга."
+          },
+          {
+            "q": "H₂SO₄-ийн ангидрид (усгүй оксид) аль нь вэ?",
+            "opts": [
+              "SO₂",
+              "SO₃ (H₂SO₄ − H₂O = SO₃)"
+            ],
+            "correct": 1,
+            "explain": "SO₃ + H₂O → H₂SO₄."
+          }
+        ]
+      },
+      {
+        "id": "IV_8",
+        "criterion": "10.5.3.1",
+        "type": "mcq",
+        "text": "8. [10.5.3.1 • Сонгох] Бодлого: 100 г 49%-ийн H₂SO₄ уусмалыг бүрэн саармагжуулахад хэдэн грамм NaOH (M=40) хэрэгтэй вэ? (M(H₂SO₄)=98)",
+        "options": [
+          "10 г NaOH",
+          "80 г NaOH",
+          "20 г NaOH",
+          "40 г NaOH"
+        ],
+        "correct": 3,
+        "explain": "m(H₂SO₄) = 100 × 0.49 = 49 г. n(H₂SO₄) = 49 / 98 = 0.5 моль. H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O тул n(NaOH) = 2 × 0.5 = 1.0 моль ⇒ m(NaOH) = 1.0 × 40 = 40 г.",
+        "inlineTheory": {
+          "title": "Саармагжуулалтын 1:2 харьцаа",
+          "content": "H₂SO₄ нь 2 суурьт хүчил тул <b>1 моль H₂SO₄ = 2 моль NaOH</b>."
+        },
+        "remediation": [
+          {
+            "q": "100 г 49%-ийн уусмалд хэдэн грамм цэвэр H₂SO₄ байх вэ?",
+            "opts": [
+              "98 г",
+              "49 г"
+            ],
+            "correct": 1,
+            "explain": "100 × 49% = 49 г."
+          },
+          {
+            "q": "49 г H₂SO₄ (M=98) хэдэн моль болох вэ?",
+            "opts": [
+              "0.5 моль",
+              "1 моль"
+            ],
+            "correct": 0,
+            "explain": "49 / 98 = 0.5."
+          },
+          {
+            "q": "Хэрэв NaOH-ийн оронд Ca(OH)₂ (M=74)-аар саармагжуулсан бол хэдэн грамм Ca(OH)₂ орох байсан бэ?",
+            "opts": [
+              "74 г",
+              "37 г (0.5 моль, учир нь H₂SO₄ + Ca(OH)₂ = 1:1)"
+            ],
+            "correct": 1,
+            "explain": "0.5 × 74 = 37 г."
+          },
+          {
+            "q": "Үүссэн Na₂SO₄ (M=142) давсны масс хэд вэ?",
+            "opts": [
+              "142 г",
+              "71 г (0.5 × 142)"
+            ],
+            "correct": 1,
+            "explain": "0.5 моль Na₂SO₄."
+          }
+        ]
+      },
+      {
+        "id": "IV_9",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "9. [10.5.3.2 • Бодлого] 20% хольцтой **150 т** пирит (FeS₂, M=120 г/моль)-ээс контактын аргаар **90% гарцтай** хэдэн тонн цэвэр H₂SO₄ (M=98) гарган авах вэ?",
+        "options": [
+          "88.2 т H₂SO₄",
+          "196.0 т H₂SO₄",
+          "220.5 т H₂SO₄",
+          "176.4 т H₂SO₄"
+        ],
+        "correct": 3,
+        "explain": "1) Цэвэр FeS₂ = 150 × 0.80 = 120 т ⇒ n(FeS₂) = 120 / 120 = 1 мегамоль. 2) FeS₂ → 2H₂SO₄ тул онолын n(H₂SO₄) = 2 мегамоль ⇒ m(онол) = 2 × 98 = 196 т. 3) Бодит гарц 90%: m = 196 × 0.90 = 176.4 т!",
+        "inlineTheory": {
+          "title": "Пирит → H₂SO₄-ийн 3 алхамт томьёо",
+          "content": "<b>FeS₂ → 2SO₂ → 2SO₃ → 2H₂SO₄</b><br>1) m(цэвэр FeS₂) = m(хүдэр) × Цэвэршил%<br>2) n(H₂SO₄, онол) = <b>2 × n(FeS₂)</b><br>3) m(бодит) = n × 98 × Гарц%"
+        },
+        "remediation": [
+          {
+            "q": "FeS₂-ийн молийн масс (M) хэд вэ? (Fe=56, S=32)",
+            "opts": [
+              "120 г/моль",
+              "88 г/моль"
+            ],
+            "correct": 0,
+            "explain": "56 + 2×32 = 120."
+          },
+          {
+            "q": "20% хольцтой 150 т хүдэрт хэдэн тонн цэвэр FeS₂ байх вэ?",
+            "opts": [
+              "120 т",
+              "30 т"
+            ],
+            "correct": 0,
+            "explain": "150 × 0.8 = 120."
+          },
+          {
+            "q": "1 моль FeS₂-ээс онолын хувьд хэдэн моль H₂SO₄ гарах вэ?",
+            "opts": [
+              "1 моль",
+              "2 моль"
+            ],
+            "correct": 1,
+            "explain": "Хүхрийн 2 атом."
+          },
+          {
+            "q": "196 т-ын 90%-ийг бодоход хэд гарах вэ?",
+            "opts": [
+              "180 т",
+              "176.4 т"
+            ],
+            "correct": 1,
+            "explain": "196 × 0.9 = 176.4."
+          }
+        ]
+      },
+      {
+        "id": "IV_10",
+        "criterion": "10.5.3.2",
+        "type": "fill",
+        "text": "10. [10.5.3.2 • Бодлого] **64 т** цэвэр хүхэр (S, M=32)-ээс 75%-ийн нийт гарцтайгаар хэдэн тонн **98%-ийн хүхрийн хүчлийн уусмал** гарган авахыг бодно уу. (M(H₂SO₄)=98)",
+        "segments": [
+          "1) n(S) = 64 / 32 = ",
+          {
+            "blankId": 0,
+            "options": [
+              "2 мегамоль",
+              "1 мегамоль",
+              "4 мегамоль"
+            ],
+            "correct": "2 мегамоль"
+          },
+          ".<br>2) 75% гарцаар үүсэх цэвэр H₂SO₄: n = 2 × 0.75 = 1.5 мегамоль ⇒ m(цэвэр H₂SO₄) = ",
+          {
+            "blankId": 1,
+            "options": [
+              "98 т",
+              "196 т",
+              "147 т"
+            ],
+            "correct": "147 т"
+          },
+          ".<br>3) 98%-ийн уусмалын нийт масс = 147 / 0.98 = ",
+          {
+            "blankId": 2,
+            "options": [
+              "150 т",
+              "200 т",
+              "144 т"
+            ],
+            "correct": "150 т"
+          },
+          "."
+        ],
+        "explain": "n(S) = 2; 75% гарц → 1.5 × 98 = 147 т цэвэр H₂SO₄. Энэ нь 98%-ийн уусмалын 98% тул m(уусмал) = 147 / 0.98 = 150 т!",
+        "inlineTheory": {
+          "title": "Уусмалын нийт масс олох",
+          "content": "<b>m(98% уусмал) = m(цэвэр H₂SO₄) / 0.98</b>."
+        },
+        "remediation": [
+          {
+            "q": "64 т хүхэр (M=32) хэдэн мегамоль (10⁶ моль) болох вэ?",
+            "opts": [
+              "0.5",
+              "2"
+            ],
+            "correct": 1,
+            "explain": "64 / 32 = 2."
+          },
+          {
+            "q": "1.5 × 98 тооцоо хэд гарах вэ?",
+            "opts": [
+              "196",
+              "147"
+            ],
+            "correct": 1,
+            "explain": "98 + 49 = 147."
+          },
+          {
+            "q": "147 т цэвэр H₂SO₄-ээр 98%-ийн уусмал хийхэд уусмалын масс 147 т-оос их байх уу, бага байх уу?",
+            "opts": [
+              "Бага",
+              "Их байна (150 т — дотор нь 3 т ус бий!)"
+            ],
+            "correct": 1,
+            "explain": "Уусмал = Хүчил + Ус."
+          },
+          {
+            "q": "Хэрэв 100%-ийн гарцтай байсан бол 64 т S-ээс хэдэн тонн цэвэр H₂SO₄ гарах байсан бэ?",
+            "opts": [
+              "196 т",
+              "98 т"
+            ],
+            "correct": 0,
+            "explain": "2 × 98 = 196 т."
+          }
+        ]
+      },
+      {
+        "id": "IV_11",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "11. [10.5.3.2 • Бодлого] Контактын аппаратад ХН-д **44.8 л SO₂** ба **33.6 л O₂** хийг V₂O₅ дээр 450 °C-д урвалд оруулахад тэнцвэрт **90%** хувирчээ. ХН-д хэдэн литр SO₃ үүссэн бэ?",
+        "options": [
+          "60.48 л SO₃",
+          "44.80 л SO₃",
+          "40.32 л SO₃",
+          "30.24 л SO₃"
+        ],
+        "correct": 2,
+        "explain": "2SO₂ + O₂ ⇌ 2SO₃. 44.8 л SO₂-т 22.4 л O₂ хэрэгтэй (33.6 л O₂ илүүдэлтэй!). Иймд SO₂ хязгаарлагч. 100% хувирсан бол 44.8 л SO₃; 90% хувирсан тул V(SO₃) = 44.8 × 0.90 = 40.32 л!",
+        "inlineTheory": {
+          "title": "Хийн эзэлхүүн ба Илүүдэл O₂",
+          "content": "1) Хязгаарлагч SO₂-ыг ол (V(O₂) ≥ 0.5·V(SO₂) бол SO₂ хязгаарлагч).<br>2) V(SO₃) = V(SO₂) × Гарц%."
+        },
+        "remediation": [
+          {
+            "q": "44.8 л SO₂-ыг бүрэн исэлдүүлэхэд дор хаяж хэдэн литр O₂ хэрэгтэй вэ?",
+            "opts": [
+              "44.8 л",
+              "22.4 л (2:1 харьцаатай)"
+            ],
+            "correct": 1,
+            "explain": "2SO₂ + O₂."
+          },
+          {
+            "q": "33.6 л O₂ өгсөн тул хэдэн литр O₂ урвалд оролгүй илүүдэж үлдсэн бэ? (90% хувирсан үед)",
+            "opts": [
+              "33.6 − (22.4 × 0.9) = 13.44 л O₂",
+              "0 л"
+            ],
+            "correct": 0,
+            "explain": "20.16 л O₂ зарцуулагдсан."
+          },
+          {
+            "q": "44.8 × 0.9 тооцоо хэд вэ?",
+            "opts": [
+              "4.032 л",
+              "40.32 л"
+            ],
+            "correct": 1,
+            "explain": "44.8 − 4.48 = 40.32."
+          },
+          {
+            "q": "Энэ урвалын дараа саван дахь хийн нийт эзэлхүүн анхныхаас багасах уу, ихсэх үү?",
+            "opts": [
+              "Ихсэнэ",
+              "Багасна (3 эзэлхүүн хий → 2 эзэлхүүн хий)"
+            ],
+            "correct": 1,
+            "explain": "Молийн тоо буурна."
+          }
+        ]
+      },
+      {
+        "id": "IV_12",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "12. [10.5.3.2 • Бодлого] **40 г SO₃**-ыг **160 г 90%-ийн H₂SO₄** уусмалд бүрэн шингээжэ. Үүссэн эцсийн уусмал дахь H₂SO₄-ийн массын хувь хэд болох вэ? (M(SO₃)=80, M(H₂SO₄)=98, M(H₂O)=18)",
+        "options": [
+          "96.5% H₂SO₄ (193 г H₂SO₄ / 200 г нийт масс)",
+          "100% олеум",
+          "80.0%",
+          "90.0%"
+        ],
+        "correct": 0,
+        "explain": "160 г 90% уусмалд: 144 г H₂SO₄ + 16 г H₂O бий. 40 г SO₃ (0.5 моль) нь 16 г H₂O (0.89 моль)-оос 0.5 моль H₂O (9 г)-той урвалдаж 0.5 моль H₂SO₄ (49 г) үүсгэнэ! Нийт H₂SO₄ = 144 + 49 = 193 г. Нийт масс = 160 + 40 = 200 г ⇒ ω = 193/200 = 96.5%!",
+        "inlineTheory": {
+          "title": "Шингээх цамхагийн тооцоо",
+          "content": "<b>SO₃ + H₂O → H₂SO₄</b> (1 моль буюу 80 г SO₃ нь 18 г усыг барьж 98 г H₂SO₄ нэмнэ)."
+        },
+        "remediation": [
+          {
+            "q": "40 г SO₃ (M=80) хэдэн моль болох вэ?",
+            "opts": [
+              "0.5 моль",
+              "1 моль"
+            ],
+            "correct": 0,
+            "explain": "40 / 80 = 0.5."
+          },
+          {
+            "q": "0.5 моль SO₃ усанд уусахад хэдэн грамм H₂SO₄ (M=98) шинээр үүсэх вэ?",
+            "opts": [
+              "98 г",
+              "49 г (0.5 × 98)"
+            ],
+            "correct": 1,
+            "explain": "0.5 × 98 = 49."
+          },
+          {
+            "q": "Нийт уусмалын масс (160 г + 40 г) хэд болох вэ?",
+            "opts": [
+              "160 г",
+              "200 г"
+            ],
+            "correct": 1,
+            "explain": "Масс хадгалагдах хууль."
+          },
+          {
+            "q": "Хэрэв 16 г усыг бүрэн дуустал SO₃ нэмээд илүү гарвал ямар бодис үүсэх вэ?",
+            "opts": [
+              "Олеум (H₂S₂O₇)",
+              "SO₂"
+            ],
+            "correct": 0,
+            "explain": "Бүх ус дуусахад чөлөөт SO₃ үлдэнэ."
+          }
+        ]
+      },
+      {
+        "id": "IV_13",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "13. [10.5.3.2 • Бодлого] Үйлдвэрт 90% цэвэршилттэй хүхрээс 80% нийт гарцтайгаар **392 т** цэвэр H₂SO₄ гарган авахын тулд хэдэн тонн түүхий хүхрийн хүдэр шаардагдах вэ? (M(S)=32, M(H₂SO₄)=98)",
+        "options": [
+          "160.0 т хүдэр",
+          "200.0 т хүдэр",
+          "177.8 т хүдэр",
+          "128.0 т хүдэр"
+        ],
+        "correct": 2,
+        "explain": "n(H₂SO₄, бодит) = 392 / 98 = 4 мегамоль. 80% гарцтай тул онолын шаардагдах цэвэр S: n(S) = 4 / 0.80 = 5 мегамоль ⇒ m(цэвэр S) = 5 × 32 = 160 т. Цэвэршил 90% тул m(хүдэр) = 160 / 0.90 = 177.78 ≈ 177.8 т!",
+        "inlineTheory": {
+          "title": "Урвуу тооцоо (Бүтээгдэхүүн → Түүхий эд)",
+          "content": "Түүхий эд их байх ёстой тул гарц болон цэвэршилтийг хуваана: <b>m(хүдэр) = m(онол) / (η × цэвэршил)</b>."
+        },
+        "remediation": [
+          {
+            "q": "392 т H₂SO₄ (M=98) хэдэн мегамоль вэ?",
+            "opts": [
+              "2",
+              "4"
+            ],
+            "correct": 1,
+            "explain": "392 / 98 = 4."
+          },
+          {
+            "q": "Хэрэв 80% гарцаар 4 мегамоль авсан бол эхэндээ хэдэн мегамоль S орсон бэ?",
+            "opts": [
+              "3.2",
+              "5 мегамоль (4 / 0.8)"
+            ],
+            "correct": 1,
+            "explain": "Урвуу бодлогод хуваана."
+          },
+          {
+            "q": "5 мегамоль S (M=32) хэдэн тонн болох вэ?",
+            "opts": [
+              "160 т",
+              "320 т"
+            ],
+            "correct": 0,
+            "explain": "5 × 32 = 160."
+          },
+          {
+            "q": "160 / 0.9 хэд гарах вэ?",
+            "opts": [
+              "177.8 т",
+              "144 т"
+            ],
+            "correct": 0,
+            "explain": "160 / 0.9 = 177.78."
+          }
+        ]
+      },
+      {
+        "id": "IV_14",
+        "criterion": "10.5.3.2",
+        "type": "fill",
+        "text": "14. [10.5.3.2 • Нөхөх] Пирит шатаах (1-р шат: `4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂`) болон контактын шатны дулаан/стехиометрийн дүгнэлтийг нөхнө үү.",
+        "segments": [
+          "1) 4 моль FeS₂ шатахад ",
+          {
+            "blankId": 0,
+            "options": [
+              "8 моль O₂",
+              "11 моль O₂",
+              "4 моль O₂"
+            ],
+            "correct": "11 моль O₂"
+          },
+          " зарцуулагдаж, 8 моль SO₂ үүснэ.<br>2) Үүссэн 8 моль SO₂-ыг исэлдүүлж SO₃ болгоход нэмэлт ",
+          {
+            "blankId": 1,
+            "options": [
+              "4 моль O₂",
+              "11 моль O₂",
+              "8 моль O₂"
+            ],
+            "correct": "4 моль O₂"
+          },
+          " шаардлагатай (2SO₂ + O₂ ⇌ 2SO₃).<br>3) Нийт 4 моль FeS₂-оос 8 моль H₂SO₄ авахад нийт ",
+          {
+            "blankId": 2,
+            "options": [
+              "11 моль O₂",
+              "15 моль O₂",
+              "8 моль O₂"
+            ],
+            "correct": "15 моль O₂"
+          },
+          " хэрэгтэй."
+        ],
+        "explain": "Шат 1-д 11 моль O₂, Шат 2-т 4 моль O₂ ⇒ нийт 11 + 4 = 15 моль O₂ (1 моль FeS₂-т 3.75 моль O₂).",
+        "inlineTheory": {
+          "title": "Нийт хүчилтөрөгчийн баланс",
+          "content": "4FeS₂ + <b>15O₂</b> + 8H₂O → 2Fe₂O₃ + 8H₂SO₄."
+        },
+        "remediation": [
+          {
+            "q": "1 моль цэвэр хүхрээс (S → SO₂ → SO₃ → H₂SO₄) 1 моль H₂SO₄ авахад нийт хэдэн моль O₂ хэрэгтэй вэ?",
+            "opts": [
+              "1.5 моль O₂ (1 моль + 0.5 моль)",
+              "1 моль O₂"
+            ],
+            "correct": 0,
+            "explain": "S + 1.5O₂ + H₂O → H₂SO₄."
+          },
+          {
+            "q": "Хэрэв 2 моль FeS₂ шатвал хэдэн моль Fe₂O₃ («пиритийн шаар») үүсэх вэ?",
+            "opts": [
+              "2 моль Fe₂O₃",
+              "1 моль Fe₂O₃"
+            ],
+            "correct": 1,
+            "explain": "4FeS₂ : 2Fe₂O₃ = 2 : 1."
+          },
+          {
+            "q": "Пиритийн шаар Fe₂O₃-ыг хаана ашиглаж болох вэ?",
+            "opts": [
+              "Шингэрүүлнэ",
+              "Төмөр хайлуулах буюу улаан будаг/цементэд ашиглана"
+            ],
+            "correct": 1,
+            "explain": "Хаягдалгүй үйлдвэрлэл."
+          },
+          {
+            "q": "8 моль H₂SO₄ хэдэн грамм болох вэ?",
+            "opts": [
+              "784 г (8 × 98)",
+              "392 г"
+            ],
+            "correct": 0,
+            "explain": "8 × 98 = 784 г."
+          }
+        ]
+      },
+      {
+        "id": "IV_15",
+        "criterion": "10.5.3.2",
+        "type": "mcq",
+        "text": "15. [10.5.3.2 • Сонгох] Орчин үеийн «Давхар контакт — Давхар шингээлт» (DCDA) хүхрийн хүчлийн үйлдвэрийн схем яагаад уламжлалт дан контактын аргаас илүү байгаль орчинд ээлтэй бөгөөд ашигтай вэ?",
+        "options": [
+          "Температурыг 2000 °C болгодог тул",
+          "Ус огт хэрэглэдэггүй тул",
+          "Эхний контактаар үүссэн SO₃-ыг шингээж авсны дараа үлдсэн 2–3% SO₂-ыг дахин 2 дахь контактын давхаргаар оруулснаар тэнцвэр баруун тийш шилжиж нийт хувирал 99.7% хүрдэг тул агаарыг SO₂-аар бохирдуулдаггүй",
+          "V₂O₅-ийн оронд элс ашигладаг тул"
+        ],
+        "correct": 2,
+        "explain": "Ле-Шательегийн зарчмаар бүтээгдэхүүн SO₃-ыг дундаас нь зайлуулангуутаа үлдсэн SO₂ + O₂-ыг дахин V₂O₅ дээр өгөхөд хувирал ~98%-аас **99.7%** болж өсдөг!",
+        "inlineTheory": {
+          "title": "Давхар контакт (DCDA) — Ле-Шателье практикт!",
+          "content": "1-р контакт (95%) → Шингээгч (SO₃ зайлуулна) → 2-р контакт (<b>99.7%</b>)!"
+        },
+        "remediation": [
+          {
+            "q": "Бүтээгдэхүүн SO₃-ыг дундаас нь зайлуулахад яагаад үлдсэн SO₂ бүрэн шахам SO₃ болж чаддаг вэ?",
+            "opts": [
+              "Тэнцвэр бүтээгдэхүүн (SO₃) үүсэх тал руу хүчтэй шилждэг тул",
+              "Давс нэмсэн тул"
+            ],
+            "correct": 0,
+            "explain": "Ле-Шательегийн зарчим."
+          },
+          {
+            "q": "99.7% хувиралтад хүрэхэд яндангаас хаягдах SO₂ хий хэд дахин багасах вэ? (98% vs 99.7%)",
+            "opts": [
+              "~6–7 дахин багасна (2%-аас 0.3% болсон)",
+              "Өөрчлөгдөхгүй"
+            ],
+            "correct": 0,
+            "explain": "Хүчиллэг бороог эрс бууруулна."
+          },
+          {
+            "q": "Үлдэгдэл 0.3% SO₂-ыг ч яаж бүрэн барьж болох вэ?",
+            "opts": [
+              "Агаарт цацаж",
+              "Шохойн чулуу (CaCO₃) эсвэл аммиакийн шүүлтүүрээр"
+            ],
+            "correct": 1,
+            "explain": "10.5.2.1-тэй шууд холбогдоно!"
+          },
+          {
+            "q": "Хүхрийн хүчлийн үйлдвэрлэл ба шохойн чулууны хэрэглээ хоорондоо ямар холбоотой вэ?",
+            "opts": [
+              "Шохойн чулуу нь хүхрийн хүчлийн үйлдвэрийн хаягдал SO₂-ыг барьж гипс болгоход ашиглагддаг",
+              "Холбоогүй"
+            ],
+            "correct": 0,
+            "explain": "Химийн үйлдвэрүүдийн уялдаа."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+  let sessionData = {
+    angi: "", ner: "", email: "", isTeacher: false,
+    daalgavar: "10-р анги: Шохойн чулуу, Хүхэр ба Хүхрийн хүчил (Үнэлгээний нэгж 5 • Модуль 2)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory", currentLevel = "I", qStates = {}, syncTimer = null;
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+  function getLocalStateKey() { return `khimi_8angi_khurd_v5_${(sessionData.email || sessionData.ner || "guest").toLowerCase().trim()}`; }
+  function loadSavedState() { try { const raw = localStorage.getItem(getLocalStateKey()); if (raw) qStates = JSON.parse(raw) || {}; } catch (e) { qStates = {}; } }
+  function persistState() { try { qStates["_updatedAt"] = new Date().toLocaleString("mn-MN"); localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates)); } catch (e) {} }
+  function getQState(qId) { if (!qStates[qId]) qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false }; return qStates[qId]; }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`), sec = document.getElementById(`section-${t}`);
+      if (t === tab) { btn.classList.add("active"); btn.classList.remove("text-slate-700", "hover:bg-slate-50"); sec.classList.remove("hidden"); }
+      else { btn.classList.remove("active"); btn.classList.add("text-slate-700", "hover:bg-slate-50"); sec.classList.add("hidden"); }
+    });
+    if (tab === "worksheet") renderCurrentLevel(); else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active"); else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+  function openLevelFromSummary(lvl) { switchMainTab("worksheet"); switchLevel(lvl); }
+  function goNextLevelOrSummary() { const order = ["I", "II", "III", "IV"]; const idx = order.indexOf(currentLevel); if (idx < 3) { switchLevel(order[idx + 1]); window.scrollTo({ top: 0, behavior: "smooth" }); } else switchMainTab("summary"); }
+  function resetLevelToRetake(lvl) { if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return; LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; }); persistState(); renderCurrentLevel(); renderSummaryTab(); scheduleAutoSync(); }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !lvlData.questions.some(q => getQState(q.id).checked));
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML = lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id), finalQScore = round2(st.initialScore + st.recoveryScore);
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+    let bodyHtml = q.type === "mcq" ? renderMCQBody(q, st) : q.type === "fill" ? renderFillBody(q, st) : renderMatchBody(q, st);
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      else {
+        const tt = q.inlineTheory ? q.inlineTheory.title : "Онолын сэргээлт", tc = q.inlineTheory ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `<div class="mt-4 space-y-4"><div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm"><span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span><span>📖 ${tt}</span></div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${tc}</div>${!st.theoryRead ? `<div class="flex justify-end pt-1"><button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)</button></div>` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}</div>${st.theoryRead ? renderRemediationBox(q, st) : ""}</div>`;
+      }
+    }
+    return `<div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6"><div class="flex items-start justify-between gap-3 mb-3"><div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div><div class="shrink-0">${statusBadge}</div></div>${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}<div class="mt-3">${bodyHtml}</div>${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}${postCheckHtml}</div>`;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx; let style = "border-slate-200 bg-white hover:border-sky-400", tag = "";
+      if (st.checked) { if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; } else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; } else style = "border-slate-200 bg-slate-50 opacity-70"; }
+      else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+      return `<label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}"><input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" /><span class="text-xs sm:text-sm font-semibold">${opt}</span>${tag}</label>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const hint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${hint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || ""; let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) { if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; } else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; } }
+      return `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}"><div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div><div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div><div class="md:col-span-6"><select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600"><option value="">-- Тохирох тайлбарыг сонгоно уу --</option>${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}</select>${statusIcon}</div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `<div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rq.opts.map((opt, oIdx) => {
+        const isSel = chosen === oIdx; let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+        if (st.remChecked) { if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold"; else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950"; } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+        return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+      }).join("")}</div>${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}</div><div class="space-y-3">${remHtml}</div><div class="flex flex-wrap items-center justify-end gap-2 pt-2">${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}</div></div>`;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+    let answeredTotal = 0; ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 60`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 60`;
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) { if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)"; else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)"; else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)"; else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)"; else gradeLabel = "🔄 Дахин судлах (F)"; }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl), lvlObj = LEVELS_DATA[lvl], hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `<tr class="bg-white hover:bg-slate-50"><td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td><td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td><td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td><td class="p-3 font-bold text-amber-600">+${sc.nokh}</td><td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td><td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td><td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td></tr>`;
+    }).join("");
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id); let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) { const totalQ = round2(st.initialScore + st.recoveryScore); pts = `${totalQ}`; if (st.initialScore === 1) bg = "bg-emerald-500 text-white"; else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950"; else bg = "bg-rose-500 text-white"; }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+  function findQuestionById(qId) { for (const lvl of ["I", "II", "III", "IV"]) { const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId); if (found) return found; } return null; }
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId); if (st.checked) return; let isCorrect = false;
+    if (q.type === "mcq") { if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; } isCorrect = (st.userAns === q.correct); }
+    else if (q.type === "fill") { const ansObj = st.userAns || {}, blanks = q.segments.filter(s => typeof s === "object"); if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; } isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct); }
+    else if (q.type === "match") { const ansObj = st.userAns || {}; if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; } isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right); }
+    st.checked = true; st.initialScore = isCorrect ? 1 : 0; st.recoveryScore = 0; st.theoryRead = false;
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId); if (!q) return; const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    let correctCount = 0; q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true; st.recoveryScore = round2(correctCount * 0.25);
+    persistState(); renderCurrentLevel(); scheduleAutoSync();
+  }
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) { let anh = 0, nokh = 0; LEVELS_DATA[lvl].questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; }); anh = round2(anh); nokh = round2(nokh); const ets = round2(anh + nokh); return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) }; }
+  function getGrandTotalBreakdown() { let grandTotal = 0; const allLevels = {}; const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl); grandTotal = round2(grandTotal + sc.ets); allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`; }); const grandPct = Number(((grandTotal / 60) * 100).toFixed(1)); return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` }; }
+  function updateScoresUI() { ["I", "II", "III", "IV"].forEach(lvl => { const sc = getLevelScoreBreakdown(lvl), badge = document.getElementById(`badge-${lvl}`); if (badge) badge.textContent = `${sc.ets} / 15 оноо (${sc.etsPct}%)`; }); const cur = getLevelScoreBreakdown(currentLevel); document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`; document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`; document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`; document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText; }
+  function buildSheetResultString() { const grand = getGrandTotalBreakdown(); const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; }); return `Нийт: ${grand.totalText} | ${parts.join(", ")}`; }
+  function scheduleAutoSync() { notifyParentPlatform(); const ind = document.getElementById("sheet-sync-indicator"); if (window.parent && window.parent !== window) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; } if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна..."; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600); }
+  function manualSyncNow() { notifyParentPlatform(); if (!(window.parent && window.parent !== window)) sendToGoogleSheet(); alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!"); }
+  function notifyParentPlatform() { const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" }; const sc = getLevelScoreBreakdown(currentLevel), grand = getGrandTotalBreakdown(); try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", level: lvlMap[currentLevel], tuvshin: lvlMap[currentLevel], score: `${sc.ets}/12 (${sc.etsPct}%)`, onoo: `${sc.ets}/12 (${sc.etsPct}%)`, percent: `${sc.etsPct}%`, allLevels: grand.allLevels, totalText: grand.totalText, totalScore: grand.grandTotal, totalPercent: grand.grandPct, result: buildSheetResultString(), dun: grand.totalText }, "*"); } catch (e) {} }
+  function sendToGoogleSheet() { if (window.parent && window.parent !== window) return; if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return; const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV"), grand = getGrandTotalBreakdown(); fetch(sessionData.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "", daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText, totalScore: grand.grandTotal, percent: `${grand.grandPct}%`, tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`, tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)` }) }).then(() => { const ind = document.getElementById("sheet-sync-indicator"); if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа"; }).catch(() => {}); }
+
+
+
+
+
+
+
+
+
+
+
+
+const E106L1 = {
+  calcine: "<div class='font-extrabold text-sky-300'>🔥 1. Шохой шатаах (900–1000 °C, эндотерм)</div><div><b>CaCO₃(хат) → CaO(хат) + CO₂↑</b> &nbsp;|&nbsp; Зуухнаас CO₂-ыг үлээлгэн зайлуулж 100% түүхий шохой гаргана.</div>",
+  slake: "<div class='font-extrabold text-emerald-300'>💧 2. Шохой унтраах (экзотерм, их дулаан!)</div><div><b>CaO(хат) + H₂O(ш) → Ca(OH)₂(хат/уус)</b> &nbsp;|&nbsp; Тунгалаг уусмалыг шохойн ус, өтгөн суспензийг шохойн сүү гэнэ.</div>",
+  carb: "<div class='font-extrabold text-amber-300'>🫧 3. Карбонатжих ба CO₂ таних</div><div><b>Ca(OH)₂(уус) + CO₂ → CaCO₃↓ (цагаан булингар) + H₂O</b> &nbsp;|&nbsp; Барилгын шавардлага хатуурах үндэс.</div>",
+  karst: "<div class='font-extrabold text-purple-300'>🕳️ 4. Карст агуй &amp; Хөрс/Яндан цэвэрлэх</div><div>• Хүйтэн CO₂-той усанд: CaCO₃ + H₂O + CO₂ ⇌ Ca(HCO₃)₂ (агуй).<br>• Хүчиллэг хөрс/SO₂ барих: CaCO₃ + SO₂ + ½O₂ → CaSO₄ (гипс) + CO₂.</div>"
+};
+function runE106Lab1(k) {
+  document.querySelectorAll('.e106l1-btn').forEach(b => b.className = 'e106l1-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e106l1-' + k);
+  if (a) a.className = 'e106l1-btn px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold';
+  document.getElementById('e106l1-out').innerHTML = E106L1[k] || '';
+}
+
+const E106L2 = {
+  sugar: "<div class='font-extrabold text-amber-300'>🖤 Сахар + Конц. H₂SO₄ (Ус сугалах / Дегидратаци)</div><div><b>C₁₂H₂₂O₁₁ → 12C (хар нүүрс) + 11H₂O</b> &nbsp;|&nbsp; Их дулаан ялгарч хар хөөсөн багана үүсгэн хөөрнө!</div>",
+  cu_conc: "<div class='font-extrabold text-sky-300'>🔵 Cu + Халуун конц. H₂SO₄ (Хүчтэй исэлдүүлэгч)</div><div><b>Cu + 2H₂SO₄(конц., Δ) → CuSO₄ (цэнхэр) + SO₂↑ + 2H₂O</b> &nbsp;|&nbsp; Шингэрүүлсэн H₂SO₄-тэй Cu урвалдахгүй!</div>",
+  bacl2: "<div class='font-extrabold text-emerald-300'>🥛 BaCl₂ + H₂SO₄ (Сульфат ион SO₄²⁻ таних)</div><div><b>Ba²⁺ + SO₄²⁻ → BaSO₄↓</b> &nbsp;|&nbsp; HCl эсвэл HNO₃ нэмсэн ч уусахгүй тод цагаан тунадас!</div>",
+  dilute: "<div class='font-extrabold text-rose-300'>⚠️ АЛТАН ДҮРЭМ: Хүчлийг УС РУУ аажим гоожуул!</div><div>H₂SO₄ (1.84 г/см³) уснаас хүнд бөгөөд их дулаан ялгаруулдаг. Усыг хүчил рүү хийвэл дээр нь буцалж цацна!</div>"
+};
+function runE106Lab2(k) {
+  document.querySelectorAll('.e106l2-btn').forEach(b => b.className = 'e106l2-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e106l2-' + k);
+  if (a) a.className = 'e106l2-btn px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold';
+  document.getElementById('e106l2-out').innerHTML = E106L2[k] || '';
+}
+
+const E106L3 = {
+  opt: "<div class='font-extrabold text-emerald-300'>✅ Зохистой нөхцөл: 450 °C, 1–2 атм, V₂O₅</div><div>• <b>Хурд:</b> Өндөр (V₂O₅ идэвхтэй). &nbsp;|&nbsp; <b>Гарц:</b> ~98–99%!<br>• 1–2 атм хангалттай тул өндөр даралтын үнэтэй тоног хэрэггүй.</div>",
+  cold: "<div class='font-extrabold text-sky-300'>❄️ Хэт бага T (200 °C)</div><div>• Экзотерм урвал тул тэнцвэрийн гарц онолоор ~99.9% боловч <b>хурд тэг шахуу удаан</b> (V₂O₅ ажиллахгүй).</div>",
+  hot: "<div class='font-extrabold text-rose-300'>🔥 Хэт өндөр T (700 °C)</div><div>• Урвал маш хурдан боловч ΔH &lt; 0 тул <b>тэнцвэр зүүн тийш (SO₂ + O₂)</b> шилжиж гарц огцом буурна!</div>",
+  dcda: "<div class='font-extrabold text-amber-300'>♻️ Давхар контакт — Давхар шингээлт (99.7%!)</div><div>Эхний SO₃-ыг 98% H₂SO₄-т шингээгээд үлдсэн SO₂-ыг дахин V₂O₅ дээр оруулахад тэнцвэр шилжиж <b>99.7%</b> хувирна!</div>"
+};
+function runE106Lab3(k) {
+  document.querySelectorAll('.e106l3-btn').forEach(b => b.className = 'e106l3-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold');
+  const a = document.getElementById('e106l3-' + k);
+  if (a) a.className = 'e106l3-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold';
+  document.getElementById('e106l3-out').innerHTML = E106L3[k] || '';
+}
+
+function runE106Lab4() {
+  const raw = document.getElementById('e106l4-raw').value;
+  const eff = Number(document.getElementById('e106l4-eff').value);
+  let html = "";
+  if (raw === "caco3") {
+    const mCao = (100 * eff * 56 / 100).toFixed(2);
+    const vCo2 = (100 * eff / 100 * 22.4).toFixed(2);
+    html = `<div class='font-extrabold text-sky-300'>100 т CaCO₃ (Үр ашиг ${(eff*100).toFixed(0)}%)</div><div>• Гарсан CaO: <b>${mCao} т</b> &nbsp;|&nbsp; Ялгарсан CO₂: <b>${vCo2} мянган м³ (ХН)</b></div>`;
+  } else if (raw === "fes2") {
+    const mAcid = (100 * eff / 120 * 2 * 98).toFixed(2);
+    html = `<div class='font-extrabold text-amber-300'>100 т FeS₂ (M=120 → 2H₂SO₄, Үр ашиг ${(eff*100).toFixed(0)}%)</div><div>• Гарсан цэвэр H₂SO₄: <b>${mAcid} т</b> (98%-ийн уусмалаар: <b>${(Number(mAcid)/0.98).toFixed(2)} т</b>)</div>`;
+  } else {
+    const mAcid = (100 * eff / 32 * 98).toFixed(2);
+    html = `<div class='font-extrabold text-emerald-300'>100 т Хүхэр (M=32 → H₂SO₄, Үр ашиг ${(eff*100).toFixed(0)}%)</div><div>• Гарсан цэвэр H₂SO₄: <b>${mAcid} т</b> (98%-ийн уусмалаар: <b>${(Number(mAcid)/0.98).toFixed(2)} т</b>)</div>`;
+  }
+  document.getElementById('e106l4-out').innerHTML = html;
+}
+
+function getQueryParam(name) { try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; } }
+  function updateStudentHeader() { const l = document.getElementById("student-label"); if (l) l.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`; }
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") { sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш"; }
+    else if (qNer) { sessionData.angi = qAngi || "10-р анги"; sessionData.ner = qNer; sessionData.email = qEmail; }
+    if (!sessionData.ner && !sessionData.isTeacher) { sessionData.angi = "10-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)"; }
+    updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "10-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen"); if (ag) ag.classList.add("hidden");
+      updateStudentHeader(); loadSavedState(); updateScoresUI(); renderCurrentLevel(); renderSummaryTab();
+    }
+  });
+
+  runE106Lab1('calcine'); runE106Lab2('sugar'); runE106Lab3('opt'); runE106Lab4(); 
+  setLab2Graph("normal");
+  checkAuthAndInit();
+</script>
+</body>
+</html>

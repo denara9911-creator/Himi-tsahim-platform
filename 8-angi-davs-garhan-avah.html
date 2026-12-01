@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-р анги: Давс гарган авах арга (Үнэлгээний нэгж 2 • 48 даалгавар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .main-tab-btn.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35);
+    }
+    .lvl-tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 10px -1px rgba(15, 23, 42, 0.25);
+    }
+    .lab-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.35);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- НЭВТРЭЭГҮЙ ҮЕД ХАРАГДАХ НҮҮР ХУУДАС -->
+  <div id="auth-guard-screen" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mx-auto font-extrabold">🧪</div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Эхлээд нүүр хуудсаар бүртгүүлнэ үү</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Даалгаврын оноог таны нэр дээр хадгалахын тулд эхлээд үндсэн нүүр хуудсаар орж нэр, ангиа сонгоно уу.
+      </p>
+      <a href="../Index.html" target="_top"
+        class="block w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-md transition">
+        🏠 Нүүр хуудас руу очих →
+      </a>
+    </div>
+  </div>
+
+  <!-- ДЭЭД ГАРЧИГ -->
+  <div class="bg-gradient-to-r from-sky-900 via-indigo-900 to-slate-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-bold mb-1.5">
+          <span>8-р анги • Хими (econtent.edu.mn)</span>
+          <span>•</span>
+          <span>3.2.2. Үнэлгээний нэгж 2: Давс гарган авах арга</span>
+          <span>•</span>
+          <span>СҮДШ: 8.2.1.1, 8.2.1.2</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          Химийн шил сав, Давс гарган авах арга, Шүүх ба Ууршуулах
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">
+          1. Виртуал лаборатори ба Онол → 2. Ажлын хуудас (4 түвшин × 12 = 48 даалгавар) → 3. Нэгдсэн дүн
+        </p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-xs shrink-0 space-y-1">
+        <div class="text-sky-200 font-semibold">Сурагч: <span id="student-label" class="text-white font-extrabold"></span></div>
+        <div class="text-sky-200 font-semibold">Нийт оноо: <span id="total-score-label" class="text-amber-300 font-extrabold text-sm">0 / 48 (0%)</span></div>
+        <div id="sheet-sync-indicator" class="text-[11px] text-emerald-300 font-bold">🔄 Автомат хадгалалт идэвхтэй</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- ҮНДСЭН 3 ХЭСГИЙН ЦЭС -->
+    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      <button onclick="switchMainTab('theory')" id="main-tab-theory"
+        class="main-tab-btn active rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+        <span>🔬</span>
+        <span>1. Онол & Виртуал лаб (4 туршилт)</span>
+      </button>
+      <button onclick="switchMainTab('worksheet')" id="main-tab-worksheet"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>✍️</span>
+        <span>2. Ажлын хуудас (48 даалгавар)</span>
+      </button>
+      <button onclick="switchMainTab('summary')" id="main-tab-summary"
+        class="main-tab-btn rounded-xl border border-transparent py-3 px-3 sm:px-5 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span>
+        <span>3. Нэгдсэн дүн</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1-Р ХЭСЭГ: ОНОЛ БА 4 ВИРТУАЛ ЛАБОРАТОРИ                                -->
+    <!-- ===================================================================== -->
+    <section id="section-theory" class="space-y-7">
+
+      <!-- ВИРТУАЛ ЛАБ 1: ХИМИЙН ШИЛ САВ, БАГАЖ БА МЕНИСК УНШИХ ЛАБОРАТОРИ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 1: Химийн шил сав, хэмжих багаж ба Мениск унших (СҮДШ 8.2.1.1)
+              </h2>
+              <p class="text-xs text-slate-500">Гулсуураар шингэний эзлэхүүнийг өөрчилж, менискийн доод ирмэг болон 0.5 мл нарийвчлалыг шалгаарай</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setLab1Tool('menzurk')" id="lab1-btn-menzurk" class="lab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold transition">🧪 Мензурк</button>
+            <button onclick="setLab1Tool('kolbo')" id="lab1-btn-kolbo" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">⚗️ Конусан колбо</button>
+            <button onclick="setLab1Tool('thermo')" id="lab1-btn-thermo" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">🌡️ Термометр</button>
+            <button onclick="setLab1Tool('scale')" id="lab1-btn-scale" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">⚖️ Электрон жин</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-700">
+          <div class="lg:col-span-5 flex flex-col items-center space-y-2.5">
+            <canvas id="lab1-canvas" width="290" height="190" class="rounded-xl bg-slate-950 border border-slate-700 w-full max-w-[290px]"></canvas>
+            <div class="w-full max-w-[290px] space-y-1">
+              <div class="flex justify-between text-xs font-extrabold text-amber-300">
+                <span id="lab1-slider-label">Шингэний хэмжээ (0.5 мл алхам):</span>
+                <span id="lab1-val-readout">22.5 мл</span>
+              </div>
+              <input type="range" id="lab1-slider" min="10" max="40" step="0.5" value="22.5" oninput="updateLab1()" class="w-full accent-sky-400 cursor-pointer" />
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <h3 id="lab1-title" class="text-base sm:text-lg font-extrabold text-sky-300">🧪 Мензурк — Менискийн доод ирмэгийг унших дүрэм</h3>
+            <p id="lab1-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Шилэн саван дахь усан уусмалын гадаргуу хүнхэр (мениск) үүсгэдэг. Нүдний харааг менискийн <b>хамгийн доод ирмэгтэй эгц</b> түвшинд барьж уншина. Хуваарийн үнэ = (25 - 20) / 10 = <b>0.5 мл</b>.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700"><div class="text-[10px] text-slate-400 font-bold">Шил сав</div><div class="font-extrabold text-sky-300 mt-0.5">Мензурк</div></div>
+              <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700"><div class="text-[10px] text-slate-400 font-bold">Конусан колбо</div><div class="font-extrabold text-emerald-300 mt-0.5">Зайлах, титрлэх</div></div>
+              <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700"><div class="text-[10px] text-slate-400 font-bold">Ууршуулах аяга</div><div class="font-extrabold text-amber-300 mt-0.5">Талст гаргах</div></div>
+              <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700"><div class="text-[10px] text-slate-400 font-bold">Шүүгч юүлүүр</div><div class="font-extrabold text-pink-300 mt-0.5">Тунадас ялгах</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 2: ДАВС ГАРГАН АВАХ БА ХИЙ ТАНИХ ТУРШИЛТ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 2: Металл ба Карбонат + Хүчил (Давс гарган авах ба Хий таних)
+              </h2>
+              <p class="text-xs text-slate-500">Эх бодис ба хүчлээ сонгоод урвал явуулж, үүсэх давс болон H₂ / CO₂ хийн сорилыг туршаарай</p>
+            </div>
+          </div>
+          <button onclick="runLab2Reaction()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition shrink-0">
+            ⚗️ Урвал явуулах & Хий шалгах
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 border border-slate-700 flex flex-col items-center space-y-3">
+            <canvas id="lab2-canvas" width="290" height="185" class="rounded-xl bg-slate-950 border border-slate-700 w-full max-w-[290px]"></canvas>
+            <div class="grid grid-cols-2 gap-2 w-full max-w-[290px] text-xs">
+              <select id="lab2-reactant" onchange="runLab2Reaction()" class="rounded-xl bg-slate-800 border border-slate-600 text-white px-2.5 py-2 font-bold">
+                <option value="zn">Цайр (Zn металл)</option>
+                <option value="mg">Магни (Mg металл)</option>
+                <option value="caco3">Кальцийн карбонат (CaCO₃)</option>
+                <option value="cuco3">Зэсийн карбонат (CuCO₃)</option>
+              </select>
+              <select id="lab2-acid" onchange="runLab2Reaction()" class="rounded-xl bg-slate-800 border border-slate-600 text-white px-2.5 py-2 font-bold">
+                <option value="hcl">Давсны хүчил (HCl)</option>
+                <option value="h2so4">Хүхрийн хүчил (H₂SO₄)</option>
+                <option value="hno3">Азотын хүчил (HNO₃)</option>
+              </select>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div id="lab2-equation" class="bg-slate-900 text-amber-300 font-extrabold text-xs sm:text-sm rounded-2xl px-4 py-3 border border-slate-700">
+              Цайр + Давсны хүчил → Цайрын хлорид + Устөрөгч (H₂↑)
+            </div>
+            <div id="lab2-gas-test" class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 text-xs sm:text-sm text-sky-950 font-semibold leading-relaxed">
+              💨 <b>Хий таних сорил:</b> Ялгарч буй устөрөгч (H₂) хийнд асаасан шүдэнз ойртуулбал <b>«ПҮГ»</b> хийн шатаж нотлогдоно.
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse border border-slate-200">
+                <thead><tr class="bg-slate-800 text-white"><th class="p-2">Ашиглах хүчил</th><th class="p-2">Үүсэх давсны ангилал</th><th class="p-2">Жишээ давс</th></tr></thead>
+                <tbody class="divide-y divide-slate-200 bg-white font-semibold">
+                  <tr><td class="p-2 font-bold text-sky-700">Давсны хүчил (HCl)</td><td class="p-2">Хлорид</td><td class="p-2">Цайрын хлорид (ZnCl₂)</td></tr>
+                  <tr><td class="p-2 font-bold text-indigo-700">Хүхрийн хүчил (H₂SO₄)</td><td class="p-2">Сульфат</td><td class="p-2">Зэсийн сульфат (CuSO₄ — цэнхэр)</td></tr>
+                  <tr><td class="p-2 font-bold text-amber-700">Азотын хүчил (HNO₃)</td><td class="p-2">Нитрат</td><td class="p-2">Кальцийн нитрат (Ca(NO₃)₂)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 3: ШҮҮХ БА УУРШУУЛАХ АРГААР ДАВС ЯЛГАХ (3 АЛХАМТ) -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Виртуал лаб 3: Давсыг Шүүх болон Ууршуулах аргаар ялгах (СҮДШ 8.2.1.2)
+              </h2>
+              <p class="text-xs text-slate-500">Алхам тус бүр дээр дарж уусдаг ба уусдаггүй давсыг хэрхэн цэвэрлэн ялгахыг ажиглаарай</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setLab3Step(1)" id="lab3-btn-1" class="lab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold transition">1. Урвал явуулах</button>
+            <button onclick="setLab3Step(2)" id="lab3-btn-2" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">2. Шүүх (Юүлүүр)</button>
+            <button onclick="setLab3Step(3)" id="lab3-btn-3" class="lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition">3. Ууршуулах (Талст)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-50 rounded-2xl p-4 border border-slate-200">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <canvas id="lab3-canvas" width="290" height="175" class="rounded-xl bg-slate-950 border border-slate-700 w-full max-w-[290px]"></canvas>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <h3 id="lab3-title" class="text-base font-extrabold text-slate-900">1-р шат: Илүүдэл металл (эсвэл оксид) + Хүчил</h3>
+            <p id="lab3-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Хүчлийг бүрэн урвалд оруулж дуусгахын тулд хатуу металл эсвэл зэсийн оксидыг <b>илүүдлээр</b> нэмдэг. Урвалын дараа ёроолд нь уусаагүй хатуу хэсэг үлдэнэ.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-white border border-sky-200 rounded-xl p-3">
+                <div class="font-extrabold text-sky-900">🔍 Шүүх аргын үндэс</div>
+                <p class="text-slate-600 mt-1">Усанд уусах чанар ба жижиг хэсгийн хэмжээний ялгаа (том хатуу хэсэг шүүлтүүрт тогтож, ууссан ионууд нэвтэрнэ).</p>
+              </div>
+              <div class="bg-white border border-rose-200 rounded-xl p-3">
+                <div class="font-extrabold text-rose-900">🔥 Ууршуулах аргын үндэс</div>
+                <p class="text-slate-600 mt-1">Ус (100°C) ба давсны (>1400°C) буцлах температурын их зөрүү. Ус ууршиж, давс талст болон үлдэнэ.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 4: 8-Р АНГИЙН СУРАХ БИЧГИЙН НЭГДСЭН ЖИШЭЭ БА ДАСГАЛ -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                8-р ангийн сурах бичиг (econtent.edu.mn/book/8rangi) — Жишиг дасгал ба Асуултын лавлах
+              </h2>
+              <p class="text-xs text-slate-500">Сурах бичигт орсон чухал урвал, өнгөний өөрчлөлт ба давсны хүснэгт</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-sky-950">📘 Жишээ 1: Зэсийн сульфатын цэнхэр талст</div>
+            <p class="text-slate-700 leading-relaxed">
+              Хар зэсийн оксид (CuO) + шингэрүүлсэн хүхрийн хүчил (H₂SO₄) → <b>Цэнхэр зэсийн сульфат</b> + Ус.<br>
+              Илүүдэл CuO-ийг шүүгээд, талыг нь ууршуулж хөргөхөд гоёмсог цэнхэр талст ургана.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-amber-950">📘 Жишээ 2: Холимог металл ба Давс</div>
+            <p class="text-slate-700 leading-relaxed">
+              Зэс ба цайрын холимгоос зөвхөн цайр нь H₂SO₄-тэй урвалд орж H₂ ялгаруулна. Зэс ёроолд тунах тул шүүж салгаад, шүүгдсийг ууршуулан цайрын сульфат авна.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-emerald-950">📘 Жишээ 3: Уусдаггүй давс (Тунадас)</div>
+            <p class="text-slate-700 leading-relaxed">
+              Хоёр уусдаг давс (жишээ нь AgNO₃ + NaCl) урвалд ороход үүссэн уусдаггүй тунадсыг зөвхөн <b>шүүх аргаар</b> ялгаж, нэрмэл усаар зайлан хатаана.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <button onclick="switchMainTab('worksheet')"
+            class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            ✍️ Виртуал лабаа туршлаа → Ажлын хуудас (48 даалгавар) ажиллах →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2-Р ХЭСЭГ: АЖЛЫН ХУУДАС (4 ТҮВШИН × 12 = 48 ДААЛГАВАР) -->
+    <section id="section-worksheet" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="switchLevel('I')" id="tab-I" class="lvl-tab-btn active rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">I түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Шил сав ба Үгэн тэгшитгэл</div>
+          <div id="badge-I" class="text-xs font-extrabold mt-1.5 text-amber-500">0 / 12 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('II')" id="tab-II" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">II түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Заалт, Давс ба Шүүх</div>
+          <div id="badge-II" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('III')" id="tab-III" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">III түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Нарийвчлал ба Ууршуулах</div>
+          <div id="badge-III" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+        <button onclick="switchLevel('IV')" id="tab-IV" class="lvl-tab-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">IV түвшин</div>
+          <div class="text-sm font-extrabold mt-0.5">Зорилго ба Задлан шинжлэх</div>
+          <div id="badge-IV" class="text-xs font-extrabold mt-1.5 text-sky-700">0 / 12 оноо (0%)</div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="level-tag" class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">I ТҮВШИН • 12 ДААЛГАВАР</span>
+              <button id="btn-retake-level" onclick="resetLevelToRetake(currentLevel)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition">
+                🔄 Энэ түвшинг дахин ажиллаж оноогоо шинэчлэх
+              </button>
+            </div>
+            <h2 id="level-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            <p id="level-criteria" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs space-y-0.5">
+            <div>Анхны оноо: <b id="lvl-anh-score" class="text-slate-900">0 / 12</b></div>
+            <div>Нөхсөн оноо: <b id="lvl-nokh-score" class="text-amber-600">+0</b></div>
+            <div>Сүүлийн шинэчилсэн оноо: <b id="lvl-ets-score" class="text-emerald-700 text-sm">0 / 12 (0%)</b></div>
+          </div>
+        </div>
+
+        <div id="questions-container" class="space-y-7"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-sky-50/70 rounded-2xl p-4 border">
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold">
+            Ажилласан түвшний сүүлийн оноо автоматаар хадгалагдана.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="goNextLevelOrSummary()" id="btn-next-level"
+              class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              Дараагийн түвшин →
+            </button>
+            <button onclick="switchMainTab('summary')"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              📊 Нэгдсэн дүн харах
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Р ХЭСЭГ: НЭГДСЭН ДҮН -->
+    <section id="section-summary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-1">📊 НЭГДСЭН ДҮНГИЙН ХУУДАС</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Суралцагчийн 48 даалгаврын нэгдсэн тайлан</h2>
+            <p id="summary-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button onclick="manualSyncNow()"
+            class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            📤 Нэгдсэн дүнг илгээх / шинэчлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-800">Нийт сүүлийн оноо</div>
+            <div id="sum-total-pts" class="text-xl sm:text-2xl font-extrabold text-sky-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">Гүйцэтгэлийн хувь</div>
+            <div id="sum-total-pct" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-800">Ажилласан даалгавар</div>
+            <div id="sum-answered-count" class="text-xl sm:text-2xl font-extrabold text-indigo-950 mt-1">0 / 48</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">Үнэлгээний түвшин</div>
+            <div id="sum-grade-badge" class="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5">Эхлээгүй</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">Түвшин тус бүрийн оноо</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Түвшин</th>
+                  <th class="p-3">Агуулга</th>
+                  <th class="p-3">Анхны оноо</th>
+                  <th class="p-3">Онол + Нөхсөн</th>
+                  <th class="p-3">Сүүлийн оноо</th>
+                  <th class="p-3">Хувь</th>
+                  <th class="p-3 rounded-tr-xl text-right">Үйлдэл</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body" class="divide-y divide-slate-200 border border-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">48 даалгаврын гүйцэтгэлийн зураглал</h3>
+          <div id="summary-matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const LEVELS_DATA = {"I": {"shortTitle": "Шил сав, Урвал ба Хий таних", "title": "I түвшин: Химийн шил сав, хэмжих хэрэгсэл, үгэн тэгшитгэл ба хий таних", "criteria": "Шалгуур (8.2.1.1-I, 8.2.1.2-I): Химийн шил сав, хэрэгсэл, тэдгээрийн зориулалтыг нэрлэх, түгээмэл хэмжигдэхүүнийг зөв хэрэглэх; металл ба карбонат хүчилтэй үйлчлэх үгэн тэгшитгэл бичиж бодисыг нэрлэх; H₂, CO₂ хийг таних.", "questions": [{"id": "I_1", "criterion": "8.2.1.1", "type": "mcq", "text": "1. [8.2.1.1 • Сонгох] Зураг дээрх химийн 4 шил савны аль нь шингэний эзлэхүүнийг хамгийн нарийвчлалтай хэмжих зориулалттай вэ?", "svg": "<svg viewBox=\"0 0 360 95\" class=\"w-full max-w-md mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"35\" y=\"18\" width=\"44\" height=\"58\" rx=\"3\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"57\" y=\"88\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9.5\" font-weight=\"bold\">А: Стакан</text>\n                  <polygon points=\"135,18 147,18 147,32 162,74 120,74 135,32\" fill=\"#1e293b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"141\" y=\"88\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9.5\" font-weight=\"bold\">Б: Конусан колбо</text>\n                  <rect x=\"218\" y=\"12\" width=\"18\" height=\"62\" rx=\"2\" fill=\"#1e293b\" stroke=\"#fbbf24\" stroke-width=\"2\"/><rect x=\"213\" y=\"74\" width=\"28\" height=\"4\" fill=\"#fbbf24\"/><text x=\"227\" y=\"88\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"9.5\" font-weight=\"bold\">В: Мензурк</text>\n                  <path d=\"M295 45 Q315 78 335 45 Z\" fill=\"#1e293b\" stroke=\"#f472b6\" stroke-width=\"2\"/><text x=\"315\" y=\"88\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9.5\" font-weight=\"bold\">Г: Ууршуулах аяга</text>\n                </svg>", "options": ["А: Стакан", "Б: Конусан колбо", "В: Мензурк (хэмжээст цилиндр)", "Г: Ууршуулах аяга"], "correct": 2, "explain": "Мензурк (хэмжээст цилиндр) нь нарийн хоолой ба жижиг хуваарьтай тул шингэний эзлэхүүнийг нарийвчлалтай хэмжихэд зориулагдсан.", "inlineTheory": {"title": "Мензурк ба шил савны зориулалт", "content": "• <b>Мензурк:</b> Шингэний эзлэхүүнийг нарийвчлалтай хэмжих.<br>• <b>Стакан:</b> Уусмал бэлтгэх, ойролцоогоор хэмжих.<br>• <b>Конусан колбо:</b> Асгалгүй сэгсэрч зайлах.<br>• <b>Ууршуулах аяга:</b> Уусмалыг халааж талст авах."}, "remediation": [{"q": "Шингэний эзлэхүүнийг нарийн хэмжих шил сав аль нь вэ?", "opts": ["Стакан", "Мензурк"], "correct": 1, "explain": "Мензурк бол эзлэхүүн хэмжих багаж."}, {"q": "Уусмалыг халааж усыг нь ууршуулан хуурай давс гаргахад юу хэрэглэх вэ?", "opts": ["Ууршуулах аяга", "Мензурк"], "correct": 0, "explain": "Шаазан ууршуулах аяга халалтад тэсвэртэй."}, {"q": "Конусан колбо ямар давуу талтай вэ?", "opts": ["Нарийн хүзүүтэй тул сэгсрэхэд цалгиж асгардаггүй", "Хуваарь нь маш нарийн"], "correct": 0, "explain": "Зайлахад асгардаггүй тул титрлэлтэд тохиромжтой."}, {"q": "Стакан ихэвчлэн ямар зориулалттай вэ?", "opts": ["Уусмал бэлтгэх, халаах, юүлэх", "Хийн масс хэмжих"], "correct": 0, "explain": "Уусмал найруулахад өргөн ашиглана."}]}, {"id": "I_2", "criterion": "8.2.1.1", "type": "match", "text": "2. [8.2.1.1 • Харгалзуулах] Химийн түгээмэл 4 багаж, хэрэгслийг зөв зориулалттай нь харгалзуулна уу.", "pairs": [{"left": "Шүүгч юүлүүр ба шүүлтүүрийн цаас", "right": "Усанд уусдаггүй хатуу холимгийг шингэнээс ялгах"}, {"left": "Электрон жин", "right": "Хуурай бодисын массыг (г) хэмжих"}, {"left": "Термометр", "right": "Урвалын орчны температурыг (°C) хэмжих"}, {"left": "Секундомер", "right": "Урвал явагдах хугацааг (с) хэмжих"}], "explain": "Туршилт бүрт масс (жин), температур (термометр), хугацаа (секундомер), ялгалт (юүлүүр)-ийн багажийг зөв сонгодог.", "inlineTheory": {"title": "Түгээмэл хэмжих багажууд", "content": "• Масс → <b>Электрон жин</b><br>• Температур → <b>Термометр</b><br>• Хугацаа → <b>Секундомер</b><br>• Шүүх → <b>Юүлүүр + шүүлтүүрийн цаас</b>"}, "remediation": [{"q": "Магни туузыг 2.5 г жигнэж авахад аль багажийг ашиглах вэ?", "opts": ["Мензурк", "Электрон жин"], "correct": 1, "explain": "Бодисын массыг жингээр хэмжинэ."}, {"q": "Урвалын эхэн ба төгсгөлд температурын өөрчлөлтийг юугаар хэмжих вэ?", "opts": ["Термометр", "Секундомер"], "correct": 0, "explain": "Температурыг термометрээр хэмжинэ."}, {"q": "Металл хүчилд бүрэн уусах хугацааг юугаар хэмжих вэ?", "opts": ["Жин", "Секундомер"], "correct": 1, "explain": "Хугацааг секундомерээр хэмжинэ."}, {"q": "Шүүлтүүрийн цаасыг ямар хэрэгсэлд байрлуулдаг вэ?", "opts": ["Шүүгч юүлүүр", "Ууршуулах аяга"], "correct": 0, "explain": "Юүлүүрт шүүлтүүрийн цаас хийнэ."}]}, {"id": "I_3", "criterion": "8.2.1.1", "type": "fill", "text": "3. [8.2.1.1 • Нөхөх] Лабораторид электрон жин ба термометрийг зөв хэрэглэх дүрмийг нөхнө үү.", "segments": ["Хуурай бодисыг жинлэхдээ жингийн тавгийг хамгаалахын тулд эхлээд цаас (эсвэл таваг) тавьж ", {"blankId": 0, "options": ["унтраах", "TARE (тэглэх)", "сэгсрэх"], "correct": "TARE (тэглэх)"}, " товчийг дарна. Термометрээр шингэний температур хэмжихдээ мэдрэгчийг савны ёроолд хүргэлгүйгээр ", {"blankId": 1, "options": ["шингэний дунд", "агаарт дээр", "хананд нааж"], "correct": "шингэний дунд"}, " барьж, хутгахдаа ", {"blankId": 2, "options": ["термометрээр", "шилэн савхаар", "хуруугаар"], "correct": "шилэн савхаар"}, " хутгана."], "explain": "TARE товч цаасны массыг тэглэнэ; термометрийг хутгуур болгон ашиглавал хагарах аюултай тул шилэн савх хэрэглэнэ.", "inlineTheory": {"title": "Багаж хэрэгслийг зөв хэрэглэх аюулгүй ажиллагаа", "content": "• Жин дээр цаас тавьсны дараа <b>TARE</b> дарж 0.00 болгоно.<br>• Термометрийг ёроолд хүргэхгүй, мөн түүгээр уусмал хутгахгүй (<b>шилэн савх</b> хэрэглэнэ)."}, "remediation": [{"q": "Жин дээр хоосон аяга тавьсны дараа 'TARE' товч дарахад дэлгэц хэд болох вэ?", "opts": ["100.0 г", "0.00 г"], "correct": 1, "explain": "TARE нь савны жинг тэглэдэг."}, {"q": "Уусмалыг хутгахдаа термометр ашиглах нь яагаад буруу вэ?", "opts": ["Хагарч гэмтэх аюултай", "Хэт хурдан хална"], "correct": 0, "explain": "Шилэн савхаар хутгах ёстой."}, {"q": "Термометрийн үзүүрийг шилэн стаканы ёроолд тулгавал яах вэ?", "opts": ["Шилний температур холилдож буруу заана", "Маш зөв заана"], "correct": 0, "explain": "Шингэний дунд хөндий барина."}, {"q": "Шингэн урвалжийг дуслаар нэмэхэд ямар хэрэгсэл тохиромжтой вэ?", "opts": ["Дусаагуур (пипетка)", "Шпатель (халбага)"], "correct": 0, "explain": "Шпатель хуурай бодис, дусаагуур шингэн авахад зориулагдсан."}]}, {"id": "I_4", "criterion": "8.2.1.1", "type": "mcq", "text": "4. [8.2.1.1 • Сонгох] 50 мл уусмалыг асгалгүй эргүүлж зайлах (холих) болон ууршуулж хуурай талст гарган авахад тус тус ямар сав сонгох вэ?", "options": ["Зайлах: Хуруу шил; Ууршуулах: Мензурк", "Зайлах: Конусан колбо; Ууршуулах: Шаазан ууршуулах аяга", "Зайлах: Юүлүүр; Ууршуулах: Конусан колбо", "Зайлах: Шпатель; Ууршуулах: Стакан"], "correct": 1, "explain": "Конусан колбоны нарийн амсар уусмалыг зайлах үед асгахаас сэргийлдэг бол өргөн амсартай шаазан ууршуулах аяга ус хурдан ууршихад тохиромжтой.", "inlineTheory": {"title": "Шил савны хэлбэр ба үүрэг", "content": "• <b>Конусан колбо:</b> Нарийн амсартай тул зайлахад цалгихгүй.<br>• <b>Ууршуулах аяга:</b> Өргөн амсартай тул ууршилт хурдан явагдана."}, "remediation": [{"q": "Ууршуулах аяга яагаад өргөн амсартай байдаг вэ?", "opts": ["Шингэний уурших гадаргууг ихэсгэхийн тулд", "Жинлэхэд амар тул"], "correct": 0, "explain": "Уурших талбай том байх тусам хурдан ширгэнэ."}, {"q": "Мензурк дотор уусмал халааж буцалгаж болох уу?", "opts": ["Тийм, болно", "Үгүй, хагарч хуваарь нь гэмтэнэ"], "correct": 1, "explain": "Мензурк зөвхөн хэмжихэд зориулагдсан."}, {"q": "Хуурай нунтаг давсыг савнаас хутгаж авахад юу хэрэглэх вэ?", "opts": ["Шпатель (химийн халбага)", "Пипетка"], "correct": 0, "explain": "Хуурай бодисыг шпателиар авна."}, {"q": "Уусмалыг зайлах үед асгахгүй байхад аль нь хамгийн тохиромжтой вэ?", "opts": ["Конусан колбо", "Хавтгай таваг"], "correct": 0, "explain": "Конусан хэлбэр цалгихаас сэргийлнэ."}]}, {"id": "I_5", "criterion": "8.2.1.1", "type": "mcq", "text": "5. [8.2.1.1 • Сонгох] Хүчилтэй харьцах туршилтын үед шингэний эзлэхүүнийг мензуркээр хэмжихэд нүдний хараа хаана байрлах ёстой вэ?", "svg": "<svg viewBox=\"0 0 280 95\" class=\"w-full max-w-xs mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"45\" y=\"15\" width=\"38\" height=\"70\" rx=\"2\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <path d=\"M46 46 Q64 56 82 46 L82 84 L46 84 Z\" fill=\"#38bdf8\" opacity=\"0.65\"/>\n                  <line x1=\"88\" y1=\"26\" x2=\"170\" y2=\"48\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/><text x=\"176\" y=\"29\" fill=\"#f87171\" font-size=\"9.5\" font-weight=\"bold\">А: Дээрээс өнгийх</text>\n                  <line x1=\"88\" y1=\"51\" x2=\"170\" y2=\"51\" stroke=\"#34d399\" stroke-width=\"1.8\"/><text x=\"176\" y=\"54\" fill=\"#34d399\" font-size=\"9.5\" font-weight=\"bold\">Б: Менискийн доод ирмэгтэй эгц</text>\n                  <line x1=\"88\" y1=\"76\" x2=\"170\" y2=\"54\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/><text x=\"176\" y=\"79\" fill=\"#f87171\" font-size=\"9.5\" font-weight=\"bold\">В: Доороос өгсөж харах</text>\n                </svg>", "options": ["А: Дээрээс доош өнгийж харах", "В: Доороос дээш өгсөж харах", "Г: Аль ч өнцгөөс харсан адилхан", "Б: Менискийн хамгийн доод ирмэгтэй нэг түвшинд эгц харах"], "correct": 3, "explain": "Параллаксын алдаанаас сэргийлэхийн тулд нүдний түвшинг хүнхэр гадаргуу (мениск)-ийн доод ирмэгтэй яг чанх харалдаа байрлуулна.", "inlineTheory": {"title": "Мениск унших зөв байрлал", "content": "Усан уусмалын гадаргуу шилний хананд наалдан хүнхэр (мениск) болдог. <b>Менискийн доод ирмэгийг</b> нүдний түвшинтэй эгц харалдаа уншина."}, "remediation": [{"q": "Шилэн мензурк дахь усны гадаргуу ямар хэлбэртэй харагддаг вэ?", "opts": ["Хүнхэр (мениск)", "Дөрвөлжин"], "correct": 0, "explain": "Ус шилийг норгодог тул хүнхэр мениск үүсгэнэ."}, {"q": "Хэмжилт хийхэд яагаад мензуркийг гар дээрээ барих биш, тэгш ширээн дээр тавих ёстой вэ?", "opts": ["Тэгш түвшинд гадаргуу налахгүй зөв заана", "Гарт хүйтэн тул"], "correct": 0, "explain": "Налуу баривал заалт буруу гарна."}, {"q": "Менискийн доод ирмэгтэй нүд ямар байрлалд байх ёстой вэ?", "opts": ["Яг нэг шулуун түвшинд (эгц)", "Дээрээс нь"], "correct": 0, "explain": "Эгц түвшинд алдаагүй уншина."}, {"q": "Өндрөөс доош өнгийж харвал заалт яах вэ?", "opts": ["Бодит хэмжээнээс зөрж алдаа гарна", "Яг тэнцүү гарна"], "correct": 0, "explain": "Өнцгөөс хамаарч алдаа гардаг."}]}, {"id": "I_6", "criterion": "8.2.1.1", "type": "fill", "text": "6. [8.2.1.1 • Нөхөх] Туршилтын өгөгдлийг тэмдэглэх хэмжигдэхүүн ба нэгжийг зөв холбоно уу.", "segments": ["Бодисын массыг ", {"blankId": 0, "options": ["грамм (г)", "миллилитр (мл)", "секунд (с)"], "correct": "грамм (г)"}, " нэгжээр, шингэний эзлэхүүнийг ", {"blankId": 1, "options": ["градус (°C)", "миллилитр (мл)", "грамм (г)"], "correct": "миллилитр (мл)"}, " нэгжээр, урвалын температурыг ", {"blankId": 2, "options": ["секунд (с)", "миллилитр (мл)", "градус Цельс (°C)"], "correct": "градус Цельс (°C)"}, " нэгжээр хэмждэг."], "explain": "Физик хэмжигдэхүүн бүрийг тохирох СИ болон лабораторийн нэгжээр (г, мл, °C, с) зөв тэмдэглэнэ.", "inlineTheory": {"title": "Хэмжигдэхүүн ба Нэгж", "content": "• Масс → <b>г (кг)</b><br>• Эзлэхүүн → <b>мл (см³, л)</b><br>• Температур → <b>°C</b><br>• Хугацаа → <b>с (мин)</b>"}, "remediation": [{"q": "100 мл нь хэдэн см³-тэй тэнцүү вэ?", "opts": ["100 см³", "10 см³"], "correct": 0, "explain": "1 мл = 1 см³ байна."}, {"q": "Температурын 25 °C заалтыг аль багажаар авсан бэ?", "opts": ["Термометр", "Жин"], "correct": 0, "explain": "°C бол термометрийн нэгж."}, {"q": "Секундомер ямар нэгжээр хэмждэг вэ?", "opts": ["Секунд, минут", "Грамм"], "correct": 0, "explain": "Хугацааны нэгж."}, {"q": "Цайрын нунтгийн 5.0 г гэдэг нь юу вэ?", "opts": ["Масс", "Эзлэхүүн"], "correct": 0, "explain": "Грамм бол массын нэгж."}]}, {"id": "I_7", "criterion": "8.2.1.2", "type": "mcq", "text": "7. [8.2.1.2 • Сонгох] «Магни + Хүхрийн хүчил → Магнийн сульфат + Устөрөгч» гэсэн үгэн тэгшитгэлд урвалд орж буй ЭХ БОДИСУУД аль нь вэ?", "options": ["Магнийн сульфат ба Устөрөгч", "Зөвхөн Магни", "Магни ба Хүхрийн хүчил", "Зөвхөн Магнийн сульфат"], "correct": 2, "explain": "Үгэн тэгшитгэлийн сум (→)-ны зүүн талд урвалд оролцож буй эх бодисууд, баруун талд үүссэн бүтээгдэхүүн бодисууд бичигддэг.", "inlineTheory": {"title": "Үгэн тэгшитгэлийн бүтэц", "content": "<b>Эх бодис 1 + Эх бодис 2 → Бүтээгдэхүүн 1 + Бүтээгдэхүүн 2</b><br>Зүүн талд урвалд орсон бодис, баруун талд шинээр үүссэн бодис байна."}, "remediation": [{"q": "Үгэн тэгшитгэлийн сумны БАРУУН талд юу бичдэг вэ?", "opts": ["Бүтээгдэхүүн бодисуудыг", "Эх бодисуудыг"], "correct": 0, "explain": "Шинээр үүссэн бүтээгдэхүүнийг баруун талд бичнэ."}, {"q": "Магнийн сульфат нь энэ урвалын юу вэ?", "opts": ["Эх бодис", "Бүтээгдэхүүн (давс)"], "correct": 1, "explain": "Урвалаар үүссэн давс."}, {"q": "Тэгшитгэл дэх '→' тэмдэг юуг илэрхийлэх вэ?", "opts": ["Урвал явагдаж үүсэх чиглэлийг", "Масс хасахыг"], "correct": 0, "explain": "Хувирлын чиглэлийг заана."}, {"q": "Энэ урвалд ямар хий үүссэн бэ?", "opts": ["Устөрөгч", "Нүүрсхүчлийн хий"], "correct": 0, "explain": "Металл + Хүчил урвалаар устөрөгч үүснэ."}]}, {"id": "I_8", "criterion": "8.2.1.2", "type": "fill", "text": "8. [8.2.1.2 • Нөхөх] Металл ба металлын карбонат хүчилтэй харилцан үйлчлэх ерөнхий үгэн тэгшитгэлийг гүйцээнэ үү.", "segments": ["1) Идэвхтэй металл + Хүчил → Давс + ", {"blankId": 0, "options": ["Ус", "Устөрөгч (H₂)", "Хүчилтөрөгч (O₂)"], "correct": "Устөрөгч (H₂)"}, "<br>2) Металлын карбонат + Хүчил → Давс + ", {"blankId": 1, "options": ["Устөрөгч", "Азот", "Ус + Нүүрсхүчлийн хий (CO₂)"], "correct": "Ус + Нүүрсхүчлийн хий (CO₂)"}, "<br>3) Цайр + Давсны хүчил → ", {"blankId": 2, "options": ["Цайрын хлорид + Устөрөгч", "Цайрын сульфат + Ус", "Цайрын карбонат"], "correct": "Цайрын хлорид + Устөрөгч"}], "explain": "Металл хүчилтэй үйлчлэхэд давс + устөрөгч (H₂), харин карбонат хүчилтэй үйлчлэхэд давс + ус + нүүрсхүчлийн хий (CO₂) үүснэ.", "inlineTheory": {"title": "Давс гарган авах үндсэн 2 урвал", "content": "• <b>Металл + Хүчил → Давс + Устөрөгч</b><br>• <b>Карбонат + Хүчил → Давс + Ус + Нүүрсхүчлийн хий</b>"}, "remediation": [{"q": "Металлын карбонат хүчилтэй урвалд ороход хэдэн төрлийн бүтээгдэхүүн үүсдэг вэ?", "opts": ["2", "3 (Давс, Ус, CO₂)"], "correct": 1, "explain": "Давс, ус, нүүрсхүчлийн хий гэсэн 3 бодис үүснэ."}, {"q": "Цайр давсны хүчилтэй урвалд ороход ямар давс үүсэх вэ?", "opts": ["Цайрын хлорид", "Цайрын нитрат"], "correct": 0, "explain": "Давсны хүчлийн давсыг хлорид гэнэ."}, {"q": "Төмөр + Хүхрийн хүчил урвалаар ямар хий ялгарах вэ?", "opts": ["Устөрөгч", "CO₂"], "correct": 0, "explain": "Металл + хүчил → устөрөгч."}, {"q": "Карбонаттай урвалд ус үүсдэг үү?", "opts": ["Тийм, ус үүснэ", "Үгүй"], "correct": 0, "explain": "Ус ба CO₂ хамт үүсдэг."}]}, {"id": "I_9", "criterion": "8.2.1.2", "type": "mcq", "text": "9. [8.2.1.2 • Сонгох] Хуруу шилтэй цайр дээр давсны хүчил хийж, ялгарсан хийн дээр асаасан шүдэнз ойртуулахад «ПҮГ» гэсэн дуу гарган шатжээ. Ямар хий ялгарсан бэ?", "svg": "<svg viewBox=\"0 0 260 95\" class=\"w-full max-w-xs mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <path d=\"M55 28 L80 28 L80 78 A12 12 0 0 1 55 78 Z\" fill=\"rgba(56,189,248,0.2)\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <circle cx=\"67\" cy=\"68\" r=\"3\" fill=\"#e2e8f0\"/><circle cx=\"71\" cy=\"54\" r=\"3\" fill=\"#38bdf8\"/><circle cx=\"64\" cy=\"40\" r=\"3\" fill=\"#38bdf8\"/>\n                  <line x1=\"95\" y1=\"18\" x2=\"72\" y2=\"25\" stroke=\"#d97706\" stroke-width=\"3\"/><circle cx=\"72\" cy=\"25\" r=\"7\" fill=\"#fde047\" opacity=\"0.8\"/>\n                  <text x=\"175\" y=\"45\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"11\" font-weight=\"bold\">💥 «Пүг» хийж шатна!</text>\n                  <text x=\"175\" y=\"65\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9.5\">Цайр + Давсны хүчил</text>\n                </svg>", "options": ["Нүүрсхүчлийн хий (CO₂)", "Устөрөгч (H₂)", "Азот (N₂)", "Усны уур (H₂O)"], "correct": 1, "explain": "Устөрөгчийн хий (H₂) нь агаарын хүчилтөрөгчтэй холилдон асаасан шүдэнзэнд «пүг» хийсэн чимээ гарган шатдаг.", "inlineTheory": {"title": "Устөрөгч (H₂) хийг таних сорил", "content": "<b>Устөрөгч (H₂):</b> Хуруу шилний амсарт асаасан шүдэнз/зомгол ойртуулахад <b>«пүг»</b> хийсэн дуу гарган шатна."}, "remediation": [{"q": "Ямар хий асаасан шүдэнзэнд «пүг» хийж шатдаг вэ?", "opts": ["Устөрөгч (H₂)", "Нүүрсхүчлийн хий (CO₂)"], "correct": 0, "explain": "H₂ бол шатамхай хий."}, {"q": "Хэрэв CO₂ хий байсан бол асаасан шүдэнз яах байсан бэ?", "opts": ["Шүдэнз унтарна", "Пүг хийнэ"], "correct": 0, "explain": "CO₂ шаталтыг дэмждэггүй тул унтраана."}, {"q": "Цайр ба давсны хүчлийн урвалаар үүссэн давсны нэр юу вэ?", "opts": ["Цайрын хлорид", "Цайрын сульфат"], "correct": 0, "explain": "Давсны хүчлээс хлорид давс үүснэ."}, {"q": "Устөрөгч ялгарах үед шингэн дотор юу харагддаг вэ?", "opts": ["Хийн бөмбөлгүүд хөөрнө", "Цэнхэр тунадас бууна"], "correct": 0, "explain": "Бөмбөлөг хөөрч хий ялгарна."}]}, {"id": "I_10", "criterion": "8.2.1.2", "type": "match", "text": "10. [8.2.1.2 • Харгалзуулах] Урвалын хий болон түүнийг таних аргыг зөв харгалзуулна уу.", "pairs": [{"left": "Устөрөгч (H₂) — Металл + Хүчил", "right": "Асаасан шүдэнз ойртуулахад «пүг» хийж шатна"}, {"left": "Нүүрсхүчлийн хий (CO₂) — Карбонат + Хүчил", "right": "Тунгалаг шохойн усыг сүүн цагаан болгож булингартуулна"}, {"left": "Кальцийн карбонат + Давсны хүчил", "right": "Кальцийн хлорид + Ус + Нүүрсхүчлийн хий"}, {"left": "Магни + Давсны хүчил", "right": "Магнийн хлорид + Устөрөгч"}], "explain": "H₂ нь «пүг» чимээгээр, CO₂ нь шохойн усыг булингартуулах урвалаар танигдана.", "inlineTheory": {"title": "H₂ ба CO₂ хий таних харьцуулалт", "content": "• <b>H₂:</b> Шатамхай («пүг» дуу гарна).<br>• <b>CO₂:</b> Шохойн усыг сүүн цагаан булингартуулна, галыг унтраана."}, "remediation": [{"q": "Шохойн усыг сүүн цагаан болгодог хий аль нь вэ?", "opts": ["Устөрөгч", "Нүүрсхүчлийн хий (CO₂)"], "correct": 1, "explain": "CO₂ кальцийн карбонатын цагаан тунадас үүсгэнэ."}, {"q": "Магни давсны хүчилтэй урвалд ороход ямар хий гарах вэ?", "opts": ["Устөрөгч (H₂)", "CO₂"], "correct": 0, "explain": "Металл + Хүчил → H₂."}, {"q": "Шохойн ус гэж ямар бодисын уусмал вэ?", "opts": ["Кальцийн гидроксид", "Натрийн хлорид"], "correct": 0, "explain": "Кальцийн гидроксидын тунгалаг уусмал."}, {"q": "Шохойн ус булингартахад дотор нь ямар бодис үүссэн бэ?", "opts": ["Уусдаггүй кальцийн карбонат", "Хүчил"], "correct": 0, "explain": "Цагаан тунадас буюу кальцийн карбонат үүснэ."}]}, {"id": "I_11", "criterion": "8.2.1.2", "type": "mcq", "text": "11. [8.2.1.2 • Сонгох] «Хөнгөн цагаан + Давсны хүчил → Хөнгөн цагааны хлорид + Устөрөгч» урвалд оролцож буй болон үүсэж буй нийт хэдэн бодис байна вэ?", "options": ["1 эх бодис, 1 бүтээгдэхүүн", "2 эх бодис, 1 бүтээгдэхүүн", "1 эх бодис, 2 бүтээгдэхүүн", "2 эх бодис (Хөнгөн цагаан, Давсны хүчил) ба 2 бүтээгдэхүүн (Хөнгөн цагааны хлорид, Устөрөгч)"], "correct": 3, "explain": "Сумны зүүн талд 2 эх бодис, баруун талд 2 бүтээгдэхүүн бодис бичигдсэн байна.", "inlineTheory": {"title": "Эх бодис ба Бүтээгдэхүүнийг тоолох", "content": "<b>+</b> тэмдгээр тусгаарлагдсан бодис бүрийг тоолно: 2 эх бодис → 2 бүтээгдэхүүн."}, "remediation": [{"q": "Хөнгөн цагааны хлорид нь эх бодис уу, бүтээгдэхүүн үү?", "opts": ["Бүтээгдэхүүн (давс)", "Эх бодис"], "correct": 0, "explain": "Сумны баруун талд байгаа тул бүтээгдэхүүн."}, {"q": "Энэ урвалд ямар хүчил оролцсон бэ?", "opts": ["Давсны хүчил", "Хүхрийн хүчил"], "correct": 0, "explain": "Хлорид давс үүсгэж байгаа нь давсны хүчил."}, {"q": "Устөрөгч нь ямар төлөвтэй бодис вэ?", "opts": ["Хийн төлөвтэй", "Хатуу төлөвтэй"], "correct": 0, "explain": "Өнгөгүй, хөнгөн хий."}, {"q": "Карбонатын урвалд хэдэн бүтээгдэхүүн үүсдэг вэ?", "opts": ["3 (Давс, Ус, CO₂)", "1"], "correct": 0, "explain": "Гурван бүтээгдэхүүн үүснэ."}]}, {"id": "I_12", "criterion": "8.2.1.2", "type": "mcq", "text": "12. [8.2.1.2 • Сонгох] 8-р ангийн сурах бичигт өгөгдсөнөөр, шохойн чулуу (кальцийн карбонат) дээр хүчил дусаахад шуугиж хий ялгардаг. Энэ хий нь ямар шинж чанартай вэ?", "options": ["Шохойн усыг булингартуулдаг нүүрсхүчлийн хий (CO₂)", "Шүдэнзэнд «пүг» хийж шатдаг устөрөгч", "Хурц шар өнгөтэй хлор", "Аммиак"], "correct": 0, "explain": "Шохойн чулуу нь кальцийн карбонат (CaCO₃) учир хүчилтэй урвалд ороход нүүрсхүчлийн хий (CO₂) ялгарна.", "inlineTheory": {"title": "Шохойн чулуу / Гантиг + Хүчил", "content": "Шохойн чулуу, гантиг, цэрд нь бүгд <b>кальцийн карбонат</b> тул хүчилтэй үйлчлэхэд <b>CO₂</b> хий ялгаруулна."}, "remediation": [{"q": "Шохойн чулуу ба цэрд ямар химийн бодисоос тогтдог вэ?", "opts": ["Кальцийн карбонат", "Натрийн хлорид"], "correct": 0, "explain": "Кальцийн карбонат (CaCO₃)."}, {"q": "Шохойн чулуу дээр цууны хүчил дусаавал ямар хий ялгарах вэ?", "opts": ["Нүүрсхүчлийн хий (CO₂)", "Устөрөгч"], "correct": 0, "explain": "Карбонат + Хүчил → CO₂."}, {"q": "Энэ урвалаар CO₂-оос гадна өөр ямар шингэн бодис үүсэх вэ?", "opts": ["Ус", "Тос"], "correct": 0, "explain": "Давс + Ус + CO₂ үүснэ."}, {"q": "Нүүрсхүчлийн хийн томьёо аль нь вэ?", "opts": ["CO₂", "H₂"], "correct": 0, "explain": "CO₂ бол нүүрсхүчлийн хий."}]}]}, "II": {"shortTitle": "Заалт унших, Давс ба Шүүх", "title": "II түвшин: Хэмжих багажийн заалт унших, Хлорид/Сульфат/Нитрат ба Шүүх арга", "criteria": "Шалгуур (8.2.1.1-II, 8.2.1.2-II): Термометр, секундомер, мензурк, жингийн заалтыг унших; металл, карбонатыг тохирох хүчлээр үйлчлэн хлорид, сульфат, нитрат гарган авах үгэн тэгшитгэл бичиж нэрлэх; уусдаггүй давсыг шүүх аргаар ялгах.", "questions": [{"id": "II_1", "criterion": "8.2.1.1", "type": "mcq", "text": "1. [8.2.1.1 • Сонгох] Зураг дээрх мензурк дахь усан уусмалын эзлэхүүний заалтыг уншина уу. (10 мл тутамд 5 тэнцүү хуваарьтай)", "svg": "<svg viewBox=\"0 0 210 140\" class=\"w-full max-w-[220px] mx-auto bg-white rounded-xl p-2 border border-slate-200\">\n                  <rect x=\"55\" y=\"10\" width=\"52\" height=\"120\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n                  <path d=\"M56 54 Q81 62 106 54 L106 129 L56 129 Z\" fill=\"#38bdf8\" opacity=\"0.7\"/>\n                  <path d=\"M56 54 Q81 62 106 54\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n                  <line x1=\"56\" y1=\"22\" x2=\"80\" y2=\"22\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"115\" y=\"26\" font-size=\"11\" font-weight=\"bold\">50 мл</text>\n                  <line x1=\"56\" y1=\"31\" x2=\"70\" y2=\"31\" stroke=\"#64748b\"/><line x1=\"56\" y1=\"40\" x2=\"70\" y2=\"40\" stroke=\"#64748b\"/>\n                  <line x1=\"56\" y1=\"49\" x2=\"70\" y2=\"49\" stroke=\"#64748b\"/><line x1=\"56\" y1=\"58\" x2=\"78\" y2=\"58\" stroke=\"#ef4444\" stroke-width=\"1.6\"/>\n                  <line x1=\"56\" y1=\"67\" x2=\"80\" y2=\"67\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"115\" y=\"71\" font-size=\"11\" font-weight=\"bold\">40 мл</text>\n                  <line x1=\"56\" y1=\"112\" x2=\"80\" y2=\"112\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"115\" y=\"116\" font-size=\"11\" font-weight=\"bold\">30 мл</text>\n                </svg>", "options": ["44 мл", "42 мл", "46 мл", "48 мл"], "correct": 1, "explain": "40 ба 50 мл-ийн хооронд 5 хуваарь байвал 1 зураас = 2 мл. Менискийн доод ирмэг 40-өөс дээш 1 зураас (40 + 2 = 42 мл) дээр байна.", "inlineTheory": {"title": "Мензуркийн заалт унших", "content": "1 зураасны үнэ = (50 - 40) / 5 = <b>2 мл</b>. Менискийн доод ирмэг 40-өөс дээш 1 зураасанд байгаа тул <b>42 мл</b>."}, "remediation": [{"q": "40 мл ба 50 мл-ийн хооронд 5 зай байвал 1 зураас хэдэн мл вэ?", "opts": ["2 мл", "1 мл"], "correct": 0, "explain": "10 / 5 = 2 мл."}, {"q": "Менискийн доод ирмэг 40-өөс дээш 1 зураас дээр байвал хэдэн мл вэ?", "opts": ["41 мл", "42 мл"], "correct": 1, "explain": "40 + 2 = 42 мл."}, {"q": "Хэрэв 40-өөс дээш 3 зураас дээр байвал хэд болох вэ?", "opts": ["46 мл", "43 мл"], "correct": 0, "explain": "40 + 3×2 = 46 мл."}, {"q": "Уншихдаа менискийн аль хэсгийг хардаг вэ?", "opts": ["Доод ирмэгийг", "Дээд ирмэгийг"], "correct": 0, "explain": "Доод ирмэгийг харна."}]}, {"id": "II_2", "criterion": "8.2.1.1", "type": "mcq", "text": "2. [8.2.1.1 • Сонгох] Зурагт харуулсан термометрийн заалтыг уншина уу. (10°C хооронд 10 жижиг хуваарьтай)", "svg": "<svg viewBox=\"0 0 280 75\" class=\"w-full max-w-sm mx-auto bg-white rounded-xl p-2 border border-slate-200\">\n                  <rect x=\"20\" y=\"18\" width=\"240\" height=\"22\" rx=\"11\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n                  <rect x=\"24\" y=\"25\" width=\"154\" height=\"8\" rx=\"4\" fill=\"#ef4444\"/>\n                  <line x1=\"60\" y1=\"42\" x2=\"60\" y2=\"52\" stroke=\"#0f172a\"/><text x=\"60\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">20°C</text>\n                  <line x1=\"130\" y1=\"42\" x2=\"130\" y2=\"52\" stroke=\"#0f172a\"/><text x=\"130\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">30°C</text>\n                  <line x1=\"178\" y1=\"40\" x2=\"178\" y2=\"52\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"178\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#ef4444\">↑</text>\n                  <line x1=\"200\" y1=\"42\" x2=\"200\" y2=\"52\" stroke=\"#0f172a\"/><text x=\"200\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">40°C</text>\n                </svg>", "options": ["33 °C", "37 °C", "27 °C", "43 °C"], "correct": 1, "explain": "30°C ба 40°C-ийн хооронд 10 хуваарь (1°C алхам) байх ба багана 30-аас хойш 7 дахь зураас (37°C) дээр зогссон байна.", "inlineTheory": {"title": "Термометрийн заалт унших", "content": "30°C ба 40°C хооронд 10 хуваарь тул 1 зураас = <b>1°C</b>. Улаан багана 30 ба 40-ийн дундаас (35°C) баруун тийш 2 зураас илүү буюу <b>37°C</b> байна."}, "remediation": [{"q": "30°C ба 40°C-ийн хооронд 10 хуваарь байвал 1 зураас хэдэн °C вэ?", "opts": ["1 °C", "2 °C"], "correct": 0, "explain": "(40 - 30) / 10 = 1°C."}, {"q": "30°C ба 40°C-ийн яг голд хэдэн градус байх вэ?", "opts": ["35 °C", "32 °C"], "correct": 0, "explain": "Гол зураас 35°C."}, {"q": "Улаан багана 35°C-аас 2 зураас илүү байвал заалт хэд вэ?", "opts": ["37 °C", "33 °C"], "correct": 0, "explain": "35 + 2 = 37°C."}, {"q": "Хүний биеийн хэвийн температур хэд байдаг вэ?", "opts": ["36.6–37 °C орчим", "50 °C"], "correct": 0, "explain": "36.6°C орчим байна."}]}, {"id": "II_3", "criterion": "8.2.1.1", "type": "match", "text": "3. [8.2.1.1 • Харгалзуулах] 4 багажийн дэлгэц дээрх заалтыг зөв утгатай нь харгалзуулна уу.", "pairs": [{"left": "Секундомер: 02:05", "right": "125 секунд (2 минут 5 секунд)"}, {"left": "Электрон жин: 8.40 г", "right": "8 грамм 400 миллиграмм"}, {"left": "Мензурк: 75 мл", "right": "75 см³ эзлэхүүнтэй шингэн"}, {"left": "Термометр: 18 °C", "right": "Тасалгааны температурт ойролцоо хэмжилт"}], "explain": "1 минут = 60 секунд тул 02:05 = 120 + 5 = 125 с; 1 г = 1000 мг тул 8.40 г = 8 г 400 мг.", "inlineTheory": {"title": "Хэмжилтийн заалтыг шилжүүлэх", "content": "• <b>02:05</b> = 2×60 + 5 = <b>125 сек</b>.<br>• <b>8.40 г</b> = 8 г + 0.40×1000 мг = <b>8 г 400 мг</b>.<br>• <b>1 мл = 1 см³</b>."}, "remediation": [{"q": "1 минут хэдэн секундтэй тэнцүү вэ?", "opts": ["60 секунд", "100 секунд"], "correct": 0, "explain": "1 мин = 60 с."}, {"q": "02:05 гэдэг нь хэдэн секунд вэ?", "opts": ["205 с", "125 с"], "correct": 1, "explain": "120 + 5 = 125 с."}, {"q": "1 грамм хэдэн миллиграмм (мг) вэ?", "opts": ["1000 мг", "100 мг"], "correct": 0, "explain": "1 г = 1000 мг."}, {"q": "75 мл нь хэдэн см³ болох вэ?", "opts": ["75 см³", "7.5 см³"], "correct": 0, "explain": "мл ба см³ тэнцүү."}]}, {"id": "II_4", "criterion": "8.2.1.1", "type": "fill", "text": "4. [8.2.1.1 • Нөхөх] Сурагчийн хийсэн жинлэлт ба эзлэхүүний заалтуудыг тооцоолж нөхнө үү.", "segments": ["Хэрэв мензуркт эхлээд 20 мл ус хийгээд, дээр нь металл жигнэж хийхэд усны түвшин 28 мл болсон бол металлын эзлэхүүн ", {"blankId": 0, "options": ["48 мл", "8 мл (8 см³)", "20 мл"], "correct": "8 мл (8 см³)"}, " байна. Харин хоосон стакан 45.2 г, давсны уусмалтайгаа 95.2 г бол уусмалын масс ", {"blankId": 1, "options": ["50.0 г", "140.4 г", "45.2 г"], "correct": "50.0 г"}, " болно."], "explain": "Хатуу биеийн эзлэхүүн = V₂ - V₁ = 28 - 20 = 8 мл; Уусмалын масс = 95.2 - 45.2 = 50.0 г.", "inlineTheory": {"title": "Зөрүүгээр заалт унших", "content": "• Эзлэхүүний өөрчлөлт: ΔV = V₂ - V₁.<br>• Цэвэр масс: m(бодис) = m(нийт) - m(сав)."}, "remediation": [{"q": "20 мл усанд чулуу хийхэд 28 мл болбол чулууны эзлэхүүн хэд вэ?", "opts": ["8 мл", "48 мл"], "correct": 0, "explain": "28 - 20 = 8 мл."}, {"q": "Стакантай уусмал 95.2 г, хоосон стакан 45.2 г бол уусмал хэдэн грамм бэ?", "opts": ["50.0 г", "140.4 г"], "correct": 0, "explain": "95.2 - 45.2 = 50.0 г."}, {"q": "Яагаад стаканы массыг хасах хэрэгтэй вэ?", "opts": ["Зөвхөн уусмалын цэвэр массыг олохын тулд", "Стаканыг хөнгөлөх"], "correct": 0, "explain": "Савны жинг хасч цэвэр жин олно."}, {"q": "Уусмалын масс 50.0 г гэдгийг ямар багажаар хэмжсэн бэ?", "opts": ["Электрон жин", "Мензурк"], "correct": 0, "explain": "Массыг жингээр хэмжинэ."}]}, {"id": "II_5", "criterion": "8.2.1.1", "type": "mcq", "text": "5. [8.2.1.1 • Сонгох] Зураг дээрх секундомерийн дэлгэцэд «01:42» гэж гарчээ. Урвал нийт хэдэн секунд үргэлжилсэн бэ?", "svg": "<svg viewBox=\"0 0 200 75\" class=\"w-full max-w-[210px] mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"25\" y=\"14\" width=\"150\" height=\"46\" rx=\"10\" fill=\"#0f172a\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n                  <text x=\"100\" y=\"45\" text-anchor=\"middle\" fill=\"#fde047\" font-family=\"monospace\" font-size=\"22\" font-weight=\"bold\">01:42</text>\n                </svg>", "options": ["142 секунд", "42 секунд", "102 секунд", "62 секунд"], "correct": 2, "explain": "01:42 гэдэг нь 1 минут (60 секунд) + 42 секунд = 102 секунд юм.", "inlineTheory": {"title": "Секундомерийн заалт унших", "content": "Минутыг 60-аар үржүүлж секунд дээр нэмнэ: <b>1 × 60 + 42 = 102 с</b>."}, "remediation": [{"q": "1 минут хэдэн секунд вэ?", "opts": ["60 с", "100 с"], "correct": 0, "explain": "1 мин = 60 с."}, {"q": "60 + 42 хэд вэ?", "opts": ["102 с", "142 с"], "correct": 0, "explain": "60 + 42 = 102 с."}, {"q": "Хэрэв секундомер 00:55 заавал хэдэн секунд вэ?", "opts": ["55 с", "115 с"], "correct": 0, "explain": "0 минут 55 секунд."}, {"q": "Аль урвал илүү хурдан явагдсан бэ: 45 с эсвэл 01:42 (102 с)?", "opts": ["45 с (хугацаа бага)", "102 с"], "correct": 0, "explain": "Богино хугацаанд дууссан нь хурдан."}]}, {"id": "II_6", "criterion": "8.2.1.1", "type": "mcq", "text": "6. [8.2.1.1 • Сонгох] Зураг дээрх электрон жингийн заалтыг уншиж, 5.0 г цайр нэмэхэд дэлгэц хэд болохыг тооцоолно уу.", "svg": "<svg viewBox=\"0 0 220 75\" class=\"w-full max-w-[230px] mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"30\" y=\"14\" width=\"160\" height=\"44\" rx=\"8\" fill=\"#0f172a\" stroke=\"#34d399\" stroke-width=\"2\"/>\n                  <text x=\"110\" y=\"42\" text-anchor=\"middle\" fill=\"#4ade80\" font-family=\"monospace\" font-size=\"18\" font-weight=\"bold\">12.50 g</text>\n                  <text x=\"110\" y=\"68\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"8.5\">Савны масс: 12.50 г</text>\n                </svg>", "options": ["7.50 г", "17.50 г", "5.00 г", "12.55 г"], "correct": 1, "explain": "Сав 12.50 г дээр 5.0 г цайр нэмбэл 12.50 + 5.00 = 17.50 г болно.", "inlineTheory": {"title": "Электрон жингийн заалт", "content": "Эхний заалт (сав) дээр нэмсэн бодисын массыг нэмж нийт заалтыг олно: <b>12.50 + 5.00 = 17.50 г</b>."}, "remediation": [{"q": "12.50 г дээр 5.0 г нэмбэл хэд болох вэ?", "opts": ["17.50 г", "7.50 г"], "correct": 0, "explain": "12.50 + 5.0 = 17.50 г."}, {"q": "Хэрэв 5.0 г цайр жигнэхээс өмнө TARE дарсан бол дэлгэц хэд болох вэ?", "opts": ["5.00 г", "17.50 г"], "correct": 0, "explain": "TARE дарсан тул зөвхөн цайрын жин гарна."}, {"q": "Дэлгэцийн 'g' үсэг юуг илэрхийлэх вэ?", "opts": ["Грамм", "Миллилитр"], "correct": 0, "explain": "g = грамм."}, {"q": "0.50 г нь хэдэн миллиграмм вэ?", "opts": ["500 мг", "50 мг"], "correct": 0, "explain": "0.5 × 1000 = 500 мг."}]}, {"id": "II_7", "criterion": "8.2.1.2", "type": "mcq", "text": "7. [8.2.1.2 • Сонгох] Лабораторид «Цайрын нитрат» давс гарган авахын тулд цайрын карбонатыг ямар хүчлээр үйлчлэх вэ?", "options": ["Давсны хүчил (HCl)", "Хүхрийн хүчил (H₂SO₄)", "Азотын хүчил (HNO₃)", "Цууны хүчил"], "correct": 2, "explain": "Нитрат давсыг азотын хүчлээр (HNO₃), хлорид давсыг давсны хүчлээр (HCl), сульфат давсыг хүхрийн хүчлээр (H₂SO₄) үйлчлэн гарган авдаг.", "inlineTheory": {"title": "Давсны нэр ба тохирох хүчил", "content": "• <b>Хлорид</b> ← Давсны хүчил (HCl)<br>• <b>Сульфат</b> ← Хүхрийн хүчил (H₂SO₄)<br>• <b>Нитрат</b> ← Азотын хүчил (HNO₃)"}, "remediation": [{"q": "Нитрат давс гарган авахад ямар хүчил хэрэгтэй вэ?", "opts": ["Азотын хүчил (HNO₃)", "Давсны хүчил (HCl)"], "correct": 0, "explain": "Азотын хүчил нитрат давс үүсгэнэ."}, {"q": "Сульфат давс гарган авахад ямар хүчил сонгох вэ?", "opts": ["Хүхрийн хүчил (H₂SO₄)", "Азотын хүчил"], "correct": 0, "explain": "Хүхрийн хүчил сульфат үүсгэнэ."}, {"q": "Хлорид давс гарган авахад аль хүчил тохирох вэ?", "opts": ["Давсны хүчил (HCl)", "Хүхрийн хүчил"], "correct": 0, "explain": "Давсны хүчил хлорид үүсгэнэ."}, {"q": "Цайрын карбонат + Азотын хүчил → ... ямар хий ялгарах вэ?", "opts": ["Нүүрсхүчлийн хий (CO₂)", "Устөрөгч"], "correct": 0, "explain": "Карбонат тул CO₂ ялгарна."}]}, {"id": "II_8", "criterion": "8.2.1.2", "type": "match", "text": "8. [8.2.1.2 • Харгалзуулах] Гарган авах давсыг тохирох эх бодис ба үгэн тэгшитгэлтэй нь харгалзуулна уу.", "pairs": [{"left": "Магнийн хлорид гарган авах", "right": "Магни + Давсны хүчил → Магнийн хлорид + Устөрөгч"}, {"left": "Зэсийн сульфат гарган авах", "right": "Зэсийн карбонат + Хүхрийн хүчил → Зэсийн сульфат + Ус + CO₂"}, {"left": "Кальцийн нитрат гарган авах", "right": "Кальцийн карбонат + Азотын хүчил → Кальцийн нитрат + Ус + CO₂"}, {"left": "Цайрын сульфат гарган авах", "right": "Цайр + Хүхрийн хүчил → Цайрын сульфат + Устөрөгч"}], "explain": "Тохирох хүчил (HCl → хлорид, H₂SO₄ → сульфат, HNO₃ → нитрат) болон металл/карбонатыг зөв хослуулж үгэн тэгшитгэл бичнэ.", "inlineTheory": {"title": "Хлорид, Сульфат, Нитратын үгэн тэгшитгэл", "content": "• <b>Хлорид:</b> Металл/Карбонат + Давсны хүчил<br>• <b>Сульфат:</b> Металл/Карбонат + Хүхрийн хүчил<br>• <b>Нитрат:</b> Карбонат/Оксид + Азотын хүчил"}, "remediation": [{"q": "Зэсийн карбонат + Хүхрийн хүчил урвалаар ямар давс үүсэх вэ?", "opts": ["Зэсийн сульфат", "Зэсийн хлорид"], "correct": 0, "explain": "Хүхрийн хүчил сульфат давс үүсгэнэ."}, {"q": "Цайр + Хүхрийн хүчил урвалаар ямар хий ялгарах вэ?", "opts": ["Устөрөгч", "CO₂"], "correct": 0, "explain": "Металл тул устөрөгч ялгарна."}, {"q": "Кальцийн карбонат + Азотын хүчил урвалын давс нь юу вэ?", "opts": ["Кальцийн нитрат", "Кальцийн сульфат"], "correct": 0, "explain": "Азотын хүчил нитрат үүсгэнэ."}, {"q": "Магни + Давсны хүчил → Магнийн хлорид + ... юу дутуу вэ?", "opts": ["Устөрөгч", "Ус"], "correct": 0, "explain": "Устөрөгч хий дутуу."}]}, {"id": "II_9", "criterion": "8.2.1.2", "type": "fill", "text": "9. [8.2.1.2 • Нөхөх] Хлорид, сульфат, нитрат давс гарган авах үгэн тэгшитгэлийн хоосон зайг нөхнө үү.", "segments": ["1) Төмөр + Давсны хүчил → ", {"blankId": 0, "options": ["Төмрийн сульфат", "Төмрийн хлорид", "Төмрийн нитрат"], "correct": "Төмрийн хлорид"}, " + Устөрөгч<br>2) Магнийн карбонат + ", {"blankId": 1, "options": ["Давсны хүчил", "Азотын хүчил", "Хүхрийн хүчил"], "correct": "Хүхрийн хүчил"}, " → Магнийн сульфат + Ус + Нүүрсхүчлийн хий<br>3) Натрийн карбонат + Азотын хүчил → ", {"blankId": 2, "options": ["Натрийн хлорид", "Натрийн сульфат", "Натрийн нитрат"], "correct": "Натрийн нитрат"}, " + Ус + Нүүрсхүчлийн хий"], "explain": "Хүчлийн нэрээр давсны төгсгөлийг тодорхойлно: Давсны хүчил → хлорид; Хүхрийн хүчил → сульфат; Азотын хүчил → нитрат.", "inlineTheory": {"title": "Хүчил ба давсны холбоо", "content": "Давсны хүчил → <b>хлорид</b>; Хүхрийн хүчил → <b>сульфат</b>; Азотын хүчил → <b>нитрат</b>."}, "remediation": [{"q": "Төмөр + Давсны хүчил → ямар давс үүсэх вэ?", "opts": ["Төмрийн хлорид", "Төмрийн нитрат"], "correct": 0, "explain": "Давсны хүчлээс хлорид үүснэ."}, {"q": "Магнийн сульфат гарган авахад ямар хүчил хэрэгтэй вэ?", "opts": ["Давсны хүчил", "Хүхрийн хүчил"], "correct": 1, "explain": "Сульфат тул хүхрийн хүчил."}, {"q": "Натрийн карбонат + Азотын хүчил → ямар давс үүсэх вэ?", "opts": ["Натрийн нитрат", "Натрийн сульфат"], "correct": 0, "explain": "Азотын хүчлээс нитрат үүснэ."}, {"q": "Бүх 3 урвалын аль нь устөрөгч ялгаруулсан бэ?", "opts": ["1-р урвал (Металл + Хүчил)", "2-р урвал"], "correct": 0, "explain": "Зөвхөн металл + хүчил устөрөгч ялгаруулна."}]}, {"id": "II_10", "criterion": "8.2.1.2", "type": "mcq", "text": "10. [8.2.1.2 • Сонгох] Хоёр тунгалаг давсны уусмалыг холиход усанд УУСДАГГҮЙ цагаан давс (барийн сульфат) тунадас болон буужээ. Үүнийг холимгоос нь хэрхэн ялгах вэ?", "svg": "<svg viewBox=\"0 0 280 95\" class=\"w-full max-w-xs mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <polygon points=\"105,15 175,15 146,56 146,74 134,74 134,56\" fill=\"#334155\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n                  <polygon points=\"113,17 167,17 140,52\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/>\n                  <circle cx=\"140\" cy=\"40\" r=\"4\" fill=\"#f8fafc\"/><text x=\"215\" y=\"34\" fill=\"#fde047\" font-size=\"9.5\" font-weight=\"bold\">Уусдаггүй тунадас</text>\n                  <rect x=\"120\" y=\"76\" width=\"40\" height=\"15\" rx=\"2\" fill=\"#0284c7\" opacity=\"0.5\"/><text x=\"215\" y=\"86\" fill=\"#7dd3fc\" font-size=\"9.5\" font-weight=\"bold\">Шүүгдэс</text>\n                </svg>", "options": ["Ууршуулах аргаар усыг нь ширгээнэ", "Соронзоор татаж авна", "Юүлүүр ба шүүлтүүрийн цаас ашиглан шүүх аргаар ялгана", "Шүүлтүүргүйгээр шууд буцалгана"], "correct": 2, "explain": "Усанд уусдаггүй хатуу давс (тунадас)-ыг шингэн уусмалаас салгах хамгийн зөв арга нь шүүх арга юм.", "inlineTheory": {"title": "Усанд уусдаггүй давсыг шүүж ялгах", "content": "Усанд <b>уусдаггүй</b> тунадас үүссэн бол <b>юүлүүр ба шүүлтүүрийн цаас</b> ашиглан <b>шүүх аргаар</b> ялгаж, дараа нь нэрмэл усаар зайлж хатаана."}, "remediation": [{"q": "Усанд уусдаггүй тунадсыг ялгах арга аль нь вэ?", "opts": ["Шүүх арга", "Ууршуулах арга"], "correct": 0, "explain": "Уусдаггүй хатуу бодисыг шүүж ялгана."}, {"q": "Шүүлтүүрийн цаасан дээр юу үлдэх вэ?", "opts": ["Уусдаггүй давс (тунадас)", "Тунгалаг ус"], "correct": 0, "explain": "Том ширхэгтэй тунадас цаасан дээр тогтоно."}, {"q": "Шүүлтүүрийг нэвтэрч гарсан шингэнийг юу гэх вэ?", "opts": ["Шүүгдэс (фильтрат)", "Тунадас"], "correct": 0, "explain": "Доор цугларсан шингэн нь шүүгдэс."}, {"q": "Хэрэв тунадсыг ууршуулах аяганд хийж шууд ширгээвэл ямар дутагдалтай вэ?", "opts": ["Уусмалд байсан илүү давс холилдож бохирдоно", "Тунадас ууршина"], "correct": 0, "explain": "Ууссан бусад бодисоос цэвэрлэхгүй тул шүүх ёстой."}]}, {"id": "II_11", "criterion": "8.2.1.2", "type": "mcq", "text": "11. [8.2.1.2 • Сонгох] 8-р ангийн сурах бичигт: «Зэсийн карбонат нь усанд уусдаггүй ногоон нунтаг. Түүн дээр илүүдлээр хүхрийн хүчил хийвэл урвалд орж цэнхэр уусмал үүснэ.» Ямар давс үүссэн бэ?", "options": ["Зэсийн хлорид", "Зэсийн сульфат", "Зэсийн нитрат", "Кальцийн сульфат"], "correct": 1, "explain": "Зэсийн карбонат + Хүхрийн хүчил → Зэсийн сульфат (цэнхэр уусмал) + Ус + Нүүрсхүчлийн хий.", "inlineTheory": {"title": "Зэсийн карбонат + Хүхрийн хүчил", "content": "Ногоон зэсийн карбонат хүхрийн хүчилтэй урвалд орж <b>цэнхэр зэсийн сульфат</b>, ус, <b>CO₂</b> үүсгэнэ."}, "remediation": [{"q": "Зэсийн сульфатын уусмал ямар өнгөтэй вэ?", "opts": ["Тод цэнхэр", "Хар"], "correct": 0, "explain": "Зэсийн сульфат цэнхэр өнгөтэй."}, {"q": "Энэ урвалд ямар хий ялгарах вэ?", "opts": ["CO₂ (Нүүрсхүчлийн хий)", "H₂"], "correct": 0, "explain": "Карбонат учраас CO₂ ялгарна."}, {"q": "Хүхрийн хүчлээр үйлчилбэл ямар давс үүсэх вэ?", "opts": ["Сульфат", "Хлорид"], "correct": 0, "explain": "Хүхрийн хүчил сульфат үүсгэнэ."}, {"q": "Зэсийн карбонат усанд уусдаг уу?", "opts": ["Үгүй, уусдаггүй", "Тийм, маш сайн уусна"], "correct": 0, "explain": "Зэсийн карбонат уусдаггүй."}]}, {"id": "II_12", "criterion": "8.2.1.2", "type": "fill", "text": "12. [8.2.1.2 • Нөхөх] Мөнгөний нитрат ба натрийн хлоридын уусмалыг холиход усанд уусдаггүй цагаан тунадас (мөнгөний хлорид) үүсжээ. Ялгах алхмуудыг нөхнө үү.", "segments": ["1) Холимог дотор усанд уусдаггүй цагаан өнгийн ", {"blankId": 0, "options": ["тунадас (мөнгөний хлорид)", "хийн бөмбөлөг", "цэнхэр уур"], "correct": "тунадас (мөнгөний хлорид)"}, " үүссэн тул түүнийг уусмалаас салгахдаа ", {"blankId": 1, "options": ["ууршуулах", "шүүх", "хөлдөөх"], "correct": "шүүх"}, " аргыг ашиглана. 2) Шүүлтүүрийн цаасан дээр үлдсэн тунадсыг нэрмэл усаар бага зэрэг угааж ", {"blankId": 2, "options": ["хатаана", "шатаана", "буцалгана"], "correct": "хатаана"}, "."], "explain": "Тунадасжуулах урвалаар гарган авсан уусдаггүй давсыг шүүх аргаар ялгаж, угаагаад хатаана.", "inlineTheory": {"title": "Уусдаггүй давс цэвэрлэх 3 алхам", "content": "1. Тунадасжуулах → 2. <b>Шүүх</b> (шүүлтүүрийн цаас) → 3. Нэрмэл усаар зайлж <b>хатаах</b>."}, "remediation": [{"q": "Мөнгөний хлорид усанд уусдаг уу?", "opts": ["Үгүй, уусдаггүй цагаан тунадас", "Тийм"], "correct": 0, "explain": "Усанд уусдаггүй тунадас."}, {"q": "Уусдаггүй тунадсыг ямар аргаар ялгах вэ?", "opts": ["Шүүх аргаар", "Ууршуулах аргаар"], "correct": 0, "explain": "Шүүж ялгана."}, {"q": "Яагаад шүүсэн тунадсыг нэрмэл усаар зайлдаг вэ?", "opts": ["Гадаргууд наалдсан ууссан илүү давсыг арилгахын тулд", "Тунадсыг уусгах гэж"], "correct": 0, "explain": "Цэвэр давс авахын тулд угаана."}, {"q": "Шүүх ажилд ямар цаас ашигладаг вэ?", "opts": ["Шүүлтүүрийн цаас", "Сонины цаас"], "correct": 0, "explain": "Лабораторийн шүүлтүүрийн цаас."}]}]}, "III": {"shortTitle": "Нарийвчлал, Нотлох ба Ууршуулах", "title": "III түвшин: Тохирох нарийвчлалтай унших, Давс гарган авч нотлох ба Ууршуулах", "criteria": "Шалгуур (8.2.1.1-III, 8.2.1.2-III): Түгээмэл хэмжигдэхүүний заалтыг тохирох нарийвчлалтай унших; металлын хлорид, сульфат, нитратаас туршилтаар гарган авч урвал явагдсан эсэхийг нотлох; усанд уусдаг давсыг ууршуулах, шүүх аргаар ялгах.", "questions": [{"id": "III_1", "criterion": "8.2.1.1", "type": "mcq", "text": "1. [8.2.1.1 • Сонгох] Томруулсан мензуркийн 10 мл ба 15 мл хооронд 10 жижиг хуваарь байна. Нэг хуваарийн үнэ ба зураг дээрх заалтыг тохирох нарийвчлалтайгаар уншина уу.", "svg": "<svg viewBox=\"0 0 220 140\" class=\"w-full max-w-[230px] mx-auto bg-white rounded-xl p-2 border border-slate-200\">\n                  <rect x=\"60\" y=\"10\" width=\"58\" height=\"120\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n                  <path d=\"M61 54 Q89 64 117 54 L117 129 L61 129 Z\" fill=\"#38bdf8\" opacity=\"0.72\"/>\n                  <path d=\"M61 54 Q89 64 117 54\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n                  <line x1=\"61\" y1=\"22\" x2=\"88\" y2=\"22\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"124\" y=\"26\" font-size=\"11\" font-weight=\"bold\">15 мл</text>\n                  <line x1=\"61\" y1=\"32\" x2=\"74\" y2=\"32\" stroke=\"#64748b\"/><line x1=\"61\" y1=\"42\" x2=\"74\" y2=\"42\" stroke=\"#64748b\"/>\n                  <line x1=\"61\" y1=\"52\" x2=\"74\" y2=\"52\" stroke=\"#64748b\"/><line x1=\"61\" y1=\"62\" x2=\"82\" y2=\"62\" stroke=\"#ef4444\" stroke-width=\"1.6\"/>\n                  <line x1=\"61\" y1=\"72\" x2=\"74\" y2=\"72\" stroke=\"#64748b\"/><line x1=\"61\" y1=\"82\" x2=\"74\" y2=\"82\" stroke=\"#64748b\"/>\n                  <line x1=\"61\" y1=\"92\" x2=\"74\" y2=\"92\" stroke=\"#64748b\"/><line x1=\"61\" y1=\"102\" x2=\"74\" y2=\"102\" stroke=\"#64748b\"/>\n                  <line x1=\"61\" y1=\"112\" x2=\"74\" y2=\"112\" stroke=\"#64748b\"/>\n                  <line x1=\"61\" y1=\"122\" x2=\"88\" y2=\"122\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"124\" y=\"126\" font-size=\"11\" font-weight=\"bold\">10 мл</text>\n                </svg>", "options": ["Хуваарийн үнэ: 1.0 мл; Заалт: 13.0 мл", "Хуваарийн үнэ: 0.5 мл; Заалт: 12.5 мл", "Хуваарийн үнэ: 0.5 мл; Заалт: 13.0 мл", "Хуваарийн үнэ: 0.2 мл; Заалт: 13.2 мл"], "correct": 2, "explain": "(15 - 10) / 10 = 0.5 мл. Менискийн доод ирмэг 10 мл-ээс дээш 6 дахь зураас дээр байгаа тул 10 + 6 × 0.5 = 13.0 мл байна.", "inlineTheory": {"title": "Нарийвчлал ба аравтын орон", "content": "Хуваарийн үнэ <b>0.5 мл</b> бол заалтыг таслалын ард 1 оронтой (жишээ нь <b>13.0 мл</b>) нарийвчлалтай бичнэ."}, "remediation": [{"q": "10 ба 15 мл-ийн хооронд 10 хуваарь байвал 1 зураасны үнэ хэд вэ?", "opts": ["0.5 мл", "1.0 мл"], "correct": 0, "explain": "5 / 10 = 0.5 мл."}, {"q": "10 мл-ээс дээш 6 зураас (0.5 мл алхмаар) дээр байвал хэд болох вэ?", "opts": ["13.0 мл", "16.0 мл"], "correct": 0, "explain": "10 + 3.0 = 13.0 мл."}, {"q": "Яагаад 13 биш 13.0 мл гэж бичих нь нарийвчлалд нийцэх вэ?", "opts": ["0.5 мл нарийвчлалыг илэрхийлж буй учраас", "Том харагдуулах гэж"], "correct": 0, "explain": "Таслалын ард 1 орон нарийвчлалыг илтгэнэ."}, {"q": "Хэрэв мениск 12.5 ба 13.0 хоёрын яг дунд байвал хамгийн ойр нарийвчлал юу вэ?", "opts": ["12.75 мл (эсвэл 12.8 мл)", "15 мл"], "correct": 0, "explain": "0.25 мл буюу хагас хуваарийн нарийвчлалаар уншиж болно."}]}, {"id": "III_2", "criterion": "8.2.1.1", "type": "fill", "text": "2. [8.2.1.1 • Нөхөх] Хэмжих багажийн нарийвчлал ба туршилтын тооцоог гүйцээнэ үү.", "svg": "<div class=\"grid grid-cols-2 gap-3 max-w-md mx-auto text-center text-xs\"><div class=\"bg-slate-900 text-emerald-400 font-mono p-3 rounded-xl font-bold text-base\">Жин: 04.25 g<br><span class=\"text-[10px] text-slate-400\">±0.01 г нарийвчлал</span></div><div class=\"bg-slate-900 text-amber-300 font-mono p-3 rounded-xl font-bold text-base\">Термометр: 22.5 °C<br><span class=\"text-[10px] text-slate-400\">±0.5 °C нарийвчлал</span></div></div>", "segments": ["Дэлгэц дээр 04.25 g гэж гарсан жингийн хамгийн бага хуваарийн нарийвчлал нь ", {"blankId": 0, "options": ["0.1 г", "0.01 г", "1.0 г"], "correct": "0.01 г"}, " юм. Хэрэв урвалын эхэнд температур 22.5 °C байснаа төгсгөлд 38.0 °C болсон бол температурын өсөлт ", {"blankId": 1, "options": ["15.5 °C", "16.5 °C", "60.5 °C"], "correct": "15.5 °C"}, " байна. Харин секундомер 00:48.5 заавал хугацаа ", {"blankId": 2, "options": ["48.5 секунд", "485 секунд", "4.85 секунд"], "correct": "48.5 секунд"}, " болно."], "explain": "04.25 г нь зууны нарийвчлал (0.01 г); 38.0 - 22.5 = 15.5 °C; 00:48.5 = 48.5 с.", "inlineTheory": {"title": "Хэмжилтийн нарийвчлал", "content": "Таслалын ард 2 оронтой жин → <b>0.01 г</b>; 1 оронтой → <b>0.1 г</b> буюу <b>0.5 °C</b>."}, "remediation": [{"q": "04.25 г заалтын нарийвчлал хэд вэ?", "opts": ["0.01 г", "1 г"], "correct": 0, "explain": "Таслалын ард 2 орон тул 0.01 г."}, {"q": "38.0 °C-аас 22.5 °C-ийг хасахад хэд гарах вэ?", "opts": ["15.5 °C", "16.0 °C"], "correct": 0, "explain": "38.0 - 22.5 = 15.5 °C."}, {"q": "00:48.5 гэж заасан секундомерийн нарийвчлал хэд вэ?", "opts": ["0.1 с (аравны нэг секунд)", "1 мин"], "correct": 0, "explain": "Секундын аравны орон харагдаж байна."}, {"q": "Хэрэв жин 0.1 г нарийвчлалтай бол 4.25 г-ийг хэд гэж заах вэ?", "opts": ["4.3 г (эсвэл 4.2 г)", "4.250 г"], "correct": 0, "explain": "1 оронгийн нарийвчлалаар заана."}]}, {"id": "III_3", "criterion": "8.2.1.1", "type": "mcq", "text": "3. [8.2.1.1 • Сонгох] 2.00 г магнийг 0.01 г нарийвчлалтай жингээр жигнэхэд аль заалт нь зөвшөөрөгдөх нарийвчлал дотор байх вэ?", "options": ["2.50 г", "1.99 г эсвэл 2.00 г", "1.50 г", "2.20 г"], "correct": 1, "explain": "0.01 г нарийвчлалтай жингээр 2.00 г жигнэхэд ±0.01 г хэлбэлзэл буюу 1.99 г – 2.01 г хооронд байх ёстой.", "inlineTheory": {"title": "Нарийвчлалын хязгаар (±)", "content": "±0.01 г нарийвчлал гэдэг нь зорилтот утгаас <b>0.01 г</b> их эсвэл бага байж болно гэсэн үг."}, "remediation": [{"q": "2.00 г ± 0.01 г гэдэг нь ямар мужид байх ёстой вэ?", "opts": ["1.99 г – 2.01 г", "1.00 г – 3.00 г"], "correct": 0, "explain": "Зөвхөн 0.01 г зөрүүтэй байна."}, {"q": "Хэрэв 2.20 г жинлэсэн бол алдаа нь хэд вэ?", "opts": ["0.20 г (хэт их алдаа)", "0.01 г"], "correct": 0, "explain": "0.20 г алдаатай."}, {"q": "Электрон жингийн дээр салхи үлээх эсвэл ширээ хөдлөхөд заалт яах вэ?", "opts": ["Хэлбэлзэж буруу заана", "Тогтвортой байна"], "correct": 0, "explain": "Нарийн жин чичиргээ, агаарын урсгалд мэдрэмтгий."}, {"q": "0.001 г нарийвчлалтай аналитик жин 0.01 г жингээс ямар ялгаатай вэ?", "opts": ["10 дахин илүү нарийвчлалтай", "10 дахин бага"], "correct": 0, "explain": "Мянганы нарийвчлал илүү нарийн."}]}, {"id": "III_4", "criterion": "8.2.1.1", "type": "match", "text": "4. [8.2.1.1 • Харгалзуулах] Нарийвчлалтай хэмжилт хийхэд гардаг 4 түгээмэл алдааг засах аргатай нь харгалзуулна уу.", "pairs": [{"left": "Мензуркийг дээрээс өнгийж унших", "right": "Нүдийг менискийн доод ирмэгтэй эгц түвшинд барих"}, {"left": "Жин дээрх цаасны массыг хасахгүй орхих", "right": "Цаас тавьсны дараа TARE (тэглэх) товч дарах"}, {"left": "Термометрийг савны халуун ёроолд тулгах", "right": "Термометрийг шингэний дунд хөндий барьж унших"}, {"left": "Урвал дууссанаас хойш секундомер хожуу зогсоох", "right": "Сүүлийн хийн бөмбөлөг татрах агшинд зэрэг дарах"}], "explain": "Хэмжилтийн алдааг багасгаснаар туршилтын үр дүн бодит байдалд ойртдог.", "inlineTheory": {"title": "Хэмжилтийн алдааг засах", "content": "Нүд эгц байрлах, TARE дарах, термометрийг ёроолд хүргэхгүй байх, цаг яг тааруулах нь нарийвчлалыг хангана."}, "remediation": [{"q": "Жинлэх үед цаасны массыг тооцохгүй орхивол ямар алдаа гарах вэ?", "opts": ["Бодисын масс цаасны жингээр ихэсч буруу гарна", "Бага гарна"], "correct": 0, "explain": "Цаасны масс нэмэгдэнэ."}, {"q": "Параллаксын алдаа гэж юу вэ?", "opts": ["Хуваарийг ташуу өнцгөөс харснаас гарах алдаа", "Жин эвдрэх"], "correct": 0, "explain": "Өнцгөөс болж буруу уншихыг хэлнэ."}, {"q": "Халуун хавтан дээрх шингэнийг хэмжихэд термометр ёроолд хүрвэл яах вэ?", "opts": ["Шилний хэт халууныг заана", "Хүйтэн заана"], "correct": 0, "explain": "Хавтангийн дулаанаас их заана."}, {"q": "Хэмжилтийг 3 удаа давтаж дундажлах нь ямар ашигтай вэ?", "opts": ["Санамсаргүй алдааг багасгана", "Цаг үрнэ"], "correct": 0, "explain": "Нарийвчлал сайжирна."}]}, {"id": "III_5", "criterion": "8.2.1.1", "type": "mcq", "text": "5. [8.2.1.1 • Сонгох] Хоёр сурагч 15.0 мл хүчил хэмжиж авахдаа А сурагч 25 мл мензурк (0.5 мл хуваарьтай), Б сурагч 250 мл стакан (25 мл хуваарьтай) ашиглажээ. Хэний хэмжилт нарийвчлалтай вэ?", "options": ["А сурагч — мензуркийн хуваарь 0.5 мл тул 15.0 мл-ийг маш бага алдаатай хэмжинэ", "Б сурагч — стакан том тул асгарахгүй", "Хоёулаа яг адилхан нарийвчлалтай", "Аль нь ч 15 мл хэмжиж чадахгүй"], "correct": 0, "explain": "Бага эзлэхүүнийг жижиг багтаамжтай, жижиг хуваарьтай мензуркээр хэмжих нь стаканаас хамаагүй өндөр нарийвчлалтай.", "inlineTheory": {"title": "Хэмжээст шил савны нарийвчлал", "content": "Хуваарийн үнэ жижиг байх тусам (0.5 мл < 25 мл) хэмжилтийн нарийвчлал <b>өндөр</b> байна."}, "remediation": [{"q": "25 мл мензурк ба 250 мл стаканы аль нь жижиг хуваарьтай вэ?", "opts": ["25 мл мензурк", "250 мл стакан"], "correct": 0, "explain": "Мензурк 0.5 мл хуваарьтай."}, {"q": "Стакан дээрх 50, 100, 150 гэсэн тоонууд юунд зориулагдсан бэ?", "opts": ["Зөвхөн ойролцоо хэмжээ баримжаалахад", "Өндөр нарийвчлалтай хэмжихэд"], "correct": 0, "explain": "Стакан нарийн хэмжүүрийн багаж биш."}, {"q": "15.0 мл шингэнийг 1000 мл мензуркээр хэмжих зөв үү?", "opts": ["Үгүй, 25 мл мензуркээр хэмжих нь зөв", "Тийм"], "correct": 0, "explain": "Эзлэхүүнд тохирсон багаж сонгоно."}, {"q": "0.5 мл хуваарьтай багажаар 15.0 мл хэмжихэд алдаа хэд орчим байх вэ?", "opts": ["±0.25–0.5 мл орчим", "±25 мл"], "correct": 0, "explain": "Маш бага алдаатай."}]}, {"id": "III_6", "criterion": "8.2.1.1", "type": "fill", "text": "6. [8.2.1.1 • Нөхөх] Туршилтын хүснэгтийн дутуу тооцоо ба нарийвчлалыг нөхөж бөглөнө үү.", "svg": "<table class=\"w-full max-w-md mx-auto text-xs border-collapse border border-sky-200 bg-white text-center\"><tr class=\"bg-sky-700 text-white font-bold\"><th class=\"p-1.5 border\">Туршилт</th><th class=\"p-1.5 border\">Магнийн масс</th><th class=\"p-1.5 border\">Хүчлийн эзлэхүүн</th><th class=\"p-1.5 border\">Дууссан хугацаа</th></tr><tr><td class=\"p-1.5 border font-bold\">№1</td><td class=\"p-1.5 border\">1.20 г</td><td class=\"p-1.5 border\">25.0 мл</td><td class=\"p-1.5 border\">01:12.4</td></tr><tr><td class=\"p-1.5 border font-bold\">№2</td><td class=\"p-1.5 border\">1.20 г</td><td class=\"p-1.5 border\">25.0 мл</td><td class=\"p-1.5 border\">00:45.2</td></tr></table>", "segments": ["Туршилт №1-д 01:12.4 нь ", {"blankId": 0, "options": ["112.4 с", "72.4 с", "12.4 с"], "correct": "72.4 с"}, " хугацаа болно. №2 туршилт №1-ээс ", {"blankId": 1, "options": ["27.2 секундээр хурдан", "27.2 секундээр удаан", "ижил хугацаанд"], "correct": "27.2 секундээр хурдан"}, " дууссан ба магнийн массыг ", {"blankId": 2, "options": ["0.01 г", "1 г", "10 г"], "correct": "0.01 г"}, " нарийвчлалтай жигнэсэн байна."], "explain": "01:12.4 = 60 + 12.4 = 72.4 с. Зөрүү = 72.4 - 45.2 = 27.2 с. 1.20 г нь 0.01 г нарийвчлалтай.", "inlineTheory": {"title": "Хүснэгтийн өгөгдөл унших", "content": "1) 01:12.4 → 60 + 12.4 = <b>72.4 с</b>.<br>2) 72.4 - 45.2 = <b>27.2 с</b> хурдан."}, "remediation": [{"q": "01:12.4 гэдэг нь хэдэн секунд вэ?", "opts": ["72.4 с", "112.4 с"], "correct": 0, "explain": "60 + 12.4 = 72.4 с."}, {"q": "72.4 с ба 45.2 с хоёрын зөрүү хэд вэ?", "opts": ["27.2 с", "37.2 с"], "correct": 0, "explain": "72.4 - 45.2 = 27.2 с."}, {"q": "Аль туршилт нь илүү хурдан явагдсан бэ?", "opts": ["№2 (45.2 с)", "№1 (72.4 с)"], "correct": 0, "explain": "Бага хугацаатай нь хурдан."}, {"q": "25.0 мл ба 1.20 г гэсэн бичиглэл юуг харуулж байна вэ?", "opts": ["Нарийвчлалтай хэмжилтийг", "Таамаглалыг"], "correct": 0, "explain": "Тэг цифрүүд нь нарийвчлалыг заана."}]}, {"id": "III_7", "criterion": "8.2.1.2", "type": "mcq", "text": "7. [8.2.1.2 • Сонгох] Сурагч хар өнгөтэй зэсийн оксид дээр шингэрүүлсэн хүхрийн хүчил нэмж халаахад цэнхэр уусмал үүсэв. Зэсийн сульфат үүсэх урвал явагдсаныг хэрхэн нотлох вэ?", "svg": "<svg viewBox=\"0 0 320 85\" class=\"w-full max-w-sm mx-auto bg-slate-900 rounded-xl p-2 border border-slate-700\">\n                  <rect x=\"35\" y=\"18\" width=\"52\" height=\"54\" rx=\"4\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                  <rect x=\"40\" y=\"60\" width=\"42\" height=\"10\" fill=\"#0f172a\"/><text x=\"61\" y=\"12\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"9\">Хар нунтаг (CuO)</text>\n                  <text x=\"155\" y=\"48\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">+ H₂SO₄ (халаах) →</text>\n                  <rect x=\"235\" y=\"18\" width=\"52\" height=\"54\" rx=\"4\" fill=\"#0284c7\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <text x=\"261\" y=\"12\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"9\" font-weight=\"bold\">Цэнхэр CuSO₄</text>\n                </svg>", "options": ["Хар нунтаг бүрэн уусаж, өнгөгүй хүчлийн уусмал тод цэнхэр өнгөтэй (зэсийн сульфат) болсноор", "Хуруу шилэнд цогшсон зомгол дүрэлзэн ассанаар", "Уусмал хөлдөж мөс болсноор", "Ямар ч өөрчлөлт ажиглагдаагүйгээр"], "correct": 0, "explain": "Хар өнгийн зэсийн оксид хүчилд уусахын зэрэгцээ уусмалын өнгө тод цэнхэр болж хувирах нь зэсийн сульфат үүссэний баталгаа юм.", "inlineTheory": {"title": "Зэсийн сульфат гарган авч нотлох", "content": "<b>Зэсийн оксид (хар) + Хүхрийн хүчил (өнгөгүй) → Зэсийн сульфат (цэнхэр уусмал) + Ус</b>. Өнгөний өөрчлөлт ба нунтаг уусах нь урвал явагдсаныг нотолно."}, "remediation": [{"q": "Зэсийн оксид ямар өнгөтэй бодис вэ?", "opts": ["Хар", "Цэнхэр"], "correct": 0, "explain": "CuO бол хар нунтаг."}, {"q": "Үүссэн зэсийн сульфатын уусмал ямар өнгөтэй вэ?", "opts": ["Тод цэнхэр", "Улаан"], "correct": 0, "explain": "CuSO₄ уусмал цэнхэр өнгөтэй."}, {"q": "Энэ урвалаар хий ялгардаг уу?", "opts": ["Үгүй, оксид + хүчил → давс + ус", "Тийм, устөрөгч гарна"], "correct": 0, "explain": "Оксидоос ус үүснэ, хий ялгарахгүй."}, {"q": "Үүссэн цэнхэр уусмалаас цэнхэр талст авахын тулд яах вэ?", "opts": ["Ууршуулж талсжуулна", "Хөлдөөнө"], "correct": 0, "explain": "Ууршуулах аргаар талст авна."}]}, {"id": "III_8", "criterion": "8.2.1.2", "type": "fill", "text": "8. [8.2.1.2 • Нөхөх] Зэсийн сульфатын цэвэр талст гарган авах (шүүх ба ууршуулах) туршилтын дарааллыг гүйцээнэ үү.", "svg": "<div class=\"flex flex-wrap items-center justify-center gap-2 bg-sky-50 p-2.5 rounded-xl border border-sky-200 text-xs font-bold\"><span class=\"bg-white px-2 py-1 rounded border\">1. CuO + H₂SO₄ (илүүдэл CuO)</span><span>→</span><span class=\"bg-amber-100 px-2 py-1 rounded border border-amber-300\">2. Шүүх</span><span>→</span><span class=\"bg-rose-100 px-2 py-1 rounded border border-rose-300\">3. Ууршуулах</span><span>→</span><span class=\"bg-emerald-100 px-2 py-1 rounded border border-emerald-300\">4. Хөргөж талсжуулах</span></div>", "segments": ["Хүчил бүрэн урвалд орж дуусаасай гэж зэсийн оксидыг ", {"blankId": 0, "options": ["дутааж", "илүүдлээр", "хөлдөөж"], "correct": "илүүдлээр"}, " нэмдэг. Урвалын дараа урвалд ороогүй үлдсэн хар нунтгийг ", {"blankId": 1, "options": ["шүүх аргаар", "ууршуулах аргаар", "соронзоор"], "correct": "шүүх аргаар"}, " ялгаж аваад, цэнхэр шүүгдсийг ", {"blankId": 2, "options": ["ууршуулах аяганд", "мензуркт", "хуруу шилэнд"], "correct": "ууршуулах аяганд"}, " халааж ханасан уусмал болгон хөргөж талст авна."], "explain": "Илүүдэл хатуу бодисыг шүүж цэвэрлээд, шүүгдсийг ууршуулах аяганд ууршуулан хөргөхөд цэвэр давсны талст ургана.", "inlineTheory": {"title": "Уусдаг давс цэвэрлэх дараалал", "content": "Илүүдэл уусдаггүй оксид/металл нэмэх → <b>Шүүх</b> → Шүүгдсийг <b>ууршуулах аяганд</b> ууршуулах → <b>Хөргөж талсжуулах</b>."}, "remediation": [{"q": "Яагаад зэсийн оксидыг илүүдлээр хийдэг вэ?", "opts": ["Хүчлийг бүрэн урвалд оруулж дуусгахын тулд", "Уусмалыг харлуулах гэж"], "correct": 0, "explain": "Хүчил үлдвэл давс цэвэр биш болно."}, {"q": "Илүүдэл хар зэсийн оксидыг юугаар ялгах вэ?", "opts": ["Шүүх аргаар", "Ууршуулах аргаар"], "correct": 0, "explain": "Уусдаггүй хатуу бодисыг шүүнэ."}, {"q": "Цэнхэр шүүгдсийг ямар аяганд хийж халаах вэ?", "opts": ["Ууршуулах аяга", "Мензурк"], "correct": 0, "explain": "Ууршуулах аяга хэрэглэнэ."}, {"q": "Бүх усыг нь хуурай болтол ширгээх үү, эсвэл талыг нь ууршуулаад хөргөх үү?", "opts": ["Тал орчмыг ууршуулаад хөргөвөл том, цэвэр цэнхэр талст ургана", "Шууд шатаана"], "correct": 0, "explain": "Талстжуулахад гоёмсог цэвэр талст гарна."}]}, {"id": "III_9", "criterion": "8.2.1.2", "type": "mcq", "text": "9. [8.2.1.2 • Сонгох] Магнийн туузыг давсны хүчилд хийхэд урвал явагдсаныг ямар ХОЁР шинж тэмдгээр туршилтаар зэрэг нотлох вэ?", "options": ["1) Шингэн хөлдөх; 2) Хар тунадас буух", "1) Хийн бөмбөлөг (H₂) эрчимтэй ялгарч «пүг» хийх; 2) Магни уусах ба сав халах", "1) Шохойн ус булингартах; 2) Цэнхэр өнгө үүсэх", "1) Шүүлтүүрийн цаас шатах; 2) Үнэргүй байх"], "correct": 1, "explain": "Магни + Давсны хүчил урвалаар устөрөгчийн хийн бөмбөлөг ялгарч («пүг» хийж шатна), магни бүрэн уусах ба дулаан ялгарч сав хална.", "inlineTheory": {"title": "Металл + Хүчил урвалыг нотлох", "content": "Устөрөгчийн хийн бөмбөлөг ялгарах («пүг» хийх) болон металл уусах, сав халах нь урвал явагдсаны тод нотолгоо."}, "remediation": [{"q": "Магни давсны хүчилд ороод харагдахгүй болсон нь юуг илтгэх вэ?", "opts": ["Урвалд орж уусдаг магнийн хлорид болсныг", "Ууршсаныг"], "correct": 0, "explain": "Уусмалд MgCl₂ давс үүссэн."}, {"q": "Ялгарсан хийг ямар сорилоор нотлох вэ?", "opts": ["Асаасан шүдэнзээр «пүг» хийлгэн шатаах", "Шохойн усаар"], "correct": 0, "explain": "Устөрөгчийг дөлөөр шалгана."}, {"q": "Урвал явагдахад хуруу шил ямар болдог вэ?", "opts": ["Хална (дулаан ялгарна)", "Хөлдөнө"], "correct": 0, "explain": "Дулаан ялгарах урвал."}, {"q": "Үүссэн магнийн хлорид уусмалаас давс авахын тулд яах вэ?", "opts": ["Ууршуулна", "Соронздоно"], "correct": 0, "explain": "Уусдаг давсыг ууршуулж авна."}]}, {"id": "III_10", "criterion": "8.2.1.2", "type": "match", "text": "10. [8.2.1.2 • Харгалзуулах] 4 давсыг гарган авах арга ба ялгах аргыг нь зөв харгалзуулна уу.", "pairs": [{"left": "Цайрын хлорид (уусмалаас)", "right": "Цайр + HCl → Илүүдэл Zn шүүх → Ууршуулах"}, {"left": "Зэсийн сульфат (уусмалаас)", "right": "CuO + H₂SO₄ → Илүүдэл CuO шүүх → Ууршуулах"}, {"left": "Кальцийн карбонат (тунадас)", "right": "Шохойн ус + CO₂ → Шүүж ялгах"}, {"left": "Кальцийн нитрат (уусмалаас)", "right": "CaCO₃ + HNO₃ → Шүүх → Ууршуулах"}], "explain": "Уусдаг давс (ZnCl₂, CuSO₄, Ca(NO₃)₂) гаргахад илүүдлийг шүүгээд ууршуулдаг бол уусдаггүй тунадсыг (CaCO₃) шууд шүүж ялгана.", "inlineTheory": {"title": "Уусдаг vs Уусдаггүй давс ялгах", "content": "• <b>Уусдаг давс:</b> Шүүж цэвэрлэх → <b>Ууршуулах</b>.<br>• <b>Уусдаггүй давс:</b> <b>Шүүх</b> → Угаах → Хатаах."}, "remediation": [{"q": "Уусдаг давсыг уснаас салгах эцсийн шат юу вэ?", "opts": ["Ууршуулах (талсжуулах)", "Зөвхөн шүүх"], "correct": 0, "explain": "Уусдаг давс шүүлтүүрээр нэвтэрч гардаг тул ууршуулна."}, {"q": "Уусдаггүй тунадсыг уснаас салгахад ууршуулах шаардлагатай юу?", "opts": ["Үгүй, шүүхэд л хангалттай", "Тийм"], "correct": 0, "explain": "Шүүх аргаар шууд ялгагдана."}, {"q": "Кальцийн нитратыг ямар хүчлээр гаргаж авсан бэ?", "opts": ["Азотын хүчил (HNO₃)", "Давсны хүчил"], "correct": 0, "explain": "Нитрат тул азотын хүчил."}, {"q": "Ууршуулах ажиллагааны өмнө яагаад шүүлт хийдэг вэ?", "opts": ["Илүүдэл хатуу бодисыг цэвэрлэхийн тулд", "Халаахын тулд"], "correct": 0, "explain": "Цэвэр тунгалаг уусмал гаргаж авахын тулд."}]}, {"id": "III_11", "criterion": "8.2.1.2", "type": "mcq", "text": "11. [8.2.1.2 • Сонгох] Хоолны давс (NaCl) ба шохой (CaCO₃)-ны холимгийг цэвэрлэн хоёуланг нь тус тусад нь ялгаж авахын тулд ямар дарааллаар ажиллах вэ?", "options": ["Усанд хийж хутгаад уусдаггүй шохойг ШҮҮЖ ялгаад, дараа нь давстай шүүгдсийг УУРШУУЛЖ давсыг авна", "Шууд ууршуулах аяганд хийж халаана", "Хүчил хийж хоёуланг нь уусгана", "Зөвхөн хуурайгаар нь шүүлтүүрийн цаасан дээр тавина"], "correct": 0, "explain": "Давс усанд уусдаг, шохой уусдаггүй тул усанд уусгаад шүүхэд шохой үлдэж, шүүгдсийг ууршуулахад давс ялгарна.", "inlineTheory": {"title": "Шүүх + Ууршуулах хосолсон арга", "content": "Усанд <b>уусах</b> ба <b>уусдаггүй</b> бодисын холимгийг: 1) Усанд уусгах → 2) <b>Шүүх</b> (уусдаггүй нь үлдэнэ) → 3) <b>Ууршуулах</b> (уусдаг нь талсжина)."}, "remediation": [{"q": "Давс ба шохойг усанд хийхэд аль нь уусах вэ?", "opts": ["Хоолны давс (NaCl)", "Шохой (CaCO₃)"], "correct": 0, "explain": "Давс сайн уусна, шохой уусдаггүй."}, {"q": "Шүүлтүүрийн цаасан дээр аль бодис нь тогтож үлдэх вэ?", "opts": ["Шохой (CaCO₃)", "Хоолны давс"], "correct": 0, "explain": "Уусдаггүй шохой үлдэнэ."}, {"q": "Шүүгдсэн тунгалаг уусмалаас давсыг яаж гаргах вэ?", "opts": ["Ууршуулж", "Дахин шүүж"], "correct": 0, "explain": "Ууршуулах аргаар ялгана."}, {"q": "Хэрэв холимог дээр давсны хүчил хийчихвэл яах вэ?", "opts": ["Шохой хүчилтэй урвалд орж задарна (буруу)", "Сайн ялгарна"], "correct": 0, "explain": "Хүчил шохойг уусгаж эвдэнэ."}]}, {"id": "III_12", "criterion": "8.2.1.2", "type": "fill", "text": "12. [8.2.1.2 • Нөхөх] Кальцийн карбонат ба азотын хүчлийн туршилтын үр дүн ба нотолгоог нөхнө үү.", "segments": ["Гантиг (кальцийн карбонат) дээр азотын хүчил хийхэд хөөсрөн ", {"blankId": 0, "options": ["устөрөгч", "нүүрсхүчлийн хий", "хүчилтөрөгч"], "correct": "нүүрсхүчлийн хий"}, " ялгарна. Ялгарсан хийг шохойн усаар нэвтрүүлэхэд уусмал ", {"blankId": 1, "options": ["сүүн цагаан булингартана", "цэнхэр болно", "пүг хийн шатна"], "correct": "сүүн цагаан булингартана"}, " нь урвал явагдсаныг нотолно. Үүссэн ", {"blankId": 2, "options": ["кальцийн нитрат", "кальцийн сульфат", "кальцийн хлорид"], "correct": "кальцийн нитрат"}, " давсыг ууршуулах аргаар ялгаж авна."], "explain": "Гантиг + Азотын хүчил → Кальцийн нитрат + Ус + CO₂↑. CO₂-ийг шохойн усаар нотолж, уусдаг нитрат давсыг ууршуулж ялгана.", "inlineTheory": {"title": "Нитрат давс гарган авах ба нотлох", "content": "Карбонат + Азотын хүчил → <b>Нитрат</b> + Ус + <b>CO₂</b> (шохойн усаар нотолно)."}, "remediation": [{"q": "Гантиг ба азотын хүчлийн урвалаар ямар давс үүсэх вэ?", "opts": ["Кальцийн нитрат", "Кальцийн хлорид"], "correct": 0, "explain": "Азотын хүчлээс нитрат давс үүснэ."}, {"q": "Ялгарсан хийг юугаар нотолсон бэ?", "opts": ["Шохойн усаар", "Асаасан шүдэнзээр"], "correct": 0, "explain": "CO₂ хийг шохойн усаар танина."}, {"q": "Кальцийн нитрат усанд уусдаг уу?", "opts": ["Тийм, усанд уусдаг", "Үгүй"], "correct": 0, "explain": "Бүх нитрат давс усанд уусдаг."}, {"q": "Усанд уусдаг давсыг яаж хуурай болгож ялгах вэ?", "opts": ["Ууршуулах аргаар", "Зөвхөн шүүх"], "correct": 0, "explain": "Ууршуулах аргаар авна."}]}]}, "IV": {"shortTitle": "Сонгох, Нотлох ба Үндэс", "title": "IV түвшин: Зорилгоор багаж сонгох, Туршилтаар нотлох ба Ялгах аргын үндэс", "criteria": "Шалгуур (8.2.1.1-IV, 8.2.1.2-IV): Туршилтын зорилгоос хамааруулан шил сав, хэрэгслийг тохируулан зөв сонгож хэрэглэх; хлорид, сульфат, нитрат гарган авах жишээ гаргаж туршилтаар нотлох; давсыг ууршуулах, шүүх аргын үндсийг тайлбарлах.", "questions": [{"id": "IV_1", "criterion": "8.2.1.1", "type": "mcq", "text": "1. [8.2.1.1 • Сонгох] Багш 20.0 мл хүчлийг 0.2 мл нарийвчлалтай хэмжээд, дээр нь 2.50 г карбонат хийж хий ялгаруулан цалгиулахгүйгээр зайлж урвал явуулахыг даалгав. Аль багц хэрэгслийг сонгох вэ?", "options": ["500 мл стакан, гал тогооны жин, хуруу шил", "25 мл нарийн мензурк (эсвэл пипетка), 0.01 г электрон жин, конусан колбо", "Ууршуулах аяга, термометр, шүүгч юүлүүр", "1000 мл мензурк, секундомер, шилэн савх"], "correct": 1, "explain": "20.0 мл-ийг нарийн хэмжихэд 25 мл мензурк, 2.50 г-д 0.01 г жин, харин хий ялгаруулж цалгиулахгүй зайлахад конусан колбо хамгийн оновчтой.", "inlineTheory": {"title": "Зорилгоос хамааруулан хэрэгсэл сонгох", "content": "• Нарийн эзлэхүүн (20.0 мл) → <b>25 мл мензурк/пипетка</b>.<br>• Нарийн масс (2.50 г) → <b>0.01 г электрон жин</b>.<br>• Хөөсрөх урвал зайлах → <b>Конусан колбо</b>."}, "remediation": [{"q": "20.0 мл шингэнийг 1000 мл мензуркээр хэмжихэд яагаад буруу вэ?", "opts": ["Хуваарь нь хэт бүдүүн тул алдаа их гарна", "Шингэн асгарна"], "correct": 0, "explain": "Хэмжээнд тохирсон нарийн мензурк сонгоно."}, {"q": "Хөөсрөн хий ялгарч буй урвалыг ямар саванд зайлахад асгардаггүй вэ?", "opts": ["Конусан колбо", "Хавтгай аяга"], "correct": 0, "explain": "Нарийн амсартай конусан колбо."}, {"q": "2.50 г масс жигнэхэд ямар нарийвчлалтай жин хэрэгтэй вэ?", "opts": ["0.01 г нарийвчлалтай электрон жин", "10 г жин"], "correct": 0, "explain": "Таслалын ард 2 орон тул 0.01 г жин."}, {"q": "Карбонатын нунтгийг авахдаа ямар хэрэгсэл ашиглах вэ?", "opts": ["Шпатель", "Пипетка"], "correct": 0, "explain": "Хуурай нунтагт шпатель хэрэглэнэ."}]}, {"id": "IV_2", "criterion": "8.2.1.1", "type": "match", "text": "2. [8.2.1.1 • Харгалзуулах] Туршилтын 4 өөр зорилгод тохирох оновчтой багажийн хослолыг харгалзуулна уу.", "pairs": [{"left": "Хүчил + Металлын урвалын хурдыг судлах", "right": "Электрон жин, мензурк, секундомер"}, {"left": "Уусмалаас цэвэр давсны талст гарган авах", "right": "Ууршуулах аяга, гурван хөлт, тор, спиртэн дэн"}, {"left": "Урвалаар үүссэн тунадсыг ялгаж цэвэрлэх", "right": "Шүүгч юүлүүр, шүүлтүүрийн цаас, стакан"}, {"left": "Уусмалын дулаан ялгаруулалтыг судлах", "right": "Стакан, шилэн савх, термометр"}], "explain": "Зорилго бүрт шаардлагатай хэмжилт ба ажиллагааны багажуудыг цогцоор нь зөв сонгож чаддаг байх ёстой.", "inlineTheory": {"title": "Туршилтын төлөвлөлт ба багаж", "content": "• Хурд = масс + эзлэхүүн + <b>секундомер</b>.<br>• Талсжуулах = <b>ууршуулах аяга + халаагуур</b>.<br>• Тунадас = <b>юүлүүр + шүүлтүүр</b>.<br>• Дулаан = <b>термометр</b>."}, "remediation": [{"q": "Урвалын хурдыг судлахад ямар багаж хамгийн чухал вэ?", "opts": ["Секундомер", "Ууршуулах аяга"], "correct": 0, "explain": "Хурд нь хугацаанаас хамаарна."}, {"q": "Спиртэн дэн дээр ууршуулах аягыг юун дээр тавих вэ?", "opts": ["Гурван хөлт тулгуур ба тор дээр", "Хуванцар таваг дээр"], "correct": 0, "explain": "Гурван хөлт ба тор ашиглана."}, {"q": "Термометрийг ямар зорилготой туршилтад сонгох вэ?", "opts": ["Дулаан ялгарах/шингээгдэх урвалыг судлахад", "Тунадас шүүхэд"], "correct": 0, "explain": "Температурын өөрчлөлтийг хэмжинэ."}, {"q": "Шүүлт хийхэд шилэн савх ямар үүрэг гүйцэтгэж болох вэ?", "opts": ["Уусмалыг асгалгүй юүлүүр рүү чиглүүлэн гоожуулахад", "Хугацаа хэмжихэд"], "correct": 0, "explain": "Шилэн савхаар дагуулж юүлбэл асгардаггүй."}]}, {"id": "IV_3", "criterion": "8.2.1.1", "type": "mcq", "text": "3. [8.2.1.1 • Сонгох] Сурагч хэмжсэн шингэнийг халааж ууршуулахын тулд хуваарьтай мензуркийг шууд спиртэн дэнгийн дөл дээр барьжээ. Ямар 2 алдаа гаргасан бэ?", "options": ["Мензурк нь халаахад зориулагдаагүй тул хагарч болно; мөн тэлж нарийн хуваарь нь алдагдана (ууршуулах аяга ашиглах ёстой)", "Спиртэн дэн ашигласан нь буруу, лаа ашиглах ёстой байсан", "Ямар ч алдаа гараагүй, мензуркээр ууршуулдаг", "Ус ууршдаггүй тул хөлдөөх ёстой байсан"], "correct": 0, "explain": "Мензурк бол зөвхөн эзлэхүүн хэмжих шил сав тул гал дээр халаавал хагарах эсвэл шил нь тэлж хуваарийн нарийвчлал алдагддаг.", "inlineTheory": {"title": "Халаахад тохирох ба тохирохгүй сав", "content": "• <b>Халааж болно:</b> Ууршуулах аяга, хуруу шил, эрленмейер колбо (халуунд тэсвэртэй шил).<br>• <b>Халааж болохгүй:</b> Мензурк, пипетка, бюретка (зөвхөн хэмжих багаж)."}, "remediation": [{"q": "Мензуркийг яагаад гал дээр халааж болохгүй вэ?", "opts": ["Хагарч болох ба хэмжилтийн нарийвчлал алдагдана", "Доторх шингэн хөлдөнө"], "correct": 0, "explain": "Мензурк хэмжих л зориулалттай."}, {"q": "Шингэнийг ууршуулахад аль савыг сонгох вэ?", "opts": ["Шаазан ууршуулах аяга", "Мензурк"], "correct": 0, "explain": "Ууршуулах аяга өндөр температурт тэсвэртэй."}, {"q": "Халуун шил савыг барихдаа юу ашиглах вэ?", "opts": ["Хавчаар эсвэл бээлий", "Нүцгэн гараар"], "correct": 0, "explain": "Аюулгүй ажиллагааны дүрэм баримтална."}, {"q": "20 мл уусмалыг халаахаас өмнө яагаад эхлээд мензуркээр хэмждэг вэ?", "opts": ["Хэмжээг нь нарийн мэдээд дараа нь ууршуулах аяганд шилжүүлэхийн тулд", "Цаг нөхцөөх"], "correct": 0, "explain": "Хэмжилт ба халаалтыг тус тусын зориулалтын саванд хийнэ."}]}, {"id": "IV_4", "criterion": "8.2.1.1", "type": "fill", "text": "4. [8.2.1.1 • Нөхөх] Туршилтын зорилгод нийцүүлэн шил сав, багажийг тохируулан сонгох үндэслэлийг нөхнө үү.", "segments": ["Хэрэв бидэнд 2.0 мл хүчлийг дусал дуслаар маш нарийн нэмэх шаардлагатай бол мензуркээс илүү ", {"blankId": 0, "options": ["том хувин", "хэмжээст пипетка (дусаагуур)", "стакан"], "correct": "хэмжээст пипетка (дусаагуур)"}, " сонгоно. Харин шингэний буцлах температурыг 100 °C хүртэл хэмжихдээ хэмжих хязгаар нь ", {"blankId": 1, "options": ["0–40 °C", "0–110 °C буюу түүнээс дээш", "-10–30 °C"], "correct": "0–110 °C буюу түүнээс дээш"}, " байх термометр сонгох нь зүйтэй. Мөн халуун аягыг тавцангаас авахдаа ", {"blankId": 2, "options": ["тигелийн хавчаар", "шилэн савх", "цаас"], "correct": "тигелийн хавчаар"}, " хэрэглэнэ."], "explain": "Багажийн хэмжих хязгаар (0–110°C) ба нарийвчлал (пипетка) нь туршилтын зорилготой бүрэн тохирч байх ёстой.", "inlineTheory": {"title": "Хэмжих хязгаар ба Багаж сонголт", "content": "• 1–5 мл нарийн дусал → <b>Пипетка</b>.<br>• Буцлах ус (100°C) → <b>0–110°C термометр</b> (0–42°C эмнэлгийн термометр хагарна!).<br>• Халуун аяга барих → <b>Тигелийн хавчаар</b>."}, "remediation": [{"q": "Буцалж буй усыг (100°C) эмнэлгийн 42°C термометрээр хэмжиж болох уу?", "opts": ["Үгүй, хязгаар нь хүрэхгүй тул хагарна", "Тийм"], "correct": 0, "explain": "0–110°C термометр хэрэгтэй."}, {"q": "Маш бага (1–2 мл) шингэн хэмжихэд аль нь нарийвчлалтай вэ?", "opts": ["Пипетка", "500 мл стакан"], "correct": 0, "explain": "Пипетка хамгийн нарийн."}, {"q": "Халуун ууршуулах аягыг юугаар барих вэ?", "opts": ["Тигелийн хавчаар", "Дусаагуур"], "correct": 0, "explain": "Төмөр хавчаар хэрэглэнэ."}, {"q": "Аливаа багажийг сонгохдоо юуг эхэлж харах ёстой вэ?", "opts": ["Хэмжих хязгаар ба хуваарийн нарийвчлал", "Зөвхөн өнгийг нь"], "correct": 0, "explain": "Хязгаар ба нарийвчлал гол шалгуур."}]}, {"id": "IV_5", "criterion": "8.2.1.1", "type": "mcq", "text": "5. [8.2.1.1 • Сонгох] 20 г давсны уусмалыг ууршуулахаас өмнө ба дараа жинлэхэд савны жингүйгээр давсны цэвэр масс 4.00 г гарчээ. Үүний тулд ямар дарааллаар жинлэлт хийх ёстой байсан бэ?", "options": ["1) Хоосон ууршуулах аягыг жинлэх (m₁); 2) Ууршуулаад хөргөсний дараа давстай аягыг жинлэх (m₂); 3) m₂ - m₁ олох", "1) Халуун аягыг шууд жин дээр тавих; 2) Усыг нь жинлэхгүй орхих", "1) Зөвхөн шүүлтүүрийн цаасыг жинлэх; 2) Аягыг жинлэхгүй байх", "1) Давсыг хусаж гаргаад мензуркт хийж жинлэх"], "correct": 0, "explain": "Халуун аяга агаарын урсгал үүсгэж жинг буруу заадаг ба жинг гэмтээдэг тул заавал хөргөсний дараа жинлэнэ; мөн m₂ - m₁-ээр цэвэр давсыг олно.", "inlineTheory": {"title": "Жинлэлтийн нарийвчлалын дүрэм", "content": "1) <b>Хоосон аяга (m₁)</b>-ийг эхэлж жинлэнэ.<br>2) Халаасан аягыг заавал <b>тасалгааны температурт хөргөж</b> жинлэнэ (m₂).<br>3) Цэвэр давс = <b>m₂ - m₁</b>."}, "remediation": [{"q": "Халаасан ууршуулах аягыг яагаад хөргөсний дараа жинлэдэг вэ?", "opts": ["Халуун аяга агаарын урсгал үүсгэж жингийн заалтыг алдагдуулдаг ба жинг гэмтээнэ", "Хөргөвөл давс ихэснэ"], "correct": 0, "explain": "Хөрсний дараа нарийвчлалтай заана."}, {"q": "Хэрэв хоосон аяга 32.10 г, хөрсөн давстай аяга 36.10 г бол давс хэдэн грамм бэ?", "opts": ["4.00 г", "68.20 г"], "correct": 0, "explain": "36.10 - 32.10 = 4.00 г."}, {"q": "Жингийн 32.10 г гэсэн заалт ямар нарийвчлалтайг харуулах вэ?", "opts": ["0.01 г", "1 г"], "correct": 0, "explain": "Зууны нарийвчлал."}, {"q": "Хэрэв усыг бүрэн ууршуулахгүй чийгтэй жинлэвэл давсны масс яах вэ?", "opts": ["Үлдсэн усны жингээр ихэсч буруу гарна", "Бага гарна"], "correct": 0, "explain": "Бүрэн хатаах шаардлагатай."}]}, {"id": "IV_6", "criterion": "8.2.1.1", "type": "mcq", "text": "6. [8.2.1.1 • Сонгох] 3 ижилхэн туршилтын хугацаа: 52.4 с, 52.8 с, 52.6 с гарсан бол дундаж хугацаа хэд вэ ба яагаад 3 удаа давтсан бэ?", "options": ["52.6 с — санамсаргүй хэмжилтийн алдааг багасгаж, үр дүнгийн найдвартай байдлыг нэмэгдүүлэх зорилготой", "157.8 с — нийлбэрийг нь олох зорилготой", "52.4 с — хамгийн бага нь үргэлж зөв байдаг", "52.8 с — секунд хэмжигч эвдэрсэн тул"], "correct": 0, "explain": "Дундаж = (52.4 + 52.8 + 52.6) / 3 = 52.6 с. Туршилтыг давтах нь санамсаргүй алдааг бууруулж нарийвчлалыг нэмэгдүүлдэг.", "inlineTheory": {"title": "Туршилтыг давтах ба Дундаж олох", "content": "Дундаж = (t₁ + t₂ + t₃) / 3. Хэмжилтийг давтаж дундажлах нь <b>нарийвчлал ба найдвартай байдлыг</b> дээшлүүлнэ."}, "remediation": [{"q": "52.4, 52.8, 52.6 тоонуудын дунджийг хэрхэн олох вэ?", "opts": ["Гурвууланг нь нэмээд 3-т хуваана", "Үржүүлнэ"], "correct": 0, "explain": "Нийлбэрийг тооны тоонд хуваана."}, {"q": "Яагаад ганцхан удаа хэмжихэд хангалтгүй байдаг вэ?", "opts": ["Санамсаргүй алдаа гарсан эсэхийг шалгах боломжгүй", "Хугацаа хэмнэнэ"], "correct": 0, "explain": "Давталт алдааг илрүүлж багасгана."}, {"q": "52.6 с нь хэдэн минут хэдэн секунд вэ?", "opts": ["1 минутаас бага (52.6 с)", "1 мин 2 с"], "correct": 0, "explain": "60 секунд хүрээгүй байна."}, {"q": "Энэ хэмжилтийг ямар багажаар хийсэн бэ?", "opts": ["Секундомер", "Мензурк"], "correct": 0, "explain": "Секундомер."}]}, {"id": "IV_7", "criterion": "8.2.1.2", "type": "mcq", "text": "7. [8.2.1.2 • Сонгох] 8-р ангийн сурах бичгийн даалгавар: «Зэс ба цайрын холимгоос цэвэр цайрын сульфат (ZnSO₄) давсны талст гарган авах» аргыг төлөвлөнө үү. (Зэс шингэрүүлсэн H₂SO₄-тэй урвалд ордоггүй, цайр урвалд орно).", "svg": "<div class=\"bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-xs font-bold text-amber-950 text-center\">Өгөгдөл: Zn (H₂SO₄-т уусна) + Cu (уусдаггүй) → Зорилго: Цэвэр ZnSO₄ талст</div>", "options": ["1) Шингэрүүлсэн H₂SO₄ нэмэх (H₂↑ ялгарч урвал явагдсаныг нотолно) → 2) Урвалд ороогүй зэсийг шүүх → 3) Цайрын сульфатын шүүгдсийг ууршуулах", "1) Холимгийг усанд хийх → 2) Шууд ууршуулах → 3) Азотын хүчил нэмэх", "1) Давсны хүчил нэмэх → 2) Зэсийг уусгах → 3) Шүүх", "1) Холимгийг шатаах → 2) Шүүх → 3) Ус нэмэх"], "correct": 0, "explain": "Шингэрүүлсэн H₂SO₄ нэмэхэд зөвхөн цайр урвалд орж H₂ ялгаруулан ZnSO₄ уусмал болно. Үлдсэн зэсийг шүүж ялгаад, шүүгдсийг ууршуулж ZnSO₄ талст авна.", "inlineTheory": {"title": "Сонгомол урвалаар давс ялгах", "content": "<b>Zn + Cu</b> дээр <b>H₂SO₄</b> нэмэхэд зөвхөн Zn урвалд орно (H₂ хий гарч нотлогдоно) → Cu-ийг <b>шүүх</b> → ZnSO₄ шүүгдсийг <b>ууршуулах</b>."}, "remediation": [{"q": "Цайр ба зэсийн холимог дээр шингэрүүлсэн хүхрийн хүчил нэмэхэд аль нь урвалд орох вэ?", "opts": ["Зөвхөн цайр (Zn)", "Зөвхөн зэс (Cu)"], "correct": 0, "explain": "Зэс шингэрүүлсэн хүчилтэй урвалд ордоггүй."}, {"q": "Урвал явагдаж байгааг яаж мэдэх вэ?", "opts": ["Устөрөгчийн хийн бөмбөлөг ялгарна", "Зэс цэнхэр болно"], "correct": 0, "explain": "Цайраас H₂ хий ялгарна."}, {"q": "Урвалын дараа ёроолд үлдсэн улаан хүрэн зэсийг яаж ялгах вэ?", "opts": ["Шүүх аргаар", "Ууршуулах аргаар"], "correct": 0, "explain": "Уусдаггүй тул шүүнэ."}, {"q": "Яагаад давсны хүчил (HCl) ашиглаж болохгүй вэ?", "opts": ["Тэгвэл ZnSO₄ биш, цайрын хлорид (ZnCl₂) үүсчихнэ", "Хүчил биш тул"], "correct": 0, "explain": "Сульфат давс авахын тулд H₂SO₄ хэрэгтэй."}]}, {"id": "IV_8", "criterion": "8.2.1.2", "type": "fill", "text": "8. [8.2.1.2 • Нөхөх] Шүүх болон ууршуулах аргын шинжлэх ухааны үндсийг тайлбарласан дүгнэлтийг гүйцээнэ үү.", "svg": "<div class=\"grid grid-cols-2 gap-3 max-w-md mx-auto text-xs text-center\"><div class=\"bg-sky-50 border border-sky-200 rounded-xl p-2\"><div class=\"font-extrabold text-sky-900\">Шүүх арга</div><div>Жижиг хэсгийн хэмжээ & Уусах чанар</div></div><div class=\"bg-rose-50 border border-rose-200 rounded-xl p-2\"><div class=\"font-extrabold text-rose-900\">Ууршуулах арга</div><div>Буцлах температурын зөрүү</div></div></div>", "segments": ["Шүүх арга нь холимог дахь бодисуудын усанд уусах чанар болон ", {"blankId": 0, "options": ["өнгөний ялгаанд", "жижиг хэсгийн хэмжээний ялгаанд", "үнэрт"], "correct": "жижиг хэсгийн хэмжээний ялгаанд"}, " үндэслэнэ (жижиг ионууд шүүлтүүрийн нүхээр гарч, том хатуу хэсэг үлдэнэ). Харин ууршуулах арга нь уусгагч ус ба ууссан давсны ", {"blankId": 1, "options": ["буцлах температурын их зөрүүнд", "массын тэнцвэрт", "соронзон чанарт"], "correct": "буцлах температурын их зөрүүнд"}, " үндэслэдэг тул 100 °C орчимд ус ууршиж, харин давс аяганд ", {"blankId": 2, "options": ["хамт ууршина", "талст болон үлдэнэ", "хий болно"], "correct": "талст болон үлдэнэ"}, "."], "explain": "Шүүх арга: уусах чадвар + жижиг хэсгийн хэмжээ. Ууршуулах арга: ус (100°C) ба давсны (>1400°C) буцлах температурын зөрүү.", "inlineTheory": {"title": "Ялгах аргуудын шинжлэх ухааны үндэс", "content": "• <b>Шүүх:</b> Шүүлтүүрийн нүх сүвээр ууссан ионууд нэвтэрч, том хатуу хэсгүүд тогтоно.<br>• <b>Ууршуулах:</b> Ус 100°C-д ууршдаг бол давс маш өндөр температурт буцалдаг тул саванд үлдэнэ."}, "remediation": [{"q": "Яагаад ууссан давс шүүлтүүрийн цаасанд тогтож үлддэггүй вэ?", "opts": ["Ууссан ионууд шүүлтүүрийн нүх сүвнээс хамаагүй жижиг тул", "Цаас цоорхой тул"], "correct": 0, "explain": "Ионы хэмжээ шүүлтүүрийн сүвнээс хэт жижиг."}, {"q": "Ууршуулах аргын гол үндэс юу вэ?", "opts": ["Ус ба давсны буцлах температурын их зөрүү", "Шингэний өнгө"], "correct": 0, "explain": "Ус түрүүлж ууршина."}, {"q": "Ууршуулах үед давс яагаад ууршиж алга болдоггүй вэ?", "opts": ["Давсны буцлах температур маш өндөр (>1400°C) тул", "Давс хүнд тул"], "correct": 0, "explain": "100°C-д давс огт ууршихгүй."}, {"q": "Шүүх ба ууршуулах нь химийн урвал уу, физик арга уу?", "opts": ["Физик ялгах арга (шинэ бодис үүсэхгүй)", "Химийн урвал"], "correct": 0, "explain": "Бодисын найрлага өөрчлөгдөхгүй физик арга."}]}, {"id": "IV_9", "criterion": "8.2.1.2", "type": "mcq", "text": "9. [8.2.1.2 • Сонгох] 3 шилэн саванд өнгөгүй хүчлийн уусмалууд байгаа ба шошго нь унажээ. Аль нь давсны хүчил (HCl), аль нь хүхрийн хүчил (H₂SO₄), аль нь азотын хүчил (HNO₃) болохыг давс гарган авч яаж ялгах вэ?", "options": ["Амсаж үзэж ялгана", "Зэсийн оксидтой урвалд оруулж үзэхэд зөвхөн хүхрийн хүчилтэй цэнхэр CuSO₄ үүснэ; мөн мөнгөний нитратаар хлорид давс нь цагаан тунадас өгч HCl танигдана", "Бүгдээрээ адилхан тул ялгах боломжгүй", "Зөвхөн усаар шингэлээд өнгийг нь харна"], "correct": 1, "explain": "Хлорид давс нь мөнгөний нитраттай цагаан тунадас (AgCl) өгдөг бол сульфат давс нь барийн хлоридтой цагаан тунадас (BaSO₄) өгч нотлогддог.", "inlineTheory": {"title": "Хлорид, Сульфат, Нитрат давсыг нотлох", "content": "• <b>Хлорид:</b> Мөнгөний нитраттай цагаан тунадас (AgCl) үүсгэнэ.<br>• <b>Сульфат:</b> Барийн хлоридтой цагаан тунадас (BaSO₄) үүсгэнэ.<br>• Лабораторид хүчил хэзээ ч амсаж болохгүй!"}, "remediation": [{"q": "Хүчлийг амсаж таних нь зөв үү?", "opts": ["Үгүй, маш аюултай (түлэгдэнэ)", "Тийм"], "correct": 0, "explain": "Хүчил идэмхий тул хэзээ ч амсаж болохгүй."}, {"q": "Хлорид давсыг ямар урвалжаар таньдаг вэ?", "opts": ["Мөнгөний нитрат (цагаан тунадас бууна)", "Усаар"], "correct": 0, "explain": "Мөнгөний хлоридын цагаан тунадас үүснэ."}, {"q": "Зэсийн сульфатын уусмал ямар өнгөтэй вэ?", "opts": ["Тод цэнхэр", "Хар"], "correct": 0, "explain": "CuSO₄ цэнхэр өнгөтэй."}, {"q": "Хэрэв 3 өнгөгүй уусмалыг зөвхөн усаар шингэлбэл ялгагдах уу?", "opts": ["Үгүй, бүгд өнгөгүй хэвээр байна", "Тийм"], "correct": 0, "explain": "Химийн урвалаар нотолж танина."}]}, {"id": "IV_10", "criterion": "8.2.1.2", "type": "match", "text": "10. [8.2.1.2 • Харгалзуулах] Гарган авсан 4 давсны төрлийг туршилтаар нотлох баримттай нь харгалзуулна уу.", "pairs": [{"left": "Кальцийн карбонат + Азотын хүчил → Кальцийн нитрат", "right": "CO₂ ялгарч шохойн ус булингартах ба ууршуулахад цагаан талст үлдэнэ"}, {"left": "Магни + Хүхрийн хүчил → Магнийн сульфат", "right": "H₂ хий ялгарч «пүг» хийх ба барийн хлоридоор цагаан тунадас өгнө"}, {"left": "Цайр + Давсны хүчил → Цайрын хлорид", "right": "H₂ хий ялгарч цайр уусах ба мөнгөний нитратаар цагаан тунадас өгнө"}, {"left": "Зэсийн сульфат + Натрийн карбонат → Зэсийн карбонат", "right": "Усанд уусдаггүй ногоон тунадас үүсч шүүлтүүрийн цаасанд үлдэнэ"}], "explain": "Давс гарган авах урвал явагдсаныг хий ялгарах (H₂, CO₂), өнгө өөрчлөгдөх, тунадас буух болон ионы урвалаар нотолдог.", "inlineTheory": {"title": "Туршилтаар нотлох баримтууд", "content": "Урвалын явцад үүссэн <b>хий</b> (H₂, CO₂), <b>тунадас</b>, болон гарган авсан давсны <b>талст</b>, <b>таних урвал</b> нь бүрэн нотолгоо болно."}, "remediation": [{"q": "Магни + Хүхрийн хүчил урвалд ямар хий ялгарч нотлох вэ?", "opts": ["Устөрөгч (пүг хийж шатна)", "CO₂"], "correct": 0, "explain": "H₂ ялгарна."}, {"q": "Карбонат + Азотын хүчил урвалыг ямар хийн сорилоор нотлох вэ?", "opts": ["Шохойн ус булингартуулах (CO₂)", "Шүдэнз асаах"], "correct": 0, "explain": "CO₂ хийг шохойн усаар нотолно."}, {"q": "Усанд уусдаггүй зэсийн карбонатыг ямар аргаар ялгах вэ?", "opts": ["Шүүх аргаар", "Ууршуулах аргаар"], "correct": 0, "explain": "Уусдаггүй тунадсыг шүүнэ."}, {"q": "Цайрын хлоридын уусмалд хлорид ион байгааг юугаар нотлох вэ?", "opts": ["Мөнгөний нитратаар (цагаан тунадас)", "Шохойн усаар"], "correct": 0, "explain": "AgCl цагаан тунадас үүснэ."}]}, {"id": "IV_11", "criterion": "8.2.1.2", "type": "mcq", "text": "11. [8.2.1.2 • Сонгох] 8-р ангийн сурагч кальцийн карбонат ба давсны хүчлийн урвалаар кальцийн хлорид (уусмал) гарган авчээ. Тэр ууршуулах аяганд усыг бүрэн ууршуулсны дараа аяганы жин өмнөхөөсөө багассан байхыг анзаарав. Яагаад нийт масс багассан бэ?", "options": ["Ууршсан ус ба урвалын явцад ялгарсан нүүрсхүчлийн хий (CO₂) агаарт дэгдсэн учраас (задгай системд хий ба уур гадагшилсан)", "Кальцийн атомууд устаж алга болсон учраас", "Давс ус болж хувирсан учраас", "Электрон жин эвдэрсэн учраас"], "correct": 0, "explain": "Задгай аяганд ууршуулах үед ус уур болж, харин урвалын үед CO₂ хий агаарт дэгдэн гарсан тул үлдсэн давсны масс анхны холимгоос бага харагдана.", "inlineTheory": {"title": "Ууршуулах үеийн массын өөрчлөлт", "content": "Атомууд устдаггүй; харин <b>задгай савнаас усны уур ба CO₂ хий агаарт дэгдсэн</b> тул үлдэгдлийн жин багасдаг."}, "remediation": [{"q": "Кальцийн карбонат + Давсны хүчил урвалд ямар хий агаарт дэгдсэн бэ?", "opts": ["Нүүрсхүчлийн хий (CO₂)", "Хүчилтөрөгч"], "correct": 0, "explain": "CO₂ хий гадагшилсан."}, {"q": "Ууршуулах үед ямар шингэн уур болон дэгдсэн бэ?", "opts": ["Ус", "Давс"], "correct": 0, "explain": "Ус ууршсан."}, {"q": "Хэрэв битүү саванд урвал явуулбал нийт масс өөрчлөгдөх үү?", "opts": ["Үгүй, масс хадгалагдана", "Тийм"], "correct": 0, "explain": "Битүү системд масс яг тэнцүү үлдэнэ."}, {"q": "Үлдсэн хатуу цагаан талст ямар давс вэ?", "opts": ["Кальцийн хлорид", "Кальцийн сульфат"], "correct": 0, "explain": "Давсны хүчлээс кальцийн хлорид үүснэ."}]}, {"id": "IV_12", "criterion": "8.2.1.2", "type": "fill", "text": "12. [8.2.1.2 • Нөхөх] Натрийн хлоридыг уснаас ууршуулах аргаар ялгахдаа галын дөлийг хэзээ унтраах болон яагаад хөргөж талсжуулдгийг тайлбарлана уу.", "segments": ["Давсны уусмалыг ууршуулах аяганд халааж, ус нь бараг ширгээд ирмэг дагуу ", {"blankId": 0, "options": ["цагаан талст хүрээ", "хар утаа", "цэнхэр шингэн"], "correct": "цагаан талст хүрээ"}, " тогтож эхлэхэд спиртэн дэнг унтраана. Учир нь хэт хуурай болтол ширгээвэл давс ", {"blankId": 1, "options": ["үсэрч цацагдан (аюултай)", "хөлдөж мөс болно", "алт болно"], "correct": "үсэрч цацагдан (аюултай)"}, " бөгөөд зарим давс задарч болзошгүй. Үлдсэн дулаанд нь ус бүрэн ", {"blankId": 2, "options": ["ууршиж дуусаад", "шингэрээд", "буцаж ороод"], "correct": "ууршиж дуусаад"}, " цэвэр талст үлдэнэ."], "explain": "Халуун давс ус ширгэж дуусах агшинд үсэрч нүд гар түлэх эрсдэлтэй тул ирмэг дээр талст үүсмэгц дэнг унтрааж үлдэгдэл дулаанаар хатаана.", "inlineTheory": {"title": "Ууршуулах аргын аюулгүй ба оновчтой техник", "content": "Талст ирмэгээрээ үүсмэгц халаалтыг зогсоох нь <b>давс үсэрч цацагдахаас сэргийлж</b>, мөн цэвэр, том талст ургах боломжийг олгодог."}, "remediation": [{"q": "Давсны уусмалыг хуурай болтол нь халаавал ямар аюултай вэ?", "opts": ["Халуун давс үсэрч цацагдан түлэх эрсдэлтэй", "Сав хөлдөнө"], "correct": 0, "explain": "Үсэрч цацагдахаас хамгаалж дэнг эрт унтраана."}, {"q": "Халаалт зогсоосон ч үлдсэн бага зэрэг ус яагаад арилдаг вэ?", "opts": ["Шаазан аяганы үлдэгдэл дулаанд ууршина", "Аяганд шингэнэ"], "correct": 0, "explain": "Аяга халуун хэвээр тул үлдэгдэл ус ууршина."}, {"q": "Тунгалаг давсны уусмалаас давсыг шүүж ялгаж болох уу?", "opts": ["Үгүй, ууссан давс шүүлтүүрээр гарчихна", "Тийм"], "correct": 0, "explain": "Зөвхөн ууршуулж ялгана."}, {"q": "Ууршуулах ажилд ямар хамгаалалтын хэрэгсэл зүүх ёстой вэ?", "opts": ["Хамгаалалтын нүдний шил", "Чихэвч"], "correct": 0, "explain": "Нүдээ хамгаалах шил заавал зүүнэ."}]}]}};
+
+  let sessionData = {
+    angi: "",
+    ner: "",
+    email: "",
+    isTeacher: false,
+    daalgavar: "8-р анги: Давс гарган авах арга (Үнэлгээний нэгж 2)",
+    sheetUrl: "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec"
+  };
+
+  let currentMainTab = "theory";
+  let currentLevel = "I";
+  let qStates = {};
+  let syncTimer = null;
+
+  function round2(n) { return Number((n || 0).toFixed(2)); }
+
+  function getLocalStateKey() {
+    const userPart = (sessionData.email || sessionData.ner || "guest").toLowerCase().trim();
+    return `khimi_8angi_davs_v2_${userPart}`;
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(getLocalStateKey());
+      if (raw) qStates = JSON.parse(raw) || {};
+    } catch (e) { qStates = {}; }
+  }
+
+  function persistState() {
+    try {
+      qStates["_updatedAt"] = new Date().toLocaleString("mn-MN");
+      localStorage.setItem(getLocalStateKey(), JSON.stringify(qStates));
+    } catch (e) {}
+  }
+
+  function getQState(qId) {
+    if (!qStates[qId]) {
+      qStates[qId] = { userAns: null, checked: false, initialScore: 0, theoryRead: false, recoveryScore: 0, remAnswers: {}, remChecked: false };
+    }
+    return qStates[qId];
+  }
+
+  function switchMainTab(tab) {
+    currentMainTab = tab;
+    ["theory", "worksheet", "summary"].forEach(t => {
+      const btn = document.getElementById(`main-tab-${t}`);
+      const sec = document.getElementById(`section-${t}`);
+      if (t === tab) {
+        btn.classList.add("active");
+        btn.classList.remove("text-slate-700", "hover:bg-slate-50");
+        sec.classList.remove("hidden");
+      } else {
+        btn.classList.remove("active");
+        btn.classList.add("text-slate-700", "hover:bg-slate-50");
+        sec.classList.add("hidden");
+      }
+    });
+    if (tab === "worksheet") renderCurrentLevel();
+    else if (tab === "summary") renderSummaryTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchLevel(lvl) {
+    currentLevel = lvl;
+    ["I", "II", "III", "IV"].forEach(k => {
+      const btn = document.getElementById(`tab-${k}`);
+      if (k === lvl) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    renderCurrentLevel();
+  }
+
+  function openLevelFromSummary(lvl) {
+    switchMainTab("worksheet");
+    switchLevel(lvl);
+  }
+
+  function goNextLevelOrSummary() {
+    const order = ["I", "II", "III", "IV"];
+    const idx = order.indexOf(currentLevel);
+    if (idx < order.length - 1) {
+      switchLevel(order[idx + 1]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      switchMainTab("summary");
+    }
+  }
+
+  function resetLevelToRetake(lvl) {
+    if (!confirm(`${lvl} түвшний 12 даалгаврыг дахин ажиллаж оноогоо шинэчлэх үү?`)) return;
+    LEVELS_DATA[lvl].questions.forEach(q => { delete qStates[q.id]; });
+    persistState();
+    renderCurrentLevel();
+    renderSummaryTab();
+    scheduleAutoSync();
+  }
+
+  function renderCurrentLevel() {
+    const lvlData = LEVELS_DATA[currentLevel];
+    document.getElementById("level-tag").textContent = `${currentLevel} ТҮВШИН • 12 ДААЛГАВАР`;
+    document.getElementById("level-title").textContent = lvlData.title;
+    document.getElementById("level-criteria").textContent = lvlData.criteria;
+
+    const hasChecked = lvlData.questions.some(q => getQState(q.id).checked);
+    const retakeBtn = document.getElementById("btn-retake-level");
+    if (retakeBtn) retakeBtn.classList.toggle("hidden", !hasChecked);
+
+    const nextBtn = document.getElementById("btn-next-level");
+    if (nextBtn) nextBtn.textContent = currentLevel === "IV" ? "📊 Нэгдсэн дүн рүү шилжих →" : "Дараагийн түвшин рүү шилжих →";
+
+    updateScoresUI();
+    document.getElementById("questions-container").innerHTML =
+      lvlData.questions.map((q, idx) => renderQuestionCard(q, idx)).join("");
+  }
+
+  function renderQuestionCard(q, idx) {
+    const st = getQState(q.id);
+    const finalQScore = round2(st.initialScore + st.recoveryScore);
+
+    let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">1 оноо</span>`;
+    if (st.checked) {
+      if (st.initialScore === 1) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Зөв • 1 / 1 оноо</span>`;
+      else if (st.recoveryScore > 0) statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔄 Нөхсөн • ${finalQScore} / 1 оноо</span>`;
+      else statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Буруу • 0 / 1 оноо</span>`;
+    }
+
+    let bodyHtml = "";
+    if (q.type === "mcq") bodyHtml = renderMCQBody(q, st);
+    else if (q.type === "fill") bodyHtml = renderFillBody(q, st);
+    else if (q.type === "match") bodyHtml = renderMatchBody(q, st);
+
+    let postCheckHtml = "";
+    if (st.checked) {
+      if (st.initialScore === 1) {
+        postCheckHtml = `<div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold">🎉 <b>Зөв хариуллаа! Анхны оролдлогоор 1 оноо авлаа.</b><br/><span class="text-emerald-800">💡 Тайлбар: ${q.explain}</span></div>`;
+      } else {
+        const theoryTitle = (q.inlineTheory && q.inlineTheory.title) ? q.inlineTheory.title : "Онолын сэргээлт";
+        const theoryContent = (q.inlineTheory && q.inlineTheory.content) ? q.inlineTheory.content : q.explain;
+        postCheckHtml = `
+          <div class="mt-4 space-y-4">
+            <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-sky-900 font-extrabold text-xs sm:text-sm">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[11px]">Хариулт буруу (0 оноо)</span>
+                <span>📖 ${theoryTitle}</span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white rounded-xl p-3.5 border border-sky-200">${theoryContent}</div>
+              ${!st.theoryRead ? `
+                <div class="flex justify-end pt-1">
+                  <button onclick="markTheoryStudied('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+                    📖 Онолыг уншиж судлав → Нөхөх 4 даалгавар ажиллах (4 × 0.25 = 1 оноо)
+                  </button>
+                </div>
+              ` : `<div class="text-xs font-extrabold text-emerald-700">✔ Онолыг судалсан — доорх 4 нөхөх даалгавраар оноогоо нөхөж авна уу:</div>`}
+            </div>
+            ${st.theoryRead ? renderRemediationBox(q, st) : ""}
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div id="card-${q.id}" class="rounded-3xl border-2 ${st.checked ? (finalQScore === 1 ? 'border-emerald-300 bg-emerald-50/15' : 'border-amber-300 bg-amber-50/15') : 'border-slate-200 bg-slate-50/50'} p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug whitespace-pre-line">${q.text}</div>
+          <div class="shrink-0">${statusBadge}</div>
+        </div>
+        ${q.svg ? `<div class="my-3">${q.svg}</div>` : ""}
+        <div class="mt-3">${bodyHtml}</div>
+        ${!st.checked ? `<div class="mt-4 flex justify-end"><button onclick="checkMainQuestion('${q.id}')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">✅ Хариу шалгах</button></div>` : ""}
+        ${postCheckHtml}
+      </div>
+    `;
+  }
+
+  function renderMCQBody(q, st) {
+    return `<div class="grid grid-cols-1 gap-2.5">${q.options.map((opt, oIdx) => {
+      const isSelected = st.userAns === oIdx;
+      let style = "border-slate-200 bg-white hover:border-sky-400";
+      let tag = "";
+      if (st.checked) {
+        if (oIdx === q.correct) { style = "border-emerald-500 bg-emerald-50 text-emerald-950"; tag = `<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ Зөв хариу</span>`; }
+        else if (isSelected) { style = "border-rose-400 bg-rose-50 text-rose-950"; tag = `<span class="ml-auto text-xs font-extrabold text-rose-700">✕ Таны сонголт</span>`; }
+        else style = "border-slate-200 bg-slate-50 opacity-70";
+      } else if (isSelected) style = "border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-100";
+
+      return `
+        <label onclick="${st.checked ? '' : `handleMCQSelect('${q.id}', ${oIdx})`}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 transition ${st.checked ? 'cursor-default' : 'cursor-pointer'} ${style}">
+          <input type="radio" name="mcq_${q.id}" ${isSelected ? "checked" : ""} ${st.checked ? "disabled" : ""} class="w-4 h-4 text-sky-600 shrink-0" />
+          <span class="text-xs sm:text-sm font-semibold">${opt}</span>
+          ${tag}
+        </label>
+      `;
+    }).join("")}</div>`;
+  }
+
+  function renderFillBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const htmlParts = q.segments.map(seg => {
+      if (typeof seg === "string") return `<span>${seg}</span>`;
+      const val = ansObj[seg.blankId] || "";
+      let selectStyle = "border-sky-400 bg-sky-50 text-sky-950";
+      if (st.checked) selectStyle = (val === seg.correct) ? "border-emerald-500 bg-emerald-100 text-emerald-950" : "border-rose-500 bg-rose-100 text-rose-950";
+      const opts = seg.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      const correctionHint = (st.checked && val !== seg.correct) ? `<span class="text-xs font-extrabold text-emerald-700 ml-1">(Зөв: ${seg.correct})</span>` : "";
+      return `<span class="inline-flex items-center my-1"><select onchange="handleFillChange('${q.id}', ${seg.blankId}, this.value)" ${st.checked ? "disabled" : ""} class="mx-1 px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs sm:text-sm focus:outline-none ${selectStyle}"><option value="">-- сонгох --</option>${opts}</select>${correctionHint}</span>`;
+    }).join("");
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm font-semibold leading-loose text-slate-800">${htmlParts}</div>`;
+  }
+
+  function renderMatchBody(q, st) {
+    const ansObj = (st.userAns && typeof st.userAns === "object") ? st.userAns : {};
+    const rightChoices = q.pairs.map(p => p.right).sort();
+    return `<div class="space-y-2.5">${q.pairs.map((pair, pIdx) => {
+      const val = ansObj[pIdx] || "";
+      let rowStyle = "border-slate-200 bg-white", statusIcon = "";
+      if (st.checked) {
+        if (val === pair.right) { rowStyle = "border-emerald-400 bg-emerald-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-700 mt-1">✓ Зөв харгалзуулсан</div>`; }
+        else { rowStyle = "border-rose-400 bg-rose-50"; statusIcon = `<div class="text-[11px] font-extrabold text-emerald-800 mt-1">✓ Зөв хариу: ${pair.right}</div>`; }
+      }
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border-2 ${rowStyle}">
+          <div class="md:col-span-5 text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs shrink-0">${pIdx + 1}</span><span>${pair.left}</span></div>
+          <div class="md:col-span-1 text-center text-slate-400 font-bold hidden md:block">→</div>
+          <div class="md:col-span-6">
+            <select onchange="handleMatchChange('${q.id}', ${pIdx}, this.value)" ${st.checked ? "disabled" : ""} class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-600">
+              <option value="">-- Тохирох тайлбарыг сонгоно уу --</option>
+              ${rightChoices.map(rc => `<option value="${rc}" ${val === rc ? "selected" : ""}>${rc}</option>`).join("")}
+            </select>
+            ${statusIcon}
+          </div>
+        </div>
+      `;
+    }).join("")}</div>`;
+  }
+
+  function renderRemediationBox(q, st) {
+    const remHtml = q.remediation.map((rq, rIdx) => {
+      const chosen = st.remAnswers[rIdx];
+      return `
+        <div class="bg-white rounded-xl border border-amber-200 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${rq.q}</div><span class="shrink-0 px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-extrabold">0.25 оноо</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${rq.opts.map((opt, oIdx) => {
+              const isSel = chosen === oIdx;
+              let optStyle = "border-slate-200 bg-slate-50 hover:border-amber-400";
+              if (st.remChecked) {
+                if (oIdx === rq.correct) optStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold";
+                else if (isSel) optStyle = "border-rose-400 bg-rose-50 text-rose-950";
+              } else if (isSel) optStyle = "border-amber-500 bg-amber-50 text-amber-950 font-bold";
+              return `<label onclick="${st.remChecked ? '' : `handleRemSelect('${q.id}', ${rIdx}, ${oIdx})`}" class="flex items-center gap-2 p-2.5 rounded-lg border text-xs font-semibold transition ${st.remChecked ? 'cursor-default' : 'cursor-pointer'} ${optStyle}"><input type="radio" name="rem_${q.id}_${rIdx}" ${isSel ? "checked" : ""} ${st.remChecked ? "disabled" : ""} class="w-3.5 h-3.5 text-amber-600 shrink-0" /><span>${opt}</span></label>`;
+            }).join("")}
+          </div>
+          ${st.remChecked ? `<div class="text-[11px] font-semibold ${chosen === rq.correct ? 'text-emerald-700' : 'text-rose-700'}">${chosen === rq.correct ? '✓ Зөв (+0.25 оноо): ' : '✕ Буруу (0 оноо): '}${rq.explain}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="bg-amber-50/95 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-950">🛠️ Нөхөх даалгавар (4 асуулт × 0.25 оноо = Бүтэн 1 оноо)</div>
+          ${st.remChecked ? `<span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">Нөхөж авсан: +${st.recoveryScore} / 1 оноо</span>` : ""}
+        </div>
+        <div class="space-y-3">${remHtml}</div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          ${!st.remChecked ? `<button onclick="checkRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">✅ Нөхөх 4 даалгаврыг шалгах</button>` : (st.recoveryScore < 1 ? `<button onclick="retryRemediation('${q.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold shadow-sm transition">↻ Онолыг дахин харж нөхөх даалгаврыг давтах</button>` : "")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSummaryTab() {
+    updateScoresUI();
+    const grand = getGrandTotalBreakdown();
+    const updatedStr = qStates["_updatedAt"] ? ` • Сүүлд шинэчилсэн: ${qStates["_updatedAt"]}` : "";
+    document.getElementById("summary-student-meta").textContent = `Сурагч: ${sessionData.ner} • Анги: ${sessionData.angi}${updatedStr}`;
+
+    let answeredTotal = 0;
+    ["I", "II", "III", "IV"].forEach(lvl => LEVELS_DATA[lvl].questions.forEach(q => { if (getQState(q.id).checked) answeredTotal++; }));
+
+    document.getElementById("sum-total-pts").textContent = `${grand.grandTotal} / 48`;
+    document.getElementById("sum-total-pct").textContent = `${grand.grandPct}%`;
+    document.getElementById("sum-answered-count").textContent = `${answeredTotal} / 48`;
+
+    let gradeLabel = "Эхлээгүй";
+    if (answeredTotal > 0) {
+      if (grand.grandPct >= 90) gradeLabel = "🌟 Маш сайн (А)";
+      else if (grand.grandPct >= 80) gradeLabel = "✅ Сайн (B)";
+      else if (grand.grandPct >= 70) gradeLabel = "👍 Хангалттай (C)";
+      else if (grand.grandPct >= 60) gradeLabel = "📘 Дундаж (D)";
+      else gradeLabel = "🔄 Дахин судлах (F)";
+    }
+    document.getElementById("sum-grade-badge").textContent = gradeLabel;
+
+    document.getElementById("summary-table-body").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const lvlObj = LEVELS_DATA[lvl];
+      const hasWorked = lvlObj.questions.some(q => getQState(q.id).checked);
+      return `
+        <tr class="bg-white hover:bg-slate-50">
+          <td class="p-3 font-extrabold text-slate-900">${lvl} түвшин</td>
+          <td class="p-3 text-slate-700 font-semibold">${lvlObj.shortTitle}</td>
+          <td class="p-3 font-bold text-slate-700">${sc.anh} / 12</td>
+          <td class="p-3 font-bold text-amber-600">+${sc.nokh}</td>
+          <td class="p-3 font-extrabold text-emerald-700">${sc.ets} / 12</td>
+          <td class="p-3 font-extrabold text-sky-700">${sc.etsPct}%</td>
+          <td class="p-3 text-right"><button onclick="openLevelFromSummary('${lvl}')" class="px-3 py-1.5 rounded-lg ${hasWorked ? 'bg-slate-800 hover:bg-slate-900' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-extrabold transition">${hasWorked ? 'Очих / Шинэчлэх' : 'Ажиллах →'}</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("summary-matrix").innerHTML = ["I", "II", "III", "IV"].map(lvl => {
+      const pills = LEVELS_DATA[lvl].questions.map((q, idx) => {
+        const st = getQState(q.id);
+        let bg = "bg-slate-200 text-slate-600", pts = "—";
+        if (st.checked) {
+          const totalQ = round2(st.initialScore + st.recoveryScore);
+          pts = `${totalQ}`;
+          if (st.initialScore === 1) bg = "bg-emerald-500 text-white";
+          else if (st.recoveryScore > 0) bg = "bg-amber-400 text-slate-950";
+          else bg = "bg-rose-500 text-white";
+        }
+        return `<div class="rounded-lg p-1 text-center text-[10px] font-extrabold ${bg}"><div>#${idx + 1}</div><div>${pts}</div></div>`;
+      }).join("");
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-extrabold text-slate-800 mb-2">${lvl} түвшин</div><div class="grid grid-cols-6 gap-1">${pills}</div></div>`;
+    }).join("");
+  }
+
+  function handleMCQSelect(qId, optIdx) { const st = getQState(qId); if (!st.checked) { st.userAns = optIdx; renderCurrentLevel(); } }
+  function handleFillChange(qId, blankId, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[blankId] = val; } }
+  function handleMatchChange(qId, pairIdx, val) { const st = getQState(qId); if (!st.checked) { if (!st.userAns || typeof st.userAns !== "object") st.userAns = {}; st.userAns[pairIdx] = val; } }
+
+  function findQuestionById(qId) {
+    for (const lvl of ["I", "II", "III", "IV"]) {
+      const found = LEVELS_DATA[lvl].questions.find(item => item.id === qId);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function checkMainQuestion(qId) {
+    const q = findQuestionById(qId);
+    if (!q) return;
+    const st = getQState(qId);
+    if (st.checked) return;
+
+    let isCorrect = false;
+    if (q.type === "mcq") {
+      if (st.userAns === null || st.userAns === undefined) { alert("Хариултын аль нэгийг сонгоно уу!"); return; }
+      isCorrect = (st.userAns === q.correct);
+    } else if (q.type === "fill") {
+      const ansObj = st.userAns || {};
+      const blanks = q.segments.filter(s => typeof s === "object");
+      if (blanks.some(b => !ansObj[b.blankId])) { alert("Бүх хоосон нүдийг сонгож бөглөнө үү!"); return; }
+      isCorrect = blanks.every(b => ansObj[b.blankId] === b.correct);
+    } else if (q.type === "match") {
+      const ansObj = st.userAns || {};
+      if (q.pairs.some((_, idx) => !ansObj[idx])) { alert("Бүх мөрийг тохирох тайлбартай нь харгалзуулна уу!"); return; }
+      isCorrect = q.pairs.every((p, idx) => ansObj[idx] === p.right);
+    }
+
+    st.checked = true;
+    st.initialScore = isCorrect ? 1 : 0;
+    st.recoveryScore = 0;
+    st.theoryRead = false;
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+  }
+
+  function markTheoryStudied(qId) { getQState(qId).theoryRead = true; persistState(); renderCurrentLevel(); }
+  function handleRemSelect(qId, rIdx, oIdx) { const st = getQState(qId); if (!st.remChecked) { st.remAnswers[rIdx] = oIdx; renderCurrentLevel(); } }
+
+  function checkRemediation(qId) {
+    const q = findQuestionById(qId);
+    if (!q) return;
+    const st = getQState(qId);
+    for (let i = 0; i < q.remediation.length; i++) {
+      if (st.remAnswers[i] === undefined || st.remAnswers[i] === null) { alert(`Нөхөх даалгаврын ${i + 1}-р асуултад хариулна уу!`); return; }
+    }
+    let correctCount = 0;
+    q.remediation.forEach((rq, idx) => { if (st.remAnswers[idx] === rq.correct) correctCount++; });
+    st.remChecked = true;
+    st.recoveryScore = round2(correctCount * 0.25);
+    persistState();
+    renderCurrentLevel();
+    scheduleAutoSync();
+  }
+
+  function retryRemediation(qId) { const st = getQState(qId); st.remChecked = false; st.remAnswers = {}; renderCurrentLevel(); }
+
+  function getLevelScoreBreakdown(lvl) {
+    const questions = LEVELS_DATA[lvl].questions;
+    let anh = 0, nokh = 0;
+    questions.forEach(q => { const st = getQState(q.id); anh += st.initialScore; nokh += st.recoveryScore; });
+    anh = round2(anh); nokh = round2(nokh);
+    const ets = round2(anh + nokh);
+    return { anh, nokh, ets, anhPct: Number(((anh / 12) * 100).toFixed(1)), etsPct: Number(((ets / 12) * 100).toFixed(1)) };
+  }
+
+  function getGrandTotalBreakdown() {
+    let grandTotal = 0;
+    const allLevels = {};
+    const mapNames = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      grandTotal = round2(grandTotal + sc.ets);
+      allLevels[mapNames[lvl]] = `${sc.ets}/12 (${sc.etsPct}%)`;
+    });
+    const grandPct = Number(((grandTotal / 48) * 100).toFixed(1));
+    return { grandTotal, grandPct, allLevels, totalText: `${grandTotal}/48 (${grandPct}%)` };
+  }
+
+  function updateScoresUI() {
+    ["I", "II", "III", "IV"].forEach(lvl => {
+      const sc = getLevelScoreBreakdown(lvl);
+      const badge = document.getElementById(`badge-${lvl}`);
+      if (badge) badge.textContent = `${sc.ets} / 12 оноо (${sc.etsPct}%)`;
+    });
+    const cur = getLevelScoreBreakdown(currentLevel);
+    document.getElementById("lvl-anh-score").textContent = `${cur.anh} / 12`;
+    document.getElementById("lvl-nokh-score").textContent = `+${cur.nokh}`;
+    document.getElementById("lvl-ets-score").textContent = `${cur.ets} / 12 (${cur.etsPct}%)`;
+    document.getElementById("total-score-label").textContent = getGrandTotalBreakdown().totalText;
+  }
+
+  function buildSheetResultString() {
+    const grand = getGrandTotalBreakdown();
+    const parts = ["I", "II", "III", "IV"].map(lvl => { const sc = getLevelScoreBreakdown(lvl); return `${lvl}:${sc.ets}/12(${sc.etsPct}%)`; });
+    return `Нийт: ${grand.totalText} | ${parts.join(", ")}`;
+  }
+
+  function scheduleAutoSync() {
+    notifyParentPlatform();
+    const ind = document.getElementById("sheet-sync-indicator");
+    const insideIframe = (window.parent && window.parent !== window);
+    if (insideIframe) { if (ind) ind.textContent = "✅ Платформоор дамжин хадгалагдлаа"; return; }
+    if (ind) ind.textContent = "⏳ Сүүлийн оноог илгээж байна...";
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { sendToGoogleSheet(); }, 600);
+  }
+
+  function manualSyncNow() {
+    notifyParentPlatform();
+    if (!(window.parent && window.parent !== window)) sendToGoogleSheet();
+    alert("Таны сүүлийн шинэчилсэн нэгдсэн дүн амжилттай илгээгдлээ!");
+  }
+
+  function notifyParentPlatform() {
+    const lvlMap = { I: "1-р түвшин", II: "2-р түвшин", III: "3-р түвшин", IV: "4-р түвшин" };
+    const sc = getLevelScoreBreakdown(currentLevel);
+    const grand = getGrandTotalBreakdown();
+    try {
+      window.parent.postMessage({
+        type: "SCORE_AUTO_SENT",
+        level: lvlMap[currentLevel],
+        tuvshin: lvlMap[currentLevel],
+        score: `${sc.ets}/12 (${sc.etsPct}%)`,
+        onoo: `${sc.ets}/12 (${sc.etsPct}%)`,
+        percent: `${sc.etsPct}%`,
+        allLevels: grand.allLevels,
+        totalText: grand.totalText,
+        totalScore: grand.grandTotal,
+        totalPercent: grand.grandPct,
+        result: buildSheetResultString(),
+        dun: grand.totalText
+      }, "*");
+    } catch (e) {}
+  }
+
+  function sendToGoogleSheet() {
+    if (window.parent && window.parent !== window) return;
+    if (!sessionData.sheetUrl || !sessionData.ner || sessionData.ner === "Сурагч") return;
+    const s1 = getLevelScoreBreakdown("I"), s2 = getLevelScoreBreakdown("II"), s3 = getLevelScoreBreakdown("III"), s4 = getLevelScoreBreakdown("IV");
+    const grand = getGrandTotalBreakdown();
+    fetch(sessionData.sheetUrl, {
+      method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        angi: sessionData.angi || "", ner: sessionData.ner || "", email: sessionData.email || "",
+        daalgavar: sessionData.daalgavar, result: buildSheetResultString(), dun: grand.totalText,
+        totalScore: grand.grandTotal, percent: `${grand.grandPct}%`,
+        tuvshin1: `${s1.ets}/12 (${s1.etsPct}%)`, tuvshin2: `${s2.ets}/12 (${s2.etsPct}%)`,
+        tuvshin3: `${s3.ets}/12 (${s3.etsPct}%)`, tuvshin4: `${s4.ets}/12 (${s4.etsPct}%)`
+      })
+    }).then(() => {
+      const ind = document.getElementById("sheet-sync-indicator");
+      if (ind) ind.textContent = "✅ Google Sheets-д хадгалагдлаа";
+    }).catch(() => {});
+  }
+
+  // =========================================================================
+  // ВИРТУАЛ ЛАБ 1: ШИЛ САВ БА ХЭМЖИЛТ
+  // =========================================================================
+  let lab1Tool = "menzurk";
+  const l1Canvas = document.getElementById("lab1-canvas");
+  const l1Ctx = l1Canvas.getContext("2d");
+
+  function setLab1Tool(tool) {
+    lab1Tool = tool;
+    ["menzurk", "kolbo", "thermo", "scale"].forEach(t => {
+      const b = document.getElementById(`lab1-btn-${t}`);
+      if (b) b.className = t === tool ? "lab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold transition" : "lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition";
+    });
+    const sl = document.getElementById("lab1-slider");
+    const lbl = document.getElementById("lab1-slider-label");
+    const title = document.getElementById("lab1-title");
+    const desc = document.getElementById("lab1-desc");
+    if (tool === "menzurk") {
+      sl.min = 10; sl.max = 40; sl.step = 0.5; sl.value = 22.5;
+      lbl.textContent = "Шингэний хэмжээ (0.5 мл алхам):";
+      title.textContent = "🧪 Мензурк — Менискийн доод ирмэгийг унших дүрэм";
+      desc.innerHTML = "Шилэн саван дахь усан уусмалын гадаргуу хүнхэр (мениск) үүсгэдэг. Нүдний харааг менискийн <b>хамгийн доод ирмэгтэй эгц</b> түвшинд барьж уншина.";
+    } else if (tool === "kolbo") {
+      sl.min = 10; sl.max = 100; sl.step = 5; sl.value = 50;
+      lbl.textContent = "Колбо доторх уусмал:";
+      title.textContent = "⚗️ Конусан колбо — Асгалгүй зайлах ба урвал явуулах";
+      desc.innerHTML = "Нарийн хүзүү, өргөн ёроолтой тул хүчил ба карбонат зэрэг <b>хөөсрөх урвалыг</b> эргүүлж зайлахад гадагш цалгиж асгардаггүй.";
+    } else if (tool === "thermo") {
+      sl.min = 15; sl.max = 80; sl.step = 0.5; sl.value = 36.5;
+      lbl.textContent = "Температур (0.5 °C алхам):";
+      title.textContent = "🌡️ Термометр — Температурын өөрчлөлтийг хэмжих";
+      desc.innerHTML = "Термометрийн мэдрэгчийг савны ёроолд хүргэлгүй <b>шингэний дунд</b> барьж уншина. Хутгахдаа шилэн савх хэрэглэнэ.";
+    } else {
+      sl.min = 0.5; sl.max = 25; sl.step = 0.05; sl.value = 12.45;
+      lbl.textContent = "Бодисын масс (0.01 г нарийвчлал):";
+      title.textContent = "⚖️ Электрон жин — TARE товч ба Нарийвчлал";
+      desc.innerHTML = "Хуурай давс, металлыг жигнэхээс өмнө жингийн цаас тавиад <b>TARE</b> дарж 0.00 г болгоно.";
+    }
+    updateLab1();
+  }
+
+  function updateLab1() {
+    const val = Number(document.getElementById("lab1-slider").value);
+    const out = document.getElementById("lab1-val-readout");
+    l1Ctx.clearRect(0, 0, l1Canvas.width, l1Canvas.height);
+
+    if (lab1Tool === "menzurk") {
+      out.textContent = `${val.toFixed(1)} мл`;
+      l1Ctx.strokeStyle = "#38bdf8"; l1Ctx.lineWidth = 2.5;
+      l1Ctx.strokeRect(105, 18, 56, 150);
+      l1Ctx.fillStyle = "#38bdf8"; l1Ctx.fillRect(96, 168, 74, 7);
+      const frac = (val - 10) / 30;
+      const yTop = 158 - frac * 125;
+      l1Ctx.fillStyle = "rgba(56, 189, 248, 0.55)";
+      l1Ctx.beginPath();
+      l1Ctx.moveTo(107, yTop - 4);
+      l1Ctx.quadraticCurveTo(133, yTop + 6, 159, yTop - 4);
+      l1Ctx.lineTo(159, 166); l1Ctx.lineTo(107, 166); l1Ctx.closePath(); l1Ctx.fill();
+      // Eye line at bottom of meniscus (yTop + 1)
+      l1Ctx.strokeStyle = "#f43f5e"; l1Ctx.setLineDash([4, 3]);
+      l1Ctx.beginPath(); l1Ctx.moveTo(160, yTop + 1); l1Ctx.lineTo(235, yTop + 1); l1Ctx.stroke();
+      l1Ctx.setLineDash([]);
+      l1Ctx.fillStyle = "#fda4af"; l1Ctx.font = "bold 10px Inter, sans-serif";
+      l1Ctx.fillText(`👁️ ${val.toFixed(1)} мл`, 190, yTop - 5);
+      // Scale ticks
+      l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.font = "bold 9px Inter, sans-serif";
+      [10, 20, 30, 40].forEach(t => {
+        const ty = 158 - ((t - 10) / 30) * 125;
+        l1Ctx.fillRect(107, ty, 12, 1.5);
+        l1Ctx.fillText(`${t}`, 84, ty + 3);
+      });
+    } else if (lab1Tool === "kolbo") {
+      out.textContent = `${val} мл`;
+      l1Ctx.strokeStyle = "#34d399"; l1Ctx.lineWidth = 2.5;
+      l1Ctx.beginPath();
+      l1Ctx.moveTo(130, 25); l1Ctx.lineTo(155, 25); l1Ctx.lineTo(155, 65);
+      l1Ctx.lineTo(195, 160); l1Ctx.lineTo(90, 160); l1Ctx.lineTo(130, 65); l1Ctx.closePath();
+      l1Ctx.stroke();
+      const fillH = (val / 100) * 85;
+      l1Ctx.fillStyle = "rgba(52, 211, 153, 0.5)";
+      l1Ctx.fillRect(96, 158 - fillH, 93, fillH);
+      l1Ctx.fillStyle = "#a7f3d0"; l1Ctx.font = "bold 11px Inter, sans-serif";
+      l1Ctx.fillText(`Конусан колбо (${val} мл)`, 78, 178);
+    } else if (lab1Tool === "thermo") {
+      out.textContent = `${val.toFixed(1)} °C`;
+      l1Ctx.fillStyle = "#1e293b"; l1Ctx.strokeStyle = "#94a3b8"; l1Ctx.lineWidth = 2;
+      l1Ctx.fillRect(35, 76, 220, 26); l1Ctx.strokeRect(35, 76, 220, 26);
+      const w = ((val - 15) / 65) * 200;
+      l1Ctx.fillStyle = "#ef4444"; l1Ctx.fillRect(42, 84, w, 10);
+      l1Ctx.fillStyle = "#fde047"; l1Ctx.font = "bold 13px monospace";
+      l1Ctx.fillText(`🌡️ ${val.toFixed(1)} °C`, 105, 55);
+    } else {
+      out.textContent = `${val.toFixed(2)} г`;
+      l1Ctx.fillStyle = "#0f172a"; l1Ctx.strokeStyle = "#34d399"; l1Ctx.lineWidth = 2;
+      l1Ctx.fillRect(55, 75, 180, 65); l1Ctx.strokeRect(55, 75, 180, 65);
+      l1Ctx.fillStyle = "#4ade80"; l1Ctx.font = "bold 22px monospace";
+      l1Ctx.fillText(`${val.toFixed(2)} g`, 90, 114);
+      l1Ctx.fillStyle = "#cbd5e1"; l1Ctx.fillRect(80, 60, 130, 8);
+      l1Ctx.fillStyle = "#fbbf24"; l1Ctx.beginPath(); l1Ctx.arc(145, 52, 10, 0, Math.PI * 2); l1Ctx.fill();
+    }
+  }
+
+  // =========================================================================
+  // ВИРТУАЛ ЛАБ 2: ДАВС ГАРГАН АВАХ БА ХИЙ ТАНИХ
+  // =========================================================================
+  const l2Canvas = document.getElementById("lab2-canvas");
+  const l2Ctx = l2Canvas.getContext("2d");
+  let l2Bubbles = [];
+  let l2Flash = 0;
+
+  function runLab2Reaction() {
+    const r = document.getElementById("lab2-reactant").value;
+    const a = document.getElementById("lab2-acid").value;
+    const rNames = { zn: "Цайр", mg: "Магни", caco3: "Кальцийн карбонат", cuco3: "Зэсийн карбонат" };
+    const rSaltStem = { zn: "Цайрын", mg: "Магнийн", caco3: "Кальцийн", cuco3: "Зэсийн" };
+    const aNames = { hcl: "Давсны хүчил", h2so4: "Хүхрийн хүчил", hno3: "Азотын хүчил" };
+    const aSaltEnd = { hcl: "хлорид", h2so4: "сульфат", hno3: "нитрат" };
+
+    const isCarb = (r === "caco3" || r === "cuco3");
+    const saltName = `${rSaltStem[r]} ${aSaltEnd[a]}`;
+    const eq = isCarb
+      ? `${rNames[r]} + ${aNames[a]} → ${saltName} + Ус + Нүүрсхүчлийн хий (CO₂↑)`
+      : `${rNames[r]} + ${aNames[a]} → ${saltName} + Устөрөгч (H₂↑)`;
+
+    document.getElementById("lab2-equation").textContent = eq;
+    const gasBox = document.getElementById("lab2-gas-test");
+    if (isCarb) {
+      gasBox.className = "rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-xs sm:text-sm text-amber-950 font-semibold leading-relaxed";
+      gasBox.innerHTML = `💨 <b>CO₂ хий таних сорил:</b> Ялгарсан нүүрсхүчлийн хийг тунгалаг <b>шохойн усаар</b> нэвтрүүлэхэд уусмал <b>сүүн цагаан болж булингартана</b>! Үүссэн давс: <b>${saltName}</b>.`;
+    } else {
+      gasBox.className = "rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 text-xs sm:text-sm text-sky-950 font-semibold leading-relaxed";
+      gasBox.innerHTML = `💥 <b>H₂ хий таних сорил:</b> Ялгарч буй устөрөгч хийнд асаасан шүдэнз ойртуулбал <b>«ПҮГ»</b> хийн шатаж нотлогдоно! Үүссэн давс: <b>${saltName}</b>.`;
+    }
+    l2Flash = 60;
+    l2Bubbles = Array.from({ length: 18 }, () => ({
+      x: 55 + Math.random() * 50,
+      y: 75 + Math.random() * 75,
+      vy: 0.9 + Math.random() * 1.4
+    }));
+  }
+
+  function renderLab2Loop() {
+    const r = document.getElementById("lab2-reactant").value;
+    const isCarb = (r === "caco3" || r === "cuco3");
+    const isBlue = (r === "cuco3");
+
+    l2Ctx.clearRect(0, 0, l2Canvas.width, l2Canvas.height);
+    // Test tube 1 (Reaction)
+    l2Ctx.strokeStyle = "#cbd5e1"; l2Ctx.lineWidth = 2;
+    l2Ctx.strokeRect(48, 35, 64, 125);
+    l2Ctx.fillStyle = isBlue ? "rgba(14, 165, 233, 0.55)" : "rgba(148, 163, 184, 0.25)";
+    l2Ctx.fillRect(50, 75, 60, 83);
+
+    l2Bubbles.forEach(b => {
+      b.y -= b.vy;
+      if (b.y < 76) b.y = 152;
+      l2Ctx.beginPath(); l2Ctx.arc(b.x, b.y, 3.2, 0, Math.PI * 2);
+      l2Ctx.fillStyle = isCarb ? "#fde047" : "#38bdf8"; l2Ctx.fill();
+    });
+
+    if (isCarb) {
+      // Delivery tube to limewater
+      l2Ctx.strokeStyle = "#94a3b8"; l2Ctx.lineWidth = 2;
+      l2Ctx.beginPath(); l2Ctx.moveTo(80, 35); l2Ctx.lineTo(80, 18); l2Ctx.lineTo(215, 18); l2Ctx.lineTo(215, 130); l2Ctx.stroke();
+      l2Ctx.strokeRect(185, 55, 60, 105);
+      l2Ctx.fillStyle = "rgba(248, 250, 252, 0.78)";
+      l2Ctx.fillRect(187, 88, 56, 70);
+      l2Ctx.fillStyle = "#fde047"; l2Ctx.font = "bold 9.5px Inter, sans-serif";
+      l2Ctx.fillText("Шохойн ус булингартав", 156, 174);
+    } else {
+      if (l2Flash > 0) l2Flash--;
+      l2Ctx.fillStyle = l2Flash > 0 ? "#fde047" : "#fb923c";
+      l2Ctx.beginPath(); l2Ctx.arc(80, 24, l2Flash > 0 ? 12 : 7, 0, Math.PI * 2); l2Ctx.fill();
+      l2Ctx.fillStyle = "#38bdf8"; l2Ctx.font = "bold 10px Inter, sans-serif";
+      l2Ctx.fillText("💥 «Пүг!» H₂ шатна", 132, 32);
+    }
+    requestAnimationFrame(renderLab2Loop);
+  }
+
+  // =========================================================================
+  // ВИРТУАЛ ЛАБ 3: ШҮҮХ БА УУРШУУЛАХ АРГА
+  // =========================================================================
+  let lab3Step = 1;
+  const l3Canvas = document.getElementById("lab3-canvas");
+  const l3Ctx = l3Canvas.getContext("2d");
+
+  function setLab3Step(step) {
+    lab3Step = step;
+    [1, 2, 3].forEach(s => {
+      const b = document.getElementById(`lab3-btn-${s}`);
+      if (b) b.className = s === step ? "lab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold transition" : "lab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold transition";
+    });
+    const t = document.getElementById("lab3-title");
+    const d = document.getElementById("lab3-desc");
+    if (step === 1) {
+      t.textContent = "1-р шат: Илүүдэл хатуу металл/оксид + Хүчил урвал";
+      d.innerHTML = "Хүчил бүрэн дуусаасай гэж хатуу бодисыг <b>илүүдлээр</b> хийдэг. Иймд уусмалын ёроолд урвалд ороогүй хатуу хэсэг үлдэнэ.";
+    } else if (step === 2) {
+      t.textContent = "2-р шат: Шүүх юүлүүрээр илүүдэл хатууг ялгах";
+      d.innerHTML = "Шүүлтүүрийн цаасаар зөвхөн ууссан давсны тунгалаг <b>шүүгдэс</b> доош нэвтэрч, том хатуу хэсэг цаасан дээр үлдэнэ.";
+    } else {
+      t.textContent = "3-р шат: Ууршуулах аяганд талст гарган авах";
+      d.innerHTML = "Ус 100°C-д ууршин дэгдэж, харин буцлах температур өндөртэй давс аяганд <b>цэвэр талст</b> болон үлдэнэ.";
+    }
+    drawLab3();
+  }
+
+  function drawLab3() {
+    l3Ctx.clearRect(0, 0, l3Canvas.width, l3Canvas.height);
+    if (lab3Step === 1) {
+      l3Ctx.strokeStyle = "#94a3b8"; l3Ctx.lineWidth = 2; l3Ctx.strokeRect(105, 35, 80, 105);
+      l3Ctx.fillStyle = "rgba(56, 189, 248, 0.5)"; l3Ctx.fillRect(107, 65, 76, 73);
+      l3Ctx.fillStyle = "#0f172a"; l3Ctx.fillRect(112, 126, 66, 10);
+      l3Ctx.fillStyle = "#e2e8f0"; l3Ctx.font = "bold 10px Inter, sans-serif";
+      l3Ctx.fillText("Ёроолд илүүдэл хатуу бодис үлдсэн", 46, 160);
+    } else if (lab3Step === 2) {
+      l3Ctx.strokeStyle = "#cbd5e1"; l3Ctx.lineWidth = 2;
+      l3Ctx.beginPath(); l3Ctx.moveTo(100, 22); l3Ctx.lineTo(190, 22); l3Ctx.lineTo(152, 76); l3Ctx.lineTo(152, 102); l3Ctx.lineTo(138, 102); l3Ctx.lineTo(138, 76); l3Ctx.closePath(); l3Ctx.stroke();
+      l3Ctx.fillStyle = "#fef08a"; l3Ctx.beginPath(); l3Ctx.moveTo(112, 24); l3Ctx.lineTo(178, 24); l3Ctx.lineTo(145, 70); l3Ctx.closePath(); l3Ctx.fill();
+      l3Ctx.strokeStyle = "#38bdf8"; l3Ctx.strokeRect(115, 110, 60, 48);
+      l3Ctx.fillStyle = "rgba(56, 189, 248, 0.6)"; l3Ctx.fillRect(117, 128, 56, 28);
+      l3Ctx.fillStyle = "#fde047"; l3Ctx.font = "bold 9.5px Inter, sans-serif"; l3Ctx.fillText("Тунадас шүүлтүүрт үлдэнэ", 78, 170);
+    } else {
+      l3Ctx.strokeStyle = "#cbd5e1"; l3Ctx.lineWidth = 2;
+      l3Ctx.beginPath(); l3Ctx.arc(145, 65, 45, 0, Math.PI, false); l3Ctx.stroke();
+      l3Ctx.fillStyle = "#38bdf8"; l3Ctx.fillRect(115, 92, 60, 12);
+      l3Ctx.fillStyle = "#fb923c"; l3Ctx.beginPath(); l3Ctx.arc(145, 134, 14, 0, Math.PI * 2); l3Ctx.fill();
+      l3Ctx.fillStyle = "#a7f3d0"; l3Ctx.font = "bold 10px Inter, sans-serif";
+      l3Ctx.fillText("Уур ☁️ дэгдэж, давсны талст үлдэнэ", 48, 166);
+    }
+  }
+
+  // =========================================================================
+  // НЭВТРЭЛТ БА ЭХЛҮҮЛЭЛТ
+  // =========================================================================
+  function getQueryParam(name) {
+    try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; }
+  }
+
+  function updateStudentHeader() {
+    const label = document.getElementById("student-label");
+    if (label) label.textContent = sessionData.isTeacher ? `Багш (${sessionData.ner})` : `${sessionData.angi} • ${sessionData.ner}`;
+  }
+
+  function checkAuthAndInit() {
+    const qAngi = getQueryParam("angi"), qNer = getQueryParam("ner"), qEmail = getQueryParam("email"), qRole = getQueryParam("role");
+    if (qRole === "teacher") {
+      sessionData.isTeacher = true; sessionData.angi = qAngi || "Багш"; sessionData.ner = qNer || "Багш";
+    } else if (qNer) {
+      sessionData.angi = qAngi || "8-р анги"; sessionData.ner = qNer; sessionData.email = qEmail;
+    }
+    if (!sessionData.ner && !sessionData.isTeacher) {
+      sessionData.angi = "8-р анги"; sessionData.ner = "Сурагч (Туршилтын горим)";
+    }
+    updateStudentHeader();
+    loadSavedState();
+    updateScoresUI();
+    renderCurrentLevel();
+    renderSummaryTab();
+  }
+
+  window.addEventListener("message", (event) => {
+    const d = event.data;
+    if (d && d.type === "INIT_SESSION") {
+      const p = d.payload || d;
+      sessionData.angi = p.angi || sessionData.angi || "8-р анги";
+      sessionData.ner = p.ner || sessionData.ner || "Сурагч";
+      sessionData.email = p.email || sessionData.email || "";
+      sessionData.isTeacher = Boolean(p.isTeacher);
+      const ag = document.getElementById("auth-guard-screen");
+      if (ag) ag.classList.add("hidden");
+      updateStudentHeader();
+      loadSavedState();
+      updateScoresUI();
+      renderCurrentLevel();
+      renderSummaryTab();
+    }
+  });
+
+  setLab1Tool("menzurk");
+  runLab2Reaction();
+  renderLab2Loop();
+  setLab3Step(1);
+  checkAuthAndInit();
+</script>
+</body>
+</html>
