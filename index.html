@@ -1047,10 +1047,16 @@
               <h2 class="text-base font-extrabold text-slate-900">📋 Оноосон хичээлүүдийн явц</h2>
               <p class="text-xs text-slate-500">Сурагч даалгавраа хиймэгц төлөв автоматаар шинэчлэгдэнэ.</p>
             </div>
-            <button type="button" onclick="refreshTeacherWorkspace()"
-              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">
-              🔄 Шинэчлэх
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-cancel-filtered-assigns" onclick="cancelFilteredClassAssignedTasks()"
+                class="hidden px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-xs font-extrabold text-rose-800 transition">
+                🚫 Сонгосон ангийн даалгавар болиулах
+              </button>
+              <button type="button" onclick="refreshTeacherWorkspace()"
+                class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition">
+                🔄 Шинэчлэх
+              </button>
+            </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
             <div>
@@ -2017,16 +2023,17 @@
           const effectiveScore = (subScore !== null && itemScore !== null)
             ? Math.max(subScore, itemScore)
             : (subScore !== null ? subScore : itemScore);
-          const isDone = assignedItem.status === "DONE" || effectiveScore !== null;
+          const hasRetake = Boolean((assignedItem.retakeGranted && !assignedItem.retakeUsed) || (bestSub && bestSub.retakeGranted && !bestSub.retakeUsed));
+          const isDone = !hasRetake && (assignedItem.status === "DONE" || effectiveScore !== null);
           const displayScore = effectiveScore !== null ? effectiveScore : 0;
           assignedBlock = `
-            <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200">
-              <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-rose-700">
-                <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white text-[10px]">1</span>
-                Оноосон даалгавар
+            <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl ${hasRetake ? "bg-indigo-50 border-indigo-200" : "bg-rose-50 border-rose-200"} border">
+              <span class="inline-flex items-center gap-1 text-[11px] font-extrabold ${hasRetake ? "text-indigo-700" : "text-rose-700"}">
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${hasRetake ? "bg-indigo-600" : "bg-rose-600"} text-white text-[10px]">1</span>
+                ${hasRetake ? "Оноо ахиулах (1 удаа)" : "Оноосон даалгавар"}
               </span>
-              <span class="text-[11px] font-extrabold ${isDone ? "text-emerald-700" : "text-rose-700"}">
-                ${isDone ? `✅ ${displayScore}%` : "⏳ 0%"}
+              <span class="text-[11px] font-extrabold ${isDone ? "text-emerald-700" : hasRetake ? "text-indigo-700" : "text-rose-700"}">
+                ${hasRetake ? `🔓 Өмнөх: ${displayScore}%` : isDone ? `✅ ${displayScore}%` : "⏳ 0%"}
               </span>
             </div>
           `;
@@ -2171,6 +2178,10 @@
           item.status = "DONE";
           item.score = Math.max(prev, score);
           item.completedAt = now;
+          if (item.retakeGranted && !item.retakeUsed) {
+            item.retakeUsed = true;
+            item.retakeGranted = false;
+          }
         }
       });
 
@@ -2190,9 +2201,20 @@
       };
       const existIdx = db.submissions.findIndex(x => String(x.studentId) === String(sub.studentId) && String(x.taskId) === String(sub.taskId));
       if (existIdx >= 0) {
-        const prevScore = Number(db.submissions[existIdx].score || 0);
+        const prevObj = db.submissions[existIdx];
+        const prevScore = Number(prevObj.score || 0);
+        if (prevObj.retakeGranted && !prevObj.retakeUsed) {
+          sub.retakeUsed = true;
+          sub.retakeGranted = false;
+        } else if (prevObj.retakeUsed) {
+          sub.retakeUsed = true;
+        }
         if (score >= prevScore) db.submissions[existIdx] = sub;
-        else sub.score = prevScore;
+        else {
+          prevObj.retakeUsed = sub.retakeUsed;
+          prevObj.retakeGranted = false;
+          sub.score = prevScore;
+        }
       } else {
         db.submissions.push(sub);
       }
@@ -2247,6 +2269,10 @@
           item.status = "DONE";
           item.score = Math.max(prev, score);
           item.completedAt = now;
+          if (item.retakeGranted && !item.retakeUsed) {
+            item.retakeUsed = true;
+            item.retakeGranted = false;
+          }
         }
       });
       const sub = {
@@ -2271,10 +2297,19 @@
       };
       const existIdx = db.submissions.findIndex(x => String(x.studentId) === String(sub.studentId) && String(x.taskId) === String(sub.taskId));
       if (existIdx >= 0) {
-        const prevScore = Number(db.submissions[existIdx].score || 0);
+        const prevObj = db.submissions[existIdx];
+        const prevScore = Number(prevObj.score || 0);
+        if (prevObj.retakeGranted && !prevObj.retakeUsed) {
+          sub.retakeUsed = true;
+          sub.retakeGranted = false;
+        } else if (prevObj.retakeUsed) {
+          sub.retakeUsed = true;
+        }
         if (score >= prevScore) {
           db.submissions[existIdx] = sub;
         } else {
+          prevObj.retakeUsed = sub.retakeUsed;
+          prevObj.retakeGranted = false;
           sub.score = prevScore;
         }
       } else {
@@ -2846,6 +2881,18 @@
       if (filterClass !== "ALL") list = list.filter(a => a.className === filterClass);
       if (filterStatus !== "ALL") list = list.filter(a => a._effectiveStatus === filterStatus);
 
+      const cancelBtn = document.getElementById("btn-cancel-filtered-assigns");
+      if (cancelBtn) {
+        if (list.length === 0) {
+          cancelBtn.classList.add("hidden");
+        } else {
+          cancelBtn.classList.remove("hidden");
+          cancelBtn.textContent = filterClass !== "ALL"
+            ? `🚫 ${filterClass} ангийн даалгавар болиулах (${list.length})`
+            : `🚫 Шүүсэн даалгаврыг болиулах (${list.length})`;
+        }
+      }
+
       if (list.length === 0) {
         wrap.innerHTML = '<div class="text-xs text-slate-500 py-6 text-center">Оноосон даалгавар олдсонгүй.</div>';
         return;
@@ -2912,6 +2959,50 @@
       renderAssignedTasksTable();
     }
 
+    async function cancelFilteredClassAssignedTasks() {
+      if (!currentUser || currentUser.role !== "teacher") return;
+      const filterClass = document.getElementById("assign-filter-class").value;
+      const filterStatus = document.getElementById("assign-filter-status").value;
+
+      let targets = db.assignedTasks
+        .filter(a => String(a.teacherId) === String(currentUser.teacherId))
+        .map(a => {
+          const normTid = normalizeTaskId(a.taskId, a.taskTitle);
+          const bestSub = findStudentBestSubmission(a.studentId, a.studentName, a.className, normTid);
+          const subScore = bestSub ? Number(bestSub.score || 0) : null;
+          const itemScore = (a.score !== null && a.score !== undefined && a.score !== "") ? Number(a.score) : null;
+          const effectiveScore = (subScore !== null && itemScore !== null)
+            ? Math.max(subScore, itemScore)
+            : (subScore !== null ? subScore : itemScore);
+          const isDone = a.status === "DONE" || effectiveScore !== null;
+          return { id: a.id, className: a.className, _effectiveStatus: isDone ? "DONE" : "PENDING" };
+        });
+
+      if (filterClass !== "ALL") targets = targets.filter(a => a.className === filterClass);
+      if (filterStatus !== "ALL") targets = targets.filter(a => a._effectiveStatus === filterStatus);
+
+      if (targets.length === 0) {
+        alert("Болиулах даалгавар олдсонгүй.");
+        return;
+      }
+      const msg = filterClass !== "ALL"
+        ? `"${filterClass}" ангийн сурагчдад оноосон ${targets.length} даалгаврыг бүгдийг нь болиулах уу?`
+        : `Шүүж харуулсан ${targets.length} даалгаврыг бүгдийг нь болиулах уу?`;
+      if (!confirm(msg)) return;
+
+      const cancelIds = new Set(targets.map(t => String(t.id)));
+      db.assignedTasks = db.assignedTasks.filter(a => !cancelIds.has(String(a.id)));
+      saveLocalDB();
+      renderAssignedTasksTable();
+
+      const btn = document.getElementById("btn-cancel-filtered-assigns");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Болиулж байна..."; }
+      await Promise.all([...cancelIds].map(id => syncToGoogleSheet("deleteAssignedTask", { assignId: id })));
+      if (btn) btn.disabled = false;
+      renderAssignedTasksTable();
+      alert(`${cancelIds.size} оноосон даалгаврыг амжилттай болиуллаа.`);
+    }
+
     // --- БАГШ: ДҮНГИЙН ХҮСНЭГТ БА CSV ---
     function populateScoreFilters() {
       const classes = getTeacherClasses();
@@ -2969,12 +3060,26 @@
               <th class="py-2.5 px-3">Ээлжит хичээл</th>
               <th class="py-2.5 px-3">Оноо (%)</th>
               <th class="py-2.5 px-3">Огноо</th>
+              <th class="py-2.5 px-3 text-right">Оноо ахиулах (1 удаа)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
             ${rows.slice().reverse().map(r => {
-              const tObj = ASSIGNMENTS.find(a => a.id === normalizeTaskId(r.taskId, r.taskTitle));
+              const normTid = normalizeTaskId(r.taskId, r.taskTitle);
+              const tObj = ASSIGNMENTS.find(a => a.id === normTid);
               const displayTitle = r.taskTitle || (tObj ? tObj.title : r.taskId);
+              const sc = Number(r.score) || 0;
+              let actionHtml = '<span class="text-slate-400 text-[11px] font-semibold">Хангалттай</span>';
+              if (r.retakeUsed) {
+                actionHtml = '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">✅ 1 удаа ахиулсан</span>';
+              } else if (r.retakeGranted) {
+                actionHtml = '<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[11px] font-bold">⏳ Ахиулах эрх нээлттэй</span>';
+              } else if (sc < 80) {
+                actionHtml = `<button type="button" onclick="grantOneTimeScoreUpgrade('${escapeHtml(r.id || '')}', '${escapeHtml(r.studentId || '')}', '${escapeHtml(r.studentName || '')}', '${escapeHtml(normTid)}')"
+                  class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">
+                  🔄 Оноо шинэчлэх
+                </button>`;
+              }
               return `
               <tr class="hover:bg-slate-50">
                 <td class="py-2.5 px-3 font-bold">${escapeHtml(r.className)}</td>
@@ -2982,16 +3087,60 @@
                 <td class="py-2.5 px-3 text-slate-700">${escapeHtml(displayTitle)}</td>
                 <td class="py-2.5 px-3">
                   <span class="px-2.5 py-0.5 rounded-lg font-extrabold ${
-                    (Number(r.score) || 0) >= 80 ? "bg-emerald-100 text-emerald-800" :
-                    (Number(r.score) || 0) >= 50 ? "bg-sky-100 text-sky-800" : "bg-rose-100 text-rose-800"
-                  }">${Number(r.score) || 0}%</span>
+                    sc >= 80 ? "bg-emerald-100 text-emerald-800" :
+                    sc >= 50 ? "bg-sky-100 text-sky-800" : "bg-rose-100 text-rose-800"
+                  }">${sc}%</span>
                 </td>
                 <td class="py-2.5 px-3 text-slate-500">${escapeHtml(r.submittedAt)}</td>
+                <td class="py-2.5 px-3 text-right whitespace-nowrap">${actionHtml}</td>
               </tr>
             `;}).join("")}
           </tbody>
         </table>
       `;
+    }
+
+    async function grantOneTimeScoreUpgrade(subId, studentId, studentName, taskId) {
+      if (!currentUser || currentUser.role !== "teacher") return;
+      const normName = String(studentName || "").trim().toLowerCase();
+      const sub = db.submissions.find(s =>
+        (subId && String(s.id || "") === String(subId)) ||
+        (normalizeTaskId(s.taskId, s.taskTitle) === String(taskId) &&
+         ((studentId && String(s.studentId || "") === String(studentId)) ||
+          (normName && String(s.studentName || "").trim().toLowerCase() === normName)))
+      );
+      if (!sub) {
+        alert("Сурагчийн дүнгийн мэдээлэл олдсонгүй.");
+        return;
+      }
+      if (sub.retakeUsed) {
+        alert("Энэ сурагч 1 удаа оноогоо ахиулах эрхээ аль хэдийн ашигласан байна.");
+        return;
+      }
+
+      sub.retakeGranted = true;
+      sub.retakeUsed = false;
+
+      db.assignedTasks.forEach(item => {
+        const sameStu = (studentId && String(item.studentId || "") === String(studentId)) ||
+          (normName && String(item.studentName || "").trim().toLowerCase() === normName);
+        if (sameStu && normalizeTaskId(item.taskId, item.taskTitle) === String(taskId)) {
+          item.retakeGranted = true;
+          item.retakeUsed = false;
+          item.status = "PENDING";
+        }
+      });
+
+      saveLocalDB();
+      renderTeacherScoresTable();
+      await syncToGoogleSheet("grantRetake", {
+        subId: sub.id || "",
+        studentId: sub.studentId || studentId,
+        studentName: sub.studentName || studentName,
+        taskId
+      });
+      await fetchFromGoogleSheet();
+      alert(`${studentName} сурагчид 1 удаа оноогоо ахиулах (оноо шинэчлэх) эрхийг нээлээ.`);
     }
 
     function exportTeacherScoresCSV() {
