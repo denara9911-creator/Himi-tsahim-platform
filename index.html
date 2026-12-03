@@ -861,6 +861,10 @@
               class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-200 text-xs font-extrabold text-indigo-900 transition">
               🔄 Шинэчлэх
             </button>
+            <button type="button" onclick="toggleStudentAssignedPanel(false)"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-indigo-200 text-xs font-extrabold text-slate-700 transition">
+              ✕ Хаах
+            </button>
           </div>
         </div>
         <div class="rounded-2xl bg-gradient-to-r from-sky-600 via-indigo-600 to-cyan-600 text-white px-4 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -1820,9 +1824,13 @@
     function toggleStudentAssignedPanel(scrollInto) {
       const banner = document.getElementById("student-assigned-banner");
       if (!banner) return;
-      banner.classList.remove("hidden");
-      if (scrollInto) {
-        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (banner.classList.contains("hidden")) {
+        banner.classList.remove("hidden");
+        if (scrollInto) {
+          banner.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } else {
+        banner.classList.add("hidden");
       }
     }
 
@@ -1912,7 +1920,7 @@
         grid.innerHTML = '<div class="col-span-full text-xs text-slate-600 py-4 text-center">Одоогоор багшаас тусгайлан оноосон даалгавар алга байна.</div>';
         return;
       }
-      banner.classList.remove("hidden");
+      banner.classList.add("hidden");
       grid.innerHTML = myTasks.map(item => {
         const task = ASSIGNMENTS.find(t => t.id === item.taskId);
         if (!task) return "";
