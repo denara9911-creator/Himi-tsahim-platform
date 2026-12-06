@@ -17,28 +17,10 @@
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec";
 
-    // Дорнод аймгийн ЕБС-уудын нэгдсэн жагсаалт
+    // Одоогийн байдлаар зөвхөн 5-р сургууль болон Цагаан-Овоо сумын ЕБС
     const DORNOD_SCHOOLS = [
       "5-р сургууль",
-      "1-р сургууль",
-      "2-р сургууль",
-      "3-р сургууль",
-      "6-р сургууль",
-      "8-р сургууль",
-      "11-р сургууль",
-      "12-р сургууль",
-      "Баяндун сумын ЕБС",
-      "Баянтүмэн сумын ЕБС",
-      "Баян-Уул сумын ЕБС",
-      "Булган сумын ЕБС",
-      "Гурванзагал сумын ЕБС",
-      "Дашбалбар сумын ЕБС",
-      "Матад сумын ЕБС",
-      "Сэргэлэн сумын ЕБС",
-      "Халхгол сумын ЕБС",
-      "Хөлөнбуйр сумын ЕБС",
-      "Цагаан-Овоо сумын ЕБС",
-      "Чулуунхороот сумын ЕБС"
+      "Цагаан-Овоо сумын ЕБС"
     ];
 
     // Ээлжит хичээл бүрээр нарийвчилсан агуулгатай жагсаалт
@@ -685,10 +667,6 @@
         </button>
       </div>
 
-      <div id="login-sync-status" class="hidden rounded-xl px-3 py-2 text-xs font-bold bg-sky-50 border border-sky-200 text-sky-900 flex items-center justify-between gap-2">
-        <span id="login-sync-text">⏳ Сургууль, багшийн мэдээлэл татаж байна...</span>
-      </div>
-
       <!-- СУРАГЧИЙН НЭВТРЭХ ФОРМ -->
       <div id="form-student" class="space-y-3">
         <div>
@@ -861,7 +839,7 @@
             <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">Багшаас танд тусгайлан оноосон даалгаврууд</h2>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="fetchFromGoogleSheet()"
+            <button type="button" onclick="fetchFromGoogleSheet(true)"
               class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-200 text-xs font-extrabold text-indigo-900 transition">
               🔄 Шинэчлэх
             </button>
@@ -1094,7 +1072,7 @@
             <p class="text-xs text-slate-500">Таны сурагчдын ээлжит хичээлийн гүйцэтгэл ба анализ.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="fetchFromGoogleSheet()"
+            <button type="button" onclick="fetchFromGoogleSheet(true)"
               class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition">
               🔄 Дүн шинэчлэх
             </button>
@@ -1299,55 +1277,34 @@
       }
     }
 
-    let lastSheetSyncAt = 0;
-    let activeFetchPromise = null;
-
-    function setLoginSyncStatus(msg, isError = false, show = true) {
-      const box = document.getElementById("login-sync-status");
-      const txt = document.getElementById("login-sync-text");
-      if (!box || !txt) return;
-      if (!show) { box.classList.add("hidden"); return; }
-      box.className = "rounded-xl px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 border " +
-        (isError ? "bg-amber-50 border-amber-200 text-amber-900" : "bg-sky-50 border-sky-200 text-sky-900");
-      txt.textContent = msg;
-      box.classList.remove("hidden");
-    }
-
     async function syncToGoogleSheet(action, payload) {
       if (!GOOGLE_SHEET_URL) return null;
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 12000);
       try {
         const res = await fetch(GOOGLE_SHEET_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action, ...payload }),
-          signal: ctrl.signal
+          body: JSON.stringify({ action, ...payload })
         });
-        clearTimeout(timer);
         if (!res.ok) return null;
         return await res.json();
       } catch (e) {
-        clearTimeout(timer);
         return null;
       }
     }
 
-    async function fetchFromGoogleSheet(force = true) {
+    let lastSheetFetchAt = 0;
+    let sheetFetchInFlight = null;
+
+    async function fetchFromGoogleSheet(force = false) {
       if (!GOOGLE_SHEET_URL) return;
-      if (!force && Date.now() - lastSheetSyncAt < 30000) return;
-      if (activeFetchPromise) return activeFetchPromise;
-      setLoginSyncStatus("⏳ Сургууль, багшийн мэдээлэл татаж байна...", false, true);
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
-      activeFetchPromise = (async () => {
+      if (sheetFetchInFlight) return sheetFetchInFlight;
+      if (!force && lastSheetFetchAt && (Date.now() - lastSheetFetchAt < 60000)) return;
+      sheetFetchInFlight = (async () => {
       try {
-        const res = await fetch(GOOGLE_SHEET_URL + "?action=getAll", { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (!res.ok) { setLoginSyncStatus("⚠️ Серверээс татаж чадсангүй (хадгалсан өгөгдлөөр орно).", true, true); return; }
+        const res = await fetch(GOOGLE_SHEET_URL + "?action=getAll");
+        if (!res.ok) return;
         const data = await res.json();
-        lastSheetSyncAt = Date.now();
-        setLoginSyncStatus("", false, false);
+        if (data && data.ok) lastSheetFetchAt = Date.now();
         if (data && data.ok) {
           if (Array.isArray(data.teachers)) db.teachers = data.teachers;
           if (Array.isArray(data.classes)) db.classes = data.classes;
@@ -1411,13 +1368,12 @@
           }
         }
       } catch (e) {
-        clearTimeout(timer);
-        setLoginSyncStatus("⚠️ Сүлжээ удаан байна — хадгалсан мэдээллээр шууд орж болно.", true, true);
+        // Сүлжээгүй эсвэл GAS тохиргоогүй үед алдаа шидэхгүй
       } finally {
-        activeFetchPromise = null;
+        sheetFetchInFlight = null;
       }
       })();
-      return activeFetchPromise;
+      return sheetFetchInFlight;
     }
 
     function populateSchoolDropdowns() {
@@ -1428,7 +1384,14 @@
       if (stuSel) {
         const prev = stuSel.value;
         stuSel.innerHTML = opts;
-        if (prev) stuSel.value = prev;
+        if (prev && DORNOD_SCHOOLS.includes(prev)) {
+          stuSel.value = prev;
+        } else if (DORNOD_SCHOOLS.length === 1) {
+          stuSel.value = DORNOD_SCHOOLS[0];
+        }
+        if (stuSel.value && !document.getElementById("inp-student-teacher").value) {
+          onStudentSchoolChange();
+        }
       }
       if (admSel) {
         const prev = admSel.value;
@@ -1735,14 +1698,14 @@
         loadStudentAssignments();
         renderGradeFilters();
         renderAssignmentsGrid();
-        fetchFromGoogleSheet(false);
+        fetchFromGoogleSheet();
       } else if (currentUser.role === "teacher") {
         teacherNav.classList.remove("hidden");
         document.getElementById("student-assigned-summary-card").classList.add("hidden");
         document.getElementById("grade-counts-card").className = "md:col-span-12 bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2.5";
         info.textContent = `👩🏫 Багш: ${currentUser.name} (${currentUser.school})`;
         switchTeacherTab("tasks");
-        fetchFromGoogleSheet(false);
+        fetchFromGoogleSheet();
       } else if (currentUser.role === "admin") {
         teacherNav.classList.add("hidden");
         info.textContent = `🛡️ Системийн ерөнхий админ`;
@@ -2180,6 +2143,7 @@
     }
 
     function closeAssignmentPlayer() {
+      flushPendingScore(false);
       document.body.style.overflow = "";
       document.getElementById("assignment-iframe").src = "about:blank";
       activePlayerAssignmentId = null;
@@ -2262,7 +2226,51 @@
       closeAssignmentPlayer();
     }
 
+    const PENDING_SCORE_KEY = "dornod_chem_pending_score_v1";
     let sheetSubmitDebounce = null;
+    let pendingScoreSub = null;
+
+    function savePendingScoreBackup(sub) {
+      pendingScoreSub = sub;
+      try {
+        if (sub) localStorage.setItem(PENDING_SCORE_KEY, JSON.stringify(sub));
+        else localStorage.removeItem(PENDING_SCORE_KEY);
+      } catch (e) {}
+    }
+
+    function flushPendingScore(useKeepalive = false) {
+      if (sheetSubmitDebounce) {
+        clearTimeout(sheetSubmitDebounce);
+        sheetSubmitDebounce = null;
+      }
+      let sub = pendingScoreSub;
+      if (!sub) {
+        try {
+          const raw = localStorage.getItem(PENDING_SCORE_KEY);
+          if (raw) sub = JSON.parse(raw);
+        } catch (e) {}
+      }
+      if (!sub || !GOOGLE_SHEET_URL) return;
+      savePendingScoreBackup(null);
+      if (useKeepalive) {
+        try {
+          fetch(GOOGLE_SHEET_URL, {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "submitScore", ...sub })
+          });
+        } catch (e) {}
+      } else {
+        syncToGoogleSheet("submitScore", sub);
+      }
+    }
+
+    window.addEventListener("pagehide", function () { flushPendingScore(true); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") flushPendingScore(true);
+    });
+
     window.addEventListener("message", function (event) {
       if (!event.data) return;
       if (event.data.type !== "CHEM_TASK_COMPLETE" && event.data.type !== "SCORE_AUTO_SENT") return;
@@ -2353,11 +2361,16 @@
         db.submissions.push(sub);
       }
       saveLocalDB();
+      savePendingScoreBackup(sub);
 
-      if (sheetSubmitDebounce) clearTimeout(sheetSubmitDebounce);
-      sheetSubmitDebounce = setTimeout(() => {
-        syncToGoogleSheet("submitScore", sub);
-      }, 900);
+      if (event.data.type === "CHEM_TASK_COMPLETE") {
+        flushPendingScore(false);
+      } else {
+        if (sheetSubmitDebounce) clearTimeout(sheetSubmitDebounce);
+        sheetSubmitDebounce = setTimeout(() => {
+          flushPendingScore(false);
+        }, 25000);
+      }
     });
 
     // --- БАГШИЙН ХЭСЭГ ---
@@ -3592,6 +3605,7 @@
         switchLoginRole("admin");
       }
       loadLocalDB();
+      flushPendingScore(false);
       populateSchoolDropdowns();
       fetchFromGoogleSheet();
 
