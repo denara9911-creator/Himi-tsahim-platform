@@ -1969,7 +1969,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">📌 ОНОГДСОН ДААЛГАВАР • ${escapeHtml(task.grade)}</span>
                 <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${isDone ? "bg-emerald-100 text-emerald-800" : isOverdue ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800"}">
-                  ${isDone ? `✅ Оноо: ${displayScore}%` : isOverdue ? "⛔ Хугацаа дууссан • Оноо: 0%" : "⏳ Хийгээгүй • Оноо: 0%"}
+                  ${isDone ? `✅ Оноо: ${displayScore}%` : isOverdue ? "⏰ Хугацаа хэтэрсэн (Нөхөх боломжтой)" : "⏳ Хийгээгүй • Оноо: 0%"}
                 </span>
               </div>
               <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(task.title)}</h3>
@@ -1981,7 +1981,7 @@
             </div>
             <button type="button" onclick="openAssignmentPlayer('${escapeHtml(task.id)}')"
               class="w-full py-2.5 rounded-xl ${isDone ? "bg-emerald-600 hover:bg-emerald-700" : "bg-indigo-600 hover:bg-indigo-700"} text-white text-xs font-extrabold transition">
-              ${isDone ? "📈 Дахин орж оноогоо ахиулах →" : "🚀 Даалгавар эхлүүлэх →"}
+              ${isDone ? "🔄 Алдаагаа засах / Оноо шинэчлэх →" : isOverdue ? "🔄 Нөхөж хийх / Оноо авах →" : "🚀 Даалгавар эхлүүлэх →"}
             </button>
           </div>
         `;
@@ -2040,6 +2040,9 @@
 
       grid.innerHTML = filtered.map(a => {
         const assignedItem = myTasks.find(m => String(m.taskId) === String(a.id));
+        const stuBestSub = (currentUser && currentUser.role === "student")
+          ? findStudentBestSubmission(currentUser.studentId, currentUser.name, currentUser.className, a.id)
+          : null;
         let assignedBlock = "";
         if (assignedItem) {
           const bestSub = findStudentBestSubmission(currentUser.studentId, currentUser.name, currentUser.className, a.id);
@@ -2051,20 +2054,30 @@
           const hasRetake = Boolean((assignedItem.retakeGranted && !assignedItem.retakeUsed) || (bestSub && bestSub.retakeGranted && !bestSub.retakeUsed));
           const isDone = !hasRetake && (assignedItem.status === "DONE" || effectiveScore !== null);
           const displayScore = effectiveScore !== null ? effectiveScore : 0;
+          const boxCls = isDone
+            ? "bg-emerald-50 border-emerald-200"
+            : hasRetake ? "bg-indigo-50 border-indigo-200" : "bg-amber-50 border-amber-200";
+          const txtCls = isDone
+            ? "text-emerald-700"
+            : hasRetake ? "text-indigo-700" : "text-amber-800";
+          const dotCls = isDone
+            ? "bg-emerald-600"
+            : hasRetake ? "bg-indigo-600" : "bg-amber-600";
           assignedBlock = `
-            <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl ${hasRetake ? "bg-indigo-50 border-indigo-200" : "bg-rose-50 border-rose-200"} border">
-              <span class="inline-flex items-center gap-1 text-[11px] font-extrabold ${hasRetake ? "text-indigo-700" : "text-rose-700"}">
-                <span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${hasRetake ? "bg-indigo-600" : "bg-rose-600"} text-white text-[10px]">1</span>
-                ${hasRetake ? "Оноо ахиулах (1 удаа)" : "Оноосон даалгавар"}
+            <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl ${boxCls} border">
+              <span class="inline-flex items-center gap-1 text-[11px] font-extrabold ${txtCls}">
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${dotCls} text-white text-[10px]">${isDone ? "✓" : "1"}</span>
+                ${hasRetake ? "Оноо ахиулах нээлттэй" : isDone ? "Оноосон • Дууссан" : "Оноосон даалгавар"}
               </span>
-              <span class="text-[11px] font-extrabold ${isDone ? "text-emerald-700" : hasRetake ? "text-indigo-700" : "text-rose-700"}">
+              <span class="text-[11px] font-extrabold ${txtCls}">
                 ${hasRetake ? `🔓 Өмнөх: ${displayScore}%` : isDone ? `✅ ${displayScore}%` : "⏳ 0%"}
               </span>
             </div>
           `;
         }
+        const assignedDone = Boolean(assignedItem && (assignedItem.status === "DONE" || assignedItem.score !== undefined && assignedItem.score !== null && assignedItem.score !== "" || stuBestSub));
         return `
-        <div class="lesson-card bg-white rounded-3xl border ${assignedItem ? "border-rose-300 ring-2 ring-rose-100" : "border-slate-200"} p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="lesson-card bg-white rounded-3xl border ${assignedItem ? (assignedDone ? "border-emerald-300 ring-2 ring-emerald-100" : "border-amber-300 ring-2 ring-amber-100") : "border-slate-200"} p-5 shadow-sm flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">${escapeHtml(a.grade)}</span>
@@ -2082,9 +2095,10 @@
               `).join("")}
             </ul>
           </div>
+          ${(!assignedItem && stuBestSub) ? `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-800"><span>✅ Хадгалсан оноо</span><span>${Number(stuBestSub.score || 0)}%</span></div>` : ""}
           <button type="button" onclick="openAssignmentPlayer('${escapeHtml(a.id)}')"
-            class="w-full py-2.5 rounded-xl ${assignedItem ? "bg-indigo-600 hover:bg-indigo-700" : "bg-slate-900 hover:bg-sky-600"} text-white text-xs font-extrabold transition">
-            ${assignedItem ? "📌 Даалгавар руу орох / Ахиулах →" : "📖 Хичээл рүү орох →"}
+            class="w-full py-2.5 rounded-xl ${assignedItem ? "bg-indigo-600 hover:bg-indigo-700" : stuBestSub ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-900 hover:bg-sky-600"} text-white text-xs font-extrabold transition">
+            ${assignedItem ? "📌 Даалгавар руу орох / Оноо шинэчлэх →" : stuBestSub ? "🔄 Алдаагаа засах / Оноо шинэчлэх →" : "📖 Хичээл рүү орох →"}
           </button>
         </div>
       `;
@@ -2111,6 +2125,53 @@
             st.id = "mobile-fullscreen-fix";
             st.textContent = "@media (max-width: 768px) { header, .sticky, [class*='sticky'] { position: static !important; } }";
             doc.head.appendChild(st);
+          }
+          if (doc && doc.body && !doc.getElementById("universal-retry-fix")) {
+            const sc = doc.createElement("script");
+            sc.id = "universal-retry-fix";
+            sc.textContent = `
+              (function() {
+                if (window.__universalRetryInstalled) return;
+                window.__universalRetryInstalled = true;
+                if (typeof window.retryTask !== "function") {
+                  window.retryTask = function(taskId) {
+                    if (!window.taskStates || !window.taskStates[taskId]) return;
+                    window.taskStates[taskId] = { status: "unanswered", initialScore: 0, remediatedScore: 0, score: 0 };
+                    if (window.matchState && window.matchState[taskId]) {
+                      window.matchState[taskId].selectedLeft = null;
+                      window.matchState[taskId].matchedPairs = {};
+                    }
+                    if (typeof window.updateScoreDashboard === "function") window.updateScoreDashboard();
+                    if (typeof window.renderLevelTasks === "function") window.renderLevelTasks(window.currentLevel);
+                    if (typeof window.showToast === "function") window.showToast("🔄 Даалгавар нээгдлээ! Зөв хариултаа сонгоод «Хариулт шалгах» дарна уу.");
+                  };
+                }
+                if (typeof window.renderSingleTaskCard === "function" && !window.__origRenderSingleTaskCard) {
+                  window.__origRenderSingleTaskCard = window.renderSingleTaskCard;
+                  window.renderSingleTaskCard = function(task, num) {
+                    let cardHtml = window.__origRenderSingleTaskCard(task, num);
+                    try {
+                      const st = window.taskStates && window.taskStates[task.id];
+                      if (st && st.status !== "unanswered" && Number(st.score || 0) < 1.0 && cardHtml.indexOf("retryTask(") === -1) {
+                        const retryBtn = '<button type="button" onclick="retryTask(\'' + task.id + '\')" style="margin-top:8px" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">🔄 Алдаагаа засах (Оноо шинэчлэх)</button>';
+                        const idx = cardHtml.lastIndexOf("</div>");
+                        if (idx !== -1) {
+                          const prevIdx = cardHtml.lastIndexOf("</div>", idx - 1);
+                          if (prevIdx !== -1) {
+                            cardHtml = cardHtml.slice(0, prevIdx) + retryBtn + cardHtml.slice(prevIdx);
+                          }
+                        }
+                      }
+                    } catch (e) {}
+                    return cardHtml;
+                  };
+                  if (typeof window.renderLevelTasks === "function" && window.currentLevel) {
+                    window.renderLevelTasks(window.currentLevel);
+                  }
+                }
+              })();
+            `;
+            doc.body.appendChild(sc);
           }
         } catch (e) {}
         if (!currentUser) return;
@@ -3145,11 +3206,9 @@
               const displayTitle = r.taskTitle || (tObj ? tObj.title : r.taskId);
               const sc = Number(r.score) || 0;
               let actionHtml = '<span class="text-slate-400 text-[11px] font-semibold">Хангалттай</span>';
-              if (r.retakeUsed) {
-                actionHtml = '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">✅ 1 удаа ахиулсан</span>';
-              } else if (r.retakeGranted) {
+              if (r.retakeGranted) {
                 actionHtml = '<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[11px] font-bold">⏳ Ахиулах эрх нээлттэй</span>';
-              } else if (sc < 80) {
+              } else if (sc < 100) {
                 actionHtml = `<button type="button" onclick="grantOneTimeScoreUpgrade('${escapeHtml(r.id || '')}', '${escapeHtml(r.studentId || '')}', '${escapeHtml(r.studentName || '')}', '${escapeHtml(normTid)}')"
                   class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">
                   🔄 Оноо шинэчлэх
@@ -3188,10 +3247,7 @@
         alert("Сурагчийн дүнгийн мэдээлэл олдсонгүй.");
         return;
       }
-      if (sub.retakeUsed) {
-        alert("Энэ сурагч 1 удаа оноогоо ахиулах эрхээ аль хэдийн ашигласан байна.");
-        return;
-      }
+
 
       sub.retakeGranted = true;
       sub.retakeUsed = false;
