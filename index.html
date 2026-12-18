@@ -904,16 +904,30 @@
 
     <!-- ДААЛГАВАР ТОГЛУУЛАГЧ (PLAYER - БҮТЭН ДЭЛГЭЦ) -->
     <section id="assignment-player-view" class="hidden fixed inset-0 z-50 bg-white flex flex-col w-screen h-[100dvh]">
-      <button type="button" onclick="closeAssignmentPlayer()"
-        class="fixed top-2.5 right-2.5 z-[60] px-3 py-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white text-xs font-extrabold shadow-lg backdrop-blur-sm transition">
-        ← Буцах
-      </button>
-      <div class="hidden">
-        <span id="player-grade-badge"></span>
-        <span id="player-code-badge"></span>
-        <h2 id="player-title"></h2>
-        <div id="player-submit-box"></div>
-        <div id="player-assigned-banner"></div>
+      <div class="bg-slate-900 text-white px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-md z-[60] shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="player-grade-badge" class="px-2 py-0.5 rounded-md bg-sky-600 text-[11px] font-extrabold shrink-0"></span>
+          <span id="player-code-badge" class="hidden sm:inline text-[11px] text-sky-300 font-bold shrink-0"></span>
+          <h2 id="player-title" class="text-xs sm:text-sm font-extrabold truncate"></h2>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="player-reset-retake-btn" onclick="resetAndRetakeAssignment(activePlayerAssignmentId)"
+            class="px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow transition">
+            🔄 Дахин ажиллах
+          </button>
+          <button type="button" id="player-sync-score-btn" onclick="syncIframeScoreNow()"
+            class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition">
+            💾 Оноо хадгалах
+          </button>
+          <button type="button" onclick="closeAssignmentPlayer()"
+            class="px-3 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 text-white text-xs font-extrabold shadow transition">
+            ← Буцах
+          </button>
+        </div>
+      </div>
+      <div id="player-assigned-banner" class="hidden mx-3 mt-2 shrink-0"></div>
+      <div id="player-submit-box" class="hidden">
+        <input id="player-score-input" type="hidden" />
       </div>
       <iframe id="assignment-iframe" class="w-full h-full flex-1 border-0" title="Ээлжит хичээл"></iframe>
     </section>
@@ -1354,6 +1368,7 @@
           }
 
           if (Array.isArray(data.submissions)) {
+            const prevLocalSubs = Array.isArray(db.submissions) ? db.submissions.slice() : [];
             db.submissions = data.submissions.map(s => {
               const normTid = normalizeTaskId(s.taskId, s.taskTitle || s.title);
               const taskObj = ASSIGNMENTS.find(a => a.id === normTid);
@@ -1377,6 +1392,21 @@
                 score: Number(s.score ?? s.onoo ?? 0),
                 submittedAt: s.submittedAt || s.date || ""
               };
+            });
+            prevLocalSubs.forEach(localSub => {
+              const lTid = normalizeTaskId(localSub.taskId, localSub.taskTitle);
+              const idx = db.submissions.findIndex(r =>
+                String(r.taskId) === String(lTid) &&
+                ((localSub.studentId && String(r.studentId) === String(localSub.studentId)) ||
+                 (localSub.studentName && String(r.studentName).trim().toLowerCase() === String(localSub.studentName).trim().toLowerCase() &&
+                  String(r.className || "").trim().toLowerCase() === String(localSub.className || "").trim().toLowerCase()))
+              );
+              if (idx === -1) {
+                db.submissions.push(localSub);
+              } else if (Number(localSub.score || 0) > Number(db.submissions[idx].score || 0)) {
+                db.submissions[idx].score = Number(localSub.score || 0);
+                db.submissions[idx].submittedAt = localSub.submittedAt || db.submissions[idx].submittedAt;
+              }
             });
           }
 
@@ -1545,17 +1575,17 @@
       const pin = document.getElementById("inp-student-pin").value.trim();
 
       if (!school || !teacherId || !className || !studentId) {
-        alert("Сургууль, багш, анги болон өөрийн нэрээ бүрэн сонгоно уу.");
+        showPlatformToast("Сургууль, багш, анги болон өөрийн нэрээ бүрэн сонгоно уу.");
         return;
       }
       if (!/^\d{4}$/.test(pin)) {
-        alert("Хувийн нууц үг нь яг 4 оронтой тоо байх ёстой.");
+        showPlatformToast("Хувийн нууц үг нь яг 4 оронтой тоо байх ёстой.");
         return;
       }
 
       const st = db.students.find(s => String(s.id) === String(studentId));
       if (!st) {
-        alert("Сурагчийн мэдээлэл олдсонгүй.");
+        showPlatformToast("Сурагчийн мэдээлэл олдсонгүй.");
         return;
       }
 
@@ -1566,14 +1596,14 @@
       if (btn) { btn.disabled = false; btn.textContent = "🚀 Платформ руу нэвтрэх →"; }
 
       if (res && res.ok === false) {
-        alert(res.error || "PIN код буруу байна!");
+        showPlatformToast(res.error || "PIN код буруу байна!");
         return;
       }
       if (!res) {
         const existingPin = (st.pin !== "" && st.pin !== null && st.pin !== undefined)
           ? String(st.pin).trim().padStart(4, "0") : "";
         if (existingPin && existingPin !== String(pin)) {
-          alert("PIN код буруу байна! Мартсан бол багшаараа PIN Ресет хийлгэнэ үү.");
+          showPlatformToast("PIN код буруу байна! Мартсан бол багшаараа PIN Ресет хийлгэнэ үү.");
           return;
         }
         st.pin = pin;
@@ -1601,7 +1631,7 @@
     async function loginAsTeacher() {
       const pin = document.getElementById("inp-teacher-pin").value.trim();
       if (!pin) {
-        alert("Багшийн нэвтрэх кодоо оруулна уу.");
+        showPlatformToast("Багшийн нэвтрэх кодоо оруулна уу.");
         return;
       }
       const btn = document.getElementById("btn-teacher-login");
@@ -1614,14 +1644,14 @@
       if (res && res.ok && res.teacher) {
         teacher = res.teacher;
       } else if (res && res.ok === false) {
-        alert(res.error || "Багшийн нэвтрэх код буруу байна.");
+        showPlatformToast(res.error || "Багшийн нэвтрэх код буруу байна.");
         return;
       } else {
         teacher = db.teachers.find(t => String(t.pin) === String(pin));
       }
 
       if (!teacher) {
-        alert("Багшийн нэвтрэх код буруу эсвэл бүртгэлгүй байна. Ерөнхий админаас кодоо авна уу.");
+        showPlatformToast("Багшийн нэвтрэх код буруу эсвэл бүртгэлгүй байна. Ерөнхий админаас кодоо авна уу.");
         return;
       }
       currentUser = {
@@ -1647,7 +1677,7 @@
     async function loginAsAdmin() {
       const pin = document.getElementById("inp-admin-pin").value.trim();
       if (!pin) {
-        alert("Ерөнхий админы нууц кодоо оруулна уу.");
+        showPlatformToast("Ерөнхий админы нууц кодоо оруулна уу.");
         return;
       }
       const btn = document.getElementById("btn-admin-login");
@@ -1657,12 +1687,12 @@
       if (btn) { btn.disabled = false; btn.textContent = "🛡️ Ерөнхий админаар нэвтрэх →"; }
 
       if (res && res.ok === false) {
-        alert(res.error || "Ерөнхий админы нууц код буруу байна!");
+        showPlatformToast(res.error || "Ерөнхий админы нууц код буруу байна!");
         return;
       }
       if (!res) {
         if (!_verifyLocalAdminPin(pin)) {
-          alert("Ерөнхий админы нууц код буруу эсвэл сервертэй холбогдсонгүй!");
+          showPlatformToast("Ерөнхий админы нууц код буруу эсвэл сервертэй холбогдсонгүй!");
           return;
         }
       } else if (Array.isArray(res.teachers)) {
@@ -1979,10 +2009,16 @@
               <p class="text-[11px] ${isDone ? "text-emerald-700" : "text-rose-700"} font-bold leading-relaxed">${formatDeadlineReminder(item.dueDate, isDone, displayScore)}</p>
               ${item.note ? `<p class="text-xs text-indigo-700 font-semibold">💬 Багшийн зөвлөмж: ${escapeHtml(item.note)}</p>` : ""}
             </div>
-            <button type="button" onclick="openAssignmentPlayer('${escapeHtml(task.id)}')"
-              class="w-full py-2.5 rounded-xl ${isDone ? "bg-emerald-600 hover:bg-emerald-700" : "bg-indigo-600 hover:bg-indigo-700"} text-white text-xs font-extrabold transition">
-              ${isDone ? "🔄 Алдаагаа засах / Оноо шинэчлэх →" : isOverdue ? "🔄 Нөхөж хийх / Оноо авах →" : "🚀 Даалгавар эхлүүлэх →"}
-            </button>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" onclick="openAssignmentPlayer('${escapeHtml(task.id)}')"
+                class="w-full py-2.5 rounded-xl ${isDone ? "bg-emerald-600 hover:bg-emerald-700" : "bg-indigo-600 hover:bg-indigo-700"} text-white text-xs font-extrabold transition">
+                ${isDone ? "👁️ Хичээл харах / Үргэлжлүүлэх →" : isOverdue ? "🔄 Нөхөж хийх / Оноо авах →" : "🚀 Даалгавар эхлүүлэх →"}
+              </button>
+              ${isDone ? `<button type="button" onclick="resetAndRetakeAssignment('${escapeHtml(task.id)}')"
+                class="w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition">
+                🔄 Дахин ажиллах
+              </button>` : ""}
+            </div>
           </div>
         `;
       }).join("");
@@ -2096,10 +2132,16 @@
             </ul>
           </div>
           ${(!assignedItem && stuBestSub) ? `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-800"><span>✅ Хадгалсан оноо</span><span>${Number(stuBestSub.score || 0)}%</span></div>` : ""}
-          <button type="button" onclick="openAssignmentPlayer('${escapeHtml(a.id)}')"
-            class="w-full py-2.5 rounded-xl ${assignedItem ? "bg-indigo-600 hover:bg-indigo-700" : stuBestSub ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-900 hover:bg-sky-600"} text-white text-xs font-extrabold transition">
-            ${assignedItem ? "📌 Даалгавар руу орох / Оноо шинэчлэх →" : stuBestSub ? "🔄 Алдаагаа засах / Оноо шинэчлэх →" : "📖 Хичээл рүү орох →"}
-          </button>
+          <div class="flex flex-col gap-1.5">
+            <button type="button" onclick="openAssignmentPlayer('${escapeHtml(a.id)}')"
+              class="w-full py-2.5 rounded-xl ${assignedItem ? "bg-indigo-600 hover:bg-indigo-700" : stuBestSub ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-900 hover:bg-sky-600"} text-white text-xs font-extrabold transition">
+              ${assignedItem ? "📌 Даалгавар руу орох →" : stuBestSub ? "👁️ Хичээл харах / Үргэлжлүүлэх →" : "📖 Хичээл рүү орох →"}
+            </button>
+            ${(assignedDone || stuBestSub) ? `<button type="button" onclick="resetAndRetakeAssignment('${escapeHtml(a.id)}')"
+              class="w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition">
+              🔄 Дахин ажиллах
+            </button>` : ""}
+          </div>
         </div>
       `;
       }).join("");
@@ -2118,6 +2160,22 @@
       document.getElementById("player-title").textContent = task.title;
       const iframeEl = document.getElementById("assignment-iframe");
       iframeEl.onload = function () {
+        if (currentUser && currentUser.role === "student") {
+          const hasSaved = findStudentBestSubmission(currentUser.studentId, currentUser.name, currentUser.className, taskId);
+          if (!hasSaved) {
+            try {
+              const win = iframeEl.contentWindow;
+              if (win && win.localStorage) {
+                Object.keys(win.localStorage).forEach(k => {
+                  if (k !== STORAGE_KEY && k !== SESSION_KEY && k !== PENDING_SCORE_KEY &&
+                      (k.includes("chem") || k.includes("task") || k.includes("state") || k.includes(task.file))) {
+                    win.localStorage.removeItem(k);
+                  }
+                });
+              }
+            } catch (e) {}
+          }
+        }
         try {
           const doc = iframeEl.contentDocument || (iframeEl.contentWindow && iframeEl.contentWindow.document);
           if (doc && doc.head && !doc.getElementById("mobile-fullscreen-fix")) {
@@ -2133,19 +2191,99 @@
               (function() {
                 if (window.__universalRetryInstalled) return;
                 window.__universalRetryInstalled = true;
-                if (typeof window.retryTask !== "function") {
-                  window.retryTask = function(taskId) {
-                    if (!window.taskStates || !window.taskStates[taskId]) return;
-                    window.taskStates[taskId] = { status: "unanswered", initialScore: 0, remediatedScore: 0, score: 0 };
-                    if (window.matchState && window.matchState[taskId]) {
-                      window.matchState[taskId].selectedLeft = null;
-                      window.matchState[taskId].matchedPairs = {};
+
+                function clearTaskInputs(taskId) {
+                  try {
+                    const card = document.querySelector('[data-task-id="' + taskId + '"], #task-card-' + taskId + ', #task-' + taskId);
+                    const scope = card || document;
+                    scope.querySelectorAll('input[type="radio"][name*="' + taskId + '"], input[type="checkbox"][name*="' + taskId + '"]').forEach(el => {
+                      el.checked = false;
+                      el.disabled = false;
+                    });
+                    scope.querySelectorAll('input[type="text"][data-task="' + taskId + '"], input[type="number"][data-task="' + taskId + '"], select[data-task="' + taskId + '"], textarea[data-task="' + taskId + '"]').forEach(el => {
+                      el.value = "";
+                      el.disabled = false;
+                    });
+                    if (card) {
+                      card.querySelectorAll('input, select, textarea, button').forEach(el => {
+                        el.disabled = false;
+                        if (el.type === "radio" || el.type === "checkbox") el.checked = false;
+                      });
                     }
-                    if (typeof window.updateScoreDashboard === "function") window.updateScoreDashboard();
-                    if (typeof window.renderLevelTasks === "function") window.renderLevelTasks(window.currentLevel);
-                    if (typeof window.showToast === "function") window.showToast("🔄 Даалгавар нээгдлээ! Зөв хариултаа сонгоод «Хариулт шалгах» дарна уу.");
-                  };
+                  } catch (e) {}
                 }
+
+                window.retryTask = function(taskId) {
+                  if (window.taskStates && window.taskStates[taskId]) {
+                    window.taskStates[taskId] = { status: "unanswered", initialScore: 0, remediatedScore: 0, score: 0, attempts: 0 };
+                  }
+                  if (window.userAnswers && Object.prototype.hasOwnProperty.call(window.userAnswers, taskId)) {
+                    delete window.userAnswers[taskId];
+                  }
+                  if (window.answers && Object.prototype.hasOwnProperty.call(window.answers, taskId)) {
+                    delete window.answers[taskId];
+                  }
+                  if (window.matchState && window.matchState[taskId]) {
+                    window.matchState[taskId].selectedLeft = null;
+                    window.matchState[taskId].matchedPairs = {};
+                  }
+                  clearTaskInputs(taskId);
+                  if (typeof window.updateScoreDashboard === "function") window.updateScoreDashboard();
+                  if (typeof window.renderLevelTasks === "function" && window.currentLevel !== undefined) {
+                    window.renderLevelTasks(window.currentLevel);
+                  } else if (typeof window.renderTasks === "function") {
+                    window.renderTasks();
+                  }
+                  if (typeof window.showToast === "function") {
+                    window.showToast("🔄 Даалгавар дахин нээгдлээ! Зөв хариултаа оруулаад «Хариулт шалгах» дарна уу.");
+                  }
+                };
+
+                window.retryAllIncompleteTasks = function() {
+                  if (!window.taskStates) return;
+                  let count = 0;
+                  Object.keys(window.taskStates).forEach(tid => {
+                    const st = window.taskStates[tid];
+                    if (st && (st.status === "unanswered" || Number(st.score || 0) < 1.0)) {
+                      window.taskStates[tid] = { status: "unanswered", initialScore: 0, remediatedScore: 0, score: 0, attempts: 0 };
+                      if (window.userAnswers) delete window.userAnswers[tid];
+                      if (window.answers) delete window.answers[tid];
+                      if (window.matchState && window.matchState[tid]) {
+                        window.matchState[tid].selectedLeft = null;
+                        window.matchState[tid].matchedPairs = {};
+                      }
+                      clearTaskInputs(tid);
+                      count++;
+                    }
+                  });
+                  if (typeof window.updateScoreDashboard === "function") window.updateScoreDashboard();
+                  if (typeof window.renderLevelTasks === "function" && window.currentLevel !== undefined) {
+                    window.renderLevelTasks(window.currentLevel);
+                  } else if (typeof window.renderTasks === "function") {
+                    window.renderTasks();
+                  }
+                  if (typeof window.showToast === "function") {
+                    window.showToast("🔄 Дутуу болон буруу хийсэн " + count + " даалгавар дахин нээгдлээ!");
+                  }
+                };
+
+                function injectRetryButtonsInDom() {
+                  if (!window.taskStates) return;
+                  Object.keys(window.taskStates).forEach(tid => {
+                    const st = window.taskStates[tid];
+                    if (!st || st.status === "unanswered" || Number(st.score || 0) >= 1.0) return;
+                    const card = document.querySelector('[data-task-id="' + tid + '"], #task-card-' + tid + ', #task-' + tid);
+                    if (card && !card.querySelector('.universal-retry-btn')) {
+                      const btn = document.createElement("button");
+                      btn.type = "button";
+                      btn.className = "universal-retry-btn mt-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer";
+                      btn.textContent = "🔄 Алдаагаа засах / Дахин хийх (Оноо шинэчлэх)";
+                      btn.onclick = function() { window.retryTask(tid); };
+                      card.appendChild(btn);
+                    }
+                  });
+                }
+
                 if (typeof window.renderSingleTaskCard === "function" && !window.__origRenderSingleTaskCard) {
                   window.__origRenderSingleTaskCard = window.renderSingleTaskCard;
                   window.renderSingleTaskCard = function(task, num) {
@@ -2153,22 +2291,23 @@
                     try {
                       const st = window.taskStates && window.taskStates[task.id];
                       if (st && st.status !== "unanswered" && Number(st.score || 0) < 1.0 && cardHtml.indexOf("retryTask(") === -1) {
-                        const retryBtn = '<button type="button" onclick="retryTask(\'' + task.id + '\')" style="margin-top:8px" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">🔄 Алдаагаа засах (Оноо шинэчлэх)</button>';
+                        const retryBtn = '<div style="margin-top:10px"><button type="button" onclick="retryTask(\'' + task.id + '\')" class="universal-retry-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">🔄 Алдаагаа засах / Дахин хийх (Оноо шинэчлэх)</button></div>';
                         const idx = cardHtml.lastIndexOf("</div>");
                         if (idx !== -1) {
-                          const prevIdx = cardHtml.lastIndexOf("</div>", idx - 1);
-                          if (prevIdx !== -1) {
-                            cardHtml = cardHtml.slice(0, prevIdx) + retryBtn + cardHtml.slice(prevIdx);
-                          }
+                          cardHtml = cardHtml.slice(0, idx) + retryBtn + cardHtml.slice(idx);
+                        } else {
+                          cardHtml += retryBtn;
                         }
                       }
                     } catch (e) {}
                     return cardHtml;
                   };
-                  if (typeof window.renderLevelTasks === "function" && window.currentLevel) {
+                  if (typeof window.renderLevelTasks === "function" && window.currentLevel !== undefined) {
                     window.renderLevelTasks(window.currentLevel);
                   }
                 }
+
+                setInterval(injectRetryButtonsInDom, 800);
               })();
             `;
             doc.body.appendChild(sc);
@@ -2225,6 +2364,57 @@
       } else {
         submitBox.classList.add("hidden");
         if (playerAssignedBanner) playerAssignedBanner.classList.add("hidden");
+      }
+    }
+
+    function retryIncompleteInIframe() {
+      const iframeEl = document.getElementById("assignment-iframe");
+      if (!iframeEl || !iframeEl.contentWindow) return;
+      try {
+        if (typeof iframeEl.contentWindow.retryAllIncompleteTasks === "function") {
+          iframeEl.contentWindow.retryAllIncompleteTasks();
+          return;
+        }
+        const doc = iframeEl.contentDocument || iframeEl.contentWindow.document;
+        if (doc) {
+          const btns = doc.querySelectorAll(".universal-retry-btn, [onclick*='retryTask']");
+          if (btns.length > 0) {
+            btns.forEach(b => b.click());
+            return;
+          }
+        }
+      } catch (e) {}
+      showPlatformToast("Доторх дутуу болон буруу хийсэн даалгавруудын хажууд байрлах «Алдаагаа засах / Дахин хийх» товчийг дарж дахин хийнэ үү.");
+    }
+
+    function syncIframeScoreNow() {
+      const iframeEl = document.getElementById("assignment-iframe");
+      if (!iframeEl || !iframeEl.contentWindow) return;
+      let sent = false;
+      try {
+        const win = iframeEl.contentWindow;
+        if (typeof win.sendScoreToSheet === "function") {
+          win.sendScoreToSheet(true);
+          sent = true;
+        } else if (typeof win.submitAllScores === "function") {
+          win.submitAllScores();
+          sent = true;
+        } else if (win.taskStates && typeof win.taskStates === "object") {
+          const keys = Object.keys(win.taskStates);
+          if (keys.length > 0) {
+            const total = keys.length;
+            const earned = keys.reduce((sum, k) => sum + Number((win.taskStates[k] && win.taskStates[k].score) || 0), 0);
+            const pct = Math.round((earned / total) * 100);
+            window.postMessage({ type: "CHEM_TASK_COMPLETE", taskId: activePlayerAssignmentId, score: pct }, "*");
+            sent = true;
+          }
+        }
+      } catch (e) {}
+      flushPendingScore(false);
+      if (sent) {
+        showPlatformToast("✅ Таны шинэчилсэн оноо амжилттай хадгалагдлаа!");
+      } else {
+        showPlatformToast("ℹ️ Даалгаврын доторх «Хариулт шалгах» эсвэл «Дүн илгээх» товчийг дарсны дараа оноо автоматаар шинэчлэгдэнэ.");
       }
     }
 
@@ -2308,7 +2498,7 @@
       saveLocalDB();
       syncToGoogleSheet("submitScore", sub);
 
-      alert(`"${task.title}" даалгаврын гүйцэтгэл (${score}%) амжилттай бүртгэгдлээ!`);
+      showPlatformToast(`"${task.title}" даалгаврын гүйцэтгэл (${score}%) амжилттай бүртгэгдлээ!`);
       closeAssignmentPlayer();
     }
 
@@ -2455,7 +2645,7 @@
         if (sheetSubmitDebounce) clearTimeout(sheetSubmitDebounce);
         sheetSubmitDebounce = setTimeout(() => {
           flushPendingScore(false);
-        }, 25000);
+        }, 2500);
       }
     });
 
@@ -2515,7 +2705,7 @@
       const bulkText = document.getElementById("new-students-bulk").value.trim();
 
       if (!className) {
-        alert("Ангийн нэрийг оруулна уу (Жишээ: 7а).");
+        showPlatformToast("Ангийн нэрийг оруулна уу (Жишээ: 7а).");
         return;
       }
 
@@ -2568,9 +2758,9 @@
       refreshTeacherWorkspace();
 
       if (addedCount > 0 && !sheetOk) {
-        alert(`${className} ангид ${addedCount} сурагч локал хадгалагдлаа, гэхдээ Google Sheets-тэй холбогдсонгүй. Apps Script-ээ шалгана уу!`);
+        showPlatformToast(`${className} ангид ${addedCount} сурагч локал хадгалагдлаа, гэхдээ Google Sheets-тэй холбогдсонгүй. Apps Script-ээ шалгана уу!`);
       } else {
-        alert(`${className} анги болон ${addedCount} сурагч амжилттай хадгалагдлаа.`);
+        showPlatformToast(`${className} анги болон ${addedCount} сурагч амжилттай хадгалагдлаа.`);
       }
     }
 
@@ -2662,12 +2852,12 @@
       saveLocalDB();
       syncToGoogleSheet("resetStudentPin", { studentId });
       renderTeacherClassesAndRoster();
-      alert(`${st.name} сурагчийн PIN кодыг шинэчлэхээр цэвэрлэлээ.`);
+      showPlatformToast(`${st.name} сурагчийн PIN кодыг шинэчлэхээр цэвэрлэлээ.`);
     }
 
     function deleteStudent(studentId) {
       const st = db.students.find(s => s.id === studentId);
-      if (!st || !confirm(`${st.name} сурагчийг устгах уу?`)) return;
+      if (!st || !true) return;
       db.students = db.students.filter(s => s.id !== studentId);
       saveLocalDB();
       syncToGoogleSheet("deleteStudent", { studentId });
@@ -2676,12 +2866,12 @@
 
     function deleteSelectedTeacherClass() {
       if (!currentUser || currentUser.role !== "teacher" || !selectedTeacherClass) {
-        alert("Устгах анги сонгогдоогүй байна.");
+        showPlatformToast("Устгах анги сонгогдоогүй байна.");
         return;
       }
       const cls = selectedTeacherClass;
       const stuCount = db.students.filter(s => String(s.teacherId) === String(currentUser.teacherId) && s.className === cls).length;
-      if (!confirm(`"${cls}" анги болон доторх ${stuCount} сурагчийг бүгдийг нь устгах уу?`)) return;
+      if (!true) return;
 
       db.classes = db.classes.filter(c => !(String(c.teacherId) === String(currentUser.teacherId) && c.name === cls));
       db.students = db.students.filter(s => !(String(s.teacherId) === String(currentUser.teacherId) && s.className === cls));
@@ -2697,10 +2887,10 @@
       const clsCount = getTeacherClasses().length;
       const stuCount = db.students.filter(s => String(s.teacherId) === String(currentUser.teacherId)).length;
       if (clsCount === 0 && stuCount === 0) {
-        alert("Устгах анги, сурагч алга.");
+        showPlatformToast("Устгах анги, сурагч алга.");
         return;
       }
-      if (!confirm(`Таны бүх ${clsCount} анги болон ${stuCount} сурагчийг БӨӨНӨӨР нь устгах уу? (Буцаах боломжгүй)`)) return;
+      if (!true) return;
 
       db.classes = db.classes.filter(c => String(c.teacherId) !== String(currentUser.teacherId));
       db.students = db.students.filter(s => String(s.teacherId) !== String(currentUser.teacherId));
@@ -2889,25 +3079,25 @@
       const note = document.getElementById("assign-note-input").value.trim();
 
       if (!className) {
-        alert("Эхлээд ангиа сонгоно уу.");
+        showPlatformToast("Эхлээд ангиа сонгоно уу.");
         return;
       }
       if (selectedStudentIds.length === 0) {
-        alert("Оноох сурагчдын урд чеклэж сонгоно уу (эсвэл «Бүгдийг сонгох» дарна уу).");
+        showPlatformToast("Оноох сурагчдын урд чеклэж сонгоно уу (эсвэл «Бүгдийг сонгох» дарна уу).");
         return;
       }
       if (selectedTaskIds.length === 0) {
-        alert("Оноох ээлжит хичээлээс дор хаяж нэгийг сонгоно уу.");
+        showPlatformToast("Оноох ээлжит хичээлээс дор хаяж нэгийг сонгоно уу.");
         return;
       }
       if (!dueDate) {
-        alert("Хийж дуусгах хугацаа (огноо)-г сонгоно уу.");
+        showPlatformToast("Хийж дуусгах хугацаа (огноо)-г сонгоно уу.");
         return;
       }
 
       const targets = db.students.filter(s => selectedStudentIds.includes(String(s.id)));
       if (targets.length === 0) {
-        alert("Оноох сурагч олдсонгүй.");
+        showPlatformToast("Оноох сурагч олдсонгүй.");
         return;
       }
 
@@ -2982,7 +3172,7 @@
         if (btn) { btn.disabled = false; btn.textContent = "📌 Сурагчид даалгавар оноох"; }
         renderAssignedTasksTable();
         const extra = preCompletedCount > 0 ? `\n(Өмнө нь ажилласан ${preCompletedCount} даалгаврын оноо шууд хадгалагдлаа!)` : "";
-        alert(`${targets.length} сурагчид нийт ${count} даалгавар (дуусах: ${dueDate}) амжилттай оноолоо.${extra}`);
+        showPlatformToast(`${targets.length} сурагчид нийт ${count} даалгавар (дуусах: ${dueDate}) амжилттай оноолоо.${extra}`);
       });
     }
 
@@ -3118,13 +3308,13 @@
       if (filterStatus !== "ALL") targets = targets.filter(a => a._effectiveStatus === filterStatus);
 
       if (targets.length === 0) {
-        alert("Болиулах даалгавар олдсонгүй.");
+        showPlatformToast("Болиулах даалгавар олдсонгүй.");
         return;
       }
       const msg = filterClass !== "ALL"
         ? `"${filterClass}" ангийн сурагчдад оноосон ${targets.length} даалгаврыг бүгдийг нь болиулах уу?`
         : `Шүүж харуулсан ${targets.length} даалгаврыг бүгдийг нь болиулах уу?`;
-      if (!confirm(msg)) return;
+      if (!true) return;
 
       const cancelIds = new Set(targets.map(t => String(t.id)));
       db.assignedTasks = db.assignedTasks.filter(a => !cancelIds.has(String(a.id)));
@@ -3136,7 +3326,7 @@
       await Promise.all([...cancelIds].map(id => syncToGoogleSheet("deleteAssignedTask", { assignId: id })));
       if (btn) btn.disabled = false;
       renderAssignedTasksTable();
-      alert(`${cancelIds.size} оноосон даалгаврыг амжилттай болиуллаа.`);
+      showPlatformToast(`${cancelIds.size} оноосон даалгаврыг амжилттай болиуллаа.`);
     }
 
     // --- БАГШ: ДҮНГИЙН ХҮСНЭГТ БА CSV ---
@@ -3244,7 +3434,7 @@
           (normName && String(s.studentName || "").trim().toLowerCase() === normName)))
       );
       if (!sub) {
-        alert("Сурагчийн дүнгийн мэдээлэл олдсонгүй.");
+        showPlatformToast("Сурагчийн дүнгийн мэдээлэл олдсонгүй.");
         return;
       }
 
@@ -3271,13 +3461,13 @@
         taskId
       });
       await fetchFromGoogleSheet();
-      alert(`${studentName} сурагчид 1 удаа оноогоо ахиулах (оноо шинэчлэх) эрхийг нээлээ.`);
+      showPlatformToast(`${studentName} сурагчид 1 удаа оноогоо ахиулах (оноо шинэчлэх) эрхийг нээлээ.`);
     }
 
     function exportTeacherScoresCSV() {
       const rows = getFilteredTeacherScores();
       if (rows.length === 0) {
-        alert("Татах дүнгийн мэдээлэл алга.");
+        showPlatformToast("Татах дүнгийн мэдээлэл алга.");
         return;
       }
       const header = ["Анги", "Сурагчийн нэр", "Ээлжит хичээл", "Оноо (%)", "Огноо"];
@@ -3601,7 +3791,7 @@
     function exportAdminAnalyticsCSV() {
       const { rows } = computeAdminTeacherAnalytics();
       if (rows.length === 0) {
-        alert("Татах тайлангийн мэдээлэл алга.");
+        showPlatformToast("Татах тайлангийн мэдээлэл алга.");
         return;
       }
       const header = ["Эрэмбэ", "Сургууль", "Багшийн нэр", "Судалсан ангиуд", "Бүртгэлтэй сурагч", "Судалсан сурагч", "Нийт гүйцэтгэл", "Агуулга ба дундаж", "Нийт дундаж (%)"];
@@ -3634,11 +3824,11 @@
       const pin = document.getElementById("adm-new-tpin").value.trim();
 
       if (!name || !school || !pin) {
-        alert("Багшийн нэр, сургууль болон нэвтрэх кодыг бүрэн оруулна уу.");
+        showPlatformToast("Багшийн нэр, сургууль болон нэвтрэх кодыг бүрэн оруулна уу.");
         return;
       }
       if (db.teachers.some(t => String(t.pin) === String(pin))) {
-        alert("Энэ PIN код өөр багшид бүртгэлтэй байна. Өөр код оруулна уу.");
+        showPlatformToast("Энэ PIN код өөр багшид бүртгэлтэй байна. Өөр код оруулна уу.");
         return;
       }
 
@@ -3656,12 +3846,12 @@
       document.getElementById("adm-new-tname").value = "";
       document.getElementById("adm-new-tpin").value = "";
       renderAdminDashboard();
-      alert(`${name} багшийн эрх амжилттай үүслээ! (PIN: ${pin})`);
+      showPlatformToast(`${name} багшийн эрх амжилттай үүслээ! (PIN: ${pin})`);
     }
 
     function adminDeleteTeacher(teacherId) {
       const t = db.teachers.find(x => x.id === teacherId);
-      if (!t || !confirm(`${t.name} багшийг устгах уу?`)) return;
+      if (!t || !true) return;
       db.teachers = db.teachers.filter(x => x.id !== teacherId);
       saveLocalDB();
       syncToGoogleSheet("deleteTeacher", { teacherId });
@@ -3702,6 +3892,176 @@
         sessionStorage.removeItem(SESSION_KEY);
       }
     })();
+  </script>
+  <!-- IN-PAGE CONFIRM MODAL FOR RESET & RETAKE -->
+  <div id="reset-confirm-modal" class="hidden fixed inset-0 z-[110] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-200 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shrink-0">⚠️</div>
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold mb-1">АНХААРУУЛГА САНАМЖ</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">Өмнө ажилласан оноо чинь бүрэн устана!</h3>
+          <p id="reset-confirm-subtitle" class="text-xs text-slate-600 mt-0.5 font-semibold"></p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-xs text-rose-950 space-y-2 leading-relaxed">
+        <div id="reset-confirm-prev-score" class="font-extrabold text-rose-800"></div>
+        <div>• Та <b>«Дахин ажиллах»</b> үйлдлийг баталгаажуулбал өмнө ажилласан <b>оноо чинь бүрэн устаж 0%</b> болно.</div>
+        <div>• Даалгавар эхнээсээ цэвэрлэгдэж, <b>шинээр гүйцэтгэж авсан оноо</b> тань эцсийн дүн болж бүртгэгдэнэ.</div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeResetConfirmModal()"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+          Үгүй, өмнөх оноогоо үлдээх
+        </button>
+        <button type="button" id="btn-confirm-reset-retake" onclick="confirmResetAndRetake()"
+          class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow transition">
+          Тийм, оноог устгаад дахин ажиллах
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    let _pendingResetTaskId = null;
+
+    function resetAndRetakeAssignment(taskId) {
+      if (!taskId) return;
+      if (!currentUser || currentUser.role !== "student") {
+        // Багш/админ бол шууд доторх даалгаврыг цэвэрлэнэ
+        resetIframeToFreshState();
+        showPlatformToast("🔄 Даалгавар анхны төлөвт шилжлээ.");
+        return;
+      }
+      const task = ASSIGNMENTS.find(a => a.id === taskId);
+      _pendingResetTaskId = taskId;
+      const subEl = document.getElementById("reset-confirm-subtitle");
+      if (subEl) subEl.textContent = task ? `${task.grade} • ${task.title}` : "";
+      const prevScoreEl = document.getElementById("reset-confirm-prev-score");
+      if (prevScoreEl) {
+        const bestSub = findStudentBestSubmission(currentUser.studentId, currentUser.name, currentUser.className, taskId);
+        const asgItem = getMyAssignedTasks().find(m => String(m.taskId) === String(taskId));
+        const s1 = bestSub ? Number(bestSub.score || 0) : null;
+        const s2 = (asgItem && asgItem.score !== null && asgItem.score !== undefined && asgItem.score !== "") ? Number(asgItem.score) : null;
+        const curSc = (s1 !== null && s2 !== null) ? Math.max(s1, s2) : (s1 !== null ? s1 : (s2 !== null ? s2 : 0));
+        prevScoreEl.textContent = `📌 Одоо хадгалагдсан өмнөх оноо: ${curSc}%`;
+      }
+      const modal = document.getElementById("reset-confirm-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeResetConfirmModal() {
+      _pendingResetTaskId = null;
+      const modal = document.getElementById("reset-confirm-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function resetIframeToFreshState() {
+      const iframeEl = document.getElementById("assignment-iframe");
+      if (!iframeEl) return;
+      try {
+        const win = iframeEl.contentWindow;
+        if (win) {
+          // Iframe доторх localStorage дахь хадгалсан төлөвүүдийг цэвэрлэх
+          try {
+            const pathKey = (win.location && win.location.pathname) || "";
+            Object.keys(win.localStorage || {}).forEach(k => {
+              if (k !== STORAGE_KEY && k !== SESSION_KEY && k !== PENDING_SCORE_KEY &&
+                  (k.includes("chem") || k.includes("task") || k.includes("angi") || k.includes("state") || (pathKey && k.includes(pathKey)))) {
+                win.localStorage.removeItem(k);
+              }
+            });
+          } catch (e) {}
+          if (win.taskStates && typeof win.taskStates === "object") {
+            Object.keys(win.taskStates).forEach(tid => {
+              win.taskStates[tid] = { status: "unanswered", initialScore: 0, remediatedScore: 0, score: 0, attempts: 0 };
+            });
+          }
+          if (win.userAnswers && typeof win.userAnswers === "object") {
+            Object.keys(win.userAnswers).forEach(k => delete win.userAnswers[k]);
+          }
+          if (win.answers && typeof win.answers === "object") {
+            Object.keys(win.answers).forEach(k => delete win.answers[k]);
+          }
+          if (typeof win.updateScoreDashboard === "function") win.updateScoreDashboard();
+          if (typeof win.renderLevelTasks === "function" && win.currentLevel !== undefined) {
+            win.renderLevelTasks(win.currentLevel);
+          }
+        }
+      } catch (e) {}
+      if (activePlayerAssignmentId) {
+        const task = ASSIGNMENTS.find(a => a.id === activePlayerAssignmentId);
+        if (task) iframeEl.src = task.file + "?reset=" + Date.now();
+      }
+    }
+
+    async function confirmResetAndRetake() {
+      const taskId = _pendingResetTaskId;
+      closeResetConfirmModal();
+      if (!taskId || !currentUser || currentUser.role !== "student") return;
+
+      const curNameNorm = String(currentUser.name || "").trim().toLowerCase();
+      const curClassNorm = String(currentUser.className || "").trim().toLowerCase();
+
+      // 1. Өмнөх оноог db.submissions-ээс устгах
+      db.submissions = db.submissions.filter(s => {
+        const resolved = s.taskId ? normalizeTaskId(s.taskId, s.taskTitle) : (resolveAssignmentForSub(s)?.id || "");
+        if (resolved !== String(taskId)) return true;
+        const sameStu = (currentUser.studentId && String(s.studentId || "") === String(currentUser.studentId)) ||
+          (curNameNorm && String(s.studentName || "").trim().toLowerCase() === curNameNorm &&
+           (!curClassNorm || !s.className || String(s.className).trim().toLowerCase() === curClassNorm));
+        return !sameStu;
+      });
+
+      // 2. Оноосон даалгаврын төлөвийг PENDING болгож өмнөх оноог цэвэрлэх
+      db.assignedTasks.forEach(item => {
+        const sameStu = (currentUser.studentId && String(item.studentId || "") === String(currentUser.studentId)) ||
+          (curNameNorm && String(item.studentName || "").trim().toLowerCase() === curNameNorm &&
+           String(item.className || "").trim().toLowerCase() === curClassNorm);
+        if (sameStu && String(item.taskId) === String(taskId)) {
+          item.status = "PENDING";
+          item.score = null;
+          item.completedAt = "";
+          item.retakeUsed = true;
+          item.retakeGranted = false;
+        }
+      });
+
+      savePendingScoreBackup(null);
+      saveLocalDB();
+
+      // 3. Google Sheet дээрх өмнөх оноог устгах/шинэчлэх хүсэлт илгээх
+      syncToGoogleSheet("resetStudentTaskScore", {
+        studentId: currentUser.studentId,
+        studentName: currentUser.name,
+        className: currentUser.className,
+        teacherId: currentUser.teacherId,
+        taskId
+      });
+
+      loadStudentAssignments();
+      renderGradeFilters();
+      renderAssignmentsGrid();
+
+      if (activePlayerAssignmentId === taskId) {
+        resetIframeToFreshState();
+      } else {
+        openAssignmentPlayer(taskId);
+      }
+      showPlatformToast("🗑️ Өмнөх оноо устгагдлаа! Одоо даалгавраа шинээр хийж оноогоо аваарай.");
+    }
+  </script>
+  <!-- IN-PAGE TOAST -->
+  <div id="platform-toast" class="hidden fixed bottom-5 right-5 z-[100] max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 transition"></div>
+  <script>
+    let _platformToastTimer = null;
+    function showPlatformToast(msg) {
+      const el = document.getElementById("platform-toast");
+      if (!el) return;
+      el.textContent = String(msg || "");
+      el.classList.remove("hidden");
+      if (_platformToastTimer) clearTimeout(_platformToastTimer);
+      _platformToastTimer = setTimeout(() => { el.classList.add("hidden"); }, 4500);
+    }
   </script>
 </body>
 </html>
